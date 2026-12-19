@@ -127,21 +127,23 @@ func _build_ui() -> void:
 	side_box.add_child(instruction_label)
 	# Cuore nemico.
 	enemy_life_label = Label.new()
-	enemy_life_label.add_theme_font_size_override("font_size", 34)
+	enemy_life_label.add_theme_font_size_override("font_size", 28)
 	enemy_life_label.add_theme_color_override("font_color", Color(0.95, 0.45, 0.45))
 	root_box.add_child(enemy_life_label)
 	enemy_row = HBoxContainer.new()
 	enemy_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	enemy_row.custom_minimum_size = Vector2(0, 235)
 	enemy_row.add_theme_constant_override("separation", 4)
 	root_box.add_child(enemy_row)
 	player_row = HBoxContainer.new()
 	player_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	player_row.custom_minimum_size = Vector2(0, 235)
 	player_row.add_theme_constant_override("separation", 4)
 	root_box.add_child(player_row)
 	var mid := HBoxContainer.new()
 	root_box.add_child(mid)
 	player_life_label = Label.new()
-	player_life_label.add_theme_font_size_override("font_size", 34)
+	player_life_label.add_theme_font_size_override("font_size", 28)
 	player_life_label.add_theme_color_override("font_color", Color(0.95, 0.45, 0.45))
 	mid.add_child(player_life_label)
 	var spacer := Control.new()
@@ -152,11 +154,11 @@ func _build_ui() -> void:
 	mid.add_child(turn_label)
 	# Basso: mazzo, mano a ventaglio, mana e controlli.
 	var bottom := HBoxContainer.new()
-	bottom.custom_minimum_size = Vector2(0, 275)
+	bottom.custom_minimum_size = Vector2(0, 245)
 	bottom.add_theme_constant_override("separation", 18)
 	root_box.add_child(bottom)
 	deck_label = Label.new()
-	deck_label.custom_minimum_size = Vector2(195, 270)
+	deck_label.custom_minimum_size = Vector2(170, 238)
 	deck_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	deck_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	deck_label.add_theme_font_size_override("font_size", 24)
@@ -170,7 +172,7 @@ func _build_ui() -> void:
 	bottom.add_child(deck_label)
 	hand_box = Control.new()
 	hand_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hand_box.custom_minimum_size = Vector2(700, 260)
+	hand_box.custom_minimum_size = Vector2(700, 245)
 	hand_box.clip_contents = false
 	bottom.add_child(hand_box)
 	var right_controls := VBoxContainer.new()
@@ -760,11 +762,12 @@ func _refresh() -> void:
 		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		face.set_anchors_preset(Control.PRESET_FULL_RECT)
 		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		face.custom_minimum_size = Vector2.ZERO
 		b.add_child(face)
 		b.add_theme_color_override("font_shadow_color", Color.BLACK)
 		b.add_theme_constant_override("shadow_offset_x", 2)
 		b.add_theme_constant_override("shadow_offset_y", 2)
-		b.custom_minimum_size = Vector2(165, 235)
+		b.custom_minimum_size = Vector2(150, 212)
 		b.add_theme_font_size_override("font_size", 20)
 		var colors := _type_colors(card["type"])
 		_paint_button(b, colors[0], colors[1])
@@ -774,7 +777,7 @@ func _refresh() -> void:
 		if idx == selected_hand:
 			b.text = "▶ " + b.text
 			_paint_button(b, colors[0].lightened(0.25), Color(1.0, 0.9, 0.35))
-		b.pivot_offset = Vector2(82, 235)
+		b.pivot_offset = Vector2(75, 212)
 		var center := float(p["hand"].size() - 1) / 2.0
 		b.rotation_degrees = (float(idx) - center) * 4.0
 		b.mouse_entered.connect(_on_card_hover.bind(b, true))
@@ -793,7 +796,7 @@ func _layout_hand() -> void:
 	var count := cards.size()
 	if count == 0:
 		return
-	var card_w := 165.0
+	var card_w := 150.0
 	var spacing: float = min(118.0, max(62.0, (hand_box.size.x - card_w) / max(1.0, float(count - 1)))) if count > 1 else 0.0
 	var total_w: float = card_w + spacing * float(count - 1)
 	var start_x: float = (hand_box.size.x - total_w) / 2.0
@@ -803,10 +806,10 @@ func _layout_hand() -> void:
 		var offset := float(i) - center
 		var pos := Vector2(start_x + spacing * float(i), 28.0 + abs(offset) * 13.0)
 		var rot := offset * 5.0
-		b.size = Vector2(card_w, 235)
+		b.size = Vector2(card_w, 212)
 		b.position = pos
 		b.rotation_degrees = rot
-		b.pivot_offset = Vector2(card_w / 2.0, 235)
+		b.pivot_offset = Vector2(card_w / 2.0, 212)
 		b.set_meta("base_pos", pos)
 		b.set_meta("base_rot", rot)
 		b.z_index = i
@@ -832,11 +835,12 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	terrain_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	terrain_face.set_anchors_preset(Control.PRESET_FULL_RECT)
 	terrain_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	terrain_face.custom_minimum_size = Vector2.ZERO
 	header.add_child(terrain_face)
 	header.add_theme_color_override("font_shadow_color", Color.BLACK)
 	header.add_theme_constant_override("shadow_offset_x", 2)
 	header.add_theme_constant_override("shadow_offset_y", 2)
-	header.custom_minimum_size = Vector2(0, 190)
+	header.custom_minimum_size = Vector2(0, 120)
 	header.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	header.add_theme_font_size_override("font_size", 26)
 	if t == null:
@@ -874,7 +878,7 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 			state += " [summon sickness]"
 		elif c["attacked"]:
 			state += " [ha attaccato]"
-		b.custom_minimum_size = Vector2(0, 52)
+		b.custom_minimum_size = Vector2(0, 40)
 		b.add_theme_font_size_override("font_size", 19)
 		b.text = "⚔ %d   ♥ %d   %s%s" % [c["atk"], c["hp"], c["name"], state]
 		if c["hidden"]:
