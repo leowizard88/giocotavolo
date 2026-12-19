@@ -30,12 +30,15 @@ var drag_button: Button = null
 var drag_offset := Vector2.ZERO
 var bg_rect: TextureRect
 var elapsed := 0.0
+var card_textures := {}
 var hand_box: Control
 var log_label: Label
 var instruction_label: Label
 
 func _ready() -> void:
 	randomize()
+	for kind in ["retro", "terrain", "structure", "creature", "trap", "quick"]:
+		card_textures[kind] = load("res://assets/card_" + kind + ".jpg")
 	_build_ui()
 	_new_game()
 
@@ -161,7 +164,12 @@ func _build_ui() -> void:
 	deck_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	deck_label.add_theme_font_size_override("font_size", 24)
 	deck_label.pivot_offset = Vector2(75, 117)
-	deck_label.add_theme_stylebox_override("normal", _style(Color(0.12, 0.12, 0.16), Color(0.75, 0.68, 0.50), 12, 2))
+	var deck_style := StyleBoxTexture.new()
+	deck_style.texture = card_textures["retro"]
+	deck_label.add_theme_stylebox_override("normal", deck_style)
+	deck_label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	deck_label.add_theme_constant_override("shadow_offset_x", 2)
+	deck_label.add_theme_constant_override("shadow_offset_y", 2)
 	bottom.add_child(deck_label)
 	hand_box = Control.new()
 	hand_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -664,6 +672,16 @@ func _cost_pips(card: Dictionary) -> String:
 		pips += "○"
 	return pips if pips != "" else "—"
 
+func _card_overlay_text(card: Dictionary) -> String:
+	var symbol: String = ELEMENT_SYMBOL.get(card.get("element", ""), "")
+	match card["type"]:
+		"terrain":
+			return "%s %s\n\n\n\n\n◆ %d  ▦ %d" % [card["name"].to_upper(), symbol, card["prod"], card["slots"]]
+		"creature":
+			return "%s %s\n%s\n\n\n\n[%d] [%d]" % [card["name"].to_upper(), symbol, _cost_pips(card), card["atk"], card["hp"]]
+		_:
+			return "%s %s\n%s" % [card["name"].to_upper(), symbol, _cost_pips(card)]
+
 func _card_text(card: Dictionary) -> String:
 	match card["type"]:
 		"terrain":
@@ -724,7 +742,14 @@ func _refresh() -> void:
 	for idx in p["hand"].size():
 		var card: Dictionary = p["hand"][idx]
 		var b := Button.new()
-		b.text = _card_text(card)
+		b.icon = card_textures[card["type"]]
+		b.expand_icon = true
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+		b.text = _card_overlay_text(card)
+		b.add_theme_color_override("font_shadow_color", Color.BLACK)
+		b.add_theme_constant_override("shadow_offset_x", 2)
+		b.add_theme_constant_override("shadow_offset_y", 2)
 		b.custom_minimum_size = Vector2(165, 235)
 		b.add_theme_font_size_override("font_size", 20)
 		var colors := _type_colors(card["type"])
@@ -788,6 +813,13 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	panel.add_child(box)
 	var t = p["terrains"][lane]
 	var header := Button.new()
+	header.icon = card_textures["terrain"]
+	header.expand_icon = true
+	header.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	header.add_theme_color_override("font_shadow_color", Color.BLACK)
+	header.add_theme_constant_override("shadow_offset_x", 2)
+	header.add_theme_constant_override("shadow_offset_y", 2)
 	header.custom_minimum_size = Vector2(0, 190)
 	header.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	header.add_theme_font_size_override("font_size", 26)
