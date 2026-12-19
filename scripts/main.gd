@@ -39,7 +39,7 @@ func _ready() -> void:
 	randomize()
 	for kind in ["retro", "terrain", "structure", "creature", "trap", "quick"]:
 		card_textures[kind] = load("res://assets/card_" + kind + ".jpg")
-	card_textures["retro"] = load("res://assets/cards/retro.jpg")
+	
 	_build_ui()
 	_new_game()
 
@@ -61,9 +61,7 @@ func _process(delta: float) -> void:
 	if deck_label != null:
 		deck_label.rotation_degrees = sin(elapsed * 1.4) * 1.6
 	if deck_label != null:
-		deck_label.rotation_degrees = sin(elapsed * 1.6) * 3.0
-		var deck_pulse := 1.0 + sin(elapsed * 2.2) * 0.035
-		deck_label.scale = Vector2(deck_pulse, deck_pulse)
+deck_label.rotation_degrees = sin(elapsed * 1.6) * 1.2
 	if hand_box != null:
 		var i := 0
 		for child in hand_box.get_children():
@@ -71,7 +69,7 @@ func _process(delta: float) -> void:
 				var base_pos: Vector2 = child.get_meta("base_pos")
 				var base_rot: float = child.get_meta("base_rot")
 				if true:
-					child.position = base_pos + Vector2(0, sin(elapsed * 2.3 + float(i) * 0.85) * 7.0)
+					child.position = base_pos + Vector2(0, sin(elapsed * 2.3 + float(i) * 0.85) * 2.5)
 					child.rotation_degrees = base_rot + sin(elapsed * 1.7 + float(i)) * 1.4
 			i += 1
 	# Campi tuoi pulsano quando stai trascinando o hai selezionato una carta.
@@ -160,11 +158,11 @@ func _build_ui() -> void:
 	bottom.add_theme_constant_override("separation", 18)
 	root_box.add_child(bottom)
 	deck_label = Label.new()
-	deck_label.custom_minimum_size = Vector2(150, 235)
+	deck_label.custom_minimum_size = Vector2(195, 270)
 	deck_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	deck_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	deck_label.add_theme_font_size_override("font_size", 24)
-	deck_label.pivot_offset = Vector2(75, 117)
+	deck_label.pivot_offset = Vector2(97, 135)
 	var deck_style := StyleBoxTexture.new()
 	deck_style.texture = card_textures["retro"]
 	deck_label.add_theme_stylebox_override("normal", deck_style)
@@ -752,18 +750,19 @@ func _refresh() -> void:
 		enemy_row.add_child(ep)
 		var pp := _lane_panel(0, lane)
 		player_row.add_child(pp)
-		for panel in [ep, pp]:
-			panel.modulate.a = 0.35
-			var tw2 := create_tween()
-			tw2.tween_property(panel, "modulate:a", 1.0, 0.35)
+
 	for idx in p["hand"].size():
 		var card: Dictionary = p["hand"][idx]
 		var b := Button.new()
-		b.icon = _card_face(card)
-		b.expand_icon = true
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 		b.text = ""
+		b.flat = true
+		var face := TextureRect.new()
+		face.texture = _card_face(card)
+		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		face.set_anchors_preset(Control.PRESET_FULL_RECT)
+		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(face)
 		b.add_theme_color_override("font_shadow_color", Color.BLACK)
 		b.add_theme_constant_override("shadow_offset_x", 2)
 		b.add_theme_constant_override("shadow_offset_y", 2)
@@ -785,9 +784,7 @@ func _refresh() -> void:
 		b.gui_input.connect(_on_card_gui_input.bind(idx, b))
 		b.pressed.connect(_on_hand_pressed.bind(idx))
 		hand_box.add_child(b)
-		b.modulate.a = 0.0
-		var tw := create_tween()
-		tw.tween_property(b, "modulate:a", 1.0, 0.28)
+
 	log_label.text = "\n".join(log_lines)
 	call_deferred("_layout_hand")
 
@@ -830,10 +827,14 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	panel.add_child(box)
 	var t = p["terrains"][lane]
 	var header := Button.new()
-	header.icon = _card_face(t) if t != null else card_textures["terrain"]
-	header.expand_icon = true
-	header.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	header.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	header.flat = true
+	var terrain_face := TextureRect.new()
+	terrain_face.texture = _card_face(t) if t != null else card_textures["terrain"]
+	terrain_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	terrain_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	terrain_face.set_anchors_preset(Control.PRESET_FULL_RECT)
+	terrain_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header.add_child(terrain_face)
 	header.add_theme_color_override("font_shadow_color", Color.BLACK)
 	header.add_theme_constant_override("shadow_offset_x", 2)
 	header.add_theme_constant_override("shadow_offset_y", 2)
