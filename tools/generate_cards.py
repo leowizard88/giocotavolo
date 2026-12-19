@@ -77,8 +77,20 @@ def card(name, kind_label, element, cost=0, elem_cost=0, desc="", atk=None, hp=N
     d.text((46, 138), kind_label, font=font(SERIF, 27), fill=INK, anchor="lm")
     d.text((W - 46, 138), f"{el['symbol']} {el['label']}", font=font(SANS, 27),
            fill=el["color"], anchor="rm")
-    # illustrazione
-    art(d, (38, 166, W - 38, 520), element, kind_label)
+    # illustrazione: foto generata se esiste, altrimenti placeholder dipinto
+    art_path = os.path.join(os.path.dirname(__file__), "..", "assets", "art", slug(name) + ".webp")
+    if os.path.exists(art_path):
+        photo = Image.open(art_path).convert("RGB")
+        box = (38, 166, W - 38, 520)
+        tw, th = box[2] - box[0], box[3] - box[1]
+        scale = max(tw / photo.width, th / photo.height)
+        photo = photo.resize((int(photo.width * scale), int(photo.height * scale)), Image.LANCZOS)
+        left = (photo.width - tw) // 2
+        top = (photo.height - th) // 2
+        img.paste(photo.crop((left, top, left + tw, top + th)), (box[0], box[1]))
+        d.rectangle(box, outline=INK, width=4)
+    else:
+        art(d, (38, 166, W - 38, 520), element, kind_label)
     # costi o produzione
     if prod is not None:
         d.text((46, 552), "Produzione", font=font(SERIF, 26), fill=INK, anchor="lm")
