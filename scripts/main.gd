@@ -28,6 +28,7 @@ var pickables = [] # {node, kind, side, lane, ref}
 var players = []
 var game_over = false
 var screenshot_mode = false
+var mat_cache = {}
 
 func C(name, kind, cost, text, atk=0, hp=0, prod={}, slots=0, subtype="", defensive=false):
 	return {"name":name,"kind":kind,"cost":cost,"text":text,"atk":atk,"hp":hp,"prod":prod,"slots":slots,"subtype":subtype,"defensive":defensive}
@@ -93,24 +94,164 @@ func identity(card):
 	if ids.is_empty(): ids=["Generico"]
 	return ids
 
-func mat(c, rough=0.8):
-	var m=StandardMaterial3D.new(); m.albedo_color=c; m.roughness=rough; return m
+func mat(c, rough=0.72):
+	var key=str(c)+":"+str(rough)
+	if mat_cache.has(key): return mat_cache[key]
+	var m=StandardMaterial3D.new(); m.albedo_color=c; m.roughness=rough
+	m.metallic=0.04; m.specular_mode=BaseMaterial3D.SPECULAR_SCHLICK_GGX
+	mat_cache[key]=m; return m
+
+func glow_mat(c, energy=1.6):
+	var m=StandardMaterial3D.new(); m.albedo_color=c; m.emission_enabled=true
+	m.emission=c; m.emission_energy_multiplier=energy; m.roughness=0.35; return m
+
+func glass_mat(c):
+	var m=StandardMaterial3D.new(); m.albedo_color=Color(c.r,c.g,c.b,0.38)
+	m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.roughness=0.12; m.metallic=0.15; return m
+
+func add_mesh(parent,mesh,pos,c,rot=Vector3.ZERO,scale_v=Vector3.ONE,material=null):
+	var n=MeshInstance3D.new(); n.mesh=mesh; n.position=pos; n.rotation=rot; n.scale=scale_v
+	n.material_override=material if material else mat(c); n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	parent.add_child(n); return n
 
 func box(parent,pos,size,c,rot=Vector3.ZERO):
-	var n=MeshInstance3D.new(); var mesh=BoxMesh.new(); mesh.size=size; n.mesh=mesh
-	n.position=pos; n.rotation=rot; n.material_override=mat(c); parent.add_child(n); return n
+	var mesh=BoxMesh.new(); mesh.size=size
+	mesh.subdivide_width=2; mesh.subdivide_height=2; mesh.subdivide_depth=2
+	return add_mesh(parent,mesh,pos,c,rot)
 
-func sphere(parent,pos,r,c,scale_v=Vector3.ONE):
-	var n=MeshInstance3D.new(); var mesh=SphereMesh.new(); mesh.radius=r; mesh.height=r*2; n.mesh=mesh
-	n.position=pos; n.scale=scale_v; n.material_override=mat(c); parent.add_child(n); return n
+func rbox(parent,pos,size,c,rot=Vector3.ZERO):
+	# bevel-like rounded box: core + edge cylinders + corner spheres (shared mats)
+	var n=Node3D.new(); n.position=pos; n.rotation=rot; parent.add_child(n)
+	var r=min(size.x,min(size.y,size.z))*0.32
+	box(n,Vector3.ZERO,size-Vector3(r,r,r)*0.7,c)
+	for sx in [-1,1]: for sy in [-1,1]: for sz in [-1,1]:
+		sphere(n,Vector3(sx*(size.x/2-r),sy*(size.y/2-r),sz*(size.z/2-r)),r,c)
+	return n
 
-func cyl(parent,pos,r,h,c):
-	var n=MeshInstance3D.new(); var mesh=CylinderMesh.new(); mesh.top_radius=r; mesh.bottom_radius=r; mesh.height=h; n.mesh=mesh
-	n.position=pos; n.material_override=mat(c); parent.add_child(n); return n
+func sphere(parent,pos,r,c,scale_v=Vector3.ONE,material=null):
+	var mesh=SphereMesh.new(); mesh.radius=r; mesh.height=r*2
+	mesh.radial_segments=40; mesh.rings=24
+	return add_mesh(parent,mesh,pos,c,Vector3.ZERO,scale_v,material)
 
-func cone(parent,pos,r,h,c):
-	var n=MeshInstance3D.new(); var mesh=CylinderMesh.new(); mesh.top_radius=0.02; mesh.bottom_radius=r; mesh.height=h; n.mesh=mesh
-	n.position=pos; n.material_override=mat(c); parent.add_child(n); return n
+func cyl(parent,pos,r,h,c,rot=Vector3.ZERO,r_top=-1.0):
+	var mesh=CylinderMesh.new(); mesh.top_radius=r if r_top<0 else r_top; mesh.bottom_radius=r; mesh.height=h
+	mesh.radial_segments=40; mesh.rings=4
+	return add_mesh(parent,mesh,pos,c,rot)
+
+func cone(parent,pos,r,h,c,rot=Vector3.ZERO):
+	return cyl(parent,pos,r,h,c,rot,0.015)
+
+func capsule(parent,pos,r,h,c,rot=Vector3.ZERO):
+	var mesh=CapsuleMesh.new(); mesh.radius=r; mesh.height=h; mesh.radial_segments=32; mesh.rings=12
+	return add_mesh(parent,mesh,pos,c,rot)
+
+func torus(parent,pos,inner,outer,c,rot=Vector3.ZERO):
+	var mesh=TorusMesh.new(); mesh.inner_radius=inner; mesh.outer_radius=outer
+	mesh.rings=40; mesh.ring_segments=18
+	return add_mesh(parent,mesh,pos,c,rot)
+
+func disc(parent,pos,r,h,c):
+	return cyl(parent,pos,r,h,c)
+
+func beam(parent,a,b,r,c):
+	var mid=(a+b)/2; var d=b-a; var n=cyl(parent,mid,r,d.length(),c)
+	n.quaternion=Quaternion(Vector3.UP,d.normalized())
+	return n
+
+func leaf(parent,pos,size,c,rot=Vector3.ZERO):
+	return sphere(parent,pos,size,c,Vector3(1.7,0.28,0.75),null).rotated(Vector3.UP,rot.y) if false else _leaf(parent,pos,size,c,rot)
+
+func _leaf(parent,pos,size,c,rot):
+	var n=sphere(parent,pos,size,c,Vector3(1.7,0.28,0.75)); n.rotation=rot; return n
+
+func rock(parent,pos,r,c=Color(0.52,0.5,0.47)):
+	var n=sphere(parent,pos,r,c,Vector3(1.15,0.82,0.95)); n.rotation=Vector3(rng.randf_range(-.2,.2),rng.randf()*3,rng.randf_range(-.2,.2))
+	sphere(parent,pos+Vector3(r*.45,r*.35,0),r*.55,c.lightened(0.08),Vector3(1,0.8,0.9))
+	return n
+
+func tree(parent,pos,s=1.0,leaf_c=Color(0.24,0.55,0.28)):
+	var n=Node3D.new(); n.position=pos; n.scale=Vector3.ONE*s; parent.add_child(n)
+	cyl(n,Vector3(0,0.55,0),0.13,1.15,Color(0.42,0.29,0.18),Vector3(0.06,0,0.08),0.085)
+	beam(n,Vector3(0,0.85,0),Vector3(0.42,1.35,0.1),0.055,Color(0.42,0.29,0.18))
+	beam(n,Vector3(0,0.95,0),Vector3(-0.4,1.45,-0.08),0.05,Color(0.42,0.29,0.18))
+	var blobs=[[0,1.75,0,0.72],[0.48,1.5,0.12,0.5],[-0.48,1.55,-0.1,0.52],[0.15,2.12,-0.15,0.5],[-0.2,1.35,0.38,0.42],[0.3,1.3,-0.38,0.44]]
+	for i in blobs.size():
+		var b=blobs[i]
+		sphere(n,Vector3(b[0],b[1],b[2]),b[3],leaf_c.lightened(0.05*(i%3)),Vector3(1.08,0.92,1.0))
+	for i in 7:
+		sphere(n,Vector3(rng.randf_range(-.65,.65),rng.randf_range(1.25,2.15),rng.randf_range(-.55,.55)),0.055,Color(0.92,0.45,0.35))
+	animated.append({"node":n,"base":pos,"speed":1.05,"phase":rng.randf()*6,"sway":0.035})
+	return n
+
+func flower(parent,pos,c):
+	var n=Node3D.new(); n.position=pos; parent.add_child(n)
+	cyl(n,Vector3(0,0.16,0),0.018,0.32,Color(0.28,0.55,0.28))
+	for i in 6:
+		var a=i*PI/3
+		_leaf(n,Vector3(cos(a)*0.09,0.36,sin(a)*0.09),0.075,c,Vector3(0,-a,0.25))
+	sphere(n,Vector3(0,0.39,0),0.055,Color(1,0.82,0.25))
+	animated.append({"node":n,"base":pos,"speed":2.1,"phase":rng.randf()*6,"sway":0.025})
+	return n
+
+func grass_patch(parent,center,spread,count,tall=0.42):
+	for i in count:
+		var p=center+Vector3(rng.randf_range(-spread.x,spread.x),0,rng.randf_range(-spread.z,spread.z))
+		var h=tall*rng.randf_range(0.7,1.35)
+		var blade=cone(parent,p+Vector3(0,h/2,0),0.045,h,Color(0.3,0.62,0.3).lightened(rng.randf_range(0,0.16)),Vector3(rng.randf_range(-.22,.22),0,rng.randf_range(-.22,.22)))
+		if i%4==0: animated.append({"node":blade,"base":blade.position,"speed":1.9,"phase":rng.randf()*6,"sway":0.03})
+
+func cloud(parent,pos,s=1.0):
+	var n=Node3D.new(); n.position=pos; n.scale=Vector3.ONE*s; parent.add_child(n)
+	var cm=mat(Color(1,0.99,0.97),1.0)
+	sphere(n,Vector3.ZERO,0.62,Color.WHITE,Vector3(1.55,0.58,0.9),cm)
+	sphere(n,Vector3(0.62,0.14,0.05),0.46,Color.WHITE,Vector3(1.25,0.62,0.85),cm)
+	sphere(n,Vector3(-0.62,0.08,-0.05),0.44,Color.WHITE,Vector3(1.2,0.55,0.8),cm)
+	sphere(n,Vector3(0.12,0.34,-0.12),0.42,Color.WHITE,Vector3(1.1,0.66,0.85),cm)
+	animated.append({"node":n,"base":pos,"speed":0.28,"phase":rng.randf()*6,"sway":0.55})
+	return n
+
+func butterfly(parent,pos,c):
+	var n=Node3D.new(); n.position=pos; parent.add_child(n)
+	capsule(n,Vector3.ZERO,0.035,0.22,Color(0.2,0.16,0.14),Vector3(PI/2,0,0))
+	_leaf(n,Vector3(0.14,0.05,0),0.13,c,Vector3(0,0,0.55))
+	_leaf(n,Vector3(-0.14,0.05,0),0.13,c,Vector3(0,0,-0.55))
+	animated.append({"node":n,"base":pos,"speed":1.5,"phase":rng.randf()*6,"sway":0.35})
+	return n
+
+func gear(parent,pos,r,c=Color(0.72,0.58,0.3)):
+	var n=Node3D.new(); n.position=pos; parent.add_child(n)
+	torus(n,Vector3.ZERO,r*0.62,r,c)
+	for i in 8:
+		var a=i*PI/4
+		var tooth=rbox(n,Vector3(cos(a)*r*1.02,sin(a)*r*1.02,0),Vector3(r*.42,r*.34,r*.3),c)
+		tooth.rotation.z=a
+	cyl(n,Vector3.ZERO,r*0.28,r*0.34,Color(0.4,0.38,0.36),Vector3(PI/2,0,0))
+	animated.append({"node":n,"base":pos,"speed":0.0,"phase":0,"sway":0.0,"spin":0.9})
+	return n
+
+func smoke(parent,pos):
+	for i in 5:
+		var p=pos+Vector3(i*0.13,i*0.34,0)
+		var s=sphere(parent,p,0.22+i*0.07,Color(0.94,0.94,0.96),Vector3(1.15,0.78,1),glass_mat(Color(0.94,0.94,0.96)))
+		animated.append({"node":s,"base":p,"speed":0.75+i*0.12,"phase":i*1.2,"sway":0.16})
+
+func window_glow(parent,pos,size=Vector2(0.3,0.42),rot_y=0.0):
+	var n=box(parent,pos,Vector3(size.x,size.y,0.06),Color(1,0.82,0.42))
+	n.material_override=glow_mat(Color(1,0.8,0.4),1.25); n.rotation.y=rot_y
+	box(parent,pos+Vector3(0,0,0.045),Vector3(size.x,0.045,0.03),Color(0.42,0.3,0.2)).rotation.y=rot_y
+	box(parent,pos+Vector3(0,0,0.045),Vector3(0.045,size.y,0.03),Color(0.42,0.3,0.2)).rotation.y=rot_y
+	return n
+
+func pitched_roof(parent,pos,w,d,h,c):
+	var n=Node3D.new(); n.position=pos; parent.add_child(n)
+	var left=rbox(n,Vector3(-w*0.26,h*0.42,0),Vector3(w*0.62,0.14,d),c); left.rotation.z=0.62
+	var right=rbox(n,Vector3(w*0.26,h*0.42,0),Vector3(w*0.62,0.14,d),c.darkened(0.07)); right.rotation.z=-0.62
+	cyl(n,Vector3(0,h*0.78,0),0.09,d,c.darkened(0.16),Vector3(PI/2,0,0))
+	for i in 7:
+		var z=-d/2+0.18+i*(d-0.36)/6
+		var t1=box(n,Vector3(-w*0.27,h*0.47,z),Vector3(w*0.58,0.045,0.09),c.lightened(0.09)); t1.rotation.z=0.62
+		var t2=box(n,Vector3(w*0.27,h*0.47,z),Vector3(w*0.58,0.045,0.09),c.lightened(0.04)); t2.rotation.z=-0.62
+	return n
 
 func label3d(parent,pos,text,size=64,c=Color.WHITE):
 	var l=Label3D.new(); l.text=text; l.font_size=size; l.modulate=c; l.outline_size=12; l.position=pos; l.billboard=BaseMaterial3D.BILLBOARD_ENABLED; parent.add_child(l); return l
@@ -127,142 +268,375 @@ func _ready():
 		get_tree().quit()
 
 func build_world():
-	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-50,-30,0); sun.shadow_enabled=true; add_child(sun)
-	var env=WorldEnvironment.new(); var e=Environment.new(); e.background_mode=Environment.BG_COLOR; e.background_color=Color(0.55,0.78,0.95); e.ambient_light_energy=0.35; env.environment=e; add_child(env)
-	cam=Camera3D.new(); cam.position=Vector3(0,15.5,17.5); cam.fov=58; add_child(cam); cam.look_at(Vector3(0,0,-0.8))
-	box(self,Vector3(0,-0.35,0),Vector3(34,0.4,19),Color(0.32,0.55,0.3))
-	# distant hills + river, no dead sides
-	for i in 9:
-		var hill=sphere(self,Vector3(-16+i*4,-0.4,-11),2.8,Color(0.28,0.52,0.34),Vector3(1.4,0.75,0.8))
-	box(self,Vector3(0,0.02,0),Vector3(34,0.12,1.5),Color(0.35,0.65,0.9))
+	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-52,-32,0)
+	sun.light_color=Color(1,0.93,0.82); sun.light_energy=1.02; sun.shadow_enabled=true
+	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance=60; add_child(sun)
+	var fill=DirectionalLight3D.new(); fill.rotation_degrees=Vector3(-35,55,0)
+	fill.light_color=Color(0.72,0.84,1); fill.light_energy=0.14; add_child(fill)
+	var env=WorldEnvironment.new(); var e=Environment.new()
+	var sky=Sky.new(); var sm=ProceduralSkyMaterial.new()
+	sm.sky_top_color=Color(0.18,0.46,0.88); sm.sky_horizon_color=Color(0.78,0.9,0.98)
+	sm.ground_bottom_color=Color(0.32,0.5,0.34); sm.ground_horizon_color=Color(0.72,0.86,0.9)
+	sm.sun_angle_max=18; sky.sky_material=sm
+	e.background_mode=Environment.BG_COLOR; e.background_color=Color(0.42,0.7,0.94); e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(0.78,0.86,0.98)
+	e.ambient_light_energy=0.34; e.tonemap_mode=Environment.TONE_MAPPER_LINEAR
+	e.adjustment_enabled=false; e.adjustment_saturation=1.22; e.adjustment_contrast=1.06
+	e.fog_enabled=false; e.fog_light_color=Color(0.78,0.88,0.96); e.fog_density=0.0018
+	e.glow_enabled=false; e.glow_intensity=0.35; e.glow_strength=0.8
+	env.environment=e; add_child(env)
+	cam=Camera3D.new(); cam.position=Vector3(0,15.2,18.2); cam.fov=56; add_child(cam); cam.look_at(Vector3(0,0,-0.9))
+	# broad sculpted ground with rounded rim
+	rbox(self,Vector3(0,-0.42,0),Vector3(35,0.65,19.5),Color(0.34,0.56,0.32))
+	for i in 46:
+		var x=-17+i*0.76
+		sphere(self,Vector3(x,-0.18,9.55),0.42,Color(0.38,0.62,0.34),Vector3(1.25,0.55,0.8))
+		sphere(self,Vector3(x,-0.18,-9.55),0.42,Color(0.32,0.55,0.32),Vector3(1.25,0.55,0.8))
+	# layered smooth hills, background trees, clouds
+	for i in 11:
+		var x=-18+i*3.7; var h=1.5+sin(i*1.7)*0.55
+		sphere(self,Vector3(x,-0.55,-12.2),3.0,Color(0.3,0.55,0.36).lightened(0.035*(i%3)),Vector3(1.45,h/2.2,0.85))
+		sphere(self,Vector3(x+1.1,-0.2,-11.2),1.7,Color(0.36,0.62,0.38),Vector3(1.3,0.72,0.8))
+		if i%2==0: tree(self,Vector3(x+0.6,0.55,-10.9),0.95)
+	for i in 6: cloud(self,Vector3(-15+i*6,7.4+(i%2)*1.1,-13),1.25)
+	# winding river: overlapping smooth discs + banks + sparkles
+	for i in 34:
+		var x=-16.5+i; var z=sin(i*0.42)*0.42
+		disc(self,Vector3(x,0.0,z),0.82,0.1,Color(0.3,0.62,0.86))
+		disc(self,Vector3(x,0.06,z),0.66,0.08,Color(0.45,0.76,0.94))
+		if i%3==0:
+			var sp=sphere(self,Vector3(x,0.16,z+0.25),0.09,Color.WHITE,Vector3(1.8,0.25,0.6),glow_mat(Color(0.85,0.97,1),0.8))
+			animated.append({"node":sp,"base":sp.position,"speed":2.4,"phase":i,"sway":0.18})
+		rock(self,Vector3(x,0.08,z+0.86),0.17,Color(0.62,0.6,0.55))
+		rock(self,Vector3(x+0.4,0.08,z-0.86),0.15,Color(0.58,0.57,0.52))
 	for side in 2:
 		for lane in 3:
 			var z = 4.1 if side==0 else -4.1
-			var g=box(self,Vector3(-8.6+lane*8.6,0,z),Vector3(8.0,0.25,6.4),Color(0.42,0.72,0.36))
-			g.set_meta("lane_ground",true)
-			for i in 22:
-				var tuft=cone(self,lane_pos(side,lane)+Vector3(rng.randf_range(-3.7,3.7),0.35,rng.randf_range(-2.8,2.8)),0.16,0.55,Color(0.3,0.68,0.32))
-				animated.append({"node":tuft,"base":tuft.position,"speed":1.7,"phase":i*0.6,"sway":0.05})
+			var center=Vector3(-8.6+lane*8.6,0,z)
+			rbox(self,center+Vector3(0,-0.02,0),Vector3(8.05,0.34,6.45),Color(0.42,0.68,0.36))
+			grass_patch(self,center+Vector3(0,0.16,0),Vector3(3.75,0,2.9),54,0.38)
+			for i in 9:
+				flower(self,center+Vector3(rng.randf_range(-3.6,3.6),0.16,rng.randf_range(-2.8,2.8)),[Color(1,0.55,0.65),Color(1,0.86,0.35),Color(0.95,0.95,1)][i%3])
+			butterfly(self,center+Vector3(rng.randf_range(-2.5,2.5),1.25,rng.randf_range(-2,2)),Color(0.95,0.62,0.85))
 
 func build_deck():
-	deck_node=Node3D.new(); deck_node.position=Vector3(14.2,0.15,6.0); deck_node.rotation.y=0.35; add_child(deck_node)
-	for i in 14:
-		var c=box(deck_node,Vector3(0,0.06+i*0.055,0),Vector3(1.55,0.05,2.2),Color(0.92,0.88,0.8))
-	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(1.55,2.2); top.mesh=pm
-	top.position=Vector3(0,0.86,0); top.rotation_degrees=Vector3(0,0,0)
-	var tm=StandardMaterial3D.new(); tm.albedo_texture=load("res://assets/retro.jpg"); top.material_override=tm
+	deck_node=Node3D.new(); deck_node.position=Vector3(14.1,0.12,6.1); deck_node.rotation.y=0.38; add_child(deck_node)
+	rbox(deck_node,Vector3(0,0.05,0),Vector3(1.75,0.12,2.45),Color(0.36,0.24,0.16))
+	for i in 18:
+		var c=rbox(deck_node,Vector3(sin(i*1.7)*0.018,0.14+i*0.052,cos(i*1.3)*0.018),Vector3(1.55,0.045,2.2),Color(0.94,0.9,0.82))
+		c.rotation.y=sin(i)*0.018
+	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(1.55,2.2); pm.subdivide_width=8; pm.subdivide_depth=8; top.mesh=pm
+	top.position=Vector3(0,1.1,0)
+	var tm=StandardMaterial3D.new(); tm.albedo_texture=load("res://assets/retro.jpg"); tm.roughness=0.55; top.material_override=tm
 	deck_node.add_child(top)
-	label3d(deck_node,Vector3(0,1.5,0),"MAZZO",44)
-	animated.append({"node":deck_node,"base":deck_node.position,"speed":1.1,"phase":0,"sway":0.05})
+	# loose cards fanned beside deck
+	for i in 3:
+		var loose=rbox(deck_node,Vector3(-1.15+i*0.18,0.08+i*0.035,0.65-i*0.2),Vector3(1.35,0.04,1.95),Color(0.95,0.91,0.83))
+		loose.rotation.y=-0.35+i*0.22
+	label3d(deck_node,Vector3(0,1.72,0),"MAZZO",44)
+	animated.append({"node":deck_node,"base":deck_node.position,"speed":1.05,"phase":0,"sway":0.045})
 
 func lane_pos(side,lane): return Vector3(-8.6+lane*8.6, 0.15, 4.1 if side==0 else -4.1)
 
 func decorate_terrain(node, card):
-	# lane transformation, animated coherent decoration
 	var name=card.name
-	var ground_c=Color(0.45,0.8,0.35)
-	if name.contains("Caverna") or name.contains("Purghe"): ground_c=Color(0.45,0.42,0.4)
-	elif name.contains("Luria") or name.contains("Rovine"): ground_c=Color(0.95,0.85,0.55)
-	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB"): ground_c=Color(0.55,0.58,0.62)
-	elif name.contains("Campo") or name.contains("Campi"): ground_c=Color(0.75,0.65,0.3)
-	elif name.contains("Mercato"): ground_c=Color(0.85,0.7,0.45)
-	box(node,Vector3(0,0.02,0),Vector3(8.0,0.28,6.4),ground_c)
-	# path + fence posts, elaborate lane dressing
-	box(node,Vector3(0,0.18,0),Vector3(1.1,0.08,6.2),Color(0.82,0.72,0.52))
+	var ground_c=Color(0.44,0.72,0.36)
+	if name.contains("Caverna") or name.contains("Purghe"): ground_c=Color(0.5,0.47,0.43)
+	elif name.contains("Luria") or name.contains("Rovine") or name.contains("Monti"): ground_c=Color(0.82,0.76,0.55)
+	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB"): ground_c=Color(0.58,0.6,0.63)
+	elif name.contains("Campo") or name.contains("Campi"): ground_c=Color(0.68,0.58,0.32)
+	elif name.contains("Mercato"): ground_c=Color(0.8,0.68,0.46)
+	elif name.contains("Serra") or name.contains("Giardini"): ground_c=Color(0.4,0.74,0.42)
+	rbox(node,Vector3(0,0.03,0),Vector3(8.05,0.36,6.45),ground_c)
+	# stepping-stone path + wooden fences with rails
 	for i in 9:
-		cyl(node,Vector3(-3.7+i*0.92,0.45,2.95),0.06,0.65,Color(0.5,0.35,0.2))
-		cyl(node,Vector3(-3.7+i*0.92,0.45,-2.95),0.06,0.65,Color(0.5,0.35,0.2))
-	if name.contains("Praterie") or name.contains("Promontorio") or name.contains("Foresta") or name.contains("Giardini"):
-		for i in 5:
-			var x=-2.2+i*1.1; var tree=Node3D.new(); tree.position=Vector3(x,0,-1.9+(i%2)*0.5); node.add_child(tree)
-			cyl(tree,Vector3(0,0.55,0),0.12,1.1,Color(0.45,0.3,0.18))
-			sphere(tree,Vector3(0,1.45,0),0.65,Color(0.25,0.65,0.3))
-			animated.append({"node":tree,"base":tree.position,"speed":1.2+i*0.2,"phase":i,"sway":0.06})
-		for i in 26:
-			var f=sphere(node,Vector3(rng.randf_range(-2.5,2.5),0.28,rng.randf_range(-2.2,2.2)),0.09,[Color(1,0.5,0.6),Color(1,0.9,0.3),Color.WHITE][i%3])
-			animated.append({"node":f,"base":f.position,"speed":2.0,"phase":i*0.7,"sway":0.05})
-		for i in 3:
-			var cl=Node3D.new(); cl.position=Vector3(-2+i*2,3.2,-1.5); node.add_child(cl)
-			sphere(cl,Vector3.ZERO,0.55,Color.WHITE,Vector3(1.6,0.55,0.8)); sphere(cl,Vector3(0.6,0.1,0),0.4,Color.WHITE)
-			animated.append({"node":cl,"base":cl.position,"speed":0.35,"phase":i*2.0,"sway":0.5})
-	elif name.contains("Campo") or name.contains("Campi"):
-		for i in 7:
-			box(node,Vector3(-2.4+i*0.8,0.22,0),Vector3(0.45,0.18,4.6),Color(0.55,0.4,0.22) if i%2==0 else Color(0.85,0.75,0.35))
-			var w=cone(node,Vector3(-2.4+i*0.8,0.75,-1.5),0.22,0.9,Color(0.95,0.8,0.3))
-			animated.append({"node":w,"base":w.position,"speed":1.6,"phase":i,"sway":0.08})
-	elif name.contains("Caverna") or name.contains("Purghe") or name.contains("Rovine"):
+		var z=-2.75+i*0.68
+		disc(node,Vector3(sin(i*1.4)*0.16,0.24,z),0.34,0.09,Color(0.78,0.72,0.6))
+		disc(node,Vector3(sin(i*1.4)*0.16,0.3,z),0.27,0.05,Color(0.86,0.8,0.68))
+	for edge in [-3.05,3.05]:
+		for i in 9:
+			var x=-3.7+i*0.92
+			cyl(node,Vector3(x,0.52,edge),0.065,0.72,Color(0.48,0.34,0.2),Vector3(0,0,sin(i)*0.05),0.05)
+			sphere(node,Vector3(x,0.9,edge),0.085,Color(0.56,0.4,0.24))
+		beam(node,Vector3(-3.75,0.68,edge),Vector3(3.75,0.68,edge),0.04,Color(0.55,0.4,0.25))
+		beam(node,Vector3(-3.75,0.42,edge),Vector3(3.75,0.42,edge),0.035,Color(0.5,0.36,0.22))
+	if name.contains("Praterie") or name.contains("Promontorio") or name.contains("Foresta") or name.contains("Giardini") or name.contains("Serra"):
 		for i in 6:
-			var r=sphere(node,Vector3(-2.3+i*0.95,0.55,-1.8),0.75,Color(0.5,0.48,0.45),Vector3(1,1.25,0.8))
-			r.rotation.z=rng.randf_range(-0.3,0.3)
-		sphere(node,Vector3(0,0.75,-1.6),0.85,Color(0.12,0.1,0.1),Vector3(1.1,1.0,0.45))
-	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB") or name.contains("Luria"):
-		for i in 5:
-			var h=1.0+ (i%3)*0.55
-			box(node,Vector3(-2.2+i*1.1,h/2,-1.9),Vector3(0.85,h,0.85),Color(0.85,0.8,0.7) if name.contains("Luria") else Color(0.6,0.62,0.68))
-			cone(node,Vector3(-2.2+i*1.1,h+0.3,-1.9),0.65,0.6,Color(0.8,0.35,0.25) if name.contains("Luria") else Color(0.35,0.35,0.4))
-		var lamp=sphere(node,Vector3(2.2,1.8,1.8),0.28,Color(1,0.9,0.4))
-		animated.append({"node":lamp,"base":lamp.position,"speed":2.2,"phase":0,"sway":0.12})
-	else:
+			tree(node,Vector3(-3.0+i*1.18,0.18,-2.15+(i%2)*0.42),0.92+(i%3)*0.13,Color(0.23,0.54,0.29).lightened(0.04*(i%3)))
+		tree(node,Vector3(3.15,0.18,2.25),0.78,Color(0.3,0.62,0.32))
+		grass_patch(node,Vector3(0,0.2,0.7),Vector3(3.7,0,2.25),90,0.48)
+		for i in 34:
+			flower(node,Vector3(rng.randf_range(-3.7,3.7),0.2,rng.randf_range(-2.7,2.7)),[Color(1,0.52,0.64),Color(1,0.86,0.32),Color(0.96,0.96,1),Color(0.72,0.58,0.98)][i%4])
+		for i in 3: cloud(node,Vector3(-2.4+i*2.4,3.65,-1.7),0.82)
+		for i in 3: butterfly(node,Vector3(-2.2+i*2.1,1.35,0.9-i*0.5),[Color(0.96,0.62,0.85),Color(0.55,0.78,1),Color(1,0.82,0.35)][i])
+		# little pond with reeds
+		disc(node,Vector3(-2.85,0.24,2.15),0.72,0.08,Color(0.42,0.74,0.9))
+		for i in 9:
+			var a=i*0.7
+			cone(node,Vector3(-2.85+cos(a)*0.72,0.55,2.15+sin(a)*0.72),0.035,0.7,Color(0.35,0.62,0.34),Vector3(sin(a)*0.18,0,cos(a)*0.18))
+	elif name.contains("Campo") or name.contains("Campi"):
 		for i in 8:
-			var s=sphere(node,Vector3(rng.randf_range(-2.4,2.4),0.4,rng.randf_range(-2,2)),0.28,EL_COLORS[identity(card)[0]])
-			animated.append({"node":s,"base":s.position,"speed":1.5,"phase":i,"sway":0.1})
+			var x=-3.15+i*0.9
+			rbox(node,Vector3(x,0.26,0),Vector3(0.58,0.22,5.1),Color(0.52,0.39,0.24) if i%2==0 else Color(0.76,0.64,0.34))
+			for j in 7:
+				var z=-2.2+j*0.72
+				var stalk=cyl(node,Vector3(x,0.72,z),0.025,0.85,Color(0.82,0.68,0.3),Vector3(sin(j+i)*0.12,0,cos(j)*0.12))
+				sphere(node,Vector3(x,1.22,z),0.13,Color(0.96,0.8,0.34),Vector3(0.75,1.55,0.75))
+				if j%3==0: animated.append({"node":stalk,"base":stalk.position,"speed":1.7,"phase":i+j,"sway":0.04})
+		# scarecrow
+		var sc=Node3D.new(); sc.position=Vector3(2.85,0.2,-2.0); node.add_child(sc)
+		cyl(sc,Vector3(0,0.85,0),0.06,1.7,Color(0.48,0.34,0.2))
+		beam(sc,Vector3(-0.62,1.28,0),Vector3(0.62,1.42,0),0.045,Color(0.48,0.34,0.2))
+		rbox(sc,Vector3(0,1.05,0),Vector3(0.58,0.78,0.34),Color(0.72,0.42,0.3))
+		sphere(sc,Vector3(0,1.78,0),0.3,Color(0.92,0.76,0.5))
+		disc(sc,Vector3(0,2.02,0),0.48,0.07,Color(0.9,0.74,0.34)); cone(sc,Vector3(0,2.24,0),0.34,0.38,Color(0.9,0.74,0.34))
+	elif name.contains("Caverna") or name.contains("Purghe") or name.contains("Rovine"):
+		for i in 9:
+			rock(node,Vector3(-3.3+i*0.82,0.62,-2.25),0.78,Color(0.52,0.5,0.47).lightened(0.03*(i%3)))
+			rock(node,Vector3(-3.0+i*0.78,1.28,-2.45),0.58,Color(0.46,0.44,0.42))
+		sphere(node,Vector3(0,0.92,-2.05),0.95,Color(0.1,0.09,0.1),Vector3(1.18,1.05,0.42))
+		torus(node,Vector3(0,0.95,-1.72),0.72,0.92,Color(0.6,0.57,0.52))
+		for i in 12:
+			var cr=cone(node,Vector3(rng.randf_range(-3.4,3.4),0.48,rng.randf_range(-1.2,2.4)),0.14,rng.randf_range(0.55,1.05),Color(0.62,0.82,0.98))
+			cr.material_override=glow_mat(Color(0.55,0.82,1),0.75); cr.rotation.z=rng.randf_range(-0.28,0.28)
+		grass_patch(node,Vector3(0,0.2,1.8),Vector3(3.6,0,0.9),36,0.34)
+	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB") or name.contains("Luria") or name.contains("Monti"):
+		var luce=name.contains("Luria") or name.contains("Monti")
+		for i in 5:
+			var x=-3.0+i*1.5; var h=1.25+(i%3)*0.62
+			var b=Node3D.new(); b.position=Vector3(x,0.18,-2.15); node.add_child(b)
+			rbox(b,Vector3(0,h/2,0),Vector3(1.08,h,1.0),Color(0.88,0.82,0.7) if luce else Color(0.62,0.65,0.7))
+			if luce:
+				sphere(b,Vector3(0,h+0.22,0),0.62,Color(0.92,0.68,0.34),Vector3(1,0.72,1))
+				cyl(b,Vector3(0,h+0.72,0),0.05,0.5,Color(0.75,0.55,0.25)); sphere(b,Vector3(0,h+1.02,0),0.11,Color(1,0.86,0.4),Vector3.ONE,glow_mat(Color(1,0.84,0.38),1.5))
+			else:
+				pitched_roof(b,Vector3(0,h,0),1.28,1.18,0.62,Color(0.38,0.4,0.46))
+				cyl(b,Vector3(0.34,h+0.72,-0.2),0.16,0.85,Color(0.48,0.48,0.52))
+				smoke(b,Vector3(0.34,h+1.25,-0.2))
+			for wy in [0.45,0.95]:
+				if wy<h: window_glow(b,Vector3(-0.26,wy,0.53),Vector2(0.24,0.34)); window_glow(b,Vector3(0.26,wy,0.53),Vector2(0.24,0.34))
+			rbox(b,Vector3(0,0.36,0.53),Vector3(0.36,0.72,0.07),Color(0.42,0.3,0.2))
+		# street lamps / pipes / gears
+		for i in 3:
+			var x=-2.7+i*2.7
+			cyl(node,Vector3(x,0.85,2.45),0.055,1.45,Color(0.35,0.36,0.4))
+			sphere(node,Vector3(x,1.72,2.45),0.2,Color(1,0.88,0.45),Vector3.ONE,glow_mat(Color(1,0.86,0.42),1.7))
+			cone(node,Vector3(x,1.98,2.45),0.3,0.3,Color(0.4,0.42,0.48))
+		if not luce:
+			gear(node,Vector3(3.25,0.85,1.55),0.52)
+			gear(node,Vector3(2.45,0.62,1.72),0.36,Color(0.62,0.64,0.68))
+			beam(node,Vector3(-3.5,0.42,1.9),Vector3(3.5,0.42,1.9),0.11,Color(0.5,0.54,0.6))
+	else:
+		grass_patch(node,Vector3(0,0.2,0),Vector3(3.7,0,2.8),70,0.44)
+		for i in 10:
+			var s=sphere(node,Vector3(rng.randf_range(-3.2,3.2),0.55,rng.randf_range(-2.4,2.4)),0.2,EL_COLORS[identity(card)[0]],Vector3.ONE,glow_mat(EL_COLORS[identity(card)[0]],0.65))
+			animated.append({"node":s,"base":s.position,"speed":1.6,"phase":i,"sway":0.14})
+		for i in 4: tree(node,Vector3(-2.7+i*1.8,0.18,-2.2),0.82)
+
+
+func eyes(parent,y,z,spread=0.16,r=0.055):
+	for sx in [-1,1]:
+		sphere(parent,Vector3(sx*spread,y,z),r,Color(0.12,0.1,0.1))
+		sphere(parent,Vector3(sx*spread+r*0.35,y+r*0.4,z+r*0.75),r*0.32,Color.WHITE)
 
 func build_creature_node(card):
 	var n=Node3D.new(); var ids=identity(card); var main_c=EL_COLORS[ids[0]]
+	# soft contact shadow disc
+	disc(n,Vector3(0,0.035,0),0.72,0.035,Color(0.18,0.3,0.18))
 	if card.name.contains("Maiale"):
-		sphere(n,Vector3(0,0.65,0),0.62,Color(0.95,0.6,0.68),Vector3(1.25,0.85,0.9))
-		sphere(n,Vector3(0.75,0.75,0),0.42,Color(0.95,0.6,0.68))
-		cyl(n,Vector3(1.12,0.72,0),0.2,0.22,Color(0.95,0.55,0.62)).rotation.z=PI/2
-		cone(n,Vector3(0.55,1.18,0.25),0.16,0.35,Color(0.95,0.55,0.62)); cone(n,Vector3(0.55,1.18,-0.25),0.16,0.35,Color(0.95,0.55,0.62))
-		for dx in [-0.45,0.45]: for dz in [-0.3,0.3]: cyl(n,Vector3(dx,0.22,dz),0.11,0.45,Color(0.95,0.6,0.68))
+		var pink=Color(0.96,0.62,0.69); var pink_d=Color(0.9,0.5,0.6)
+		sphere(n,Vector3(0,0.68,0),0.63,pink,Vector3(1.28,0.88,0.92))
+		sphere(n,Vector3(0.28,0.58,0.28),0.34,pink.lightened(0.1),Vector3(1.2,0.72,0.8))
+		sphere(n,Vector3(0.78,0.78,0),0.43,pink)
+		var snout=cyl(n,Vector3(1.16,0.72,0),0.21,0.24,pink_d,Vector3(0,0,PI/2))
+		sphere(n,Vector3(1.3,0.76,0.09),0.045,Color(0.55,0.28,0.34)); sphere(n,Vector3(1.3,0.76,-0.09),0.045,Color(0.55,0.28,0.34))
+		for sz in [-1,1]:
+			var ear=cone(n,Vector3(0.58,1.22,sz*0.26),0.17,0.38,pink_d,Vector3(sz*0.35,0,-0.25))
+			animated.append({"node":ear,"base":ear.position,"speed":2.6,"phase":sz,"sway":0.025})
+			sphere(n,Vector3(0.96,0.94,sz*0.24),0.065,Color(0.14,0.1,0.1))
+			sphere(n,Vector3(0.99,0.97,sz*0.27),0.022,Color.WHITE)
+			sphere(n,Vector3(0.88,0.62,sz*0.36),0.11,Color(0.98,0.55,0.62),Vector3(0.7,0.55,0.35))
+		for dx in [-0.48,0.42]: for dz in [-0.32,0.32]:
+			capsule(n,Vector3(dx,0.28,dz),0.12,0.52,pink)
+			disc(n,Vector3(dx+0.05,0.07,dz),0.14,0.09,pink_d)
+		var tail=torus(n,Vector3(-0.84,0.82,0),0.1,0.19,pink_d,Vector3(0,PI/2,0.4))
+		animated.append({"node":tail,"base":tail.position,"speed":3.4,"phase":0,"sway":0.045})
+		# little flower on head
+		flower(n,Vector3(0.48,1.28,0.12),Color(1,0.72,0.82))
 	elif card.subtype.contains("Robot") or card.subtype.contains("Ingegnere"):
-		box(n,Vector3(0,0.85,0),Vector3(0.85,1.0,0.65),Color(0.65,0.7,0.78))
-		box(n,Vector3(0,1.65,0),Vector3(0.65,0.55,0.6),Color(0.75,0.8,0.88))
-		sphere(n,Vector3(0.18,1.7,0.32),0.09,Color(0.2,0.9,1)); sphere(n,Vector3(-0.18,1.7,0.32),0.09,Color(0.2,0.9,1))
-		cyl(n,Vector3(0,2.15,0),0.04,0.45,Color(0.4,0.4,0.45)); sphere(n,Vector3(0,2.42,0),0.12,Color(1,0.4,0.3))
-		box(n,Vector3(0.62,0.9,0),Vector3(0.25,0.85,0.25),Color(0.55,0.6,0.68)); box(n,Vector3(-0.62,0.9,0),Vector3(0.25,0.85,0.25),Color(0.55,0.6,0.68))
-	elif card.subtype.contains("Vegetale") or card.name.contains("verdura") or card.name.contains("Arbusto"):
-		cyl(n,Vector3(0,0.65,0),0.16,1.3,Color(0.35,0.65,0.3))
-		sphere(n,Vector3(0,1.55,0),0.55,Color(0.4,0.8,0.35))
-		for i in 6:
-			var a=i*PI/3; sphere(n,Vector3(cos(a)*0.55,1.85,sin(a)*0.55),0.2,Color(1,0.65,0.75))
-		sphere(n,Vector3(0.18,1.6,0.48),0.08,Color.BLACK); sphere(n,Vector3(-0.18,1.6,0.48),0.08,Color.BLACK)
+		var metal=Color(0.66,0.72,0.8); var metal_d=Color(0.45,0.5,0.58); var accent=Color(0.25,0.85,0.95)
+		rbox(n,Vector3(0,0.92,0),Vector3(0.88,1.02,0.68),metal)
+		rbox(n,Vector3(0,1.02,0.36),Vector3(0.58,0.62,0.07),metal_d)
+		sphere(n,Vector3(0,1.08,0.43),0.16,accent,Vector3.ONE,glow_mat(accent,1.8))
+		for i in 3: box(n,Vector3(-0.18+i*0.18,0.72,0.43),Vector3(0.09,0.2,0.04),accent)
+		rbox(n,Vector3(0,1.78,0),Vector3(0.7,0.58,0.62),metal.lightened(0.1))
+		rbox(n,Vector3(0,1.8,0.33),Vector3(0.52,0.34,0.05),Color(0.14,0.2,0.28))
+		for sx in [-1,1]:
+			sphere(n,Vector3(sx*0.16,1.84,0.38),0.075,accent,Vector3.ONE,glow_mat(accent,2.0))
+			cyl(n,Vector3(sx*0.42,1.78,0),0.13,0.16,metal_d,Vector3(0,0,PI/2))
+			# arms with shoulder/elbow/hand
+			sphere(n,Vector3(sx*0.56,1.28,0),0.19,metal_d)
+			capsule(n,Vector3(sx*0.66,0.98,0),0.13,0.62,metal,Vector3(0,0,sx*0.16))
+			sphere(n,Vector3(sx*0.72,0.66,0),0.15,metal_d)
+			for f in 3: capsule(n,Vector3(sx*0.72+(f-1)*0.09,0.48,0.03),0.035,0.24,metal_d,Vector3(0.25,0,(f-1)*0.3))
+			# legs/feet
+			capsule(n,Vector3(sx*0.26,0.34,0),0.15,0.58,metal_d)
+			rbox(n,Vector3(sx*0.27,0.09,0.1),Vector3(0.34,0.16,0.52),metal_d)
+		cyl(n,Vector3(0,2.28,0),0.035,0.5,metal_d)
+		var beacon=sphere(n,Vector3(0,2.58,0),0.12,Color(1,0.42,0.32),Vector3.ONE,glow_mat(Color(1,0.4,0.3),2.0))
+		animated.append({"node":beacon,"base":beacon.position,"speed":3.2,"phase":0,"sway":0.035})
+		gear(n,Vector3(0,0.92,-0.42),0.3,Color(0.78,0.62,0.32))
+		if card.subtype.contains("Ingegnere"):
+			disc(n,Vector3(0,2.08,0),0.46,0.07,Color(0.95,0.72,0.25)); sphere(n,Vector3(0,2.14,0),0.34,Color(0.95,0.72,0.25),Vector3(1,0.55,1))
+			beam(n,Vector3(0.72,0.62,0.1),Vector3(1.05,0.95,0.25),0.045,Color(0.6,0.62,0.66))
+			torus(n,Vector3(1.1,1.02,0.28),0.09,0.16,Color(0.6,0.62,0.66))
+	elif card.subtype.contains("Vegetale") or card.name.contains("verdura") or card.name.contains("Arbusto") or card.name.contains("Florucertola") or card.name.contains("Negania") or card.name.contains("Bombospino"):
+		var green=Color(0.36,0.68,0.32); var green_d=Color(0.25,0.52,0.27)
+		capsule(n,Vector3(0,0.72,0),0.2,1.25,green_d)
+		sphere(n,Vector3(0,1.42,0),0.58,green,Vector3(1.05,0.95,1))
+		for i in 11:
+			var a=i*TAU/11
+			_leaf(n,Vector3(cos(a)*0.58,1.72+sin(i*2.1)*0.14,sin(a)*0.58),0.24,green.lightened(0.06*(i%3)),Vector3(0.35,-a,0.5))
+		for i in 8:
+			var a=i*TAU/8
+			_leaf(n,Vector3(cos(a)*0.34,2.02,sin(a)*0.34),0.19,Color(1,0.62,0.74),Vector3(0.2,-a,0.65))
+		sphere(n,Vector3(0,2.08,0),0.17,Color(1,0.84,0.32))
+		eyes(n,1.5,0.54,0.18,0.065)
+		sphere(n,Vector3(0.34,1.32,0.48),0.1,Color(0.98,0.62,0.62),Vector3(0.8,0.55,0.35))
+		sphere(n,Vector3(-0.34,1.32,0.48),0.1,Color(0.98,0.62,0.62),Vector3(0.8,0.55,0.35))
+		for sx in [-1,1]:
+			beam(n,Vector3(sx*0.18,0.95,0),Vector3(sx*0.72,1.22,0.12),0.07,green_d)
+			for f in 3: _leaf(n,Vector3(sx*0.8,1.28,0.12+(f-1)*0.13),0.13,green,Vector3(0,sx*0.6,(f-1)*0.35))
+			beam(n,Vector3(sx*0.12,0.28,0),Vector3(sx*0.34,0.04,0.16),0.075,green_d)
+			_leaf(n,Vector3(sx*0.42,0.08,0.24),0.17,green,Vector3(0,sx*0.4,0))
+		if card.name.contains("Bombospino"):
+			for i in 16:
+				var a=i*TAU/16
+				cone(n,Vector3(cos(a)*0.62,1.35+sin(i*1.7)*0.35,sin(a)*0.62),0.07,0.42,Color(0.72,0.58,0.34),Vector3(sin(a)*1.1,0,-cos(a)*1.1))
+		if card.name.contains("Florucertola") or card.name.contains("Negania"):
+			beam(n,Vector3(-0.2,0.45,-0.2),Vector3(-1.0,0.22,-0.55),0.11,green_d)
+			cone(n,Vector3(-1.18,0.2,-0.62),0.14,0.5,green,Vector3(1.2,0,1.1))
+	elif card.subtype.contains("Spirito"):
+		var ghost=glass_mat(Color(0.78,0.92,1))
+		sphere(n,Vector3(0,1.25,0),0.55,Color.WHITE,Vector3(1,1.18,1),ghost)
+		for i in 7:
+			var a=i*TAU/7
+			cone(n,Vector3(cos(a)*0.42,0.48,sin(a)*0.42),0.16,0.72,Color.WHITE,Vector3(PI+sin(a)*0.25,0,cos(a)*0.25)).material_override=ghost
+		eyes(n,1.38,0.5,0.17,0.07)
+		sphere(n,Vector3(0,1.12,0.52),0.07,Color(0.25,0.35,0.55),Vector3(0.8,1.25,0.4))
+		for sx in [-1,1]: capsule(n,Vector3(sx*0.62,1.05,0.08),0.11,0.62,Color.WHITE,Vector3(0,0,sx*0.75)).material_override=ghost
 	else:
-		# humanoid / beast soft 3d
-		var cap=MeshInstance3D.new(); var cm=CapsuleMesh.new(); cm.radius=0.42; cm.height=1.35; cap.mesh=cm; cap.position=Vector3(0,0.95,0); cap.material_override=mat(main_c.lightened(0.25)); n.add_child(cap)
-		sphere(n,Vector3(0,1.85,0),0.38,Color(0.96,0.8,0.65))
-		cone(n,Vector3(0,2.35,0),0.45,0.65,main_c)
-		sphere(n,Vector3(0.14,1.9,0.34),0.06,Color.BLACK); sphere(n,Vector3(-0.14,1.9,0.34),0.06,Color.BLACK)
-	label3d(n,Vector3(0,2.75,0),card.name,42)
-	var stat=label3d(n,Vector3(0,0.18,0.85),"%d / %d"%[card.atk,card.hp],64,Color(1,0.95,0.6))
+		# detailed humanoid / beast
+		var cloth=main_c.lightened(0.18); var skin=Color(0.96,0.8,0.65)
+		capsule(n,Vector3(0,0.98,0),0.43,1.32,cloth)
+		torus(n,Vector3(0,0.78,0),0.34,0.46,Color(0.48,0.34,0.2),Vector3(PI/2,0,0))
+		sphere(n,Vector3(0,1.88,0),0.39,skin)
+		sphere(n,Vector3(0,2.08,-0.08),0.4,Color(0.42,0.3,0.2),Vector3(1,0.72,1))
+		eyes(n,1.94,0.36,0.14,0.055)
+		sphere(n,Vector3(0,1.82,0.4),0.055,skin.darkened(0.12))
+		sphere(n,Vector3(0.24,1.76,0.32),0.085,Color(0.97,0.66,0.6),Vector3(0.8,0.55,0.35))
+		sphere(n,Vector3(-0.24,1.76,0.32),0.085,Color(0.97,0.66,0.6),Vector3(0.8,0.55,0.35))
+		disc(n,Vector3(0,2.28,0),0.56,0.07,main_c)
+		cone(n,Vector3(0,2.58,0),0.42,0.62,main_c)
+		sphere(n,Vector3(0.34,2.42,0.18),0.09,Color(1,0.84,0.35))
+		for sx in [-1,1]:
+			capsule(n,Vector3(sx*0.56,1.02,0.05),0.14,0.78,cloth,Vector3(0.12,0,sx*0.28))
+			sphere(n,Vector3(sx*0.72,0.62,0.12),0.15,skin)
+			capsule(n,Vector3(sx*0.24,0.34,0),0.16,0.62,Color(0.42,0.36,0.3))
+			rbox(n,Vector3(sx*0.26,0.09,0.14),Vector3(0.32,0.17,0.54),Color(0.36,0.25,0.18))
+		# tool / staff with glowing orb
+		beam(n,Vector3(0.78,0.35,0.18),Vector3(0.92,1.95,0.18),0.045,Color(0.48,0.34,0.2))
+		sphere(n,Vector3(0.94,2.08,0.18),0.16,main_c,Vector3.ONE,glow_mat(main_c,1.4))
+		# backpack / satchel
+		rbox(n,Vector3(0,1.05,-0.48),Vector3(0.58,0.72,0.28),Color(0.58,0.42,0.28))
+		_leaf(n,Vector3(0.12,1.52,-0.52),0.18,Color(0.4,0.72,0.36),Vector3(0,0,0.5))
+	label3d(n,Vector3(0,3.05,0),card.name,42)
+	var stat=label3d(n,Vector3(0,0.2,0.92),"%d / %d"%[card.atk,card.hp],64,Color(1,0.95,0.6))
 	n.set_meta("stat_label",stat)
-	animated.append({"node":n,"base":Vector3.ZERO,"speed":1.8,"phase":rng.randf()*6,"sway":0.07,"bob_only":true})
+	animated.append({"node":n,"base":Vector3.ZERO,"speed":1.9,"phase":rng.randf()*6,"sway":0.065,"bob_only":true})
 	return n
 
 func build_structure_node(card):
 	var n=Node3D.new()
+	disc(n,Vector3(0,0.04,0),1.05,0.05,Color(0.2,0.32,0.2))
 	if card.name.contains("Granaio") or card.name.contains("Casa"):
-		box(n,Vector3(0,0.75,0),Vector3(1.7,1.5,1.4),Color(0.75,0.45,0.3))
-		var roof=box(n,Vector3(0,1.75,0),Vector3(1.95,0.28,1.65),Color(0.55,0.25,0.18)); roof.rotation.z=0.0
-		box(n,Vector3(0,0.65,0.73),Vector3(0.7,1.15,0.08),Color(0.4,0.25,0.15))
-		var flag=box(n,Vector3(0.45,2.25,0),Vector3(0.8,0.35,0.05),Color(0.9,0.75,0.25))
-		animated.append({"node":flag,"base":flag.position,"speed":3.0,"phase":0,"sway":0.12})
+		var wall=Color(0.78,0.5,0.34) if card.name.contains("Granaio") else Color(0.88,0.78,0.62)
+		rbox(n,Vector3(0,0.82,0),Vector3(1.78,1.58,1.48),wall)
+		for i in 5:
+			box(n,Vector3(-0.72+i*0.36,0.82,0.76),Vector3(0.07,1.5,0.05),wall.darkened(0.16))
+		pitched_roof(n,Vector3(0,1.62,0),2.15,1.85,0.85,Color(0.62,0.3,0.2))
+		rbox(n,Vector3(0,0.68,0.78),Vector3(0.74,1.22,0.09),Color(0.42,0.27,0.16))
+		box(n,Vector3(0,0.68,0.84),Vector3(0.08,1.16,0.04),Color(0.3,0.19,0.11))
+		beam(n,Vector3(-0.32,0.25,0.85),Vector3(0.32,1.12,0.85),0.035,Color(0.3,0.19,0.11))
+		sphere(n,Vector3(0.24,0.68,0.88),0.055,Color(0.85,0.68,0.3))
+		window_glow(n,Vector3(-0.58,1.18,0.78),Vector2(0.34,0.42)); window_glow(n,Vector3(0.58,1.18,0.78),Vector2(0.34,0.42))
+		cyl(n,Vector3(0,2.55,0),0.035,0.72,Color(0.48,0.34,0.2))
+		var flag=rbox(n,Vector3(0.42,2.72,0),Vector3(0.82,0.36,0.045),Color(0.94,0.76,0.28))
+		animated.append({"node":flag,"base":flag.position,"speed":3.1,"phase":0,"sway":0.09})
+		# hay bales + barrels + fence
+		for i in 2:
+			var bale=cyl(n,Vector3(-1.18,0.38,0.55-i*0.72),0.38,0.62,Color(0.92,0.76,0.36),Vector3(PI/2,0,0))
+			torus(n,Vector3(-1.18,0.38,0.55-i*0.72),0.3,0.4,Color(0.78,0.62,0.28))
+		for i in 2:
+			cyl(n,Vector3(1.12,0.42,-0.35+i*0.72),0.3,0.78,Color(0.58,0.4,0.26),Vector3.ZERO,0.26)
+			torus(n,Vector3(1.12,0.62,-0.35+i*0.72),0.27,0.33,Color(0.4,0.4,0.44),Vector3(PI/2,0,0))
+		if card.name.contains("Casa"):
+			sphere(n,Vector3(0,2.25,0),0.95,Color(0.82,0.38,0.34),Vector3(1.25,0.62,1.1))
+			for i in 9: sphere(n,Vector3(rng.randf_range(-0.85,0.85),2.52,rng.randf_range(-0.7,0.7)),0.11,Color(0.98,0.9,0.78))
 	elif card.name.contains("Serra") or card.name.contains("Sede"):
-		var glass=box(n,Vector3(0,0.85,0),Vector3(1.8,1.7,1.5),Color(0.65,0.95,0.85))
-		glass.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; glass.material_override.albedo_color.a=0.45
-		sphere(n,Vector3(0,0.65,0),0.55,Color(0.3,0.8,0.35))
-		animated.append({"node":glass,"base":glass.position,"speed":1.4,"phase":0,"sway":0.04})
+		rbox(n,Vector3(0,0.22,0),Vector3(1.95,0.42,1.65),Color(0.72,0.66,0.55))
+		var glass=sphere(n,Vector3(0,0.95,0),0.98,Color.WHITE,Vector3(1.02,0.92,0.86),glass_mat(Color(0.72,0.96,0.88)))
+		animated.append({"node":glass,"base":glass.position,"speed":1.35,"phase":0,"sway":0.025})
+		for i in 6:
+			var a=i*PI/3
+			beam(n,Vector3(cos(a)*0.95,0.42,sin(a)*0.8),Vector3(cos(a)*0.22,1.82,sin(a)*0.18),0.035,Color(0.42,0.55,0.48))
+		torus(n,Vector3(0,0.48,0),0.82,0.96,Color(0.42,0.55,0.48),Vector3(PI/2,0,0))
+		torus(n,Vector3(0,1.18,0),0.66,0.76,Color(0.42,0.55,0.48),Vector3(PI/2,0,0))
+		sphere(n,Vector3(0,1.92,0),0.14,Color(0.85,0.68,0.3),Vector3.ONE,glow_mat(Color(1,0.84,0.4),1.1))
+		tree(n,Vector3(-0.38,0.35,0),0.62)
+		for i in 8: flower(n,Vector3(rng.randf_range(-0.75,0.75),0.42,rng.randf_range(-0.6,0.6)),[Color(1,0.58,0.7),Color(1,0.86,0.35),Color(0.75,0.62,1)][i%3])
+		rbox(n,Vector3(0,0.72,0.86),Vector3(0.52,0.95,0.07),Color(0.55,0.72,0.66))
 	elif card.name.contains("Fonderia") or card.name.contains("Raffinamento") or card.name.contains("Falciatore"):
-		box(n,Vector3(0,0.7,0),Vector3(1.8,1.4,1.4),Color(0.55,0.58,0.65))
-		cyl(n,Vector3(0.55,1.85,-0.3),0.28,1.1,Color(0.4,0.4,0.45))
-		var smoke=sphere(n,Vector3(0.55,2.65,-0.3),0.35,Color(0.9,0.9,0.92),Vector3(1,0.7,1))
-		animated.append({"node":smoke,"base":smoke.position,"speed":0.9,"phase":0,"sway":0.25})
+		var metal=Color(0.58,0.62,0.68); var dark=Color(0.38,0.4,0.46)
+		rbox(n,Vector3(0,0.78,0),Vector3(1.9,1.5,1.5),metal)
+		for i in 6: box(n,Vector3(-0.78+i*0.31,0.78,0.77),Vector3(0.06,1.42,0.05),dark)
+		pitched_roof(n,Vector3(0,1.55,0),2.15,1.8,0.72,dark)
+		cyl(n,Vector3(0.58,2.05,-0.32),0.3,1.25,dark,Vector3.ZERO,0.24)
+		torus(n,Vector3(0.58,2.68,-0.32),0.22,0.32,Color(0.72,0.58,0.32),Vector3(PI/2,0,0))
+		smoke(n,Vector3(0.58,2.85,-0.32))
+		rbox(n,Vector3(-0.42,0.62,0.78),Vector3(0.66,1.05,0.08),Color(0.3,0.24,0.2))
+		sphere(n,Vector3(-0.42,0.62,0.85),0.24,Color(1,0.55,0.22),Vector3(1,1.25,0.35),glow_mat(Color(1,0.5,0.18),2.0))
+		window_glow(n,Vector3(0.52,1.12,0.78),Vector2(0.42,0.42))
+		gear(n,Vector3(1.08,0.82,0.42),0.46)
+		gear(n,Vector3(-1.08,0.58,0.35),0.34,Color(0.66,0.68,0.72))
+		beam(n,Vector3(-1.0,1.45,-0.55),Vector3(1.0,1.45,-0.55),0.1,Color(0.5,0.54,0.6))
+		for i in 7:
+			var spark=sphere(n,Vector3(rng.randf_range(-0.7,0.7),rng.randf_range(1.5,2.3),0.65),0.045,Color(1,0.72,0.3),Vector3.ONE,glow_mat(Color(1,0.66,0.25),2.2))
+			animated.append({"node":spark,"base":spark.position,"speed":3.6,"phase":i,"sway":0.16})
+		if card.name.contains("Falciatore"):
+			beam(n,Vector3(0.85,0.5,0.72),Vector3(1.45,1.85,0.72),0.05,Color(0.48,0.34,0.2))
+			var blade=torus(n,Vector3(1.48,1.95,0.72),0.34,0.48,Color(0.82,0.86,0.9))
+			animated.append({"node":blade,"base":blade.position,"speed":0,"phase":0,"sway":0,"spin":1.6})
 	else:
-		cyl(n,Vector3(0,1.0,0),0.75,2.0,Color(0.85,0.8,0.7))
-		cone(n,Vector3(0,2.45,0),1.0,1.0,Color(0.6,0.3,0.25))
-		box(n,Vector3(0,0.65,0.72),Vector3(0.55,1.1,0.08),Color(0.35,0.22,0.14))
-	label3d(n,Vector3(0,3.0,0),card.name,40)
+		# detailed tower / castle / temple
+		cyl(n,Vector3(0,1.05,0),0.82,2.1,Color(0.86,0.8,0.7),Vector3.ZERO,0.72)
+		for i in 8:
+			var a=i*TAU/8
+			rbox(n,Vector3(cos(a)*0.78,2.22,sin(a)*0.78),Vector3(0.3,0.42,0.3),Color(0.8,0.74,0.64))
+		cone(n,Vector3(0,2.85,0),1.02,1.05,Color(0.62,0.34,0.28))
+		cyl(n,Vector3(0,3.55,0),0.035,0.62,Color(0.48,0.34,0.2))
+		var flag=rbox(n,Vector3(0.36,3.68,0),Vector3(0.7,0.32,0.045),EL_COLORS[identity(card)[0]])
+		animated.append({"node":flag,"base":flag.position,"speed":3.0,"phase":0,"sway":0.08})
+		rbox(n,Vector3(0,0.68,0.78),Vector3(0.58,1.2,0.09),Color(0.4,0.27,0.17))
+		sphere(n,Vector3(0.18,0.68,0.86),0.055,Color(0.85,0.68,0.3))
+		window_glow(n,Vector3(0,1.72,0.76),Vector2(0.36,0.5))
+		window_glow(n,Vector3(-0.62,1.25,0.52),Vector2(0.28,0.4))
+		window_glow(n,Vector3(0.62,1.25,0.52),Vector2(0.28,0.4))
+		for i in 5: rock(n,Vector3(-0.95+i*0.48,0.16,0.92),0.2,Color(0.62,0.6,0.55))
+		grass_patch(n,Vector3(0,0.08,1.0),Vector3(1.0,0,0.28),24,0.34)
+	label3d(n,Vector3(0,3.35,0),card.name,40)
 	return n
+
 
 func _process(delta):
 	var t=Time.get_ticks_msec()/1000.0
@@ -273,6 +647,7 @@ func _process(delta):
 		else:
 			a.node.position = a.base + Vector3(sin(t*a.speed+a.phase)*a.sway, sin(t*a.speed*1.3+a.phase)*a.sway*0.5, 0)
 			a.node.rotation.z = sin(t*a.speed+a.phase)*0.04
+		if a.has("spin"): a.node.rotation.y += a.spin*0.016
 
 func make_deck():
 	var pool=card_pool(); var deck=[]
