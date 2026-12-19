@@ -5,14 +5,15 @@ const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzio
 var rng = RandomNumberGenerator.new()
 var cam: Camera3D
 var ui: CanvasLayer
-var hand_box: HBoxContainer
+var hand_layer: Control
+var card_view: TextureRect
+var deck_node: Node3D
 var info_label: Label
 var phase_label: Label
 var mana_label: Label
 var life_label: Label
 var log_label: Label
-var card_panel: PanelContainer
-var card_text: RichTextLabel
+
 var phase_idx = 5
 var turn_owner = 0 # 0 player 1 ai
 var turn_num = 1
@@ -117,7 +118,7 @@ func label3d(parent,pos,text,size=64,c=Color.WHITE):
 func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot")
-	build_world(); build_ui(); new_game()
+	build_world(); build_deck(); build_ui(); new_game()
 	if screenshot_mode:
 		await get_tree().create_timer(1.2).timeout
 		var img=get_viewport().get_texture().get_image()
@@ -128,15 +129,33 @@ func _ready():
 func build_world():
 	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-50,-30,0); sun.shadow_enabled=true; add_child(sun)
 	var env=WorldEnvironment.new(); var e=Environment.new(); e.background_mode=Environment.BG_COLOR; e.background_color=Color(0.55,0.78,0.95); e.ambient_light_energy=0.35; env.environment=e; add_child(env)
-	cam=Camera3D.new(); cam.position=Vector3(0.8,15,15.5); cam.fov=50; add_child(cam); cam.look_at(Vector3(0,0,-0.5))
-	box(self,Vector3(0,-0.35,0),Vector3(24,0.4,15),Color(0.32,0.55,0.3))
+	cam=Camera3D.new(); cam.position=Vector3(0,15.5,17.5); cam.fov=58; add_child(cam); cam.look_at(Vector3(0,0,-0.8))
+	box(self,Vector3(0,-0.35,0),Vector3(34,0.4,19),Color(0.32,0.55,0.3))
+	# distant hills + river, no dead sides
+	for i in 9:
+		var hill=sphere(self,Vector3(-16+i*4,-0.4,-11),2.8,Color(0.28,0.52,0.34),Vector3(1.4,0.75,0.8))
+	box(self,Vector3(0,0.02,0),Vector3(34,0.12,1.5),Color(0.35,0.65,0.9))
 	for side in 2:
 		for lane in 3:
-			var z = 3.4 if side==0 else -3.4
-			var g=box(self,Vector3(-6.2+lane*6.2,0,z),Vector3(5.6,0.25,5.2),Color(0.62,0.58,0.45))
+			var z = 4.1 if side==0 else -4.1
+			var g=box(self,Vector3(-8.6+lane*8.6,0,z),Vector3(8.0,0.25,6.4),Color(0.42,0.72,0.36))
 			g.set_meta("lane_ground",true)
+			for i in 22:
+				var tuft=cone(self,lane_pos(side,lane)+Vector3(rng.randf_range(-3.7,3.7),0.35,rng.randf_range(-2.8,2.8)),0.16,0.55,Color(0.3,0.68,0.32))
+				animated.append({"node":tuft,"base":tuft.position,"speed":1.7,"phase":i*0.6,"sway":0.05})
 
-func lane_pos(side,lane): return Vector3(-6.2+lane*6.2, 0.15, 3.4 if side==0 else -3.4)
+func build_deck():
+	deck_node=Node3D.new(); deck_node.position=Vector3(14.2,0.15,6.0); deck_node.rotation.y=0.35; add_child(deck_node)
+	for i in 14:
+		var c=box(deck_node,Vector3(0,0.06+i*0.055,0),Vector3(1.55,0.05,2.2),Color(0.92,0.88,0.8))
+	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(1.55,2.2); top.mesh=pm
+	top.position=Vector3(0,0.86,0); top.rotation_degrees=Vector3(0,0,0)
+	var tm=StandardMaterial3D.new(); tm.albedo_texture=load("res://assets/retro.jpg"); top.material_override=tm
+	deck_node.add_child(top)
+	label3d(deck_node,Vector3(0,1.5,0),"MAZZO",44)
+	animated.append({"node":deck_node,"base":deck_node.position,"speed":1.1,"phase":0,"sway":0.05})
+
+func lane_pos(side,lane): return Vector3(-8.6+lane*8.6, 0.15, 4.1 if side==0 else -4.1)
 
 func decorate_terrain(node, card):
 	# lane transformation, animated coherent decoration
@@ -147,7 +166,12 @@ func decorate_terrain(node, card):
 	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB"): ground_c=Color(0.55,0.58,0.62)
 	elif name.contains("Campo") or name.contains("Campi"): ground_c=Color(0.75,0.65,0.3)
 	elif name.contains("Mercato"): ground_c=Color(0.85,0.7,0.45)
-	box(node,Vector3(0,0.02,0),Vector3(5.6,0.28,5.2),ground_c)
+	box(node,Vector3(0,0.02,0),Vector3(8.0,0.28,6.4),ground_c)
+	# path + fence posts, elaborate lane dressing
+	box(node,Vector3(0,0.18,0),Vector3(1.1,0.08,6.2),Color(0.82,0.72,0.52))
+	for i in 9:
+		cyl(node,Vector3(-3.7+i*0.92,0.45,2.95),0.06,0.65,Color(0.5,0.35,0.2))
+		cyl(node,Vector3(-3.7+i*0.92,0.45,-2.95),0.06,0.65,Color(0.5,0.35,0.2))
 	if name.contains("Praterie") or name.contains("Promontorio") or name.contains("Foresta") or name.contains("Giardini"):
 		for i in 5:
 			var x=-2.2+i*1.1; var tree=Node3D.new(); tree.position=Vector3(x,0,-1.9+(i%2)*0.5); node.add_child(tree)
@@ -311,11 +335,11 @@ func spawn_structure(side,lane,card,free=false):
 	var st=players[side].lanes[lane]; if not st: return null
 	if st.structures.size()>=st.card.slots: log_msg("Nessuno slot struttura libero"); return null
 	var node=build_structure_node(card)
-	node.position=lane_pos(side,lane)+Vector3(-1.7+st.structures.size()*1.7,0.15,-1.35 if side==0 else 1.35)
+	node.position=lane_pos(side,lane)+Vector3(-2.6+st.structures.size()*2.4,0.15,-1.7 if side==0 else 1.7)
 	add_child(node)
 	var s={"card":card,"node":node,"hits":0,"max_hits":3 if card.defensive else 2,"covered":[]}
 	st.structures.append(s); pickables.append({"node":node,"kind":"Struttura","side":side,"lane":lane,"ref":s})
-	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE,0.45).set_trans(Tween.TRANS_BACK)
+	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.3,1.3,1.3),0.45).set_trans(Tween.TRANS_BACK)
 	return s
 
 func spawn_creature(side,lane,card,free=false):
@@ -325,11 +349,11 @@ func spawn_creature(side,lane,card,free=false):
 	if not ok: log_msg("Identita' di mana non compresa nel terreno"); return null
 	var node=build_creature_node(card)
 	var idx=st.creatures.size()
-	node.position=lane_pos(side,lane)+Vector3(-1.2+idx*1.25,0.15,0.55 if side==0 else -0.55)
+	node.position=lane_pos(side,lane)+Vector3(-1.8+idx*1.7,0.15,0.7 if side==0 else -0.7)
 	add_child(node)
 	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane}
 	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
-	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE,0.45).set_trans(Tween.TRANS_BACK)
+	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.3,1.3,1.3),0.45).set_trans(Tween.TRANS_BACK)
 	return cr
 
 func can_pay(side,cost):
@@ -363,23 +387,53 @@ func gain_res(side,res,n):
 	players[side][res]=min(cap,players[side][res]+n)
 	if cap==0 and n>0: log_msg("Nessun contenitore: %s persi (capacita' base 0)"%res)
 
+func slugify(n):
+	var out=""
+	for ch in n.to_lower():
+		out += ch if (ch>="a" and ch<="z") or (ch>="0" and ch<="9") else "_"
+	while out.contains("__"): out=out.replace("__","_")
+	return out.strip_edges(true,true).trim_prefix("_").trim_suffix("_")
+
+func card_texture(card):
+	var path="res://assets/cards/"+slugify(card.name)+".png"
+	if ResourceLoader.exists(path): return load(path)
+	return load("res://assets/retro.jpg")
+
+func floating_label(pos,size=30):
+	var l=Label.new(); l.position=pos; l.add_theme_font_size_override("font_size",size)
+	l.add_theme_color_override("font_color",Color.WHITE)
+	l.add_theme_color_override("font_shadow_color",Color(0,0,0,0.85))
+	l.add_theme_constant_override("shadow_offset_x",3); l.add_theme_constant_override("shadow_offset_y",3)
+	ui.add_child(l); return l
+
 func build_ui():
 	ui=CanvasLayer.new(); add_child(ui)
-	var top=Label.new(); top.position=Vector2(30,20); top.add_theme_font_size_override("font_size",34); ui.add_child(top); life_label=top
-	phase_label=Label.new(); phase_label.position=Vector2(1150,18); phase_label.add_theme_font_size_override("font_size",36); ui.add_child(phase_label)
-	mana_label=Label.new(); mana_label.position=Vector2(30,70); mana_label.add_theme_font_size_override("font_size",28); ui.add_child(mana_label)
-	var logp=PanelContainer.new(); logp.position=Vector2(1500,90); logp.size=Vector2(390,520); ui.add_child(logp)
-	log_label=Label.new(); log_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; log_label.add_theme_font_size_override("font_size",22); logp.add_child(log_label)
-	var deck_label=Label.new(); deck_label.position=Vector2(35,760); deck_label.text="MAZZO\n(croce nera)"; deck_label.add_theme_font_size_override("font_size",28); ui.add_child(deck_label)
-	hand_box=HBoxContainer.new(); hand_box.position=Vector2(430,850); hand_box.size=Vector2(1060,210); hand_box.alignment=BoxContainer.ALIGNMENT_CENTER; ui.add_child(hand_box)
-	var btn=Button.new(); btn.text="AVANTI FASE"; btn.position=Vector2(1580,850); btn.size=Vector2(300,80); btn.add_theme_font_size_override("font_size",32)
+	life_label=floating_label(Vector2(28,16),36)
+	phase_label=floating_label(Vector2(1280,14),38)
+	mana_label=floating_label(Vector2(28,64),29)
+	log_label=floating_label(Vector2(1430,110),21)
+	log_label.size=Vector2(460,430); log_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	hand_layer=Control.new(); hand_layer.set_anchors_preset(Control.PRESET_FULL_RECT); hand_layer.mouse_filter=Control.MOUSE_FILTER_IGNORE; ui.add_child(hand_layer)
+	var btn=Button.new(); btn.text="AVANTI FASE ▶"; btn.position=Vector2(1600,920); btn.size=Vector2(290,84)
+	btn.add_theme_font_size_override("font_size",32)
+	var bs=StyleBoxFlat.new(); bs.bg_color=Color(0.16,0.42,0.22,0.92); bs.corner_radius_top_left=42; bs.corner_radius_top_right=42; bs.corner_radius_bottom_left=42; bs.corner_radius_bottom_right=42
+	btn.add_theme_stylebox_override("normal",bs); btn.add_theme_stylebox_override("hover",bs); btn.add_theme_stylebox_override("pressed",bs)
 	btn.pressed.connect(advance_phase); ui.add_child(btn)
-	card_panel=PanelContainer.new(); card_panel.position=Vector2(30,180); card_panel.size=Vector2(330,470); ui.add_child(card_panel)
-	card_text=RichTextLabel.new(); card_text.bbcode_enabled=true; card_text.add_theme_font_size_override("normal_font_size",24); card_panel.add_child(card_text)
+	card_view=TextureRect.new(); card_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; card_view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+	card_view.position=Vector2(24,132); card_view.size=Vector2(330,464); card_view.pivot_offset=Vector2(165,232)
+	card_view.mouse_filter=Control.MOUSE_FILTER_STOP
+	card_view.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.pressed: hide_card())
+	ui.add_child(card_view)
 	show_card(find_card("Praterie"))
 
+func hide_card():
+	if card_view:
+		var tw=create_tween(); tw.tween_property(card_view,"scale",Vector2(0.01,0.01),0.22)
+		tw.tween_callback(func(): card_view.visible=false)
+
 func log_msg(s):
-	if log_label: log_label.text = s+"\n\n"+log_label.text.left(700)
+	if log_label: log_label.text = s+"\n\n"+log_label.text.left(650)
 
 func cost_pips(card):
 	var out=""
@@ -388,10 +442,12 @@ func cost_pips(card):
 	return out if out!="" else "-"
 
 func show_card(card):
-	if not card: return
-	var bands=""
-	for id in identity(card): bands+="[color=#%s]████[/color]"%EL_COLORS[id].to_html(false)
-	card_text.text="%s\n[b]%s[/b]\n%s %s\nCosto: %s\n%s\n%s"%[bands,card.name,card.kind,card.subtype,cost_pips(card),("Attacco %d  Vita %d"%[card.atk,card.hp]) if card.kind=="Creatura" else "",card.text]
+	if not card or not card_view: return
+	card_view.texture=card_texture(card); card_view.visible=true
+	card_view.scale=Vector2(0.55,0.55); card_view.rotation_degrees=-7
+	var tw=create_tween(); tw.set_parallel(true)
+	tw.tween_property(card_view,"scale",Vector2.ONE,0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(card_view,"rotation_degrees",-2.0,0.38)
 
 func refresh_ui():
 	if not life_label: return
@@ -401,17 +457,32 @@ func refresh_ui():
 	for k in EL_COLORS.keys(): if players[0].mana.get(k,0)>0: m+="%s %d  "%[k,players[0].mana[k]]
 	m+="| Vegetali %d/%d Ingranaggi %d | Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,moves_left]
 	mana_label.text=m
-	for ch in hand_box.get_children(): ch.queue_free()
-	for i in players[0].hand.size():
-		var c=players[0].hand[i]; var b=Button.new()
-		b.custom_minimum_size=Vector2(150,205); b.rotation_degrees=(i-players[0].hand.size()/2.0)*4
-		b.text="%s\n%s\n%s\n%s"%[c.name,c.kind,cost_pips(c),("%d/%d"%[c.atk,c.hp]) if c.kind=="Creatura" else ""]
-		b.add_theme_font_size_override("font_size",19)
-		var idx=i
-		b.pressed.connect(func(): selected_hand=idx; show_card(players[0].hand[idx]); log_msg("Selezionata %s: clicca una lane"%c.name))
-		b.mouse_entered.connect(func(): b.scale=Vector2(1.18,1.18); show_card(c))
-		b.mouse_exited.connect(func(): b.scale=Vector2.ONE)
-		hand_box.add_child(b)
+	for ch in hand_layer.get_children(): ch.queue_free()
+	var n=players[0].hand.size()
+	for i in n:
+		var c=players[0].hand[i]; var tr=TextureRect.new()
+		tr.texture=card_texture(c); tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+		tr.size=Vector2(190,267); tr.pivot_offset=Vector2(95,267)
+		var spread=(i-(n-1)/2.0)
+		tr.position=Vector2(960+spread*158-95, 1080-238+abs(spread)*14)
+		tr.rotation_degrees=spread*5
+		tr.mouse_filter=Control.MOUSE_FILTER_STOP
+		var idx=i; var base_pos=tr.position
+		tr.mouse_entered.connect(func():
+			tr.z_index=50; var tw=create_tween(); tw.set_parallel(true)
+			tw.tween_property(tr,"position",base_pos+Vector2(0,-95),0.18)
+			tw.tween_property(tr,"scale",Vector2(1.28,1.28),0.18)
+			tw.tween_property(tr,"rotation_degrees",0.0,0.18)
+			show_card(c))
+		tr.mouse_exited.connect(func():
+			tr.z_index=0; var tw=create_tween(); tw.set_parallel(true)
+			tw.tween_property(tr,"position",base_pos,0.18)
+			tw.tween_property(tr,"scale",Vector2.ONE,0.18)
+			tw.tween_property(tr,"rotation_degrees",spread*5,0.18))
+		tr.gui_input.connect(func(ev):
+			if ev is InputEventMouseButton and ev.pressed:
+				selected_hand=idx; show_card(players[0].hand[idx]); log_msg("Selezionata %s: clicca una tua lane"%c.name))
+		hand_layer.add_child(tr)
 	if players[0].life<=0 or players[1].life<=0:
 		game_over=true; phase_label.text="VITTORIA!" if players[1].life<=0 else "SCONFITTA"
 
@@ -636,7 +707,7 @@ func _unhandled_input(event):
 				else:
 					var st=players[0].lanes[drag_creature.lane]
 					var idx=st.creatures.find(drag_creature)
-					drag_creature.node.position=lane_pos(0,drag_creature.lane)+Vector3(-1.2+idx*1.25,0.15,0.55)
+					drag_creature.node.position=lane_pos(0,drag_creature.lane)+Vector3(-1.8+idx*1.7,0.15,0.7)
 				drag_creature=null; dragging=false; refresh_ui(); return
 			handle_click(event.position)
 	elif event is InputEventMouseMotion and drag_creature and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -645,7 +716,7 @@ func _unhandled_input(event):
 			var from=cam.project_ray_origin(event.position); var dir=cam.project_ray_normal(event.position)
 			if abs(dir.y)>0.001:
 				var t=(0.6-from.y)/dir.y; var pos=from+dir*t
-				drag_creature.node.position=Vector3(clamp(pos.x,-9,9),0.6,clamp(pos.z,-6,6))
+				drag_creature.node.position=Vector3(clamp(pos.x,-13,13),0.6,clamp(pos.z,-7.5,7.5))
 
 func handle_click(pos):
 	if turn_owner!=0 or game_over: return

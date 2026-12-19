@@ -20,3 +20,6 @@ Vita 25, mazzo 40, mano 5.
 
 ## Aperto
 Effetti complessi di molte carte sono semplificati o solo testuali (Upgrade, Germoglia, copie azioni, livelli Sede del seme); contenimento ingranaggi usa la stessa logica contenitore dei vegetali (da definire); scelta terreno iniziale fissata a Praterie in questa build; illustrazioni carte nel pannello sono testuali con fascia colori, non le facce disegnate.
+
+## Aggiornamento grafica
+Niente riquadri UI: testi fluttuanti con ombra, carta al click = faccia carta vera grande animata (cornice, banner, simbolo, pallini, illustrazione, box, fascia identità), chiudibile con click sulla carta. Mano a ventaglio con facce carta vere in assets/cards/ (48 carte), hover solleva/ingrandisce/raddrizza. Mazzo 3D con retro scelto e spessore. Campo più largo (lane 8.6, camera ampia 1920x1080), lane vuote a prato con ciuffi animati, modelli più grandi.
