@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _build_ui() -> void:
 	var bg := ColorRect.new()
-	bg.color = Color(0.07, 0.09, 0.12)
+	bg.color = Color(0.05, 0.06, 0.08)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var margin := MarginContainer.new()
@@ -58,14 +58,15 @@ func _build_ui() -> void:
 
 	board_box = HBoxContainer.new()
 	board_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board_box.add_theme_constant_override("separation", 14)
+	board_box.add_theme_constant_override("separation", 28)
+	board_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	root_box.add_child(board_box)
 
 	var hand_title := Label.new()
 	hand_title.text = "Mano"
 	root_box.add_child(hand_title)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 225)
+	scroll.custom_minimum_size = Vector2(0, 250)
 	root_box.add_child(scroll)
 	hand_box = HBoxContainer.new()
 	scroll.add_child(hand_box)
@@ -88,7 +89,10 @@ func _style(bg: Color, border: Color, radius: int = 10, width: int = 2) -> Style
 	st.border_color = border
 	st.set_border_width_all(width)
 	st.set_corner_radius_all(radius)
-	st.set_content_margin_all(8)
+	st.set_content_margin_all(10)
+	st.shadow_color = Color(0, 0, 0, 0.45)
+	st.shadow_size = 6
+	st.shadow_offset = Vector2(0, 3)
 	return st
 
 func _paint_button(b: Button, bg: Color, border: Color) -> void:
@@ -100,11 +104,11 @@ func _paint_button(b: Button, bg: Color, border: Color) -> void:
 
 func _type_colors(card_type: String) -> Array:
 	match card_type:
-		"terrain": return [Color(0.16, 0.32, 0.18), Color(0.45, 0.85, 0.45)]
-		"structure": return [Color(0.32, 0.24, 0.14), Color(0.95, 0.70, 0.35)]
-		"creature": return [Color(0.35, 0.16, 0.16), Color(0.95, 0.45, 0.40)]
-		"quick": return [Color(0.14, 0.25, 0.42), Color(0.45, 0.75, 1.0)]
-		"trap": return [Color(0.30, 0.14, 0.38), Color(0.80, 0.50, 1.0)]
+		"terrain": return [Color(0.13, 0.25, 0.16), Color(0.72, 0.78, 0.45)]
+		"structure": return [Color(0.25, 0.19, 0.12), Color(0.85, 0.65, 0.35)]
+		"creature": return [Color(0.28, 0.13, 0.14), Color(0.85, 0.50, 0.42)]
+		"quick": return [Color(0.11, 0.19, 0.32), Color(0.55, 0.72, 0.95)]
+		"trap": return [Color(0.23, 0.12, 0.30), Color(0.72, 0.55, 0.95)]
 	return [Color(0.2, 0.2, 0.2), Color(0.7, 0.7, 0.7)]
 
 func _add_button(parent: Container, text: String, fn: Callable) -> Button:
@@ -536,7 +540,8 @@ func _refresh() -> void:
 		instruction_label.text = "Tocca a te."
 	for lane in LANES:
 		var column := VBoxContainer.new()
-		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		column.custom_minimum_size = Vector2(380, 0)
+		column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		column.add_theme_constant_override("separation", 10)
 		column.add_child(_lane_panel(1, lane))
 		var divider := Label.new()
@@ -549,7 +554,8 @@ func _refresh() -> void:
 		var card: Dictionary = p["hand"][idx]
 		var b := Button.new()
 		b.text = _card_text(card)
-		b.custom_minimum_size = Vector2(150, 210)
+		b.custom_minimum_size = Vector2(165, 235)
+		b.add_theme_font_size_override("font_size", 20)
 		var colors := _type_colors(card["type"])
 		_paint_button(b, colors[0], colors[1])
 		if int(card.get("cost", 0)) > p["mana"]:
@@ -567,15 +573,15 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if owner == 0:
-		panel.add_theme_stylebox_override("panel", _style(Color(0.10, 0.16, 0.13), Color(0.35, 0.75, 0.45), 14, 2))
+		panel.add_theme_stylebox_override("panel", _style(Color(0.08, 0.13, 0.11), Color(0.45, 0.62, 0.42), 14, 2))
 	else:
-		panel.add_theme_stylebox_override("panel", _style(Color(0.18, 0.11, 0.12), Color(0.85, 0.40, 0.40), 14, 2))
+		panel.add_theme_stylebox_override("panel", _style(Color(0.14, 0.09, 0.10), Color(0.72, 0.42, 0.40), 14, 2))
 	var box := VBoxContainer.new()
 	panel.add_child(box)
 	var t = p["terrains"][lane]
 	var header := Button.new()
-	header.custom_minimum_size = Vector2(0, 170)
-	header.add_theme_font_size_override("font_size", 20)
+	header.custom_minimum_size = Vector2(340, 250)
+	header.add_theme_font_size_override("font_size", 26)
 	if t == null:
 		header.text = "·\n\n—"
 	else:
@@ -586,7 +592,7 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 		for i in int(t["slots"]):
 			slots += "⌂ " if i < t["structures"].size() else "▢ "
 		var trap_text := "   ◈" if t.get("trap", null) != null else ""
-		header.text = "%s\n%s\n◆ %d    %s%s" % [symbol, t["name"], t["prod"], slots, trap_text]
+		header.text = "%s\n\n%s\n\n◆ %d    %s%s" % [symbol, t["name"], t["prod"], slots, trap_text]
 	if t == null:
 		_paint_button(header, Color(0.13, 0.13, 0.15), Color(0.45, 0.45, 0.50))
 	elif t["tier"] == "maledetto":
@@ -611,6 +617,8 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 			state += " [summon sickness]"
 		elif c["attacked"]:
 			state += " [ha attaccato]"
+		b.custom_minimum_size = Vector2(0, 52)
+		b.add_theme_font_size_override("font_size", 19)
 		b.text = "⚔ %d   ♥ %d   %s%s" % [c["atk"], c["hp"], c["name"], state]
 		if c["hidden"]:
 			_paint_button(b, Color(0.22, 0.18, 0.30), Color(0.65, 0.55, 0.95))
