@@ -1,996 +1,668 @@
-extends Control
-
-const START_LIFE := 25
-const LANES := 3
-const STRUCTURE_CAPACITY := 2 # segnaposto da decidere
-const MOVE_COST := 1 # segnaposto da decidere
-const ELEMENTS := ["sangue", "luce", "meccanico", "mente", "botanico"]
-const ELEMENT_SYMBOL := {"sangue": "✦", "luce": "☀", "meccanico": "⚙", "mente": "🌀", "botanico": "🌿"}
-
-var players: Array = []
-var current := 0
-var turn_number := 1
-var selected_hand := -1
-var selected_creature: Dictionary = {}
-var log_lines: Array[String] = []
-var game_over := false
-
-var root_box: VBoxContainer
-var status_label: Label
-var enemy_row: HBoxContainer
-var player_row: HBoxContainer
-var enemy_life_label: Label
-var player_life_label: Label
-var turn_label: Label
+extends Node3D
+# Paesaggio v2 - solo carte di Leonardo. Valori TEST: vita 25, mazzo ~40, mano 5.
+const EL_COLORS = {"Sangue": Color(0.85,0.15,0.2), "Luce": Color(1,0.85,0.2), "Meccanico": Color(0.55,0.55,0.6), "Mente": Color(0.25,0.45,0.95), "Botanico": Color(0.2,0.75,0.3), "Generico": Color(0.6,0.6,0.6)}
+const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzioni","Mantenimenti normali","Principale","Combattimento","Secondaria","Finale"]
+var rng = RandomNumberGenerator.new()
+var cam: Camera3D
+var ui: CanvasLayer
+var hand_box: HBoxContainer
+var info_label: Label
+var phase_label: Label
 var mana_label: Label
-var deck_label: Label
-var lane_controls: Dictionary = {}
-var dragging_idx := -1
-var drag_button: Button = null
-var drag_offset := Vector2.ZERO
-var bg_rect: TextureRect
-var elapsed := 0.0
-var card_textures := {}
-var hand_box: Control
+var life_label: Label
 var log_label: Label
-var instruction_label: Label
+var card_panel: PanelContainer
+var card_text: RichTextLabel
+var phase_idx = 5
+var turn_owner = 0 # 0 player 1 ai
+var turn_num = 1
+var moves_left = 1
+var selected_hand = -1
+var selected_attacker = null
+var drag_creature = null
+var drag_start = Vector2.ZERO
+var dragging = false
+var animated = [] # {node, base_y, speed, phase, sway}
+var pickables = [] # {node, kind, side, lane, ref}
+var players = []
+var game_over = false
+var screenshot_mode = false
 
-func _ready() -> void:
-	randomize()
-	for kind in ["retro", "terrain", "structure", "creature", "trap", "quick"]:
-		card_textures[kind] = load("res://assets/card_" + kind + ".jpg")
-	
-	_build_ui()
-	_new_game()
+func C(name, kind, cost, text, atk=0, hp=0, prod={}, slots=0, subtype="", defensive=false):
+	return {"name":name,"kind":kind,"cost":cost,"text":text,"atk":atk,"hp":hp,"prod":prod,"slots":slots,"subtype":subtype,"defensive":defensive}
 
-func _process(delta: float) -> void:
-	elapsed += delta
-	if bg_rect != null:
-		var zoom := 1.04 + sin(elapsed * 0.12) * 0.025
-		bg_rect.scale = Vector2(zoom, zoom)
-		bg_rect.position = Vector2(sin(elapsed * 0.07) * 18.0 - 30.0, cos(elapsed * 0.09) * 10.0 - 18.0)
-	var pulse := 1.0 + sin(elapsed * 3.2) * 0.07
-	if enemy_life_label != null:
-		enemy_life_label.scale = Vector2(pulse, pulse)
-	if player_life_label != null:
-		player_life_label.scale = Vector2(pulse, pulse)
-	if mana_label != null:
-		mana_label.modulate.a = 0.78 + sin(elapsed * 4.0) * 0.22
-	if turn_label != null:
-		turn_label.modulate.a = 0.82 + sin(elapsed * 2.4) * 0.18
-	if deck_label != null:
-		deck_label.rotation_degrees = sin(elapsed * 1.4) * 1.6
-	if hand_box != null:
-		var i := 0
-		for child in hand_box.get_children():
-			if child is Button and child != drag_button and child.z_index < 50 and child.has_meta("base_pos"):
-				var base_pos: Vector2 = child.get_meta("base_pos")
-				var base_rot: float = child.get_meta("base_rot")
-				if true:
-					child.position = base_pos + Vector2(0, sin(elapsed * 2.3 + float(i) * 0.85) * 2.5)
-					child.rotation_degrees = base_rot + sin(elapsed * 1.7 + float(i)) * 1.4
-			i += 1
-	# Campi tuoi pulsano quando stai trascinando o hai selezionato una carta.
-	var highlight := dragging_idx >= 0 or selected_hand >= 0
-	for lane in LANES:
-		var panel: Control = lane_controls.get("0:" + str(lane), null)
-		if panel != null:
-			panel.modulate = Color(1.12, 1.12, 1.05) if highlight and sin(elapsed * 6.0) > 0.0 else Color.WHITE
+func card_pool():
+	return [
+	C("Praterie","Terreno",{},"Se tutti gli slot struttura sono occupati, le creature su questo terreno hanno +1 vita.",0,0,{"Botanico":1},3),
+	C("Campo agricolo","Terreno",{},"Se un Agricoltore e' presente: +1 vegetale ogni turno.",0,0,{"Botanico":1},2),
+	C("Campi giurati","Terreno",{},"Se un Agricoltore e' presente produce 1 mana Botanico in piu'.",0,0,{"Botanico":1},3),
+	C("Serra di Yuva","Terreno",{},"Creatura entra: puoi pagare 1 vegetale e 1 Botanico, crea token Magia trappola Cubo di pseudohumus, senza limite.",0,0,{"Botanico":2},1),
+	C("Mercato","Terreno",{},"1 vegetale: cura 1. 2 vegetali: 1 mana Botanico. 3 vegetali: rianima Agricoltore costo <=4.",0,0,{},0),
+	C("Giardini superiori","Terreno",{},"Mantenimento 2 vegetali. Solo Trascendenza attacca qui.",0,0,{"Botanico":2},2),
+	C("Promontorio Fatato","Terreno",{},"A inizio produzione puoi trasformare mana prodotto in vegetali.",0,0,{"Botanico":1},2),
+	C("Purghe di Porcupine","Terreno",{},"Creature avversarie che attaccano qui subiscono 1 danno.",0,0,{"Sangue":1},0),
+	C("Luria (Citta)","Terreno",{},"Terreno ricco. +1 vita a inizio turno per ogni tre creature in struttura.",0,0,{"Luce":2},2),
+	C("Rovine proibite","Terreno",{},"Terreno maledetto. Fine turno: distruggi creatura/struttura o perdi 2 vita.",0,0,{"Luce":3},1),
+	C("Foresta degli spiriti animali","Terreno",{},"Terreno speciale Luce/Botanico.",0,0,{"Luce":1,"Botanico":1},1),
+	C("Monti dei miracoli","Terreno",{},"Terreno speciale Luce/Mente.",0,0,{"Luce":1,"Mente":1},1),
+	C("Yorkweather City","Terreno",{},"Se strutture in ogni slot: tue creature +1/+1.",0,0,{"Meccanico":1},3),
+	C("Centrale di produzione R-13","Terreno",{},"Terreno ricco Meccanico.",0,0,{"Meccanico":2},2),
+	C("Big EB 7600","Terreno",{},"Terreno maledetto. Tue creature +2/+2, con prezzo a fine turno.",0,0,{"Meccanico":3},1),
+	C("Granaio","Struttura",{"Generico":1},"La creatura ospitata cura +1 vita al turno.",0,0,{},0),
+	C("Caverna","Struttura",{"Generico":1},"La creatura ospitata riflette: +1 vita massima dal prossimo turno.",0,0,{},0),
+	C("Sede del seme","Struttura",{"Botanico":2},"Difensiva. Contiene fino a 10 vegetali. Livelli 20/30.",0,0,{},0,"",true),
+	C("Falciatore per disabilitazioni","Struttura",{"Botanico":1,"Generico":2},"Difensiva. Spendi vegetali: danni pari ai vegetali spesi (max 3).",0,0,{},0,"",true),
+	C("Casa fungo","Struttura",{"Botanico":1,"Generico":2},"Copre solo Bestie; all'uscita puo' clonarsi per 5 vegetali.",0,0,{},0),
+	C("Triste castello di Caroto","Struttura",{"Botanico":1,"Generico":3},"Creatura coperta depressa; all'uscita Incorruttibile e Rinvigorisci.",0,0,{},0),
+	C("Fonderia BioTech","Struttura",{"Meccanico":1},"Supporto. Genera 1 ingranaggio a turno, 2 con Ingegnere.",0,0,{},0),
+	C("Raffinamento BioTech","Struttura",{"Meccanico":1},"Supporto. Upgrade e counter pagando ingranaggi.",0,0,{},0),
+	C("Maiale","Creatura",{"Botanico":1,"Generico":1},"Un maiale diverso dagli altri maiali.",1,2,{},"Bestia"),
+	C("Agricoltore solitario","Creatura",{"Botanico":1,"Generico":1},"Se coperto: +1 vegetale a turno.",0,2,{},"Agricoltore"),
+	C("Botanico zombie","Creatura",{"Botanico":1,"Sangue":2},"1 vegetale: pesca e scarta. 3 vita: crea un vegetale.",1,2,{},"Studioso"),
+	C("Piccolo uomo verdura","Creatura",{"Botanico":1},"Conta come vegetale. Con Agricoltore: +1 vegetale.",0,1,{},"Bestia Vegetale"),
+	C("Florucertola","Creatura",{"Botanico":2,"Generico":2},"Attacca sempre per prima. 1 vegetale: +1 attacco.",2,1,{},"Bestia"),
+	C("Negania dei Fiori","Creatura",{"Botanico":2,"Generico":1},"Se su terreno SOLO botanico, quel terreno produce 1 Botanico in piu'.",3,3,{},"Bestia"),
+	C("Grande uomo verdura","Creatura",{"Botanico":1,"Generico":3},"Quando muore ottieni 5 vegetali.",4,5,{},"Bestia Vegetale"),
+	C("Cavalier Arbusto","Creatura",{"Botanico":2,"Generico":1},"Puo' sacrificarsi per salvare una struttura. Solace 3 vegetali.",2,2,{},"Arbusto Guerriero"),
+	C("Bombospino","Creatura",{"Botanico":1,"Generico":1},"Contiene 5 vegetali; oltre limite muore e li perdi.",1,4,{},"Bestia Arbusto"),
+	C("Draghetto del frutteto","Creatura",{"Botanico":2,"Generico":2},"Mantenimento 1 vegetale. Terreno produce +1 Botanico.",2,2,{},"Bestia"),
+	C("V.C. 34 Il Vagabondo","Creatura",{"Meccanico":3},"Attacco/vita si invertono in certe condizioni; diventa Rottami.",3,1,{},"Robot"),
+	C("G.R. Imperfect Machine","Creatura",{"Meccanico":1,"Generico":1},"Upgrade 3 ingranaggi: Evolving Machine 0.1.",1,1,{},"Robot"),
+	C("Ingegnere","Creatura",{"Meccanico":1},"Upgrade 5 ingranaggi con Rottami in Fonderia: Mk II.",0,1,{},"Ingegnere"),
+	C("Semitrappola","Magia trappola",{"Botanico":3},"Attaccante subisce danni pari alla sua vita. Rinvigorisci.",0,0),
+	C("Confinamento","Magia trappola",{"Generico":2},"Creatura attaccante sospesa per 3 turni.",0,0),
+	C("Rosario","Magia rapida",{"Luce":1},"Una creatura bersaglio riceve +2 vita.",0,0),
+	C("Olio per guarnizioni","Magia rapida",{"Meccanico":1,"Generico":2},"Ripara struttura difensiva o Robot +1/+1 doppio colpo.",0,0),
+	C("Sacca di Poter","Magia rapida",{"Botanico":3},"Rigenera una creatura; +2 vegetali: due.",0,0),
+	C("Florealizzazione","Magia normale",{"Botanico":3},"Creatura bersaglio diventa Fiore di pietra 1/1.",0,0),
+	C("Aggrovigliare","Magia normale",{"Botanico":2},"Sospendi una creatura per due turni.",0,0),
+	C("Parassita del maiale","Magia normale",{"Botanico":1},"Creatura infetta: -1 vita a turno; espandi per 3 vegetali.",0,0),
+	C("Ripristino del Paesaggio","Magia normale",{"Generico":3},"Uno slot terreno torna allo stato del turno precedente.",0,0),
+	C("Carnificazione","Magia normale",{"Generico":4},"Tutte le creature diventano Poltiglia di carne 2/1 senza effetti.",0,0),
+	C("Lilla oscuro","Magia oggetto",{"Botanico":4},"Germoglia: strutture +1 difesa, poi 2, poi 4. Rinvigorisci.",0,0),
+	C("Cubo convertitore verde","Magia oggetto",{"Botanico":1,"Generico":1},"Converti 4 vegetali in 1 mana Botanico.",0,0),
+	]
 
-func _build_ui() -> void:
-	bg_rect = TextureRect.new()
-	var bg := bg_rect
-	bg.texture = load("res://assets/background.jpg")
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var shade := ColorRect.new()
-	shade.color = Color(0.04, 0.06, 0.05, 0.38)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 22)
-	margin.add_theme_constant_override("margin_right", 22)
-	margin.add_theme_constant_override("margin_top", 16)
-	margin.add_theme_constant_override("margin_bottom", 16)
-	add_child(margin)
-	var outer := HBoxContainer.new()
-	outer.add_theme_constant_override("separation", 22)
-	margin.add_child(outer)
-	root_box = VBoxContainer.new()
-	root_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root_box.add_theme_constant_override("separation", 10)
-	outer.add_child(root_box)
-	# Sidebar notifiche a destra, come nello schizzo.
-	var sidebar := PanelContainer.new()
-	sidebar.custom_minimum_size = Vector2(340, 0)
-	sidebar.add_theme_stylebox_override("panel", _style(Color(0.08, 0.09, 0.12), Color(0.45, 0.42, 0.35), 14, 2))
-	outer.add_child(sidebar)
-	var side_box := VBoxContainer.new()
-	sidebar.add_child(side_box)
-	var side_title := Label.new()
-	side_title.text = "NOTIFICHE"
-	side_title.add_theme_font_size_override("font_size", 20)
-	side_title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.55))
-	side_box.add_child(side_title)
-	log_label = Label.new()
-	log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_label.add_theme_font_size_override("font_size", 17)
-	side_box.add_child(log_label)
-	status_label = Label.new()
-	side_box.add_child(status_label)
-	instruction_label = Label.new()
-	instruction_label.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
-	side_box.add_child(instruction_label)
-	# Cuore nemico.
-	enemy_life_label = Label.new()
-	enemy_life_label.add_theme_font_size_override("font_size", 28)
-	enemy_life_label.add_theme_color_override("font_color", Color(0.95, 0.45, 0.45))
-	root_box.add_child(enemy_life_label)
-	enemy_row = HBoxContainer.new()
-	enemy_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	enemy_row.custom_minimum_size = Vector2(0, 235)
-	enemy_row.add_theme_constant_override("separation", 4)
-	root_box.add_child(enemy_row)
-	player_row = HBoxContainer.new()
-	player_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	player_row.custom_minimum_size = Vector2(0, 235)
-	player_row.add_theme_constant_override("separation", 4)
-	root_box.add_child(player_row)
-	var mid := HBoxContainer.new()
-	root_box.add_child(mid)
-	player_life_label = Label.new()
-	player_life_label.add_theme_font_size_override("font_size", 28)
-	player_life_label.add_theme_color_override("font_color", Color(0.95, 0.45, 0.45))
-	mid.add_child(player_life_label)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	mid.add_child(spacer)
-	turn_label = Label.new()
-	turn_label.add_theme_font_size_override("font_size", 22)
-	mid.add_child(turn_label)
-	# Basso: mazzo, mano a ventaglio, mana e controlli.
-	var bottom := HBoxContainer.new()
-	bottom.custom_minimum_size = Vector2(0, 245)
-	bottom.add_theme_constant_override("separation", 18)
-	root_box.add_child(bottom)
-	deck_label = Label.new()
-	deck_label.custom_minimum_size = Vector2(170, 238)
-	deck_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	deck_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	deck_label.add_theme_font_size_override("font_size", 24)
-	deck_label.pivot_offset = Vector2(97, 135)
-	var deck_style := StyleBoxTexture.new()
-	deck_style.texture = card_textures["retro"]
-	deck_label.add_theme_stylebox_override("normal", deck_style)
-	deck_label.add_theme_color_override("font_shadow_color", Color.BLACK)
-	deck_label.add_theme_constant_override("shadow_offset_x", 2)
-	deck_label.add_theme_constant_override("shadow_offset_y", 2)
-	bottom.add_child(deck_label)
-	hand_box = Control.new()
-	hand_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hand_box.custom_minimum_size = Vector2(700, 245)
-	hand_box.clip_contents = false
-	bottom.add_child(hand_box)
-	var right_controls := VBoxContainer.new()
-	right_controls.custom_minimum_size = Vector2(210, 0)
-	bottom.add_child(right_controls)
-	mana_label = Label.new()
-	mana_label.add_theme_font_size_override("font_size", 28)
-	mana_label.add_theme_color_override("font_color", Color(0.55, 0.80, 1.0))
-	right_controls.add_child(mana_label)
-	_add_button(right_controls, "Fine turno", _on_end_turn)
-	_add_button(right_controls, "Nascondi / Esci", _on_toggle_hide)
-	_add_button(right_controls, "Nuova partita", _new_game)
+func identity(card):
+	var ids=[]
+	for k in card.cost.keys():
+		if k!="Generico": ids.append(k)
+	if card.kind=="Terreno":
+		for k in card.prod.keys(): if not ids.has(k): ids.append(k)
+	if ids.is_empty(): ids=["Generico"]
+	return ids
 
-func _style(bg: Color, border: Color, radius: int = 10, width: int = 2) -> StyleBoxFlat:
-	var st := StyleBoxFlat.new()
-	st.bg_color = bg
-	st.border_color = border
-	st.set_border_width_all(width)
-	st.set_corner_radius_all(radius)
-	st.set_content_margin_all(10)
-	st.shadow_color = Color(0, 0, 0, 0.45)
-	st.shadow_size = 6
-	st.shadow_offset = Vector2(0, 3)
+func mat(c, rough=0.8):
+	var m=StandardMaterial3D.new(); m.albedo_color=c; m.roughness=rough; return m
+
+func box(parent,pos,size,c,rot=Vector3.ZERO):
+	var n=MeshInstance3D.new(); var mesh=BoxMesh.new(); mesh.size=size; n.mesh=mesh
+	n.position=pos; n.rotation=rot; n.material_override=mat(c); parent.add_child(n); return n
+
+func sphere(parent,pos,r,c,scale_v=Vector3.ONE):
+	var n=MeshInstance3D.new(); var mesh=SphereMesh.new(); mesh.radius=r; mesh.height=r*2; n.mesh=mesh
+	n.position=pos; n.scale=scale_v; n.material_override=mat(c); parent.add_child(n); return n
+
+func cyl(parent,pos,r,h,c):
+	var n=MeshInstance3D.new(); var mesh=CylinderMesh.new(); mesh.top_radius=r; mesh.bottom_radius=r; mesh.height=h; n.mesh=mesh
+	n.position=pos; n.material_override=mat(c); parent.add_child(n); return n
+
+func cone(parent,pos,r,h,c):
+	var n=MeshInstance3D.new(); var mesh=CylinderMesh.new(); mesh.top_radius=0.02; mesh.bottom_radius=r; mesh.height=h; n.mesh=mesh
+	n.position=pos; n.material_override=mat(c); parent.add_child(n); return n
+
+func label3d(parent,pos,text,size=64,c=Color.WHITE):
+	var l=Label3D.new(); l.text=text; l.font_size=size; l.modulate=c; l.outline_size=12; l.position=pos; l.billboard=BaseMaterial3D.BILLBOARD_ENABLED; parent.add_child(l); return l
+
+func _ready():
+	rng.randomize()
+	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot")
+	build_world(); build_ui(); new_game()
+	if screenshot_mode:
+		await get_tree().create_timer(1.2).timeout
+		var img=get_viewport().get_texture().get_image()
+		img.save_png("/tmp/paesaggio-v2-screenshot.png")
+		print("SCREENSHOT_SAVED ", img.get_size())
+		get_tree().quit()
+
+func build_world():
+	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-50,-30,0); sun.shadow_enabled=true; add_child(sun)
+	var env=WorldEnvironment.new(); var e=Environment.new(); e.background_mode=Environment.BG_COLOR; e.background_color=Color(0.55,0.78,0.95); e.ambient_light_energy=0.35; env.environment=e; add_child(env)
+	cam=Camera3D.new(); cam.position=Vector3(0.8,15,15.5); cam.fov=50; add_child(cam); cam.look_at(Vector3(0,0,-0.5))
+	box(self,Vector3(0,-0.35,0),Vector3(24,0.4,15),Color(0.32,0.55,0.3))
+	for side in 2:
+		for lane in 3:
+			var z = 3.4 if side==0 else -3.4
+			var g=box(self,Vector3(-6.2+lane*6.2,0,z),Vector3(5.6,0.25,5.2),Color(0.62,0.58,0.45))
+			g.set_meta("lane_ground",true)
+
+func lane_pos(side,lane): return Vector3(-6.2+lane*6.2, 0.15, 3.4 if side==0 else -3.4)
+
+func decorate_terrain(node, card):
+	# lane transformation, animated coherent decoration
+	var name=card.name
+	var ground_c=Color(0.45,0.8,0.35)
+	if name.contains("Caverna") or name.contains("Purghe"): ground_c=Color(0.45,0.42,0.4)
+	elif name.contains("Luria") or name.contains("Rovine"): ground_c=Color(0.95,0.85,0.55)
+	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB"): ground_c=Color(0.55,0.58,0.62)
+	elif name.contains("Campo") or name.contains("Campi"): ground_c=Color(0.75,0.65,0.3)
+	elif name.contains("Mercato"): ground_c=Color(0.85,0.7,0.45)
+	box(node,Vector3(0,0.02,0),Vector3(5.6,0.28,5.2),ground_c)
+	if name.contains("Praterie") or name.contains("Promontorio") or name.contains("Foresta") or name.contains("Giardini"):
+		for i in 5:
+			var x=-2.2+i*1.1; var tree=Node3D.new(); tree.position=Vector3(x,0,-1.9+(i%2)*0.5); node.add_child(tree)
+			cyl(tree,Vector3(0,0.55,0),0.12,1.1,Color(0.45,0.3,0.18))
+			sphere(tree,Vector3(0,1.45,0),0.65,Color(0.25,0.65,0.3))
+			animated.append({"node":tree,"base":tree.position,"speed":1.2+i*0.2,"phase":i,"sway":0.06})
+		for i in 26:
+			var f=sphere(node,Vector3(rng.randf_range(-2.5,2.5),0.28,rng.randf_range(-2.2,2.2)),0.09,[Color(1,0.5,0.6),Color(1,0.9,0.3),Color.WHITE][i%3])
+			animated.append({"node":f,"base":f.position,"speed":2.0,"phase":i*0.7,"sway":0.05})
+		for i in 3:
+			var cl=Node3D.new(); cl.position=Vector3(-2+i*2,3.2,-1.5); node.add_child(cl)
+			sphere(cl,Vector3.ZERO,0.55,Color.WHITE,Vector3(1.6,0.55,0.8)); sphere(cl,Vector3(0.6,0.1,0),0.4,Color.WHITE)
+			animated.append({"node":cl,"base":cl.position,"speed":0.35,"phase":i*2.0,"sway":0.5})
+	elif name.contains("Campo") or name.contains("Campi"):
+		for i in 7:
+			box(node,Vector3(-2.4+i*0.8,0.22,0),Vector3(0.45,0.18,4.6),Color(0.55,0.4,0.22) if i%2==0 else Color(0.85,0.75,0.35))
+			var w=cone(node,Vector3(-2.4+i*0.8,0.75,-1.5),0.22,0.9,Color(0.95,0.8,0.3))
+			animated.append({"node":w,"base":w.position,"speed":1.6,"phase":i,"sway":0.08})
+	elif name.contains("Caverna") or name.contains("Purghe") or name.contains("Rovine"):
+		for i in 6:
+			var r=sphere(node,Vector3(-2.3+i*0.95,0.55,-1.8),0.75,Color(0.5,0.48,0.45),Vector3(1,1.25,0.8))
+			r.rotation.z=rng.randf_range(-0.3,0.3)
+		sphere(node,Vector3(0,0.75,-1.6),0.85,Color(0.12,0.1,0.1),Vector3(1.1,1.0,0.45))
+	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB") or name.contains("Luria"):
+		for i in 5:
+			var h=1.0+ (i%3)*0.55
+			box(node,Vector3(-2.2+i*1.1,h/2,-1.9),Vector3(0.85,h,0.85),Color(0.85,0.8,0.7) if name.contains("Luria") else Color(0.6,0.62,0.68))
+			cone(node,Vector3(-2.2+i*1.1,h+0.3,-1.9),0.65,0.6,Color(0.8,0.35,0.25) if name.contains("Luria") else Color(0.35,0.35,0.4))
+		var lamp=sphere(node,Vector3(2.2,1.8,1.8),0.28,Color(1,0.9,0.4))
+		animated.append({"node":lamp,"base":lamp.position,"speed":2.2,"phase":0,"sway":0.12})
+	else:
+		for i in 8:
+			var s=sphere(node,Vector3(rng.randf_range(-2.4,2.4),0.4,rng.randf_range(-2,2)),0.28,EL_COLORS[identity(card)[0]])
+			animated.append({"node":s,"base":s.position,"speed":1.5,"phase":i,"sway":0.1})
+
+func build_creature_node(card):
+	var n=Node3D.new(); var ids=identity(card); var main_c=EL_COLORS[ids[0]]
+	if card.name.contains("Maiale"):
+		sphere(n,Vector3(0,0.65,0),0.62,Color(0.95,0.6,0.68),Vector3(1.25,0.85,0.9))
+		sphere(n,Vector3(0.75,0.75,0),0.42,Color(0.95,0.6,0.68))
+		cyl(n,Vector3(1.12,0.72,0),0.2,0.22,Color(0.95,0.55,0.62)).rotation.z=PI/2
+		cone(n,Vector3(0.55,1.18,0.25),0.16,0.35,Color(0.95,0.55,0.62)); cone(n,Vector3(0.55,1.18,-0.25),0.16,0.35,Color(0.95,0.55,0.62))
+		for dx in [-0.45,0.45]: for dz in [-0.3,0.3]: cyl(n,Vector3(dx,0.22,dz),0.11,0.45,Color(0.95,0.6,0.68))
+	elif card.subtype.contains("Robot") or card.subtype.contains("Ingegnere"):
+		box(n,Vector3(0,0.85,0),Vector3(0.85,1.0,0.65),Color(0.65,0.7,0.78))
+		box(n,Vector3(0,1.65,0),Vector3(0.65,0.55,0.6),Color(0.75,0.8,0.88))
+		sphere(n,Vector3(0.18,1.7,0.32),0.09,Color(0.2,0.9,1)); sphere(n,Vector3(-0.18,1.7,0.32),0.09,Color(0.2,0.9,1))
+		cyl(n,Vector3(0,2.15,0),0.04,0.45,Color(0.4,0.4,0.45)); sphere(n,Vector3(0,2.42,0),0.12,Color(1,0.4,0.3))
+		box(n,Vector3(0.62,0.9,0),Vector3(0.25,0.85,0.25),Color(0.55,0.6,0.68)); box(n,Vector3(-0.62,0.9,0),Vector3(0.25,0.85,0.25),Color(0.55,0.6,0.68))
+	elif card.subtype.contains("Vegetale") or card.name.contains("verdura") or card.name.contains("Arbusto"):
+		cyl(n,Vector3(0,0.65,0),0.16,1.3,Color(0.35,0.65,0.3))
+		sphere(n,Vector3(0,1.55,0),0.55,Color(0.4,0.8,0.35))
+		for i in 6:
+			var a=i*PI/3; sphere(n,Vector3(cos(a)*0.55,1.85,sin(a)*0.55),0.2,Color(1,0.65,0.75))
+		sphere(n,Vector3(0.18,1.6,0.48),0.08,Color.BLACK); sphere(n,Vector3(-0.18,1.6,0.48),0.08,Color.BLACK)
+	else:
+		# humanoid / beast soft 3d
+		var cap=MeshInstance3D.new(); var cm=CapsuleMesh.new(); cm.radius=0.42; cm.height=1.35; cap.mesh=cm; cap.position=Vector3(0,0.95,0); cap.material_override=mat(main_c.lightened(0.25)); n.add_child(cap)
+		sphere(n,Vector3(0,1.85,0),0.38,Color(0.96,0.8,0.65))
+		cone(n,Vector3(0,2.35,0),0.45,0.65,main_c)
+		sphere(n,Vector3(0.14,1.9,0.34),0.06,Color.BLACK); sphere(n,Vector3(-0.14,1.9,0.34),0.06,Color.BLACK)
+	label3d(n,Vector3(0,2.75,0),card.name,42)
+	var stat=label3d(n,Vector3(0,0.18,0.85),"%d / %d"%[card.atk,card.hp],64,Color(1,0.95,0.6))
+	n.set_meta("stat_label",stat)
+	animated.append({"node":n,"base":Vector3.ZERO,"speed":1.8,"phase":rng.randf()*6,"sway":0.07,"bob_only":true})
+	return n
+
+func build_structure_node(card):
+	var n=Node3D.new()
+	if card.name.contains("Granaio") or card.name.contains("Casa"):
+		box(n,Vector3(0,0.75,0),Vector3(1.7,1.5,1.4),Color(0.75,0.45,0.3))
+		var roof=box(n,Vector3(0,1.75,0),Vector3(1.95,0.28,1.65),Color(0.55,0.25,0.18)); roof.rotation.z=0.0
+		box(n,Vector3(0,0.65,0.73),Vector3(0.7,1.15,0.08),Color(0.4,0.25,0.15))
+		var flag=box(n,Vector3(0.45,2.25,0),Vector3(0.8,0.35,0.05),Color(0.9,0.75,0.25))
+		animated.append({"node":flag,"base":flag.position,"speed":3.0,"phase":0,"sway":0.12})
+	elif card.name.contains("Serra") or card.name.contains("Sede"):
+		var glass=box(n,Vector3(0,0.85,0),Vector3(1.8,1.7,1.5),Color(0.65,0.95,0.85))
+		glass.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; glass.material_override.albedo_color.a=0.45
+		sphere(n,Vector3(0,0.65,0),0.55,Color(0.3,0.8,0.35))
+		animated.append({"node":glass,"base":glass.position,"speed":1.4,"phase":0,"sway":0.04})
+	elif card.name.contains("Fonderia") or card.name.contains("Raffinamento") or card.name.contains("Falciatore"):
+		box(n,Vector3(0,0.7,0),Vector3(1.8,1.4,1.4),Color(0.55,0.58,0.65))
+		cyl(n,Vector3(0.55,1.85,-0.3),0.28,1.1,Color(0.4,0.4,0.45))
+		var smoke=sphere(n,Vector3(0.55,2.65,-0.3),0.35,Color(0.9,0.9,0.92),Vector3(1,0.7,1))
+		animated.append({"node":smoke,"base":smoke.position,"speed":0.9,"phase":0,"sway":0.25})
+	else:
+		cyl(n,Vector3(0,1.0,0),0.75,2.0,Color(0.85,0.8,0.7))
+		cone(n,Vector3(0,2.45,0),1.0,1.0,Color(0.6,0.3,0.25))
+		box(n,Vector3(0,0.65,0.72),Vector3(0.55,1.1,0.08),Color(0.35,0.22,0.14))
+	label3d(n,Vector3(0,3.0,0),card.name,40)
+	return n
+
+func _process(delta):
+	var t=Time.get_ticks_msec()/1000.0
+	for a in animated:
+		if not is_instance_valid(a.node): continue
+		if a.get("bob_only",false):
+			a.node.position.y = a.base.y + sin(t*a.speed+a.phase)*a.sway
+		else:
+			a.node.position = a.base + Vector3(sin(t*a.speed+a.phase)*a.sway, sin(t*a.speed*1.3+a.phase)*a.sway*0.5, 0)
+			a.node.rotation.z = sin(t*a.speed+a.phase)*0.04
+
+func make_deck():
+	var pool=card_pool(); var deck=[]
+	for c in pool:
+		var copies=1
+		if c.kind=="Creatura": copies=2
+		if c.kind.begins_with("Magia"): copies=1
+		for i in copies: deck.append(c.duplicate(true))
+	deck.shuffle(); return deck.slice(0,40)
+
+func new_player():
+	return {"life":25,"deck":make_deck(),"hand":[],"mana":{},"vegetali":0,"ingranaggi":0,"lanes":[null,null,null]}
+
+func new_game():
+	players=[new_player(),new_player()]
+	for side in 2:
+		# starting terrain chosen: player Praterie for demo/choice via log, AI Yorkweather
+		var start_name = "Praterie" if side==0 else "Yorkweather City"
+		for c in card_pool():
+			if c.name==start_name: place_terrain(side,0,c,true)
+		draw_cards(side,5)
+		ensure_terrain_in_hand(side)
+	# demo pieces so board is alive immediately (Leonardo cards)
+	spawn_creature(0,0,find_card("Maiale"),true)
+	spawn_structure(0,0,find_card("Granaio"),true)
+	spawn_creature(1,0,find_card("Ingegnere"),true)
+	log_msg("Terreno iniziale scelto: Praterie. Clicca una carta in mano, poi una lane. Trascina Maiale nel Granaio per coprirlo.")
+	refresh_ui()
+
+func find_card(n):
+	for c in card_pool(): if c.name==n: return c.duplicate(true)
+	return null
+
+func draw_cards(side,n):
+	for i in n:
+		if players[side].deck.is_empty(): players[side].life-=1; log_msg("Mazzo finito: -1 vita")
+		else: players[side].hand.append(players[side].deck.pop_back())
+
+func ensure_terrain_in_hand(side):
+	for c in players[side].hand: if c.kind=="Terreno": return
+	for i in players[side].deck.size():
+		if players[side].deck[i].kind=="Terreno":
+			var t=players[side].deck[i]; players[side].deck[i]=players[side].hand[0]; players[side].hand[0]=t; return
+
+func place_terrain(side,lane,card,free=false):
+	var old=players[side].lanes[lane]
+	if old and is_instance_valid(old.node): old.node.queue_free()
+	var node=Node3D.new(); node.position=lane_pos(side,lane); add_child(node)
+	decorate_terrain(node,card)
+	label3d(node,Vector3(0,3.6,0),card.name,46)
+	var st={"card":card,"node":node,"age":0 if not free else 1,"structures":[],"creatures":[],"trap":null}
+	players[side].lanes[lane]=st
+	pickables.append({"node":node,"kind":"Terreno","side":side,"lane":lane,"ref":st})
+	# pop-in animation
+	node.scale=Vector3(0.2,0.2,0.2)
+	var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE,0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	return st
 
-func _paint_button(b: Button, bg: Color, border: Color) -> void:
-	b.add_theme_stylebox_override("normal", _style(bg, border))
-	b.add_theme_stylebox_override("hover", _style(bg.lightened(0.18), border.lightened(0.25)))
-	b.add_theme_stylebox_override("pressed", _style(bg.darkened(0.15), border))
-	b.add_theme_color_override("font_color", Color(0.96, 0.96, 0.92))
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
+func spawn_structure(side,lane,card,free=false):
+	var st=players[side].lanes[lane]; if not st: return null
+	if st.structures.size()>=st.card.slots: log_msg("Nessuno slot struttura libero"); return null
+	var node=build_structure_node(card)
+	node.position=lane_pos(side,lane)+Vector3(-1.7+st.structures.size()*1.7,0.15,-1.35 if side==0 else 1.35)
+	add_child(node)
+	var s={"card":card,"node":node,"hits":0,"max_hits":3 if card.defensive else 2,"covered":[]}
+	st.structures.append(s); pickables.append({"node":node,"kind":"Struttura","side":side,"lane":lane,"ref":s})
+	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE,0.45).set_trans(Tween.TRANS_BACK)
+	return s
 
-func _type_colors(card_type: String) -> Array:
-	match card_type:
-		"terrain": return [Color(0.13, 0.25, 0.16), Color(0.72, 0.78, 0.45)]
-		"structure": return [Color(0.25, 0.19, 0.12), Color(0.85, 0.65, 0.35)]
-		"creature": return [Color(0.28, 0.13, 0.14), Color(0.85, 0.50, 0.42)]
-		"quick": return [Color(0.11, 0.19, 0.32), Color(0.55, 0.72, 0.95)]
-		"trap": return [Color(0.23, 0.12, 0.30), Color(0.72, 0.55, 0.95)]
-	return [Color(0.2, 0.2, 0.2), Color(0.7, 0.7, 0.7)]
+func spawn_creature(side,lane,card,free=false):
+	var st=players[side].lanes[lane]; if not st: log_msg("Serve un terreno in quella lane"); return null
+	var ids=identity(card); var ok=false
+	for id in ids: if st.card.prod.has(id) or id=="Generico": ok=true
+	if not ok: log_msg("Identita' di mana non compresa nel terreno"); return null
+	var node=build_creature_node(card)
+	var idx=st.creatures.size()
+	node.position=lane_pos(side,lane)+Vector3(-1.2+idx*1.25,0.15,0.55 if side==0 else -0.55)
+	add_child(node)
+	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane}
+	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
+	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE,0.45).set_trans(Tween.TRANS_BACK)
+	return cr
 
-func _add_button(parent: Container, text: String, fn: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	_paint_button(b, Color(0.16, 0.22, 0.32), Color(0.55, 0.75, 1.0))
-	b.pressed.connect(fn)
-	parent.add_child(b)
-	return b
+func can_pay(side,cost):
+	var generic=cost.get("Generico",0); var pool=players[side].mana.duplicate()
+	for k in cost.keys():
+		if k=="Generico": continue
+		if pool.get(k,0)<cost[k]: return false
+		pool[k]-=cost[k]
+	var total=0; for k in pool.keys(): total+=pool[k]
+	return total>=generic
 
-func _new_game() -> void:
-	players = [_make_player("Tu"), _make_player("IA")]
-	current = 0
-	turn_number = 1
-	selected_hand = -1
-	selected_creature = {}
-	game_over = false
-	log_lines.clear()
-	_draw_cards(players[0], 5)
-	_draw_cards(players[1], 6) # secondo giocatore: +1 carta
-	_ensure_opening_terrain(players[0])
-	_ensure_opening_terrain(players[1])
-	_log("Nuova partita. Vita 25. Il secondo giocatore ha pescato una carta extra.")
-	_start_turn(0, false)
-	_refresh()
+func pay(side,cost):
+	for k in cost.keys():
+		if k=="Generico": continue
+		players[side].mana[k]-=cost[k]
+	var generic=cost.get("Generico",0)
+	for k in players[side].mana.keys():
+		var take=min(generic,players[side].mana[k]); players[side].mana[k]-=take; generic-=take
+		if generic<=0: break
 
-func _empty_mana() -> Dictionary:
-	return {"sangue": 0, "luce": 0, "meccanico": 0, "mente": 0, "botanico": 0}
+func capacity(side,res):
+	var cap=0
+	for lane in players[side].lanes:
+		if not lane: continue
+		for s in lane.structures: if s.card.name=="Sede del seme" and res=="vegetali": cap+=10
+		for cr in lane.creatures: if cr.card.name=="Bombospino" and res=="vegetali": cap+=5
+	return cap
 
-func _total_mana(p: Dictionary) -> int:
-	var total := 0
-	for el in ELEMENTS:
-		total += int(p["mana"][el])
-	return total
+func gain_res(side,res,n):
+	var cap=capacity(side,res)
+	players[side][res]=min(cap,players[side][res]+n)
+	if cap==0 and n>0: log_msg("Nessun contenitore: %s persi (capacita' base 0)"%res)
 
-func _can_pay(p: Dictionary, card: Dictionary) -> bool:
-	var cost := int(card.get("cost", 0))
-	var elem_cost := int(card.get("elem_cost", 0))
-	var element := str(card.get("element", ""))
-	if elem_cost > 0 and int(p["mana"].get(element, 0)) < elem_cost:
-		return false
-	return _total_mana(p) >= cost
+func build_ui():
+	ui=CanvasLayer.new(); add_child(ui)
+	var top=Label.new(); top.position=Vector2(30,20); top.add_theme_font_size_override("font_size",34); ui.add_child(top); life_label=top
+	phase_label=Label.new(); phase_label.position=Vector2(1150,18); phase_label.add_theme_font_size_override("font_size",36); ui.add_child(phase_label)
+	mana_label=Label.new(); mana_label.position=Vector2(30,70); mana_label.add_theme_font_size_override("font_size",28); ui.add_child(mana_label)
+	var logp=PanelContainer.new(); logp.position=Vector2(1500,90); logp.size=Vector2(390,520); ui.add_child(logp)
+	log_label=Label.new(); log_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; log_label.add_theme_font_size_override("font_size",22); logp.add_child(log_label)
+	var deck_label=Label.new(); deck_label.position=Vector2(35,760); deck_label.text="MAZZO\n(croce nera)"; deck_label.add_theme_font_size_override("font_size",28); ui.add_child(deck_label)
+	hand_box=HBoxContainer.new(); hand_box.position=Vector2(430,850); hand_box.size=Vector2(1060,210); hand_box.alignment=BoxContainer.ALIGNMENT_CENTER; ui.add_child(hand_box)
+	var btn=Button.new(); btn.text="AVANTI FASE"; btn.position=Vector2(1580,850); btn.size=Vector2(300,80); btn.add_theme_font_size_override("font_size",32)
+	btn.pressed.connect(advance_phase); ui.add_child(btn)
+	card_panel=PanelContainer.new(); card_panel.position=Vector2(30,180); card_panel.size=Vector2(330,470); ui.add_child(card_panel)
+	card_text=RichTextLabel.new(); card_text.bbcode_enabled=true; card_text.add_theme_font_size_override("normal_font_size",24); card_panel.add_child(card_text)
+	show_card(find_card("Praterie"))
 
-func _pay(p: Dictionary, card: Dictionary) -> void:
-	var cost := int(card.get("cost", 0))
-	var elem_cost := int(card.get("elem_cost", 0))
-	var element := str(card.get("element", ""))
-	if elem_cost > 0:
-		p["mana"][element] -= elem_cost
-		cost -= elem_cost
-	# Costo generico: paga prima con gli elementi non richiesti.
-	for el in ELEMENTS:
-		if cost <= 0:
-			break
-		if el == element:
-			continue
-		var take: int = min(cost, int(p["mana"][el]))
-		p["mana"][el] -= take
-		cost -= take
-	if cost > 0 and element != "":
-		p["mana"][element] -= cost
+func log_msg(s):
+	if log_label: log_label.text = s+"\n\n"+log_label.text.left(700)
 
-func _pay_generic(p: Dictionary, amount: int) -> bool:
-	if _total_mana(p) < amount:
-		return false
-	_pay(p, {"cost": amount, "elem_cost": 0, "element": ""})
-	return true
+func cost_pips(card):
+	var out=""
+	for k in card.cost.keys():
+		for i in card.cost[k]: out+="●" if k!="Generico" else "○"
+	return out if out!="" else "-"
 
-func _make_player(player_name: String) -> Dictionary:
-	return {
-		"name": player_name,
-		"life": START_LIFE,
-		"mana": _empty_mana(),
-		"deck": _make_deck(),
-		"hand": [],
-		"terrains": [null, null, null],
-		"creatures": [[], [], []],
-	}
+func show_card(card):
+	if not card: return
+	var bands=""
+	for id in identity(card): bands+="[color=#%s]████[/color]"%EL_COLORS[id].to_html(false)
+	card_text.text="%s\n[b]%s[/b]\n%s %s\nCosto: %s\n%s\n%s"%[bands,card.name,card.kind,card.subtype,cost_pips(card),("Attacco %d  Vita %d"%[card.atk,card.hp]) if card.kind=="Creatura" else "",card.text]
 
-func _make_deck() -> Array:
-	var deck: Array = []
-	# 11 Terreni singleton, budget produzione 15: 9 base, 1 ricco, 1 maledetto.
-	var terrain_data := [["Praterie", "botanico"], ["Bosco Basso", "botanico"], ["Collina Chiara", "luce"], ["Riva Lenta", "mente"], ["Strada Bianca", "luce"], ["Orto di Pietra", "meccanico"], ["Palude Scura", "sangue"], ["Vigna Vecchia", "botanico"], ["Cava Spenta", "meccanico"]]
-	for td in terrain_data:
-		deck.append({"type": "terrain", "name": td[0], "cost": 0, "prod": 1, "slots": 3, "tier": "base", "element": td[1]})
-	deck.append({"type": "terrain", "name": "Terrazza d'Oro", "cost": 0, "prod": 2, "slots": 2, "tier": "ricco", "element": "luce"})
-	deck.append({"type": "terrain", "name": "Pozzo Nero", "cost": 0, "prod": 3, "slots": 1, "tier": "maledetto", "element": "sangue"})
-	# 6 Strutture singleton.
-	var structures := [["Granaio", "botanico"], ["Torretta", "meccanico"], ["Serra", "botanico"], ["Cripta", "sangue"], ["Officina", "meccanico"], ["Altare", "luce"]]
-	for sd in structures:
-		deck.append({"type": "structure", "name": sd[0], "cost": 2, "elem_cost": 1, "element": sd[1], "capacity": STRUCTURE_CAPACITY})
-	# 19 Creature, massimo 4 copie per tipo.
-	_add_creatures(deck, "Maiale", 1, 1, 2, 0, 4, "botanico")
-	_add_creatures(deck, "Guardiano", 2, 2, 3, 0, 4, "luce")
-	_add_creatures(deck, "Bestia da Lane", 3, 3, 4, 0, 4, "sangue")
-	_add_creatures(deck, "Colosso Stanco", 4, 4, 5, 1, 4, "meccanico")
-	_add_creatures(deck, "Re Senza Terra", 5, 4, 6, 1, 3, "mente")
-	# 4 Oggetti: 2 Rapidi, 2 Trappole.
-	deck.append({"type": "quick", "name": "Scossa", "cost": 2, "elem_cost": 1, "element": "mente", "effect": "damage_strongest", "amount": 2})
-	deck.append({"type": "quick", "name": "Rosario", "cost": 1, "elem_cost": 1, "element": "luce", "effect": "heal", "amount": 3})
-	deck.append({"type": "trap", "name": "Confinamento", "cost": 2, "elem_cost": 1, "element": "sangue", "effect": "damage_attacker", "amount": 2})
-	deck.append({"type": "trap", "name": "Filo Teso", "cost": 1, "elem_cost": 1, "element": "meccanico", "effect": "damage_attacker", "amount": 1})
-	deck.shuffle()
-	return deck
-
-func _add_creatures(deck: Array, card_name: String, cost: int, atk: int, hp: int, upkeep: int, copies: int, element: String) -> void:
-	for i in copies:
-		deck.append({"type": "creature", "name": card_name, "cost": cost, "elem_cost": 1, "element": element, "atk": atk, "hp": hp, "upkeep": upkeep})
-
-func _ensure_opening_terrain(p: Dictionary) -> void:
-	for card in p["hand"]:
-		if card["type"] == "terrain":
-			return
-	for i in p["deck"].size():
-		if p["deck"][i]["type"] == "terrain":
-			var terrain = p["deck"][i]
-			p["deck"][i] = p["hand"][0]
-			p["hand"][0] = terrain
-			return
-
-func _draw_cards(p: Dictionary, amount: int) -> void:
-	for i in amount:
-		if p["deck"].is_empty():
-			p["life"] -= 1
-			_log("%s non ha carte da pescare e perde 1 vita." % p["name"])
-		else:
-			p["hand"].append(p["deck"].pop_back())
-
-func _start_turn(idx: int, draw_card: bool = true) -> void:
-	current = idx
-	var p: Dictionary = players[idx]
-	if draw_card:
-		_draw_cards(p, 1)
-	# Produzione: i Terreni giocati in turni precedenti producono. Il mana non si accumula.
-	p["mana"] = _empty_mana()
-	for lane in LANES:
-		var t = p["terrains"][lane]
-		if t != null and t.get("ready", false):
-			p["mana"][t["element"]] += int(t["prod"])
-			if t["tier"] == "maledetto":
-				p["life"] -= 1
-				_log("%s: il Terreno maledetto produce 3 e fa perdere 1 vita." % p["name"])
-		elif t != null:
-			t["ready"] = true
-	# Mantenimenti: se non puoi pagare, la creatura muore.
-	for lane in LANES:
-		var alive: Array = []
-		for c in p["creatures"][lane]:
-			var upkeep := int(c.get("upkeep", 0))
-			if upkeep > 0:
-				if _total_mana(p) >= upkeep:
-					_pay_generic(p, upkeep)
-					alive.append(c)
-				else:
-					_log("%s non paga il mantenimento di %s: muore." % [p["name"], c["name"]])
-			else:
-				alive.append(c)
-		p["creatures"][lane] = alive
-	_check_win()
-
-func _end_turn_common(idx: int) -> void:
-	var p: Dictionary = players[idx]
-	if p["mana"] > 0:
-		_log("%s brucia %d mana a fine turno." % [p["name"], p["mana"]])
-	p["mana"] = _empty_mana()
-	for lane in LANES:
-		for c in p["creatures"][lane]:
-			c["sick"] = false
-			c["attacked"] = false
-
-func _on_end_turn() -> void:
-	if game_over or current != 0:
-		return
-	selected_hand = -1
-	selected_creature = {}
-	_end_turn_common(0)
-	turn_number += 1
-	_start_turn(1, true)
-	_refresh()
-	if not game_over:
-		_ai_turn()
-		_end_turn_common(1)
-		_start_turn(0, true)
-	_refresh()
-
-func _play_hand_card(idx: int, lane: int) -> bool:
-	var p: Dictionary = players[current]
-	if idx < 0 or idx >= p["hand"].size():
-		return false
-	var card: Dictionary = p["hand"][idx]
-	var cost := int(card.get("cost", 0))
-	if not _can_pay(p, card):
-		_log("Mana insufficiente o elemento sbagliato per %s." % card["name"])
-		return false
-	match card["type"]:
-		"terrain":
-			var old = p["terrains"][lane]
-			if old != null:
-				if not p["creatures"][lane].is_empty() or not old["structures"].is_empty() or old.get("trap", null) != null:
-					_log("Non puoi sostituire un Terreno con creature, Strutture o Trappole nel lane.")
-					return false
-			var t := card.duplicate(true)
-			t["structures"] = []
-			t["trap"] = null
-			t["ready"] = false
-			p["terrains"][lane] = t
-			_log("%s gioca Terreno %s nel lane %d." % [p["name"], card["name"], lane + 1])
-		"structure":
-			var t = p["terrains"][lane]
-			if t == null:
-				_log("Serve un Terreno per costruire una Struttura.")
-				return false
-			if t["structures"].size() >= int(t["slots"]):
-				_log("Nessuno slot Struttura libero in questo Terreno.")
-				return false
-			t["structures"].append(card.duplicate(true))
-			_log("%s costruisce %s nel lane %d." % [p["name"], card["name"], lane + 1])
-		"creature":
-			if p["terrains"][lane] == null:
-				_log("Serve un Terreno nel lane per giocare una creatura.")
-				return false
-			var c := card.duplicate(true)
-			c["max_hp"] = c["hp"]
-			c["sick"] = true
-			c["attacked"] = false
-			c["hidden"] = false
-			p["creatures"][lane].append(c)
-			_log("%s gioca %s nel lane %d." % [p["name"], card["name"], lane + 1])
-		"trap":
-			var t = p["terrains"][lane]
-			if t == null:
-				_log("Serve un Terreno per posizionare una Trappola.")
-				return false
-			if t.get("trap", null) != null:
-				_log("Massimo 1 Trappola per Terreno.")
-				return false
-			t["trap"] = card.duplicate(true)
-			_log("%s posiziona una Trappola a faccia in giù nel lane %d." % [p["name"], lane + 1])
-		"quick":
-			_resolve_quick(current, card)
-		_:
-			return false
-	_pay(p, card)
-	p["hand"].remove_at(idx)
-	selected_hand = -1
-	_check_win()
-	return true
-
-func _resolve_quick(owner: int, card: Dictionary) -> void:
-	var p: Dictionary = players[owner]
-	var e: Dictionary = players[1 - owner]
-	match card["effect"]:
-		"heal":
-			p["life"] += int(card["amount"])
-			_log("%s gioca Rapido %s: recupera %d vita." % [p["name"], card["name"], card["amount"]])
-		"damage_strongest":
-			var best: Dictionary = {}
-			for lane in LANES:
-				for c in e["creatures"][lane]:
-					if not c["hidden"] and (best.is_empty() or int(c["atk"]) > int(best["atk"])):
-						best = c
-			if best.is_empty():
-				_log("%s gioca Rapido %s, ma non ci sono creature scoperte avversarie." % [p["name"], card["name"]])
-			else:
-				best["hp"] -= int(card["amount"])
-				_log("%s gioca Rapido %s: %d danni a %s." % [p["name"], card["name"], card["amount"], best["name"]])
-				_cleanup_dead()
-
-func _uncovered_creatures(p: Dictionary, lane: int) -> Array:
-	var out: Array = []
-	for c in p["creatures"][lane]:
-		if not c["hidden"]:
-			out.append(c)
-	return out
-
-func _attack(attacker_owner: int, lane: int, attacker: Dictionary, target: Dictionary) -> void:
-	if game_over:
-		return
-	var p: Dictionary = players[attacker_owner]
-	var e: Dictionary = players[1 - attacker_owner]
-	if attacker["sick"] or attacker["attacked"] or attacker["hidden"]:
-		_log("Questa creatura non può attaccare ora.")
-		return
-	# Trappola nel lane difensore: scatta e non si può rispondere con un Rapido.
-	var defending_terrain = e["terrains"][lane]
-	if defending_terrain != null and defending_terrain.get("trap", null) != null:
-		var trap: Dictionary = defending_terrain["trap"]
-		defending_terrain["trap"] = null
-		attacker["hp"] -= int(trap["amount"])
-		_log("Trappola %s scatta nel lane %d: %d danni a %s. Nessuna risposta Rapida possibile." % [trap["name"], lane + 1, trap["amount"], attacker["name"]])
-		_cleanup_dead()
-		if attacker["hp"] <= 0:
-			attacker["attacked"] = true
-			return
-	attacker["attacked"] = true
-	if target.is_empty():
-		if not _uncovered_creatures(e, lane).is_empty():
-			_log("Non puoi attaccare il giocatore: ci sono creature scoperte nel lane.")
-			attacker["attacked"] = false
-			return
-		e["life"] -= int(attacker["atk"])
-		_log("%s attacca direttamente %s per %d." % [attacker["name"], e["name"], attacker["atk"]])
-	else:
-		if target["hidden"]:
-			_log("Non puoi attaccare una creatura coperta in Struttura.")
-			attacker["attacked"] = false
-			return
-		target["hp"] -= int(attacker["atk"])
-		attacker["hp"] -= int(target["atk"])
-		_log("%s attacca %s: danno reciproco." % [attacker["name"], target["name"]])
-		_cleanup_dead()
-	_check_win()
-
-func _cleanup_dead() -> void:
-	for p in players:
-		for lane in LANES:
-			var alive: Array = []
-			for c in p["creatures"][lane]:
-				if int(c["hp"]) > 0:
-					alive.append(c)
-				else:
-					_log("%s muore." % c["name"])
-			p["creatures"][lane] = alive
-
-func _on_toggle_hide() -> void:
-	if game_over or current != 0 or selected_creature.is_empty():
-		return
-	var lane := int(selected_creature["lane"])
-	var creature: Dictionary = selected_creature["creature"]
-	var p: Dictionary = players[0]
-	if _total_mana(p) < MOVE_COST:
-		_log("Serve 1 mana per entrare o uscire da una Struttura.")
-		_refresh()
-		return
-	if creature["hidden"]:
-		creature["hidden"] = false
-		_pay_generic(p, MOVE_COST)
-		_log("%s esce dalla Struttura e si scopre." % creature["name"])
-	else:
-		var t = p["terrains"][lane]
-		if t == null or t["structures"].is_empty():
-			_log("Nessuna Struttura in questo lane.")
-			_refresh()
-			return
-		var hidden_count := 0
-		for c in p["creatures"][lane]:
-			if c["hidden"]:
-				hidden_count += 1
-		var capacity := 0
-		for s in t["structures"]:
-			capacity += int(s["capacity"])
-		if hidden_count >= capacity:
-			_log("Strutture piene in questo lane.")
-			_refresh()
-			return
-		creature["hidden"] = true
-		_pay_generic(p, MOVE_COST)
-		_log("%s entra in Struttura e si copre. Il lane resta scoperto." % creature["name"])
-	_refresh()
-
-func _ai_turn() -> void:
-	var p: Dictionary = players[1]
-	var e: Dictionary = players[0]
-	_log("Turno IA.")
-	# Terreni.
-	var i := 0
-	while i < p["hand"].size():
-		if p["hand"][i]["type"] == "terrain":
-			var lane := -1
-			for l in LANES:
-				if p["terrains"][l] == null:
-					lane = l
-					break
-			if lane >= 0 and _play_hand_card(i, lane):
-				continue
-		i += 1
-	# Strutture e Trappole semplici.
-	i = 0
-	while i < p["hand"].size():
-		var card: Dictionary = p["hand"][i]
-		if card["type"] in ["structure", "trap"] and _can_pay(p, card):
-			var done := false
-			for lane in LANES:
-				if _play_hand_card(i, lane):
-					done = true
-					break
-			if done:
-				continue
-		i += 1
-	# Creature: più costose prima, lane avversario scoperto preferito.
-	while true:
-		var best_idx := -1
-		var best_cost := -1
-		for idx in p["hand"].size():
-			var card: Dictionary = p["hand"][idx]
-			if card["type"] == "creature" and _can_pay(p, card) and int(card["cost"]) > best_cost:
-				best_idx = idx
-				best_cost = int(card["cost"])
-		if best_idx < 0:
-			break
-		var lane_choice := -1
-		for lane in LANES:
-			if p["terrains"][lane] != null and _uncovered_creatures(e, lane).is_empty():
-				lane_choice = lane
-				break
-		if lane_choice < 0:
-			for lane in LANES:
-				if p["terrains"][lane] != null:
-					lane_choice = lane
-					break
-		if lane_choice < 0 or not _play_hand_card(best_idx, lane_choice):
-			break
-	# Attacchi.
-	for lane in LANES:
-		var attackers: Array = p["creatures"][lane].duplicate()
-		for a in attackers:
-			if game_over:
-				return
-			if a["sick"] or a["attacked"] or a["hidden"] or int(a["hp"]) <= 0:
-				continue
-			var targets := _uncovered_creatures(e, lane)
-			if targets.is_empty():
-				_attack(1, lane, a, {})
-			else:
-				var target: Dictionary = targets[0]
-				for t in targets:
-					if int(t["hp"]) <= int(a["atk"]):
-						target = t
-						break
-				_attack(1, lane, a, target)
-
-func _check_win() -> void:
-	if players[0]["life"] <= 0 and players[1]["life"] <= 0:
-		game_over = true
-		_log("Pareggio.")
-	elif players[1]["life"] <= 0:
-		game_over = true
-		_log("Hai vinto.")
-	elif players[0]["life"] <= 0:
-		game_over = true
-		_log("Ha vinto l'IA.")
-
-func _log(text: String) -> void:
-	log_lines.append(text)
-	if log_label != null:
-		log_label.modulate = Color(1.25, 1.18, 0.95)
-		var tw := create_tween()
-		tw.tween_property(log_label, "modulate", Color.WHITE, 0.45)
-	if log_lines.size() > 22:
-		log_lines.pop_front()
-
-func _cost_pips(card: Dictionary) -> String:
-	var pips := ""
-	for i in int(card.get("elem_cost", 0)):
-		pips += "●"
-	for i in int(card.get("cost", 0)) - int(card.get("elem_cost", 0)):
-		pips += "○"
-	return pips if pips != "" else "—"
-
-func _slug(name: String) -> String:
-	var out := ""
-	for ch in name.to_lower():
-		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
-			out += ch
-		elif out != "" and not out.ends_with("_"):
-			out += "_"
-	return out.trim_suffix("_")
-
-func _card_face(card: Dictionary) -> Texture2D:
-	var key := _slug(card["name"])
-	if not card_textures.has(key):
-		var path := "res://assets/cards/" + key + ".jpg"
-		card_textures[key] = load(path) if ResourceLoader.exists(path) else card_textures[card["type"]]
-	return card_textures[key]
-
-func _card_overlay_text(card: Dictionary) -> String:
-	var symbol: String = ELEMENT_SYMBOL.get(card.get("element", ""), "")
-	match card["type"]:
-		"terrain":
-			return "%s %s\n\n\n\n\n◆ %d  ▦ %d" % [card["name"].to_upper(), symbol, card["prod"], card["slots"]]
-		"creature":
-			return "%s %s\n%s\n\n\n\n[%d] [%d]" % [card["name"].to_upper(), symbol, _cost_pips(card), card["atk"], card["hp"]]
-		_:
-			return "%s %s\n%s" % [card["name"].to_upper(), symbol, _cost_pips(card)]
-
-func _card_text(card: Dictionary) -> String:
-	match card["type"]:
-		"terrain":
-			var symbol := "⛰"
-			if card["tier"] == "ricco": symbol = "◆"
-			if card["tier"] == "maledetto": symbol = "☠"
-			return "%s %s\n\n%s\n\n◆ %d   ▦ %d" % [symbol, ELEMENT_SYMBOL[card["element"]], card["name"], card["prod"], card["slots"]]
-		"structure":
-			return "⌂ %s\n\n%s\n\n%s   ♟ %d" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card), card["capacity"]]
-		"creature":
-			var extra := ""
-			if int(card["upkeep"]) > 0:
-				extra = "   ↻◆%d" % card["upkeep"]
-			return "♞ %s\n\n%s\n\n%s\n⚔ %d   ♥ %d%s" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card), card["atk"], card["hp"], extra]
-		"quick":
-			return "⚡ %s\n\n%s\n\n%s" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card)]
-		"trap":
-			return "◈ %s\n\n%s\n\n%s" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card)]
-	return card["name"]
-
-func _refresh() -> void:
-	for child in enemy_row.get_children():
-		child.queue_free()
-	for child in player_row.get_children():
-		child.queue_free()
-	lane_controls.clear()
-	for child in hand_box.get_children():
-		child.queue_free()
-	var p: Dictionary = players[0]
-	var e: Dictionary = players[1]
-	enemy_life_label.text = "♥ %d" % e["life"]
-	player_life_label.text = "♥ %d" % p["life"]
-	turn_label.text = "TURNO DI: TU" if current == 0 else "TURNO DI: IA"
-	var mana_parts: Array[String] = []
-	for el in ELEMENTS:
-		if int(p["mana"][el]) > 0:
-			mana_parts.append("%s %d" % [ELEMENT_SYMBOL[el], p["mana"][el]])
-	mana_label.text = "MANA\n" + ("  ".join(mana_parts) if not mana_parts.is_empty() else "—")
-	deck_label.text = "🂠\n\nMAZZO\n%d" % p["deck"].size()
-	status_label.text = "Turno %d" % turn_number
-	if game_over:
-		status_label.text += " — PARTITA FINITA"
-	if selected_hand >= 0:
-		instruction_label.text = "Trascina la carta su un campo, o clicca il campo."
-	elif not selected_creature.is_empty():
-		instruction_label.text = "Scegli un bersaglio."
-	else:
-		instruction_label.text = "Passa sopra una carta per vederla, trascinala per usarla."
-	for lane in LANES:
-		var ep := _lane_panel(1, lane)
-		enemy_row.add_child(ep)
-		var pp := _lane_panel(0, lane)
-		player_row.add_child(pp)
-
-	for idx in p["hand"].size():
-		var card: Dictionary = p["hand"][idx]
-		var b := Button.new()
-		b.text = ""
-		b.flat = true
-		var face := TextureRect.new()
-		face.texture = _card_face(card)
-		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		face.set_anchors_preset(Control.PRESET_FULL_RECT)
-		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		face.custom_minimum_size = Vector2.ZERO
-		b.add_child(face)
-		b.add_theme_color_override("font_shadow_color", Color.BLACK)
-		b.add_theme_constant_override("shadow_offset_x", 2)
-		b.add_theme_constant_override("shadow_offset_y", 2)
-		b.custom_minimum_size = Vector2(150, 212)
-		b.add_theme_font_size_override("font_size", 20)
-		var colors := _type_colors(card["type"])
-		_paint_button(b, colors[0], colors[1])
-		if not _can_pay(p, card):
-			b.modulate = Color(0.55, 0.55, 0.55)
-			b.tooltip_text = "Mana insufficiente o elemento sbagliato"
-		if idx == selected_hand:
-			b.text = "▶ " + b.text
-			_paint_button(b, colors[0].lightened(0.25), Color(1.0, 0.9, 0.35))
-		b.pivot_offset = Vector2(75, 212)
-		var center := float(p["hand"].size() - 1) / 2.0
-		b.rotation_degrees = (float(idx) - center) * 4.0
-		b.mouse_entered.connect(_on_card_hover.bind(b, true))
-		b.mouse_exited.connect(_on_card_hover.bind(b, false))
-		b.gui_input.connect(_on_card_gui_input.bind(idx, b))
-		b.pressed.connect(_on_hand_pressed.bind(idx))
+func refresh_ui():
+	if not life_label: return
+	life_label.text="♥ Tu %d    ♥ Avversario %d    TURNO DI: %s (turno %d)"%[players[0].life,players[1].life,"TE" if turn_owner==0 else "IA",turn_num]
+	phase_label.text="Fase: "+PHASES[phase_idx]
+	var m="MANA: "
+	for k in EL_COLORS.keys(): if players[0].mana.get(k,0)>0: m+="%s %d  "%[k,players[0].mana[k]]
+	m+="| Vegetali %d/%d Ingranaggi %d | Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,moves_left]
+	mana_label.text=m
+	for ch in hand_box.get_children(): ch.queue_free()
+	for i in players[0].hand.size():
+		var c=players[0].hand[i]; var b=Button.new()
+		b.custom_minimum_size=Vector2(150,205); b.rotation_degrees=(i-players[0].hand.size()/2.0)*4
+		b.text="%s\n%s\n%s\n%s"%[c.name,c.kind,cost_pips(c),("%d/%d"%[c.atk,c.hp]) if c.kind=="Creatura" else ""]
+		b.add_theme_font_size_override("font_size",19)
+		var idx=i
+		b.pressed.connect(func(): selected_hand=idx; show_card(players[0].hand[idx]); log_msg("Selezionata %s: clicca una lane"%c.name))
+		b.mouse_entered.connect(func(): b.scale=Vector2(1.18,1.18); show_card(c))
+		b.mouse_exited.connect(func(): b.scale=Vector2.ONE)
 		hand_box.add_child(b)
+	if players[0].life<=0 or players[1].life<=0:
+		game_over=true; phase_label.text="VITTORIA!" if players[1].life<=0 else "SCONFITTA"
 
-	log_label.text = "\n".join(log_lines)
-	call_deferred("_layout_hand")
+func play_selected_on_lane(lane):
+	if selected_hand<0 or selected_hand>=players[0].hand.size(): return
+	var card=players[0].hand[selected_hand]
+	if not (phase_idx in [5,7]) and card.kind!="Magia rapida":
+		log_msg("Puoi giocare carte in Fase principale/secondaria"); return
+	if not can_pay(0,card.cost): log_msg("Mana insufficiente per "+card.name); return
+	var done=false
+	if card.kind=="Terreno":
+		var st=players[0].lanes[lane]
+		if st and (not st.creatures.is_empty() or not st.structures.is_empty()): log_msg("Lane occupata: terreno non sostituibile"); return
+		place_terrain(0,lane,card); done=true
+	elif card.kind=="Struttura":
+		done = spawn_structure(0,lane,card)!=null
+	elif card.kind=="Creatura":
+		done = spawn_creature(0,lane,card)!=null
+	elif card.kind=="Magia trappola":
+		var st=players[0].lanes[lane]
+		if st and st.trap==null:
+			st.trap=card; var n=box(self,lane_pos(0,lane)+Vector3(2.2,0.5,1.8),Vector3(0.9,0.12,1.3),Color(0.15,0.12,0.2)); n.rotation.y=0.4; done=true
+		else: log_msg("Massimo 1 trappola per terreno")
+	elif card.kind.begins_with("Magia"):
+		done=true; resolve_magic(0,card,lane)
+	if done:
+		pay(0,card.cost); players[0].hand.remove_at(selected_hand); selected_hand=-1
+		log_msg("Giocata "+card.name); refresh_ui()
 
-func _layout_hand() -> void:
-	if hand_box == null:
-		return
-	var cards := hand_box.get_children()
-	var count := cards.size()
-	if count == 0:
-		return
-	var card_w := 150.0
-	var spacing: float = min(118.0, max(62.0, (hand_box.size.x - card_w) / max(1.0, float(count - 1)))) if count > 1 else 0.0
-	var total_w: float = card_w + spacing * float(count - 1)
-	var start_x: float = (hand_box.size.x - total_w) / 2.0
-	var center := float(count - 1) / 2.0
-	for i in count:
-		var b: Button = cards[i]
-		var offset := float(i) - center
-		var pos := Vector2(start_x + spacing * float(i), 28.0 + abs(offset) * 13.0)
-		var rot := offset * 5.0
-		b.size = Vector2(card_w, 212)
-		b.position = pos
-		b.rotation_degrees = rot
-		b.pivot_offset = Vector2(card_w / 2.0, 212)
-		b.set_meta("base_pos", pos)
-		b.set_meta("base_rot", rot)
-		b.z_index = i
+func resolve_magic(side,card,lane):
+	var enemy=1-side
+	if card.name=="Rosario":
+		var st=players[side].lanes[lane]
+		if st and not st.creatures.is_empty(): st.creatures[0].hp+=2; update_stat(st.creatures[0])
+	elif card.name=="Carnificazione":
+		for s in 2: for l in players[s].lanes: if l: for cr in l.creatures: cr.atk=2; cr.hp=1; update_stat(cr)
+	elif card.name=="Aggrovigliare" or card.name=="Florealizzazione":
+		var st=players[enemy].lanes[lane]
+		if st and not st.creatures.is_empty():
+			var cr=st.creatures[0]
+			if card.name=="Florealizzazione": cr.atk=1; cr.hp=1
+			else: cr.sick=true
+			update_stat(cr)
+	elif card.name=="Parassita del maiale":
+		var st=players[enemy].lanes[lane]
+		if st and not st.creatures.is_empty(): st.creatures[0].hp-=1; check_deaths()
+	log_msg("Magia risolta: "+card.name)
 
-func _lane_panel(owner: int, lane: int) -> PanelContainer:
-	var p: Dictionary = players[owner]
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	lane_controls[str(owner) + ":" + str(lane)] = panel
-	if owner == 0:
-		panel.add_theme_stylebox_override("panel", _style(Color(0.08, 0.13, 0.11), Color(0.45, 0.62, 0.42), 14, 2))
+func update_stat(cr):
+	var l=cr.node.get_meta("stat_label"); if l: l.text="%d / %d"%[cr.atk,cr.hp]
+
+func check_deaths():
+	for side in 2:
+		for lane in players[side].lanes:
+			if not lane: continue
+			for cr in lane.creatures.duplicate():
+				if cr.hp<=0:
+					if cr.card.name=="Grande uomo verdura": gain_res(side,"vegetali",5)
+					lane.creatures.erase(cr); cr.node.queue_free(); log_msg(cr.card.name+" va al cimitero")
+			for s in lane.structures.duplicate():
+				if s.hits>=s.max_hits:
+					lane.structures.erase(s); s.node.queue_free(); log_msg(s.card.name+" distrutta")
+	refresh_ui()
+
+func attack_lane(cr,lane):
+	if cr.sick: log_msg("Malessere da evocazione"); return
+	if cr.attacked: log_msg("Ha gia' attaccato"); return
+	if cr.covered_by: log_msg("Creatura coperta non attacca"); return
+	cr.attacked=true
+	var start=cr.node.position
+	var target=lane_pos(1,lane)+Vector3(0,0.4,0)
+	var tw=create_tween()
+	tw.tween_property(cr.node,"position",target,0.38).set_trans(Tween.TRANS_QUAD)
+	tw.tween_callback(func(): resolve_attack(cr,lane))
+	tw.tween_property(cr.node,"position",start,0.38).set_trans(Tween.TRANS_QUAD)
+
+func resolve_attack(cr,lane):
+	var st=players[1].lanes[lane]
+	# trap trigger, cannot respond with quick magic
+	if st and st.trap:
+		log_msg("Trappola rivelata: "+st.trap.name+" (niente Magie rapide in risposta)")
+		if st.trap.name=="Semitrappola": cr.hp-=cr.hp
+		else: cr.sick=true
+		st.trap=null; check_deaths(); return
+	var defenders=[]
+	if st:
+		for d in st.creatures: if not d.covered_by: defenders.append(d)
+	if defenders.is_empty():
+		players[1].life-=cr.atk; log_msg("%s colpisce direttamente per %d"%[cr.card.name,cr.atk])
 	else:
-		panel.add_theme_stylebox_override("panel", _style(Color(0.14, 0.09, 0.10), Color(0.72, 0.42, 0.40), 14, 2))
-	var box := VBoxContainer.new()
-	panel.add_child(box)
-	var t = p["terrains"][lane]
-	var header := Button.new()
-	header.flat = true
-	var terrain_face := TextureRect.new()
-	terrain_face.texture = _card_face(t) if t != null else card_textures["terrain"]
-	terrain_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	terrain_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	terrain_face.set_anchors_preset(Control.PRESET_FULL_RECT)
-	terrain_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	terrain_face.custom_minimum_size = Vector2.ZERO
-	header.add_child(terrain_face)
-	header.add_theme_color_override("font_shadow_color", Color.BLACK)
-	header.add_theme_constant_override("shadow_offset_x", 2)
-	header.add_theme_constant_override("shadow_offset_y", 2)
-	header.custom_minimum_size = Vector2(0, 120)
-	header.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	header.add_theme_font_size_override("font_size", 26)
-	if t == null:
-		header.text = "·\n\n—"
-	else:
-		var symbol := "⛰"
-		if t["tier"] == "ricco": symbol = "◆"
-		if t["tier"] == "maledetto": symbol = "☠"
-		var slots := ""
-		for i in int(t["slots"]):
-			slots += "⌂ " if i < t["structures"].size() else "▢ "
-		var trap_text := "   ◈" if t.get("trap", null) != null else ""
-		header.text = "◈" if t.get("trap", null) != null else ""
-	if t == null:
-		_paint_button(header, Color(0.13, 0.13, 0.15), Color(0.45, 0.45, 0.50))
-	elif t["tier"] == "maledetto":
-		_paint_button(header, Color(0.28, 0.08, 0.30), Color(0.85, 0.45, 1.0))
-	elif t["tier"] == "ricco":
-		_paint_button(header, Color(0.38, 0.30, 0.10), Color(1.0, 0.82, 0.35))
-	else:
-		_paint_button(header, Color(0.14, 0.30, 0.17), Color(0.50, 0.90, 0.50))
-	header.pressed.connect(_on_lane_pressed.bind(owner, lane))
-	box.add_child(header)
-	if t != null:
-		for s in t["structures"]:
-			var sl := Label.new()
-			sl.text = "⌂ %s  ♟%d" % [s["name"], s["capacity"]]
-			box.add_child(sl)
-	for c in p["creatures"][lane]:
-		var b := Button.new()
-		var state := ""
-		if c["hidden"]:
-			state += " [coperta]"
-		if c["sick"]:
-			state += " [summon sickness]"
-		elif c["attacked"]:
-			state += " [ha attaccato]"
-		b.custom_minimum_size = Vector2(0, 40)
-		b.add_theme_font_size_override("font_size", 19)
-		b.text = "⚔ %d   ♥ %d   %s%s" % [c["atk"], c["hp"], c["name"], state]
-		if c["hidden"]:
-			_paint_button(b, Color(0.22, 0.18, 0.30), Color(0.65, 0.55, 0.95))
-		elif owner == 0 and not c["sick"] and not c["attacked"]:
-			_paint_button(b, Color(0.38, 0.18, 0.14), Color(1.0, 0.65, 0.40))
-		else:
-			_paint_button(b, Color(0.24, 0.20, 0.20), Color(0.65, 0.60, 0.58))
-		b.pressed.connect(_on_creature_pressed.bind(owner, lane, c))
-		box.add_child(b)
-	if owner == 1 and not selected_creature.is_empty() and int(selected_creature["lane"]) == lane:
-		if _uncovered_creatures(p, lane).is_empty():
-			var direct := Button.new()
-			direct.text = "⚔ ATTACCA IL GIOCATORE"
-			_paint_button(direct, Color(0.55, 0.12, 0.10), Color(1.0, 0.45, 0.35))
-			direct.pressed.connect(_on_direct_attack.bind(lane))
-			box.add_child(direct)
-	return panel
+		var d=defenders[0]; d.hp-=cr.atk; cr.hp-=d.atk
+		log_msg("%s attacca %s: danno reciproco"%[cr.card.name,d.card.name])
+		update_stat(d); update_stat(cr)
+	check_deaths(); refresh_ui()
 
-func _on_card_hover(b: Button, entered: bool) -> void:
-	if drag_button == b:
-		return
-	var tween := create_tween()
-	tween.set_parallel(true)
-	if entered:
-		b.z_index = 50
-		tween.tween_property(b, "scale", Vector2(1.14, 1.14), 0.16)
-		tween.tween_property(b, "rotation_degrees", 0.0, 0.16)
-		if b.has_meta("base_pos"):
-			tween.tween_property(b, "position", b.get_meta("base_pos") + Vector2(0, -48), 0.16)
-	else:
-		tween.tween_property(b, "scale", Vector2.ONE, 0.16)
-		if b.has_meta("base_pos"):
-			tween.tween_property(b, "position", b.get_meta("base_pos"), 0.16)
-			tween.tween_property(b, "rotation_degrees", b.get_meta("base_rot"), 0.16)
-		b.z_index = 0
+func advance_phase():
+	if game_over: return
+	if turn_owner==1: return
+	phase_idx+=1
+	if phase_idx>=PHASES.size():
+		end_turn(); return
+	run_phase(0)
+	refresh_ui()
 
-func _on_card_gui_input(event: InputEvent, idx: int, b: Button) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+func run_phase(side):
+	var ph=PHASES[phase_idx]
+	log_msg("Fase: "+ph)
+	if ph=="Pesca": draw_cards(side,1)
+	elif ph=="Effetti continuativi":
+		for lane in players[side].lanes:
+			if lane:
+				for cr in lane.creatures:
+					if cr.card.name=="Agricoltore solitario" and cr.covered_by: gain_res(side,"vegetali",1)
+				for s in lane.structures:
+					if s.card.name=="Fonderia BioTech": gain_res(side,"ingranaggi",1)
+	elif ph=="Produzioni":
+		for lane in players[side].lanes:
+			if lane and lane.age>0:
+				for k in lane.card.prod.keys(): players[side].mana[k]=players[side].mana.get(k,0)+lane.card.prod[k]
+				if lane.card.name=="Campo agricolo":
+					for cr in lane.creatures: if cr.card.subtype.contains("Agricoltore"): gain_res(side,"vegetali",1)
+	elif ph=="Principale": moves_left=1
+	elif ph=="Finale": pass
+
+func end_turn():
+	players[turn_owner].mana.clear() # mana burns
+	for lane in players[turn_owner].lanes:
+		if lane: lane.age+=1
+	turn_owner=1-turn_owner; phase_idx=0
+	if turn_owner==0:
+		turn_num+=1
+		for lane in players[0].lanes: if lane: for cr in lane.creatures: cr.sick=false; cr.attacked=false
+		run_phase(0); refresh_ui()
+	else:
+		refresh_ui(); await get_tree().create_timer(0.7).timeout; ai_turn()
+
+func ai_turn():
+	# simple AI through phases
+	for i in 5:
+		phase_idx=i; run_phase(1); refresh_ui(); await get_tree().create_timer(0.35).timeout
+	phase_idx=5; run_phase(1)
+	# play terrain if empty lane
+	for i in players[1].hand.size():
+		var c=players[1].hand[i]
+		if c.kind=="Terreno":
+			for lane in 3:
+				if players[1].lanes[lane]==null:
+					place_terrain(1,lane,c); players[1].hand.remove_at(i); break
+			break
+	# play affordable creatures/structures
+	var played=true
+	while played:
+		played=false
+		for i in players[1].hand.size():
+			var c=players[1].hand[i]
+			if can_pay(1,c.cost) and (c.kind=="Creatura" or c.kind=="Struttura"):
+				for lane in 3:
+					var ok=false
+					if c.kind=="Creatura": ok=spawn_creature(1,lane,c)!=null
+					else: ok=spawn_structure(1,lane,c)!=null
+					if ok:
+						pay(1,c.cost); players[1].hand.remove_at(i); played=true; log_msg("IA gioca "+c.name); break
+				if played: break
+	refresh_ui(); await get_tree().create_timer(0.6).timeout
+	phase_idx=6; log_msg("Fase: Combattimento IA")
+	for lane in players[1].lanes:
+		if lane:
+			for cr in lane.creatures:
+				if not cr.sick and not cr.covered_by:
+					cr.attacked=true
+					var target_lane=cr.lane
+					var st=players[0].lanes[target_lane]
+					var defs=[]
+					if st: for d in st.creatures: if not d.covered_by: defs.append(d)
+					var start=cr.node.position
+					var tw=create_tween(); tw.tween_property(cr.node,"position",lane_pos(0,target_lane)+Vector3(0,0.4,0),0.35)
+					tw.tween_property(cr.node,"position",start,0.35)
+					if defs.is_empty(): players[0].life-=cr.atk
+					else: defs[0].hp-=cr.atk; cr.hp-=defs[0].atk; update_stat(defs[0]); update_stat(cr)
+					await get_tree().create_timer(0.45).timeout
+					check_deaths()
+	for lane in players[1].lanes: if lane: for cr in lane.creatures: cr.sick=false; cr.attacked=false
+	phase_idx=8; refresh_ui(); await get_tree().create_timer(0.4).timeout
+	end_turn()
+
+func pick_at(screen_pos):
+	var best=null; var best_d=150.0
+	for p in pickables:
+		if not is_instance_valid(p.node): continue
+		var sp=cam.unproject_position(p.node.global_position+Vector3(0,0.8,0))
+		var d=sp.distance_to(screen_pos)
+		if d<best_d: best_d=d; best=p
+	return best
+
+func lane_at(screen_pos):
+	var best=-1; var best_d=1e9
+	for side in 2:
+		for lane in 3:
+			var sp=cam.unproject_position(lane_pos(side,lane))
+			var d=sp.distance_to(screen_pos)
+			if d<best_d: best_d=d; best=lane*10+side
+	return best
+
+func _unhandled_input(event):
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			dragging_idx = idx
-			drag_button = b
-			drag_offset = b.get_global_mouse_position() - b.global_position
-			b.z_index = 20
-			b.top_level = true
-			b.global_position = b.get_global_mouse_position() - drag_offset
-		elif dragging_idx == idx:
-			_finish_drag(idx, b)
-
-func _input(event: InputEvent) -> void:
-	if drag_button != null and event is InputEventMouseMotion:
-		drag_button.global_position = get_global_mouse_position() - drag_offset
-		var velocity_x: float = event.relative.x
-		drag_button.rotation_degrees = clamp(velocity_x * 0.35, -14.0, 14.0)
-
-func _finish_drag(idx: int, b: Button) -> void:
-	var drop := get_global_mouse_position()
-	var played := false
-	var card: Dictionary = players[0]["hand"][idx] if idx < players[0]["hand"].size() else {}
-	if not card.is_empty() and card["type"] == "quick":
-		played = _play_hand_card(idx, 0)
-	else:
-		for lane in LANES:
-			var panel: Control = lane_controls.get("0:" + str(lane), null)
-			if panel != null and panel.get_global_rect().has_point(drop):
-				played = _play_hand_card(idx, lane)
-				break
-	dragging_idx = -1
-	drag_button = null
-	if not played:
-		_log("Carta non giocata: trascinala su uno dei tuoi campi.")
-	_refresh()
-
-func _on_hand_pressed(idx: int) -> void:
-	if game_over or current != 0:
-		return
-	var card: Dictionary = players[0]["hand"][idx]
-	if card["type"] == "quick":
-		_play_hand_card(idx, 0)
-	else:
-		selected_hand = idx
-		selected_creature = {}
-		_log("Selezionata %s. Ora clicca un tuo lane." % card["name"])
-	_refresh()
-
-func _on_lane_pressed(owner: int, lane: int) -> void:
-	if game_over or current != 0:
-		return
-	if owner == 0 and selected_hand >= 0:
-		_play_hand_card(selected_hand, lane)
-	_refresh()
-
-func _on_creature_pressed(owner: int, lane: int, creature: Dictionary) -> void:
-	if game_over or current != 0:
-		return
-	if owner == 0:
-		selected_creature = {"lane": lane, "creature": creature}
-		selected_hand = -1
-		_log("Selezionata %s." % creature["name"])
-	else:
-		if selected_creature.is_empty():
-			_log("Prima seleziona una tua creatura.")
-		elif int(selected_creature["lane"]) != lane:
-			_log("Puoi attaccare solo nel lane davanti alla tua creatura.")
+			drag_start=event.position; dragging=false
+			var p=pick_at(event.position)
+			if p and p.kind=="Creatura" and p.side==0:
+				drag_creature=p.ref
+			else:
+				drag_creature=null
 		else:
-			_attack(0, lane, selected_creature["creature"], creature)
-			selected_creature = {}
-	_refresh()
+			if drag_creature and dragging:
+				# drop: near own structure?
+				var p=pick_at(event.position)
+				if p and p.kind=="Struttura" and p.side==0 and moves_left>0:
+					drag_creature.covered_by=p.ref; p.ref.covered.append(drag_creature)
+					drag_creature.node.position=p.node.position+Vector3(0,0.25,0.9)
+					drag_creature.node.scale=Vector3(0.72,0.72,0.72); moves_left-=1
+					log_msg(drag_creature.card.name+" coperta in "+p.ref.card.name)
+				else:
+					var st=players[0].lanes[drag_creature.lane]
+					var idx=st.creatures.find(drag_creature)
+					drag_creature.node.position=lane_pos(0,drag_creature.lane)+Vector3(-1.2+idx*1.25,0.15,0.55)
+				drag_creature=null; dragging=false; refresh_ui(); return
+			handle_click(event.position)
+	elif event is InputEventMouseMotion and drag_creature and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if event.position.distance_to(drag_start)>18:
+			dragging=true
+			var from=cam.project_ray_origin(event.position); var dir=cam.project_ray_normal(event.position)
+			if abs(dir.y)>0.001:
+				var t=(0.6-from.y)/dir.y; var pos=from+dir*t
+				drag_creature.node.position=Vector3(clamp(pos.x,-9,9),0.6,clamp(pos.z,-6,6))
 
-func _on_direct_attack(lane: int) -> void:
-	if selected_creature.is_empty():
-		return
-	_attack(0, lane, selected_creature["creature"], {})
-	selected_creature = {}
-	_refresh()
+func handle_click(pos):
+	if turn_owner!=0 or game_over: return
+	var p=pick_at(pos)
+	if selected_hand>=0:
+		var la=lane_at(pos); var lane=la/10; var side=la%10
+		if side==0: play_selected_on_lane(lane); return
+	if p:
+		show_card(p.ref.card)
+		if p.kind=="Creatura" and p.side==0 and phase_idx==6:
+			selected_attacker=p.ref; log_msg("Attaccante: "+p.ref.card.name+". Clicca una lane avversaria")
+			return
+		if p.kind=="Struttura" and p.side==1 and selected_attacker and phase_idx==6:
+			selected_attacker.attacked=true; p.ref.hits+=1
+			log_msg("Colpo alla struttura %s (%d/%d)"%[p.ref.card.name,p.ref.hits,p.ref.max_hits])
+			selected_attacker=null; check_deaths(); return
+	if selected_attacker and phase_idx==6:
+		var la=lane_at(pos); var lane=la/10; var side=la%10
+		if side==1:
+			attack_lane(selected_attacker,lane); selected_attacker=null

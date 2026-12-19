@@ -1,38 +1,22 @@
-# Paesaggio - prototipo Godot
+# Paesaggio v2 (Godot 4.x)
 
-Base giocabile in Godot 4.3: giocatore contro IA semplice.
+Rifatto da capo con le novità di Leonardo. Solo carte di Leonardo, niente carte inventate da Kill.
 
-## Regole implementate
+## Aprire
+Godot 4.7: Importa / Apri la cartella del progetto (quella con `project.godot`), poi Play (F6/F5). Fullscreen 1920x1080.
 
-- Vita 25, mazzo 40, mano iniziale 5; il secondo giocatore pesca 1 carta extra.
-- Paesaggio con 3 lane per giocatore.
-- Terreni singleton: base produce 1 con 3 slot Struttura, ricco produce 2 con 2 slot, maledetto produce 3 con 1 slot e fa perdere 1 vita a turno.
-- Budget di produzione del mazzo di test: 15.
-- Strutture singleton. Segnaposto provvisorio: capienza 2 creature, entrare o uscire costa 1 mana.
-- Creature e Oggetti fino a 4 copie nel design del mazzo.
-- Mana non accumulato: a fine turno brucia.
-- Creatura appena giocata con summon sickness.
-- Combattimento con danno reciproco, solo nel lane davanti.
-- Se il lane avversario non ha creature scoperte, attacco diretto al giocatore.
-- Creature in Struttura sono coperte e non proteggono il lane.
-- Terreno sostituibile solo se nel lane non ci sono creature, Strutture o Trappole.
-- Oggetti Rapidi dalla mano; Trappole a faccia in giù, massimo 1 per Terreno, costo pagato al posizionamento, non rispondibili con Rapidi.
+## Controlli
+- Clicca una carta in mano (ventaglio in basso, hover ingrandisce), poi clicca una tua lane per giocarla.
+- Trascina una tua creatura dentro una tua struttura per coprirla (1 spostamento in Fase principale).
+- In Fase di combattimento: clicca una tua creatura, poi una lane avversaria per attaccare (animazione di lancio). Clicca una struttura avversaria per colpirla: strutture giù con 2 colpi, difensive con 3.
+- Clicca qualunque cosa piazzata: pannello carta a sinistra con fascia laterale dei colori identità.
+- Bottone AVANTI FASE per avanzare nelle fasi: Pesca, effetti continuativi, mantenimenti speciali, produzioni, mantenimenti normali, principale, combattimento, secondaria, finale.
 
-## Come giocare
+## Implementato
+Lane che si trasformano animate col terreno (Praterie con alberi/fiori/nuvole, Campo agricolo a filari, Caverna rocciosa, città Luce, fabbriche Meccanico), creature e strutture 3D semplici cartoonish morbido, identità di mana (almeno un elemento in comune col terreno, fascia multicolore, generiche grigie), mana elementale+generico che brucia, produzione dal turno successivo, terreno iniziale scelto, almeno un Terreno in mano, Magie normali/rapide/trappola/oggetto (niente categoria Oggetto), trappole max 1 per terreno pagate al posizionamento e senza risposta rapida, vegetali capacità base 0 senza contenitore, Rinvigorisci = +1 a ogni produzione di vegetali, IA semplice, vittoria/sconfitta.
 
-1. Clicca una carta in mano.
-2. Clicca il tuo lane dove vuoi giocarla. I Rapidi si risolvono subito.
-3. Clicca una tua creatura pronta, poi una creatura avversaria scoperta nello stesso lane, oppure il pulsante di attacco diretto se il lane è scoperto.
-4. Clicca una tua creatura e usa Nascondi/Esci per spostarla da una Struttura.
-5. Fine turno: il mana residuo brucia e l'IA gioca.
+## Valori TEST (non approvati)
+Vita 25, mazzo 40, mano 5.
 
-## Da decidere ancora
-
-- Capienza reale delle Strutture e costo di ingresso/uscita.
-- Effetti veri di Terreni, Strutture e Oggetti.
-- Tema, nomi e grafica.
-- Multiplayer o hotseat.
-
-## Elementi
-
-Cinque elementi: Sangue, Luce, Meccanico, Mente, Botanico. Ogni Terreno produce mana del suo elemento. I costi hanno una parte elementale (pallino pieno) e una generica (pallino vuoto, pagabile con qualsiasi elemento).
+## Aperto
+Effetti complessi di molte carte sono semplificati o solo testuali (Upgrade, Germoglia, copie azioni, livelli Sede del seme); contenimento ingranaggi usa la stessa logica contenitore dei vegetali (da definire); scelta terreno iniziale fissata a Praterie in questa build; illustrazioni carte nel pannello sono testuali con fascia colori, non le facce disegnate.
