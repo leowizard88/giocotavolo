@@ -1,0 +1,665 @@
+extends Control
+
+const START_LIFE := 25
+const LANES := 3
+const STRUCTURE_CAPACITY := 2 # segnaposto da decidere
+const MOVE_COST := 1 # segnaposto da decidere
+
+var players: Array = []
+var current := 0
+var turn_number := 1
+var selected_hand := -1
+var selected_creature: Dictionary = {}
+var log_lines: Array[String] = []
+var game_over := false
+
+var root_box: VBoxContainer
+var status_label: Label
+var enemy_box: HBoxContainer
+var player_box: HBoxContainer
+var hand_box: HBoxContainer
+var log_label: Label
+var instruction_label: Label
+
+func _ready() -> void:
+	randomize()
+	_build_ui()
+	_new_game()
+
+func _build_ui() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color(0.07, 0.09, 0.12)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 18)
+	margin.add_theme_constant_override("margin_right", 18)
+	margin.add_theme_constant_override("margin_top", 14)
+	margin.add_theme_constant_override("margin_bottom", 14)
+	add_child(margin)
+	root_box = VBoxContainer.new()
+	root_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_box.add_theme_constant_override("separation", 8)
+	margin.add_child(root_box)
+
+	var title := Label.new()
+	title.text = "PAESAGGIO — prototipo base"
+	title.add_theme_font_size_override("font_size", 30)
+	title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.55))
+	root_box.add_child(title)
+
+	status_label = Label.new()
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root_box.add_child(status_label)
+	instruction_label = Label.new()
+	instruction_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	instruction_label.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
+	root_box.add_child(instruction_label)
+
+	var enemy_title := Label.new()
+	enemy_title.text = "Avversario (IA)"
+	root_box.add_child(enemy_title)
+	enemy_box = HBoxContainer.new()
+	enemy_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root_box.add_child(enemy_box)
+
+	var player_title := Label.new()
+	player_title.text = "Tu — clicca una carta, poi un tuo lane. Per attaccare clicca una creatura pronta, poi il bersaglio."
+	root_box.add_child(player_title)
+	player_box = HBoxContainer.new()
+	player_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root_box.add_child(player_box)
+
+	var hand_title := Label.new()
+	hand_title.text = "Mano"
+	root_box.add_child(hand_title)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(0, 105)
+	root_box.add_child(scroll)
+	hand_box = HBoxContainer.new()
+	scroll.add_child(hand_box)
+
+	var controls := HBoxContainer.new()
+	root_box.add_child(controls)
+	_add_button(controls, "Fine turno", _on_end_turn)
+	_add_button(controls, "Nascondi / Esci (1 mana)", _on_toggle_hide)
+	_add_button(controls, "Nuova partita", _new_game)
+
+	log_label = Label.new()
+	log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	log_label.custom_minimum_size = Vector2(0, 90)
+	root_box.add_child(log_label)
+
+
+func _style(bg: Color, border: Color, radius: int = 10, width: int = 2) -> StyleBoxFlat:
+	var st := StyleBoxFlat.new()
+	st.bg_color = bg
+	st.border_color = border
+	st.set_border_width_all(width)
+	st.set_corner_radius_all(radius)
+	st.set_content_margin_all(8)
+	return st
+
+func _paint_button(b: Button, bg: Color, border: Color) -> void:
+	b.add_theme_stylebox_override("normal", _style(bg, border))
+	b.add_theme_stylebox_override("hover", _style(bg.lightened(0.18), border.lightened(0.25)))
+	b.add_theme_stylebox_override("pressed", _style(bg.darkened(0.15), border))
+	b.add_theme_color_override("font_color", Color(0.96, 0.96, 0.92))
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+
+func _type_colors(card_type: String) -> Array:
+	match card_type:
+		"terrain": return [Color(0.16, 0.32, 0.18), Color(0.45, 0.85, 0.45)]
+		"structure": return [Color(0.32, 0.24, 0.14), Color(0.95, 0.70, 0.35)]
+		"creature": return [Color(0.35, 0.16, 0.16), Color(0.95, 0.45, 0.40)]
+		"quick": return [Color(0.14, 0.25, 0.42), Color(0.45, 0.75, 1.0)]
+		"trap": return [Color(0.30, 0.14, 0.38), Color(0.80, 0.50, 1.0)]
+	return [Color(0.2, 0.2, 0.2), Color(0.7, 0.7, 0.7)]
+
+func _add_button(parent: Container, text: String, fn: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	_paint_button(b, Color(0.16, 0.22, 0.32), Color(0.55, 0.75, 1.0))
+	b.pressed.connect(fn)
+	parent.add_child(b)
+	return b
+
+func _new_game() -> void:
+	players = [_make_player("Tu"), _make_player("IA")]
+	current = 0
+	turn_number = 1
+	selected_hand = -1
+	selected_creature = {}
+	game_over = false
+	log_lines.clear()
+	_draw_cards(players[0], 5)
+	_draw_cards(players[1], 6) # secondo giocatore: +1 carta
+	_log("Nuova partita. Vita 25. Il secondo giocatore ha pescato una carta extra.")
+	_start_turn(0, false)
+	_refresh()
+
+func _make_player(player_name: String) -> Dictionary:
+	return {
+		"name": player_name,
+		"life": START_LIFE,
+		"mana": 0,
+		"deck": _make_deck(),
+		"hand": [],
+		"terrains": [null, null, null],
+		"creatures": [[], [], []],
+	}
+
+func _make_deck() -> Array:
+	var deck: Array = []
+	# 11 Terreni singleton, budget produzione 15: 9 base, 1 ricco, 1 maledetto.
+	var terrain_names := ["Campo Aperto", "Bosco Basso", "Riva Lenta", "Collina Vuota", "Strada Bianca", "Orto di Pietra", "Palude Chiara", "Vigna Vecchia", "Cava Spenta"]
+	for n in terrain_names:
+		deck.append({"type": "terrain", "name": n, "cost": 0, "prod": 1, "slots": 3, "tier": "base"})
+	deck.append({"type": "terrain", "name": "Terrazza d'Oro", "cost": 0, "prod": 2, "slots": 2, "tier": "ricco"})
+	deck.append({"type": "terrain", "name": "Pozzo Nero", "cost": 0, "prod": 3, "slots": 1, "tier": "maledetto"})
+	# 6 Strutture singleton.
+	var structures := ["Torretta", "Serra", "Cripta", "Officina", "Altare", "Magazzino"]
+	for n in structures:
+		deck.append({"type": "structure", "name": n, "cost": 2, "capacity": STRUCTURE_CAPACITY})
+	# 19 Creature, massimo 4 copie per tipo.
+	_add_creatures(deck, "Cane di Confine", 1, 1, 2, 0, 4)
+	_add_creatures(deck, "Guardiano", 2, 2, 3, 0, 4)
+	_add_creatures(deck, "Bestia da Lane", 3, 3, 4, 0, 4)
+	_add_creatures(deck, "Colosso Stanco", 4, 4, 5, 1, 4)
+	_add_creatures(deck, "Re Senza Terra", 5, 4, 6, 1, 3)
+	# 4 Oggetti: 2 Rapidi, 2 Trappole.
+	deck.append({"type": "quick", "name": "Scossa", "cost": 2, "effect": "damage_strongest", "amount": 2})
+	deck.append({"type": "quick", "name": "Ristoro", "cost": 1, "effect": "heal", "amount": 3})
+	deck.append({"type": "trap", "name": "Tagliola", "cost": 2, "effect": "damage_attacker", "amount": 2})
+	deck.append({"type": "trap", "name": "Filo Teso", "cost": 1, "effect": "damage_attacker", "amount": 1})
+	deck.shuffle()
+	return deck
+
+func _add_creatures(deck: Array, card_name: String, cost: int, atk: int, hp: int, upkeep: int, copies: int) -> void:
+	for i in copies:
+		deck.append({"type": "creature", "name": card_name, "cost": cost, "atk": atk, "hp": hp, "upkeep": upkeep})
+
+func _draw_cards(p: Dictionary, amount: int) -> void:
+	for i in amount:
+		if p["deck"].is_empty():
+			p["life"] -= 1
+			_log("%s non ha carte da pescare e perde 1 vita." % p["name"])
+		else:
+			p["hand"].append(p["deck"].pop_back())
+
+func _start_turn(idx: int, draw_card: bool = true) -> void:
+	current = idx
+	var p: Dictionary = players[idx]
+	if draw_card:
+		_draw_cards(p, 1)
+	# Produzione: i Terreni giocati in turni precedenti producono. Il mana non si accumula.
+	p["mana"] = 0
+	for lane in LANES:
+		var t = p["terrains"][lane]
+		if t != null and t.get("ready", false):
+			p["mana"] += int(t["prod"])
+			if t["tier"] == "maledetto":
+				p["life"] -= 1
+				_log("%s: il Terreno maledetto produce 3 e fa perdere 1 vita." % p["name"])
+		elif t != null:
+			t["ready"] = true
+	# Mantenimenti: se non puoi pagare, la creatura muore.
+	for lane in LANES:
+		var alive: Array = []
+		for c in p["creatures"][lane]:
+			var upkeep := int(c.get("upkeep", 0))
+			if upkeep > 0:
+				if p["mana"] >= upkeep:
+					p["mana"] -= upkeep
+					alive.append(c)
+				else:
+					_log("%s non paga il mantenimento di %s: muore." % [p["name"], c["name"]])
+			else:
+				alive.append(c)
+		p["creatures"][lane] = alive
+	_check_win()
+
+func _end_turn_common(idx: int) -> void:
+	var p: Dictionary = players[idx]
+	if p["mana"] > 0:
+		_log("%s brucia %d mana a fine turno." % [p["name"], p["mana"]])
+	p["mana"] = 0
+	for lane in LANES:
+		for c in p["creatures"][lane]:
+			c["sick"] = false
+			c["attacked"] = false
+
+func _on_end_turn() -> void:
+	if game_over or current != 0:
+		return
+	selected_hand = -1
+	selected_creature = {}
+	_end_turn_common(0)
+	turn_number += 1
+	_start_turn(1, true)
+	_refresh()
+	if not game_over:
+		_ai_turn()
+		_end_turn_common(1)
+		_start_turn(0, true)
+	_refresh()
+
+func _play_hand_card(idx: int, lane: int) -> bool:
+	var p: Dictionary = players[current]
+	if idx < 0 or idx >= p["hand"].size():
+		return false
+	var card: Dictionary = p["hand"][idx]
+	var cost := int(card.get("cost", 0))
+	if p["mana"] < cost:
+		_log("Mana insufficiente per %s." % card["name"])
+		return false
+	match card["type"]:
+		"terrain":
+			var old = p["terrains"][lane]
+			if old != null:
+				if not p["creatures"][lane].is_empty() or not old["structures"].is_empty() or old.get("trap", null) != null:
+					_log("Non puoi sostituire un Terreno con creature, Strutture o Trappole nel lane.")
+					return false
+			var t := card.duplicate(true)
+			t["structures"] = []
+			t["trap"] = null
+			t["ready"] = false
+			p["terrains"][lane] = t
+			_log("%s gioca Terreno %s nel lane %d." % [p["name"], card["name"], lane + 1])
+		"structure":
+			var t = p["terrains"][lane]
+			if t == null:
+				_log("Serve un Terreno per costruire una Struttura.")
+				return false
+			if t["structures"].size() >= int(t["slots"]):
+				_log("Nessuno slot Struttura libero in questo Terreno.")
+				return false
+			t["structures"].append(card.duplicate(true))
+			_log("%s costruisce %s nel lane %d." % [p["name"], card["name"], lane + 1])
+		"creature":
+			if p["terrains"][lane] == null:
+				_log("Serve un Terreno nel lane per giocare una creatura.")
+				return false
+			var c := card.duplicate(true)
+			c["max_hp"] = c["hp"]
+			c["sick"] = true
+			c["attacked"] = false
+			c["hidden"] = false
+			p["creatures"][lane].append(c)
+			_log("%s gioca %s nel lane %d." % [p["name"], card["name"], lane + 1])
+		"trap":
+			var t = p["terrains"][lane]
+			if t == null:
+				_log("Serve un Terreno per posizionare una Trappola.")
+				return false
+			if t.get("trap", null) != null:
+				_log("Massimo 1 Trappola per Terreno.")
+				return false
+			t["trap"] = card.duplicate(true)
+			_log("%s posiziona una Trappola a faccia in giù nel lane %d." % [p["name"], lane + 1])
+		"quick":
+			_resolve_quick(current, card)
+		_:
+			return false
+	p["mana"] -= cost
+	p["hand"].remove_at(idx)
+	selected_hand = -1
+	_check_win()
+	return true
+
+func _resolve_quick(owner: int, card: Dictionary) -> void:
+	var p: Dictionary = players[owner]
+	var e: Dictionary = players[1 - owner]
+	match card["effect"]:
+		"heal":
+			p["life"] += int(card["amount"])
+			_log("%s gioca Rapido %s: recupera %d vita." % [p["name"], card["name"], card["amount"]])
+		"damage_strongest":
+			var best: Dictionary = {}
+			for lane in LANES:
+				for c in e["creatures"][lane]:
+					if not c["hidden"] and (best.is_empty() or int(c["atk"]) > int(best["atk"])):
+						best = c
+			if best.is_empty():
+				_log("%s gioca Rapido %s, ma non ci sono creature scoperte avversarie." % [p["name"], card["name"]])
+			else:
+				best["hp"] -= int(card["amount"])
+				_log("%s gioca Rapido %s: %d danni a %s." % [p["name"], card["name"], card["amount"], best["name"]])
+				_cleanup_dead()
+
+func _uncovered_creatures(p: Dictionary, lane: int) -> Array:
+	var out: Array = []
+	for c in p["creatures"][lane]:
+		if not c["hidden"]:
+			out.append(c)
+	return out
+
+func _attack(attacker_owner: int, lane: int, attacker: Dictionary, target: Dictionary) -> void:
+	if game_over:
+		return
+	var p: Dictionary = players[attacker_owner]
+	var e: Dictionary = players[1 - attacker_owner]
+	if attacker["sick"] or attacker["attacked"] or attacker["hidden"]:
+		_log("Questa creatura non può attaccare ora.")
+		return
+	# Trappola nel lane difensore: scatta e non si può rispondere con un Rapido.
+	var defending_terrain = e["terrains"][lane]
+	if defending_terrain != null and defending_terrain.get("trap", null) != null:
+		var trap: Dictionary = defending_terrain["trap"]
+		defending_terrain["trap"] = null
+		attacker["hp"] -= int(trap["amount"])
+		_log("Trappola %s scatta nel lane %d: %d danni a %s. Nessuna risposta Rapida possibile." % [trap["name"], lane + 1, trap["amount"], attacker["name"]])
+		_cleanup_dead()
+		if attacker["hp"] <= 0:
+			attacker["attacked"] = true
+			return
+	attacker["attacked"] = true
+	if target.is_empty():
+		if not _uncovered_creatures(e, lane).is_empty():
+			_log("Non puoi attaccare il giocatore: ci sono creature scoperte nel lane.")
+			attacker["attacked"] = false
+			return
+		e["life"] -= int(attacker["atk"])
+		_log("%s attacca direttamente %s per %d." % [attacker["name"], e["name"], attacker["atk"]])
+	else:
+		if target["hidden"]:
+			_log("Non puoi attaccare una creatura coperta in Struttura.")
+			attacker["attacked"] = false
+			return
+		target["hp"] -= int(attacker["atk"])
+		attacker["hp"] -= int(target["atk"])
+		_log("%s attacca %s: danno reciproco." % [attacker["name"], target["name"]])
+		_cleanup_dead()
+	_check_win()
+
+func _cleanup_dead() -> void:
+	for p in players:
+		for lane in LANES:
+			var alive: Array = []
+			for c in p["creatures"][lane]:
+				if int(c["hp"]) > 0:
+					alive.append(c)
+				else:
+					_log("%s muore." % c["name"])
+			p["creatures"][lane] = alive
+
+func _on_toggle_hide() -> void:
+	if game_over or current != 0 or selected_creature.is_empty():
+		return
+	var lane := int(selected_creature["lane"])
+	var creature: Dictionary = selected_creature["creature"]
+	var p: Dictionary = players[0]
+	if p["mana"] < MOVE_COST:
+		_log("Serve 1 mana per entrare o uscire da una Struttura.")
+		_refresh()
+		return
+	if creature["hidden"]:
+		creature["hidden"] = false
+		p["mana"] -= MOVE_COST
+		_log("%s esce dalla Struttura e si scopre." % creature["name"])
+	else:
+		var t = p["terrains"][lane]
+		if t == null or t["structures"].is_empty():
+			_log("Nessuna Struttura in questo lane.")
+			_refresh()
+			return
+		var hidden_count := 0
+		for c in p["creatures"][lane]:
+			if c["hidden"]:
+				hidden_count += 1
+		var capacity := 0
+		for s in t["structures"]:
+			capacity += int(s["capacity"])
+		if hidden_count >= capacity:
+			_log("Strutture piene in questo lane.")
+			_refresh()
+			return
+		creature["hidden"] = true
+		p["mana"] -= MOVE_COST
+		_log("%s entra in Struttura e si copre. Il lane resta scoperto." % creature["name"])
+	_refresh()
+
+func _ai_turn() -> void:
+	var p: Dictionary = players[1]
+	var e: Dictionary = players[0]
+	_log("Turno IA.")
+	# Terreni.
+	var i := 0
+	while i < p["hand"].size():
+		if p["hand"][i]["type"] == "terrain":
+			var lane := -1
+			for l in LANES:
+				if p["terrains"][l] == null:
+					lane = l
+					break
+			if lane >= 0 and _play_hand_card(i, lane):
+				continue
+		i += 1
+	# Strutture e Trappole semplici.
+	i = 0
+	while i < p["hand"].size():
+		var card: Dictionary = p["hand"][i]
+		if card["type"] in ["structure", "trap"] and p["mana"] >= int(card["cost"]):
+			var done := false
+			for lane in LANES:
+				if _play_hand_card(i, lane):
+					done = true
+					break
+			if done:
+				continue
+		i += 1
+	# Creature: più costose prima, lane avversario scoperto preferito.
+	while true:
+		var best_idx := -1
+		var best_cost := -1
+		for idx in p["hand"].size():
+			var card: Dictionary = p["hand"][idx]
+			if card["type"] == "creature" and int(card["cost"]) <= p["mana"] and int(card["cost"]) > best_cost:
+				best_idx = idx
+				best_cost = int(card["cost"])
+		if best_idx < 0:
+			break
+		var lane_choice := -1
+		for lane in LANES:
+			if p["terrains"][lane] != null and _uncovered_creatures(e, lane).is_empty():
+				lane_choice = lane
+				break
+		if lane_choice < 0:
+			for lane in LANES:
+				if p["terrains"][lane] != null:
+					lane_choice = lane
+					break
+		if lane_choice < 0 or not _play_hand_card(best_idx, lane_choice):
+			break
+	# Attacchi.
+	for lane in LANES:
+		var attackers: Array = p["creatures"][lane].duplicate()
+		for a in attackers:
+			if game_over:
+				return
+			if a["sick"] or a["attacked"] or a["hidden"] or int(a["hp"]) <= 0:
+				continue
+			var targets := _uncovered_creatures(e, lane)
+			if targets.is_empty():
+				_attack(1, lane, a, {})
+			else:
+				var target: Dictionary = targets[0]
+				for t in targets:
+					if int(t["hp"]) <= int(a["atk"]):
+						target = t
+						break
+				_attack(1, lane, a, target)
+
+func _check_win() -> void:
+	if players[0]["life"] <= 0 and players[1]["life"] <= 0:
+		game_over = true
+		_log("Pareggio.")
+	elif players[1]["life"] <= 0:
+		game_over = true
+		_log("Hai vinto.")
+	elif players[0]["life"] <= 0:
+		game_over = true
+		_log("Ha vinto l'IA.")
+
+func _log(text: String) -> void:
+	log_lines.append(text)
+	if log_lines.size() > 8:
+		log_lines.pop_front()
+
+func _card_text(card: Dictionary) -> String:
+	match card["type"]:
+		"terrain":
+			return "%s\nTerreno %s\nProduce %d, slot %d" % [card["name"], card["tier"], card["prod"], card["slots"]]
+		"structure":
+			return "%s\nStruttura, costo %d\nCapienza %d" % [card["name"], card["cost"], card["capacity"]]
+		"creature":
+			var extra := ""
+			if int(card["upkeep"]) > 0:
+				extra = "\nMantenimento %d" % card["upkeep"]
+			return "%s\nCreatura, costo %d\n%d attacco / %d vita%s" % [card["name"], card["cost"], card["atk"], card["hp"], extra]
+		"quick":
+			return "%s\nOggetto Rapido, costo %d" % [card["name"], card["cost"]]
+		"trap":
+			return "%s\nOggetto Trappola, costo %d" % [card["name"], card["cost"]]
+	return card["name"]
+
+func _refresh() -> void:
+	for child in enemy_box.get_children():
+		child.queue_free()
+	for child in player_box.get_children():
+		child.queue_free()
+	for child in hand_box.get_children():
+		child.queue_free()
+	var p: Dictionary = players[0]
+	var e: Dictionary = players[1]
+	status_label.text = "Turno %d | Tu: %d vita, %d mana, %d carte in mano, %d nel mazzo | IA: %d vita, %d carte in mano, %d nel mazzo" % [turn_number, p["life"], p["mana"], p["hand"].size(), p["deck"].size(), e["life"], e["hand"].size(), e["deck"].size()]
+	if game_over:
+		status_label.text += " | PARTITA FINITA"
+	if selected_hand >= 0:
+		instruction_label.text = "Carta selezionata: clicca uno dei tuoi lane verdi per giocarla."
+	elif not selected_creature.is_empty():
+		instruction_label.text = "Creatura selezionata: clicca un bersaglio nemico nello stesso lane, attacca diretto se è scoperto, oppure Nascondi/Esci."
+	else:
+		instruction_label.text = "Tocca a te: gioca Terreni, costruisci, evoca creature, poi attacca. Il mana non speso brucia a fine turno."
+	for lane in LANES:
+		enemy_box.add_child(_lane_panel(1, lane))
+		player_box.add_child(_lane_panel(0, lane))
+	for idx in p["hand"].size():
+		var card: Dictionary = p["hand"][idx]
+		var b := Button.new()
+		b.text = _card_text(card)
+		b.custom_minimum_size = Vector2(165, 95)
+		var colors := _type_colors(card["type"])
+		_paint_button(b, colors[0], colors[1])
+		if int(card.get("cost", 0)) > p["mana"]:
+			b.modulate = Color(0.55, 0.55, 0.55)
+			b.tooltip_text = "Mana insufficiente"
+		if idx == selected_hand:
+			b.text = "▶ " + b.text
+			_paint_button(b, colors[0].lightened(0.25), Color(1.0, 0.9, 0.35))
+		b.pressed.connect(_on_hand_pressed.bind(idx))
+		hand_box.add_child(b)
+	log_label.text = "\n".join(log_lines)
+
+func _lane_panel(owner: int, lane: int) -> PanelContainer:
+	var p: Dictionary = players[owner]
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if owner == 0:
+		panel.add_theme_stylebox_override("panel", _style(Color(0.10, 0.16, 0.13), Color(0.35, 0.75, 0.45), 14, 2))
+	else:
+		panel.add_theme_stylebox_override("panel", _style(Color(0.18, 0.11, 0.12), Color(0.85, 0.40, 0.40), 14, 2))
+	var box := VBoxContainer.new()
+	panel.add_child(box)
+	var t = p["terrains"][lane]
+	var header := Button.new()
+	if t == null:
+		header.text = "Lane %d\nNessun Terreno" % (lane + 1)
+	else:
+		var trap_text := "Trappola: sì" if t.get("trap", null) != null else "Trappola: no"
+		header.text = "Lane %d — %s\nProduce %d, slot %d, Strutture %d, %s" % [lane + 1, t["name"], t["prod"], t["slots"], t["structures"].size(), trap_text]
+	if t == null:
+		_paint_button(header, Color(0.13, 0.13, 0.15), Color(0.45, 0.45, 0.50))
+	elif t["tier"] == "maledetto":
+		_paint_button(header, Color(0.28, 0.08, 0.30), Color(0.85, 0.45, 1.0))
+	elif t["tier"] == "ricco":
+		_paint_button(header, Color(0.38, 0.30, 0.10), Color(1.0, 0.82, 0.35))
+	else:
+		_paint_button(header, Color(0.14, 0.30, 0.17), Color(0.50, 0.90, 0.50))
+	header.pressed.connect(_on_lane_pressed.bind(owner, lane))
+	box.add_child(header)
+	if t != null:
+		for s in t["structures"]:
+			var sl := Label.new()
+			sl.text = "  Struttura: %s (capienza %d)" % [s["name"], s["capacity"]]
+			box.add_child(sl)
+	for c in p["creatures"][lane]:
+		var b := Button.new()
+		var state := ""
+		if c["hidden"]:
+			state += " [coperta]"
+		if c["sick"]:
+			state += " [summon sickness]"
+		elif c["attacked"]:
+			state += " [ha attaccato]"
+		b.text = "⚔ %d   ♥ %d   %s%s" % [c["atk"], c["hp"], c["name"], state]
+		if c["hidden"]:
+			_paint_button(b, Color(0.22, 0.18, 0.30), Color(0.65, 0.55, 0.95))
+		elif owner == 0 and not c["sick"] and not c["attacked"]:
+			_paint_button(b, Color(0.38, 0.18, 0.14), Color(1.0, 0.65, 0.40))
+		else:
+			_paint_button(b, Color(0.24, 0.20, 0.20), Color(0.65, 0.60, 0.58))
+		b.pressed.connect(_on_creature_pressed.bind(owner, lane, c))
+		box.add_child(b)
+	if owner == 1 and not selected_creature.is_empty() and int(selected_creature["lane"]) == lane:
+		if _uncovered_creatures(p, lane).is_empty():
+			var direct := Button.new()
+			direct.text = "⚔ ATTACCA IL GIOCATORE"
+			_paint_button(direct, Color(0.55, 0.12, 0.10), Color(1.0, 0.45, 0.35))
+			direct.pressed.connect(_on_direct_attack.bind(lane))
+			box.add_child(direct)
+	return panel
+
+func _on_hand_pressed(idx: int) -> void:
+	if game_over or current != 0:
+		return
+	var card: Dictionary = players[0]["hand"][idx]
+	if card["type"] == "quick":
+		_play_hand_card(idx, 0)
+	else:
+		selected_hand = idx
+		selected_creature = {}
+		_log("Selezionata %s. Ora clicca un tuo lane." % card["name"])
+	_refresh()
+
+func _on_lane_pressed(owner: int, lane: int) -> void:
+	if game_over or current != 0:
+		return
+	if owner == 0 and selected_hand >= 0:
+		_play_hand_card(selected_hand, lane)
+	_refresh()
+
+func _on_creature_pressed(owner: int, lane: int, creature: Dictionary) -> void:
+	if game_over or current != 0:
+		return
+	if owner == 0:
+		selected_creature = {"lane": lane, "creature": creature}
+		selected_hand = -1
+		_log("Selezionata %s." % creature["name"])
+	else:
+		if selected_creature.is_empty():
+			_log("Prima seleziona una tua creatura.")
+		elif int(selected_creature["lane"]) != lane:
+			_log("Puoi attaccare solo nel lane davanti alla tua creatura.")
+		else:
+			_attack(0, lane, selected_creature["creature"], creature)
+			selected_creature = {}
+	_refresh()
+
+func _on_direct_attack(lane: int) -> void:
+	if selected_creature.is_empty():
+		return
+	_attack(0, lane, selected_creature["creature"], {})
+	selected_creature = {}
+	_refresh()
