@@ -4,6 +4,8 @@ const START_LIFE := 25
 const LANES := 3
 const STRUCTURE_CAPACITY := 2 # segnaposto da decidere
 const MOVE_COST := 1 # segnaposto da decidere
+const ELEMENTS := ["sangue", "luce", "meccanico", "mente", "botanico"]
+const ELEMENT_SYMBOL := {"sangue": "✦", "luce": "☀", "meccanico": "⚙", "mente": "🌀", "botanico": "🌿"}
 
 var players: Array = []
 var current := 0
@@ -229,11 +231,53 @@ func _new_game() -> void:
 	_start_turn(0, false)
 	_refresh()
 
+func _empty_mana() -> Dictionary:
+	return {"sangue": 0, "luce": 0, "meccanico": 0, "mente": 0, "botanico": 0}
+
+func _total_mana(p: Dictionary) -> int:
+	var total := 0
+	for el in ELEMENTS:
+		total += int(p["mana"][el])
+	return total
+
+func _can_pay(p: Dictionary, card: Dictionary) -> bool:
+	var cost := int(card.get("cost", 0))
+	var elem_cost := int(card.get("elem_cost", 0))
+	var element := str(card.get("element", ""))
+	if elem_cost > 0 and int(p["mana"].get(element, 0)) < elem_cost:
+		return false
+	return _total_mana(p) >= cost
+
+func _pay(p: Dictionary, card: Dictionary) -> void:
+	var cost := int(card.get("cost", 0))
+	var elem_cost := int(card.get("elem_cost", 0))
+	var element := str(card.get("element", ""))
+	if elem_cost > 0:
+		p["mana"][element] -= elem_cost
+		cost -= elem_cost
+	# Costo generico: paga prima con gli elementi non richiesti.
+	for el in ELEMENTS:
+		if cost <= 0:
+			break
+		if el == element:
+			continue
+		var take: int = min(cost, int(p["mana"][el]))
+		p["mana"][el] -= take
+		cost -= take
+	if cost > 0 and element != "":
+		p["mana"][element] -= cost
+
+func _pay_generic(p: Dictionary, amount: int) -> bool:
+	if _total_mana(p) < amount:
+		return false
+	_pay(p, {"cost": amount, "elem_cost": 0, "element": ""})
+	return true
+
 func _make_player(player_name: String) -> Dictionary:
 	return {
 		"name": player_name,
 		"life": START_LIFE,
-		"mana": 0,
+		"mana": _empty_mana(),
 		"deck": _make_deck(),
 		"hand": [],
 		"terrains": [null, null, null],
@@ -243,32 +287,32 @@ func _make_player(player_name: String) -> Dictionary:
 func _make_deck() -> Array:
 	var deck: Array = []
 	# 11 Terreni singleton, budget produzione 15: 9 base, 1 ricco, 1 maledetto.
-	var terrain_names := ["Campo Aperto", "Bosco Basso", "Riva Lenta", "Collina Vuota", "Strada Bianca", "Orto di Pietra", "Palude Chiara", "Vigna Vecchia", "Cava Spenta"]
-	for n in terrain_names:
-		deck.append({"type": "terrain", "name": n, "cost": 0, "prod": 1, "slots": 3, "tier": "base"})
-	deck.append({"type": "terrain", "name": "Terrazza d'Oro", "cost": 0, "prod": 2, "slots": 2, "tier": "ricco"})
-	deck.append({"type": "terrain", "name": "Pozzo Nero", "cost": 0, "prod": 3, "slots": 1, "tier": "maledetto"})
+	var terrain_data := [["Praterie", "botanico"], ["Bosco Basso", "botanico"], ["Collina Chiara", "luce"], ["Riva Lenta", "mente"], ["Strada Bianca", "luce"], ["Orto di Pietra", "meccanico"], ["Palude Scura", "sangue"], ["Vigna Vecchia", "botanico"], ["Cava Spenta", "meccanico"]]
+	for td in terrain_data:
+		deck.append({"type": "terrain", "name": td[0], "cost": 0, "prod": 1, "slots": 3, "tier": "base", "element": td[1]})
+	deck.append({"type": "terrain", "name": "Terrazza d'Oro", "cost": 0, "prod": 2, "slots": 2, "tier": "ricco", "element": "luce"})
+	deck.append({"type": "terrain", "name": "Pozzo Nero", "cost": 0, "prod": 3, "slots": 1, "tier": "maledetto", "element": "sangue"})
 	# 6 Strutture singleton.
-	var structures := ["Torretta", "Serra", "Cripta", "Officina", "Altare", "Magazzino"]
-	for n in structures:
-		deck.append({"type": "structure", "name": n, "cost": 2, "capacity": STRUCTURE_CAPACITY})
+	var structures := [["Granaio", "botanico"], ["Torretta", "meccanico"], ["Serra", "botanico"], ["Cripta", "sangue"], ["Officina", "meccanico"], ["Altare", "luce"]]
+	for sd in structures:
+		deck.append({"type": "structure", "name": sd[0], "cost": 2, "elem_cost": 1, "element": sd[1], "capacity": STRUCTURE_CAPACITY})
 	# 19 Creature, massimo 4 copie per tipo.
-	_add_creatures(deck, "Cane di Confine", 1, 1, 2, 0, 4)
-	_add_creatures(deck, "Guardiano", 2, 2, 3, 0, 4)
-	_add_creatures(deck, "Bestia da Lane", 3, 3, 4, 0, 4)
-	_add_creatures(deck, "Colosso Stanco", 4, 4, 5, 1, 4)
-	_add_creatures(deck, "Re Senza Terra", 5, 4, 6, 1, 3)
+	_add_creatures(deck, "Maiale", 1, 1, 2, 0, 4, "botanico")
+	_add_creatures(deck, "Guardiano", 2, 2, 3, 0, 4, "luce")
+	_add_creatures(deck, "Bestia da Lane", 3, 3, 4, 0, 4, "sangue")
+	_add_creatures(deck, "Colosso Stanco", 4, 4, 5, 1, 4, "meccanico")
+	_add_creatures(deck, "Re Senza Terra", 5, 4, 6, 1, 3, "mente")
 	# 4 Oggetti: 2 Rapidi, 2 Trappole.
-	deck.append({"type": "quick", "name": "Scossa", "cost": 2, "effect": "damage_strongest", "amount": 2})
-	deck.append({"type": "quick", "name": "Ristoro", "cost": 1, "effect": "heal", "amount": 3})
-	deck.append({"type": "trap", "name": "Tagliola", "cost": 2, "effect": "damage_attacker", "amount": 2})
-	deck.append({"type": "trap", "name": "Filo Teso", "cost": 1, "effect": "damage_attacker", "amount": 1})
+	deck.append({"type": "quick", "name": "Scossa", "cost": 2, "elem_cost": 1, "element": "mente", "effect": "damage_strongest", "amount": 2})
+	deck.append({"type": "quick", "name": "Rosario", "cost": 1, "elem_cost": 1, "element": "luce", "effect": "heal", "amount": 3})
+	deck.append({"type": "trap", "name": "Confinamento", "cost": 2, "elem_cost": 1, "element": "sangue", "effect": "damage_attacker", "amount": 2})
+	deck.append({"type": "trap", "name": "Filo Teso", "cost": 1, "elem_cost": 1, "element": "meccanico", "effect": "damage_attacker", "amount": 1})
 	deck.shuffle()
 	return deck
 
-func _add_creatures(deck: Array, card_name: String, cost: int, atk: int, hp: int, upkeep: int, copies: int) -> void:
+func _add_creatures(deck: Array, card_name: String, cost: int, atk: int, hp: int, upkeep: int, copies: int, element: String) -> void:
 	for i in copies:
-		deck.append({"type": "creature", "name": card_name, "cost": cost, "atk": atk, "hp": hp, "upkeep": upkeep})
+		deck.append({"type": "creature", "name": card_name, "cost": cost, "elem_cost": 1, "element": element, "atk": atk, "hp": hp, "upkeep": upkeep})
 
 func _ensure_opening_terrain(p: Dictionary) -> void:
 	for card in p["hand"]:
@@ -295,11 +339,11 @@ func _start_turn(idx: int, draw_card: bool = true) -> void:
 	if draw_card:
 		_draw_cards(p, 1)
 	# Produzione: i Terreni giocati in turni precedenti producono. Il mana non si accumula.
-	p["mana"] = 0
+	p["mana"] = _empty_mana()
 	for lane in LANES:
 		var t = p["terrains"][lane]
 		if t != null and t.get("ready", false):
-			p["mana"] += int(t["prod"])
+			p["mana"][t["element"]] += int(t["prod"])
 			if t["tier"] == "maledetto":
 				p["life"] -= 1
 				_log("%s: il Terreno maledetto produce 3 e fa perdere 1 vita." % p["name"])
@@ -311,8 +355,8 @@ func _start_turn(idx: int, draw_card: bool = true) -> void:
 		for c in p["creatures"][lane]:
 			var upkeep := int(c.get("upkeep", 0))
 			if upkeep > 0:
-				if p["mana"] >= upkeep:
-					p["mana"] -= upkeep
+				if _total_mana(p) >= upkeep:
+					_pay_generic(p, upkeep)
 					alive.append(c)
 				else:
 					_log("%s non paga il mantenimento di %s: muore." % [p["name"], c["name"]])
@@ -325,7 +369,7 @@ func _end_turn_common(idx: int) -> void:
 	var p: Dictionary = players[idx]
 	if p["mana"] > 0:
 		_log("%s brucia %d mana a fine turno." % [p["name"], p["mana"]])
-	p["mana"] = 0
+	p["mana"] = _empty_mana()
 	for lane in LANES:
 		for c in p["creatures"][lane]:
 			c["sick"] = false
@@ -352,8 +396,8 @@ func _play_hand_card(idx: int, lane: int) -> bool:
 		return false
 	var card: Dictionary = p["hand"][idx]
 	var cost := int(card.get("cost", 0))
-	if p["mana"] < cost:
-		_log("Mana insufficiente per %s." % card["name"])
+	if not _can_pay(p, card):
+		_log("Mana insufficiente o elemento sbagliato per %s." % card["name"])
 		return false
 	match card["type"]:
 		"terrain":
@@ -403,7 +447,7 @@ func _play_hand_card(idx: int, lane: int) -> bool:
 			_resolve_quick(current, card)
 		_:
 			return false
-	p["mana"] -= cost
+	_pay(p, card)
 	p["hand"].remove_at(idx)
 	selected_hand = -1
 	_check_win()
@@ -491,13 +535,13 @@ func _on_toggle_hide() -> void:
 	var lane := int(selected_creature["lane"])
 	var creature: Dictionary = selected_creature["creature"]
 	var p: Dictionary = players[0]
-	if p["mana"] < MOVE_COST:
+	if _total_mana(p) < MOVE_COST:
 		_log("Serve 1 mana per entrare o uscire da una Struttura.")
 		_refresh()
 		return
 	if creature["hidden"]:
 		creature["hidden"] = false
-		p["mana"] -= MOVE_COST
+		_pay_generic(p, MOVE_COST)
 		_log("%s esce dalla Struttura e si scopre." % creature["name"])
 	else:
 		var t = p["terrains"][lane]
@@ -517,7 +561,7 @@ func _on_toggle_hide() -> void:
 			_refresh()
 			return
 		creature["hidden"] = true
-		p["mana"] -= MOVE_COST
+		_pay_generic(p, MOVE_COST)
 		_log("%s entra in Struttura e si copre. Il lane resta scoperto." % creature["name"])
 	_refresh()
 
@@ -541,7 +585,7 @@ func _ai_turn() -> void:
 	i = 0
 	while i < p["hand"].size():
 		var card: Dictionary = p["hand"][i]
-		if card["type"] in ["structure", "trap"] and p["mana"] >= int(card["cost"]):
+		if card["type"] in ["structure", "trap"] and _can_pay(p, card):
 			var done := false
 			for lane in LANES:
 				if _play_hand_card(i, lane):
@@ -556,7 +600,7 @@ func _ai_turn() -> void:
 		var best_cost := -1
 		for idx in p["hand"].size():
 			var card: Dictionary = p["hand"][idx]
-			if card["type"] == "creature" and int(card["cost"]) <= p["mana"] and int(card["cost"]) > best_cost:
+			if card["type"] == "creature" and _can_pay(p, card) and int(card["cost"]) > best_cost:
 				best_idx = idx
 				best_cost = int(card["cost"])
 		if best_idx < 0:
@@ -612,24 +656,32 @@ func _log(text: String) -> void:
 	if log_lines.size() > 22:
 		log_lines.pop_front()
 
+func _cost_pips(card: Dictionary) -> String:
+	var pips := ""
+	for i in int(card.get("elem_cost", 0)):
+		pips += "●"
+	for i in int(card.get("cost", 0)) - int(card.get("elem_cost", 0)):
+		pips += "○"
+	return pips if pips != "" else "—"
+
 func _card_text(card: Dictionary) -> String:
 	match card["type"]:
 		"terrain":
 			var symbol := "⛰"
 			if card["tier"] == "ricco": symbol = "◆"
 			if card["tier"] == "maledetto": symbol = "☠"
-			return "%s\n\n%s\n\n◆ %d   ▦ %d" % [symbol, card["name"], card["prod"], card["slots"]]
+			return "%s %s\n\n%s\n\n◆ %d   ▦ %d" % [symbol, ELEMENT_SYMBOL[card["element"]], card["name"], card["prod"], card["slots"]]
 		"structure":
-			return "⌂\n\n%s\n\n◆ %d   ♟ %d" % [card["name"], card["cost"], card["capacity"]]
+			return "⌂ %s\n\n%s\n\n%s   ♟ %d" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card), card["capacity"]]
 		"creature":
 			var extra := ""
 			if int(card["upkeep"]) > 0:
 				extra = "   ↻◆%d" % card["upkeep"]
-			return "♞\n\n%s\n\n◆ %d\n⚔ %d   ♥ %d%s" % [card["name"], card["cost"], card["atk"], card["hp"], extra]
+			return "♞ %s\n\n%s\n\n%s\n⚔ %d   ♥ %d%s" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card), card["atk"], card["hp"], extra]
 		"quick":
-			return "⚡\n\n%s\n\n◆ %d" % [card["name"], card["cost"]]
+			return "⚡ %s\n\n%s\n\n%s" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card)]
 		"trap":
-			return "◈\n\n%s\n\n◆ %d" % [card["name"], card["cost"]]
+			return "◈ %s\n\n%s\n\n%s" % [ELEMENT_SYMBOL[card["element"]], card["name"], _cost_pips(card)]
 	return card["name"]
 
 func _refresh() -> void:
@@ -645,10 +697,11 @@ func _refresh() -> void:
 	enemy_life_label.text = "♥ %d" % e["life"]
 	player_life_label.text = "♥ %d" % p["life"]
 	turn_label.text = "TURNO DI: TU" if current == 0 else "TURNO DI: IA"
-	var gems := ""
-	for i in int(p["mana"]):
-		gems += "◆"
-	mana_label.text = "MANA " + (gems if gems != "" else "—")
+	var mana_parts: Array[String] = []
+	for el in ELEMENTS:
+		if int(p["mana"][el]) > 0:
+			mana_parts.append("%s %d" % [ELEMENT_SYMBOL[el], p["mana"][el]])
+	mana_label.text = "MANA\n" + ("  ".join(mana_parts) if not mana_parts.is_empty() else "—")
 	deck_label.text = "🂠\n\nMAZZO\n%d" % p["deck"].size()
 	status_label.text = "Turno %d" % turn_number
 	if game_over:
@@ -676,9 +729,9 @@ func _refresh() -> void:
 		b.add_theme_font_size_override("font_size", 20)
 		var colors := _type_colors(card["type"])
 		_paint_button(b, colors[0], colors[1])
-		if int(card.get("cost", 0)) > p["mana"]:
+		if not _can_pay(p, card):
 			b.modulate = Color(0.55, 0.55, 0.55)
-			b.tooltip_text = "Mana insufficiente"
+			b.tooltip_text = "Mana insufficiente o elemento sbagliato"
 		if idx == selected_hand:
 			b.text = "▶ " + b.text
 			_paint_button(b, colors[0].lightened(0.25), Color(1.0, 0.9, 0.35))
@@ -748,7 +801,7 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 		for i in int(t["slots"]):
 			slots += "⌂ " if i < t["structures"].size() else "▢ "
 		var trap_text := "   ◈" if t.get("trap", null) != null else ""
-		header.text = "%s\n\n%s\n\n◆ %d    %s%s" % [symbol, t["name"], t["prod"], slots, trap_text]
+		header.text = "%s %s\n\n%s\n\n◆ %d    %s%s" % [symbol, ELEMENT_SYMBOL[t["element"]], t["name"], t["prod"], slots, trap_text]
 	if t == null:
 		_paint_button(header, Color(0.13, 0.13, 0.15), Color(0.45, 0.45, 0.50))
 	elif t["tier"] == "maledetto":

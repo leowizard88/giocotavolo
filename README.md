@@ -32,3 +32,7 @@ Base giocabile in Godot 4.3: giocatore contro IA semplice.
 - Effetti veri di Terreni, Strutture e Oggetti.
 - Tema, nomi e grafica.
 - Multiplayer o hotseat.
+
+## Elementi
+
+Cinque elementi: Sangue, Luce, Meccanico, Mente, Botanico. Ogni Terreno produce mana del suo elemento. I costi hanno una parte elementale (pallino pieno) e una generica (pallino vuoto, pagabile con qualsiasi elemento).
