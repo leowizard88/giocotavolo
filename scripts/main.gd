@@ -26,6 +26,8 @@ var lane_controls: Dictionary = {}
 var dragging_idx := -1
 var drag_button: Button = null
 var drag_offset := Vector2.ZERO
+var bg_rect: TextureRect
+var elapsed := 0.0
 var hand_box: HBoxContainer
 var log_label: Label
 var instruction_label: Label
@@ -35,8 +37,39 @@ func _ready() -> void:
 	_build_ui()
 	_new_game()
 
+func _process(delta: float) -> void:
+	elapsed += delta
+	if bg_rect != null:
+		var zoom := 1.04 + sin(elapsed * 0.12) * 0.025
+		bg_rect.scale = Vector2(zoom, zoom)
+		bg_rect.position = Vector2(sin(elapsed * 0.07) * 18.0 - 30.0, cos(elapsed * 0.09) * 10.0 - 18.0)
+	var pulse := 1.0 + sin(elapsed * 3.2) * 0.07
+	if enemy_life_label != null:
+		enemy_life_label.scale = Vector2(pulse, pulse)
+	if player_life_label != null:
+		player_life_label.scale = Vector2(pulse, pulse)
+	if mana_label != null:
+		mana_label.modulate.a = 0.78 + sin(elapsed * 4.0) * 0.22
+	if turn_label != null:
+		turn_label.modulate.a = 0.82 + sin(elapsed * 2.4) * 0.18
+	if deck_label != null:
+		deck_label.rotation_degrees = sin(elapsed * 1.4) * 1.6
+	if hand_box != null:
+		var i := 0
+		for child in hand_box.get_children():
+			if child is Button and child != drag_button and child.z_index == 0:
+				child.position.y += sin(elapsed * 2.0 + float(i) * 0.9) * 0.35
+			i += 1
+	# Campi tuoi pulsano quando stai trascinando o hai selezionato una carta.
+	var highlight := dragging_idx >= 0 or selected_hand >= 0
+	for lane in LANES:
+		var panel: Control = lane_controls.get("0:" + str(lane), null)
+		if panel != null:
+			panel.modulate = Color(1.12, 1.12, 1.05) if highlight and sin(elapsed * 6.0) > 0.0 else Color.WHITE
+
 func _build_ui() -> void:
-	var bg := TextureRect.new()
+	bg_rect = TextureRect.new()
+	var bg := bg_rect
 	bg.texture = load("res://assets/background.jpg")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -550,6 +583,10 @@ func _check_win() -> void:
 
 func _log(text: String) -> void:
 	log_lines.append(text)
+	if log_label != null:
+		log_label.modulate = Color(1.25, 1.18, 0.95)
+		var tw := create_tween()
+		tw.tween_property(log_label, "modulate", Color.WHITE, 0.45)
 	if log_lines.size() > 22:
 		log_lines.pop_front()
 
@@ -601,8 +638,14 @@ func _refresh() -> void:
 	else:
 		instruction_label.text = "Passa sopra una carta per vederla, trascinala per usarla."
 	for lane in LANES:
-		enemy_row.add_child(_lane_panel(1, lane))
-		player_row.add_child(_lane_panel(0, lane))
+		var ep := _lane_panel(1, lane)
+		enemy_row.add_child(ep)
+		var pp := _lane_panel(0, lane)
+		player_row.add_child(pp)
+		for panel in [ep, pp]:
+			panel.modulate.a = 0.35
+			var tw2 := create_tween()
+			tw2.tween_property(panel, "modulate:a", 1.0, 0.35)
 	for idx in p["hand"].size():
 		var card: Dictionary = p["hand"][idx]
 		var b := Button.new()
@@ -625,6 +668,9 @@ func _refresh() -> void:
 		b.gui_input.connect(_on_card_gui_input.bind(idx, b))
 		b.pressed.connect(_on_hand_pressed.bind(idx))
 		hand_box.add_child(b)
+		b.modulate.a = 0.0
+		var tw := create_tween()
+		tw.tween_property(b, "modulate:a", 1.0, 0.28)
 	log_label.text = "\n".join(log_lines)
 
 func _lane_panel(owner: int, lane: int) -> PanelContainer:
@@ -727,6 +773,8 @@ func _on_card_gui_input(event: InputEvent, idx: int, b: Button) -> void:
 func _input(event: InputEvent) -> void:
 	if drag_button != null and event is InputEventMouseMotion:
 		drag_button.global_position = get_global_mouse_position() - drag_offset
+		var velocity_x: float = event.relative.x
+		drag_button.rotation_degrees = clamp(velocity_x * 0.35, -14.0, 14.0)
 
 func _finish_drag(idx: int, b: Button) -> void:
 	var drop := get_global_mouse_position()
