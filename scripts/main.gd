@@ -28,7 +28,7 @@ var drag_button: Button = null
 var drag_offset := Vector2.ZERO
 var bg_rect: TextureRect
 var elapsed := 0.0
-var hand_box: HBoxContainer
+var hand_box: Control
 var log_label: Label
 var instruction_label: Label
 
@@ -54,11 +54,19 @@ func _process(delta: float) -> void:
 		turn_label.modulate.a = 0.82 + sin(elapsed * 2.4) * 0.18
 	if deck_label != null:
 		deck_label.rotation_degrees = sin(elapsed * 1.4) * 1.6
+	if deck_label != null:
+		deck_label.rotation_degrees = sin(elapsed * 1.6) * 3.0
+		var deck_pulse := 1.0 + sin(elapsed * 2.2) * 0.035
+		deck_label.scale = Vector2(deck_pulse, deck_pulse)
 	if hand_box != null:
 		var i := 0
 		for child in hand_box.get_children():
-			if child is Button and child != drag_button and child.z_index == 0:
-				child.position.y += sin(elapsed * 2.0 + float(i) * 0.9) * 0.35
+			if child is Button and child != drag_button and child.z_index < 50 and child.has_meta("base_pos"):
+				var base_pos: Vector2 = child.get_meta("base_pos")
+				var base_rot: float = child.get_meta("base_rot")
+				if true:
+					child.position = base_pos + Vector2(0, sin(elapsed * 2.3 + float(i) * 0.85) * 7.0)
+					child.rotation_degrees = base_rot + sin(elapsed * 1.7 + float(i)) * 1.4
 			i += 1
 	# Campi tuoi pulsano quando stai trascinando o hai selezionato una carta.
 	var highlight := dragging_idx >= 0 or selected_hand >= 0
@@ -150,12 +158,13 @@ func _build_ui() -> void:
 	deck_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	deck_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	deck_label.add_theme_font_size_override("font_size", 24)
+	deck_label.pivot_offset = Vector2(75, 117)
 	deck_label.add_theme_stylebox_override("normal", _style(Color(0.12, 0.12, 0.16), Color(0.75, 0.68, 0.50), 12, 2))
 	bottom.add_child(deck_label)
-	hand_box = HBoxContainer.new()
+	hand_box = Control.new()
 	hand_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hand_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	hand_box.add_theme_constant_override("separation", -55)
+	hand_box.custom_minimum_size = Vector2(700, 260)
+	hand_box.clip_contents = false
 	bottom.add_child(hand_box)
 	var right_controls := VBoxContainer.new()
 	right_controls.custom_minimum_size = Vector2(210, 0)
@@ -214,6 +223,8 @@ func _new_game() -> void:
 	log_lines.clear()
 	_draw_cards(players[0], 5)
 	_draw_cards(players[1], 6) # secondo giocatore: +1 carta
+	_ensure_opening_terrain(players[0])
+	_ensure_opening_terrain(players[1])
 	_log("Nuova partita. Vita 25. Il secondo giocatore ha pescato una carta extra.")
 	_start_turn(0, false)
 	_refresh()
@@ -258,6 +269,17 @@ func _make_deck() -> Array:
 func _add_creatures(deck: Array, card_name: String, cost: int, atk: int, hp: int, upkeep: int, copies: int) -> void:
 	for i in copies:
 		deck.append({"type": "creature", "name": card_name, "cost": cost, "atk": atk, "hp": hp, "upkeep": upkeep})
+
+func _ensure_opening_terrain(p: Dictionary) -> void:
+	for card in p["hand"]:
+		if card["type"] == "terrain":
+			return
+	for i in p["deck"].size():
+		if p["deck"][i]["type"] == "terrain":
+			var terrain = p["deck"][i]
+			p["deck"][i] = p["hand"][0]
+			p["hand"][0] = terrain
+			return
 
 func _draw_cards(p: Dictionary, amount: int) -> void:
 	for i in amount:
@@ -672,6 +694,32 @@ func _refresh() -> void:
 		var tw := create_tween()
 		tw.tween_property(b, "modulate:a", 1.0, 0.28)
 	log_label.text = "\n".join(log_lines)
+	call_deferred("_layout_hand")
+
+func _layout_hand() -> void:
+	if hand_box == null:
+		return
+	var cards := hand_box.get_children()
+	var count := cards.size()
+	if count == 0:
+		return
+	var card_w := 165.0
+	var spacing: float = min(118.0, max(62.0, (hand_box.size.x - card_w) / max(1.0, float(count - 1)))) if count > 1 else 0.0
+	var total_w: float = card_w + spacing * float(count - 1)
+	var start_x: float = (hand_box.size.x - total_w) / 2.0
+	var center := float(count - 1) / 2.0
+	for i in count:
+		var b: Button = cards[i]
+		var offset := float(i) - center
+		var pos := Vector2(start_x + spacing * float(i), 28.0 + abs(offset) * 13.0)
+		var rot := offset * 5.0
+		b.size = Vector2(card_w, 235)
+		b.position = pos
+		b.rotation_degrees = rot
+		b.pivot_offset = Vector2(card_w / 2.0, 235)
+		b.set_meta("base_pos", pos)
+		b.set_meta("base_rot", rot)
+		b.z_index = i
 
 func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	var p: Dictionary = players[owner]
@@ -751,12 +799,17 @@ func _on_card_hover(b: Button, entered: bool) -> void:
 	var tween := create_tween()
 	tween.set_parallel(true)
 	if entered:
-		b.z_index = 10
-		tween.tween_property(b, "scale", Vector2(1.12, 1.12), 0.16)
+		b.z_index = 50
+		tween.tween_property(b, "scale", Vector2(1.14, 1.14), 0.16)
 		tween.tween_property(b, "rotation_degrees", 0.0, 0.16)
+		if b.has_meta("base_pos"):
+			tween.tween_property(b, "position", b.get_meta("base_pos") + Vector2(0, -48), 0.16)
 	else:
-		b.z_index = 0
 		tween.tween_property(b, "scale", Vector2.ONE, 0.16)
+		if b.has_meta("base_pos"):
+			tween.tween_property(b, "position", b.get_meta("base_pos"), 0.16)
+			tween.tween_property(b, "rotation_degrees", b.get_meta("base_rot"), 0.16)
+		b.z_index = 0
 
 func _on_card_gui_input(event: InputEvent, idx: int, b: Button) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
