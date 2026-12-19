@@ -60,8 +60,6 @@ func _process(delta: float) -> void:
 		turn_label.modulate.a = 0.82 + sin(elapsed * 2.4) * 0.18
 	if deck_label != null:
 		deck_label.rotation_degrees = sin(elapsed * 1.4) * 1.6
-	if deck_label != null:
-deck_label.rotation_degrees = sin(elapsed * 1.6) * 1.2
 	if hand_box != null:
 		var i := 0
 		for child in hand_box.get_children():
