@@ -15,7 +15,17 @@ var game_over := false
 
 var root_box: VBoxContainer
 var status_label: Label
-var board_box: HBoxContainer
+var enemy_row: HBoxContainer
+var player_row: HBoxContainer
+var enemy_life_label: Label
+var player_life_label: Label
+var turn_label: Label
+var mana_label: Label
+var deck_label: Label
+var lane_controls: Dictionary = {}
+var dragging_idx := -1
+var drag_button: Button = null
+var drag_offset := Vector2.ZERO
 var hand_box: HBoxContainer
 var log_label: Label
 var instruction_label: Label
@@ -32,56 +42,92 @@ func _build_ui() -> void:
 	add_child(bg)
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 18)
-	margin.add_theme_constant_override("margin_right", 18)
-	margin.add_theme_constant_override("margin_top", 14)
-	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.add_theme_constant_override("margin_left", 22)
+	margin.add_theme_constant_override("margin_right", 22)
+	margin.add_theme_constant_override("margin_top", 16)
+	margin.add_theme_constant_override("margin_bottom", 16)
 	add_child(margin)
+	var outer := HBoxContainer.new()
+	outer.add_theme_constant_override("separation", 22)
+	margin.add_child(outer)
 	root_box = VBoxContainer.new()
-	root_box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root_box.add_theme_constant_override("separation", 8)
-	margin.add_child(root_box)
-
-	var title := Label.new()
-	title.text = "PAESAGGIO — prototipo base"
-	title.add_theme_font_size_override("font_size", 30)
-	title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.55))
-	root_box.add_child(title)
-
-	status_label = Label.new()
-	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	root_box.add_child(status_label)
-	instruction_label = Label.new()
-	instruction_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	instruction_label.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
-	root_box.add_child(instruction_label)
-
-	board_box = HBoxContainer.new()
-	board_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board_box.add_theme_constant_override("separation", 28)
-	board_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	root_box.add_child(board_box)
-
-	var hand_title := Label.new()
-	hand_title.text = "Mano"
-	root_box.add_child(hand_title)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 250)
-	root_box.add_child(scroll)
-	hand_box = HBoxContainer.new()
-	scroll.add_child(hand_box)
-
-	var controls := HBoxContainer.new()
-	root_box.add_child(controls)
-	_add_button(controls, "Fine turno", _on_end_turn)
-	_add_button(controls, "Nascondi / Esci (1 mana)", _on_toggle_hide)
-	_add_button(controls, "Nuova partita", _new_game)
-
+	root_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root_box.add_theme_constant_override("separation", 10)
+	outer.add_child(root_box)
+	# Sidebar notifiche a destra, come nello schizzo.
+	var sidebar := PanelContainer.new()
+	sidebar.custom_minimum_size = Vector2(340, 0)
+	sidebar.add_theme_stylebox_override("panel", _style(Color(0.08, 0.09, 0.12), Color(0.45, 0.42, 0.35), 14, 2))
+	outer.add_child(sidebar)
+	var side_box := VBoxContainer.new()
+	sidebar.add_child(side_box)
+	var side_title := Label.new()
+	side_title.text = "NOTIFICHE"
+	side_title.add_theme_font_size_override("font_size", 20)
+	side_title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.55))
+	side_box.add_child(side_title)
 	log_label = Label.new()
 	log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	log_label.custom_minimum_size = Vector2(0, 90)
-	root_box.add_child(log_label)
-
+	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_label.add_theme_font_size_override("font_size", 17)
+	side_box.add_child(log_label)
+	status_label = Label.new()
+	side_box.add_child(status_label)
+	instruction_label = Label.new()
+	instruction_label.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
+	side_box.add_child(instruction_label)
+	# Cuore nemico.
+	enemy_life_label = Label.new()
+	enemy_life_label.add_theme_font_size_override("font_size", 34)
+	enemy_life_label.add_theme_color_override("font_color", Color(0.95, 0.45, 0.45))
+	root_box.add_child(enemy_life_label)
+	enemy_row = HBoxContainer.new()
+	enemy_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	enemy_row.add_theme_constant_override("separation", 4)
+	root_box.add_child(enemy_row)
+	player_row = HBoxContainer.new()
+	player_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	player_row.add_theme_constant_override("separation", 4)
+	root_box.add_child(player_row)
+	var mid := HBoxContainer.new()
+	root_box.add_child(mid)
+	player_life_label = Label.new()
+	player_life_label.add_theme_font_size_override("font_size", 34)
+	player_life_label.add_theme_color_override("font_color", Color(0.95, 0.45, 0.45))
+	mid.add_child(player_life_label)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mid.add_child(spacer)
+	turn_label = Label.new()
+	turn_label.add_theme_font_size_override("font_size", 22)
+	mid.add_child(turn_label)
+	# Basso: mazzo, mano a ventaglio, mana e controlli.
+	var bottom := HBoxContainer.new()
+	bottom.custom_minimum_size = Vector2(0, 275)
+	bottom.add_theme_constant_override("separation", 18)
+	root_box.add_child(bottom)
+	deck_label = Label.new()
+	deck_label.custom_minimum_size = Vector2(150, 235)
+	deck_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	deck_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	deck_label.add_theme_font_size_override("font_size", 24)
+	deck_label.add_theme_stylebox_override("normal", _style(Color(0.12, 0.12, 0.16), Color(0.75, 0.68, 0.50), 12, 2))
+	bottom.add_child(deck_label)
+	hand_box = HBoxContainer.new()
+	hand_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hand_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	hand_box.add_theme_constant_override("separation", -55)
+	bottom.add_child(hand_box)
+	var right_controls := VBoxContainer.new()
+	right_controls.custom_minimum_size = Vector2(210, 0)
+	bottom.add_child(right_controls)
+	mana_label = Label.new()
+	mana_label.add_theme_font_size_override("font_size", 28)
+	mana_label.add_theme_color_override("font_color", Color(0.55, 0.80, 1.0))
+	right_controls.add_child(mana_label)
+	_add_button(right_controls, "Fine turno", _on_end_turn)
+	_add_button(right_controls, "Nascondi / Esci", _on_toggle_hide)
+	_add_button(right_controls, "Nuova partita", _new_game)
 
 func _style(bg: Color, border: Color, radius: int = 10, width: int = 2) -> StyleBoxFlat:
 	var st := StyleBoxFlat.new()
@@ -498,7 +544,7 @@ func _check_win() -> void:
 
 func _log(text: String) -> void:
 	log_lines.append(text)
-	if log_lines.size() > 8:
+	if log_lines.size() > 22:
 		log_lines.pop_front()
 
 func _card_text(card: Dictionary) -> String:
@@ -522,34 +568,35 @@ func _card_text(card: Dictionary) -> String:
 	return card["name"]
 
 func _refresh() -> void:
-	for child in board_box.get_children():
+	for child in enemy_row.get_children():
 		child.queue_free()
+	for child in player_row.get_children():
+		child.queue_free()
+	lane_controls.clear()
 	for child in hand_box.get_children():
 		child.queue_free()
 	var p: Dictionary = players[0]
 	var e: Dictionary = players[1]
-	status_label.text = "♥ %d    ◆ %d    🂠 %d        —        IA ♥ %d    🂠 %d        Turno %d" % [p["life"], p["mana"], p["deck"].size(), e["life"], e["deck"].size(), turn_number]
-	status_label.add_theme_font_size_override("font_size", 24)
+	enemy_life_label.text = "♥ %d" % e["life"]
+	player_life_label.text = "♥ %d" % p["life"]
+	turn_label.text = "TURNO DI: TU" if current == 0 else "TURNO DI: IA"
+	var gems := ""
+	for i in int(p["mana"]):
+		gems += "◆"
+	mana_label.text = "MANA " + (gems if gems != "" else "—")
+	deck_label.text = "🂠\n\nMAZZO\n%d" % p["deck"].size()
+	status_label.text = "Turno %d" % turn_number
 	if game_over:
-		status_label.text += " | PARTITA FINITA"
+		status_label.text += " — PARTITA FINITA"
 	if selected_hand >= 0:
-		instruction_label.text = "Scegli un lane."
+		instruction_label.text = "Trascina la carta su un campo, o clicca il campo."
 	elif not selected_creature.is_empty():
 		instruction_label.text = "Scegli un bersaglio."
 	else:
-		instruction_label.text = "Tocca a te."
+		instruction_label.text = "Passa sopra una carta per vederla, trascinala per usarla."
 	for lane in LANES:
-		var column := VBoxContainer.new()
-		column.custom_minimum_size = Vector2(380, 0)
-		column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		column.add_theme_constant_override("separation", 10)
-		column.add_child(_lane_panel(1, lane))
-		var divider := Label.new()
-		divider.text = "—  %d  —" % (lane + 1)
-		divider.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		column.add_child(divider)
-		column.add_child(_lane_panel(0, lane))
-		board_box.add_child(column)
+		enemy_row.add_child(_lane_panel(1, lane))
+		player_row.add_child(_lane_panel(0, lane))
 	for idx in p["hand"].size():
 		var card: Dictionary = p["hand"][idx]
 		var b := Button.new()
@@ -564,6 +611,12 @@ func _refresh() -> void:
 		if idx == selected_hand:
 			b.text = "▶ " + b.text
 			_paint_button(b, colors[0].lightened(0.25), Color(1.0, 0.9, 0.35))
+		b.pivot_offset = Vector2(82, 235)
+		var center := float(p["hand"].size() - 1) / 2.0
+		b.rotation_degrees = (float(idx) - center) * 4.0
+		b.mouse_entered.connect(_on_card_hover.bind(b, true))
+		b.mouse_exited.connect(_on_card_hover.bind(b, false))
+		b.gui_input.connect(_on_card_gui_input.bind(idx, b))
 		b.pressed.connect(_on_hand_pressed.bind(idx))
 		hand_box.add_child(b)
 	log_label.text = "\n".join(log_lines)
@@ -572,6 +625,8 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	var p: Dictionary = players[owner]
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	lane_controls[str(owner) + ":" + str(lane)] = panel
 	if owner == 0:
 		panel.add_theme_stylebox_override("panel", _style(Color(0.08, 0.13, 0.11), Color(0.45, 0.62, 0.42), 14, 2))
 	else:
@@ -580,7 +635,8 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	panel.add_child(box)
 	var t = p["terrains"][lane]
 	var header := Button.new()
-	header.custom_minimum_size = Vector2(340, 250)
+	header.custom_minimum_size = Vector2(0, 190)
+	header.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	header.add_theme_font_size_override("font_size", 26)
 	if t == null:
 		header.text = "·\n\n—"
@@ -636,6 +692,53 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 			direct.pressed.connect(_on_direct_attack.bind(lane))
 			box.add_child(direct)
 	return panel
+
+func _on_card_hover(b: Button, entered: bool) -> void:
+	if drag_button == b:
+		return
+	var tween := create_tween()
+	tween.set_parallel(true)
+	if entered:
+		b.z_index = 10
+		tween.tween_property(b, "scale", Vector2(1.12, 1.12), 0.16)
+		tween.tween_property(b, "rotation_degrees", 0.0, 0.16)
+	else:
+		b.z_index = 0
+		tween.tween_property(b, "scale", Vector2.ONE, 0.16)
+
+func _on_card_gui_input(event: InputEvent, idx: int, b: Button) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			dragging_idx = idx
+			drag_button = b
+			drag_offset = b.get_global_mouse_position() - b.global_position
+			b.z_index = 20
+			b.top_level = true
+			b.global_position = b.get_global_mouse_position() - drag_offset
+		elif dragging_idx == idx:
+			_finish_drag(idx, b)
+
+func _input(event: InputEvent) -> void:
+	if drag_button != null and event is InputEventMouseMotion:
+		drag_button.global_position = get_global_mouse_position() - drag_offset
+
+func _finish_drag(idx: int, b: Button) -> void:
+	var drop := get_global_mouse_position()
+	var played := false
+	var card: Dictionary = players[0]["hand"][idx] if idx < players[0]["hand"].size() else {}
+	if not card.is_empty() and card["type"] == "quick":
+		played = _play_hand_card(idx, 0)
+	else:
+		for lane in LANES:
+			var panel: Control = lane_controls.get("0:" + str(lane), null)
+			if panel != null and panel.get_global_rect().has_point(drop):
+				played = _play_hand_card(idx, lane)
+				break
+	dragging_idx = -1
+	drag_button = null
+	if not played:
+		_log("Carta non giocata: trascinala su uno dei tuoi campi.")
+	_refresh()
 
 func _on_hand_pressed(idx: int) -> void:
 	if game_over or current != 0:
