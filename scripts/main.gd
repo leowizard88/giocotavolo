@@ -39,6 +39,7 @@ func _ready() -> void:
 	randomize()
 	for kind in ["retro", "terrain", "structure", "creature", "trap", "quick"]:
 		card_textures[kind] = load("res://assets/card_" + kind + ".jpg")
+	card_textures["retro"] = load("res://assets/cards/retro.jpg")
 	_build_ui()
 	_new_game()
 
@@ -672,6 +673,22 @@ func _cost_pips(card: Dictionary) -> String:
 		pips += "○"
 	return pips if pips != "" else "—"
 
+func _slug(name: String) -> String:
+	var out := ""
+	for ch in name.to_lower():
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
+			out += ch
+		elif out != "" and not out.ends_with("_"):
+			out += "_"
+	return out.trim_suffix("_")
+
+func _card_face(card: Dictionary) -> Texture2D:
+	var key := _slug(card["name"])
+	if not card_textures.has(key):
+		var path := "res://assets/cards/" + key + ".jpg"
+		card_textures[key] = load(path) if ResourceLoader.exists(path) else card_textures[card["type"]]
+	return card_textures[key]
+
 func _card_overlay_text(card: Dictionary) -> String:
 	var symbol: String = ELEMENT_SYMBOL.get(card.get("element", ""), "")
 	match card["type"]:
@@ -742,11 +759,11 @@ func _refresh() -> void:
 	for idx in p["hand"].size():
 		var card: Dictionary = p["hand"][idx]
 		var b := Button.new()
-		b.icon = card_textures[card["type"]]
+		b.icon = _card_face(card)
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
-		b.text = _card_overlay_text(card)
+		b.text = ""
 		b.add_theme_color_override("font_shadow_color", Color.BLACK)
 		b.add_theme_constant_override("shadow_offset_x", 2)
 		b.add_theme_constant_override("shadow_offset_y", 2)
@@ -813,7 +830,7 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	panel.add_child(box)
 	var t = p["terrains"][lane]
 	var header := Button.new()
-	header.icon = card_textures["terrain"]
+	header.icon = _card_face(t) if t != null else card_textures["terrain"]
 	header.expand_icon = true
 	header.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	header.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -833,7 +850,7 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 		for i in int(t["slots"]):
 			slots += "⌂ " if i < t["structures"].size() else "▢ "
 		var trap_text := "   ◈" if t.get("trap", null) != null else ""
-		header.text = "%s %s\n\n%s\n\n◆ %d    %s%s" % [symbol, ELEMENT_SYMBOL[t["element"]], t["name"], t["prod"], slots, trap_text]
+		header.text = "◈" if t.get("trap", null) != null else ""
 	if t == null:
 		_paint_button(header, Color(0.13, 0.13, 0.15), Color(0.45, 0.45, 0.50))
 	elif t["tier"] == "maledetto":
