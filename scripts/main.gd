@@ -15,8 +15,7 @@ var game_over := false
 
 var root_box: VBoxContainer
 var status_label: Label
-var enemy_box: HBoxContainer
-var player_box: HBoxContainer
+var board_box: HBoxContainer
 var hand_box: HBoxContainer
 var log_label: Label
 var instruction_label: Label
@@ -57,25 +56,16 @@ func _build_ui() -> void:
 	instruction_label.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
 	root_box.add_child(instruction_label)
 
-	var enemy_title := Label.new()
-	enemy_title.text = "Avversario (IA)"
-	root_box.add_child(enemy_title)
-	enemy_box = HBoxContainer.new()
-	enemy_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root_box.add_child(enemy_box)
-
-	var player_title := Label.new()
-	player_title.text = "Tu — clicca una carta, poi un tuo lane. Per attaccare clicca una creatura pronta, poi il bersaglio."
-	root_box.add_child(player_title)
-	player_box = HBoxContainer.new()
-	player_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root_box.add_child(player_box)
+	board_box = HBoxContainer.new()
+	board_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	board_box.add_theme_constant_override("separation", 14)
+	root_box.add_child(board_box)
 
 	var hand_title := Label.new()
 	hand_title.text = "Mano"
 	root_box.add_child(hand_title)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 105)
+	scroll.custom_minimum_size = Vector2(0, 225)
 	root_box.add_child(scroll)
 	hand_box = HBoxContainer.new()
 	scroll.add_child(hand_box)
@@ -510,46 +500,56 @@ func _log(text: String) -> void:
 func _card_text(card: Dictionary) -> String:
 	match card["type"]:
 		"terrain":
-			return "%s\nTerreno %s\nProduce %d, slot %d" % [card["name"], card["tier"], card["prod"], card["slots"]]
+			var symbol := "⛰"
+			if card["tier"] == "ricco": symbol = "◆"
+			if card["tier"] == "maledetto": symbol = "☠"
+			return "%s\n\n%s\n\n◆ %d   ▦ %d" % [symbol, card["name"], card["prod"], card["slots"]]
 		"structure":
-			return "%s\nStruttura, costo %d\nCapienza %d" % [card["name"], card["cost"], card["capacity"]]
+			return "⌂\n\n%s\n\n◆ %d   ♟ %d" % [card["name"], card["cost"], card["capacity"]]
 		"creature":
 			var extra := ""
 			if int(card["upkeep"]) > 0:
-				extra = "\nMantenimento %d" % card["upkeep"]
-			return "%s\nCreatura, costo %d\n%d attacco / %d vita%s" % [card["name"], card["cost"], card["atk"], card["hp"], extra]
+				extra = "   ↻◆%d" % card["upkeep"]
+			return "♞\n\n%s\n\n◆ %d\n⚔ %d   ♥ %d%s" % [card["name"], card["cost"], card["atk"], card["hp"], extra]
 		"quick":
-			return "%s\nOggetto Rapido, costo %d" % [card["name"], card["cost"]]
+			return "⚡\n\n%s\n\n◆ %d" % [card["name"], card["cost"]]
 		"trap":
-			return "%s\nOggetto Trappola, costo %d" % [card["name"], card["cost"]]
+			return "◈\n\n%s\n\n◆ %d" % [card["name"], card["cost"]]
 	return card["name"]
 
 func _refresh() -> void:
-	for child in enemy_box.get_children():
-		child.queue_free()
-	for child in player_box.get_children():
+	for child in board_box.get_children():
 		child.queue_free()
 	for child in hand_box.get_children():
 		child.queue_free()
 	var p: Dictionary = players[0]
 	var e: Dictionary = players[1]
-	status_label.text = "Turno %d | Tu: %d vita, %d mana, %d carte in mano, %d nel mazzo | IA: %d vita, %d carte in mano, %d nel mazzo" % [turn_number, p["life"], p["mana"], p["hand"].size(), p["deck"].size(), e["life"], e["hand"].size(), e["deck"].size()]
+	status_label.text = "♥ %d    ◆ %d    🂠 %d        —        IA ♥ %d    🂠 %d        Turno %d" % [p["life"], p["mana"], p["deck"].size(), e["life"], e["deck"].size(), turn_number]
+	status_label.add_theme_font_size_override("font_size", 24)
 	if game_over:
 		status_label.text += " | PARTITA FINITA"
 	if selected_hand >= 0:
-		instruction_label.text = "Carta selezionata: clicca uno dei tuoi lane verdi per giocarla."
+		instruction_label.text = "Scegli un lane."
 	elif not selected_creature.is_empty():
-		instruction_label.text = "Creatura selezionata: clicca un bersaglio nemico nello stesso lane, attacca diretto se è scoperto, oppure Nascondi/Esci."
+		instruction_label.text = "Scegli un bersaglio."
 	else:
-		instruction_label.text = "Tocca a te: gioca Terreni, costruisci, evoca creature, poi attacca. Il mana non speso brucia a fine turno."
+		instruction_label.text = "Tocca a te."
 	for lane in LANES:
-		enemy_box.add_child(_lane_panel(1, lane))
-		player_box.add_child(_lane_panel(0, lane))
+		var column := VBoxContainer.new()
+		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		column.add_theme_constant_override("separation", 10)
+		column.add_child(_lane_panel(1, lane))
+		var divider := Label.new()
+		divider.text = "—  %d  —" % (lane + 1)
+		divider.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		column.add_child(divider)
+		column.add_child(_lane_panel(0, lane))
+		board_box.add_child(column)
 	for idx in p["hand"].size():
 		var card: Dictionary = p["hand"][idx]
 		var b := Button.new()
 		b.text = _card_text(card)
-		b.custom_minimum_size = Vector2(165, 95)
+		b.custom_minimum_size = Vector2(150, 210)
 		var colors := _type_colors(card["type"])
 		_paint_button(b, colors[0], colors[1])
 		if int(card.get("cost", 0)) > p["mana"]:
@@ -574,11 +574,19 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	panel.add_child(box)
 	var t = p["terrains"][lane]
 	var header := Button.new()
+	header.custom_minimum_size = Vector2(0, 170)
+	header.add_theme_font_size_override("font_size", 20)
 	if t == null:
-		header.text = "Lane %d\nNessun Terreno" % (lane + 1)
+		header.text = "·\n\n—"
 	else:
-		var trap_text := "Trappola: sì" if t.get("trap", null) != null else "Trappola: no"
-		header.text = "Lane %d — %s\nProduce %d, slot %d, Strutture %d, %s" % [lane + 1, t["name"], t["prod"], t["slots"], t["structures"].size(), trap_text]
+		var symbol := "⛰"
+		if t["tier"] == "ricco": symbol = "◆"
+		if t["tier"] == "maledetto": symbol = "☠"
+		var slots := ""
+		for i in int(t["slots"]):
+			slots += "⌂ " if i < t["structures"].size() else "▢ "
+		var trap_text := "   ◈" if t.get("trap", null) != null else ""
+		header.text = "%s\n%s\n◆ %d    %s%s" % [symbol, t["name"], t["prod"], slots, trap_text]
 	if t == null:
 		_paint_button(header, Color(0.13, 0.13, 0.15), Color(0.45, 0.45, 0.50))
 	elif t["tier"] == "maledetto":
@@ -592,7 +600,7 @@ func _lane_panel(owner: int, lane: int) -> PanelContainer:
 	if t != null:
 		for s in t["structures"]:
 			var sl := Label.new()
-			sl.text = "  Struttura: %s (capienza %d)" % [s["name"], s["capacity"]]
+			sl.text = "⌂ %s  ♟%d" % [s["name"], s["capacity"]]
 			box.add_child(sl)
 	for c in p["creatures"][lane]:
 		var b := Button.new()
