@@ -38,8 +38,8 @@ func new_player(rng):
 	for i in range(deck.size()-1,0,-1):
 		var j=rng.randi_range(0,i); var t=deck[i]; deck[i]=deck[j]; deck[j]=t
 	var p={"life":25,"deck":deck,"hand":[],"mana":{},"veg":0,
-		"lanes":[{"card":"Campo agricolo","age":1,"structures":[],"creatures":[],"trap":""},null,null],
-		"played":{},"decisive":{}}
+		"lanes":[{"card":"Campo agricolo","age":1,"structures":[],"creatures":[],"trap":"","cubes":0},null,null],
+		"played":{},"decisive":{},"grave":[],"rinv":0}
 	for i in 5: p.hand.append(p.deck.pop_back())
 	var has_t=false
 	for c in p.hand: if CARDS[c][0]=="T": has_t=true
@@ -53,11 +53,13 @@ func capacity(p):
 	var cap=0
 	for l in p.lanes:
 		if l:
-			for s in l.structures: if s.card=="Sede del seme": cap+=10
-			for cr in l.creatures: if cr.card=="Bombospino": cap+=5
+			for s in l.structures: if s.card=="Sede del seme": cap+=[10,20,30][s.get("level",1)-1]
+			for cr in l.creatures:
+				if cr.card=="Bombospino": cap+=5
+				if cr.card=="Piccolo uomo verdura": cap+=1
 	return cap
 
-func gain(p,n): p.veg=min(capacity(p),p.veg+n)
+func gain(p,n): p.veg=min(capacity(p),p.veg+n+p.rinv)
 
 func can_pay(p,cost):
 	var pool=p.mana.duplicate()
@@ -109,7 +111,7 @@ func try_play(p,e):
 			for i in 3:
 				if p.lanes[i]==null:
 					p.hand.erase(c)
-					p.lanes[i]={"card":c,"age":0,"structures":[],"creatures":[],"trap":""}
+					p.lanes[i]={"card":c,"age":0,"structures":[],"creatures":[],"trap":"","cubes":0}
 					mark(p,"played",c); return true
 	var order=p.hand.duplicate()
 	order.sort_custom(func(a,b):
@@ -129,7 +131,7 @@ func try_play(p,e):
 			for l in lanes:
 				if l.structures.size()<CARDS[l.card][3]:
 					pay(p,cost); p.hand.erase(c)
-					l.structures.append({"card":c,"hits":0,"max":3 if CARDS[c][4] else 2})
+					l.structures.append({"card":c,"hits":0,"max":3 if CARDS[c][4] else 2,"level":1})
 					mark(p,"played",c); return true
 		elif kind=="C":
 			var cand=[]
@@ -144,7 +146,9 @@ func try_play(p,e):
 			if not cand.is_empty():
 				var l=cand[0][2]; pay(p,cost); p.hand.erase(c)
 				l.creatures.append({"card":c,"atk":CARDS[c][2],"hp":CARDS[c][3],
-					"sick":true,"covered":null,"lane":cand[0][1]})
+					"sick":true,"covered":null,"lane":cand[0][1],"maxhp":CARDS[c][3],"infected":false,"temp":0})
+				if l.card=="Serra di Yuva" and p.veg>=1 and p.mana.get(B,0)>=1:
+					p.veg-=1; p.mana[B]-=1; l.cubes+=1
 				mark(p,"played",c); return true
 		elif kind=="trap":
 			for l in p.lanes:
@@ -160,17 +164,23 @@ func try_play(p,e):
 							if not cr.covered: targets.append(cr)
 				if not targets.is_empty():
 					targets.sort_custom(func(a,b): return a.atk>b.atk)
-					pay(p,cost); p.hand.erase(c); targets[0].hp-=1
+					pay(p,cost); p.hand.erase(c)
+					var countered=false
+					for l in e.lanes:
+						if l and l.cubes>0 and p.veg>=0:
+							l.cubes-=1; gain(e,1); countered=true; break
+					if not countered: targets[0].infected=true
 					mark(p,"played",c); deaths([p,e]); return true
 			if c=="Sacca di Poter":
 				var hurt=[]
 				for l in p.lanes:
 					if l:
 						for cr in l.creatures:
-							if cr.hp<CARDS[cr.card][3]: hurt.append(cr)
+							if cr.hp<cr.maxhp: hurt.append(cr)
 				if not hurt.is_empty():
 					pay(p,cost); p.hand.erase(c)
-					hurt[0].hp=CARDS[hurt[0].card][3]
+					hurt[0].hp=hurt[0].maxhp
+					if hurt.size()>1: hurt[1].hp=hurt[1].maxhp; gain(p,2)
 					mark(p,"played",c); return true
 	return false
 
@@ -189,6 +199,16 @@ func play_turn(p,e):
 			if l.card=="Campo agricolo":
 				for cr in l.creatures:
 					if CARDS[cr.card][4].contains("Agricoltore"): gain(p,1)
+			if l.card=="Campi giurati":
+				for cr in l.creatures:
+					if CARDS[cr.card][4].contains("Agricoltore"): p.mana[B]=p.mana.get(B,0)+1; break
+			if l.card=="Promontorio Fatato" and p.mana.get(B,0)>0 and capacity(p)>p.veg:
+				p.mana[B]-=1; gain(p,1)
+			if l.card=="Mercato":
+				if p.veg>=3 and p.grave.has("Agricoltore solitario"):
+					p.veg-=3; p.grave.erase("Agricoltore solitario"); p.hand.append("Agricoltore solitario")
+				elif p.veg>=2: p.veg-=2; p.mana[B]=p.mana.get(B,0)+1
+				elif p.veg>=1 and p.life<25: p.veg-=1; p.life+=1
 			if CARDS[l.card][2].keys()==[B]:
 				for cr in l.creatures:
 					if cr.card=="Negania dei Fiori": p.mana[B]=p.mana.get(B,0)+1
@@ -206,6 +226,19 @@ func play_turn(p,e):
 				if cr.card=="Agricoltore solitario" and not cr.covered and free:
 					cr.covered=free; break
 	for l in p.lanes:
+		if l:
+			for s in l.structures:
+				if s.card=="Sede del seme" and s.level<3 and can_pay(p,{B:4 if s.level==1 else 7}):
+					pay(p,{B:4 if s.level==1 else 7}); s.level+=1
+			for cr in l.creatures:
+				if cr.card=="Florucertola" and p.veg>=1: p.veg-=1; cr.temp+=1
+	if p.veg>=3 and p.grave.has("Cavalier Arbusto"):
+		for i in 3:
+			if p.lanes[i] and CARDS[p.lanes[i].card][2].has(B):
+				p.veg-=3; p.grave.erase("Cavalier Arbusto")
+				p.lanes[i].creatures.append({"card":"Cavalier Arbusto","atk":2,"hp":2,"sick":true,"covered":null,"lane":i,"maxhp":2,"infected":false,"temp":0})
+				break
+	for l in p.lanes:
 		if l and p.veg>=3 and e.life<=3:
 			for s in l.structures:
 				if s.card=="Falciatore":
@@ -216,21 +249,29 @@ func play_turn(p,e):
 		for cr in l.creatures.duplicate():
 			if cr.sick or cr.covered or cr.atk<=0: continue
 			var el=e.lanes[li]
+			if el and el.card=="Purghe di Porcupine": cr.hp-=1; deaths([p,e])
+			if cr.hp<=0: continue
 			if el and el.trap!="":
-				el.trap=""; cr.hp-=cr.hp; mark(e,"decisive","Semitrappola")
+				el.trap=""; cr.hp-=cr.hp; e.rinv+=1; mark(e,"decisive","Semitrappola")
 				deaths([p,e]); continue
 			var defs=[]
 			if el:
 				for d in el.creatures:
 					if not d.covered: defs.append(d)
+			var eatk=cr.atk+cr.temp
 			if defs.is_empty():
-				e.life-=cr.atk
+				e.life-=eatk
 				if e.life<=0: mark(p,"decisive",cr.card)
 			else:
 				defs.sort_custom(func(a,b): return a.hp<b.hp)
 				var d=defs[0]
-				if cr.atk>=d.hp or cr.hp>d.atk:
-					d.hp-=cr.atk; cr.hp-=d.atk; deaths([p,e])
+				var dhp=d.hp+(1 if el.card=="Praterie" and el.structures.size()>=CARDS[el.card][3] else 0)
+				if eatk>=dhp or cr.hp>d.atk:
+					if cr.card=="Florucertola":
+						d.hp-=eatk; deaths([p,e])
+						if d.hp>0: cr.hp-=d.atk; deaths([p,e])
+					else:
+						d.hp-=eatk; cr.hp-=d.atk; deaths([p,e])
 				elif not el.structures.is_empty():
 					el.structures[0].hits+=1; deaths([p,e])
 			if e.life<=0: return
@@ -238,7 +279,7 @@ func play_turn(p,e):
 	for l in p.lanes:
 		if l:
 			l.age+=1
-			for cr in l.creatures: cr.sick=false
+			for cr in l.creatures: cr.sick=false; cr.temp=0
 
 func _init():
 	var args=OS.get_cmdline_user_args()

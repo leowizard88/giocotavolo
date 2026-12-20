@@ -460,6 +460,88 @@ def motif(d,name,rng):
         d.line([(cx-58,gy-204),(cx+58,gy-204)],fill=(230,195,110),width=9)
         flower(d,cx,gy-108,(170,245,190),24)
         for i in range(6): flower(d,115+i*56,gy-4,(244,180,205),10)
+    elif "treno" in n:
+        d.rectangle([52,gy-22,460,gy-12],fill=(110,80,55))
+        for x in range(66,452,42): d.rectangle([x,gy-30,x+24,gy-4],fill=(140,105,66))
+        d.rounded_rectangle([92,gy-150,420,gy-30],22,fill=(96,170,105),outline=(58,120,66),width=4)
+        for x in (140,220,300,372):
+            d.rounded_rectangle([x-30,gy-136,x+30,gy-76],10,fill=(205,238,250),outline=(90,140,160),width=3)
+            flower(d,x,gy-104,(244,120,170),17)
+        for x in (140,372):
+            d.ellipse([x-34,gy-58,x+34,gy+8],fill=(70,66,72)); d.ellipse([x-13,gy-37,x+13,gy-13],fill=(190,190,198))
+        for i in range(5): flower(d,90+i*82,gy-178-(i%2)*24,(250,150,190),16)
+    elif "frassino" in n:
+        tree(d,cx,gy,1.45)
+        d.line([(cx+54,gy-252),(cx+118,gy-300)],fill=(100,74,46),width=9)
+        d.line([(cx+112,gy-298),(cx+112,gy-196)],fill=(190,160,110),width=5)
+        d.ellipse([cx+86,gy-200,cx+138,gy-146],outline=(190,160,110),width=6)
+        for x,y in [(150,250),(360,225),(405,300)]: flower(d,x,y,(250,240,200),12)
+    elif "tempio" in n:
+        for x in (120,190,322,392): d.rectangle([x-17,gy-210,x+17,gy],fill=(242,232,208),outline=(170,150,115),width=3)
+        d.polygon([(78,gy-208),(cx,gy-300),(434,gy-208)],fill=(250,205,90),outline=(190,145,50),width=4)
+        flower(d,cx,gy-112,(255,190,60),58)
+        d.ellipse([cx-25,gy-137,cx+25,gy-87],fill=(130,84,40))
+    elif "vegefabbrica" in n:
+        house(d,cx,gy,250,170,wall=(150,190,140),roof=(90,130,84))
+        d.rectangle([cx+92,gy-310,cx+136,gy-160],fill=(120,150,116),outline=(80,110,78),width=3)
+        for i in range(4): flower(d,cx+114+(i%2)*28-14,gy-336-i*26,(170,245,170),17)
+        gear(d,cx-70,gy-84,38); veg_man(d,cx+62,gy-14,0.58)
+    elif "bonosma" in n:
+        veg_man(d,cx,gy,1.55)
+        for a in range(0,360,45):
+            x=cx+math.cos(math.radians(a))*150; y=gy-180+math.sin(math.radians(a))*112
+            flower(d,x,y,(250,170,210),17)
+        d.ellipse([cx-58,gy-252,cx+58,gy-168],outline=(250,220,120),width=7)
+    elif "florastasia" in n:
+        humanoid(d,cx,gy,1.35,cloth=(110,185,105),hat=(250,170,210))
+        for x,y,r in [(120,300,30),(392,285,36),(160,190,22),(360,175,24)]: flower(d,x,y,(250,150,205),r)
+        d.ellipse([cx-92,gy-318,cx+92,gy-238],outline=(255,225,130),width=7)
+    elif "bollicine" in n or "bolle" in n:
+        for x,y,r in [(150,340,58),(265,275,76),(385,345,52),(330,180,40),(170,190,34)]:
+            d.ellipse([x-r,y-r,x+r,y+r],fill=(190,238,205),outline=(110,190,140),width=4)
+            flower(d,x,y,(250,170,210),max(12,r//3))
+    elif "evolving" in n or "perfect machine" in n:
+        big="perfect" in n or "0.2" in n
+        robot(d,cx,gy,1.5 if big else 1.18)
+        gear(d,cx-128,gy-70,34); gear(d,cx+128,gy-70,34)
+        if big:
+            d.ellipse([cx-96,gy-330,cx+96,gy-252],outline=(255,220,110),width=8)
+            for a in range(0,360,60):
+                x=cx+math.cos(math.radians(a))*150; y=gy-190+math.sin(math.radians(a))*105
+                d.polygon([(x,y-18),(x+8,y),(x,y+18),(x-8,y)],fill=(255,230,140))
+    elif "mk ii" in n:
+        humanoid(d,cx,gy,1.28,cloth=(120,150,180),hat=(90,105,125))
+        gear(d,cx+112,gy-92,42); d.line([(cx-70,gy-150),(cx-132,gy-238)],fill=(120,130,145),width=11)
+        d.ellipse([cx-154,gy-264,cx-112,gy-222],outline=(150,160,175),width=8)
+    elif "rottami" in n:
+        for x,y,w,h,c in [(120,390,150,44,(150,155,165)),(250,360,170,48,(120,128,140)),(170,322,130,42,(175,180,190))]:
+            d.rounded_rectangle([x-w//2,y-h//2,x+w//2,y+h//2],12,fill=c,outline=(90,96,108),width=3)
+        gear(d,cx-70,gy-118,36); gear(d,cx+82,gy-96,28,(170,175,185))
+        d.line([(cx,gy-150),(cx+36,gy-226)],fill=(110,118,130),width=8)
+        d.ellipse([cx+22,gy-248,cx+58,gy-212],fill=(250,210,90))
+    elif "aberrazione" in n:
+        d.line([(cx,gy),(cx-16,gy-150),(cx+22,gy-268)],fill=(235,228,205),width=17)
+        for dx,dy in [(-110,-210),(105,-238),(-82,-128),(92,-112)]:
+            d.line([(cx,gy-190),(cx+dx,gy+dy)],fill=(235,228,205),width=11)
+            d.ellipse([cx+dx-15,gy+dy-15,cx+dx+15,gy+dy+15],fill=(250,240,215))
+        d.ellipse([cx-30,gy-322,cx+42,gy-250],fill=(245,238,218),outline=(190,175,145),width=3)
+        d.ellipse([cx-8,gy-300,cx+8,gy-284],fill=(40,36,34)); d.ellipse([cx+16,gy-292,cx+30,gy-278],fill=(40,36,34))
+    elif "cubo di pseudohumus" in n:
+        d.polygon([(cx-105,gy-190),(cx,gy-252),(cx+105,gy-190),(cx+105,gy-36),(cx,gy+24),(cx-105,gy-36)],fill=(105,190,130),outline=(62,135,84),width=5)
+        d.line([(cx-105,gy-190),(cx,gy-128),(cx+105,gy-190)],fill=(62,135,84),width=4)
+        d.line([(cx,gy-128),(cx,gy+24)],fill=(62,135,84),width=4)
+        flower(d,cx,gy-96,(245,255,235),27)
+    elif "fiore di pietra" in n:
+        d.polygon([(cx-70,gy),(cx-44,gy-120),(cx+48,gy-120),(cx+74,gy)],fill=(150,148,144),outline=(105,103,100),width=4)
+        for a in range(0,360,60):
+            x=cx+math.cos(math.radians(a))*62; y=gy-190+math.sin(math.radians(a))*52
+            d.ellipse([x-34,y-24,x+34,y+24],fill=(175,172,168),outline=(120,118,114),width=3)
+        d.ellipse([cx-26,gy-216,cx+26,gy-164],fill=(205,200,190))
+    elif "poltiglia" in n:
+        d.ellipse([cx-165,gy-105,cx+165,gy+18],fill=(205,105,105),outline=(160,70,72),width=4)
+        for x,y,r in [(150,365,34),(260,338,44),(372,368,30),(315,398,26)]:
+            d.ellipse([x-r,y-r//2,x+r,y+r//2],fill=(225,135,130))
+        d.ellipse([cx-18,gy-128,cx+18,gy-92],fill=(255,246,235)); d.ellipse([cx-7,gy-117,cx+7,gy-103],fill=(50,40,42))
     else:
         # unique seeded fairytale emblem (should not happen for known cards)
         r=random.Random(name)
@@ -534,7 +616,7 @@ def make_card(c):
 
 def main():
     cards=parse_cards()
-    assert len(cards)==48, len(cards)
+    assert len(cards)==65, len(cards)
     out=os.path.join(ROOT,"assets/cards"); os.makedirs(out,exist_ok=True)
     seen={}
     for c in cards:
