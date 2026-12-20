@@ -49,6 +49,8 @@ const KEYWORD_DEFS = {
 	"Contatore Sangue": "Contatore che si accumula su Caveau sinistro: 1 per ogni creatura che va al cimitero in quella lane. Rimuovendone 1, infliggi 1 danno a una creatura bersaglio. Se il Terreno lascia il campo, i Contatori Sangue su di esso vanno persi.",
 	"Cristallo di mana": "Token oggetto creato da effetti che creano un token Cristallo di mana. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato. Cava di cristalli ne crea 1 in fase Produzioni (non produce mana) e ne crea 1 in più ogni volta che un altro effetto te ne fa creare uno; i Cristalli creati da Cava di cristalli non innescano il bonus.",
 	"Aperta": "Un Terreno Aperto non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.",
+	"Aperto / Aperta": "Un Terreno Aperto (o Aperta) non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.",
+	"Mantenimento cumulativo": "Mantenimento che cresce a ogni tuo turno in cui il permanente resta in campo: Akranos sovrano dei cieli costa 1 Luce il primo turno, 2 il secondo, 4 il terzo, raddoppiando ogni turno. Puoi scegliere di non pagare: in quel caso va al cimitero.",
 	"Letale": "Una creatura con Letale uccide ogni creatura a cui infligge danno, indipendentemente dalla vita che le resterebbe. Se tutto il danno viene prevenuto, Letale non uccide.",
 	"Ciclo 1": "Invece di giocare questa carta, in fase principale o secondaria puoi scartarla dalla mano: crea 1 token Cristallo di mana. La carta scartata va al cimitero.",
 	"Drenaggio": "Ogni volta che una creatura con Drenaggio infligge danno, il suo controllore guadagna vita pari a quel danno. Vale per il danno da combattimento e per il danno inflitto dalle abilità di quella creatura; il danno prevenuto non fa guadagnare vita. Più Drenaggio sulla stessa creatura non si cumula.",
@@ -70,7 +72,7 @@ const KEYWORD_DEFS = {
 	"Vegetali": "Risorsa botanica: si ottiene da effetti e Terreni, si spende per abilità. Senza un contenitore (Sede del seme, Bombospino, Cubo d'erba) la capacità è 0 e l'eccedenza si perde.",
 	"Ingranaggi": "Risorsa meccanica: la Fonderia BioTech li produce e contiene (10), il Raffinamento BioTech li contiene soltanto (20). Si spendono per Upgrade e abilità. Senza contenitori la capacità è 0 e l'eccedenza si perde.",
 	"Mana": "Risorsa per pagare i costi: i Terreni lo producono in fase Produzioni, il mana non speso brucia a fine turno. Il mana generico si può pagare con mana di qualsiasi elemento.",
-	"Viaggiare": "Abilità attivata, una volta per turno, in fase principale o secondaria: questa creatura scoperta si sposta in un'altra tua lane legale (identità di mana e Marino rispettati; gli Omini hanno identità comune). Non usa lo spostamento del turno e non può essere usata se è coperta. Vale per Studioso generico e Omino fantasma.",
+	"Viaggiare": "Abilità attivata, una volta per turno, in fase principale o secondaria: questa creatura scoperta si sposta in un'altra tua lane legale (identità di mana e Marino rispettati; gli Omini hanno identità comune). Non usa lo spostamento del turno e non può essere usata se è coperta. Vale per Studioso generico, Omino fantasma e Akranos sovrano dei cieli.",
 	"Trappola permanente": "Magia trappola che, rivelata, resta in campo invece di andare al cimitero e continua a innescarsi come scritto sulla carta.",
 	"Risposta": "Etichetta del token Cubo di pseudohumus: si rivela in risposta a un'abilità attivata o innescata avversaria per annullarla. Non annulla attacchi né carte giocate.",
 	"Counter +1/+1": "Segnalino su una creatura: +1 attacco e +1 vita massima finché resta su di lei. Da non confondere con Counter (annullare una carta).",
@@ -444,6 +446,15 @@ func card_pool():
 	C("Omino bianco","Creatura",{},"Token Omino 1/2 creato da Stampante di omini e Bordello immane. Non sta nel mazzo.",1,2,{},0,"Omino"),
 	C("Cava di cristalli","Terreno",{},"Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.",0,0,{},2,"Leggendaria"),
 	C("Cubo di carne","Magia oggetto",{},"Token oggetto creato da Macina omini. Non sta nel mazzo. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non occupa slot Struttura e non può essere attaccato.",0,0,{},0,""),
+	# --- Carte Luce Akranos Leonardo 2026-12-20 (8 carte, pool 236) ---
+	C("Akranos impazzirà","Magia rapida",{"Luce":3},"Rapida — Una creatura leggendaria bersaglio è Indistruttibile fino alla fine del turno.",0,0,{},0,""),
+	C("Akranos sovrano dei cieli","Creatura",{"Luce":3,"Generico":3},"Leggendaria. Mantenimento cumulativo: 1 Luce il primo turno, 2 Luce il secondo, 4 Luce il terzo, e così via raddoppiando (se non paghi, va al cimitero). Viaggiare. Innesco — Quando Akranos attacca, gli altri attaccanti con identità Luce hanno +1/+1 fino alla fine del turno. Innesco — Quando Akranos muore, guadagni 6 vita.",6,6,{},0,"Dio Leggendaria"),
+	C("Laghetto celeste","Terreno",{},"Aperto — Non può avere una carta Magia trappola. Continuo — Può ospitare creature Marine di qualsiasi identità di mana (le creature non Marine devono comunque condividere un elemento con questo Terreno).",0,0,{"Luce":3},2,""),
+	C("Grande tempio di Akranos","Terreno",{},"Aperto — Non può avere una carta Magia trappola. Continuo — Le carte non leggendarie su questo Terreno non possono entrare nelle Strutture.",0,0,{"Luce":4},1,""),
+	C("Guerriero disonesto","Creatura",{"Luce":1,"Sangue":1},"Primo colpo. Entra in campo con un counter Scudo.",3,2,{},0,"Umano Guerriero"),
+	C("Guerriero divergente","Creatura",{"Luce":1,"Meccanico":1},"Entra in campo con un counter Scudo. Innesco — Quando il Guerriero divergente muore, un Guerriero bersaglio prende un counter +1/+1.",2,2,{},0,"Costrutto Guerriero"),
+	C("Riposo","Magia normale",{"Luce":1},"Cura completamente una creatura bersaglio: rimuovi tutto il danno da essa, riportandola alla sua vita massima.",0,0,{},0,""),
+	C("Sangue del martire","Magia reliquia",{"Luce":3},"Reliquia. Innesco — Nella tua fase Produzioni, produci 2 mana Luce se controlli una creatura leggendaria, altrimenti 1 mana Luce.",0,0,{},0,""),
 ]
 
 
@@ -462,6 +473,7 @@ func structure_capacity(st): return 2 if st.card.name=="Bordello immane" else ST
 func is_indestructible(cr):
 	if cr==null or cr.get("no_effects",false): return false
 	if cr.get("indestructible",false): return true
+	if cr.get("indestructible_until",-1)>=global_turn: return true
 	# Comitato 3: Re non va al cimitero finche' almeno 1 membro del Comitato
 	# resta in campo sotto il suo controllo (testo fonte unica)
 	var uids=cr.get("comitato_uids",[])
@@ -471,7 +483,7 @@ func is_indestructible(cr):
 	return false
 func has_first_strike(cr):
 	if cr.get("no_effects",false) or cr.covered_by: return false
-	if cr.card.name=="Florucertola": return true
+	if cr.card.name in ["Florucertola","Guerriero disonesto"]: return true
 	if is_omino(cr):
 		for o in all_creatures(cr.side):
 			if o!=cr and o.card.name=="Omino amore" and not o.covered_by and o.hp>0 and not o.get("no_effects",false): return true
@@ -4799,14 +4811,14 @@ func card_keywords(card,ref=null):
 		["Conoscenza / Espandi la conoscenza",["conoscenz","espandi"]],
 		["Ostruisci",["ostruisci"]],["Counter",["counter —","annulla"]],
 		["Leggendaria",["leggendaria"]],["Solace",["solace"]],["Sigilla",["sigilla"]],
-		["Upgrade",["upgrade"]],["Mantenimento",["mantenimento"]],["Osserva X",["osserva"]],
+		["Upgrade",["upgrade"]],["Mantenimento cumulativo",["mantenimento cumulativo"]],["Mantenimento",["mantenimento"]],["Osserva X",["osserva"]],
 		["Esilio",["esilio","esilia","esiliata","esiliato"]],
 		["Counter Controllo",["counter controllo"]],
 		["Studiato",["studiato","studiata","completato uno studio","completato lo studio"]],["Danno diretto",["danno diretto"]],
 		["Cura",["cura:","cura una","cura tutte","curare"]],["Sorpassare",["sorpassare"]],
 		["Furtivo",["furtivo","furtiva"]],["Macina X",["macina"]],
 		["Imprigionata",["imprigionat"]],["Contatore Sangue",["contatore sangue","contatori sangue"]],
-		["Cristallo di mana",["cristallo di mana"]],["Aperta",["terreno aperto","aperta —"]],
+		["Cristallo di mana",["cristallo di mana"]],["Aperto / Aperta",["aperto —","aperta —","terreno aperto"]],
 		["Letale",["letale.","letale —"]],["Ciclo 1",["ciclo 1"]],
 		["Drenaggio",["drenaggio"]],["Patto di sangue",["patto di sangue"]],
 		["Scudo",["scudo"]],["Bolla di sangue",["bolla di sangue"]],
@@ -5078,7 +5090,7 @@ func spawn_creature(side,lane,card,free=false,trigger_etb=-1): # trigger_etb: -1
 	var ids=identity(card); var ok=card.name=="Bonosmaitropekia" or st.card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento","Cava di cristalli"]
 	for id in ids: if st.card.prod.has(id) or id=="Generico": ok=true
 	var marino=card.subtype.contains("Marino")
-	if st.card.name=="Fiume di sangue" and marino: ok=true # Marino sta anche senza identita' coincidente
+	if st.card.name in ["Fiume di sangue","Laghetto celeste"] and marino: ok=true # Marino sta anche senza identita' coincidente
 	if st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"]:
 		if not marino:
 			log_msg("🌊 Terreno Marino: solo creature Marine possono stare qui (%s no)"%card.name); return null
@@ -5089,7 +5101,7 @@ func spawn_creature(side,lane,card,free=false,trigger_etb=-1): # trigger_etb: -1
 	var idx=st.creatures.size()
 	node.position=lane_pos(side,lane)+creature_slot_pos(side,idx)
 	add_child(node)
-	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name=="Paladino di Combrance" else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false}
+	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name in ["Paladino di Combrance","Guerriero disonesto","Guerriero divergente"] else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"indestructible_until":-1,"akranos_turns":0,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false}
 	if card.name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]: cr.incorruptible=true
 	if card.name in ["Omino del bene","Omino per bene"]: cr.transcendence=true
 	if card.name=="Ominidi": cr.ossessione=true
@@ -5316,6 +5328,10 @@ func playability_reason(card):
 	if card.name=="Re omino" and all_creatures(0).any(func(cr): return cr.card.name=="Omino del male"): return "controlli Omino del male: Re non giocabile"
 	if card.name=="Coppia di omini" and omini_in_campo(0).size()<2: return "costo aggiuntivo: sacrifica 2 Omini (ne hai %d)"%omini_in_campo(0).size()
 	if card.name=="Omino di omini" and omini_in_campo(0).size()<3: return "costo aggiuntivo: sacrifica 3 Omini (ne hai %d)"%omini_in_campo(0).size()
+	if card.name=="Akranos impazzirà" and all_creatures(actor).filter(func(cr): return not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower())).is_empty() and all_creatures(1-actor).filter(func(cr): return not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower())).is_empty():
+		log_msg("⚠ Akranos impazzirà: nessuna creatura leggendaria scoperta bersaglio in campo"); return
+	if card.name=="Riposo" and all_creatures(actor).is_empty() and all_creatures(1-actor).is_empty():
+		log_msg("⚠ Riposo: nessuna creatura bersaglio in campo"); return
 	if card.name=="Duplicazione" and all_creatures(0).filter(func(cr): return not cr.covered_by and cost_total(cr.card)<=3).is_empty(): return "serve una tua creatura scoperta costo totale 3 o inferiore"
 	if card.name=="Affetto reciproco" and all_creatures(0).filter(func(cr): return not cr.covered_by).is_empty() and all_creatures(1).filter(func(cr): return not cr.covered_by and not is_incorruptible(cr)).is_empty(): return "nessuna creatura scoperta bersaglio"
 	if "Leggendaria" in card.subtype or "leggendaria" in card.text.to_lower():
@@ -5485,7 +5501,7 @@ func build_ui():
 	# Niente box attacco/vita: se un valore cambia, il numero modificato
 	# copre direttamente quello stampato nelle pillole della carta.
 	preview_atk_label=Label.new(); preview_atk_label.name="preview_atk_label"
-	preview_atk_label.position=Vector2(67,238); preview_atk_label.size=Vector2(42,36)
+	preview_atk_label.position=Vector2(69,258); preview_atk_label.size=Vector2(34,30)
 	preview_atk_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	preview_atk_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	preview_atk_label.add_theme_font_size_override("font_size",30)
@@ -5496,7 +5512,7 @@ func build_ui():
 	preview_atk_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	preview_atk_label.visible=false; card_wrap.add_child(preview_atk_label)
 	preview_hp_label=Label.new(); preview_hp_label.name="preview_hp_label"
-	preview_hp_label.position=Vector2(212,238); preview_hp_label.size=Vector2(42,36)
+	preview_hp_label.position=Vector2(214,258); preview_hp_label.size=Vector2(34,30)
 	preview_hp_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	preview_hp_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	preview_hp_label.add_theme_font_size_override("font_size",30)
@@ -5675,16 +5691,16 @@ func ensure_model_stat_labels(cr):
 	if not cr or not is_instance_valid(cr.get("node",null)): return null
 	var root=cr.node.get_node_or_null("stat_numbers")
 	if root: return root
-	root=Node3D.new(); root.name="stat_numbers"; root.position=Vector3(0,0.28,0.92)
+	root=Node3D.new(); root.name="stat_numbers"; root.position=Vector3(0.18,0.5,1.38)
 	cr.node.add_child(root)
-	var atk=label3d(root,Vector3(-0.34,0,0),"",72,Color.WHITE,0.62)
-	atk.name="atk_number"; atk.pixel_size=0.0062
+	var atk=label3d(root,Vector3(-0.48,0,0),"",84,Color.WHITE,0.72)
+	atk.name="atk_number"; atk.pixel_size=0.008; atk.outline_size=28
 	var slash=label3d(root,Vector3(0,0,0),"/",58,Color(1,0.96,0.86),0.3)
-	slash.name="stat_slash"; slash.pixel_size=0.0062
-	var hp=label3d(root,Vector3(0.34,0,0),"",72,Color.WHITE,0.62)
-	hp.name="hp_number"; hp.pixel_size=0.0062
-	var info=label3d(root,Vector3(0.72,0.03,0),"ⓘ",54,Color(1,0.86,0.42),0.34)
-	info.name="modifier_info"; info.pixel_size=0.0062
+	slash.name="stat_slash"; slash.pixel_size=0.008; slash.outline_size=28
+	var hp=label3d(root,Vector3(0.38,0,0),"",84,Color.WHITE,0.72)
+	hp.name="hp_number"; hp.pixel_size=0.008; hp.outline_size=28
+	var info=label3d(root,Vector3(0.82,0.03,0),"ⓘ",62,Color(1,0.86,0.42),0.4)
+	info.name="modifier_info"; info.pixel_size=0.008; info.outline_size=28
 	cr.node.set_meta("stat_label",true)
 	return root
 
@@ -6171,6 +6187,10 @@ func check_deaths():
 						log_msg("🩸 Caveau sinistro: %s muore qui, counter Sangue %d (clicca il Terreno per spenderne uno: 1 danno)"%[cr.card.name,lane.sangue])
 					if cr.card.name=="Muro di carne" and not cr.no_effects:
 						heal_player(side,2,"Muro di carne")
+					if cr.card.name=="Akranos sovrano dei cieli" and not cr.no_effects:
+						heal_player(side,6,"Akranos sovrano dei cieli muore")
+					if cr.card.name=="Guerriero divergente" and not cr.no_effects and not game_over:
+						divergente_death_offer(side)
 					if cr.card.subtype.contains("Bestia") and not cr.no_effects:
 						for o in players[side].objects:
 							if o.card.name=="Lapide animale": heal_player(side,1,"Lapide animale")
@@ -6751,7 +6771,7 @@ func attack_lane(cr,lane,actor=0):
 	if target_lane and target_lane.card.name=="Giardini superiori" and not has_transcendence(cr):
 		log_msg("⚠ Giardini superiori: solo creature con Trascendenza attaccano qui"); return
 	if not pay_attack_tax(actor): refresh_ui(); return
-	cr.attacked=true; register_attack(actor); pazzo_attack_trigger(cr)
+	cr.attacked=true; register_attack(actor); pazzo_attack_trigger(cr); akranos_attack_buff(cr)
 	play_sfx("attack")
 	log_msg("⚔ %s attacca lane %d avversaria"%[cr.card.name,lane+1])
 	burst(self,cr.node.position+Vector3(0,1.2,0),Color(1,0.86,0.5,0.95),30)
@@ -6804,7 +6824,7 @@ func ai_attack_with(cr,lane):
 	if not pay_attack_tax(1):
 		cr.attacked=true # non puo' dichiarare: salta questo combattimento
 		return
-	cr.attacked=true; register_attack(1); pazzo_attack_trigger(cr)
+	cr.attacked=true; register_attack(1); pazzo_attack_trigger(cr); akranos_attack_buff(cr)
 	play_sfx("attack")
 	log_msg("⚔ IA dichiara attaccante: %s su lane %d"%[cr.card.name,lane+1])
 	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
@@ -7145,6 +7165,14 @@ func run_phase(side):
 				players[side].mana["Mente"]=players[side].mana.get("Mente",0)+1
 				fx(node_pos_of(o)+Vector3(0,1.6,0),Color(0.55,0.8,1),"burst","+1 Mente")
 				log_msg("🪨 Pietra di Howller: +1 mana Mente per %s"%who(side))
+			if o.card.name=="Sangue del martire":
+				var has_leg=false
+				for cr in all_creatures(side):
+					if cr.hp>0 and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower()): has_leg=true
+				var n_mart=2 if has_leg else 1
+				players[side].mana["Luce"]=players[side].mana.get("Luce",0)+n_mart
+				fx(Vector3(18.7,2.0,2.5 if side==0 else -2.5),Color(1,0.85,0.45),"burst","+%d Luce"%n_mart)
+				log_msg("🩸 Sangue del martire: +%d mana Luce per %s (creatura leggendaria: %s)"%[n_mart,who(side),"sì" if has_leg else "no"])
 		for lane in players[side].lanes:
 			# Terreno entrato prima delle Produzioni produce; giocato in
 			# Principale/Secondaria produce dal turno successivo (mai retroattivo).
@@ -7294,6 +7322,18 @@ func run_phase(side):
 					func(): pay_life(side,1,"mantenimento "+oc.card.name); log_msg("🧾 %s mantenuto: -1 vita"%oc.card.name),
 					func(): log_msg("🧾 Mantenimento non pagato: %s distrutta"%oc.card.name); oc.sacrificed=true; oc.hp=0; check_deaths(),
 					players[side].life>3)
+			if cr.card.name=="Akranos sovrano dei cieli" and cr.hp>0:
+				var ak=cr
+				ak.akranos_turns=ak.get("akranos_turns",0)+1
+				var need_luce=1
+				for i in ak.akranos_turns-1: need_luce*=2
+				var nl=need_luce
+				upkeep_choice(side,ak.card,"Paga %d Luce (mantenimento cumulativo turno %d)"%[nl,ak.akranos_turns],
+					func():
+						if can_pay(side,{"Luce":nl}): pay(side,{"Luce":nl}); log_msg("☀ Akranos mantenuto: pagati %d mana Luce (turno %d)"%[nl,ak.akranos_turns])
+						else: log_msg("⚠ Mana Luce insufficiente (%d): Akranos va al cimitero"%nl); ak.hp=0; check_deaths(),
+					func(): log_msg("☀ Mantenimento cumulativo non pagato: Akranos va al cimitero"); ak.hp=0; check_deaths(),
+					can_pay(side,{"Luce":nl}))
 			if cr.card.name=="Golem schizofrenico":
 				var g=cr
 				upkeep_choice(side,cr.card,"Paga 1 Generico",
@@ -7420,6 +7460,9 @@ func finale_effects(side):
 				log_msg("🌿 Bonus fino a fine turno scaduto su %s"%cr.card.name)
 	for s2 in 2:
 		for cr in all_creatures(s2):
+			if cr.get("indestructible_until",-1)>=0 and cr.indestructible_until<=global_turn:
+				cr.indestructible_until=-1; update_stat(cr)
+				log_msg("☀ Indistruttibile fino a fine turno scaduto su %s"%cr.card.name)
 			if cr.temp_atk!=0 or cr.temp_hp!=0:
 				cr.temp_atk=0; cr.temp_hp=0
 				if cr.hp>eff_max_hp(cr): cr.hp=eff_max_hp(cr)
@@ -7523,7 +7566,7 @@ func ai_wait(sec):
 func identity_lane_ok(side,card,lane):
 	var st=players[side].lanes[lane]
 	if not st: return false
-	if st.card.name=="Fiume di sangue" and card.subtype.contains("Marino"): return true
+	if st.card.name in ["Fiume di sangue","Laghetto celeste"] and card.subtype.contains("Marino"): return true
 	if st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"]:
 		return card.subtype.contains("Marino")
 	if is_omino_card(card): return true # identita' comune Omini
@@ -7546,6 +7589,16 @@ func ai_magic_plan(card):
 	var plan={"score":-999.0,"lane":0}
 	var target=ai_best_enemy_target()
 	match card.name:
+		"Akranos impazzirà":
+			for cr in all_creatures(1):
+				if cr.hp>0 and not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower()):
+					plan={"score":6.0+creature_value(cr)*0.5,"lane":cr.lane}
+		"Riposo":
+			for cr in all_creatures(1):
+				if cr.hp>0 and not cr.covered_by and cr.hp<eff_max_hp(cr):
+					plan={"score":2.0+(eff_max_hp(cr)-cr.hp)*1.5,"lane":cr.lane}
+		"Sangue del martire":
+			plan={"score":7.0,"lane":0}
 		"Parassita del maiale":
 			if target and creature_value(target)>=6.5:
 				plan={"score":creature_value(target)*0.75+(2.0 if target.hp<=2 else 0.0),"lane":target.lane}
@@ -8427,7 +8480,7 @@ func is_generic_creature_card(card):
 		if k!="Generico": return false
 	return true
 func is_aperta_terrain(card):
-	return card.name in ["Lande di cemento","Cittadella d'argento","Grande tundra piangente"]
+	return card.name in ["Lande di cemento","Cittadella d'argento","Grande tundra piangente","Laghetto celeste","Grande tempio di Akranos"]
 func mecenate_bonus(cr):
 	var lane=lane_of(cr)
 	if not lane or cr.covered_by or not identity(cr.card).has("Botanico"): return 0
@@ -9004,6 +9057,7 @@ func start_target(action_id,source_ref,title):
 		elif action_id=="vegefabbrica": ok=pk.kind=="Creatura" and pk.side==1 and not pk.ref.covered_by and not is_incorruptible(pk.ref)
 		elif action_id=="bomba": ok=pk.kind=="Creatura" and pk.side==0 and not pk.ref.covered_by
 		elif action_id=="duplicazione": ok=pk.kind=="Creatura" and pk.side==0 and not pk.ref.covered_by and cost_total(pk.ref.card)<=3
+		elif action_id=="akranos_impazzir": ok=pk.kind=="Creatura" and not pk.ref.covered_by and ("Leggendaria" in pk.ref.card.subtype or "leggendaria" in pk.ref.card.text.to_lower()) and not (pk.side==1 and is_incorruptible(pk.ref))
 		elif action_id=="affetto": ok=pk.kind=="Creatura" and not pk.ref.covered_by and not (pk.side==1 and is_incorruptible(pk.ref))
 		elif pk.kind=="Creatura":
 			ok=not pk.ref.covered_by and not (pk.side==1 and is_incorruptible(pk.ref))
@@ -9056,6 +9110,22 @@ func resolve_target(p):
 						{"label":"Paga 1 vegetale: seconda creatura","icon":"🌿","action":func(): spend_veg(0,1,func(): start_target("sacca2",src,"Sacca di Poter: clicca la seconda creatura da curare del tutto"),"Sacca di Poter x2")},
 						{"label":"No, basta così","icon":"✕","action":func(): pass}])
 			else: log_msg("⚠ Sacca di Poter: bersaglio deve essere una creatura, effetto a vuoto")
+		"akranos_impazzir":
+			if p.kind=="Creatura" and ("Leggendaria" in p.ref.card.subtype or "leggendaria" in p.ref.card.text.to_lower()):
+				if p.side==1 and is_incorruptible(p.ref): log_msg("⚠ %s Incorruttibile: Akranos impazzirà a vuoto"%p.ref.card.name)
+				else:
+					p.ref.indestructible_until=global_turn; update_stat(p.ref)
+					fx(node_pos_of(p.ref)+Vector3(0,1.8,0),Color(1,0.85,0.4),"halo","INDISTRUTTIBILE")
+					play_sfx("magic",-5.0)
+					log_msg("☀ Akranos impazzirà: %s è Indistruttibile fino a fine turno"%p.ref.card.name)
+			else: log_msg("⚠ Akranos impazzirà: bersaglio deve essere una creatura leggendaria scoperta, effetto a vuoto")
+		"riposo":
+			if p.kind=="Creatura":
+				if p.side==1 and is_incorruptible(p.ref): log_msg("⚠ %s Incorruttibile: Riposo a vuoto"%p.ref.card.name)
+				else:
+					heal_creature(p.ref,eff_max_hp(p.ref),"Riposo")
+					log_msg("✚ Riposo: %s curata completamente (%d/%d)"%[p.ref.card.name,p.ref.hp,eff_max_hp(p.ref)])
+			else: log_msg("⚠ Riposo: bersaglio deve essere una creatura scoperta, effetto a vuoto")
 		"rosario":
 			if p.kind=="Creatura": p.ref.max_hp+=1; heal_creature(p.ref,1,"Rosario")
 		"bomba":
@@ -9420,7 +9490,7 @@ func activation_menu(p):
 		if name in ["Omino rosso","Omino verde","Omino blu"]:
 			var trio_ok=not trio_pieces(actor,ref.lane).is_empty()
 			opts.append({"label":"Trio Omini: sacrifica Rosso+Verde+Blu stesso Terreno, evoca Ominidi 3/3" if trio_ok else "Trio Omini incompleto: servono Rosso+Verde+Blu sullo stesso Terreno","icon":"🔴","card":ref.card,"enabled":trio_ok,"action":func(): trio_activate(ref)})
-		if name in ["Studioso generico","Omino fantasma"] and ref.traveled_turn!=turn_num and not ref.covered_by:
+		if name in ["Studioso generico","Omino fantasma","Akranos sovrano dei cieli"] and ref.traveled_turn!=turn_num and not ref.covered_by:
 			opts.append({"label":"Viaggiare: altra lane (1/turno, niente spostamento)","icon":"🧭","card":ref.card,"action":func():
 				var lopts=[]
 				for li in 3:
@@ -9603,6 +9673,47 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 		fx(lane_pos(side,lane)+Vector3(0,1.8,0),EL_COLORS[identity(card)[0]],"transform",card.name)
 		play_sfx("magic",-5.0)
 		match card.name:
+			"Akranos impazzirà":
+				var legs=[]
+				for s2 in 2:
+					for cr in all_creatures(s2):
+						if cr.hp>0 and not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower()) and not (s2!=side and is_incorruptible(cr)): legs.append(cr)
+				if levitazione_target!=null and levitazione_target is Dictionary and levitazione_target.has("hp"):
+					var lt=levitazione_target; levitazione_target=null
+					if "Leggendaria" in lt.card.subtype or "leggendaria" in lt.card.text.to_lower():
+						lt.indestructible_until=global_turn; update_stat(lt)
+						fx(node_pos_of(lt)+Vector3(0,1.8,0),Color(1,0.85,0.4),"halo","INDISTRUTTIBILE")
+						log_msg("☀ Akranos impazzirà: %s è Indistruttibile fino a fine turno"%lt.card.name)
+					else: log_msg("⚠ Akranos impazzirà: %s non è leggendaria, effetto a vuoto"%lt.card.name)
+				elif legs.is_empty():
+					log_msg("⚠ Akranos impazzirà: nessuna creatura leggendaria scoperta bersaglio, effetto a vuoto")
+				elif side==0 and not screenshot_mode:
+					start_target("akranos_impazzir",card,"Akranos impazzirà: scegli una creatura leggendaria scoperta, Indistruttibile fino a fine turno")
+				else:
+					legs.sort_custom(func(a,b): return creature_value(a)>creature_value(b))
+					legs[0].indestructible_until=global_turn; update_stat(legs[0])
+					fx(node_pos_of(legs[0])+Vector3(0,1.8,0),Color(1,0.85,0.4),"halo","INDISTRUTTIBILE")
+					log_msg("☀ IA Akranos impazzirà su %s: Indistruttibile fino a fine turno"%legs[0].card.name)
+			"Riposo":
+				if levitazione_target!=null and levitazione_target is Dictionary and levitazione_target.has("hp"):
+					var rt=levitazione_target; levitazione_target=null
+					heal_creature(rt,eff_max_hp(rt),"Riposo")
+					log_msg("✚ Riposo: %s curata completamente (%d/%d)"%[rt.card.name,rt.hp,eff_max_hp(rt)])
+				elif side==0 and not screenshot_mode:
+					start_target("riposo",card,"Riposo: scegli una creatura scoperta da curare completamente")
+				else:
+					var hurt=[]
+					for cr in all_creatures(side):
+						if cr.hp>0 and not cr.covered_by and cr.hp<eff_max_hp(cr): hurt.append(cr)
+					if hurt.is_empty(): log_msg("✚ Riposo: nessuna creatura ferita, effetto a vuoto")
+					else:
+						hurt.sort_custom(func(a,b): return (eff_max_hp(a)-a.hp)>(eff_max_hp(b)-b.hp))
+						heal_creature(hurt[0],eff_max_hp(hurt[0]),"Riposo")
+						log_msg("✚ IA Riposo su %s: curata completamente"%hurt[0].card.name)
+			"Sangue del martire":
+				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
+				fx(Vector3(18.7,2.0,2.5 if side==0 else -2.5),Color(1,0.8,0.45),"halo","RELIQUIA")
+				log_msg("🩸 Sangue del martire in campo per %s: in Produzioni +2 mana Luce con una leggendaria, altrimenti +1"%who(side))
 			"Rosario":
 				var redirected=levitazione_target!=null
 				if redirected:
@@ -10400,7 +10511,7 @@ func organigramma_side(side,done):
 	assign_holder.fn.call(0)
 
 func can_stand(cr,terrain_card):
-	if terrain_card.name=="Fiume di sangue" and cr.card.subtype.contains("Marino"): return true
+	if terrain_card.name in ["Fiume di sangue","Laghetto celeste"] and cr.card.subtype.contains("Marino"): return true
 	if terrain_card.name in ["Lago di ghiacciavite","Fossa Aberrante"]:
 		return cr.card.subtype.contains("Marino")
 	if is_omino_card(cr.card): return true # identita' comune Omini
@@ -10912,6 +11023,36 @@ func cannibale_trigger(side):
 			destroy_object(oo.side,oo,"Cannibale di pietra")})
 	show_choice("Cannibale di pietra muore: quale Magia reliquia distruggi?",opts)
 
+func divergente_death_offer(side):
+	var cands=[]
+	for s2 in 2:
+		for cr in all_creatures(s2):
+			if cr.hp>0 and not cr.covered_by and cr.card.subtype.contains("Guerriero"): cands.append(cr)
+	if cands.is_empty():
+		log_msg("⚔ Guerriero divergente muore: nessun Guerriero bersaglio scoperto, effetto a vuoto"); return
+	var do_buff=func(cr):
+		add_counter(cr,1,"Guerriero divergente muore")
+		fx(node_pos_of(cr)+Vector3(0,1.6,0),Color(1,0.85,0.45),"counter","+1/+1 DIVERGENTE")
+		log_msg("⚔ Guerriero divergente muore: %s prende un counter +1/+1 (%d/%d)"%[cr.card.name,eff_atk(cr),eff_max_hp(cr)])
+		refresh_ui()
+	if side==1 or screenshot_mode or test_mode:
+		var mine=cands.filter(func(cr): return cr.side==side)
+		var pool=mine if not mine.is_empty() else cands
+		pool.sort_custom(func(a,b): return creature_value(a)>creature_value(b))
+		do_buff.call(pool[0]); return
+	var opts=[]
+	for cr in cands.slice(0,11):
+		var cc=cr
+		opts.append({"label":"%s (%s) +1/+1"%[cc.card.name,who(cc.side)],"icon":"⚔","card":cc.card,"action":func(): do_buff.call(cc)})
+	show_choice("Guerriero divergente muore: quale Guerriero prende un counter +1/+1?",opts)
+func akranos_attack_buff(cr):
+	if cr.card.name!="Akranos sovrano dei cieli" or cr.no_effects: return
+	for o in all_creatures(cr.side):
+		if o==cr or o.hp<=0 or o.covered_by: continue
+		if not identity(o.card).has("Luce"): continue
+		if o.sick or o.suspended>0 or o.get("pacified",false): continue
+		apply_temp_buff(o,1,1,"Akranos attacca")
+	log_msg("☀ Akranos attacca: gli altri attaccanti con identità Luce hanno +1/+1 fino a fine turno")
 func can_cover(cr,st):
 	if cr.get("fango",false) or cr.get("imprigionato",false): return false
 	if cr.card.name in ["Testuggine temporale","Rottami"]: return false
@@ -10921,9 +11062,13 @@ func can_cover(cr,st):
 	if st.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): return false
 	var lane=players[cr.side].lanes[st.lane]
 	if not lane or not can_stand(cr,lane.card): return false
+	if lane.card.name=="Grande tempio di Akranos" and not ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower()): return false # non leggendarie non entrano in Strutture
 	return true
 
 func do_cover(cr,st,source=""):
+	var _lane_t=players[cr.side].lanes[st.lane]
+	if _lane_t and _lane_t.card.name=="Grande tempio di Akranos" and not ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower()):
+		log_msg("🏛 Grande tempio di Akranos: %s non è leggendaria, non può entrare nelle Strutture"%cr.card.name); return
 	if st.covered.size()>=structure_capacity(st) and cr.covered_by!=st:
 		log_msg("⚠ %s è piena: capienza %d%s, %s resta scoperta"%[st.card.name,structure_capacity(st)," (Bordello immane: 2 Omini)" if st.card.name=="Bordello immane" else " (una sola creatura)",cr.card.name]); return
 	if st.card.name=="Bordello immane" and not is_omino(cr):
@@ -14130,6 +14275,9 @@ func run_playable_test():
 	assert_true(imp2.counts.is_empty() and imp2.unknown.size()==3,"import rifiuta solo-Upgrade/speciali/token")
 	for n in NOT_IN_DECK:
 		assert_true(not validate_deck({n:1}).is_empty() and not db_filtered_pool().any(func(c): return c.name==n),"fuori mazzo e deckbuilder: "+n)
+	# 0 mana esplicito pagabili: restano nel deckbuilder (fuori solo speciali senza costo)
+	for n in ["Sismocronimetro alato","Omino del male","Omino del bene","Omino fantasma","Cava di cristalli"]:
+		assert_true(db_filtered_pool().any(func(c): return c.name==n),"0 mana esplicito nel deckbuilder: "+n)
 	assert_true(db_export_text({"Maiale":2}).contains("2x Maiale"),"export lista testo")
 	db.f_element="Sangue"; assert_true(db_filtered_pool().size()>5,"filtro elemento Sangue")
 	db.f_element="Tutti"; db.search="zombo"; assert_true(db_filtered_pool().size()>=1,"ricerca testo")
