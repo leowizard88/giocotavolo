@@ -296,6 +296,32 @@ DECKS["botanico-bis"]={"elemento":"Botanico","inizio":"Campo agricolo",
   "carte":list(DECKS["botanico"]["carte"])}  # copia identica per controlli asimmetrici
 # Soglia conoscenza Lago->Fossa Aberrante (proposta bilanciamento: vedi README)
 FOSSA_SOGLIA=20
+
+# Numeri effetto bilanciamento iterativo 2026-12-20 (approvato Leonardo).
+# Valori finali in README sezione bilanciamento; ablazioni patchano BAL.
+BAL={
+ "grande_vegetali":5,          # Grande uomo verdura: vegetali alla morte
+ "semitrappola_rinvigorisci":1,
+ "lilla_rinvigorisci":1,
+ "lilla_germoglia_crescita":1, # 1: +1/+2/+4... 0: sempre +1
+ "florucertola_pompa_vegetali":1,
+ "aggrovigliare_turni":2,
+ "sacca_seconda_vegetali":2,
+ "sacca_counter":0,            # counter +1/+1 alla creatura curata
+ "mercato_cura_vegetali":1,
+ "mercato_mana_vegetali":2,
+ "mercato_resurrezione_vegetali":3,
+ "raffinamento_turni":3,
+ "raffinamento_counter_ingranaggi":5,
+ "bomba_espandi":1,
+ "casa_fungo_clone_vegetali":5,
+ "studia_turni":3,
+ "macchina_ossessione_turni":2,
+ "solace_vegetali":3,
+ "granaio_cura":1,
+ "caverna_counter":0,  # 1: +1/+1 counter invece di solo +1 vita max
+ "ia_strutture_dopo_creature":0,
+}
 for _d in DECKS.values(): assert len(_d["carte"])==30, _d
 DECK = DECKS["botanico"]["carte"]
 SINGLETONS = [c for c in DECK if ctype(c) in ("Terreno","Struttura")]
@@ -753,7 +779,7 @@ class Game:
         ln.creatures.remove(cr)
         if not cr.token: owner.grave.append(cr.name)
         owner.effects["creature_morte"]+=1
-        if cr.name=="Grande uomo verdura": owner.gain_veg(5,cr.name)
+        if cr.name=="Grande uomo verdura": owner.gain_veg(BAL["grande_vegetali"],cr.name)
         if cr.name=="Bolle d'erba":
             owner.mana["Botanico"]=owner.mana.get("Botanico",0)+1
             for _ in range(2): s.add_creature(owner,"Bollicine d'erba",cr.lane,token=True)
@@ -875,7 +901,7 @@ class Game:
                 cr.studia=cr.covered.name; cr.studia_turns+=1
             if cr.covered and cr.covered.name=="Macchina per le macchine":
                 cr.covered_turns+=1
-                if cr.covered_turns>=2 and not cr.ossessione:
+                if cr.covered_turns>=BAL["macchina_ossessione_turni"] and not cr.ossessione:
                     cr.ossessione=True; p.effects["ossessione"]+=1
         for i,ln in enumerate(p.lanes):
             if ln.terrain=="Luria":
@@ -894,8 +920,10 @@ class Game:
             for cr in list(ln.creatures):
                 if cr.suspended: continue
                 if cr.name=="Agricoltore solitario" and cr.covered: p.gain_veg(1,cr.name)
-                if cr.covered and cr.covered.name=="Granaio": cr.hp=min(cr.maxhp,cr.hp+1)
-                if cr.covered and cr.covered.name=="Caverna": cr.maxhp+=1; cr.hp+=1
+                if cr.covered and cr.covered.name=="Granaio": cr.hp=min(cr.maxhp,cr.hp+BAL["granaio_cura"])
+                if cr.covered and cr.covered.name=="Caverna":
+                    cr.maxhp+=1; cr.hp+=1
+                    if BAL["caverna_counter"]: cr.counters+=1
                 if cr.covered and cr.covered.name=="Frassino dell'impiccato":
                     cr.covered_turns+=1
                     if cr.covered_turns>3 and s.rng.randint(1,6)>=5:
@@ -1075,8 +1103,10 @@ class Game:
         s.refresh_auras(p); s.check()
     def play_cards(s,p,opp,secondary=False):
         if not secondary: s.play_terrains(p,opp)
-        s.play_structures(p,opp)
-        s.play_creatures(p,opp)
+        if BAL["ia_strutture_dopo_creature"]:
+            s.play_creatures(p,opp); s.play_structures(p,opp)
+        else:
+            s.play_structures(p,opp); s.play_creatures(p,opp)
         s.play_spells(p,opp,secondary)
     def play_terrains(s,p,opp):
         # Ordina per produzione; terreni col malus solo se servono lane/mana.
@@ -1097,7 +1127,7 @@ class Game:
             if harmful and not need_lane and mana_now>=4 and len(empty)>1: continue
             if card=="Neroinina di Gulliver" and p.conoscenza==0 and mana_now>=5: continue
             if card=="Giardini superiori" and not (p.capacity()>=10 and p.vegetali>=4) and not need_lane: continue
-            if card=="Mercato" and p.capacity()==0 and not need_lane: continue
+            if card=="Mercato" and not CARDS[card][4] and p.capacity()==0 and not need_lane: continue
             i=empty[0]; ln=p.lanes[i]
             ln.terrain=card; ln.age=0; p.hand.remove(card); p.played[card]+=1
     def play_structures(s,p,opp):
@@ -1158,7 +1188,7 @@ class Game:
                 if p.vegetali<veg_cost: continue
                 if card=="Florastasia Papvonka" and p.vegetali<3: continue
                 if card=="Draghetto del frutteto" and p.capacity()<3: continue
-                if card=="Angelus Novus" and p.life>9: continue  # >11 muore, 10-11 rischioso
+                if card=="Angelus Novus" and p.life>10: continue  # >11 muore, 11 rischioso
                 cost=s.card_cost(p,card); discount=0; sacrifices=[]
                 if s.can_pay(p,cost):
                     pass
@@ -1300,16 +1330,23 @@ class Game:
                 t=s.spell_target(opp,lambda c:c.atk>=3)
                 if t:
                     def effect(t=t):
-                        t.suspended=2; t.covered=None; p.effects["aggrovigliare"]+=1
+                        t.suspended=BAL["aggrovigliare_turni"]; t.covered=None; p.effects["aggrovigliare"]+=1
             elif card=="Sacca di Poter":
                 hurt=sorted([c for c in p.all_creatures() if c.hp<c.maxhp],
                             key=lambda c:(c.maxhp-c.hp)+creature_value(c),reverse=True)
-                if hurt and hurt[0].maxhp-hurt[0].hp>=2:
+                if BAL["sacca_counter"] and not secondary:
+                    sani=[c for c in p.all_creatures() if not c.covered
+                          and c.atk>=2 and creature_value(c)>=6]
+                    if sani and (not hurt or hurt[0].maxhp-hurt[0].hp<2):
+                        hurt=[max(sani,key=creature_value)]+hurt
+                if hurt and (hurt[0].maxhp-hurt[0].hp>=2 or BAL["sacca_counter"]):
                     def effect(hurt=hurt):
                         hurt[0].hp=hurt[0].maxhp
-                        if p.vegetali>=2+s.reserve_veg(p) and len(hurt)>1:
+                        if BAL["sacca_counter"]:
+                            hurt[0].counters+=1; hurt[0].hp+=1; hurt[0].maxhp+=1
+                        if p.vegetali>=BAL["sacca_seconda_vegetali"]+s.reserve_veg(p) and len(hurt)>1:
                             def heal2(): hurt[1].hp=hurt[1].maxhp
-                            s.veg_action(p,2,heal2,"sacca")
+                            s.veg_action(p,BAL["sacca_seconda_vegetali"],heal2,"sacca")
             elif card=="Olio per guarnizioni meccaniche":
                 robots=[c for c in p.all_creatures() if "Robot" in c.subtype and not c.covered
                         and not c.sick and c.atk>0]
@@ -1362,14 +1399,15 @@ class Game:
                     def effect():
                         s.tutor(p,{"Terreno"}); p.effects["simulatore_finzioni"]+=1
             elif card=="Bomba mentale":
-                cands=[c for c in p.all_creatures() if not c.covered and c.maxhp>c.atk+1]
+                cands=[c for c in p.all_creatures() if not c.covered and c.maxhp>c.atk]
                 if cands:
                     t=max(cands,key=lambda c:c.maxhp-c.atk)
                     def effect(t=t):
                         old_atk,old_hp=t.atk,t.maxhp
                         t.base_atk_override=old_hp-t.counters-t.temp_atk-t.aura_atk-t.atk_perm
                         t.maxhp=max(1,old_atk); t.hp=min(t.hp,t.maxhp)
-                        p.effects["bomba_mentale"]+=1; s.expand_knowledge(p,card)
+                        p.effects["bomba_mentale"]+=1
+                        if BAL["bomba_espandi"]: s.expand_knowledge(p,card)
             elif card=="Inciampare":
                 t=s.spell_target(opp,lambda c:creature_value(c)>=5 or c.atk>=3)
                 if t:
@@ -1449,9 +1487,9 @@ class Game:
         for _ in range(uses):
             if card=="Lillà oscuro":
                 p.germoglia_count+=1
-                bonus=2**(p.germoglia_count-1)  # Germoglia: +1/+2/+4...
+                bonus=(2**(p.germoglia_count-1) if BAL["lilla_germoglia_crescita"] else 1)
                 for st in p.all_structures(): st.defense_bonus+=bonus
-                p.rinvigorisci+=1
+                p.rinvigorisci+=BAL["lilla_rinvigorisci"]
                 p.effects["lilla_germoglia"]+=1
             elif card=="Cubo convertitore verde":
                 p.cubo_turno=s.turn  # dura un turno
@@ -1471,7 +1509,7 @@ class Game:
                 if not cr.covered or cr.suspended: continue
                 # Studia: bloccata 3 turni, poi esce con Trascendenza + Dolore/Rianimare
                 if cr.covered.name in ("Sala studi","Biblioliblioteca"):
-                    if cr.studia_turns>=3:
+                    if cr.studia_turns>=BAL["studia_turni"]:
                         kind=cr.covered.name; cr.covered=None; cr.studiato=True
                         cr.trascendenza_dyn=True; p.moved=True
                         if kind=="Sala studi": cr.dolore=True
@@ -1484,13 +1522,13 @@ class Game:
                 if cr.depresso and cr.atk>=2 and s.can_pay_card(p,cr.name):
                     s.pay_card(p,cr.name); cr.covered=None; cr.depresso=False
                     p.moved=True; p.effects["depressa_uscita"]+=1; return
-                if cr.covered.name=="Casa fungo" and p.vegetali>=5+s.reserve_veg(p) \
+                if cr.covered.name=="Casa fungo" and p.vegetali>=BAL["casa_fungo_clone_vegetali"]+s.reserve_veg(p) \
                    and creature_value(cr)>=5:
                     cr.covered=None; p.moved=True
                     def clone():
                         c=s.add_creature(p,cr.name,cr.lane,token=True)
                         c.counters=cr.counters; c.hp=cr.maxhp+cr.counters; c.maxhp=c.hp
-                    s.veg_action(p,5,clone,"casa_fungo_clone")
+                    s.veg_action(p,BAL["casa_fungo_clone_vegetali"],clone,"casa_fungo_clone")
                     p.effects["casa_fungo_clone"]+=1; return
                 if cr.covered.name=="Triste castello di Caroto" and cr.atk>=2 \
                    and s.can_pay(p,ccost(cr.name)):
@@ -1618,8 +1656,8 @@ class Game:
                     s.upgrade(p,cr,"Ingegnere Mk II",5)
         # Raffinamento: counter +1/+1 dopo 3 turni stanziati, 5 ingranaggi
         for cr in p.all_creatures():
-            if cr.raff_turns>=3 and p.ingranaggi>=5 and cr.atk>=1:
-                p.spend_gear(5); cr.counters+=1; cr.hp+=1; cr.maxhp+=1; cr.raff_turns=0
+            if cr.raff_turns>=BAL["raffinamento_turni"] and p.ingranaggi>=BAL["raffinamento_counter_ingranaggi"] and cr.atk>=1:
+                p.spend_gear(BAL["raffinamento_counter_ingranaggi"]); cr.counters+=1; cr.hp+=1; cr.maxhp+=1; cr.raff_turns=0
                 p.effects["raffinamento_counter"]+=1
         # Sede del seme livelli
         for st in p.all_structures():
@@ -1631,29 +1669,29 @@ class Game:
         if any(ln.terrain=="Mercato" for ln in p.lanes):
             dead=[c for c in p.grave if ctype(c)=="Creatura" and "Agricoltore" in CARDS[c][6]
                   and total_cost(c)<=4]
-            if dead and p.vegetali>=3:
+            if dead and p.vegetali>=BAL["mercato_resurrezione_vegetali"]:
                 card=dead[0]; lanes=s.creature_lanes(p,card)
                 if lanes:
                     def resurrect():
                         if card in p.grave:
                             p.grave.remove(card)
                             s.add_creature(p,card,lanes[0],sick=False)
-                    s.veg_action(p,3,resurrect,"mercato_resurrezione")
+                    s.veg_action(p,BAL["mercato_resurrezione_vegetali"],resurrect,"mercato_resurrezione")
                     p.effects["mercato_resurrezione"]+=1
             # mana dal Mercato se sblocca una giocata
-            if p.vegetali>=2 and any(ctype(c) in ("Creatura","Struttura")
+            if p.vegetali>=BAL["mercato_mana_vegetali"] and any(ctype(c) in ("Creatura","Struttura")
                                       and ccost(c).get("Botanico",0)==p.mana.get("Botanico",0)+1
                                       and s.can_pay(p,{k:(v-1 if k=="Botanico" else v)
                                                        for k,v in ccost(c).items()})
                                       for c in p.hand):
                 def mercato_mana(): p.mana["Botanico"]=p.mana.get("Botanico",0)+1
-                s.veg_action(p,2,mercato_mana,"mercato_mana")
+                s.veg_action(p,BAL["mercato_mana_vegetali"],mercato_mana,"mercato_mana")
                 p.effects["mercato_mana"]+=1
             hurt=[c for c in p.all_creatures() if c.hp<c.maxhp and creature_value(c)>=6]
-            if hurt and p.vegetali>=1+s.reserve_veg(p)+2:
+            if hurt and p.vegetali>=BAL["mercato_cura_vegetali"]+s.reserve_veg(p)+2:
                 t=max(hurt,key=creature_value)
                 def heal(): t.hp=min(t.maxhp,t.hp+1)
-                s.veg_action(p,1,heal,"mercato_cura"); p.effects["mercato_cura"]+=1
+                s.veg_action(p,BAL["mercato_cura_vegetali"],heal,"mercato_cura"); p.effects["mercato_cura"]+=1
         # Vegefabbrica: sacrifica coperta, ruba la migliore avversaria
         for st in list(p.all_structures()):
             if st.name!="Vegefabbrica di vegetorture": continue
@@ -1692,14 +1730,14 @@ class Game:
                 def bollicina(): p.mana["Botanico"]=p.mana.get("Botanico",0)+1
                 s.veg_action(p,1,bollicina,"bollicine"); p.effects["bollicine"]+=1
         # Cavalier Arbusto Solace dal cimitero
-        if "Cavalier Arbusto" in p.grave and p.vegetali>=3+s.reserve_veg(p):
+        if "Cavalier Arbusto" in p.grave and p.vegetali>=BAL["solace_vegetali"]+s.reserve_veg(p):
             lanes=s.creature_lanes(p,"Cavalier Arbusto")
             if lanes:
                 def solace():
                     if "Cavalier Arbusto" in p.grave:
                         p.grave.remove("Cavalier Arbusto")
                         s.add_creature(p,"Cavalier Arbusto",lanes[0])
-                s.veg_action(p,3,solace,"solace"); p.effects["solace"]+=1
+                s.veg_action(p,BAL["solace_vegetali"],solace,"solace"); p.effects["solace"]+=1
         # Parassita: estendi infezione
         infected=[c for c in opp.all_creatures() if c.infected]
         if infected and p.vegetali>=3+s.reserve_veg(p):
@@ -1824,11 +1862,11 @@ class Game:
             ln=p.lanes[i]
             if cr not in ln.creatures or cr.covered or cr.suspended: continue
             # Florucertola pompa: lethal o uccisione in scambio
-            if cr.name=="Florucertola" and p.vegetali>=1:
+            if cr.name=="Florucertola" and p.vegetali>=BAL["florucertola_pompa_vegetali"]:
                 blockers=s.eligible_blockers(opp,p,cr,i)
                 if lethal or opp.life<=cr.atk+1 or any(b.hp==cr.atk+1 for b in blockers):
                     def pump(): cr.temp_atk+=1
-                    s.veg_action(p,1,pump,"florucertola")
+                    s.veg_action(p,BAL["florucertola_pompa_vegetali"],pump,"florucertola")
                     p.effects["florucertola_pompa"]+=1
             j=s.attack_lane(p,opp,cr,i)
             oln=opp.lanes[j]
@@ -1858,7 +1896,7 @@ class Game:
                 continue
             if oln.trap=="Semitrappola":
                 oln.trap=None; opp.grave.append("Semitrappola")
-                opp.rinvigorisci+=1; opp.effects["semitrappola_attivata"]+=1
+                opp.rinvigorisci+=BAL["semitrappola_rinvigorisci"]; opp.effects["semitrappola_attivata"]+=1
                 s.damage_creature(p,cr,cr.hp,"Semitrappola")
                 continue
             if oln.terrain=="Purghe di Porcupine":

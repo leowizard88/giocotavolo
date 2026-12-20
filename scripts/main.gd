@@ -52,6 +52,14 @@ var choice_queue=[]
 var cava_guard=false
 var response_stack=[] # pila di risposta: {what,side} LIFO, vedi glossario carte-testi.json
 var mente_screenshot=false
+var pile_labels={}
+var discard_tops={}
+var opp_hand_layer: Control
+var card_wrap: Control
+var opp_label: Label
+var player_label: Label
+var turn_label: Label
+var avatar_panels={}
 signal cubo_picked(annul)
 
 func play_sfx(name,vol_db=-6.0):
@@ -191,7 +199,7 @@ func mat(c, rough=0.72):
 	if mat_cache.has(key): return mat_cache[key]
 	if toon_shader==null:
 		toon_shader=Shader.new()
-		toon_shader.code="shader_type spatial; render_mode diffuse_toon, specular_toon; uniform vec4 albedo : source_color; uniform float rough = 0.72; void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = rough; SPECULAR = 0.32; float fres = pow(1.0 - dot(NORMAL, VIEW), 3.0); EMISSION = albedo.rgb * fres * 0.34; }"
+		toon_shader.code="shader_type spatial; render_mode diffuse_toon, specular_toon; uniform vec4 albedo : source_color; uniform float rough = 0.72; void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = rough; SPECULAR = 0.32; float fres = pow(1.0 - dot(NORMAL, VIEW), 3.0); EMISSION = albedo.rgb * fres * 0.16; }"
 	var m=ShaderMaterial.new(); m.shader=toon_shader
 	m.set_shader_parameter("albedo",c); m.set_shader_parameter("rough",rough)
 	mat_cache[key]=m; return m
@@ -202,7 +210,7 @@ func grass_mat(c):
 	if mat_cache.has(key): return mat_cache[key]
 	if grass_shader==null:
 		grass_shader=Shader.new()
-		grass_shader.code="shader_type spatial; render_mode diffuse_toon, specular_disabled, cull_disabled; uniform vec4 albedo : source_color; void vertex(){ float sway = sin(TIME*2.1 + VERTEX.x*1.7 + VERTEX.z*2.3) * 0.09 * max(VERTEX.y,0.0); VERTEX.x += sway; VERTEX.z += sway*0.55; } void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = 0.9; float fres = pow(1.0 - dot(NORMAL, VIEW), 2.0); EMISSION = albedo.rgb * fres * 0.22; }"
+		grass_shader.code="shader_type spatial; render_mode diffuse_toon, specular_disabled, cull_disabled; uniform vec4 albedo : source_color; void vertex(){ float sway = sin(TIME*2.1 + VERTEX.x*1.7 + VERTEX.z*2.3) * 0.09 * max(VERTEX.y,0.0); VERTEX.x += sway; VERTEX.z += sway*0.55; } void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = 0.9; float fres = pow(1.0 - dot(NORMAL, VIEW), 2.0); EMISSION = albedo.rgb * fres * 0.12; }"
 	var m=ShaderMaterial.new(); m.shader=grass_shader
 	m.set_shader_parameter("albedo",c)
 	mat_cache[key]=m; return m
@@ -425,7 +433,7 @@ func label3d(parent,pos,text,size=64,c=Color.WHITE):
 
 func _ready():
 	rng.randomize()
-	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot")
+	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot") or OS.get_cmdline_user_args().has("--screenshot-grafica")
 	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente")
 	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-mente")
 	if test_mode: rng.seed=20261220
@@ -454,107 +462,227 @@ func _ready():
 		spawn_creature(0,1,find_card("Maiale"),true)
 		spawn_creature(1,1,find_card("Ingegnere"),true)
 		spawn_creature(1,2,find_card("Negania dei Fiori"),true)
-		log_msg("📜 Registro favola: terreni affiancati senza sovrapposizioni")
+		spawn_structure(1,2,find_card("Granaio"),true)
+		players[0].graveyard=[find_card("Maiale")]
+		players[1].graveyard=[find_card("Negania dei Fiori")]
+		players[0].mana={"Botanico":3,"Mente":2}
+		show_card(find_card("Praterie"))
+		log_msg("📜 Registro favola: diorami-isola affiancati, nessun overlap")
 		log_msg("🌿 Produzione, pagamenti, effetti, danni e scelte compaiono qui")
 		refresh_ui()
-		await get_tree().create_timer(1.2).timeout
+		await get_tree().create_timer(1.4).timeout
 		var img=get_viewport().get_texture().get_image()
-		img.save_png("/tmp/paesaggio-v2-screenshot.png")
+		if OS.get_cmdline_user_args().has("--screenshot-grafica"):
+			img.save_png(ProjectSettings.globalize_path("res://screenshot-grafica-avanzata.png"))
+		else:
+			img.save_png("/tmp/paesaggio-v2-screenshot.png")
 		print("SCREENSHOT_SAVED ", img.get_size())
 		get_tree().quit()
 
+func soft_pine(parent,pos,s,c):
+	# pino morbido a strati come nella foto diorama (procedurale, non mesh scolpita)
+	var n=Node3D.new(); n.position=pos; parent.add_child(n)
+	cyl(n,Vector3(0,0.45*s,0),0.11*s,0.9*s,Color(0.42,0.3,0.2))
+	for i in 4:
+		var r=(1.05-i*0.22)*s; var y=(0.85+i*0.62)*s
+		var cone_n=cone(n,Vector3(0,y,0),r,1.15*s,c.lightened(i*0.07))
+		cone_n.scale=Vector3(1,1,0.84)
+	animated.append({"node":n,"base":pos,"speed":0.8,"phase":rng.randf()*6,"sway":0.02})
+	return n
+
+func soft_tree(parent,pos,s,c):
+	# albero tondo a chioma gonfia a grappolo, stile diorama
+	var n=Node3D.new(); n.position=pos; parent.add_child(n)
+	cyl(n,Vector3(0,0.55*s,0),0.13*s,1.1*s,Color(0.45,0.32,0.21))
+	beam(n,Vector3(0,0.95*s,0),Vector3(0.45*s,1.45*s,0.1*s),0.07*s,Color(0.45,0.32,0.21))
+	beam(n,Vector3(0,0.95*s,0),Vector3(-0.42*s,1.4*s,-0.08*s),0.07*s,Color(0.45,0.32,0.21))
+	sphere(n,Vector3(0,1.95*s,0),0.95*s,c,Vector3(1.15,0.82,1.0))
+	sphere(n,Vector3(0.62*s,1.62*s,0.18*s),0.62*s,c.lightened(0.08),Vector3(1.1,0.8,0.95))
+	sphere(n,Vector3(-0.6*s,1.66*s,-0.14*s),0.58*s,c.darkened(0.04),Vector3(1.1,0.8,0.95))
+	sphere(n,Vector3(0.08*s,2.42*s,-0.1*s),0.6*s,c.lightened(0.14),Vector3(1.05,0.75,0.95))
+	animated.append({"node":n,"base":pos,"speed":0.7,"phase":rng.randf()*6,"sway":0.025})
+	return n
+
+func island_base(node,soil,rim_c,accent,tname):
+	# Base diorama-isola: strati rocciosi rastremati sotto il suolo, tinta coerente
+	# col paesaggio del terreno (citta'=pietra, fabbrica=metallo/ruggine, ghiaccio=
+	# roccia pallida, sangue=roccia scura rossa...). NON trasforma il paesaggio.
+	var rock=rim_c.lerp(Color(0.5,0.4,0.31),0.45)
+	if tname in ["Centrale di produzione R-13","Big EB 7600"]: rock=Color(0.34,0.3,0.3)
+	elif tname in ["Lago di ghiacciavite","Monti dei miracoli"]: rock=Color(0.62,0.72,0.85)
+	elif tname=="Purghe di Porcupine": rock=Color(0.34,0.16,0.15)
+	elif tname in ["Citta del risentimento","Cava di cristalloidi","Fossa Aberrante"]: rock=rim_c.lerp(Color(0.3,0.3,0.45),0.5)
+	elif tname in ["Luria (Citta)","Yorkweather City","Viadotto qualunque","Mercato"]: rock=Color(0.58,0.52,0.45)
+	box(node,Vector3(0,-0.18,0),Vector3(10.45,0.36,8.35),rock.lightened(0.06))
+	box(node,Vector3(0,-0.52,0),Vector3(9.7,0.34,7.6),rock)
+	box(node,Vector3(0,-0.86,0),Vector3(8.5,0.36,6.6),rock.darkened(0.13))
+	var tip=cone(node,Vector3(0,-1.16,0),3.3,0.58,rock.darkened(0.22),Vector3(PI,0,0))
+	tip.scale=Vector3(1.18,1,0.86)
+	for i in 9:
+		var x=-4.6+i*1.15
+		sphere(node,Vector3(x,-0.5-rng.randf()*0.3,4.02),rng.randf_range(0.2,0.33),rock.darkened(rng.randf_range(0,0.14)),Vector3(1.15,0.75,0.8))
+		if i%2==0: sphere(node,Vector3(x,-0.32,-3.92),rng.randf_range(0.18,0.3),rock,Vector3(1.1,0.7,0.8))
+	for i in 9:
+		var z=-3.3+i*0.82
+		sphere(node,Vector3(-5.0,-0.32-rng.randf()*0.18,z),rng.randf_range(0.18,0.32),rock.lightened(rng.randf_range(0,0.1)),Vector3(0.8,0.72,1.1))
+		sphere(node,Vector3(5.0,-0.32-rng.randf()*0.18,z),rng.randf_range(0.18,0.32),rock,Vector3(0.8,0.72,1.1))
+	for i in 6:
+		var stud=disc(node,Vector3(-3.6+i*1.45,-0.62,3.72),0.13,0.08,accent)
+		stud.rotation.x=PI/2.4
+		if tname in ["Citta del risentimento","Cava di cristalloidi","Fossa Aberrante","Luria (Citta)","Centrale di produzione R-13","Big EB 7600"]:
+			stud.material_override=glow_mat(accent,0.9)
+	if tname in ["Praterie","Foresta degli spiriti animali","Promontorio Fatato","Giardini superiori","Campi giurati","Serra di Yuva"]:
+		for i in 5:
+			var rx=-3.4+i*1.7
+			beam(node,Vector3(rx,-0.35,3.95),Vector3(rx+rng.randf_range(-0.3,0.3),-0.85,3.55),0.045,Color(0.4,0.3,0.2))
+	var sh=box(node,Vector3(0,-1.32,0),Vector3(10.8,0.03,8.7),Color(0,0,0))
+	var sm=StandardMaterial3D.new(); sm.albedo_color=Color(0.05,0.04,0.08,0.24)
+	sm.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; sm.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	sh.material_override=sm; sh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
 func lane_boundary(center):
-	# Identical fairytale perimeter for every lane: low hedge balls, pale stepping
-	# stones and corner shrubs, all strictly inside the 10.7 x 8.6 lane.
+	# Bordo basso in pietra/siepe dentro la zona disegnata sul tappetino.
 	for i in 15:
 		var x=-5.05+i*0.72
 		for z in [-4.08,4.08]:
-			sphere(self,center+Vector3(x,0.28,z),0.34,Color(0.3,0.58,0.32),Vector3(1.15,0.72,0.9))
-			if i%3==0: flower(self,center+Vector3(x,0.58,z),[Color(1,0.62,0.72),Color(1,0.88,0.4),Color(0.96,0.96,1)][(i/3)%3])
+			sphere(self,center+Vector3(x,0.12,z),0.17,Color(0.24,0.44,0.26) if i%2==0 else Color(0.52,0.48,0.42),Vector3(1.15,0.55,0.85))
 	for i in 11:
 		var z=-3.6+i*0.72
 		for x in [-5.12,5.12]:
-			sphere(self,center+Vector3(x,0.28,z),0.34,Color(0.32,0.6,0.34),Vector3(0.9,0.72,1.15))
-			if i%3==1: disc(self,center+Vector3(x*0.94,0.2,z),0.2,0.07,Color(0.86,0.8,0.66))
+			sphere(self,center+Vector3(x,0.12,z),0.17,Color(0.26,0.46,0.28) if i%2==0 else Color(0.5,0.47,0.41),Vector3(0.85,0.55,1.15))
 	for sx in [-1,1]:
 		for sz in [-1,1]:
-			sphere(self,center+Vector3(sx*5.05,0.42,sz*4.02),0.46,Color(0.26,0.52,0.3),Vector3(1.1,0.85,1.0))
-			flower(self,center+Vector3(sx*5.05,0.82,sz*4.02),Color(1,0.72,0.8))
+			sphere(self,center+Vector3(sx*5.05,0.3,sz*4.02),0.36,Color(0.26,0.5,0.3),Vector3(1.1,0.8,1.0))
+			flower(self,center+Vector3(sx*5.05,0.62,sz*4.02),Color(1,0.72,0.8))
 
 func build_world():
-	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-52,-32,0)
-	sun.light_color=Color(1,0.9,0.76); sun.light_energy=0.9; sun.shadow_enabled=true
+	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-48,-34,0)
+	sun.light_color=Color(1,0.87,0.7); sun.light_energy=0.95; sun.shadow_enabled=true
+	sun.shadow_blur=1.9; sun.shadow_opacity=0.58
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance=60; add_child(sun)
-	var fill=DirectionalLight3D.new(); fill.rotation_degrees=Vector3(-35,55,0)
-	fill.light_color=Color(0.72,0.84,1); fill.light_energy=0.14; add_child(fill)
+	sun.directional_shadow_max_distance=65; add_child(sun)
+	var bounce=DirectionalLight3D.new(); bounce.rotation_degrees=Vector3(-28,58,0)
+	bounce.light_color=Color(1,0.8,0.64); bounce.light_energy=0.2; add_child(bounce)
+	var rim=DirectionalLight3D.new(); rim.rotation_degrees=Vector3(-40,150,0)
+	rim.light_color=Color(0.7,0.84,1); rim.light_energy=0.13; add_child(rim)
 	var env=WorldEnvironment.new(); var e=Environment.new()
 	var sky=Sky.new(); var sky_sh=Shader.new()
-	sky_sh.code="shader_type sky; void sky(){ float h = clamp(EYEDIR.y, -0.12, 1.0); vec3 col = mix(vec3(0.78,0.88,1.0), vec3(0.32,0.66,0.98), smoothstep(-0.04,0.3,h)); col = mix(col, vec3(0.16,0.42,0.9), smoothstep(0.45,1.0,h)); float sun_d = max(dot(normalize(EYEDIR), normalize(vec3(-0.45,0.62,-0.64))),0.0); col += vec3(1.0,0.82,0.5)*pow(sun_d,180.0)*1.6 + vec3(1.0,0.78,0.52)*pow(sun_d,7.0)*0.34; vec2 cuv = EYEDIR.xz/(abs(EYEDIR.y)+0.28); float cl = sin(cuv.x*1.35+TIME*0.035)*sin(cuv.y*1.7-TIME*0.022)+sin((cuv.x+cuv.y)*2.6+TIME*0.05)*0.55; float cloud = smoothstep(0.82,1.38,cl)*smoothstep(0.03,0.3,h); col = mix(col, vec3(1.0,0.99,0.97), cloud*0.72); COLOR = col; }"
+	sky_sh.code="shader_type sky; void sky(){ float h = clamp(EYEDIR.y, -0.12, 1.0); vec3 col = mix(vec3(0.93,0.9,0.8), vec3(0.5,0.72,0.95), smoothstep(-0.02,0.34,h)); col = mix(col, vec3(0.3,0.56,0.92), smoothstep(0.45,1.0,h)); float sun_d = max(dot(normalize(EYEDIR), normalize(vec3(-0.45,0.6,-0.64))),0.0); col += vec3(1.0,0.8,0.48)*pow(sun_d,160.0)*1.5 + vec3(1.0,0.76,0.5)*pow(sun_d,6.0)*0.3; vec2 cuv = EYEDIR.xz/(abs(EYEDIR.y)+0.28); float cl = sin(cuv.x*1.35+TIME*0.03)*sin(cuv.y*1.7-TIME*0.02)+sin((cuv.x+cuv.y)*2.6+TIME*0.045)*0.55; float cloud = smoothstep(0.86,1.4,cl)*smoothstep(0.04,0.32,h); col = mix(col, vec3(1.0,0.98,0.94), cloud*0.66); COLOR = col; }"
 	var sm=ShaderMaterial.new(); sm.shader=sky_sh; sky.sky_material=sm
-	e.background_mode=Environment.BG_SKY; e.sky=sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(0.72,0.82,0.95); e.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
-	e.ambient_light_energy=0.24; e.tonemap_mode=Environment.TONE_MAPPER_ACES; e.tonemap_exposure=0.92; e.tonemap_white=1.05
-	e.adjustment_enabled=true; e.adjustment_saturation=1.38; e.adjustment_contrast=1.05; e.adjustment_brightness=1.03
-	e.fog_enabled=true; e.fog_light_color=Color(0.98,0.84,0.78); e.fog_density=0.0009; e.fog_sky_affect=0.0; e.fog_light_energy=0.4
-	e.glow_enabled=false; e.glow_intensity=0.28; e.glow_strength=0.72; e.glow_bloom=0.08
+	e.background_mode=Environment.BG_SKY; e.sky=sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(1,0.92,0.82); e.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
+	e.ambient_light_energy=0.22; e.tonemap_mode=Environment.TONE_MAPPER_ACES; e.tonemap_exposure=0.88; e.tonemap_white=1.04
+	e.adjustment_enabled=true; e.adjustment_saturation=1.18; e.adjustment_contrast=1.06; e.adjustment_brightness=1.0
+	e.fog_enabled=true; e.fog_light_color=Color(0.99,0.88,0.78); e.fog_density=0.0006; e.fog_sky_affect=0.0; e.fog_light_energy=0.35
+	e.glow_enabled=false
 	env.environment=e; add_child(env)
-	cam=Camera3D.new(); cam.position=Vector3(0,19.5,23.5); cam.fov=50; add_child(cam); cam.look_at(Vector3(0,0,-0.7))
-	# broad sculpted ground with rounded rim
-	var ground=rbox(self,Vector3(0,-0.42,0),Vector3(43,0.65,24.5),Color.WHITE)
-	for ch in ground.get_children(): ch.material_override=pbr_mat("grass001",Color(0.55,0.72,0.5),16.0)
-	particles(self,Vector3(0,0.8,0),Color(1,0.92,0.62,0.8),170,19.0,0.8,0.05)
-	falling_particles(self,Vector3(0,4.6,0),Color(1,0.78,0.88,0.85),80,18.0,0.075)
-	particles(self,Vector3(0,0.35,0),Color(0.65,0.9,1,0.8),70,17.0,1.15,0.045)
-	for i in 60:
-		var x=-22.5+i*0.76
-		sphere(self,Vector3(x,-0.18,12.7),0.42,Color(0.38,0.62,0.34),Vector3(1.25,0.55,0.8))
-		sphere(self,Vector3(x,-0.18,-12.7),0.42,Color(0.32,0.55,0.32),Vector3(1.25,0.55,0.8))
-	# layered smooth hills, background trees, clouds
+	cam=Camera3D.new(); cam.position=Vector3(0,21.5,29.5); cam.fov=46; add_child(cam); cam.look_at(Vector3(0,0.2,-0.4))
+	# tavolo di legno caldo sotto i tappetini (prospettiva 2.5D tipo TCG online)
+	var table=rbox(self,Vector3(0,-0.98,0),Vector3(48,0.95,28.5),Color.WHITE)
+	for ch in table.get_children(): ch.material_override=pbr_mat("wood028",Color(0.92,0.74,0.56),7.0)
+	for sx in [-1,1]:
+		for sz in [-1,1]:
+			cyl(self,Vector3(sx*21.5,-2.5,sz*12.2),0.55,2.4,Color(0.4,0.28,0.18))
+	box(self,Vector3(0,-0.46,14.05),Vector3(48,0.14,0.35),Color(0.72,0.52,0.3))
+	box(self,Vector3(0,-0.46,-14.05),Vector3(48,0.14,0.35),Color(0.72,0.52,0.3))
+	particles(self,Vector3(0,1.2,0),Color(1,0.92,0.62,0.55),64,18.0,0.7,0.045)
+	falling_particles(self,Vector3(0,4.8,0),Color(1,0.8,0.88,0.6),34,17.0,0.065)
+	# colline morbide sullo sfondo + pini diorama + nuvole
 	for i in 13:
-		var x=-23+i*3.9; var h=1.7+sin(i*1.7)*0.6
-		sphere(self,Vector3(x,-0.55,-15.6),3.4,Color(0.24,0.52,0.32).lightened(0.04*(i%3)),Vector3(1.5,h/2.2,0.9))
-		sphere(self,Vector3(x+1.2,-0.2,-14.3),1.9,Color(0.3,0.6,0.36),Vector3(1.35,0.75,0.85))
-		if i%2==0: tree(self,Vector3(x+0.6,0.6,-13.9),1.1)
-	for i in 7: cloud(self,Vector3(-19+i*6.4,8.8+(i%2)*1.3,-16),1.45)
-	# winding river: overlapping smooth discs + banks + sparkles
-	for i in 45:
-		var x=-22+i; var z=sin(i*0.42)*0.42
-		disc(self,Vector3(x,0.0,z),0.82,0.1,Color(0.3,0.62,0.86))
-		disc(self,Vector3(x,0.06,z),0.66,0.08,Color(0.45,0.76,0.94))
-		if i%3==0:
-			var sp=sphere(self,Vector3(x,0.16,z+0.25),0.09,Color.WHITE,Vector3(1.8,0.25,0.6),glow_mat(Color(0.85,0.97,1),0.8))
-			animated.append({"node":sp,"base":sp.position,"speed":2.4,"phase":i,"sway":0.18})
-		rock(self,Vector3(x,0.08,z+0.86),0.17,Color(0.62,0.6,0.55))
-		rock(self,Vector3(x+0.4,0.08,z-0.86),0.15,Color(0.58,0.57,0.52))
-	var river=MeshInstance3D.new(); var rpm=PlaneMesh.new(); rpm.size=Vector2(45,1.9); rpm.subdivide_width=96; rpm.subdivide_depth=8
-	river.mesh=rpm; river.position=Vector3(0,0.14,0); river.material_override=water_mat(); add_child(river)
+		var x=-24+i*4.0; var h=1.6+sin(i*1.7)*0.55
+		sphere(self,Vector3(x,-0.7,-16.8),3.5,Color(0.28,0.52,0.32).lightened(0.035*(i%3)),Vector3(1.5,h/2.3,0.9))
+		sphere(self,Vector3(x+1.3,-0.35,-15.4),1.9,Color(0.34,0.58,0.34),Vector3(1.35,0.72,0.85))
+		if i%2==0: soft_pine(self,Vector3(x+0.5,0.35,-15.2),0.85,Color(0.22,0.52,0.3))
+		elif i%3==0: soft_tree(self,Vector3(x-0.6,0.3,-15.0),0.8,Color(0.5,0.74,0.34))
+	for i in 7: cloud(self,Vector3(-20+i*6.6,9.4+(i%2)*1.2,-17),1.4)
+	# tappetini disegnati: uno per lato, zone lane con cornice oro e medaglioni
+	var felt_cols=[Color(0.1,0.33,0.31),Color(0.21,0.19,0.42)]
 	for side in 2:
+		var cz=5.4 if side==0 else -5.4
+		var felt=felt_cols[side]
+		var mat_node=rbox(self,Vector3(0,-0.12,cz),Vector3(35.6,0.26,10.8),felt)
+		for ch in mat_node.get_children(): ch.material_override=mat(felt,0.96)
+		var inlay=rbox(self,Vector3(0,0.02,cz),Vector3(34.4,0.07,9.7),felt.lightened(0.08))
+		for ch in inlay.get_children(): ch.material_override=mat(felt.lightened(0.08),0.96)
+		var gold=Color(0.87,0.69,0.38)
+		box(self,Vector3(0,0.07,cz-5.28),Vector3(35.6,0.09,0.16),gold)
+		box(self,Vector3(0,0.07,cz+5.28),Vector3(35.6,0.09,0.16),gold)
+		box(self,Vector3(-17.72,0.07,cz),Vector3(0.16,0.09,10.8),gold)
+		box(self,Vector3(17.72,0.07,cz),Vector3(0.16,0.09,10.8),gold)
+		for sx in [-1,1]:
+			for sz in [-1,1]:
+				disc(self,Vector3(sx*17.45,0.1,cz+sz*5.05),0.34,0.1,gold)
 		for lane in 3:
-			var z = 5.4 if side==0 else -5.4
-			var center=Vector3(-11.4+lane*11.4,0,z)
-			var lg=rbox(self,center+Vector3(0,-0.06,0),Vector3(10.35,0.3,8.25),Color.WHITE)
-			for ch in lg.get_children(): ch.material_override=pbr_mat("grass001",Color(0.78,0.95,0.62),5.0)
+			var center=Vector3(-11.4+lane*11.4,0,cz)
+			var lg=rbox(self,center+Vector3(0,0.0,0),Vector3(10.35,0.2,8.25),felt.lightened(0.16))
+			for ch in lg.get_children(): ch.material_override=mat(felt.lightened(0.16),0.96)
+			var emblem=torus(self,center+Vector3(0,0.14,0),1.0,1.22,gold.lightened(0.12),Vector3(PI/2,0,0))
+			emblem.material_override=glow_mat(gold,0.35)
+			disc(self,center+Vector3(0,0.12,0),0.34,0.06,gold.lightened(0.1))
+			box(self,Vector3(center.x,0.09,cz-4.34),Vector3(10.9,0.07,0.1),gold.lightened(0.15))
+			box(self,Vector3(center.x,0.09,cz+4.34),Vector3(10.9,0.07,0.1),gold.lightened(0.15))
+			box(self,Vector3(center.x-5.44,0.09,cz),Vector3(0.1,0.07,8.75),gold.lightened(0.15))
+			box(self,Vector3(center.x+5.44,0.09,cz),Vector3(0.1,0.07,8.75),gold.lightened(0.15))
+			for sx in [-1,1]:
+				for sz in [-1,1]:
+					disc(self,Vector3(center.x+sx*5.44,0.12,cz+sz*4.34),0.2,0.08,gold)
 			lane_boundary(center)
-			grass_patch(self,center+Vector3(0,0.16,0),Vector3(4.4,0,3.3),22,0.36)
+			label3d(self,Vector3(center.x,0.42,cz+(4.82 if side==0 else -4.82)),str(lane+1),44,Color(1,0.9,0.62))
+	# ruscello centrale con sponde oro e ponticello di legno
+	for i in 45:
+		var x=-22+i; var z=sin(i*0.42)*0.34
+		disc(self,Vector3(x,-0.02,z),0.78,0.1,Color(0.3,0.62,0.86))
+		if i%3==0:
+			var sp=sphere(self,Vector3(x,0.14,z+0.22),0.085,Color.WHITE,Vector3(1.8,0.25,0.6),glow_mat(Color(0.85,0.97,1),0.8))
+			animated.append({"node":sp,"base":sp.position,"speed":2.4,"phase":i,"sway":0.16})
+	var river=MeshInstance3D.new(); var rpm=PlaneMesh.new(); rpm.size=Vector2(45,1.75); rpm.subdivide_width=96; rpm.subdivide_depth=8
+	river.mesh=rpm; river.position=Vector3(0,0.1,0); river.material_override=water_mat(); add_child(river)
+	box(self,Vector3(0,0.06,0.98),Vector3(35.6,0.1,0.14),Color(0.87,0.69,0.38))
+	box(self,Vector3(0,0.06,-0.98),Vector3(35.6,0.1,0.14),Color(0.87,0.69,0.38))
+	var bridge=rbox(self,Vector3(0,0.2,0),Vector3(2.7,0.18,2.7),Color.WHITE)
+	for ch in bridge.get_children(): ch.material_override=pbr_mat("wood028",Color(0.85,0.68,0.5),2.0)
+	for sx in [-1,1]:
+		beam(self,Vector3(sx*1.25,0.62,-1.25),Vector3(sx*1.25,0.62,1.25),0.055,Color(0.5,0.36,0.22))
+		for zz in [-1.2,0,1.2]: cyl(self,Vector3(sx*1.25,0.4,zz),0.06,0.5,Color(0.5,0.36,0.22))
+
+func make_pile(pos,rot_y,label_text,key,side,is_discard):
+	var n=Node3D.new(); n.position=pos; n.rotation.y=rot_y; deck_node.add_child(n)
+	box(n,Vector3(0,0.02,0),Vector3(2.55,0.06,3.45),Color(0.72,0.55,0.3))
+	box(n,Vector3(0,0.06,0),Vector3(2.3,0.05,3.2),Color(0.16,0.14,0.2))
+	for i in 13:
+		var c=box(n,Vector3(sin(i*1.7)*0.02,0.14+i*0.05,cos(i*1.3)*0.02),Vector3(1.55,0.045,2.2),Color(0.95,0.91,0.83))
+		c.rotation.y=sin(i)*0.02
+	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(1.55,2.2); pm.subdivide_width=8; pm.subdivide_depth=8; top.mesh=pm
+	top.position=Vector3(0,0.82,0)
+	var tm=StandardMaterial3D.new(); tm.albedo_texture=load("res://assets/retro.jpg"); tm.roughness=0.42
+	tm.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if is_discard: tm.albedo_color=Color(0.55,0.52,0.55)
+	top.material_override=tm; n.add_child(top)
+	if is_discard: discard_tops[side]=top
+	pile_labels[key]=label3d(n,Vector3(0,1.45,0),label_text,42,Color(1,0.93,0.74))
+	return n
+
+func update_piles():
+	if players.is_empty() or pile_labels.is_empty(): return
+	pile_labels["deck0"].text="MAZZO %d"%players[0].deck.size()
+	pile_labels["deck1"].text="MAZZO %d"%players[1].deck.size()
+	pile_labels["disc0"].text="CIMITERO %d"%players[0].graveyard.size()
+	pile_labels["disc1"].text="CIMITERO %d"%players[1].graveyard.size()
+	for side in 2:
+		if discard_tops.has(side):
+			var tm=discard_tops[side].material_override
+			if players[side].graveyard.is_empty():
+				tm.albedo_texture=load("res://assets/retro.jpg"); tm.albedo_color=Color(0.55,0.52,0.55)
+			else:
+				tm.albedo_texture=card_texture(players[side].graveyard[-1]); tm.albedo_color=Color.WHITE
 
 func build_deck():
-	deck_node=Node3D.new(); deck_node.position=Vector3(17.4,0.12,7.9); deck_node.scale=Vector3.ONE*1.35; deck_node.rotation.y=0.38; add_child(deck_node)
-	rbox(deck_node,Vector3(0,0.05,0),Vector3(1.75,0.12,2.45),Color(0.36,0.24,0.16))
-	for i in 18:
-		var c=rbox(deck_node,Vector3(sin(i*1.7)*0.018,0.14+i*0.052,cos(i*1.3)*0.018),Vector3(1.55,0.045,2.2),Color(0.94,0.9,0.82))
-		c.rotation.y=sin(i)*0.018
-	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(1.55,2.2); pm.subdivide_width=8; pm.subdivide_depth=8; top.mesh=pm
-	top.position=Vector3(0,1.1,0)
-	var tm=StandardMaterial3D.new(); tm.albedo_texture=load("res://assets/retro.jpg"); tm.roughness=0.55; top.material_override=tm
-	deck_node.add_child(top)
-	# loose cards fanned beside deck
-	for i in 3:
-		var loose=rbox(deck_node,Vector3(-1.15+i*0.18,0.08+i*0.035,0.65-i*0.2),Vector3(1.35,0.04,1.95),Color(0.95,0.91,0.83))
-		loose.rotation.y=-0.35+i*0.22
-	label3d(deck_node,Vector3(0,1.72,0),"MAZZO",44)
-	animated.append({"node":deck_node,"base":deck_node.position,"speed":1.05,"phase":0,"sway":0.045})
+	deck_node=Node3D.new(); add_child(deck_node)
+	make_pile(Vector3(18.7,0,7.5),-0.3,"MAZZO","deck0",0,false)
+	make_pile(Vector3(18.7,0,3.55),0.16,"CIMITERO","disc0",0,true)
+	make_pile(Vector3(-18.7,0,-7.5),0.3,"MAZZO","deck1",1,false)
+	make_pile(Vector3(-18.7,0,-3.55),-0.16,"CIMITERO","disc1",1,true)
 
-func lane_pos(side,lane): return Vector3(-11.4+lane*11.4, 0.15, 5.4 if side==0 else -5.4)
+func lane_pos(side,lane): return Vector3(-11.4+lane*11.4, 1.36, 5.4 if side==0 else -5.4)
 
 # ---------- Terreni: ogni carta ha suolo, pattern, bordo, props, particelle propri ----------
 # Niente base verde condivisa: il suolo domina la lane e cambia per carta.
@@ -570,13 +698,13 @@ func t_ball(node,pos,r,c,sv=Vector3.ONE,material=null):
 	return add_mesh(node,m,pos,c,Vector3.ZERO,sv,material)
 func t_rim(node,c,accent):
 	# bordo proprio del terreno: copre la siepe verde della lane vuota
-	box(node,Vector3(0,0.32,-3.8),Vector3(10.15,0.64,0.5),c)
-	box(node,Vector3(0,0.32,3.8),Vector3(10.15,0.64,0.5),c)
-	box(node,Vector3(-4.84,0.32,0),Vector3(0.5,0.64,7.1),c)
-	box(node,Vector3(4.84,0.32,0),Vector3(0.5,0.64,7.1),c)
+	box(node,Vector3(0,0.3,-3.86),Vector3(10.15,0.2,0.36),c)
+	box(node,Vector3(0,0.3,3.86),Vector3(10.15,0.2,0.36),c)
+	box(node,Vector3(-4.9,0.3,0),Vector3(0.36,0.2,7.4),c)
+	box(node,Vector3(4.9,0.3,0),Vector3(0.36,0.2,7.4),c)
 	for sx in [-1,1]:
 		for sz in [-1,1]:
-			t_ball(node,Vector3(sx*4.84,0.72,sz*3.8),0.3,accent,Vector3(1,0.8,1))
+			t_ball(node,Vector3(sx*4.9,0.46,sz*3.86),0.22,accent,Vector3(1,0.8,1))
 func t_stripes(node,c1,c2,vertical=true,n=8):
 	for i in n:
 		var t=-4.45+i*(8.9/max(n-1,1))
@@ -585,7 +713,7 @@ func t_stripes(node,c1,c2,vertical=true,n=8):
 func t_checker(node,c1,c2,nx=6,nz=5):
 	for ix in nx:
 		for iz in nz:
-			box(node,Vector3(-3.85+ix*1.54,0.28,-2.85+iz*1.43),Vector3(1.5,0.07,1.39),c1 if (ix+iz)%2==0 else c2)
+			box(node,Vector3(-3.85+ix*1.54,0.27,-2.85+iz*1.43),Vector3(1.4,0.06,1.29),c1.darkened(0.1) if (ix+iz)%2==0 else c2.lerp(c1,0.16).darkened(0.04))
 func t_scatter(node,colors,count,rmin,rmax,y=0.3):
 	for i in count:
 		t_disc(node,Vector3(rng.randf_range(-4.4,4.4),y,rng.randf_range(-3.35,3.35)),rng.randf_range(rmin,rmax),0.07,colors[i%colors.size()])
@@ -670,6 +798,7 @@ func decorate_terrain(node, card):
 		"Neroinina di Gulliver": soil=Color(0.55,0.66,0.35); rim_c=Color(0.72,0.45,0.35); accent=Color(0.95,0.8,0.65)
 		"Lago di ghiacciavite": soil=Color(0.62,0.86,0.98); tex="rock023"; rim_c=Color(0.85,0.95,1); accent=Color(1,1,1)
 		"Fossa Aberrante": soil=Color(0.1,0.12,0.3); tex="rock023"; rim_c=Color(0.06,0.07,0.2); accent=Color(0.6,0.45,1)
+	island_base(node,soil,rim_c,accent,name)
 	var tg=rbox(node,Vector3(0,0.1,0),Vector3(10.15,0.3,8.05),Color.WHITE)
 	for ch in tg.get_children(): ch.material_override=pbr_mat(tex,soil,4.0)
 	t_rim(node,rim_c,accent)
@@ -988,6 +1117,30 @@ func decorate_terrain(node, card):
 		_:
 			grass_patch(node,Vector3(0,0.26,0),Vector3(4.3,0,3.2),40,0.45)
 			particles(node,Vector3(0,0.9,0),Color(1,0.92,0.62,0.9),40,4.4,1.0,0.055)
+	# dettaglio diorama SOLO dove il paesaggio lo chiede (foto = stile, non soggetto)
+	if name=="Praterie":
+		soft_pine(node,Vector3(-4.35,0.25,-3.35),1.05,Color(0.2,0.54,0.3))
+		soft_pine(node,Vector3(4.35,0.25,-3.3),0.9,Color(0.24,0.58,0.32))
+		soft_tree(node,Vector3(4.3,0.25,3.25),0.85,Color(0.55,0.78,0.34))
+		soft_tree(node,Vector3(-4.4,0.25,0.4),0.7,Color(0.48,0.74,0.32))
+		for i in 7:
+			var px=-2.6+i*0.85; var pz=2.9-sin(i*0.7)*0.55
+			t_disc(node,Vector3(px,0.3,pz),0.3,0.07,Color(0.88,0.82,0.7))
+		var fall=box(node,Vector3(-4.28,0.62,2.15),Vector3(0.55,0.85,0.1),Color(0.7,0.92,1))
+		fall.material_override=glass_mat(Color(0.62,0.9,1)); fall.rotation.x=0.35
+		sphere(node,Vector3(-4.45,0.55,1.85),0.42,Color(0.6,0.58,0.52),Vector3(1.1,0.8,0.9))
+		sphere(node,Vector3(-3.95,0.42,1.8),0.3,Color(0.66,0.63,0.56),Vector3(1.1,0.75,0.9))
+		particles(node,Vector3(-4.2,0.45,2.45),Color(0.85,0.97,1,0.85),22,0.4,0.9,0.05)
+	elif name=="Foresta degli spiriti animali":
+		soft_pine(node,Vector3(-4.4,0.25,-3.4),1.25,Color(0.12,0.46,0.36))
+		soft_pine(node,Vector3(4.4,0.25,-3.4),1.15,Color(0.14,0.5,0.38))
+		soft_tree(node,Vector3(4.35,0.25,3.3),0.8,Color(0.3,0.62,0.44))
+	elif name=="Promontorio Fatato":
+		soft_pine(node,Vector3(4.35,0.25,-3.35),0.95,Color(0.18,0.56,0.48))
+		soft_tree(node,Vector3(-4.35,0.25,3.3),0.75,Color(0.45,0.78,0.55))
+	elif name in ["Giardini superiori","Campi giurati","Serra di Yuva"]:
+		soft_tree(node,Vector3(-4.4,0.25,-3.35),0.72,Color(0.42,0.72,0.34))
+		soft_tree(node,Vector3(4.4,0.25,-3.35),0.72,Color(0.5,0.76,0.36))
 	rng.state=rng_state
 
 func eyes(parent,y,z,spread=0.16,r=0.055):
@@ -1842,7 +1995,7 @@ func place_terrain(side,lane,card,free=false):
 	if old and is_instance_valid(old.node): old.node.queue_free()
 	var node=Node3D.new(); node.position=lane_pos(side,lane); add_child(node)
 	decorate_terrain(node,card)
-	label3d(node,Vector3(0,3.6,0),card.name,46)
+	label3d(node,Vector3(0,3.15,0),card.name,46)
 	var st={"card":card,"node":node,"age":0 if not free else 1,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null}
 	players[side].lanes[lane]=st
 	log_msg("🌍 %s piazza terreno %s in lane %d: produce %s, %d slot"%[who(side),card.name,lane+1,str(card.prod),card.slots])
@@ -1864,7 +2017,8 @@ func spawn_structure(side,lane,card,free=false):
 	play_sfx("structure",-6.0)
 	log_msg("🏠 %s gioca struttura %s in lane %d (difesa %d colpi)"%[who(side),card.name,lane+1,s.max_hits])
 	st.structures.append(s); pickables.append({"node":node,"kind":"Struttura","side":side,"lane":lane,"ref":s})
-	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.32,1.32,1.32),0.45).set_trans(Tween.TRANS_BACK)
+	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.32,1.32,1.32),0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	burst(self,node.position+Vector3(0,0.7,0),Color(1,0.88,0.6,0.9),26)
 	if not free: counter_check_spawn(side,s)
 	return s
 
@@ -1911,7 +2065,11 @@ func spawn_creature(side,lane,card,free=false):
 	var target_s=1.34
 	if card.name=="Piccolo uomo verdura": target_s=1.18
 	elif card.name=="Grande uomo verdura": target_s=1.62
-	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE*target_s,0.45).set_trans(Tween.TRANS_BACK)
+	node.scale=Vector3(0.3,0.3,0.3); node.rotation.y=0.35
+	var tw=create_tween(); tw.set_parallel(true)
+	tw.tween_property(node,"scale",Vector3.ONE*target_s,0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(node,"rotation:y",0.0,0.45)
+	burst(self,node.position+Vector3(0,0.8,0),EL_COLORS[identity(card)[0]],28)
 	if not free:
 		var enter_fn=func():
 			if not st.creatures.has(cr): return
@@ -1993,38 +2151,98 @@ func floating_label(pos,size=30):
 	l.add_theme_constant_override("shadow_offset_x",3); l.add_theme_constant_override("shadow_offset_y",3)
 	ui.add_child(l); return l
 
+func hud_style(bg=Color(0.15,0.11,0.09,0.9),border=Color(0.87,0.69,0.38)):
+	var sb=StyleBoxFlat.new(); sb.bg_color=bg; sb.border_color=border
+	sb.set_border_width_all(2); sb.set_corner_radius_all(18)
+	sb.content_margin_left=16; sb.content_margin_right=16; sb.content_margin_top=10; sb.content_margin_bottom=10
+	sb.shadow_color=Color(0.1,0.06,0.03,0.5); sb.shadow_size=10; sb.shadow_offset=Vector2(3,5)
+	return sb
+
+func card_shine(parent,rect):
+	var sh=ColorRect.new(); sh.position=rect.position; sh.size=rect.size
+	sh.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var shader=Shader.new()
+	shader.code="shader_type canvas_item; void fragment(){ float d = UV.x*0.65 + (1.0-UV.y)*0.35; float band = smoothstep(0.32,0.5,d)*smoothstep(0.72,0.5,d); float edge = smoothstep(0.0,0.06,UV.x)*smoothstep(1.0,0.94,UV.x)*smoothstep(0.0,0.04,UV.y)*smoothstep(1.0,0.96,UV.y); COLOR = vec4(1.0,0.98,0.9, band*0.16*edge); }"
+	var m=ShaderMaterial.new(); m.shader=shader; sh.material=m
+	parent.add_child(sh); return sh
+
+func avatar_medallion(parent,pos,text,bg):
+	var p=Panel.new(); p.position=pos; p.size=Vector2(68,68)
+	var sb=StyleBoxFlat.new(); sb.bg_color=bg; sb.border_color=Color(0.95,0.8,0.45)
+	sb.set_border_width_all(3); sb.set_corner_radius_all(34)
+	sb.shadow_color=Color(0,0,0,0.45); sb.shadow_size=8; sb.shadow_offset=Vector2(2,4)
+	p.add_theme_stylebox_override("panel",sb); p.pivot_offset=Vector2(34,34)
+	var l=Label.new(); l.text=text; l.set_anchors_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size",26); l.add_theme_color_override("font_color",Color(1,0.96,0.86))
+	p.add_child(l); parent.add_child(p); return p
+
 func build_ui():
 	ui=CanvasLayer.new(); add_child(ui)
 	var vig=ColorRect.new(); vig.set_anchors_preset(Control.PRESET_FULL_RECT); vig.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var vsh=Shader.new(); vsh.code="shader_type canvas_item; void fragment(){ vec2 uv = UV - 0.5; float d = length(uv*vec2(1.25,1.0)); float v = smoothstep(0.52,0.92,d); COLOR = vec4(0.16,0.1,0.22, v*0.34); }"
+	var vsh=Shader.new(); vsh.code="shader_type canvas_item; void fragment(){ vec2 uv = UV - 0.5; float d = length(uv*vec2(1.22,1.0)); float v = smoothstep(0.5,0.94,d); float top = smoothstep(0.16,0.0,UV.y); float bot = smoothstep(0.88,1.0,UV.y); COLOR = vec4(0.14,0.09,0.05, v*0.3 + top*0.1 + bot*0.14); }"
 	var vm=ShaderMaterial.new(); vm.shader=vsh; vig.material=vm; ui.add_child(vig)
-	life_label=floating_label(Vector2(28,16),36)
-	phase_label=floating_label(Vector2(1280,14),38)
-	mana_label=floating_label(Vector2(28,64),29)
+	opp_hand_layer=Control.new(); opp_hand_layer.set_anchors_preset(Control.PRESET_FULL_RECT); opp_hand_layer.mouse_filter=Control.MOUSE_FILTER_IGNORE; ui.add_child(opp_hand_layer)
+	# pannello avversario con avatar (angolo alto sinistra, tipo TCG online)
+	var opp_panel=PanelContainer.new(); opp_panel.position=Vector2(24,18); opp_panel.size=Vector2(452,92)
+	opp_panel.add_theme_stylebox_override("panel",hud_style()); ui.add_child(opp_panel)
+	avatar_panels[1]=avatar_medallion(ui,Vector2(40,30),"IA",Color(0.32,0.24,0.55))
+	opp_label=floating_label(Vector2(124,34),30)
+	var opp_sub=floating_label(Vector2(124,72),21); opp_sub.name="opp_sub"
+	opp_sub.add_theme_color_override("font_color",Color(0.92,0.86,0.72))
+	# pill centrale turno/fase
+	var center_panel=PanelContainer.new(); center_panel.position=Vector2(720,60); center_panel.size=Vector2(480,92)
+	center_panel.add_theme_stylebox_override("panel",hud_style(Color(0.2,0.15,0.1,0.88))); ui.add_child(center_panel)
+	turn_label=floating_label(Vector2(720,70),30); turn_label.size=Vector2(480,40); turn_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	phase_label=floating_label(Vector2(720,108),25); phase_label.size=Vector2(480,36); phase_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	phase_label.add_theme_color_override("font_color",Color(1,0.88,0.58))
+	# pannello giocatore con avatar (angolo basso sinistra)
+	var pl_panel=PanelContainer.new(); pl_panel.position=Vector2(24,940); pl_panel.size=Vector2(560,126)
+	pl_panel.add_theme_stylebox_override("panel",hud_style()); ui.add_child(pl_panel)
+	avatar_panels[0]=avatar_medallion(ui,Vector2(42,972),"TU",Color(0.14,0.42,0.3))
+	player_label=floating_label(Vector2(128,950),30)
+	mana_label=floating_label(Vector2(128,984),20); mana_label.size=Vector2(440,68); mana_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	mana_label.add_theme_color_override("font_color",Color(0.94,0.9,0.78))
+	life_label=player_label
 	log_label=floating_label(Vector2(-900,-900),10)
 	hand_layer=Control.new(); hand_layer.set_anchors_preset(Control.PRESET_FULL_RECT); hand_layer.mouse_filter=Control.MOUSE_FILTER_IGNORE; ui.add_child(hand_layer)
-	var btn=Button.new(); btn.text="AVANTI FASE ▶"; btn.position=Vector2(1600,920); btn.size=Vector2(290,84)
-	btn.add_theme_font_size_override("font_size",32)
-	var bs=StyleBoxFlat.new(); bs.bg_color=Color(0.16,0.42,0.22,0.92); bs.corner_radius_top_left=42; bs.corner_radius_top_right=42; bs.corner_radius_bottom_left=42; bs.corner_radius_bottom_right=42
-	btn.add_theme_stylebox_override("normal",bs); btn.add_theme_stylebox_override("hover",bs); btn.add_theme_stylebox_override("pressed",bs)
+	var btn=Button.new(); btn.text="AVANTI FASE ▶"; btn.position=Vector2(1608,958); btn.size=Vector2(288,94)
+	btn.add_theme_font_size_override("font_size",33)
+	btn.add_theme_color_override("font_color",Color(1,0.97,0.88))
+	btn.add_theme_stylebox_override("normal",hud_style(Color(0.13,0.4,0.2,0.95)))
+	btn.add_theme_stylebox_override("hover",hud_style(Color(0.18,0.52,0.26,0.97),Color(1,0.85,0.45)))
+	btn.add_theme_stylebox_override("pressed",hud_style(Color(0.1,0.32,0.16,0.97)))
 	btn.pressed.connect(advance_phase); ui.add_child(btn)
-	var kbtn=Button.new(); kbtn.text="CONOSCENZA: GUARDA"; kbtn.position=Vector2(1600,830); kbtn.size=Vector2(290,72)
-	kbtn.add_theme_font_size_override("font_size",26)
-	kbtn.add_theme_stylebox_override("normal",bs); kbtn.add_theme_stylebox_override("hover",bs); kbtn.add_theme_stylebox_override("pressed",bs)
+	var kbtn=Button.new(); kbtn.text="CONOSCENZA: GUARDA"; kbtn.position=Vector2(1608,872); kbtn.size=Vector2(288,72)
+	kbtn.add_theme_font_size_override("font_size",25)
+	kbtn.add_theme_color_override("font_color",Color(1,0.94,0.8))
+	kbtn.add_theme_stylebox_override("normal",hud_style(Color(0.24,0.2,0.42,0.94)))
+	kbtn.add_theme_stylebox_override("hover",hud_style(Color(0.32,0.27,0.55,0.96),Color(1,0.85,0.45)))
+	kbtn.add_theme_stylebox_override("pressed",hud_style(Color(0.18,0.15,0.34,0.96)))
 	kbtn.pressed.connect(conoscenza_look); ui.add_child(kbtn)
+	# anteprima carta vera con ombra morbida e riflesso diagonale
+	card_wrap=Control.new(); card_wrap.position=Vector2(24,150); card_wrap.size=Vector2(262,367); card_wrap.pivot_offset=Vector2(131,184)
+	ui.add_child(card_wrap)
+	var cshadow=Panel.new(); cshadow.position=Vector2(8,12); cshadow.size=Vector2(262,367)
+	var csb=StyleBoxFlat.new(); csb.bg_color=Color(0.05,0.03,0.02,0.42); csb.set_corner_radius_all(18)
+	cshadow.add_theme_stylebox_override("panel",csb); card_wrap.add_child(cshadow)
 	card_view=TextureRect.new(); card_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; card_view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
-	card_view.position=Vector2(24,132); card_view.size=Vector2(330,464); card_view.pivot_offset=Vector2(165,232)
+	card_view.position=Vector2.ZERO; card_view.size=Vector2(262,367)
+	card_view.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	card_view.mouse_filter=Control.MOUSE_FILTER_STOP
 	card_view.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.pressed: hide_card())
-	ui.add_child(card_view)
+	card_wrap.add_child(card_view)
+	card_shine(card_wrap,Rect2(Vector2.ZERO,Vector2(262,367)))
 	build_logbox()
 	show_card(find_card("Citta del risentimento"))
 
 func hide_card():
-	if card_view:
-		var tw=create_tween(); tw.tween_property(card_view,"scale",Vector2(0.01,0.01),0.22)
-		tw.tween_callback(func(): card_view.visible=false)
+	if card_wrap and card_wrap.visible:
+		var tw=create_tween(); tw.set_parallel(true)
+		tw.tween_property(card_wrap,"scale",Vector2(0.6,0.6),0.2)
+		tw.tween_property(card_wrap,"modulate:a",0.0,0.2)
+		tw.chain().tween_callback(func(): card_wrap.visible=false)
 
 func log_msg(s):
 	log_queue.append(s)
@@ -2050,49 +2268,84 @@ func cost_pips(card):
 
 func show_card(card):
 	if not card or not card_view: return
-	card_view.texture=card_texture(card); card_view.visible=true
-	card_view.scale=Vector2(0.55,0.55); card_view.rotation_degrees=-7
+	card_view.texture=card_texture(card); card_wrap.visible=true; card_wrap.modulate.a=1.0
+	card_wrap.scale=Vector2(0.62,0.62); card_wrap.rotation_degrees=-6
 	var tw=create_tween(); tw.set_parallel(true)
-	tw.tween_property(card_view,"scale",Vector2.ONE,0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(card_view,"rotation_degrees",-2.0,0.38)
+	tw.tween_property(card_wrap,"scale",Vector2.ONE,0.36).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(card_wrap,"rotation_degrees",-1.5,0.36)
 
 func refresh_ui():
 	if not life_label: return
-	life_label.text="♥ Tu %d    ♥ Avversario %d    TURNO DI: %s (turno %d)"%[players[0].life,players[1].life,"TE" if turn_owner==0 else "IA",turn_num]
+	opp_label.text="Avversario   ♥ %d"%players[1].life
+	var opp_sub=ui.get_node_or_null("opp_sub")
+	if opp_sub: opp_sub.text="Mano %d · Mazzo %d · Cimitero %d"%[players[1].hand.size(),players[1].deck.size(),players[1].graveyard.size()]
+	player_label.text="Tu   ♥ %d"%players[0].life
+	turn_label.text="TURNO DI: %s (turno %d)"%["TE" if turn_owner==0 else "IA",turn_num]
 	phase_label.text="Fase: "+PHASES[phase_idx]
 	var m="MANA: "
 	for k in EL_COLORS.keys(): if players[0].mana.get(k,0)>0: m+="%s %d  "%[k,players[0].mana[k]]
-	m+="| Vegetali %d/%d Ingranaggi %d/%d Conoscenza %d | Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,capacity(0,"ingranaggi"),players[0].conoscenza,moves_left]
+	m+="\nVegetali %d/%d · Ingranaggi %d/%d\nConoscenza %d · Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,capacity(0,"ingranaggi"),players[0].conoscenza,moves_left]
 	mana_label.text=m
+	update_piles()
+	# mano avversaria coperta in alto al centro
+	for ch in opp_hand_layer.get_children(): ch.queue_free()
+	var on=players[1].hand.size()
+	for i in on:
+		var spread=i-(on-1)/2.0
+		var back=TextureRect.new(); back.texture=load("res://assets/retro.jpg")
+		back.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; back.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+		back.size=Vector2(84,118); back.pivot_offset=Vector2(42,0)
+		back.position=Vector2(960+spread*60-42,-64+abs(spread)*6)
+		back.rotation_degrees=spread*4
+		back.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		opp_hand_layer.add_child(back)
+	# mano giocatore a ventaglio con ombra, riflesso, selezione sollevata
 	for ch in hand_layer.get_children(): ch.queue_free()
 	var n=players[0].hand.size()
 	for i in n:
-		var c=players[0].hand[i]; var tr=TextureRect.new()
-		tr.texture=card_texture(c); tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
-		tr.size=Vector2(190,267); tr.pivot_offset=Vector2(95,267)
+		var c=players[0].hand[i]
+		var wrap=Control.new(); wrap.size=Vector2(188,263); wrap.pivot_offset=Vector2(94,263)
 		var spread=(i-(n-1)/2.0)
-		tr.position=Vector2(960+spread*158-95, 1080-238+abs(spread)*14)
-		tr.rotation_degrees=spread*5
-		tr.mouse_filter=Control.MOUSE_FILTER_STOP
-		var idx=i; var base_pos=tr.position
-		tr.mouse_entered.connect(func():
+		var lifted=Vector2(0,-36) if i==selected_hand else Vector2.ZERO
+		wrap.position=Vector2(1050+spread*152-94,1080-248+abs(spread)*13)+lifted
+		wrap.rotation_degrees=spread*4.5
+		wrap.mouse_filter=Control.MOUSE_FILTER_STOP
+		if i==selected_hand:
+			var outline=Panel.new(); outline.position=Vector2(-5,-5); outline.size=Vector2(198,273)
+			var osb=StyleBoxFlat.new(); osb.bg_color=Color(1,0.85,0.4,0.14); osb.border_color=Color(1,0.83,0.38)
+			osb.set_border_width_all(4); osb.set_corner_radius_all(16)
+			outline.add_theme_stylebox_override("panel",osb); outline.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			wrap.add_child(outline)
+		var shadow=TextureRect.new(); shadow.texture=card_texture(c)
+		shadow.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; shadow.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+		shadow.size=Vector2(188,263); shadow.position=Vector2(7,11); shadow.modulate=Color(0,0,0,0.38)
+		shadow.mouse_filter=Control.MOUSE_FILTER_IGNORE; wrap.add_child(shadow)
+		var tr=TextureRect.new(); tr.texture=card_texture(c)
+		tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+		tr.size=Vector2(188,263); tr.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		tr.mouse_filter=Control.MOUSE_FILTER_IGNORE; wrap.add_child(tr)
+		card_shine(wrap,Rect2(Vector2.ZERO,Vector2(188,263)))
+		var idx=i; var base_pos=wrap.position
+		wrap.mouse_entered.connect(func():
 			var now=Time.get_ticks_msec()
 			if now-last_hover_sfx>140: last_hover_sfx=now; play_sfx("hover",-14.0)
-			tr.z_index=50; var tw=create_tween(); tw.set_parallel(true)
-			tw.tween_property(tr,"position",base_pos+Vector2(0,-95),0.18)
-			tw.tween_property(tr,"scale",Vector2(1.28,1.28),0.18)
-			tw.tween_property(tr,"rotation_degrees",0.0,0.18)
+			wrap.z_index=50; var tw=create_tween(); tw.set_parallel(true)
+			tw.tween_property(wrap,"position",base_pos+Vector2(0,-108),0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tw.tween_property(wrap,"scale",Vector2(1.3,1.3),0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(wrap,"rotation_degrees",0.0,0.2)
 			show_card(c))
-		tr.mouse_exited.connect(func():
-			tr.z_index=0; var tw=create_tween(); tw.set_parallel(true)
-			tw.tween_property(tr,"position",base_pos,0.18)
-			tw.tween_property(tr,"scale",Vector2.ONE,0.18)
-			tw.tween_property(tr,"rotation_degrees",spread*5,0.18))
-		tr.gui_input.connect(func(ev):
+		wrap.mouse_exited.connect(func():
+			wrap.z_index=0; var tw=create_tween(); tw.set_parallel(true)
+			tw.tween_property(wrap,"position",base_pos,0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tw.tween_property(wrap,"scale",Vector2.ONE,0.2)
+			tw.tween_property(wrap,"rotation_degrees",spread*4.5,0.2))
+		wrap.gui_input.connect(func(ev):
 			if ev is InputEventMouseButton and ev.pressed:
 				play_sfx("click",-8.0)
-				selected_hand=idx; show_card(players[0].hand[idx]); log_msg("Selezionata %s: clicca una tua lane"%c.name))
-		hand_layer.add_child(tr)
+				selected_hand=idx; show_card(players[0].hand[idx])
+				log_msg("Selezionata %s: clicca una tua lane"%c.name)
+				refresh_ui())
+		hand_layer.add_child(wrap)
 	check_game_over()
 
 func play_selected_on_lane(lane):
@@ -2537,6 +2790,14 @@ func arciere_can_attack(cr,lane):
 				if o.card.name=="Arciere di mais" and not o.covered_by: return true
 		return false
 	return lane==cr.lane
+func arc_tween(node,start,target,dur):
+	# arco di attacco: sale, colpisce, (il ritorno e' un secondo arco)
+	var mid=(start+target)/2+Vector3(0,1.5,0)
+	var tw=create_tween()
+	tw.tween_property(node,"position",mid,dur*0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(node,"position",target,dur*0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	return tw
+
 func attack_lane(cr,lane):
 	if globo_active(): log_msg("🔮 Globo della piramide: nessuno puo attaccare"); return
 	if not arciere_can_attack(cr,lane): log_msg("🏹 %s non puo' attaccare la lane %d da lane %d (Arciere di mais: mai il centro; dal centro si devia solo su Arciere laterale)"%[cr.card.name,lane+1,cr.lane+1]); return
@@ -2555,11 +2816,11 @@ func attack_lane(cr,lane):
 	burst(self,cr.node.position+Vector3(0,1.2,0),Color(1,0.86,0.5,0.95),30)
 	particles(cr.node,Vector3(0,1.0,0),Color(1,0.8,0.45,0.9),26,0.5,0.5,0.06)
 	var start=cr.node.position
-	var target=lane_pos(1,lane)+Vector3(0,0.4,0)
-	var tw=create_tween()
-	tw.tween_property(cr.node,"position",target,0.38).set_trans(Tween.TRANS_QUAD)
-	tw.tween_callback(func(): resolve_attack(cr,lane))
-	tw.tween_property(cr.node,"position",start,0.38).set_trans(Tween.TRANS_QUAD)
+	var target=lane_pos(1,lane)+Vector3(0,0.9,0)
+	var tw=arc_tween(cr.node,start,target,0.42)
+	tw.tween_callback(func():
+		resolve_attack(cr,lane)
+		if is_instance_valid(cr.node): arc_tween(cr.node,target,start,0.42))
 
 # Attacco del giocatore: difende l'IA (scelta ottimale, puo' non difendere).
 func resolve_attack(cr,lane):
@@ -2593,9 +2854,8 @@ func ai_attack_with(cr,lane):
 	log_msg("⚔ IA dichiara attaccante: %s su lane %d"%[cr.card.name,lane+1])
 	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
 	var start=cr.node.position
-	var dur=0.06 if test_mode else 0.35
-	var tw=create_tween()
-	tw.tween_property(cr.node,"position",lane_pos(0,lane)+Vector3(0,0.4,0),dur)
+	var dur=0.06 if test_mode else 0.4
+	var tw=arc_tween(cr.node,start,lane_pos(0,lane)+Vector3(0,0.9,0),dur)
 	await tw.finished
 	play_sfx("impact",-5.0)
 	burst(self,lane_pos(0,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
@@ -2639,8 +2899,7 @@ func ai_attack_with(cr,lane):
 					combat_exchange(cr,chosen)
 			if h==0 and hits==2: log_msg("⚔ Doppio Colpo: %s colpisce ancora"%cr.card.name)
 	if is_instance_valid(cr.node):
-		var tw2=create_tween()
-		tw2.tween_property(cr.node,"position",start,dur)
+		var tw2=arc_tween(cr.node,cr.node.position,start,dur)
 		await tw2.finished
 	await get_tree().create_timer(0.03 if test_mode else 0.18).timeout
 	check_deaths(); refresh_ui()
@@ -2651,15 +2910,13 @@ func ai_hit_structure(cr,lane,s):
 	log_msg("⚔ IA: %s colpisce struttura %s in lane %d"%[cr.card.name,s.card.name,lane+1])
 	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
 	var start=cr.node.position
-	var dur=0.06 if test_mode else 0.35
-	var tw=create_tween()
-	tw.tween_property(cr.node,"position",s.node.position+Vector3(0,0.4,0.9),dur)
+	var dur=0.06 if test_mode else 0.4
+	var tw=arc_tween(cr.node,start,s.node.position+Vector3(0,0.7,0.9),dur)
 	await tw.finished
 	hit_structure(0,lane,s,cr.card.name)
 	gain_exp(cr,25 if cr.card.name=="G.R. Evolving Machine 0.1" else 20)
 	if is_instance_valid(cr.node):
-		var tw2=create_tween()
-		tw2.tween_property(cr.node,"position",start,dur)
+		var tw2=arc_tween(cr.node,cr.node.position,start,dur)
 		await tw2.finished
 	await get_tree().create_timer(0.03 if test_mode else 0.15).timeout
 	check_deaths(); refresh_ui()
@@ -3330,6 +3587,10 @@ func _unhandled_input(event):
 			var p=pick_at(event.position)
 			if p and p.kind=="Creatura" and p.side==0:
 				drag_creature=p.ref; play_sfx("drag",-10.0)
+				var ltw=create_tween(); ltw.set_parallel(true)
+				ltw.tween_property(drag_creature.node,"position:y",drag_creature.node.position.y+0.55,0.16)
+				ltw.tween_property(drag_creature.node,"scale",drag_creature.node.scale*1.07,0.16)
+				fx(node_pos_of(drag_creature)+Vector3(0,0.3,0),Color(1,0.88,0.5),"halo")
 			else:
 				drag_creature=null
 		else:
@@ -3342,13 +3603,19 @@ func _unhandled_input(event):
 					if p.ref.card.name=="Triste castello di Caroto":
 						drag_creature.depressed=true; log_msg("😞 %s depressa nel Triste castello: non attacca"%drag_creature.card.name)
 					fx(p.node.position+Vector3(0,1.7,0),Color(0.85,0.92,1),"counter","COPERTA")
-					drag_creature.node.position=p.node.position+Vector3(0,0.25,0.9)
-					drag_creature.node.scale=Vector3(1.05,1.05,1.05); moves_left-=1; play_sfx("cover")
+					var ctw=create_tween(); ctw.set_parallel(true)
+					ctw.tween_property(drag_creature.node,"position",p.node.position+Vector3(0,0.25,0.9),0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+					ctw.tween_property(drag_creature.node,"scale",Vector3(1.05,1.05,1.05),0.3)
+					ctw.tween_property(drag_creature.node,"rotation",Vector3.ZERO,0.3)
+					moves_left-=1; play_sfx("cover")
 					log_msg("🏠 "+drag_creature.card.name+" coperta in "+p.ref.card.name+" (spostamento usato)")
 				else:
 					var st=players[0].lanes[drag_creature.lane]
 					var idx=st.creatures.find(drag_creature)
-					drag_creature.node.position=lane_pos(0,drag_creature.lane)+Vector3(-2.7+idx*2.5,0.15,1.15)
+					var home=lane_pos(0,drag_creature.lane)+creature_slot_pos(0,max(idx,0))
+					var rtw=create_tween(); rtw.set_parallel(true)
+					rtw.tween_property(drag_creature.node,"position",home,0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+					rtw.tween_property(drag_creature.node,"rotation",Vector3.ZERO,0.32)
 				drag_creature=null; dragging=false; refresh_ui(); return
 			handle_click(event.position)
 	elif event is InputEventMouseMotion and drag_creature and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -3356,8 +3623,12 @@ func _unhandled_input(event):
 			dragging=true
 			var from=cam.project_ray_origin(event.position); var dir=cam.project_ray_normal(event.position)
 			if abs(dir.y)>0.001:
-				var t=(0.6-from.y)/dir.y; var pos=from+dir*t
-				drag_creature.node.position=Vector3(clamp(pos.x,-17,17),0.6,clamp(pos.z,-10,10))
+				var t=(1.9-from.y)/dir.y; var pos=from+dir*t
+				var target=Vector3(clamp(pos.x,-17,17),1.9,clamp(pos.z,-10,10))
+				var vel=target-drag_creature.node.position
+				drag_creature.node.position=drag_creature.node.position.lerp(target,0.45)
+				drag_creature.node.rotation.z=clamp(-vel.x*0.14,-0.3,0.3)
+				drag_creature.node.rotation.x=clamp(vel.z*0.1,-0.22,0.22)
 
 func handle_click(pos):
 	if game_over: return
@@ -3530,7 +3801,11 @@ func damage_player(side,n,source=""):
 	if players[side].life<=0 and angelus_active(side) and before<10:
 		players[side].life=1
 		log_msg("👼 Angelus Novus: vita %d < 10 prima del danno, %s non perde e resta a 1 vita"%[before,who(side)])
-	fx(Vector3(0,2.2,7.6 if side==0 else -7.6),Color(1,0.4,0.36),"burst","-%d ♥"%n)
+	fx(Vector3(0,2.6,7.6 if side==0 else -7.6),Color(1,0.4,0.36),"burst","-%d ♥"%n)
+	if avatar_panels.has(side) and is_instance_valid(avatar_panels[side]):
+		var ap=avatar_panels[side]; var atw=create_tween()
+		atw.tween_property(ap,"scale",Vector2(1.22,1.22),0.12)
+		atw.tween_property(ap,"scale",Vector2.ONE,0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	play_sfx("damage",-5.0)
 	log_msg("💥 %s perde %d vita%s → %d"%[who(side),n," da "+source if source!="" else "",players[side].life])
 	refresh_ui(); check_game_over()
@@ -3617,15 +3892,15 @@ func parchment_style(bg=Color(0.96,0.9,0.76,0.96)):
 	return sb
 
 func build_logbox():
-	log_panel=PanelContainer.new(); log_panel.position=Vector2(1448,104); log_panel.size=Vector2(444,560)
+	log_panel=PanelContainer.new(); log_panel.position=Vector2(1522,122); log_panel.size=Vector2(374,462)
 	log_panel.add_theme_stylebox_override("panel",parchment_style()); log_panel.pivot_offset=Vector2(500,0)
 	var vb=VBoxContainer.new(); log_panel.add_child(vb)
-	var title=Label.new(); title.text="Registro della favola"; title.add_theme_font_size_override("font_size",27)
+	var title=Label.new(); title.text="Registro della favola"; title.add_theme_font_size_override("font_size",24)
 	title.add_theme_color_override("font_color",Color(0.36,0.24,0.13)); vb.add_child(title)
 	var scroll=ScrollContainer.new(); scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL; vb.add_child(scroll)
 	log_text=RichTextLabel.new(); log_text.bbcode_enabled=true; log_text.fit_content=true
 	log_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	log_text.add_theme_font_size_override("normal_font_size",20)
+	log_text.add_theme_font_size_override("normal_font_size",17)
 	log_text.add_theme_color_override("default_color",Color(0.3,0.22,0.14))
 	scroll.add_child(log_text)
 	var hb=HBoxContainer.new(); vb.add_child(hb)
@@ -3636,7 +3911,7 @@ func build_logbox():
 	close.pressed.connect(func(): toggle_log(false))
 	hb.add_child(close)
 	ui.add_child(log_panel)
-	var tab=Button.new(); tab.text="Registro"; tab.position=Vector2(1652,38); tab.size=Vector2(238,58)
+	var tab=Button.new(); tab.text="Registro"; tab.position=Vector2(1662,18); tab.size=Vector2(232,58)
 	tab.add_theme_font_size_override("font_size",25)
 	var ts=parchment_style(Color(0.94,0.86,0.68,0.96)); tab.add_theme_stylebox_override("normal",ts); tab.add_theme_stylebox_override("hover",ts); tab.add_theme_stylebox_override("pressed",ts)
 	tab.add_theme_color_override("font_color",Color(0.36,0.24,0.13))

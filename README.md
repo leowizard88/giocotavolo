@@ -33,6 +33,47 @@ Geometrie ad alta suddivisione e superfici morbide (sfere/cilindri/coni 40 segme
 - Acqua con shader animato, particelle polline/scintille, fog leggera, tonemap ACES. Glow disattivato in renderer compatibility perché bruciava lo sfondo.
 - Limite: Kenney/Quaternius restano stylized low-poly con materiali piatti; le illustrazioni carta sono generate per tipo/elemento.
 
+## Pass grafica avanzata + diorama-isola (2026-12-20)
+
+Riferimenti Leonardo: Pokémon TCG Online (tavolo/zones/avatar/pile) e foto diorama
+isometrico (SOLO stile: isola a strati, materiali morbidi, luce calda, ombre
+morbide — NON paesaggio per tutti: città resta città, fabbrica resta fabbrica,
+ghiaccio/sangue/Mente restano loro; solo Praterie/Foresta/Promontorio/Giardini/
+Campi/Serra si avvicinano alla foto con pini morbidi a strati, alberi tondi,
+sentiero di pietre, laghetto con mini-cascata in Praterie).
+
+- Tavolo di legno in prospettiva 2.5D, due tappetini disegnati (teal giocatore,
+  indaco avversario) con cornice oro, zone lane incorniciate, medaglioni e
+  numeri lane, ruscello centrale con sponde oro e ponticello.
+- Ogni terreno è un diorama-isola contenuto nella lane (nessun overlap):
+  strati rocciosi rastremati + punta sotto il suolo, rocce sul bordo, ombra di
+  contatto; tinta degli strati coerente col paesaggio (pietra città, metallo/
+  ruggine fabbriche, roccia pallida ghiaccio/neve, scura rossa Purghe, indaco
+  Mente, avorio/oro Luce). Bordo terreno abbassato a labbro (niente "teglia").
+- Pile fisiche mazzo + cimitero per ENTRAMBI i lati (conteggi veri, cima
+  cimitero = ultima carta nel cimitero), mano avversaria coperta in alto,
+  avatar IA/TU agli angoli con vita/mano/mazzo/cimitero e mana/risorse,
+  pill centrale turno/fase, registro pergamena più stretto.
+- Carte mano/anteprima con ombra morbida e riflesso diagonale, selezione
+  sollevata con cornice oro, hover più fluido; drag creatura con sollevamento,
+  inclinazione e ritorno animato; attacco ad arco; spawn con burst; avatar
+  pulsa al danno. Particelle globali ridotte/sobrie.
+- Luce calda, ombre morbide (shadow blur/opacity, mappa 2048), ACES, MSAA 3D x2
+  e anisotropico in `project.godot`. Renderer compatibility: niente glow né
+  depth of field vero (non supportati) — vignettatura/gradienti UI li imitano.
+- Screenshot: `screenshot-grafica-avanzata.png` (partita, `--screenshot-grafica`)
+  e `screenshot-terreni.png` (griglia Neroinina/Lago/Big EB sopra,
+  Praterie/Sentiero/Serra sotto), entrambi 1920x1080 verificati a vista.
+- Onestà: la foto è un render professionale e Pokémon TCG ha illustrazioni
+  professionali; qui modelli procedurali da primitive + CC0 Kenney/Quaternius e
+  facce carta generate: avvicinati layout, luce, materiali morbidi e lettura
+  delle zone, NON la qualità scultorea/illustrativa. Suoli a scacchi di alcuni
+  terreni restano piatti da gioco da tavolo. Verifiche qui Godot 4.3 Xvfb
+  (llvmpipe, lento): import headless pulito, `--test-defender` PASS,
+  `--test-ai-turn` PASS; `--test-mente` senza FAIL ma non arrivato al marker
+  finale entro timeout in Xvfb (anche prima del pass grafica). NON verificati:
+  Godot 4.7 di Leonardo, partita manuale, audio a orecchio, FPS su GPU vera.
+
 ## Aggiornamento favola, modelli unici, SFX
 Terreni/lane più grossi e ariosi (lane 10.7x8.6, centri a 11.4, elementi distanziati, densità props ridotta). Shader: cielo gradiente con sole e nuvole morbide in movimento, materiali toon con rim light, erba che ondeggia al vento, acqua con schiuma animata, fog rosata, vignettatura leggera, colori saturi da favola (glow resta spento in renderer compatibility perché sbiancava). Particelle: polline, petali al vento, scintille per elemento, spore, fumo morbido, burst su trasformazione terreno/attacco/impatto/magia, scia attacco.
 Ogni carta ha modello 3D unico e faccia con illustrazione unica (48/48, generate da `tools/generate_cards.py`, nessun hash duplicato). Le Magie hanno un modello unico in campo quando giocate; le trappole restano visibili come modello unico sul terreno.
