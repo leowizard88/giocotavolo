@@ -99,6 +99,12 @@ _LEO = {
 FOCUS.update({k: v[0] for k, v in _LEO.items()})
 ZOOM.update({k: v[1] for k, v in _LEO.items()})
 
+# Fix Leonardo 2026-12-20 23:41: Re omino soggetto sopra il pannello,
+# Ominidi/Omino fantasma illustrazioni nuove centrate nella meta' alta.
+FOCUS.update({"Re omino": (500, 620), "Ominidi": (500, 430),
+              "Omino fantasma": (500, 380)})
+ZOOM.update({"Re omino": 0.95, "Ominidi": 1.08, "Omino fantasma": 1.00})
+
 
 def identity(c):
     ids = [k for k in c["cost"] if k != "Generico"]
@@ -370,6 +376,15 @@ def format_text(c):
     """Testo faccia: abilita' a capo, modalita' in lista, tagli ridondanti.
     Solo presentazione: fonte regole intatta, nessuna regola persa."""
     t = c["text"].strip()
+    if c["name"] == "Re omino":
+        # Presentazione compatta, stesse regole: pannello basso, non copre
+        # corona/volto/illustrazione (Leonardo 2026-12-20 23:41).
+        return ("Giocabile solo senza Omino del male.\n"
+                "Continuo — Se lo controlli, va al cimitero.\n"
+                "Comitato 3 — Innesco: entrando, prendi il controllo di 3 "
+                "creature scoperte con un tipo in comune e spostale scoperte "
+                "nel suo Terreno. Finché una resta in campo, Re omino non "
+                "va al cimitero.")
     # ridondanze con testata/tipo gia' sulla carta
     t = re.sub(r"^Reliquia\.\s*", "", t)
     t = re.sub(r"^Token fuori dal mazzo: non può stare nel mazzo\.\s*", "", t)
@@ -417,6 +432,9 @@ def text_block(im, c, cat):
         size -= 1
     lines = rich_lines(d0, text, size, W - 144)
     top = max(560, 1000 - (185 + len(lines) * (size + 8) + 16))
+    if c["name"] == "Re omino":
+        # pannello compatto in basso: illustrazione libera sopra
+        top = max(top, 688)
     box = (42, top, W - 42, 1000)
     d = ImageDraw.Draw(im, "RGBA")
     panel_shape(d, cat, box, (248, 238, 211, 246), id_colors(c)[0])
