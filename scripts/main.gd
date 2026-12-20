@@ -1674,6 +1674,8 @@ func decorate_terrain(node, card):
 		"Rovine proibite": soil=Color(0.48,0.44,0.55); tex="rock023"; rim_c=Color(0.38,0.35,0.45); accent=Color(0.75,0.55,1)
 		"Foresta degli spiriti animali": soil=Color(0.14,0.42,0.38); rim_c=Color(0.1,0.32,0.3); accent=Color(0.8,0.95,1)
 		"Monti dei miracoli": soil=Color(0.92,0.95,1.0); tex="rock023"; rim_c=Color(0.62,0.78,0.95); accent=Color(1,0.9,0.55)
+		"Laghetto celeste": soil=Color(0.55,0.78,0.92); tex="rock023"; rim_c=Color(0.95,0.78,0.72); accent=Color(1,0.88,0.5)
+		"Grande tempio di Akranos": soil=Color(0.9,0.82,0.62); tex="ground037"; rim_c=Color(0.78,0.62,0.3); accent=Color(1,0.86,0.42)
 		"Yorkweather City": soil=Color(0.45,0.5,0.62); tex="ground037"; rim_c=Color(0.62,0.36,0.3); accent=Color(1,0.85,0.45)
 		"Centrale di produzione R-13": soil=Color(0.32,0.34,0.4); tex="metal032"; rim_c=Color(0.95,0.78,0.2); accent=Color(1,0.62,0.3)
 		"Big EB 7600": soil=Color(0.58,0.38,0.26); tex="metal032"; rim_c=Color(0.85,0.25,0.22); accent=Color(1,0.9,0.6)
@@ -1884,6 +1886,40 @@ func decorate_terrain(node, card):
 			for i in 7: t_crystal(node,Vector3(rng.randf_range(-4.2,4.2),0.25,rng.randf_range(-2.6,3.2)),0.7,Color(0.78,0.92,1))
 			falling_particles(node,Vector3(0,4.0,0),Color(1,1,1,0.95),64,4.4,0.07)
 			particles(node,Vector3(0,1.6,0),Color(1,0.9,0.6,0.9),30,3.6,0.9,0.05)
+		"Laghetto celeste":
+			# laghetto turchese tra nuvole rosa, ninfee, pesci che saltano, canne
+			for p in [Vector3(-3.9,0.35,-2.9),Vector3(3.9,0.35,-2.9),Vector3(-3.9,0.35,2.9),Vector3(3.9,0.35,2.9),Vector3(0,0.3,-3.35),Vector3(0,0.3,3.35)]:
+				t_ball(node,p,0.85,Color(0.98,0.82,0.82),Vector3(1.35,0.42,0.9))
+			t_disc(node,Vector3(0,0.34,0),2.35,0.1,Color(0.25,0.72,0.88))
+			t_disc(node,Vector3(0,0.42,0),1.95,0.08,Color(0.45,0.86,0.96))
+			for p in [Vector3(-1.35,0.52,-0.8),Vector3(1.15,0.52,0.75),Vector3(0.35,0.52,-1.35),Vector3(-0.75,0.52,1.25)]:
+				t_disc(node,p,0.34,0.06,Color(0.35,0.72,0.45))
+				flower(node,p+Vector3(0.12,0.12,0.05),Color(1,0.92,0.96))
+			for p in [Vector3(-0.85,0.95,-0.25),Vector3(0.95,1.05,0.35)]:
+				var fish=t_ball(node,p,0.34,Color(0.75,0.92,1),Vector3(1.45,0.55,0.45)); fish.rotation.z=0.55
+				t_cone(node,p+Vector3(-0.48,-0.08,0),0.18,0.42,Color(0.55,0.82,0.98),Vector3(0,0,1.25))
+			for i in 9:
+				var x=-3.2+i*0.8
+				cyl(node,Vector3(x,0.75,-2.55),0.035,1.05,Color(0.35,0.66,0.42),Vector3(sin(i)*0.12,0,cos(i)*0.1))
+				t_ball(node,Vector3(x,1.34,-2.55),0.09,Color(0.55,0.38,0.22),Vector3(0.7,1.7,0.7))
+			particles(node,Vector3(0,1.15,0),Color(1,0.9,0.55,0.9),42,3.8,0.9,0.05)
+		"Grande tempio di Akranos":
+			# tempio classico su isola fluttuante, colonne lisce, porta dorata, nuvole
+			for p in [Vector3(-3.9,0.35,2.9),Vector3(3.9,0.35,2.9),Vector3(-3.9,0.35,-3.0),Vector3(3.9,0.35,-3.0)]:
+				t_ball(node,p,0.9,Color(0.96,0.88,0.8),Vector3(1.4,0.42,0.9))
+			t_cone(node,Vector3(0,0.15,-2.45),1.55,1.5,Color(0.58,0.48,0.62),Vector3(PI,0,0))
+			rbox(node,Vector3(0,0.95,-2.45),Vector3(3.5,0.32,1.55),Color(0.94,0.88,0.74))
+			for i in 6:
+				cyl(node,Vector3(-1.45+i*0.58,1.72,-1.92),0.13,1.25,Color(0.97,0.93,0.84))
+				t_ball(node,Vector3(-1.45+i*0.58,2.42,-1.92),0.16,Color(0.9,0.76,0.45))
+			rbox(node,Vector3(0,1.72,-2.78),Vector3(3.15,1.35,0.28),Color(0.9,0.82,0.66))
+			window_glow(node,Vector3(0,1.68,-2.6),Vector2(0.72,1.15))
+			var roof=t_cone(node,Vector3(0,2.78,-2.45),1.95,0.78,Color(0.82,0.68,0.42)); roof.scale=Vector3(1.25,1,0.62)
+			t_ball(node,Vector3(0,3.38,-2.45),0.34,Color(1,0.88,0.45),Vector3.ONE,glow_mat(Color(1,0.86,0.42),1.5))
+			for sx in [-1,1]:
+				t_ball(node,Vector3(sx*2.05,1.35,-2.15),0.34,Color(0.96,0.92,0.84),Vector3(0.75,1.25,0.75))
+				var wing=t_ball(node,Vector3(sx*2.42,1.72,-2.35),0.42,Color(1,0.98,0.94),Vector3(1.25,0.62,0.18)); wing.rotation.z=sx*0.55
+			particles(node,Vector3(0,1.7,-1.8),Color(1,0.88,0.48,0.9),44,4.0,1.1,0.05)
 		"Yorkweather City":
 			# ciottoli ardesia, case di mattoni tetti blu, torre orologio, lampioni
 			t_checker(node,Color(0.42,0.48,0.6),Color(0.52,0.58,0.7),7,5)
@@ -2571,8 +2607,12 @@ func modellino_3d(card,height):
 		var skin=Color(0.98,0.8,0.64)
 		if nm.contains("zombie") or nm.contains("zombo") or sub.contains("non-morto"): skin=Color(0.66,0.82,0.58)
 		if nm.contains("verdura"): skin=Color(0.62,0.86,0.5)
-		if nm.contains("angelus"): skin=Color(1,0.94,0.82)
+		if nm.contains("angelus") or nm.contains("akranos"): skin=Color(1,0.94,0.82)
+		if nm.contains("divergente"): skin=Color(0.94,0.9,0.82)
 		var cloth=main_c; var pants=dark
+		if nm.contains("akranos"): cloth=Color(0.97,0.93,0.82); pants=Color(0.9,0.82,0.62)
+		if nm.contains("disonesto"): cloth=Color(0.92,0.88,0.8); pants=Color(0.32,0.28,0.3)
+		if nm.contains("divergente"): cloth=Color(0.94,0.92,0.86); pants=Color(0.72,0.62,0.48)
 		for sx in [-1,1]:
 			limb(b,Vector3(sx*0.17,0.52,0),Vector3(sx*0.2,0.12,0.03),0.13,pants)
 			ms(b,Vector3(sx*0.21,0.09,0.16),0.14,Color(0.36,0.25,0.18),Vector3(1,0.55,1.55))
@@ -2598,6 +2638,44 @@ func modellino_3d(card,height):
 				var w=ms(b,Vector3(sx*0.58,1.18,-0.22),0.44,Color(1,0.98,0.94),Vector3(1.35,0.72,0.18))
 				w.rotation.z=sx*0.55
 			ms(b,Vector3(0,1.82,-0.06),0.38,Color(0.99,0.88,0.55),Vector3(1,0.62,1))
+		elif nm.contains("akranos"):
+			# Akranos: aureola intera, ali grandi, barba e capelli bianchi, scettro sole
+			mt(b,Vector3(0,2.08,0),0.27,0.37,Color(0.99,0.85,0.4))
+			for sx in [-1,1]:
+				var w=ms(b,Vector3(sx*0.72,1.28,-0.24),0.52,Color(1,0.98,0.94),Vector3(1.45,0.78,0.18))
+				w.rotation.z=sx*0.62
+				var w2=ms(b,Vector3(sx*0.62,0.92,-0.28),0.4,Color(0.96,0.9,0.78),Vector3(1.3,0.62,0.16))
+				w2.rotation.z=sx*0.35
+			ms(b,Vector3(0,1.84,-0.08),0.4,Color(0.98,0.96,0.9),Vector3(1,0.66,1))
+			ms(b,Vector3(0,1.18,0.3),0.3,Color(0.98,0.96,0.9),Vector3(0.9,1.55,0.55))
+			limb(b,Vector3(0.68*bw,0.35,0.2),Vector3(0.8*bw,1.72,0.2),0.04,Color(0.78,0.62,0.3))
+			var sun_orb=ms(b,Vector3(0.82*bw,1.9,0.2),0.17,Color(1,0.86,0.4)); sun_orb.material_override=glow_mat(Color(1,0.84,0.38),1.6)
+			mt(b,Vector3(0.82*bw,1.9,0.2),0.2,0.29,Color(0.99,0.85,0.4),Vector3(PI/2,0,0))
+		elif nm.contains("disonesto"):
+			# Guerriero disonesto: mantello/sciarpa rossa, scudo sole, spada, sorriso furbo
+			ms(b,Vector3(0,1.86,-0.08),0.39*hr,Color(0.3,0.2,0.16),Vector3(1,0.64,1))
+			mt(b,Vector3(0,2.02,0),0.2,0.27,Color(0.99,0.85,0.4))
+			ms(b,Vector3(-0.18,0.82,-0.34),0.48,Color(0.72,0.16,0.2),Vector3(1.05,1.55,0.24))
+			limb(b,Vector3(-0.34,1.28,0.34),Vector3(0.3,0.72,0.4),0.09,Color(0.78,0.18,0.22))
+			var shield2=ms(b,Vector3(-0.74*bw,0.82,0.32),0.36,Color(0.82,0.78,0.72),Vector3(0.95,1.28,0.28))
+			ms(b,Vector3(-0.74*bw,0.82,0.46),0.16,Color(0.98,0.8,0.32),Vector3(1,1,0.5))
+			for i in 8:
+				var a=TAU*i/8
+				limb(b,Vector3(-0.74*bw,0.82,0.47),Vector3(-0.74*bw+cos(a)*0.27,0.82+sin(a)*0.34,0.47),0.025,Color(0.9,0.68,0.28))
+			limb(b,Vector3(0.64*bw,0.62,0.16),Vector3(0.92*bw,1.3,0.22),0.04,Color(0.9,0.92,0.96))
+			mt(b,Vector3(0.68*bw,0.72,0.18),0.07,0.13,Color(0.72,0.58,0.3),Vector3(PI/2,0,0.6))
+		elif nm.contains("divergente"):
+			# Guerriero divergente: costrutto bianco/oro, turbante, ingranaggio al petto e in mano
+			ms(b,Vector3(0,1.86,-0.04),0.42*hr,Color(0.97,0.94,0.86),Vector3(1.05,0.72,1))
+			mt(b,Vector3(0,1.72,0),0.3,0.4,Color(0.9,0.78,0.52))
+			mt(b,Vector3(0,0.86,0.42),0.17,0.27,Color(0.78,0.58,0.28),Vector3(PI/2,0,0))
+			var core2=ms(b,Vector3(0,0.86,0.48),0.13,Color(1,0.78,0.32)); core2.material_override=glow_mat(Color(1,0.76,0.3),1.5)
+			for i in 8:
+				var a=TAU*i/8
+				ms(b,Vector3(cos(a)*0.3,0.86+sin(a)*0.3,0.42),0.07,Color(0.72,0.54,0.3),Vector3(0.8,0.8,0.5))
+			mt(b,Vector3(0.72*bw,1.28,0.28),0.14,0.23,Color(0.82,0.62,0.3),Vector3(PI/2,0,0.3))
+			var hand_orb=ms(b,Vector3(0.72*bw,1.28,0.34),0.1,Color(1,0.84,0.38)); hand_orb.material_override=glow_mat(Color(1,0.82,0.36),1.4)
+			for sx in [-1,1]: mt(b,Vector3(sx*0.52*bw,0.72,0.14),0.09,0.16,Color(0.72,0.58,0.34),Vector3(0,PI/2,0))
 		elif nm.contains("paladino") or nm.contains("soldato") or nm.contains("cavalier"):
 			ms(b,Vector3(0,1.74,-0.04),0.4*hr,Color(0.82,0.84,0.88),Vector3(1,0.78,1))
 			ms(b,Vector3(0,2.02,0),0.13,accent,Vector3(0.55,1.5,1.6))
@@ -2809,7 +2887,34 @@ func build_magic_3d(b,card,nm,r,main_c,accent,belly,dark,el):
 	ms(b,Vector3(0,0.18,0),0.44,Color(0.42,0.38,0.36),Vector3(1.15,0.42,0.95))
 	mt(b,Vector3(0,0.34,0),0.3,0.42,el)
 	var y=1.02
-	if nm.contains("amuleto") or nm.contains("rosario") or nm.contains("contratto"):
+	if nm.contains("impazzir"):
+		# Akranos impazzirà: aureola spezzata e fulmini dorati
+		for sx in [-1,1]:
+			var halo_half=mt(b,Vector3(sx*0.24,y+0.48,0),0.2,0.3,Color(0.99,0.85,0.4),Vector3(0.25,0,sx*0.55))
+			limb(b,Vector3(sx*0.18,y+0.42,0.05),Vector3(sx*0.52,y+0.05,0.12),0.035,Color(1,0.9,0.45))
+			limb(b,Vector3(sx*0.52,y+0.05,0.12),Vector3(sx*0.34,y-0.28,0.08),0.03,Color(1,0.9,0.45))
+		var rage=ms(b,Vector3(0,y,0),0.38,Color(0.98,0.9,0.72),Vector3(0.92,1.18,0.9)); rage.material_override=glow_mat(Color(1,0.86,0.45),0.9)
+		face(b,y+0.1,0.36,0.14,0.055,false)
+		ms(b,Vector3(0,y-0.18,0.38),0.09,Color(0.45,0.2,0.16),Vector3(0.85,1.25,0.45))
+		spikes(b,Vector3(0,y+0.28,-0.05),0.34,9,Color(0.98,0.94,0.82),0.85)
+	elif nm.contains("riposo"):
+		# Riposo: luna/sole pallido, coperta morbida, fiori
+		var moon=ms(b,Vector3(-0.18,y+0.42,-0.08),0.34,Color(1,0.92,0.62)); moon.material_override=glow_mat(Color(1,0.9,0.58),1.1)
+		ms(b,Vector3(0.02,y+0.48,-0.02),0.3,Color(0.62,0.78,0.92),Vector3(0.9,1,0.72))
+		ms(b,Vector3(0,y-0.28,0.08),0.46,Color(0.94,0.88,0.74),Vector3(1.35,0.62,0.95))
+		ms(b,Vector3(-0.34,y-0.02,0.18),0.22,Color(0.98,0.82,0.66))
+		face(b,y+0.02,0.38,0.1,0.04)
+		for i in 6: flower_top(b,Vector3(-0.48+i*0.19,y-0.52,0.34),0.55,Color(1,0.96,0.9),Color(0.99,0.85,0.4))
+	elif nm.contains("martire"):
+		# Sangue del martire: calice d'oro colmo di sangue luminoso
+		limb(b,Vector3(0,0.34,0),Vector3(0,y-0.28,0),0.07,Color(0.82,0.62,0.28))
+		ms(b,Vector3(0,0.38,0),0.28,Color(0.82,0.62,0.28),Vector3(1.25,0.32,1))
+		ms(b,Vector3(0,y-0.05,0),0.42,Color(0.9,0.68,0.3),Vector3(1.05,0.95,0.95))
+		ms(b,Vector3(0,y+0.24,0),0.36,Color(0.78,0.08,0.14),Vector3(1.05,0.32,1))
+		mt(b,Vector3(0,y+0.28,0),0.34,0.45,Color(0.98,0.8,0.36))
+		mt(b,Vector3(0,y+0.18,0),0.48,0.6,Color(0.98,0.85,0.45),Vector3(0.35,0,0))
+		for i in 5: ms(b,Vector3(-0.16+i*0.08,y+0.48+i*0.09,0.08),0.045,Color(0.9,0.12,0.18),Vector3(0.75,1.45,0.75))
+	elif nm.contains("amuleto") or nm.contains("rosario") or nm.contains("contratto"):
 		mt(b,Vector3(0,y+0.12,0),0.34,0.46,Color(0.78,0.62,0.32),Vector3(PI/2,0,0))
 		var gem=ms(b,Vector3(0,y-0.18,0.08),0.24,main_c,Vector3(0.85,1.35,0.85))
 		gem.material_override=glow_mat(main_c,0.9)
@@ -4678,7 +4783,7 @@ const STARTER_DECKS = {
 	"Botanico":{"terrain":"Campo agricolo","cards":{"Boschi di sempricerna":1,"Campi giurati":1,"Campo agricolo":1,"Mercato":1,"Praterie":1,"Serra di Yuva":1,"Falciatore per disabilitazioni":1,"Fontana della beatitudine":1,"Sede del seme":1,"Agricoltore solitario":3,"Blob di liane":1,"Fantasma silvestre":1,"Fauno performativo":1,"Maiale":2,"Malumaca":2,"Mecenate erbivoro":2,"Negania dei Fiori":2,"Piccolo uomo verdura":2,"Banca della memoria":1,"Cubo d'erba":1,"Lilla oscuro":1,"Ritorno all'humus":1,"Taglio viperico":1}},
 	"Mente":{"terrain":"Citta del risentimento","cards":{"Agorà dell'agape":1,"Cava di cristalloidi":1,"Citta del risentimento":1,"Lago di ghiacciavite":1,"Monti dei miracoli":1,"Neroinina di Gulliver":1,"Viadotto qualunque":1,"Sala studi":1,"Torre di controllo":1,"Anziano":1,"Drago volante dei novi pensieri":2,"Fantamasma":3,"Fantasma della spazzatura":3,"Soldato di pietra":1,"Stregone della solitudine":1,"Studioso generico":2,"Bomba mentale":1,"Endocanalizzatore":1,"Inciampare":1,"Manipolazione":1,"Multa mentale":1,"Pietra di Howller":1,"Pietra di Pulsar":1,"Porta sul futuro":1}},
 	"Sangue":{"terrain":"Fiume di sangue","cards":{"Campi di fango":1,"Caveau sinistro":1,"Festa delle baccanti":1,"Fiume di sangue":1,"Necropoli":1,"Pianura lancinante":1,"Castello soffrire":1,"Granaio":1,"Prigioni di Saegan":1,"Villa Morte":1,"Becchino Benson":2,"Fumatore incallito":2,"Muro di carne":2,"Ragno delle fogne":2,"Zombo":2,"Amuleto spinato":1,"Contratto vampirico":1,"Emomagia":1,"Emorragia":1,"Paura":1,"Rianimare":1,"Sacrificio del sangue":1,"Statua di sangue":1,"Valanga di sangue":1,"Vortice del terrore":1}},
-	"Luce":{"terrain":"Foresta degli spiriti animali","cards":{"Foresta degli spiriti animali":1,"Luria (Citta)":1,"Monti dei miracoli":1,"Rovine proibite":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Fontana della beatitudine":1,"Granaio":1,"Angelus Novus":1,"Cannibale di pietra":1,"Paladino di Combrance":2,"Sismocronimetro alato":1,"Soldato di pietra":2,"Urlatore onesto":2,"Accumulatore":1,"Architettare":3,"Confinamento":1,"Elisir abietto":1,"Ripristino creature":2,"Rosario":3,"Serenità":2}},
+	"Luce":{"terrain":"Foresta degli spiriti animali","cards":{"Foresta degli spiriti animali":1,"Luria (Citta)":1,"Monti dei miracoli":1,"Rovine proibite":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Fontana della beatitudine":1,"Granaio":1,"Akranos sovrano dei cieli":1,"Angelus Novus":1,"Cannibale di pietra":1,"Paladino di Combrance":2,"Sismocronimetro alato":1,"Soldato di pietra":2,"Urlatore onesto":2,"Accumulatore":1,"Akranos impazzirà":1,"Architettare":1,"Confinamento":1,"Ripristino creature":2,"Riposo":1,"Rosario":2,"Sangue del martire":1,"Serenità":2}},
 	"Meccanico":{"terrain":"Yorkweather City","cards":{"Big EB 7600":1,"Centrale di produzione R-13":1,"Frutteto del tutto":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Yorkweather City":1,"Fonderia BioTech":1,"Granaio":1,"Raffinamento BioTech":1,"Cannibale di pietra":2,"G.R. Imperfect Machine":4,"Ingegnere":4,"Soldato di pietra":3,"V.C. 34 Il Vagabondo":4,"Olio per guarnizioni":4}},
 	"Omini":{"terrain":"Ominopoli","cards":{"Ominopoli":1,"Monti dei miracoli":1,"Luria (Citta)":1,"Citta del risentimento":1,"Cava di cristalli":1,"Praterie":1,"Yorkweather City":1,"Casa di cura":1,"Bordello immane":1,"Omino rosso":2,"Omino verde":2,"Omino blu":2,"Omino divertente":1,"Omino nero":1,"Omino pazzo":1,"Omino del bene":1,"Re omino":1,"Omino di cristallo":1,"Omino fantasma":1,"Omino amore":1,"Omino triste":1,"Regolatore MKULTRA":1,"Macina omini":1,"Stampante di omini":1,"Duplicazione":1,"Affetto reciproco":2}},
 }
@@ -13657,7 +13762,7 @@ func db_import_text(txt):
 func db_filtered_pool():
 	var out=[]
 	for c in card_pool():
-		if c.name in NOT_IN_DECK: continue # forme/token/speciali fuori dal mazzo (pool deckbuilder 214)
+		if c.name in NOT_IN_DECK: continue # forme/token/speciali fuori dal mazzo (pool deckbuilder 222)
 		if db.search!="" and not (c.name+" "+c.kind+" "+c.subtype+" "+c.text).to_lower().contains(db.search.to_lower()): continue
 		if db.f_element!="Tutti" and not identity(c).has(db.f_element): continue
 		if db.f_type!="Tutti" and c.kind!=db.f_type: continue
@@ -14266,7 +14371,7 @@ func run_playable_test():
 	assert_true(overlay!=null,"deck builder visibile")
 	db_refresh_pool(); db_refresh_pool(); await get_tree().process_frame
 	assert_true(db.ui.pool_grid.get_child_count()==db_filtered_pool().size(),"griglia deckbuilder senza celle fantasma (%d celle, %d carte)"%[db.ui.pool_grid.get_child_count(),db_filtered_pool().size()])
-	assert_true(db_pool_total()==214,"pool deckbuilder 214 giocabili su 228, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
+	assert_true(db_pool_total()==222,"pool deckbuilder 222 giocabili su 236, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
 	for el in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini","Generico"]:
 		assert_true(validate_deck(db_preset(el)).is_empty(),"predefinito legale: "+el)
 	var imp=db_import_text("2x Maiale\n1x Praterie\nCarta Inventata")
@@ -14973,7 +15078,7 @@ func apply_mp_snapshot(snap):
 					cr.transcendence=sc.get("transcendence",false); cr.token=sc.get("token",false)
 					cr.scudo=int(sc.get("scudo",0)); cr.drenaggio=sc.get("drenaggio",false); cr.patto_sangue=sc.get("patto_sangue",false)
 					cr.imprigionato=sc.get("imprigionato",false); cr.covered_turns=int(sc.get("covered_turns",0)); cr.incorruptible=sc.get("incorruptible",false)
-					cr.indestructible=sc.get("indestructible",false); cr.suspended=int(sc.get("suspended",0)); cr.duplicazione=sc.get("duplicazione",false)
+					cr.indestructible=sc.get("indestructible",false); cr.suspended=int(sc.get("suspended",0)); cr.duplicazione=sc.get("duplicazione",false); cr.akranos_turns=int(sc.get("akranos_turns",0)); cr.indestructible_until=int(sc.get("indestructible_until",-1))
 			for si in sl.structures.size():
 				if si>=st.structures.size(): break
 				for ci in sl.structures[si].covered_idx:

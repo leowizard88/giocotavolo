@@ -86,6 +86,7 @@
 1x Viadotto qualunque
 1x Fontana della beatitudine
 1x Granaio
+1x Akranos sovrano dei cieli
 1x Angelus Novus
 1x Cannibale di pietra
 2x Paladino di Combrance
@@ -93,11 +94,13 @@
 2x Soldato di pietra
 2x Urlatore onesto
 1x Accumulatore
-3x Architettare
+1x Akranos impazzirà
+1x Architettare
 1x Confinamento
-1x Elisir abietto
+1x Riposo
 2x Ripristino creature
-3x Rosario
+2x Rosario
+1x Sangue del martire
 2x Serenità
 
 # Starter Meccanico — terreno iniziale: Yorkweather City

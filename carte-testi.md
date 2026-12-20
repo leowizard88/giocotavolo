@@ -4,7 +4,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 ## Pool incompleti (proxy dichiarati)
 
-- **Luce**: POOL INCOMPLETO — PROXY DICHIARATO: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli), 3 creature proprie (Angelus Novus, Paladino di Combrance, Urlatore onesto) e nessuna Struttura Luce propria. Foresta degli spiriti animali è inerte negli effetti finché mancano creature Animale/Spirito Luce. Lo starter Luce usa carte generiche per completare le 30, dichiarato in STARTER-DECK.md. Nessuna carta Luce è stata inventata.
+- **Luce**: POOL LUCE AMPLIATO 2026-12-20 (carte Akranos di Leonardo): 6 Terreni Luce (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli, Laghetto celeste, Grande tempio di Akranos), creature Luce Angelus Novus, Paladino di Combrance, Urlatore onesto, Akranos sovrano dei cieli, Guerriero disonesto (Luce/Sangue), Guerriero divergente (Luce/Meccanico); magie Akranos impazzirà, Riposo, Sangue del martire. Restano assenti Struttura Luce propria e creature Animale/Spirito Luce (Foresta degli spiriti animali inerte negli effetti). Lo starter Luce usa ancora qualche carta generica, dichiarato in STARTER-DECK.md. Nessuna carta Luce è stata inventata.
 - **Meccanico**: POOL INCOMPLETO — PROXY DICHIARATO: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza carte generiche. Lo starter Meccanico usa carte generiche, dichiarato in STARTER-DECK.md. Nessuna carta Meccanico è stata inventata.
 - **Sangue**: POOL AGGIORNATO: Sangue ha anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue (ora 4 Sangue + 2 generici). Nessuna carta Sangue è stata inventata.
 - **Omini**: Gruppo multicolore: costi con Sangue, Botanico, Mente, Luce, Meccanico e generici; uno starter Omini legale usa Terreni di più elementi e identità per lane (almeno un elemento in comune, generiche ovunque).
@@ -70,6 +70,8 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Omino bianco** — Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).
 - **Cubo di carne** — Token creatura 0/1 creato da Macina omini. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non è una carta del mazzo.
 - **Omino** — Tipo di creatura delle carte Omini di Leonardo (2026-12-20). Gli effetti che riguardano gli Omini riguardano le creature con tipo Omino, token Omino bianco e Ominidi inclusi; le aure valgono solo per gli Omini scoperti.
+- **Aperto / Aperta** — Un Terreno Aperto (o Aperta) non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.
+- **Mantenimento cumulativo** — Mantenimento che cresce a ogni tuo turno in cui il permanente resta in campo: Akranos sovrano dei cieli costa 1 Luce il primo turno, 2 il secondo, 4 il terzo, raddoppiando ogni turno. Puoi scegliere di non pagare: in quel caso va al cimitero.
 
 ## Carte
 
@@ -1227,3 +1229,43 @@ Token creatura 0/1. Attivata (in qualunque momento) — Sacrifica questo token: 
 Terreno · Leggendaria · produce 0, 2 slot Struttura · stato: definitiva
 
 Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.
+
+### Akranos impazzirà
+Magia rapida · 3 Luce · stato: definitiva
+
+Rapida — Una creatura leggendaria bersaglio è Indistruttibile fino alla fine del turno.
+
+### Akranos sovrano dei cieli
+Creatura · Dio Leggendaria · 3 Luce, 3 Generico 6/6 · stato: definitiva
+
+Leggendaria. Mantenimento cumulativo: 1 Luce il primo turno, 2 Luce il secondo, 4 Luce il terzo, e così via raddoppiando (se non paghi, va al cimitero). Viaggiare. Innesco — Quando Akranos attacca, gli altri attaccanti con identità Luce hanno +1/+1 fino alla fine del turno. Innesco — Quando Akranos muore, guadagni 6 vita.
+
+### Laghetto celeste
+Terreno · produce 3 Luce, 2 slot Struttura · stato: definitiva
+
+Aperto — Non può avere una carta Magia trappola. Continuo — Può ospitare creature Marine di qualsiasi identità di mana (le creature non Marine devono comunque condividere un elemento con questo Terreno).
+
+### Grande tempio di Akranos
+Terreno · produce 4 Luce, 1 slot Struttura · stato: definitiva
+
+Aperto — Non può avere una carta Magia trappola. Continuo — Le carte non leggendarie su questo Terreno non possono entrare nelle Strutture.
+
+### Guerriero disonesto
+Creatura · Umano Guerriero · 1 Luce, 1 Sangue 3/2 · stato: definitiva
+
+Primo colpo. Entra in campo con un counter Scudo.
+
+### Guerriero divergente
+Creatura · Costrutto Guerriero · 1 Luce, 1 Meccanico 2/2 · stato: definitiva
+
+Entra in campo con un counter Scudo. Innesco — Quando il Guerriero divergente muore, un Guerriero bersaglio prende un counter +1/+1.
+
+### Riposo
+Magia normale · 1 Luce · stato: definitiva
+
+Cura completamente una creatura bersaglio: rimuovi tutto il danno da essa, riportandola alla sua vita massima.
+
+### Sangue del martire
+Magia reliquia · 3 Luce · stato: definitiva
+
+Reliquia. Innesco — Nella tua fase Produzioni, produci 2 mana Luce se controlli una creatura leggendaria, altrimenti 1 mana Luce.

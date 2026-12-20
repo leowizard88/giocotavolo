@@ -58,7 +58,7 @@ class TestBase(unittest.TestCase):
                or sim.cextra(n).get("solo_trasformazione")]
         self.assertEqual(len(CARDS),239)
         self.assertEqual(len(fuori),17,fuori)
-        self.assertEqual(len(CARDS)-len(fuori),214)
+        self.assertEqual(len(CARDS)-len(fuori),222)
         alias={"Luria":"Luria (Citta)","Olio per guarnizioni meccaniche":"Olio per guarnizioni",
                "Lillà oscuro":"Lilla oscuro","Città del risentimento":"Citta del risentimento"}
         for n in fuori:

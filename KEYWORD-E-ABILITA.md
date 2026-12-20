@@ -99,3 +99,6 @@
 - **Omino bianco** — Creatura · Token Omino · — 1/2 · stato: token/forma
 - **Cubo di carne** — Creatura · Token Carne · — 0/1 · stato: token/forma
 - **Cava di cristalli** — Terreno leggendario (singleton nel mazzo, unico in campo) · produce 1 token Cristallo di mana (non mana), 2 slot Struttura, costo 0 e identità generica (interpretazione dichiarata: costo/identità non detti) · stato: definitiva
+
+- **Aperto / Aperta** — Un Terreno Aperto/Aperta non può avere una carta Magia trappola: nessuna trappola può esservi piazzata (Laghetto celeste, Grande tempio di Akranos, Lande di cemento, Cittadella d'argento, Grande tundra piangente).
+- **Mantenimento cumulativo** — Nei Mantenimenti normali paghi il costo indicato, che raddoppia a ogni tuo turno successivo finché la carta resta in campo (Akranos sovrano dei cieli: 1, poi 2, poi 4 Luce...); se non paghi, la carta va al cimitero.

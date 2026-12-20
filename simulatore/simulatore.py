@@ -331,6 +331,23 @@ CARDS = {
  # +1 per evento solo da altri effetti; creature in lane non attaccano.
  "Cava di cristalli": C("Terreno",{},0,0,{},2,"Leggendaria",False,
    {"identita_generica":True,"leggendaria":True}),
+ # --- Carte Luce Akranos Leonardo 2026-12-20 (8 carte, pool 239) ---
+ # Laghetto/Tempio produzione 3/4 Luce come dettato (sopra la scala
+ # terreni esistente: segnalato, non ritoccato). Riposo cura completa
+ # (conferma Leonardo). Akranos mantenimento cumulativo 1,2,4,8 Luce.
+ "Akranos impazzirà": C("Magia rapida",{"Luce":3},0,0,{},"" ,False),
+ "Akranos sovrano dei cieli": C("Creatura",{"Luce":3,"Generico":3},6,6,{},"Dio Leggendaria",False,
+   {"leggendaria":True,"viaggiare":True,"mantenimento_cumulativo_luce":1}),
+ "Laghetto celeste": C("Terreno",{},0,0,{"Luce":3},2,"",False,
+   {"aperta":True,"marino_normale":True}),
+ "Grande tempio di Akranos": C("Terreno",{},0,0,{"Luce":4},1,"",False,
+   {"aperta":True,"niente_copertura_non_leggendaria":True}),
+ "Guerriero disonesto": C("Creatura",{"Luce":1,"Sangue":1},3,2,{},"Umano Guerriero",False,
+   {"primo_colpo":True,"scudo_iniziale":1}),
+ "Guerriero divergente": C("Creatura",{"Luce":1,"Meccanico":1},2,2,{},"Costrutto Guerriero",False,
+   {"scudo_iniziale":1}),
+ "Riposo": C("Magia normale",{"Luce":1},0,0,{},"",False),
+ "Sangue del martire": C("Magia reliquia",{"Luce":3},0,0,{},"",False,{"reliquia":True}),
 }
 def ctype(n): return CARDS[n][0]
 def is_magia(n):
@@ -371,7 +388,7 @@ def identity_ok(name,terrain):
     if name=="Bonosmaitropekia": return not marino_solo(terrain) or bool(cextra(name).get("marino"))
     if marino_solo(terrain): return bool(cextra(name).get("marino"))
     ids=identity(name); prod=set(CARDS[terrain][4])
-    if terrain=="Fiume di sangue" and cextra(name).get("marino"): return True
+    if cextra(terrain).get("marino_normale") and cextra(name).get("marino"): return True
     if cextra(terrain).get("identita_generica"): return True  # Cava di cristalli
     return not ids or bool(ids & prod) or bool(prod & {"Generico","Qualunque"})
 def is_omino(name):
@@ -712,7 +729,7 @@ class Creature:
      "pacifizzata","furiosa","aura_hp_serenita","anziano_turno","stregone_turno","imprigionata",
      "incorruttibile_base","scudo","drenaggio","patto","prigione","prigione_st","upgrade_ready",
      "indistruttibile","comitato","primo_colpo_dyn","trascendenza_aura","scudo_da_triste",
-     "obeso_mana","bordello_turni","trasformato")
+     "obeso_mana","bordello_turni","trasformato","indistruttibile_temp","akranos_turni")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
@@ -732,6 +749,7 @@ class Creature:
         s.indistruttibile=False; s.comitato=False; s.primo_colpo_dyn=False
         s.trascendenza_aura=False; s.scudo_da_triste=False
         s.obeso_mana=None; s.bordello_turni=0; s.trasformato=False
+        s.indistruttibile_temp=False; s.akranos_turni=0
     @property
     def atk(s):
         if s.base_atk_override is not None: base=s.base_atk_override
@@ -744,6 +762,10 @@ class Creature:
                                   or bool(cextra(s.name).get("trascendenza")))
     @property
     def marino(s): return bool(cextra(s.name).get("marino"))
+    @property
+    def leggendaria(s): return bool(cextra(s.name).get("leggendaria")) or "Leggendaria" in s.subtype
+    @property
+    def primo_colpo(s): return s.primo_colpo_dyn or bool(cextra(s.name).get("primo_colpo"))
     @property
     def doppio_colpo(s): return s.double_temp or bool(cextra(s.name).get("doppio_colpo"))
 
@@ -786,7 +808,8 @@ ENGINE_VALUE={"Agricoltore solitario":3,"Ingegnere":3,"Bonosmaitropekia":6,
  "Pietra di Shekara":4,"Lapide animale":2,
  "Amuleto spinato":4,"Statua di sangue":4,"Villa Morte":5,
  "Castello soffrire":4,"Prigioni di Saegan":5,"Fumatore incallito":3,
- "Paladino di Combrance":4,"Urlatore onesto":4}
+ "Paladino di Combrance":4,"Urlatore onesto":4,"Akranos sovrano dei cieli":8,
+ "Sangue del martire":5,"Guerriero disonesto":4,"Guerriero divergente":3}
 def creature_value(cr):
     v=2*cr.atk+cr.hp+ENGINE_VALUE.get(cr.name,0)+2*cr.counters
     if cr.name.startswith("G.R."): v+= {"G.R. Imperfect Machine":1,"G.R. Evolving Machine 0.1":3,
@@ -1033,6 +1056,9 @@ class Game:
     def enter_structure(s,p,cr,st):
         """Creatura entra in una Struttura (copertura): Fontana della
         beatitudine fa guadagnare 1 vita al controllore."""
+        _terr=p.lanes[st.lane].terrain
+        assert not (cextra(_terr or "").get("niente_copertura_non_leggendaria")
+                    and not cr.leggendaria), "Grande tempio di Akranos: non leggendaria non entra in Struttura"
         occ=[c for pl in s.players for c in pl.all_creatures()
              if c is not cr and c.covered is st]
         assert len(occ)<structure_capacity(st), f"capienza violata: {st.name}"
@@ -1584,7 +1610,7 @@ class Game:
         if cextra(name).get("incorruttibile"): cr.incorruttibile=True; cr.incorruttibile_base=True
         if cextra(name).get("ossessione"): cr.ossessione=True
         if cextra(name).get("drenaggio"): cr.drenaggio=True
-        if name=="Paladino di Combrance": cr.scudo=1  # counter Scudo
+        if name=="Paladino di Combrance" or cextra(name).get("scudo_iniziale"): cr.scudo=cextra(name).get("scudo_iniziale",1)  # counter Scudo
         p.lanes[lane].creatures.append(cr)
         if name=="Florastasia Papvonka": p._sync_florastasia()
         # Serra di Yuva: token Cubo di pseudohumus pagando 1 vegetale + 1 Botanico
@@ -1812,6 +1838,13 @@ class Game:
             elif owner.reliquie:
                 r=min(owner.reliquie,key=total_cost); owner.reliquie.remove(r); owner.grave.append(r)
                 owner.effects["cannibale_reliquia_propria"]+=1
+        if cr.name=="Akranos sovrano dei cieli":
+            owner.effects["akranos_morte_vita"]+=6; s.gain_life(owner,6,cr.name)
+        if cr.name=="Guerriero divergente" and s.winner is None:
+            _guer=[c for c in owner.all_creatures() if "Guerriero" in c.subtype and not c.covered]
+            if _guer:
+                _t=max(_guer,key=creature_value); _t.counters+=1; _t.maxhp+=1; _t.hp+=1
+                owner.effects["divergente_counter"]+=1
         if cr.name=="Grande uomo verdura": owner.gain_veg(BAL["grande_vegetali"],cr.name)
         if cr.name=="Bolle d'erba":
             owner.mana["Botanico"]=owner.mana.get("Botanico",0)+1
@@ -1864,7 +1897,7 @@ class Game:
         if cr.dolore and s.winner is None:
             cr.atk_perm-=1; owner.effects["dolore"]+=1
             s.draw_card(owner,"Dolore")
-        if cr.hp<=0 and cr.indistruttibile:
+        if cr.hp<=0 and (cr.indistruttibile or cr.indistruttibile_temp):
             cr.hp=1; owner.effects["indistruttibile_salva"]+=1
         elif cr.hp<=0:
             s.kill_creature(owner,cr,source)
@@ -2033,7 +2066,7 @@ class Game:
                     if cr.hp>cr.maxhp: cr.hp=cr.maxhp
                 cr.aura_atk=atk
         for cr in list(p.all_creatures()):
-            if cr.hp<=0 and cr.indistruttibile: cr.hp=1
+            if cr.hp<=0 and (cr.indistruttibile or cr.indistruttibile_temp): cr.hp=1
             elif cr.hp<=0: s.kill_creature(p,cr,"aura persa")
     # --- magie di massa 2026-12-20 sera ---
     def board_value(s,pl):
@@ -2420,6 +2453,9 @@ class Game:
         for _ in range(p.reliquie.count("Pietra di Shekara")):
             n=2 if p.vegetali>=10 else 1
             p.mana["Botanico"]+=n; p.effects["pietra_shekara"]+=n
+        for _ in range(p.reliquie.count("Sangue del martire")):
+            _n=2 if any(c.leggendaria for c in p.all_creatures()) else 1
+            p.mana["Luce"]+=_n; p.effects["sangue_martire_mana"]+=_n
         for ln in p.lanes:
             if ln.terrain=="Cava di cristalli" and (ln.age>=1 or ln.terrain_ready):
                 s.gain_cristalli(p,1,"Cava di cristalli",da_cava=True)
@@ -2525,6 +2561,16 @@ class Game:
                     p.effects["mantenimento_vita_non_pagato"]+=1
                     s.kill_creature(p,cr,"mantenimento vita non pagato")
             if s.winner is not None: return
+        for cr in list(p.all_creatures()):
+            if cextra(cr.name).get("mantenimento_cumulativo_luce"):
+                cr.akranos_turni+=1
+                _need=2**(cr.akranos_turni-1)  # 1,2,4,8 Luce
+                if s.can_pay(p,{"Luce":_need}):
+                    s.pay(p,{"Luce":_need}); p.effects["akranos_mantenimento"]+=_need
+                else:
+                    p.effects["akranos_mantenimento_non_pagato"]+=1
+                    s.kill_creature(p,cr,"mantenimento cumulativo non pagato")
+            if s.winner is not None: return
         s.check_angelus(p); s.check_angelus(opp)
         if s.winner is not None: return
         s.main_phase(p,opp)
@@ -2621,7 +2667,7 @@ class Game:
         for pl in s.players: pl.mana=Counter()
         for cr in p.all_creatures()+opp.all_creatures():
             if cr.vc_timer>0: continue  # V.C.: buff fino a fine tuo prossimo turno
-            cr.temp_atk=0; cr.double_temp=False
+            cr.temp_atk=0; cr.double_temp=False; cr.indistruttibile_temp=False
             if cr.temp_hp: cr.maxhp-=cr.temp_hp; cr.hp-=cr.temp_hp; cr.temp_hp=0
         for cr in p.all_creatures():
             cr.sick=False
@@ -2635,7 +2681,7 @@ class Game:
                         p.effects["vc_rottami"]+=1
         for pl in s.players:
             for cr in list(pl.all_creatures()):
-                if cr.hp<=0 and cr.indistruttibile: cr.hp=1
+                if cr.hp<=0 and (cr.indistruttibile or cr.indistruttibile_temp): cr.hp=1
                 elif cr.hp<=0: s.kill_creature(pl,cr,"effetto temporaneo scaduto")
         for cr in p.all_creatures():
             if cr.bordello_turni<0: cr.bordello_turni=0
@@ -3065,7 +3111,7 @@ class Game:
                   "Decafantasia del prodotto mentale","Sfondacatrami",
                   "Ansiolitico d'emergenza","Elisir abietto",
                   "Emorragia","Psicoemorragia","Crescita disumana",
-                  "Deformazione innaturale",
+                  "Deformazione innaturale","Akranos impazzirà","Riposo",
                   "Pioggia","Serenità","Naturalizzare","Necrosi")
         if card not in targeted: return None
         lane_trap=None
@@ -3080,7 +3126,7 @@ class Game:
             elif opp.reliquie: result=("fizzle",None)
         elif card=="Decafantasia del prodotto mentale":
             if p.hand: result=("ostruisci_self",None)
-        elif card in ("Rosario","Sacca di Poter"):
+        elif card in ("Rosario","Sacca di Poter","Riposo"):
             cands=[c for c in opp.all_creatures() if not c.incorruttibile and not c.covered]
             if cands: result=("target",max(cands,key=creature_value))
         elif card=="Bomba mentale":
@@ -3113,6 +3159,10 @@ class Game:
             cands=[c for c in p.all_creatures() if not c.incorruttibile and not c.covered
                    and c.atk>=2 and not c.furiosa and not c.pacifizzata]
             if cands: result=("target",max(cands,key=lambda c:c.atk))
+        elif card=="Akranos impazzirà":
+            cands=[c for c in opp.all_creatures() if c.leggendaria and not c.covered]
+            if cands: result=("target",max(cands,key=creature_value))
+            else: result=("fizzle",None)
         elif card in ("Crescita disumana","Deformazione innaturale"):
             cands=[c for c in opp.all_creatures() if not c.incorruttibile and not c.covered]
             if cands: result=("target",max(cands,key=creature_value))
@@ -3285,6 +3335,19 @@ class Game:
                             r=max(opp.reliquie,key=total_cost)
                             opp.reliquie.remove(r); opp.grave.append(r)
                             p.effects["sfondacatrami"]+=1
+            elif card=="Akranos impazzirà":
+                _legs=[c for c in p.all_creatures() if c.leggendaria and not c.covered
+                       and not c.indistruttibile and not c.indistruttibile_temp]
+                if _legs and (not secondary or any(c.hp<=3 for c in _legs)):
+                    t=max(_legs,key=creature_value)
+                    def effect(t=t):
+                        t.indistruttibile_temp=True; p.effects["akranos_impazzir_indistruttibile"]+=1
+            elif card=="Riposo":
+                hurt=[c for c in p.all_creatures() if c.hp<c.maxhp and not c.covered]
+                if hurt and (max(c.maxhp-c.hp for c in hurt)>=2 or secondary):
+                    t=max(hurt,key=lambda c:(c.maxhp-c.hp)+creature_value(c))
+                    def effect(t=t):
+                        p.effects["riposo_cura"]+=t.maxhp-t.hp; t.hp=t.maxhp
             elif card=="Rosario":
                 hurt=[c for c in p.all_creatures() if not c.covered]
                 if hurt:
@@ -3922,6 +3985,7 @@ class Game:
                 if cr.covered or cr.suspended or cr.name=="Rottami": continue
                 if cr.imprigionata: continue  # nel fango: non si sposta/copre
                 if cextra(cr.name).get("non_copribile"): continue  # Testuggine
+                if cextra(ln.terrain or "").get("niente_copertura_non_leggendaria") and not cr.leggendaria: continue  # Grande tempio di Akranos
                 for st in ln.structures:
                     if sum(1 for c in p.all_creatures() if c.covered is st)>=structure_capacity(st): continue
                     if st.name=="Torre di controllo": continue  # non puo' coprire creature
@@ -4185,7 +4249,7 @@ class Game:
                             p.effects["rianimare"]+=1
         # Viaggiare: Studioso generico cambia terreno 1/turno verso lane libera
         for cr in list(p.all_creatures()):
-            if cr.name in ("Studioso generico","Omino fantasma") and not cr.covered and not cr.sick \
+            if cr.name in ("Studioso generico","Omino fantasma","Akranos sovrano dei cieli") and not cr.covered and not cr.sick \
                and cr.viaggiato_turno!=s.turn:
                 dest=[i for i in s.creature_lanes(p,cr.name) if i!=cr.lane
                       and not s.eligible_blockers(opp,p,cr,i)]
@@ -4491,7 +4555,7 @@ class Game:
                 b=s.best_blocker(opp,cr,j)
                 eff_atk,eff_hp=s.effective_stats(cr,b)
                 b_atk,b_hp=s.effective_stats(b,cr)
-                first=cr.name=="Florucertola" or cr.doppio_colpo
+                first=cr.name=="Florucertola" or cr.doppio_colpo or cr.primo_colpo
                 b_dies=(eff_atk>=b_hp or (eff_atk>0 and cextra(cr.name).get("letale"))
                         or (cr.doppio_colpo and 2*eff_atk>=b_hp))
                 a_dies=((b_atk>=eff_hp or (b_atk>0 and cextra(b.name).get("letale")))
@@ -4516,6 +4580,11 @@ class Game:
                     p.effects["legge_imparziale_blocca"]+=1; continue
                 s.pay(p,{"Generico":tax}); p.effects["legge_imparziale_tassa"]+=tax
             p.effects["attacchi_dichiarati"]+=1
+            if cr.name=="Akranos sovrano dei cieli":
+                for _i2,_c2 in attackers:
+                    if _c2 is not cr and "Luce" in identity(_c2.name) and _c2 in p.lanes[_i2].creatures and not _c2.covered:
+                        _c2.temp_atk+=1; _c2.temp_hp+=1; _c2.maxhp+=1; _c2.hp+=1
+                        p.effects["akranos_buff_attaccanti"]+=1
             if cr.name=="Omino pazzo":
                 if s.rng.randint(1,6)%2==1:
                     cands=[c for c in p.all_creatures() if not c.covered]
@@ -4567,7 +4636,7 @@ class Game:
                     b.temp_atk+=2; b.temp_hp+=2; b.maxhp+=2; b.hp+=2; b.vc_timer=1
                     opp.effects["vc_solo_buff"]+=1
                     b_atk,b_hp=b.atk,b.hp
-                first=cr.name=="Florucertola" or cr.doppio_colpo or cr.primo_colpo_dyn
+                first=cr.name=="Florucertola" or cr.doppio_colpo or cr.primo_colpo
                 if first:
                     s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
                     if b not in oln.creatures and cr.doppio_colpo and cr in ln.creatures \
@@ -4579,7 +4648,7 @@ class Game:
                         s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
                         if cr.doppio_colpo and cr in ln.creatures and b in oln.creatures:
                             s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
-                elif b.primo_colpo_dyn:
+                elif b.primo_colpo:
                     # Primo colpo del difensore (Omino amore): colpisce prima
                     s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
                     if cr in ln.creatures:

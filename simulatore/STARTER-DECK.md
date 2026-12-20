@@ -79,13 +79,21 @@ Generiche non-Terreno: 2. Splash: 0.
 Terreni: Foresta degli spiriti animali, Luria, Monti dei miracoli, Rovine
 proibite, Sentiero dei miracoli (generico), Viadotto qualunque (generico).
 Strutture: Fontana della beatitudine (generica), Granaio (generica).
-Creature: Angelus Novus, Cannibale di pietra (generica), 2x Paladino di
-Combrance, Sismocronimetro alato (generica), 2x Soldato di pietra (generica),
-2x Urlatore onesto. Magie: Accumulatore (generica), 3x Architettare,
-Confinamento (generica), Elisir abietto (generica), 2x Ripristino creature,
-3x Rosario, 2x Serenita'.
-Generiche non-Terreno: 9. Splash: 0. Cataclisma divino fuori (tolto
+Creature: Akranos sovrano dei cieli, Angelus Novus, Cannibale di pietra
+(generica), 2x Paladino di Combrance, Sismocronimetro alato (generica),
+2x Soldato di pietra (generica), 2x Urlatore onesto. Magie: Accumulatore
+(generica), Akranos impazzirà, Architettare, Confinamento (generica),
+2x Ripristino creature, Riposo, 2x Rosario, Sangue del martire, 2x Serenita'.
+Generiche non-Terreno: 8. Splash: 0. Cataclisma divino fuori (tolto
 dall'ottimizzazione: Luce era troppo forte; resta nel pool).
+Aggiornamento Akranos 2026-12-20: dentro Akranos sovrano dei cieli, Sangue
+del martire, Riposo, Akranos impazzirà; fuori Architettare x2, Rosario x1,
+Elisir abietto. Validazione fresca 1000 partite/pairing, posti scambiati:
+Botanico 52, Mente 52, Sangue 53, Meccanico 52 su 100; contro Omini 46 su
+100. Laghetto celeste (produce 3 Luce) e Grande tempio di Akranos (produce
+4 Luce) restano fuori dallo starter: con uno dei due Luce saliva a circa
+60-63 su 100, con entrambi a circa 69-76. Guerriero disonesto (Luce/Sangue)
+e Guerriero divergente (Luce/Meccanico) fuori perché splash.
 
 ### Meccanico — terreno iniziale: Yorkweather City
 Terreni: Big EB 7600, Centrale di produzione R-13, Frutteto del tutto
@@ -140,13 +148,16 @@ Controllo forte/debole: controllo-forte vs controllo-debole 87 su 100
 Splash di altro elemento: **zero in entrambi**, ma solo grazie alle generiche
 (Luce 8 generiche non-Terreno + 2 Terreni generici; Meccanico 6 + 3 Terreni
 generici) e a copie ridotte delle creature Luce forti.
-Pool identita' Luce: 4 Terreni (Foresta e Monti duali), 3 creature distinte
-(Paladino, Urlatore, Angelus Novus leggendaria), 5 magie (Rosario, Ripristino
-creature, Serenita', Architettare, Cataclisma divino), **0 strutture,
-0 trappole, 0 reliquie, nessuna creatura Animale/Spirito** (Foresta degli
-spiriti animali resta inerte), nessuna creatura Luce economica da 1-2 mana.
-Mancano per uno starter Luce vero: 1-2 strutture Luce, creature Luce piccole,
-una trappola/reliquia Luce, creature Animale/Spirito, un quinto Terreno Luce.
+Pool identita' Luce dopo Akranos: 6 Terreni (Foresta e Monti duali, Laghetto
+celeste 3 Luce, Grande tempio di Akranos 4 Luce), creature Paladino, Urlatore,
+Angelus Novus, Akranos sovrano dei cieli, Guerriero disonesto (splash Sangue),
+Guerriero divergente (splash Meccanico); magie Rosario, Ripristino creature,
+Serenita', Architettare, Cataclisma divino, Akranos impazzirà, Riposo; reliquia
+Sangue del martire. Restano **0 strutture Luce, 0 trappole Luce, nessuna
+creatura Animale/Spirito** (Foresta degli spiriti animali resta inerte) e
+nessuna creatura Luce pura economica da 1-2 mana. Mancano per uno starter Luce
+vero: 1-2 strutture Luce, creature Luce piccole pure, una trappola Luce,
+creature Animale/Spirito.
 Pool identita' Meccanico: 3 Terreni, 2 strutture (Fonderia, Raffinamento),
 3 creature distinte (G.R. Imperfect, Ingegnere, V.C. 34; le forme Upgrade non
 vanno in mazzo), 2 magie (Olio, Terremoto). A copie massime il puro Meccanico

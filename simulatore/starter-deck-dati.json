@@ -744,19 +744,19 @@
     "Cannibale di pietra",
     "Sismocronimetro alato",
     "Rosario",
-    "Rosario",
     "Serenità",
     "Serenità",
     "Ripristino creature",
     "Ripristino creature",
-    "Architettare",
-    "Architettare",
     "Confinamento",
     "Accumulatore",
     "Rosario",
     "Architettare",
-    "Elisir abietto",
-    "Granaio"
+    "Granaio",
+    "Akranos sovrano dei cieli",
+    "Sangue del martire",
+    "Riposo",
+    "Akranos impazzirà"
    ],
    "lista": [
     {
@@ -800,6 +800,11 @@
      "tipo": "Struttura"
     },
     {
+     "carta": "Akranos sovrano dei cieli",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
      "carta": "Angelus Novus",
      "copie": 1,
      "tipo": "Creatura"
@@ -835,8 +840,13 @@
      "tipo": "Magia reliquia"
     },
     {
+     "carta": "Akranos impazzirà",
+     "copie": 1,
+     "tipo": "Magia rapida"
+    },
+    {
      "carta": "Architettare",
-     "copie": 3,
+     "copie": 1,
      "tipo": "Magia normale"
     },
     {
@@ -845,7 +855,7 @@
      "tipo": "Magia trappola"
     },
     {
-     "carta": "Elisir abietto",
+     "carta": "Riposo",
      "copie": 1,
      "tipo": "Magia normale"
     },
@@ -856,8 +866,13 @@
     },
     {
      "carta": "Rosario",
-     "copie": 3,
+     "copie": 2,
      "tipo": "Magia rapida"
+    },
+    {
+     "carta": "Sangue del martire",
+     "copie": 1,
+     "tipo": "Magia reliquia"
     },
     {
      "carta": "Serenità",
@@ -866,7 +881,7 @@
     }
    ],
    "splash_altro_elemento": 0,
-   "generiche_non_terreno": 9,
+   "generiche_non_terreno": 8,
    "terreni_generici": [
     "Viadotto qualunque",
     "Sentiero dei miracoli"
@@ -889,24 +904,24 @@
     "Cannibale di pietra",
     "Sismocronimetro alato",
     "Rosario",
-    "Rosario",
     "Serenità",
     "Serenità",
     "Ripristino creature",
     "Ripristino creature",
-    "Architettare",
-    "Architettare",
     "Confinamento",
     "Accumulatore",
     "Rosario",
     "Architettare",
-    "Elisir abietto",
     "Granaio",
+    "Akranos sovrano dei cieli",
+    "Sangue del martire",
+    "Riposo",
+    "Akranos impazzirà",
     "Urlatore onesto",
     "Urlatore onesto",
     "Paladino di Combrance",
     "Paladino di Combrance",
-    "Rosario"
+    "Riposo"
    ],
    "estensione_40": [
     "Luria",
@@ -926,30 +941,31 @@
     "Cannibale di pietra",
     "Sismocronimetro alato",
     "Rosario",
-    "Rosario",
     "Serenità",
     "Serenità",
     "Ripristino creature",
     "Ripristino creature",
-    "Architettare",
-    "Architettare",
     "Confinamento",
     "Accumulatore",
     "Rosario",
     "Architettare",
-    "Elisir abietto",
     "Granaio",
+    "Akranos sovrano dei cieli",
+    "Sangue del martire",
+    "Riposo",
+    "Akranos impazzirà",
     "Frutteto del tutto",
+    "Grande tempio di Akranos",
     "Urlatore onesto",
     "Urlatore onesto",
     "Paladino di Combrance",
     "Paladino di Combrance",
-    "Rosario",
-    "Architettare",
-    "Ripristino creature",
-    "Ripristino creature",
-    "Serenità"
-   ]
+    "Riposo",
+    "Riposo",
+    "Riposo",
+    "Rosario"
+   ],
+   "aggiornamento_akranos_20261220": "Starter Luce ricalibrato con Akranos sovrano dei cieli, Sangue del martire, Riposo, Akranos impazzirà; fuori Architettare x2, Rosario x1, Elisir abietto. Validazione fresca 1000/pairing: Botanico 52, Mente 52, Sangue 53, Meccanico 52 su 100; Omini 46 su 100. Laghetto celeste (3 Luce) e Grande tempio di Akranos (4 Luce) fuori dallo starter perché rompevano il pairing; Guerriero disonesto/divergente fuori perché splash Sangue/Meccanico."
   },
   "Meccanico": {
    "terreno_iniziale": "Yorkweather City",
