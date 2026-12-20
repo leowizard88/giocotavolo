@@ -153,6 +153,11 @@ var mp_terrains=["",""]
 var mp_next_choice_remote=false
 var mp_pending_target=false
 var terremoto_prod=[0,0] # Terremoto meccanico: fasi Produzioni residue senza mana dai Terreni, per giocatore
+var hint_label: Label
+var hint_panel: PanelContainer
+var advance_btn: Button
+var cancel_btn: Button
+var help_panel: PanelContainer
 var keyword_panel: PanelContainer
 var keyword_text: RichTextLabel
 
@@ -642,7 +647,7 @@ func label3d(parent,pos,text,size=64,c=Color.WHITE,max_w=3.1):
 func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot") or OS.get_cmdline_user_args().has("--screenshot-grafica")
-	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove") or OS.get_cmdline_user_args().has("--test-sangue") or OS.get_cmdline_user_args().has("--test-carte-1511") or OS.get_cmdline_user_args().has("--test-carte-16")
+	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove") or OS.get_cmdline_user_args().has("--test-sangue") or OS.get_cmdline_user_args().has("--test-carte-1511") or OS.get_cmdline_user_args().has("--test-carte-16") or OS.get_cmdline_user_args().has("--test-audit")
 	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi") or OS.get_cmdline_user_args().has("--screenshot-ui") or OS.get_cmdline_user_args().has("--screenshot-sangue") or OS.get_cmdline_user_args().has("--screenshot-carte-1511") or OS.get_cmdline_user_args().has("--screenshot-carte-16") or OS.get_cmdline_user_args().has("--screenshot-keyword")
 	if test_mode: rng.seed=20261220
 	load_saved_deck()
@@ -693,6 +698,8 @@ func _ready():
 			db.ui.scroll.scroll_vertical=db_scroll
 			await get_tree().process_frame; await get_tree().process_frame
 		await save_shot(shot_path); get_tree().quit(); return
+	if OS.get_cmdline_user_args().has("--screenshot-audit"):
+		await run_audit_screenshot(); return
 	if OS.get_cmdline_user_args().has("--screenshot-screens"):
 		await run_screens_screenshot(); return
 	if not test_mode and not screenshot_mode and not mente_screenshot and boot_mode!="game" and not OS.get_cmdline_user_args().has("--screenshot-terreni"):
@@ -714,7 +721,9 @@ func _ready():
 	if mente_screenshot:
 		await run_mente_screenshot(); return
 	if test_mode:
-		if OS.get_cmdline_user_args().has("--test-carte-16"):
+		if OS.get_cmdline_user_args().has("--test-audit"):
+			await run_audit_test()
+		elif OS.get_cmdline_user_args().has("--test-carte-16"):
 			await run_carte16_test()
 		elif OS.get_cmdline_user_args().has("--test-carte-1511"):
 			await run_carte1511_test()
@@ -3918,6 +3927,112 @@ func avatar_medallion(parent,pos,text,bg):
 	l.add_theme_font_size_override("font_size",26); l.add_theme_color_override("font_color",Color(1,0.96,0.86))
 	p.add_child(l); parent.add_child(p); return p
 
+func toggle_help():
+	if help_panel: help_panel.visible=not help_panel.visible
+func cancel_selection():
+	if not pending_target.is_empty():
+		log_msg("✕ Bersaglio annullato: nessun effetto applicato (costi già pagati non rimborsati)")
+	pending_target={}; selected_hand=-1; selected_attacker=null
+	hide_lane_glows(); refresh_ui()
+func cost_text(card):
+	if card.cost.is_empty(): return "gratis"
+	var parts=[]
+	for k in card.cost.keys(): parts.append("%d %s"%[card.cost[k],k])
+	return ", ".join(parts)
+func playability_reason(card):
+	# "" se giocabile ora dal giocatore, altrimenti motivo breve
+	if game_over: return "partita finita"
+	if card.name in ["Obliterare","Necronegoziare","Manipolazione"]: return "counter: solo in risposta"
+	if turn_owner!=0:
+		return "turno avversario" if card.kind!="Magia rapida" else "rapida: solo in risposta proposta"
+	if not (phase_idx in [5,7]) and card.kind!="Magia rapida":
+		return "fase %s: si gioca in Principale/Secondaria"%PHASES[clamp(phase_idx,0,8)]
+	if card.kind=="Magia rapida" and not (phase_idx in [5,6,7]):
+		return "rapida fuori tempo ora"
+	if not can_pay(0,eff_cost(0,card)):
+		if card.name=="Richiamo della natura" and players[0].vegetali>=4: return ""
+		return "mana insufficiente (costo %s)"%cost_text(card)
+	if card.name=="Bonosmaitropekia" and players[0].vegetali<3: return "servono anche 3 vegetali"
+	if card.name=="Cristallo di Botan" and players[0].hand.size()<3: return "scarta 2 carte: mano troppo piccola"
+	if card.name in ["Igiene mentale","Ansiolitico d'emergenza"] and count_relics(0)<=0: return "serve una tua Magia reliquia"
+	if card.name in ["Emomagia","Pira di Zusan"] and all_creatures(0).is_empty(): return "serve una tua creatura da sacrificare"
+	if card.name=="Rianimare" and players[0].graveyard.filter(func(c): return c.kind=="Creatura" and cost_total(c)<=3).is_empty(): return "nessuna creatura ≤3 nel cimitero"
+	if card.name=="Architettare" and players[0].graveyard.filter(func(c): return c.kind=="Struttura").is_empty(): return "nessuna Struttura nel cimitero"
+	if card.name=="Sfondacatrami" and players[1].objects.is_empty(): return "nessuna reliquia avversaria"
+	if card.name in ["Emorragia","Psicoemorragia","Crescita disumana","Deformazione innaturale","Florealizzazione","Aggrovigliare","Parassita del maiale","Inciampare","Elisir abietto","Ansiolitico d'emergenza"] and all_creatures(0).is_empty() and all_creatures(1).is_empty(): return "nessuna creatura bersaglio"
+	if "Leggendaria" in card.subtype or "leggendaria" in card.text.to_lower():
+		for cr in all_creatures(0):
+			if cr.card.name==card.name: return "Leggendaria già in campo"
+		for o in players[0].objects:
+			if o.card.name==card.name: return "Leggendaria già in campo"
+	# almeno una lane legale?
+	var any_lane=false
+	for lane in 3:
+		if lane_legality(card,lane,0)[0]: any_lane=true
+		if card.kind=="Incantesimo" and lane_legality(card,lane,1)[0]: any_lane=true
+	if not any_lane: return "nessuna lane legale"
+	return ""
+func lane_legality(card,lane,target_side):
+	var st=players[target_side].lanes[lane]
+	match card.kind:
+		"Terreno":
+			if target_side!=0: return [false,"Terreno solo sulle tue lane"]
+			if st and (not st.creatures.is_empty() or not st.structures.is_empty() or st.trap!=null or not st.traps.is_empty()):
+				return [false,"lane occupata: sostituibile solo se vuota"]
+			return [true,"piazza Terreno qui"]
+		"Struttura":
+			if target_side!=0: return [false,"Struttura solo sulle tue lane"]
+			if not st: return [false,"serve un Terreno in questa lane"]
+			if st.structures.size()>=st.card.slots: return [false,"slot Struttura pieni (%d/%d)"%[st.structures.size(),st.card.slots]]
+			return [true,"slot libero %d/%d"%[st.structures.size(),st.card.slots]]
+		"Creatura":
+			if target_side!=0: return [false,"creatura solo sulle tue lane"]
+			if not st: return [false,"serve un Terreno in questa lane"]
+			var probe={"card":card,"side":0,"lane":lane}
+			if not can_stand(probe,st.card):
+				if st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"]: return [false,"Terreno Marino: solo creature Marine"]
+				return [false,"identità di mana non compresa in %s"%st.card.name]
+			return [true,"evoca qui"]
+		"Magia trappola":
+			if target_side!=0: return [false,"trappola solo su un tuo Terreno"]
+			if not st: return [false,"serve un Terreno in questa lane"]
+			if is_aperta_terrain(st.card): return [false,"%s è Aperto: niente trappole"%st.card.name]
+			if st.trap!=null: return [false,"già 1 trappola su questo Terreno"]
+			return [true,"piazza coperta qui"]
+		"Incantesimo":
+			if not st: return [false,"serve un Terreno bersaglio"]
+			if st.card.name=="Festa delle baccanti": return [false,"Festa delle baccanti: non bersagliabile da Incantesimi"]
+			return [true,"incanta %s"%st.card.name]
+		_:
+			if target_side!=0: return [false,"giocala su una tua lane"]
+			return [true,"gioca qui"]
+func hint_text_now():
+	if game_over: return "Partita finita. Rigioca o torna al menu."
+	if not pending_target.is_empty():
+		return "🎯 BERSAGLIO RICHIESTO: %s — clicca un bersaglio evidenziato sul campo, oppure ANNULLA SELEZIONE."%pending_target.get("title","scegli il bersaglio")
+	if selected_hand>=0 and selected_hand<players[0].hand.size():
+		var c=players[0].hand[selected_hand]
+		var reason=playability_reason(c)
+		if reason!="": return "✋ %s selezionata ma NON giocabile ora: %s. Clicca un'altra carta o ANNULLA."%[c.name,reason]
+		return "✋ %s (costo %s): clicca una lane VERDE evidenziata per giocarla, o trascinala lì. Rosso = illegale (motivo sulla lane)."%[c.name,cost_text(c)]
+	if selected_attacker:
+		return "⚔ %s pronta ad attaccare (%d attacco): clicca la lane avversaria evidenziata o una Struttura lì. ANNULLA per cambiare attaccante."%[selected_attacker.card.name,eff_atk(selected_attacker)]
+	if turn_owner!=0:
+		return "⏳ Turno dell'avversario: guarda il Registro, puoi cliccare le carte per leggerle. Le risposte (rapide/counter) ti verranno proposte."
+	match phase_idx:
+		5,7:
+			var playable=0
+			for c in players[0].hand:
+				if playability_reason(c)=="": playable+=1
+			return "🎴 Fase %s: %d carte giocabili in mano (bordo verde). Clicca una carta → lane verde. Trascina una creatura su una Struttura per coprirla (1 mana + spostamento, %s). Clicca le tue cose per le azioni attivate. AVANTI quando hai finito."%[PHASES[phase_idx],playable,"disponibile" if moves_left>0 else "già usato"]
+		6:
+			var ready=0
+			for cr in all_creatures(0):
+				if not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and eff_atk(cr)>0 and not cr.get("pacified",false): ready+=1
+			if globo_active(): return "⚔ Combattimento: Globo della piramide in campo, nessuno può attaccare. AVANTI FASE."
+			return "⚔ Combattimento: %d creature pronte. Clicca una tua creatura, poi la lane avversaria davanti a lei (o una Struttura). Chi non è difeso fa danni diretti. AVANTI quando hai finito."%ready
+		_:
+			return "⏳ Fase %s: effetti automatici in corso, premi AVANTI FASE per proseguire (Principale e Combattimento sono le fasi in cui agisci tu)."%PHASES[clamp(phase_idx,0,8)]
 func build_ui():
 	ui=CanvasLayer.new(); add_child(ui)
 	var vig=ColorRect.new(); vig.set_anchors_preset(Control.PRESET_FULL_RECT); vig.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -3955,7 +4070,7 @@ func build_ui():
 	btn.add_theme_stylebox_override("normal",hud_style(Color(0.13,0.4,0.2,0.95)))
 	btn.add_theme_stylebox_override("hover",hud_style(Color(0.18,0.52,0.26,0.97),Color(1,0.85,0.45)))
 	btn.add_theme_stylebox_override("pressed",hud_style(Color(0.1,0.32,0.16,0.97)))
-	btn.pressed.connect(advance_phase); ui.add_child(btn)
+	btn.pressed.connect(advance_phase); ui.add_child(btn); advance_btn=btn
 	var kbtn=Button.new(); kbtn.text="CONOSCENZA: GUARDA"; kbtn.position=Vector2(1608,872); kbtn.size=Vector2(288,72)
 	kbtn.add_theme_font_size_override("font_size",25)
 	kbtn.add_theme_color_override("font_color",Color(1,0.94,0.8))
@@ -4005,6 +4120,35 @@ func build_ui():
 	stat_badge.add_theme_font_size_override("font_size",25); stat_badge.add_theme_color_override("font_color",Color(1,0.95,0.78))
 	stat_badge.mouse_filter=Control.MOUSE_FILTER_IGNORE; badge_panel.add_child(stat_badge)
 	
+	# Barra azioni: cosa puoi fare ORA, sempre visibile in partita
+	hint_panel=PanelContainer.new(); hint_panel.position=Vector2(460,158); hint_panel.size=Vector2(1000,86)
+	hint_panel.add_theme_stylebox_override("panel",hud_style(Color(0.12,0.16,0.1,0.92),Color(0.65,0.95,0.55)))
+	hint_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE; ui.add_child(hint_panel)
+	hint_label=Label.new(); hint_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	hint_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; hint_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	hint_label.add_theme_font_size_override("font_size",24); hint_label.add_theme_color_override("font_color",Color(0.95,0.98,0.88))
+	hint_label.mouse_filter=Control.MOUSE_FILTER_IGNORE; hint_panel.add_child(hint_label)
+	cancel_btn=Button.new(); cancel_btn.text="✕ ANNULLA SELEZIONE"; cancel_btn.position=Vector2(1476,158); cancel_btn.size=Vector2(300,64)
+	cancel_btn.add_theme_font_size_override("font_size",24)
+	cancel_btn.add_theme_stylebox_override("normal",hud_style(Color(0.45,0.16,0.12,0.95)))
+	cancel_btn.add_theme_stylebox_override("hover",hud_style(Color(0.6,0.2,0.15,0.97),Color(1,0.85,0.45)))
+	cancel_btn.add_theme_color_override("font_color",Color(1,0.95,0.88))
+	cancel_btn.pressed.connect(cancel_selection); cancel_btn.visible=false; ui.add_child(cancel_btn)
+	var help_btn=Button.new(); help_btn.text="? COME SI GIOCA"; help_btn.position=Vector2(1380,18); help_btn.size=Vector2(264,58)
+	help_btn.add_theme_font_size_override("font_size",24)
+	help_btn.add_theme_stylebox_override("normal",parchment_style(Color(0.94,0.86,0.68,0.96)))
+	help_btn.add_theme_color_override("font_color",Color(0.36,0.24,0.13))
+	help_btn.pressed.connect(toggle_help); ui.add_child(help_btn)
+	help_panel=PanelContainer.new(); help_panel.position=Vector2(360,120); help_panel.size=Vector2(1200,840)
+	help_panel.add_theme_stylebox_override("panel",parchment_style(Color(0.97,0.92,0.8,0.98)))
+	help_panel.visible=false; ui.add_child(help_panel)
+	var help_scroll=ScrollContainer.new(); help_panel.add_child(help_scroll)
+	var help_text=RichTextLabel.new(); help_text.bbcode_enabled=true; help_text.fit_content=true
+	help_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	help_text.add_theme_font_size_override("normal_font_size",26)
+	help_text.add_theme_color_override("default_color",Color(0.25,0.17,0.09))
+	help_text.text="[b]COME SI GIOCA — Paesaggio[/b]\n\n[b]Obiettivo:[/b] porta l'avversario a 0 vita (parti da 22) attaccando le sue 3 lane, oppure fallo pescare a mazzo vuoto.\n\n[b]Le fasi del tuo turno[/b] (bottone AVANTI in basso a destra): Pesca → Effetti → Mantenimenti speciali → Produzioni (i Terreni danno mana) → Mantenimenti normali → [b]Principale[/b] (giochi carte, sposti/copri 1 creatura) → [b]Combattimento[/b] (dichiari attaccanti, l'avversario sceglie i difensori) → Secondaria (come Principale) → Finale (mana brucia, limite mano 6).\n\n[b]Giocare una carta:[/b] le carte in mano con bordo verde e scritta GIOCABILE si possono giocare ora; quelle rosse dicono perché no (mana, fase, bersaglio). Clicca la carta, poi clicca una lane evidenziata in verde (rosso = illegale, con il motivo), oppure trascinala sulla lane. Il costo si paga subito: pallini in basso a sinistra = il tuo mana.\n\n[b]Identità di mana:[/b] una creatura può stare solo su un Terreno che produce uno dei suoi elementi (costo generico = ovunque). Le Strutture occupano gli slot del Terreno (2 colpi, 3 se Difensive).\n\n[b]Coprire:[/b] trascina una tua creatura su una tua Struttura: costa 1 mana generico e lo spostamento del turno. Coperta non attacca, non difende, non è bersagliabile. Cliccala per farla uscire (stesso costo).\n\n[b]Attaccare:[/b] in Combattimento clicca una tua creatura pronta (non appena evocata, non coperta), poi clicca la lane avversaria davanti a lei o una Struttura lì. Se nessuno difende, danni diretti alla vita.\n\n[b]Bersagli e scelte:[/b] quando un effetto chiede un bersaglio, la barra in alto lo dice e i bersagli validi lampeggiano: clicca uno di loro, oppure ANNULLA SELEZIONE. Le finestre di scelta mostrano costo e conseguenze; le opzioni non disponibili sono disattivate con il motivo.\n\n[b]Magie rapide e counter[/b] si giocano in risposta quando il gioco te lo propone. Le trappole si piazzano coperte su un tuo Terreno (max 1) pagando subito.\n\nLa barra verde in alto dice sempre cosa puoi fare adesso. Il Registro (alto a destra) racconta ogni effetto."
+	help_scroll.add_child(help_text)
 	build_logbox()
 	show_card(find_card("Citta del risentimento"))
 
@@ -4152,6 +4296,14 @@ func refresh_ui():
 	player_label.text="Tu   ♥ %d"%players[0].life
 	turn_label.text="TURNO DI: %s (turno %d)"%["TE" if turn_owner==0 else ("AVVERSARIO" if mp_mode else "IA"),turn_num]
 	phase_label.text="Fase: "+PHASES[clamp(phase_idx,0,PHASES.size()-1)]
+	if hint_label: hint_label.text=hint_text_now()
+	if cancel_btn: cancel_btn.visible=not pending_target.is_empty() or selected_hand>=0 or selected_attacker!=null
+	if advance_btn:
+		if game_over: advance_btn.text="PARTITA FINITA"; advance_btn.disabled=true
+		elif turn_owner!=0 and not mp_mode: advance_btn.text="⏳ TURNO AVVERSARIO"; advance_btn.disabled=true
+		elif phase_idx>=8: advance_btn.text="FINE TURNO ▶"; advance_btn.disabled=false
+		else: advance_btn.text="AVANTI: %s ▶"%PHASES[phase_idx+1]; advance_btn.disabled=false
+		advance_btn.add_theme_font_size_override("font_size",26)
 	mana_label.text="Vegetali %d/%d \u00b7 Ingranaggi %d/%d\nConoscenza %d \u00b7 Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,capacity(0,"ingranaggi"),players[0].conoscenza,moves_left]
 	refresh_mana_pips()
 	refresh_relics()
@@ -4194,6 +4346,21 @@ func refresh_ui():
 		tr.size=Vector2(202,283); tr.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		tr.mouse_filter=Control.MOUSE_FILTER_IGNORE; wrap.add_child(tr)
 		card_shine(wrap,Rect2(Vector2.ZERO,Vector2(202,283)))
+		var reason=playability_reason(c)
+		var badge=Panel.new(); badge.position=Vector2(2,214); badge.size=Vector2(198,49)
+		var bsb=StyleBoxFlat.new()
+		bsb.bg_color=Color(0.1,0.42,0.16,0.94) if reason=="" else Color(0.42,0.13,0.1,0.92)
+		bsb.border_color=Color(0.65,0.95,0.55) if reason=="" else Color(0.95,0.55,0.45)
+		bsb.set_border_width_all(2); bsb.set_corner_radius_all(10)
+		badge.add_theme_stylebox_override("panel",bsb); badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		wrap.add_child(badge)
+		var bl=Label.new(); bl.position=Vector2(6,216); bl.size=Vector2(190,46)
+		bl.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; bl.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		bl.text=("✔ GIOCABILE · costo %s"%cost_text(c)) if reason=="" else ("✕ %s"%reason)
+		bl.add_theme_font_size_override("font_size",17); bl.add_theme_color_override("font_color",Color.WHITE)
+		bl.mouse_filter=Control.MOUSE_FILTER_IGNORE; wrap.add_child(bl)
+		if reason!="": tr.modulate=Color(0.72,0.72,0.72,1)
+		wrap.tooltip_text="%s — costo %s%s"%[c.name,cost_text(c),"" if reason=="" else " — non giocabile ora: "+reason]
 		# niente nomi sotto le carte in mano: il nome e sulla faccia/anteprima
 		var idx=i; var base_pos=wrap.position
 		wrap.mouse_entered.connect(func():
@@ -4213,7 +4380,9 @@ func refresh_ui():
 			if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_LEFT and ev.pressed:
 				play_sfx("click",-4.0)
 				selected_hand=idx; drag_hand_idx=idx; show_card(players[0].hand[idx])
-				log_msg("✋ %s selezionata: trascinala su una tua lane evidenziata, o clicca la lane"%c.name)
+				var sel_reason=playability_reason(c)
+				if sel_reason!="": log_msg("✋ %s selezionata ma non giocabile ora: %s"%[c.name,sel_reason])
+				else: log_msg("✋ %s selezionata (costo %s): clicca una lane VERDE evidenziata o trascinala lì"%[c.name,cost_text(c)])
 				if c.name=="Fauno performativo" and phase_idx in [5,7] and not screenshot_mode:
 					var fc=c
 					show_choice("Fauno performativo: lo giochi oppure usi Ciclo 1?",[
@@ -4232,9 +4401,13 @@ func refresh_ui():
 				if drag_ghost: drag_ghost.queue_free(); drag_ghost=null
 				hide_lane_glows(); drag_hand_idx=-1
 				if was_drag:
-					var la=lane_at(get_viewport().get_mouse_position()); var lane=la/10; var side=la%10
-					if side==0: play_selected_on_lane(lane)
-					else: log_msg("⚠ Rilasciata fuori dalle tue lane: %s resta in mano"%c.name)
+					var la=lane_at(get_viewport().get_mouse_position())
+					if la<0: log_msg("⚠ Rilasciata lontano dalle lane: %s resta in mano (trascinala su una lane verde)"%c.name)
+					else:
+						var lane=la/10; var side=la%10
+						var legal=lane_legality(c,lane,side)
+						if legal[0]: play_selected_on_lane(lane,side)
+						else: log_msg("⚠ Mossa illegale: %s in lane %d — %s. Resta in mano."%[c.name,lane+1,legal[1]])
 				refresh_ui())
 		hand_layer.add_child(wrap)
 	check_game_over()
@@ -5486,9 +5659,15 @@ func finale_effects(side):
 				if cr.hp>eff_max_hp(cr): cr.hp=eff_max_hp(cr)
 				update_stat(cr)
 				log_msg("🌿 Bonus fino a fine turno scaduto su %s"%cr.card.name)
+	for s2 in 2:
+		for cr in all_creatures(s2):
+			if cr.temp_atk!=0 or cr.temp_hp!=0:
+				cr.temp_atk=0; cr.temp_hp=0
+				if cr.hp>eff_max_hp(cr): cr.hp=eff_max_hp(cr)
+				update_stat(cr)
+			if cr.double_strike and cr.card.name!="G.R. Perfect Machine":
+				cr.double_strike=false; log_msg("🔧 Doppio colpo temporaneo scaduto su %s"%cr.card.name)
 	for cr in all_creatures(side):
-		cr.temp_atk=0; cr.temp_hp=0
-		if cr.hp>eff_max_hp(cr): cr.hp=eff_max_hp(cr); update_stat(cr)
 		if cr.card.name!="G.R. Perfect Machine" and cr.card.name!="Olio per guarnizioni":
 			pass
 	snapshot_lanes(side)
@@ -6123,6 +6302,7 @@ func lane_at(screen_pos):
 			var sp=cam.unproject_position(lane_pos(side,lane))
 			var d=sp.distance_to(screen_pos)
 			if d<best_d: best_d=d; best=lane*10+side
+	if best_d>470.0: return -1 # click lontano da ogni lane: nessuna lane scelta a caso
 	return best
 
 func _unhandled_input(event):
@@ -6156,7 +6336,17 @@ func _unhandled_input(event):
 					var hst2=players[0].lanes[drag_creature.lane]
 					mp.client_intent({"type":"cover","from_lane":drag_creature.lane,"idx":hst2.creatures.find(drag_creature),"lane":p.lane,"struct_idx":players[0].lanes[p.lane].structures.find(p.ref)})
 					drag_creature=null; dragging=false; return
-				if p and p.kind=="Struttura" and p.side==0 and moves_left>0 and drag_creature.card.name!="Rottami" and not (p.ref.card.name=="Casa fungo" and not drag_creature.card.subtype.contains("Bestia")) and (p.ref.covered.size()<2 or drag_creature.covered_by==p.ref):
+				var cover_ok=p and p.kind=="Struttura" and p.side==0 and can_cover(drag_creature,p.ref)
+				if cover_ok and (turn_owner!=0 or not (phase_idx in [5,7])):
+					log_msg("⚠ Coprire una creatura: solo nel tuo turno, in fase Principale o Secondaria (ora %s)"%PHASES[clamp(phase_idx,0,8)]); cover_ok=false
+				if cover_ok and moves_left<=0:
+					log_msg("⚠ Spostamento del turno già usato: non puoi coprire %s ora"%drag_creature.card.name); cover_ok=false
+				if cover_ok and drag_creature.suspended>0:
+					log_msg("⚠ %s è sospesa: non può entrare in una Struttura"%drag_creature.card.name); cover_ok=false
+				if cover_ok and not can_pay(0,{"Generico":1}):
+					log_msg("⚠ Entrare in una Struttura costa 1 mana generico e 1 spostamento: mana insufficiente"); cover_ok=false
+				if cover_ok:
+					pay(0,{"Generico":1})
 					if drag_creature.covered_by: drag_creature.covered_by.covered.erase(drag_creature)
 					drag_creature.covered_by=p.ref; p.ref.covered.append(drag_creature); drag_creature.lane=p.lane; drag_creature.covered_turns=0
 					if p.ref.card.name in ["Triste castello di Caroto","Camera di prismi"]:
@@ -6167,7 +6357,7 @@ func _unhandled_input(event):
 					ctw.tween_property(drag_creature.node,"scale",Vector3(1.05,1.05,1.05),0.3)
 					ctw.tween_property(drag_creature.node,"rotation",Vector3.ZERO,0.3)
 					moves_left-=1; play_sfx("cover")
-					log_msg("🏠 "+drag_creature.card.name+" coperta in "+p.ref.card.name+" (spostamento usato)")
+					log_msg("🏠 "+drag_creature.card.name+" coperta in "+p.ref.card.name+" (pagati 1 mana generico e lo spostamento del turno)")
 				else:
 					var st=players[0].lanes[drag_creature.lane]
 					var idx=st.creatures.find(drag_creature)
@@ -6222,15 +6412,19 @@ func handle_click(pos):
 		if not p: log_msg("⏳ Turno IA: aspetta, puoi comunque cliccare le cose per vedere le carte")
 		return
 	if selected_hand>=0:
-		var la=lane_at(pos); var lane=la/10; var side=la%10
+		var la=lane_at(pos)
 		var sel_card=players[0].hand[selected_hand] if selected_hand<players[0].hand.size() else null
-		if side==0: play_selected_on_lane(lane,0); return
-		elif sel_card and sel_card.kind=="Incantesimo": play_selected_on_lane(lane,1); return
-		else: log_msg("⚠ Devi scegliere una tua lane per giocare la carta (gli Incantesimi possono andare anche su un Terreno avversario)")
+		if la<0 or sel_card==null:
+			log_msg("✋ Carta resta selezionata: clicca una lane evidenziata in verde per giocarla, o ANNULLA SELEZIONE"); return
+		var lane=la/10; var side=la%10
+		var legal=lane_legality(sel_card,lane,side)
+		if not legal[0]:
+			log_msg("⚠ Mossa illegale: %s in lane %d di %s — %s. Carta resta in mano."%[sel_card.name,lane+1,who(side),legal[1]]); return
+		hide_lane_glows(); play_selected_on_lane(lane,side); return
 	if p:
 		show_card(p.ref.card,p.ref)
 		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
-		if p.side==0 and (phase_idx in [5,6,7] or p.ref.card.name=="Piccolo uomo verdura"):
+		if p.side==0 and (phase_idx in [5,7] or p.ref.card.name=="Piccolo uomo verdura" or (phase_idx==6 and p.kind!="Creatura")):
 			activation_menu(p)
 			if p.kind=="Terreno" and players[0].vegetali>=4:
 				for gc in players[0].graveyard:
@@ -6248,14 +6442,20 @@ func handle_click(pos):
 		if p.kind=="Creatura" and p.side==0 and phase_idx==6:
 			selected_attacker=p.ref
 			fx(node_pos_of(p.ref)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
-			log_msg("⚔ Attaccante dichiarato: %s. Clicca una lane avversaria o una struttura"%p.ref.card.name)
+			log_msg("⚔ Attaccante dichiarato: %s. Clicca una lane avversaria evidenziata o una struttura lì"%p.ref.card.name)
+			show_lane_glows(); refresh_ui()
 			return
 		if p.kind=="Struttura" and p.side==1 and selected_attacker and phase_idx==6:
 			if globo_active(): log_msg("🔮 Globo della piramide: nessuno puo attaccare"); return
 			if has_sorpassare(selected_attacker): log_msg("🦔 %s ha Sorpassare: attacca direttamente il giocatore, non le Strutture"%selected_attacker.card.name); return
 			if not arciere_can_attack(selected_attacker,p.lane): log_msg("🏹 %s non puo' colpire strutture in lane %d (regola Arciere di mais)"%[selected_attacker.card.name,p.lane+1]); return
-			if selected_attacker.sick or selected_attacker.attacked:
-				log_msg("⚠ %s non puo' attaccare ora"%selected_attacker.card.name); return
+			if selected_attacker.sick or selected_attacker.attacked or selected_attacker.covered_by or selected_attacker.suspended>0 or selected_attacker.get("pacified",false) or selected_attacker.get("depressed",false) or selected_attacker.get("fango",false) or selected_attacker.get("imprigionato",false) or eff_atk(selected_attacker)<=0:
+				log_msg("⚠ %s non può attaccare ora (malessere/coperta/sospesa/Pacifizzata/Depressa/Imprigionata/attacco 0 o ha già attaccato)"%selected_attacker.card.name); return
+			if selected_attacker.card.name!="Florucertola":
+				var fl_block=false
+				for o in all_creatures(0):
+					if o.card.name=="Florucertola" and not o.sick and not o.covered_by and not o.attacked and o.suspended<=0 and eff_atk(o)>0: fl_block=true
+				if fl_block: log_msg("🦎 Florucertola deve attaccare prima delle altre tue creature"); return
 			if paura_blocks(0): log_msg("😱 Paura: puoi attaccare con una sola creatura in questo turno"); return
 			if not pay_attack_tax(0): refresh_ui(); return
 			selected_attacker.attacked=true; register_attack(0)
@@ -6265,9 +6465,14 @@ func handle_click(pos):
 			gain_exp(selected_attacker,25 if selected_attacker.card.name=="G.R. Evolving Machine 0.1" else 20)
 			selected_attacker=null; return
 	if selected_attacker and phase_idx==6:
-		var la=lane_at(pos); var lane=la/10; var side=la%10
+		var la=lane_at(pos)
+		if la<0:
+			log_msg("⚔ %s resta dichiarata: clicca la lane avversaria evidenziata o ANNULLA SELEZIONE"%selected_attacker.card.name); return
+		var lane=la/10; var side=la%10
 		if side==1:
-			attack_lane(selected_attacker,lane); selected_attacker=null
+			attack_lane(selected_attacker,lane); selected_attacker=null; hide_lane_glows(); refresh_ui()
+		else:
+			log_msg("⚠ %s deve attaccare una lane avversaria, non una tua"%selected_attacker.card.name)
 
 func creature_slot_pos(side,idx):
 	var col=idx%4; var row=idx/4
@@ -6276,15 +6481,25 @@ func creature_slot_pos(side,idx):
 func who(side): return "Tu" if side==0 else ("Avversario" if mp_mode else "IA")
 func lane_of(cr): return players[cr.side].lanes[cr.lane]
 
+func foresta_chosen(cr):
+	# Foresta: per ogni Spirito coperto UNA creatura Animale scelta ha +1/+1.
+	# Scelta automatica dichiarata: l'Animale scoperto con attacco base piu' alto.
+	var l=lane_of(cr)
+	if not l: return false
+	var best=null
+	for o in l.creatures:
+		if o.card.subtype.contains("Animale") and not o.covered_by and o.hp>0:
+			if best==null or o.atk+o.counters>best.atk+best.counters: best=o
+	return best==cr
 func eff_atk(cr):
-	if cr.card.name=="Florastasia Papvonka": return players[cr.side].vegetali+cr.counters+cr.temp_atk
+	if cr.card.name=="Florastasia Papvonka": return max(0,players[cr.side].vegetali+cr.counters+cr.temp_atk+cr.get("buff_atk",0)-cr.get("prion",0))
 	var a=cr.atk+cr.counters+cr.temp_atk+cr.get("buff_atk",0)
 	var l=lane_of(cr)
 	if l:
 		if l.card.name=="Big EB 7600": a+=1
 		if l.card.name=="Yorkweather City" and l.structures.size()>=l.card.slots and l.card.slots>0: a+=1
 		if l.card.name=="Giardini superiori" and cr.covered_by and cr.card.subtype.contains("Guerriero"): a+=3
-		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale"):
+		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale") and foresta_chosen(cr): 
 			for o in l.creatures: if o.covered_by and o.card.subtype.contains("Spirito"): a+=1
 	if cr.vc_buff_until>=turn_num*2+turn_owner: a+=2
 	a+=mecenate_bonus(cr)
@@ -6296,14 +6511,14 @@ func eff_atk(cr):
 	return max(0,a)
 
 func eff_max_hp(cr):
-	if cr.card.name=="Florastasia Papvonka": return max(1,players[cr.side].vegetali+cr.counters)
+	if cr.card.name=="Florastasia Papvonka": return max(1,players[cr.side].vegetali+cr.counters+cr.temp_hp+cr.get("buff_hp",0))
 	var h=cr.max_hp+cr.counters+cr.temp_hp+cr.get("buff_hp",0)
 	var l=lane_of(cr)
 	if l:
 		if l.card.name=="Big EB 7600": h+=1
 		if l.card.name=="Yorkweather City" and l.structures.size()>=l.card.slots and l.card.slots>0: h+=1
 		if l.card.name=="Praterie" and l.structures.size()>=l.card.slots: h+=1
-		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale"):
+		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale") and foresta_chosen(cr):
 			for o in l.creatures: if o.covered_by and o.card.subtype.contains("Spirito"): h+=1
 	if cr.vc_buff_until>=turn_num*2+turn_owner: h+=2
 	if l:
@@ -6850,9 +7065,23 @@ func all_creatures(side):
 	return out
 
 func start_target(action_id,source_ref,title):
-	pending_target={"action":action_id,"source":source_ref}
-	log_msg("🎯 "+title+" — clicca il bersaglio sul campo")
+	pending_target={"action":action_id,"source":source_ref,"title":title}
+	log_msg("🎯 "+title+" — clicca un bersaglio evidenziato, o ANNULLA SELEZIONE in alto a destra")
 	fx(Vector3(0,3.2,0),Color(1,0.9,0.5),"counter","BERSAGLIO")
+	var n_valid=0
+	for pk in pickables:
+		var ok=false
+		if action_id=="sfondacatrami": ok=pk.kind=="Reliquia"
+		elif action_id=="treno_swap": ok=pk.kind=="Struttura" and pk.side==0 and pk.ref!=source_ref
+		elif action_id=="olio": ok=(pk.kind=="Struttura" and pk.ref.card.defensive) or (pk.kind=="Creatura" and pk.ref.card.subtype.contains("Robot"))
+		elif action_id=="vegefabbrica": ok=pk.kind=="Creatura" and pk.side==1 and not pk.ref.covered_by and not is_incorruptible(pk.ref)
+		elif action_id=="bomba": ok=pk.kind=="Creatura" and pk.side==0
+		elif pk.kind=="Creatura":
+			ok=not pk.ref.covered_by and not (pk.side==1 and is_incorruptible(pk.ref))
+		if ok:
+			n_valid+=1; highlight_ref(pk.ref)
+	if n_valid==0: log_msg("⚠ Nessun bersaglio valido in campo per questa azione: premi ANNULLA SELEZIONE")
+	refresh_ui()
 
 func resolve_target(p):
 	if pending_target.is_empty(): return false
@@ -7338,6 +7567,15 @@ func exit_structure(cr):
 			log_msg("⚠ %s depressa: per uscire paga il costo di evocazione"%cr.card.name); return
 		pay(cr.side,cr.card.cost)
 		log_msg("🏰 %s paga il costo ed esce dal Triste castello"%cr.card.name)
+	if cr.side==0 and turn_owner==0 and phase_idx in [5,7]:
+		if moves_left<=0:
+			log_msg("⚠ Spostamento del turno già usato: %s non può uscire ora"%cr.card.name); return
+		if not cr.depressed:
+			if not can_pay(cr.side,{"Generico":1}):
+				log_msg("⚠ Uscire da una Struttura costa 1 mana generico e 1 spostamento: mana insufficiente"); return
+			pay(cr.side,{"Generico":1})
+		moves_left-=1
+		log_msg("🚪 Uscita da %s: usato lo spostamento del turno"%s.card.name)
 	var patto_done = s.card.name=="Villa Morte" and cr.covered_turns>=3
 	s.covered.erase(cr); cr.covered_by=null; cr.covered_turns=0; cr.depressed=false
 	if patto_done:
@@ -7408,8 +7646,8 @@ func swap_atk_def(cr):
 func resolve_magic_full(side,card,lane,target_side=-1):
 	var enemy=1-side
 	if target_side<0: target_side=side
-	var resolve_fn
-	resolve_fn=func():
+	var resolve_holder=[null]
+	var resolve_fn=func():
 		fx(lane_pos(side,lane)+Vector3(0,1.8,0),EL_COLORS[identity(card)[0]],"transform",card.name)
 		play_sfx("magic",-5.0)
 		match card.name:
@@ -7938,7 +8176,8 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 				players[side].graveyard.append(card)
 				log_msg("🪦 %s va al cimitero di %s dopo la risoluzione"%[card.name,who(side)])
 		# Monti dei miracoli: riuso magie/oggetti
-		monti_check(side,card,resolve_fn)
+		monti_check(side,card,resolve_holder[0])
+	resolve_holder[0]=resolve_fn
 	var after_counters=func(): levitazione_check(side,card,lane,resolve_fn)
 	if taglio_check(side,card,func():
 		if necro_check(side,card,after_counters): pass
@@ -10982,7 +11221,7 @@ func db_preset(element):
 	var counts={}; var pool=card_pool()
 	var mine=[]; var filler=[]
 	for c in pool:
-		if c.name in ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante"]: continue
+		if c.name in ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante","G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2","G.R. Perfect Machine","Ingegnere Mk II","Bollicine d'erba","Fiore di pietra","Poltiglia di carne"]: continue
 		if identity(c).has(element): mine.append(c)
 		elif identity(c)==["Generico"]: filler.append(c)
 	mine.sort_custom(func(a,b): return db_cost(a)<db_cost(b) if db_cost(a)!=db_cost(b) else a.name<b.name)
@@ -10999,7 +11238,8 @@ func db_preset(element):
 	for c in mine+filler:
 		if total>=30: break
 		if c.kind in ["Terreno","Struttura"]: continue
-		var add=mini(4-counts.get(c.name,0),30-total)
+		var cap=1 if ("Leggendaria" in c.subtype or "leggendaria" in c.text.to_lower()) else 4
+		var add=mini(cap-counts.get(c.name,0),30-total)
 		if add>0: counts[c.name]=counts.get(c.name,0)+add; total+=add
 	return counts
 
@@ -11575,13 +11815,29 @@ func load_saved_deck():
 
 func show_lane_glows():
 	hide_lane_glows()
-	for lane in 3:
-		var g=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(10.4,8.4); g.mesh=pm
-		g.position=lane_pos(0,lane)+Vector3(0,-0.55,0)
-		var m=StandardMaterial3D.new(); m.albedo_color=Color(1,0.85,0.35,0.34)
-		m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.no_depth_test=true; g.material_override=m; add_child(g); lane_glows.append(g)
-		label3d(g,Vector3(0,0.4,3.4),"LANE %d"%[lane+1],64,Color(1,0.9,0.5))
+	var card=players[0].hand[selected_hand] if selected_hand>=0 and selected_hand<players[0].hand.size() else null
+	for side in 2:
+		for lane in 3:
+			var legal=[true,""]
+			if selected_attacker:
+				if side==0: continue
+				legal=[arciere_can_attack(selected_attacker,lane),"lane non raggiungibile da %s"%selected_attacker.card.name]
+				var tst=players[1].lanes[lane]
+				if tst and tst.card.name=="Giardini superiori" and not has_transcendence(selected_attacker):
+					legal=[false,"Giardini superiori: solo Trascendenza"]
+			elif card:
+				if side==1 and card.kind!="Incantesimo": continue
+				legal=lane_legality(card,lane,side)
+			elif side==1:
+				continue
+			var g=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(10.4,8.4); g.mesh=pm
+			g.position=lane_pos(side,lane)+Vector3(0,-0.55,0)
+			var m=StandardMaterial3D.new()
+			m.albedo_color=Color(0.35,0.95,0.4,0.36) if legal[0] else Color(0.95,0.3,0.25,0.30)
+			m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+			m.no_depth_test=true; g.material_override=m; add_child(g); lane_glows.append(g)
+			var txt=("✔ LANE %d"%[lane+1]) if legal[0] else ("✕ LANE %d: %s"%[lane+1,legal[1]])
+			label3d(g,Vector3(0,0.4,3.4 if side==0 else -3.4),txt,54,Color(0.75,1,0.7) if legal[0] else Color(1,0.72,0.65),9.5)
 
 func hide_lane_glows():
 	for g in lane_glows:
@@ -11691,6 +11947,153 @@ func run_playable_test():
 	if test_failures.is_empty(): print("PLAYABLE_TEST ALL PASS")
 	else: print("PLAYABLE_TEST FAILURES: ",test_failures)
 	get_tree().quit(0 if test_failures.is_empty() else 1)
+
+func run_audit_test():
+	test_failures=[]
+	await get_tree().process_frame; await get_tree().process_frame
+	players[1].hand=[]; players[0].hand=[]
+	phase_idx=5; turn_owner=0; game_over=false
+	place_terrain(0,0,find_card("Praterie"),true)
+	place_terrain(0,1,find_card("Campo agricolo"),true)
+	place_terrain(1,0,find_card("Praterie"),true)
+	# 1 Incantesimo giocabile (kind Incantesimo, non "Magia incantesimo")
+	players[0].mana={"Luce":3,"Generico":3,"Mente":3,"Botanico":3}
+	players[0].hand=[find_card("Serenità")]
+	selected_hand=0; play_selected_on_lane(0,0)
+	assert_true(players[0].lanes[0].enchantments.size()==1,"audit: Serenità (Incantesimo) si attacca al Terreno")
+	assert_true(players[0].hand.is_empty(),"audit: Incantesimo lascia la mano")
+	# 2 Magia normale va al cimitero dopo risoluzione
+	players[0].hand=[find_card("Periodo")]; selected_hand=0
+	var gy0=players[0].graveyard.size()
+	play_selected_on_lane(0,0)
+	assert_true(players[0].graveyard.size()==gy0+1 and players[0].graveyard[-1].name=="Periodo","audit: Periodo va al cimitero dopo la risoluzione")
+	# 3 Semitrappola va al cimitero quando scatta
+	players[1].lanes[0].trap=find_card("Semitrappola")
+	var atk=spawn_creature(0,0,find_card("Maiale"),true); atk.sick=false
+	phase_idx=6; attack_lane(atk,0)
+	for i in 80: await get_tree().process_frame
+	assert_true(players[1].graveyard.any(func(c): return c.name=="Semitrappola"),"audit: Semitrappola rivelata va al cimitero")
+	phase_idx=5
+	# 4 Pietra di Pulsar non produce da sola in Produzioni
+	spawn_object_free(0,0,find_card("Pietra di Pulsar"))
+	players[0].mana={"Generico":0}
+	phase_idx=3; run_phase(0)
+	assert_true(players[0].mana.get("Generico",0)==0,"audit: Pulsar Attivata 1/turno, niente +2 automatico in Produzioni")
+	phase_idx=5
+	# 5 Stregone pesca solo se solo in lane
+	players[0].hand=[]
+	spawn_creature(0,0,find_card("Agricoltore solitario"),true)
+	spawn_creature(0,0,find_card("Stregone della solitudine"))
+	assert_true(players[0].hand.is_empty(),"audit: Stregone non solo in lane, nessuna pesca")
+	place_terrain(0,2,find_card("Citta del risentimento"),true)
+	spawn_creature(0,2,find_card("Stregone della solitudine"))
+	assert_true(players[0].hand.size()==1,"audit: Stregone solo in lane, pesca 1")
+	# 6 gain_exp: counter solo al raggiungimento 100
+	var gr=spawn_creature(0,1,find_card("G.R. Evolving Machine 0.1"),true)
+	gr.exp=90; gain_exp(gr,25)
+	var counters_after=gr.counters
+	gain_exp(gr,25)
+	assert_true(gr.counters==counters_after,"audit: esperienza a 100 non ridà counter a ogni combattimento")
+	# 7 Florealizzazione azzera abilità/stati, counter restano
+	var victim=spawn_creature(1,0,find_card("Soldato di pietra"),true)
+	victim.infected=true; victim.counters=2; victim.scudo=1
+	transform_creature(victim,"Fiore di pietra")
+	assert_true(victim.card.name=="Fiore di pietra" and victim.scudo==0 and not victim.infected and victim.counters==2,"audit: Florealizzazione perde abilità/stati, counter restano")
+	# 8 Monti: dopo la quinta, la PROSSIMA si risolve due volte
+	place_terrain(0,1,find_card("Monti dei miracoli"),true)
+	spawn_structure(0,1,find_card("Granaio"),true)
+	players[0].objects_used=4; players[0]["monti_double_next"]=false
+	var objs0=players[0].objects.size()
+	resolve_magic(0,find_card("Cubo convertitore verde"),1)
+	assert_true(players[0].objects.size()==objs0+1 and players[0].get("monti_double_next",false),"audit: Monti conta la quinta senza raddoppiarla")
+	resolve_magic(0,find_card("Cubo convertitore verde"),1)
+	assert_true(players[0].objects.size()==objs0+3,"audit: Monti raddoppia la sesta Magia oggetto")
+	# 9 Giardini superiori: mantenimento non pagato distrugge il Terreno
+	place_terrain(0,2,find_card("Giardini superiori"),true)
+	players[0].vegetali=0; phase_idx=2; run_phase(0)
+	assert_true(players[0].lanes[2]==null,"audit: Giardini senza mantenimento speciale viene distrutto")
+	phase_idx=5
+	# 10 Furtivo attacca qualunque lane, difensori possono bloccare
+	var fant=spawn_creature(0,0,find_card("Fantasma silvestre"),true)
+	assert_true(arciere_can_attack(fant,2),"audit: Furtivo può attaccare una lane diversa dalla sua")
+	# 11 Florucertola deve attaccare prima
+	place_terrain(0,2,find_card("Praterie"),true)
+	var flor=spawn_creature(0,2,find_card("Florucertola"),true); flor.sick=false
+	var other=spawn_creature(0,2,find_card("Maiale"),true); other.sick=false
+	phase_idx=6; attack_lane(other,2)
+	assert_true(not other.attacked,"audit: Florucertola pronta blocca l'attacco delle altre creature")
+	phase_idx=5
+	# 12 validazione mazzo Leggendaria / solo Upgrade
+	var counts={}
+	for n in DECK_LIST_MENTE.keys(): counts[n]=DECK_LIST_MENTE[n]
+	counts["Angelus Novus"]=2
+	assert_true(not validate_deck(counts).is_empty(),"audit: Leggendaria max 1 copia nel mazzo")
+	counts["Angelus Novus"]=1; counts["G.R. Perfect Machine"]=1
+	assert_true(not validate_deck(counts).is_empty(),"audit: forma solo-Upgrade non sta nel mazzo")
+	# 13 motivi illegalità + lane legality
+	players[0].mana={}
+	assert_true(playability_reason(find_card("Gigante severo")).contains("mana"),"audit: motivo mana insufficiente esplicito")
+	assert_true(not lane_legality(find_card("Studioso generico"),0,0)[0],"audit: identità Mente su Praterie illegale con motivo")
+	place_terrain(0,1,find_card("Lande di cemento"),true)
+	assert_true(not lane_legality(find_card("Semitrappola"),1,0)[0],"audit: trappola su Terreno Aperto illegale con motivo")
+	# 14 click lontano da ogni lane non sceglie una lane a caso
+	assert_true(lane_at(Vector2(-600,-600))==-1,"audit: click lontano dalle lane non gioca la carta")
+	# 15 hint + annulla selezione
+	start_target("emorragia",null,"test bersaglio")
+	assert_true(hint_text_now().contains("BERSAGLIO"),"audit: barra azioni spiega il bersaglio richiesto")
+	cancel_selection()
+	assert_true(pending_target.is_empty(),"audit: ANNULLA SELEZIONE cancella il bersaglio pendente")
+	# 16 Bomba mentale solo propria creatura; scambio senza cura
+	var enemy_cr=spawn_creature(1,0,find_card("Maiale"),true)
+	var ea=enemy_cr.atk
+	resolve_target({"kind":"Creatura","side":1,"lane":0,"ref":enemy_cr}) if false else null
+	start_target("bomba",null,"test bomba")
+	resolve_target({"kind":"Creatura","side":1,"lane":0,"ref":enemy_cr})
+	assert_true(enemy_cr.atk==ea,"audit: Bomba mentale non bersaglia creature avversarie")
+	# 17 ai_cover sposta davvero la creatura nella lane della Struttura
+	place_terrain(1,1,find_card("Campo agricolo"),true)
+	spawn_structure(1,1,find_card("Granaio"),true)
+	var ai_cr=spawn_creature(1,0,find_card("Agricoltore solitario"),true)
+	players[1].mana={"Generico":2}; moves_left=1
+	ai_cover()
+	assert_true(players[1].lanes[1].creatures.has(ai_cr) and not players[1].lanes[0].creatures.has(ai_cr),"audit: copertura IA aggiorna le liste delle lane")
+	# 18 uscita da Struttura costa 1 generico + spostamento
+	phase_idx=5; turn_owner=0; moves_left=1; players[0].mana={"Generico":1}
+	var own=spawn_creature(0,0,find_card("Maiale"),true)
+	var st0=spawn_structure(0,0,find_card("Granaio"),true)
+	own.covered_by=st0; st0.covered.append(own)
+	exit_structure(own)
+	assert_true(own.covered_by==null and moves_left==0 and players[0].mana.get("Generico",0)==0,"audit: uscire da Struttura costa 1 mana generico e lo spostamento")
+	if test_failures.is_empty(): print("AUDIT_TEST ALL PASS")
+	else: print("AUDIT_TEST FAILURES: ",test_failures)
+	get_tree().quit(0 if test_failures.is_empty() else 1)
+
+func run_audit_screenshot():
+	var root=ProjectSettings.globalize_path("res://")
+	clear_overlay()
+	place_terrain(0,0,find_card("Praterie"),true)
+	place_terrain(0,1,find_card("Citta del risentimento"),true)
+	place_terrain(0,2,find_card("Lande di cemento"),true)
+	place_terrain(1,0,find_card("Campo agricolo"),true)
+	place_terrain(1,1,find_card("Yorkweather City"),true)
+	spawn_structure(0,0,find_card("Granaio"),true)
+	spawn_creature(0,0,find_card("Maiale"),true)
+	spawn_creature(0,1,find_card("Studioso generico"),true)
+	spawn_creature(1,0,find_card("Zombo"),true)
+	players[0].hand=[find_card("Periodo"),find_card("Gigante severo"),find_card("Serenità"),find_card("Maiale")]
+	players[0].mana={"Mente":2,"Botanico":2,"Luce":1}
+	phase_idx=5; turn_owner=0; selected_hand=2
+	if log_panel: log_panel.visible=false
+	hide_card(); show_lane_glows(); refresh_ui()
+	await save_shot(root+"screenshot-audit-ui.png")
+	selected_hand=-1; hide_lane_glows()
+	start_target("emorragia",null,"Emorragia: scegli la creatura bersaglio (3 danni)")
+	refresh_ui()
+	await save_shot(root+"screenshot-audit-target.png")
+	cancel_selection(); toggle_help(); refresh_ui()
+	await save_shot(root+"screenshot-audit-help.png")
+	print("SCREENSHOT_AUDIT_SAVED")
+	get_tree().quit()
 
 func save_shot(path):
 	await get_tree().create_timer(0.9).timeout
