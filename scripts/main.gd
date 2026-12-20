@@ -561,6 +561,8 @@ func _ready():
 	mp=preload("res://scripts/multiplayer.gd").new(); add_child(mp); mp.setup(self)
 	build_world(); build_deck(); build_ui(); new_game()
 	for a in OS.get_cmdline_user_args():
+		if a=="--test-multiplayer-logic":
+			await run_mp_logic_test(); return
 		if a=="--screenshot-multiplayer":
 			mp.show_lobby()
 			var tw2=create_tween(); tw2.tween_interval(1.0); tw2.tween_callback(func():
@@ -3632,7 +3634,7 @@ func refresh_ui():
 	if opp_sub: opp_sub.text="Mano %d · Mazzo %d · Cimitero %d"%[players[1].hand.size(),players[1].deck.size(),players[1].graveyard.size()]
 	player_label.text="Tu   ♥ %d"%players[0].life
 	turn_label.text="TURNO DI: %s (turno %d)"%["TE" if turn_owner==0 else ("AVVERSARIO" if mp_mode else "IA"),turn_num]
-	phase_label.text="Fase: "+PHASES[phase_idx]
+	phase_label.text="Fase: "+PHASES[clamp(phase_idx,0,PHASES.size()-1)]
 	mana_label.text="Vegetali %d/%d \u00b7 Ingranaggi %d/%d\nConoscenza %d \u00b7 Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,capacity(0,"ingranaggi"),players[0].conoscenza,moves_left]
 	refresh_mana_pips()
 	refresh_relics()
@@ -4516,6 +4518,8 @@ func advance_phase():
 				refresh_ui(); return
 	play_sfx("phase",-8.0)
 	if turn_owner==1 and not mp_mode: return
+	if phase_idx>=PHASES.size():
+		end_turn(); return
 	phase_idx+=1
 	if phase_idx>=PHASES.size():
 		end_turn(); return
@@ -8266,11 +8270,11 @@ func discard_choice(side,source="",after=null):
 		if after: after.call()
 		return
 	var opts=[]
-	for c in players[0].hand:
+	for c in players[side].hand:
 		var cc=c
 		opts.append({"label":"Scarta "+cc.name,"icon":"🃏","card":cc,"action":func():
-			players[0].hand.erase(cc); players[0].graveyard.append(cc)
-			fx(Vector3(0,2.2,7.6),Color(0.55,0.75,1),"counter","SCARTA "+cc.name)
+			players[side].hand.erase(cc); players[side].graveyard.append(cc)
+			fx(Vector3(0,2.2,7.6 if side==0 else -7.6),Color(0.55,0.75,1),"counter","SCARTA "+cc.name)
 			play_sfx("draw",-8.0)
 			log_msg("🃏 Scarti %s (%s)"%[cc.name,source]); refresh_ui()
 			if after: after.call()})
@@ -10680,3 +10684,45 @@ func mp_test_host_act():
 			await get_tree().create_timer(0.15).timeout
 		else:
 			await get_tree().create_timer(0.4).timeout
+
+func run_mp_logic_test():
+	test_failures=[]
+	# codice stanza roundtrip
+	var code=mp.encode_code("192.168.1.42",24567)
+	var dec=mp.decode_code(code)
+	assert_true(dec.ip=="192.168.1.42" and dec.port==24567,"codice stanza roundtrip "+code)
+	# partita host autoritativa con mazzi lobby
+	mp_mode=true; mp_is_host=true
+	mp_decks=[mp.chosen_deck_names(),mp.chosen_deck_names()]
+	mp_terrains=["Citta del risentimento","Citta del risentimento"]
+	new_game_mp()
+	assert_true(players[0].hand.size()==5 and players[1].hand.size()==6,"mani multiplayer 5/6")
+	var snap=mp.snapshot_for_client()
+	assert_true(snap.players[0].hand.size()==6,"snapshot: client vede la sua mano")
+	assert_true(snap.players[1].hand.is_empty() and snap.players[1].hand_n==5,"snapshot: mano host coperta")
+	# host passa il turno avanzando le fasi
+	for i in 12:
+		if turn_owner==1: break
+		advance_phase()
+	assert_true(turn_owner==1,"turno passato al client")
+	# intento client: gioca prima carta in lane 0 (puo' fallire per mana/identita': non deve crashare)
+	var before=players[1].hand.size()
+	mp_execute_intent({"type":"play","hand_idx":0,"lane":0,"target_side":0})
+	print("MP_LOGIC play intent hand ",before,"->",players[1].hand.size())
+	# intento client: avanza fino a fine turno
+	for i in 16:
+		if turn_owner==0: break
+		if mp.pending_choice:
+			var opts=mp.pending_choice; mp.pending_choice=null; opts[0].action.call()
+		else:
+			mp_execute_intent({"type":"advance"})
+	assert_true(turn_owner==0,"client ha chiuso il turno, controllo all'host")
+	# snapshot applicato lato client (stessa istanza, vista speculare)
+	var snap2=mp.snapshot_for_client()
+	mp_is_host=false
+	apply_mp_snapshot(snap2)
+	assert_true(players[0].hand.size()==snap2.players[0].hand.size(),"apply snapshot: mano client ricostruita")
+	assert_true(players[0].lanes[0]!=null and players[1].lanes[0]!=null,"apply snapshot: terreni ricostruiti")
+	if test_failures.is_empty(): print("MP_LOGIC_TEST ALL PASS")
+	else: print("MP_LOGIC_TEST FAILURES: ",test_failures)
+	get_tree().quit(0 if test_failures.is_empty() else 1)
