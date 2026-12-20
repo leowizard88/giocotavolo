@@ -48,6 +48,29 @@ class TestBase(unittest.TestCase):
         self.assertTrue(validate_deck(["G.R. Perfect Machine"]+["Maiale"]*29))
         for size in (28,30,32):
             self.assertEqual(validate_deck(build_deck(size),size),[])
+    def test_pool_mazzo_solo_speciali_fuori(self):
+        # Fuori SOLO senza costo mana evocabili speciali/Upgrade/token/trasformazione.
+        # Tutte le definitive pagabili con mana restano, incluse 0 mana esplicito.
+        import simulatore as sim
+        fuori=[n for n in CARDS if sim.cextra(n).get("token")
+               or sim.cextra(n).get("solo_upgrade")
+               or sim.cextra(n).get("solo_speciale")
+               or sim.cextra(n).get("solo_trasformazione")]
+        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(fuori),17,fuori)
+        self.assertEqual(len(CARDS)-len(fuori),214)
+        alias={"Luria":"Luria (Citta)","Olio per guarnizioni meccaniche":"Olio per guarnizioni",
+               "Lillà oscuro":"Lilla oscuro","Città del risentimento":"Citta del risentimento"}
+        for n in fuori:
+            self.assertNotEqual(sim.CARD_TEXTS[alias.get(n,n)]["stato"],"definitiva",n)
+            self.assertTrue(validate_deck([n]+["Maiale"]*29),n)
+        for n in CARDS:
+            if n not in fuori:
+                self.assertEqual(sim.CARD_TEXTS[alias.get(n,n)]["stato"],"definitiva",n)
+        for n in ("Sismocronimetro alato","Omino del male","Omino del bene",
+                  "Omino fantasma","Cava di cristalli"):
+            self.assertEqual(CARDS[n][1],{},n)  # 0 mana esplicito: resta nel mazzo
+            self.assertNotIn(n,fuori)
     def test_pool_completo(self):
         attese=["Treno dei tulipani","Lillà oscuro","Bonosmaitropekia","Florastasia Papvonka",
          "Vegefabbrica di vegetorture","Frassino dell'impiccato","Casa fungo","Draghetto del frutteto",
@@ -724,7 +747,7 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),231)  # 181 pool + 2 token (18 carte 15:11)
+        self.assertEqual(len(CARDS),239)  # 181 pool + 2 token (18 carte 15:11)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
@@ -909,7 +932,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
      "Testuggine temporale","Anziano","Architettare",
      "Stregone della solitudine","Endocanalizzatore"]
     def test_pool_tipi_costi_mazzi(self):
-        self.assertEqual(len(CARDS),231)
+        self.assertEqual(len(CARDS),239)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         from simulatore import ccost
         self.assertEqual(ctype("Pioggia"),"Incantesimo")
@@ -1200,7 +1223,7 @@ class TestSangueBotanico28(unittest.TestCase):
      "Taglio viperico","Deformazione innaturale","Blob di liane",
      "Fantasma silvestre"]
     def test_pool_mazzi_costi(self):
-        self.assertEqual(len(CARDS),231)
+        self.assertEqual(len(CARDS),239)
         for c in self.NUOVE+["Zombie","Cristallo di mana"]:
             self.assertIn(c,CARDS,c)
         from simulatore import ccost
@@ -1407,7 +1430,7 @@ class TestCarte1511(unittest.TestCase):
      "Grande tundra piangente","Mecenate erbivoro","Malumaca",
      "Fauno performativo","Richiamo della natura"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),231)
+        self.assertEqual(len(CARDS),239)
         for c in self.NUOVE: self.assertIn(c,CARDS,c)
         from simulatore import ccost, CARDS as C2
         self.assertEqual(C2["Lande di cemento"][4],{"Generico":4})
@@ -1540,7 +1563,7 @@ class TestCarteNuoveSera20261220(unittest.TestCase):
      "Cataclisma divino","Tempesta mentale","Terremoto meccanico",
      "Valanga di sangue","Ritorno all'humus"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),231)
+        self.assertEqual(len(CARDS),239)
         for c in self.NUOVE+["Bolla di sangue"]: self.assertIn(c,CARDS,c)
         from simulatore import ccost
         self.assertEqual(ccost("Severance"),{"Generico":2})  # nerf Leonardo: 2 generici
@@ -2114,7 +2137,7 @@ class TestOmini20261220(unittest.TestCase):
     """Omini Leonardo 2026-12-20: effetto per carta, glossario, starter."""
     def test_pool_testi_glossario_starter(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),231)
+        self.assertEqual(len(CARDS),239)
         for name in ("Regolatore MKULTRA","Omino rosso","Omino verde","Omino blu",
                      "Ominidi","Omino divertente","Omino nero","Omino del male","Omino del bene",
                      "Re omino","Omino di cristallo","Omino fantasma","Macina omini","Coppia di omini",
@@ -2372,7 +2395,7 @@ class TestOmini20261220(unittest.TestCase):
         self.assertEqual(opp.life,vita_opp-1)
     def test_cava_di_cristalli(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),231)
+        self.assertEqual(len(CARDS),239)
         self.assertEqual(sim.CARDS["Cava di cristalli"][1],{})  # costo 0 dichiarato
         self.assertEqual(sim.CARDS["Cava di cristalli"][5],2)   # 2 slot
         self.assertEqual(sim.CARDS["Cava di cristalli"][4],{})  # niente mana
@@ -2408,5 +2431,86 @@ class TestOmini20261220(unittest.TestCase):
         blob=add(g,p,"Blob di liane",lane=1)
         g.kill_creature(p,blob,"test")
         self.assertEqual(p.cristalli,1)
+
+class TestAkranosLuce20261220(unittest.TestCase):
+    def test_pool_e_terreni(self):
+        import simulatore as sim
+        self.assertEqual(len(CARDS),239)
+        self.assertEqual(CARDS["Laghetto celeste"][4],{"Luce":3})
+        self.assertEqual(CARDS["Laghetto celeste"][5],2)
+        self.assertEqual(CARDS["Grande tempio di Akranos"][4],{"Luce":4})
+        self.assertTrue(sim.is_aperta("Laghetto celeste"))
+        self.assertTrue(sim.is_aperta("Grande tempio di Akranos"))
+        # Laghetto ospita Marine di qualsiasi identita', non-Marine solo Luce/generiche
+        self.assertTrue(sim.identity_ok("Drago marino","Laghetto celeste"))
+        self.assertTrue(sim.identity_ok("Paladino di Combrance","Laghetto celeste"))
+        self.assertFalse(sim.identity_ok("Maiale","Laghetto celeste"))
+        self.assertTrue(validate_deck(["Akranos sovrano dei cieli"]*2+["Maiale"]*28))
+    def test_tempio_niente_copertura_non_leggendaria(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Grande tempio di Akranos",1)
+        st=add_st(g,p,"Granaio",lane=1)
+        cr=add(g,p,"Paladino di Combrance",lane=1)
+        with self.assertRaises(AssertionError):
+            g.enter_structure(p,cr,st)
+        ak=add(g,p,"Akranos sovrano dei cieli",lane=1)
+        g.enter_structure(p,ak,st)  # leggendaria: puo' entrare
+        self.assertIs(ak.covered,st); g.check()
+    def test_guerrieri_scudo_primo_colpo_morte(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Luria",1); set_terrain(g,opp,"Campo agricolo",1)
+        dis=add(g,p,"Guerriero disonesto",lane=1)
+        self.assertEqual(dis.scudo,1); self.assertTrue(dis.primo_colpo)
+        div=add(g,p,"Guerriero divergente",lane=1)
+        self.assertEqual(div.scudo,1)
+        g.kill_creature(p,div,"test")
+        self.assertEqual(dis.counters,1); self.assertEqual((dis.atk,dis.maxhp),(4,3))
+        g.check()
+    def test_akranos_mantenimento_cumulativo_e_morte(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Grande tempio di Akranos",1)
+        ak=add(g,p,"Akranos sovrano dei cieli",lane=1)
+        g.play_turn(0)  # produce 4+ Luce, paga 1
+        self.assertIn(ak,p.all_creatures())
+        self.assertEqual(p.effects["akranos_mantenimento"],1)
+        g.play_turn(1); g.play_turn(0)  # secondo turno: paga 2
+        self.assertIn(ak,p.all_creatures())
+        self.assertEqual(p.effects["akranos_mantenimento"],3)
+        vita=p.life; g.kill_creature(p,ak,"test")
+        self.assertEqual(p.life,vita+6); g.check()
+    def test_akranos_non_paga_muore(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Foresta degli spiriti animali",1)
+        ak=add(g,p,"Akranos sovrano dei cieli",lane=1)
+        ak.akranos_turni=3  # prossimo mantenimento: 8 Luce, impossibile
+        g.play_turn(0)
+        self.assertNotIn(ak,p.all_creatures())
+        self.assertEqual(p.effects["akranos_mantenimento_non_pagato"],1)
+    def test_impazzir_e_riposo_e_martire(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Grande tempio di Akranos",1)
+        ak=add(g,p,"Akranos sovrano dei cieli",lane=1)
+        pal=add(g,p,"Paladino di Combrance",lane=1); pal.hp=1
+        p.hand=["Akranos impazzirà","Riposo","Sangue del martire"]; fix(g)
+        from collections import Counter as Ctr
+        p.mana=Ctr({"Luce":7})
+        g.play_spells(p,opp)
+        self.assertTrue(ak.indistruttibile_temp)
+        self.assertEqual(pal.hp,pal.maxhp)  # Riposo cura completa
+        self.assertIn("Sangue del martire",p.reliquie)
+        g.damage_creature(p,ak,10,"test")
+        self.assertIn(ak,p.all_creatures()); self.assertEqual(ak.hp,1)
+        # produzione martire con leggendaria: 2 Luce
+        g.play_turn(1); g.play_turn(0)
+        self.assertGreaterEqual(p.effects["sangue_martire_mana"],2)
+        g.check()
+    def test_akranos_buff_attaccanti_luce(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Grande tempio di Akranos",1)
+        ak=add(g,p,"Akranos sovrano dei cieli",lane=1)
+        pal=add(g,p,"Paladino di Combrance",lane=1)
+        vita=opp.life; g.combat(p,opp)
+        self.assertGreaterEqual(p.effects["akranos_buff_attaccanti"],1)
+        self.assertLess(opp.life,vita); g.check()
 
 if __name__=="__main__": unittest.main()
