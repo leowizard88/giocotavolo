@@ -420,3 +420,20 @@ scarso (0 Strutture Luce, Meccanico puro max 25 carte): dichiarato in
 | 198 | Zombie | Creatura | ok | effetto conforme al testo nel motore (scelte IA tra opzioni legali) |
 | 199 | Cristallo di mana | Magia oggetto | semplificata | sacrificio solo fasi proprie IA se sblocca una giocata |
 | 200 | Bolla di sangue | Magia oggetto | semplificata | attivazione solo fasi proprie IA con gate bersaglio/vita |
+
+## Aggiornamento decisioni 2026-12-20 sera
+
+Applicati nel simulatore: Ingegnere Upgrade coperto da Struttura Meccanico
+(non più rotta), Sigilla Purghe, globali solo su creature scoperte (aure e
+benefici inclusi, coperte immuni), Bombospino overflow, Severance 2 generici,
+wipe 4+2 (Cataclisma, Terremoto, Tempesta, Valanga, Ritorno all'humus), buff
+Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo, debito
+Endocanalizzatore residuo non cancellato, Terreni entrati prima delle
+Produzioni producono (interpretazione dichiarata), V.C. 34 entrambe le
+abilità, Ripristino snapshot completo, Cavalier Arbusto con scelta.
+Foresta degli spiriti animali inerte dichiarata (nessun Animale/Spirito nel
+pool). Test: **153 PASS, 0 FAIL**. Starter validati 1000/pairing semi freschi:
+ogni pairing 45–55 su 100, 0 crash/timeout (vedi STARTER-DECK.md).
+Residuo dichiarato: rapide non-counter nel turno avversario nel simulatore
+restano semplificate (counter e risposte implementati); scelte IA euristiche,
+nessun dato umano.

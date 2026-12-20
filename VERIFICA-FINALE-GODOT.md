@@ -181,3 +181,46 @@ timeout (120 s) prima dello scatto struttura coperta; `screenshot-struttura-cope
   rete reale ENet/UDP, UPnP, NAT/CGNAT e partita tra due macchine **non verificabili in sandbox**.
 - Bilanciamento e IA contro umani non verificati; IA euristica a un passo.
 - Screenshot audit: timeout Xvfb dopo lo scatto help (vedi sopra).
+
+## Decisioni Leonardo 2026-12-20 sera
+
+Applicati in Godot, simulatore, fonte testi, box keyword, deckbuilder,
+multiplayer (logica), starter e PDF: Ingegnere Upgrade coperto da Struttura
+Meccanico; Sigilla Purghe (2 Sangue + sacrificio, scelta giocatore/IA/client);
+Foresta degli spiriti animali inerte dichiarata (nessun Animale/Spirito nel
+pool, scelta Animale predisposta); globali solo su creature scoperte, coperte
+immuni a bersagli e globali incluse aure/benefici propri (eccezione esplicita
+Giardini superiori Guerriero coperta +3 attacco; sacrifici/costi scelti dal
+controllore possono riguardare una coperta dove il testo lo dice); testi
+Strutture al singolare; Bombospino overflow muore e perdi i vegetali
+contenuti; Bonosmaitropekia scelta copia (solo scoperta), Organigramma scelta
+per Struttura (Depresse solo le nuove coperte), Ripristino snapshot completo
+lane (trappola/Incantesimi/counter/stati, senza duplicazioni, reliquie
+escluse), V.C. 34 entrambe le abilità, Rovine scelta su qualsiasi propria
+creatura/Struttura, Cavalier Arbusto scelta async (anche client multiplayer),
+Endocanalizzatore debito residuo non cancellato, Cristallo di mana token kind
+Magia oggetto, Angelus Novus Mitica Leggendaria, Terreno entrato prima delle
+Produzioni produce (giocato in Principale dal turno successivo, mai
+retroattivo), mantenimenti speciali con scelta di non pagare, Annulla nelle
+scelte modali prima del pagamento (costi già pagati non rimborsati), Magie
+rapide libere nel turno avversario per il giocatore se pagabili (pila
+semplificata: risoluzione immediata; IA avversaria usa counter/risposte, non
+rapide libere). Severance 2 generici; Cataclisma/Terremoto/Tempesta/Valanga/
+Ritorno all'humus 4 elementali + 2 generici. Buff: Carnificazione 3 generici,
+Parassita diffusione 1 vegetale, Richiamo +3/+3 solo scoperte, Organigramma
+come sopra, Casa fungo copia 2 vegetali. Formato invariato 30/22/5, primo
+pesca, limite mano 6.
+
+Verifiche sandbox Godot 4.3 headless/Xvfb: 738 PASS, 0 FAIL nelle suite
+defender/mente/carte-nuove/sangue/carte-1511/carte-16/playable/ai-turn/
+multiplayer-logic/audit. Simulatore: 153 PASS, 0 FAIL. Starter 1000
+partite/pairing semi freschi: ogni pairing 45–55 su 100, liste invariate.
+Screenshot `screenshot-decisioni-20261220-sera.png` verificato a vista.
+PDF rigenerato da sorgente aggiornata (renderer LibreOffice: 105 pagine,
+layout più dilatato dell'originale 61, testi verificati). Facce rigenerate
+per 42 carte cambiate.
+
+Residui onesti: non verificato su Godot 4.7/Windows/GPU/audio/drag fisico/
+partita manuale di Leonardo; multiplayer solo logica host/snapshot/intenti,
+non rete reale ENet/UDP/UPnP/NAT; interazioni carta×carta non verificate
+tutte; IA euristica senza dati umani.

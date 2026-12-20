@@ -245,8 +245,8 @@ class TestLuceMeccanico(unittest.TestCase):
         # attaccato da solo: +2/+2 poi Rottami
         g2=fresh("meccanico","meccanico"); a,b=g2.players
         vc2=add(g2,b,"V.C. 34 Il Vagabondo"); add(g2,a,"Negania dei Fiori")
-        g2.combat(a,b); self.assertEqual(vc2.vc_timer,2); self.assertEqual(vc2.atk,4)
-        vc2.vc_timer=1; g2.play_turn(1)
+        g2.combat(a,b); self.assertEqual(vc2.vc_timer,1); self.assertEqual(vc2.atk,4)  # fino a fine prossimo turno proprio
+        g2.play_turn(1)
         self.assertTrue(any(c.name=="Rottami" and c.token for c in b.all_creatures()))
         g2.check()
     def test_olio_robot_e_ripara(self):
@@ -261,7 +261,7 @@ class TestLuceMeccanico(unittest.TestCase):
         st=add_st(g,p,"Fonderia BioTech")
         ing=add(g,p,"Ingegnere"); ing.covered=st
         g.play_turn(0); self.assertEqual(p.ingranaggi,2)
-        add_st(g,p,"Raffinamento BioTech"); p.ingranaggi=8  # 3 upgrade G.R. + 5 counter
+        add_st(g,p,"Raffinamento BioTech"); p.ingranaggi=13  # 5 Ingegnere Mk II + 3 upgrade G.R. + 3 counter + margine
         robot=add(g,p,"G.R. Imperfect Machine"); robot.raff_turns=3
         g.activations(p,g.players[1])
         self.assertEqual(robot.counters,1)
@@ -277,12 +277,12 @@ class TestLuceMeccanico(unittest.TestCase):
         self.assertEqual(robot.name,"G.R. Perfect Machine"); self.assertTrue(robot.doppio_colpo)
         ing=add(g,p,"Ingegnere"); rot=add(g,p,"Rottami")
         fond=[st for st in p.all_structures() if st.name=="Fonderia BioTech"][0]
-        # Capienza 1 (Leonardo 2026-12-20): Ingegnere e Rottami non possono
-        # stare coperti dalla stessa Fonderia, quindi l'Upgrade Mk II come
-        # scritto nel testo e' irraggiungibile finche' il testo non cambia.
+        # Capienza 1: Rottami scoperto accanto, Ingegnere coperto da Fonderia.
         ing.covered=fond
         p.ingranaggi=5; g.activations(p,opp)
-        self.assertEqual(ing.name,"Ingegnere")
+        # Decisione Leonardo 2026-12-20 sera: Upgrade se coperto da una
+        # Struttura Meccanico, niente Rottami nella stessa Fonderia.
+        self.assertEqual(ing.name,"Ingegnere Mk II")
 
 class TestIAForte(unittest.TestCase):
     def test_lethal_falciatore(self):
@@ -589,14 +589,14 @@ class TestMente(unittest.TestCase):
         set_terrain(g2,a,"Città del risentimento",0); set_terrain(g2,b,"Città del risentimento",0)
         for ln in a.lanes+b.lanes: ln.age=2
         a.hand=["Necronegoziare"]; b.hand=["Necronegoziare"]; a.life=b.life=10; fix(g2)
-        self.assertFalse(g2.try_counter(a,"Carnificazione"))
+        self.assertFalse(g2.try_counter(a,"Organigramma della disperazione"))
         self.assertEqual(b.life,11)  # proprietario del counter annullato: +1 (costo Necro)
         # Necronegoziare semplice: vita al proprietario della Magia annullata
         g3=fresh("mente","mente"); a,b=g3.players
         set_terrain(g3,b,"Città del risentimento",0)
         for ln in a.lanes+b.lanes: ln.age=2
         a.hand=[]; b.hand=["Necronegoziare"]; a.life=b.life=10; fix(g3)
-        self.assertTrue(g3.try_counter(a,"Carnificazione"))
+        self.assertTrue(g3.try_counter(a,"Organigramma della disperazione"))
         self.assertEqual((a.life,b.life),(14,10))
         # Capienza 1 + Macchina 1/turno (regola Leonardo 2026-12-20)
         g4=fresh("mente","botanico"); a,b=g4.players
@@ -1543,10 +1543,15 @@ class TestCarteNuoveSera20261220(unittest.TestCase):
         self.assertEqual(len(CARDS),200)
         for c in self.NUOVE+["Bolla di sangue"]: self.assertIn(c,CARDS,c)
         from simulatore import ccost
-        self.assertEqual(ccost("Severance"),{})
+        self.assertEqual(ccost("Severance"),{"Generico":2})  # nerf Leonardo: 2 generici
         self.assertEqual(ccost("Statua di sangue"),{"Sangue":3,"Generico":1})
         self.assertEqual(ccost("Rubino dell'immortalità"),{"Generico":5})
-        self.assertEqual(ccost("Cataclisma divino"),{"Luce":6})
+        self.assertEqual(ccost("Cataclisma divino"),{"Luce":4,"Generico":2})
+        self.assertEqual(ccost("Terremoto meccanico"),{"Meccanico":4,"Generico":2})
+        self.assertEqual(ccost("Tempesta mentale"),{"Mente":4,"Generico":2})
+        self.assertEqual(ccost("Valanga di sangue"),{"Sangue":4,"Generico":2})
+        self.assertEqual(ccost("Ritorno all'humus"),{"Botanico":4,"Generico":2})
+        self.assertEqual(ccost("Carnificazione"),{"Generico":3})  # buff
         self.assertEqual(CARDS["Necropoli"][4],{"Sangue":1})
         self.assertEqual(CARDS["Necropoli"][5],1)
         in_decks=set()
@@ -1557,7 +1562,7 @@ class TestCarteNuoveSera20261220(unittest.TestCase):
     def test_severance_e_mazzo_vuoto_porta(self):
         g=fresh("sangue","botanico"); p,opp=g.players
         p.life=21; opp.grave.extend(opp.deck[15:]); opp.deck=opp.deck[:15]
-        p.hand=["Severance"]; fix(g); g.turn=5
+        p.hand=["Severance"]; p.mana=Counter({"Generico":2}); fix(g); g.turn=5
         g.play_spells(p,opp)
         self.assertEqual(p.life,10)          # perde 11 (meta' per eccesso)
         self.assertEqual(len(opp.deck),7)    # macina 8 (meta' per eccesso)
@@ -1824,16 +1829,16 @@ class TestAuditQualita20261220(unittest.TestCase):
         r2=add(g2,q,"G.R. Imperfect Machine")  # scoperta in lane col Raffinamento
         g2.play_turn(0)
         self.assertEqual(r2.raff_turns,0)  # deve essere coperta DA Raffinamento
-    def test_richiamo_non_cura_e_florastasia_morte_rinvigorisci(self):
+    def test_richiamo_buff_e_florastasia_morte_rinvigorisci(self):
         g=fresh(); p,opp=g.players
         cr=add(g,p,"Negania dei Fiori"); cr.hp=1
         p.hand=["Richiamo della natura"]; p.mana=Counter({"Botanico":4})
         add(g,p,"Maiale"); opp.life=3; fix(g)  # IA: contrattacco/doomed non garantiti
         # effetto diretto tramite play_spells solo se IA lo gioca; altrimenti
         # verifica la regola sul ramo effetto con mano forzata in secondaria
-        g.play_spells(p,opp,secondary=True)
+        g.play_spells(p,opp,secondary=True)  # mana altrimenti brucia: +3/+3
         if p.effects["richiamo_natura"]:
-            self.assertEqual(cr.hp,1); self.assertEqual(cr.maxhp,5)
+            self.assertEqual(cr.hp,4); self.assertEqual(cr.maxhp,5)  # buff +3/+3: hp sale col massimo
         g2=fresh(); a=g2.players[0]
         add_st(g2,a,"Sede del seme"); a.vegetali=5
         flora=add(g2,a,"Florastasia Papvonka")
@@ -1935,16 +1940,20 @@ class TestCoperteNonBersagliabili(unittest.TestCase):
         mio.hp=1; p.vegetali=5; fix(g)
         g.activations(p,opp); self.assertEqual(mio.hp,1)
     def test_effetti_non_mirati_restano(self):
-        # Ripristino creature (massa) cura anche la coperta
+        # Globali solo scoperte (Leonardo 2026-12-20 sera): Ripristino
+        # creature NON cura la coperta, cura la scoperta.
         g=fresh("luce","botanico"); p,opp=g.players
         cr,_=self._coperta(g,p); cr.hp=1
+        scoperta=add(g,p,"Paladino di Combrance",1); scoperta.hp=1
         p.hand=["Ripristino creature"]; p.mana=Counter({"Luce":1,"Generico":2}); fix(g)
-        g.play_spells(p,opp); self.assertEqual(cr.hp,cr.maxhp)
-        # Necrosi (area sul Terreno) colpisce anche la coperta
+        g.play_spells(p,opp)
+        self.assertEqual(cr.hp,1); self.assertEqual(scoperta.hp,scoperta.maxhp)
+        # Necrosi (globale sul Terreno) non colpisce la coperta
         g=fresh("sangue","botanico"); p,opp=g.players
         cr,_=self._coperta(g,p,"Becchino Benson"); hp=cr.hp
+        scoperta=add(g,p,"Zombo",1); hp2=scoperta.hp
         p.lanes[1].enchantments.append({"name":"Necrosi","turns":3,"owner":1}); fix(g)
-        g.play_turn(0); self.assertLess(cr.hp,hp)
+        g.play_turn(0); self.assertEqual(cr.hp,hp); self.assertLess(scoperta.hp,hp2)
 
 class TestVerificaFinale20261220(unittest.TestCase):
     """Verifica finale: Bombospino, Ripristino, formato, starter."""
@@ -1978,10 +1987,10 @@ class TestVerificaFinale20261220(unittest.TestCase):
         self.assertIn("Maiale",p.grave)
         restored=[c for c in p.lanes[1].creatures if c.name=="Grande uomo verdura"][0]
         self.assertEqual(restored.hp,2)          # stato snapshot
-        self.assertEqual(restored.counters,0)    # counter non ripristinati (rievocata)
+        self.assertEqual(restored.counters,1)    # counter ripristinati (snapshot completo)
         self.assertIsNotNone(restored.covered)   # copertura ripristinata, capienza 1
         self.assertEqual(restored.covered.name,"Granaio")
-        self.assertEqual(p.lanes[1].trap,"Semitrappola")  # trappola non ripristinata/toccata
+        self.assertEqual(p.lanes[1].trap,"Semitrappola")  # trappola nello snapshot
         fix(g); g.check()
     def test_ripristino_senza_snapshot_e_ia(self):
         g=fresh(); p,opp=g.players
@@ -2033,6 +2042,70 @@ class TestVerificaFinale20261220(unittest.TestCase):
             self.assertIn(inizio,cards,el)
             self.assertTrue(SD.constraints_ok(cards,el),el)
             self.assertEqual(SD.splash_count(cards,el),0,el)
+
+
+class TestDecisioniLeonardo20261220Sera(unittest.TestCase):
+    """Decisioni approvate: globali solo scoperte, Sigilla, buff, wipe."""
+    def test_purghe_sigilla(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        set_terrain(g,p,"Purghe di Porcupine",1)
+        morto=add(g,p,"Becchino Benson",1); vittima=add(g,p,"Zombie",1)
+        p.mana=Counter({"Sangue":2}); fix(g)
+        g.kill_creature(p,morto,"test")
+        # Sigilla: pagati 2 Sangue, sacrificata una creatura, Becchino rievocato
+        self.assertEqual(p.mana.get("Sangue",0),0)
+        self.assertTrue(any(c.name=="Becchino Benson" for c in p.lanes[1].creatures))
+        self.assertNotIn(vittima,p.all_creatures())
+        self.assertGreaterEqual(p.effects["purghe_sigilla"],1)
+    def test_wipe_coperte_sopravvivono(self):
+        for wipe in ("cataclisma","tempesta"):
+            g=fresh("luce","botanico"); p,opp=g.players
+            st=add_st(g,p,"Granaio",1); cop=add(g,p,"Paladino di Combrance",1)
+            cop.covered=st; sco=add(g,p,"Urlatore onesto",1); fix(g)
+            if wipe=="cataclisma": g.destroy_all_creatures_structures()
+            else: g.bounce_all_creatures_structures()
+            self.assertIn(cop,p.all_creatures(),wipe)
+            self.assertIsNone(cop.covered,wipe)  # si scopre nella lane
+            self.assertNotIn(sco,p.all_creatures(),wipe)
+    def test_aure_solo_scoperte(self):
+        g=fresh("meccanico","botanico"); p,opp=g.players
+        set_terrain(g,p,"Big EB 7600",1)
+        st=add_st(g,p,"Granaio",1); cop=add(g,p,"Ingegnere",1); cop.covered=st
+        sco=add(g,p,"V.C. 34 Il Vagabondo",1); fix(g); g.refresh_auras(p)
+        self.assertEqual(cop.atk,0)   # niente aura da coperta
+        self.assertEqual(sco.atk,3)   # 2+1 aura scoperta
+    def test_buff_richiamo_parassita_casa_fungo(self):
+        # Richiamo +3/+3 solo scoperte
+        g=fresh("botanico","botanico"); p,opp=g.players
+        a=add(g,p,"Maiale",1); b=add(g,p,"Negania dei Fiori",1)
+        st=add_st(g,p,"Granaio",1); cop=add(g,p,"Piccolo uomo verdura",1); cop.covered=st
+        p.hand=["Richiamo della natura"]; p.mana=Counter({"Botanico":4}); fix(g)
+        atk0=a.atk; g.play_spells(p,opp,secondary=True)  # mana altrimenti brucia: +3/+3
+        self.assertEqual(a.atk,atk0+3); self.assertEqual(cop.temp_atk,0)
+        # Parassita: diffusione a 1 vegetale
+        g=fresh("botanico","botanico"); p,opp=g.players
+        add_st(g,p,"Sede del seme",1); p.vegetali=1
+        inf=add(g,opp,"Maiale",1); inf.infected=True
+        bersaglio=add(g,opp,"Grande uomo verdura",1); fix(g)
+        g.activations(p,opp)
+        self.assertTrue(bersaglio.infected); self.assertEqual(p.vegetali,0)
+    def test_organigramma_gia_coperte_immuni(self):
+        g=fresh("botanico","botanico"); p,opp=g.players
+        st=add_st(g,p,"Granaio",1); cop=add(g,p,"Maiale",1); cop.covered=st
+        sco=add(g,p,"Negania dei Fiori",1); fix(g)
+        g.organigramma(p,opp)
+        self.assertIn(cop,p.all_creatures()); self.assertFalse(cop.depresso)
+        self.assertNotIn(sco,p.all_creatures())  # scoperta senza Struttura vuota
+    def test_endocanalizzatore_debito_residuo(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.endo_debt=2; fix(g); g.play_turn(0)
+        # produzione Mente del turno <2: il residuo non viene cancellato
+        self.assertGreaterEqual(p.endo_debt,1)
+    def test_foresta_inerte_e_testo(self):
+        import simulatore as sim
+        self.assertIn("inerti",sim.CARD_TEXTS["Foresta degli spiriti animali"]["testo"])
+        self.assertIn("Struttura Meccanico",sim.CARD_TEXTS["Ingegnere"]["testo"])
+        self.assertIn("scoperte",sim.GLOSSARIO["Coperto / scoperta"])
 
 
 if __name__=="__main__": unittest.main()

@@ -4,17 +4,17 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 ## Pool incompleti (proxy dichiarati)
 
-- **Luce**: POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli), 3 creature proprie (Angelus Novus, Paladino di Combrance, Urlatore onesto) e nessuna Struttura Luce propria. I mazzi 'Luce' di gioco e simulatore restano proxy con splash Botanico, marcati come tali, finché Godot e simulatore non vengono aggiornati. Nessuna carta Luce è stata inventata.
-- **Meccanico**: POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata.
-- **Sangue**: POOL AGGIORNATO: Sangue ha ora anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue: Contratto vampirico ha ora bersagli nel pool. Il mazzo Sangue del simulatore resta quello precedente finché il simulatore non viene aggiornato; nessuna carta Sangue è stata inventata.
+- **Luce**: POOL INCOMPLETO — PROXY DICHIARATO: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli), 3 creature proprie (Angelus Novus, Paladino di Combrance, Urlatore onesto) e nessuna Struttura Luce propria. Foresta degli spiriti animali è inerte negli effetti finché mancano creature Animale/Spirito Luce. Lo starter Luce usa carte generiche per completare le 30, dichiarato in STARTER-DECK.md. Nessuna carta Luce è stata inventata.
+- **Meccanico**: POOL INCOMPLETO — PROXY DICHIARATO: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza carte generiche. Lo starter Meccanico usa carte generiche, dichiarato in STARTER-DECK.md. Nessuna carta Meccanico è stata inventata.
+- **Sangue**: POOL AGGIORNATO: Sangue ha anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue (ora 4 Sangue + 2 generici). Nessuna carta Sangue è stata inventata.
 
 ## Glossario (parole chiave definite una volta)
 
 - **Identità di mana** — Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.
-- **Coperto / scoperta** — Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). Ogni Struttura ospita una sola creatura (capienza 1). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Gli effetti non mirati la colpiscono solo se il testo lo dice (es. «coperte o scoperte»). Se la Struttura viene distrutta, la creatura coperta si scopre nella stessa lane.
+- **Coperto / scoperta** — Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.
 - **Difensiva** — Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.
 - **Trascendenza** — Può attaccare creature con o senza Trascendenza. Non può essere attaccata né scelta come difensore contro creature senza Trascendenza. Solo creature con Trascendenza possono attaccare la lane dei Giardini superiori.
-- **Incorruttibile** — Non può essere bersaglio di Magie o abilità avversarie. Può comunque essere attaccata, subire danni da combattimento ed effetti che non bersagliano.
+- **Incorruttibile** — Non può essere bersaglio di Magie o abilità avversarie. Può comunque essere attaccata e subire danni da combattimento ed effetti globali che colpiscono le creature scoperte; se è coperta, è immune anche agli effetti globali (vedi Coperto / scoperta).
 - **Rinvigorisci** — Ogni volta che ottieni vegetali da un effetto, ne ottieni 1 aggiuntivo per ciascun Rinvigorisci che hai. Permanente e cumulativo.
 - **Germoglia** — Le Strutture che controlli ottengono punti difesa aggiuntivi: +1 la prima volta che Germogli, +2 la seconda, +4 la terza, raddoppiando ogni volta. Vale solo per le Strutture in campo in quel momento.
 - **Primo colpo** — In combattimento infligge il suo danno prima del difensore; se il difensore muore, non infligge danno di risposta.
@@ -38,8 +38,8 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Incantesimo** — Tipo di carta a sé, che si gioca come una Magia normale (fase principale o secondaria del proprio turno) su un Terreno bersaglio e resta attaccato a quel Terreno per la durata scritta sulla carta; poi va al cimitero. Ai fini di inneschi ed effetti che riguardano le Magie giocate, conta come una Magia; in campo non è una creatura, una Struttura né una reliquia, non occupa slot Struttura e non può essere attaccato. La durata si conta in turni del controllore del Terreno incantato: un contatore viene rimosso alla fine di ciascuno di quei turni e, rimosso l'ultimo, l'Incantesimo va al cimitero. Se il Terreno lascia il campo, l'Incantesimo va al cimitero.
 - **Leggendaria** — Massimo 1 copia nel mazzo. Se ne controlli già una con lo stesso nome, non puoi giocarne un'altra.
 - **Solace** — Abilità attivata dal cimitero, come scritto sulla carta.
-- **Sigilla** — Vedi Purghe di Porcupine: rievocazione pagando 2 mana Sangue e sacrificando una creatura.
-- **Upgrade** — Pagando il costo in ingranaggi indicato, la creatura diventa la forma successiva, conservando lane, copertura, counter e danni. Le forme ottenibili solo tramite Upgrade non possono stare nel mazzo.
+- **Sigilla** — Vedi Purghe di Porcupine: quando una tua creatura in quella lane va al cimitero, puoi rievocarla in quella lane pagando 2 mana Sangue e sacrificando una creatura che controlli.
+- **Upgrade** — Pagando il costo in ingranaggi indicato, la creatura diventa la forma successiva, conservando lane, copertura, counter e danni. Per Ingegnere la condizione è essere coperta da una Struttura Meccanico. Le forme ottenibili solo tramite Upgrade non possono stare nel mazzo.
 - **Mantenimento** — Speciale: si paga nella fase Mantenimenti speciali. Normale: nella fase Mantenimenti normali. Puoi scegliere di non pagare: in quel caso il permanente va al cimitero (per i Terreni: viene distrutto).
 - **Osserva X** — Guarda le prime X carte del tuo mazzo. Puoi mettere un qualsiasi numero di quelle carte in fondo al mazzo, nell'ordine che vuoi; le altre restano in cima nell'ordine in cui erano. Poi l'effetto prosegue (per Legge caldaica: pesca tre carte).
 - **Esilio** — Zona fuori dal gioco: una carta esiliata non è in mano, nel mazzo né nel cimitero, e gli effetti che riguardano il cimitero non la riguardano. Con Agorrare, la carta Magia esiliata può essere giocata senza pagarne il costo di mana solo durante il tuo prossimo turno, rispettando le normali regole di tempo; se non la giochi in quel turno, resta esiliata.
@@ -68,7 +68,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 ### Praterie
 Terreno · produce 1 Botanico, 3 slot Struttura · stato: definitiva
 
-Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature in questa lane hanno +1 vita massima.
+Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature scoperte in questa lane hanno +1 vita massima.
 
 ### Campo agricolo
 Terreno · produce 1 Botanico, 2 slot Struttura · stato: definitiva
@@ -108,7 +108,7 @@ Innesco — Ogni volta che una creatura avversaria attacca questa lane, quella c
 ### Necrosi
 Incantesimo · 1 Sangue, 2 Generico · stato: definitiva
 
-Incantesimo su un Terreno bersaglio per 3 turni. Innesco — All'inizio del turno del controllore di questo Terreno, ogni creatura in questa lane, coperta o scoperta, subisce 1 danno.
+Incantesimo su un Terreno bersaglio per 3 turni. Innesco — All'inizio del turno del controllore di questo Terreno, ogni creatura scoperta in questa lane subisce 1 danno. Le creature coperte sono immuni.
 
 ### Luria (Citta)
 Terreno · produce 2 Luce, 2 slot Struttura · stato: definitiva
@@ -123,7 +123,7 @@ Innesco — All'inizio del tuo turno, se non controlli creature né Strutture in
 ### Foresta degli spiriti animali
 Terreno · produce 1 Luce, 1 Botanico, 0 slot Struttura · stato: definitiva
 
-Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno.
+Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno. (Nel pool attuale non esistono creature Animale o Spirito Luce: gli effetti di questa carta sono inerti finché non entreranno nel pool.)
 
 ### Monti dei miracoli
 Terreno · produce 1 Luce, 1 Mente, 1 slot Struttura · stato: definitiva
@@ -133,7 +133,7 @@ Continuo — Se controlli una Struttura in questa lane, conta le Magie oggetto c
 ### Yorkweather City
 Terreno · produce 1 Meccanico, 3 slot Struttura · stato: definitiva
 
-Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature che controlli hanno +1/+1.
+Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature scoperte che controlli hanno +1/+1.
 
 ### Centrale di produzione R-13
 Terreno · produce 2 Meccanico, 2 slot Struttura · stato: definitiva
@@ -143,17 +143,17 @@ Attivata — Mentre giochi una creatura Robot, puoi sacrificare creature coperte
 ### Big EB 7600
 Terreno · produce 3 Meccanico, 1 slot Struttura · stato: definitiva
 
-Continuo — Le creature che controlli hanno +1/+1. Innesco — Alla fine del tuo turno, se controlli creature con attacco superiore a 3, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.
+Continuo — Le creature scoperte che controlli hanno +1/+1. Innesco — Alla fine del tuo turno, se controlli creature scoperte con attacco superiore a 3, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.
 
 ### Granaio
 Struttura · 1 Generico · stato: definitiva
 
-Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura recupera 1 vita.
+Innesco — All'inizio del tuo turno, la creatura coperta da questa Struttura recupera 1 vita.
 
 ### Caverna
 Struttura · 1 Generico · stato: definitiva
 
-Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura ottiene +1 vita massima permanente e recupera 1 vita.
+Innesco — All'inizio del tuo turno, la creatura coperta da questa Struttura ottiene +1 vita massima permanente e recupera 1 vita.
 
 ### Sede del seme
 Struttura · 1 Botanico, 1 Generico · stato: definitiva
@@ -168,7 +168,7 @@ Difensiva. Attivata (in qualunque momento, più volte) — Paga 1 vegetale: infl
 ### Casa fungo
 Struttura · 1 Botanico, 1 Generico · stato: definitiva
 
-Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 3 vegetali: crea una copia token di questa creatura nella stessa lane».
+Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 2 vegetali: crea una copia token di questa creatura nella stessa lane».
 
 ### Triste castello di Caroto
 Struttura · 1 Botanico, 3 Generico · stato: definitiva
@@ -183,7 +183,7 @@ Contiene fino a 10 ingranaggi. Innesco — All'inizio del tuo turno, ottieni 1 i
 ### Raffinamento BioTech
 Struttura · 1 Meccanico · stato: definitiva
 
-Contiene fino a 20 ingranaggi. Continuo — Le creature Robot e Bioguerriero coperte da questa Struttura da 2 turni possono ottenere un counter +1/+1 pagando 3 ingranaggi ciascuna. Le creature con Upgrade possono effettuare Upgrade pagando il costo in ingranaggi indicato sulla carta.
+Contiene fino a 20 ingranaggi. Continuo — La creatura Robot o Bioguerriero coperta da questa Struttura da 2 turni può ottenere un counter +1/+1 pagando 3 ingranaggi. Le creature con Upgrade possono effettuare Upgrade pagando il costo in ingranaggi indicato sulla carta.
 
 ### Maiale
 Creatura · Bestia · 1 Botanico, 1 Generico 1/1 · stato: definitiva
@@ -228,7 +228,7 @@ Innesco — Se una Struttura nella stessa lane sta per essere distrutta, puoi sa
 ### Bombospino
 Creatura · Bestia Arbusto · 1 Botanico, 1 Generico 1/3 · stato: definitiva
 
-Contiene fino a 5 vegetali. Innesco — Se i tuoi vegetali superano la capacità totale di contenimento a causa di questa creatura, distruggi questa creatura e perdi i vegetali in eccesso.
+Contiene fino a 5 vegetali. Innesco — Se i tuoi vegetali superano la capacità totale di contenimento, questa creatura muore e perdi i vegetali contenuti in essa.
 
 ### Draghetto del frutteto
 Creatura · Bestia · 2 Botanico, 2 Generico 2/2 · stato: definitiva
@@ -248,7 +248,7 @@ Upgrade — Paga 3 ingranaggi: questa creatura diventa G.R. Evolving Machine 0.1
 ### Ingegnere
 Creatura · Ingegnere · 1 Meccanico 0/1 · stato: definitiva
 
-Upgrade — Se questa creatura e un Rottami sono coperti dalla stessa Fonderia BioTech, paga 5 ingranaggi: diventa Ingegnere Mk II, conservando counter e danni.
+Upgrade — Se questa creatura è coperta da una Struttura Meccanico, paga 5 ingranaggi: diventa Ingegnere Mk II, conservando counter e danni.
 
 ### Semitrappola
 Magia trappola · 3 Botanico · stato: definitiva
@@ -268,7 +268,7 @@ Rapida — Bersaglio: una creatura. Effetto: la sua vita massima aumenta di 1 in
 ### Ripristino creature
 Magia normale · 1 Luce, 2 Generico · stato: definitiva
 
-Cura tutte le creature che controlli, coperte o scoperte.
+Cura tutte le creature scoperte che controlli.
 
 ### Architettare
 Magia normale · 2 Luce · stato: definitiva
@@ -278,7 +278,7 @@ Riprendi in mano una carta Struttura bersaglio dal tuo cimitero.
 ### Serenità
 Incantesimo · 1 Luce, 2 Generico · stato: definitiva
 
-Incantesimo su un Terreno bersaglio per 4 turni. Continuo — Le creature in questa lane hanno +2 vita massima.
+Incantesimo su un Terreno bersaglio per 4 turni. Continuo — Le creature scoperte in questa lane hanno +2 vita massima.
 
 ### Olio per guarnizioni
 Magia rapida · 3 Generico, 1 Meccanico · stato: definitiva
@@ -303,15 +303,15 @@ Sospendi una creatura bersaglio per 3 turni.
 ### Parassita del maiale
 Magia normale · 1 Botanico · stato: definitiva
 
-Una creatura bersaglio diventa Infetta. Attivata (in qualunque momento) — Paga 3 vegetali: una creatura bersaglio nella stessa lane di una creatura Infetta diventa Infetta.
+Una creatura scoperta bersaglio diventa Infetta. Attivata (in qualunque momento) — Paga 1 vegetale: una creatura scoperta bersaglio nella stessa lane di una creatura Infetta diventa Infetta.
 
 ### Ripristino del Paesaggio
 Magia normale · 3 Generico · stato: definitiva
 
-Scegli una tua lane: Terreno, Strutture e creature in quella lane tornano allo stato in cui erano alla fine del tuo turno precedente. Trappole, reliquie e counter non vengono ripristinati.
+Scegli una tua lane: Terreno, Strutture, creature, Magia trappola piazzata e Incantesimi su quel Terreno in quella lane tornano allo stato in cui erano alla fine del tuo turno precedente, inclusi counter e stati. Le reliquie, che non sono legate alla lane, non vengono ripristinate.
 
 ### Carnificazione
-Magia normale · 4 Generico · stato: definitiva
+Magia normale · 3 Generico · stato: definitiva
 
 Tutte le creature scoperte in campo diventano Poltiglia di carne 2/2 e perdono tutte le abilità. Le creature coperte non vengono trasformate. I counter restano.
 
@@ -348,17 +348,17 @@ Attivata (una volta per turno) — Scambia la lane di questa Struttura con quell
 ### Frassino dell'impiccato
 Struttura · 2 Botanico · stato: definitiva
 
-Continuo — Puoi pagare il mantenimento di una creatura in questa lane con 1 vegetale invece del suo costo normale. Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura: se è coperta da più di 3 turni, tira 1d6; con 5 o 6 diventa Aberrazione filiforme 0/1, altrimenti ottieni 1 vegetale. Negli altri casi ottieni 1 vegetale.
+Continuo — Puoi pagare il mantenimento di una creatura in questa lane con 1 vegetale invece del suo costo normale. Innesco — All'inizio del tuo turno, se la creatura coperta da questa Struttura è coperta da più di 3 turni, tira 1d6: con 5 o 6 diventa Aberrazione filiforme 0/1, altrimenti ottieni 1 vegetale. Negli altri casi ottieni 1 vegetale.
 
 ### Tempio del sacrificio del girasole
 Struttura · 2 Botanico, 2 Generico · stato: definitiva
 
-Continuo — Finché una creatura è coperta da questa Struttura, ogni tuo effetto che produce vegetali ne produce 1 aggiuntivo. Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura subisce 1 danno.
+Continuo — Finché una creatura è coperta da questa Struttura, ogni tuo effetto che produce vegetali ne produce 1 aggiuntivo. Innesco — All'inizio del tuo turno, la creatura coperta da questa Struttura subisce 1 danno.
 
 ### Vegefabbrica di vegetorture
 Struttura · 3 Botanico, 1 Generico · stato: definitiva
 
-Attivata (in qualunque momento) — Paga 2 vegetali e sacrifica una creatura coperta da questa Struttura: prendi il controllo di una creatura avversaria bersaglio e mettila coperta da questa Struttura. Innesco — All'inizio del tuo turno, ogni creatura rubata coperta da questa Struttura subisce 1 danno.
+Attivata (in qualunque momento) — Paga 2 vegetali e sacrifica la creatura coperta da questa Struttura: prendi il controllo di una creatura avversaria scoperta bersaglio e mettila coperta da questa Struttura. Innesco — All'inizio del tuo turno, se la creatura coperta da questa Struttura è una creatura rubata, subisce 1 danno.
 
 ### Bonosmaitropekia
 Creatura · Bestia Agricoltore · 2 Botanico, 2 Generico 4/4 · stato: definitiva
@@ -368,7 +368,7 @@ Costo aggiuntivo: 3 vegetali. Può essere giocata su qualsiasi Terreno, ignorand
 ### Florastasia Papvonka
 Creatura · Umano Leggendaria · 5 Botanico 0/0 · stato: definitiva
 
-Leggendaria. Mantenimento speciale: 2 vegetali. Attacco e vita massima pari ai tuoi vegetali. Continuo — Le creature che controlli hanno Incorruttibile e «Quando questa creatura va al cimitero, ottieni Rinvigorisci».
+Leggendaria. Mantenimento speciale: 2 vegetali. Attacco e vita massima pari ai tuoi vegetali. Continuo — Le creature scoperte che controlli (inclusa questa) hanno Incorruttibile e «Quando questa creatura va al cimitero, ottieni Rinvigorisci».
 
 ### Bolle d'erba
 Creatura · Mistica · 2 Botanico 0/1 · stato: definitiva
@@ -428,7 +428,7 @@ Forma assunta tramite Carnificazione. Nessuna abilità.
 ### Organigramma della disperazione
 Magia normale · 4 Generico · stato: definitiva
 
-Ogni giocatore, per ciascuna delle proprie Strutture vuote, sceglie una propria creatura scoperta e la mette coperta da quella Struttura (una creatura per Struttura, rispettando l'identità di mana della lane). Le altre creature scoperte di quel giocatore vanno al cimitero. Tutte le creature coperte diventano Depresse.
+Ogni giocatore, per ciascuna delle proprie Strutture vuote, sceglie una propria creatura scoperta e la mette coperta da quella Struttura (una creatura per Struttura, rispettando l'identità di mana della lane). Le altre creature scoperte di quel giocatore vanno al cimitero. Le creature messe coperte da questo effetto diventano Depresse; le creature già coperte non vengono colpite.
 
 ### Cannibale di pietra
 Creatura · Golem · 4 Generico 3/5 · stato: definitiva
@@ -708,7 +708,7 @@ Innesco — La prima volta che peschi una carta in ogni turno, Osserva 1.
 ### Stregone della solitudine
 Creatura · Umano Stregone · 2 Mente, 1 Generico 2/1 · stato: definitiva
 
-Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola: non paghi il costo di spostamento e non usi lo spostamento del turno.
+Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola, senza usare lo spostamento del turno.
 
 ### Testuggine temporale
 Creatura · Bestia · 4 Mente 2/4 · stato: definitiva
@@ -743,7 +743,7 @@ Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente.
 ### Fiume di sangue
 Terreno · produce 2 Sangue, 2 slot Struttura · stato: definitiva
 
-Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — All'inizio del tuo turno, ogni creatura non Zombie in questa lane subisce 1 danno.
+Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — All'inizio del tuo turno, ogni creatura scoperta non Zombie in questa lane subisce 1 danno.
 
 ### Caveau sinistro
 Terreno · produce 1 Sangue, 3 slot Struttura · stato: definitiva
@@ -753,7 +753,7 @@ Innesco — Ogni volta che una creatura in questa lane va al cimitero, metti un 
 ### Pianura lancinante
 Terreno · produce 3 Sangue, 1 slot Struttura · stato: definitiva
 
-Innesco — All'inizio del tuo turno, ogni creatura in questa lane subisce 1 danno.
+Innesco — All'inizio del tuo turno, ogni creatura scoperta in questa lane subisce 1 danno.
 
 ### Festa delle baccanti
 Terreno · produce 2 Sangue, 3 slot Struttura · stato: definitiva
@@ -888,7 +888,7 @@ Aperta — Non può avere una carta Magia trappola.
 ### Cittadella d'argento
 Terreno · produce 5 Generico, 1 slot Struttura · stato: definitiva
 
-Aperta — Non può avere una carta Magia trappola. Continuo — Le creature generiche in questa lane sono Incorruttibili.
+Aperta — Non può avere una carta Magia trappola. Continuo — Le creature generiche scoperte in questa lane sono Incorruttibili.
 
 ### Frutteto del tutto
 Terreno · produce 1 Generico, 1 slot Struttura · stato: definitiva
@@ -953,7 +953,7 @@ Aperta — Non può avere una carta Magia trappola.
 ### Mecenate erbivoro
 Creatura · Umano · 3 Botanico 3/3 · stato: definitiva
 
-Continuo — Le altre creature botaniche in questa lane hanno +1/+1.
+Continuo — Le altre creature botaniche scoperte in questa lane hanno +1/+1.
 
 ### Malumaca
 Creatura · Bestia · 1 Botanico 1/1 · stato: definitiva
@@ -968,10 +968,10 @@ Ciclo 1. Innesco — Quando questa creatura entra in campo, distruggi una carta 
 ### Richiamo della natura
 Magia rapida · 4 Botanico · stato: definitiva
 
-Rapida — Puoi pagare 4 vegetali invece del costo di mana di questa carta. Le creature che controlli hanno +3 vita massima fino alla fine del turno.
+Rapida — Puoi pagare 4 vegetali invece del costo di mana di questa carta. Le creature scoperte che controlli hanno +3/+3 fino alla fine del turno.
 
 ### Severance
-Magia normale · — · stato: definitiva
+Magia normale · 2 Generico · stato: definitiva
 
 Perdi metà della tua vita attuale, arrotondata per eccesso. Un giocatore bersaglio Macina un numero di carte pari a metà del suo mazzo, arrotondato per eccesso.
 
@@ -998,7 +998,7 @@ Patto di sangue — Una creatura coperta da questa Struttura non può uscire fin
 ### Castello soffrire
 Struttura · 4 Sangue · stato: definitiva
 
-Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura subisce 1 danno, ottiene +1 attacco in modo permanente e acquisisce Incorruttibile in modo permanente.
+Innesco — All'inizio del tuo turno, la creatura coperta da questa Struttura subisce 1 danno, ottiene +1 attacco in modo permanente e acquisisce Incorruttibile in modo permanente.
 
 ### Prigioni di Saegan
 Struttura · 2 Sangue, 1 Generico · stato: definitiva
@@ -1016,9 +1016,9 @@ Terreno · produce 1 Sangue, 1 slot Struttura · stato: definitiva
 Innesco — Ogni volta che una creatura in questa lane va al cimitero, puoi pagare 2 vita. Se lo fai, crea in questa lane un token creatura Zombie 1/1.
 
 ### Valanga di sangue
-Magia normale · 6 Sangue · stato: definitiva
+Magia normale · 4 Sangue, 2 Generico · stato: definitiva
 
-Ciascun giocatore sceglie un Terreno che controlla. Distruggi quei Terreni e tutto ciò che si trova nelle loro lane: Strutture, creature coperte o scoperte, Magie trappola piazzate e Incantesimi su quei Terreni.
+Ciascun giocatore sceglie un Terreno che controlla. Distruggi quei Terreni e, nelle loro lane, le Strutture, le creature scoperte, le Magie trappola piazzate e gli Incantesimi su quei Terreni. Le creature coperte sopravvivono, si scoprono e si spostano in un’altra lane legale; se non ce n’è una, vanno al cimitero.
 
 ### Paladino di Combrance
 Creatura · Umano Guerriero · 3 Luce, 1 Generico 4/4 · stato: definitiva
@@ -1028,25 +1028,25 @@ Entra in campo con un counter Scudo.
 ### Urlatore onesto
 Creatura · Umano Guerriero · 3 Luce 3/2 · stato: definitiva
 
-Continuo — Le creature Umano che controlli hanno +1 attacco.
+Continuo — Le creature Umano scoperte che controlli hanno +1 attacco.
 
 ### Cataclisma divino
-Magia normale · 6 Luce · stato: definitiva
+Magia normale · 4 Luce, 2 Generico · stato: definitiva
 
-Distruggi tutte le Strutture e tutte le creature in campo, coperte o scoperte.
+Distruggi tutte le Strutture e tutte le creature scoperte in campo. Le creature coperte sopravvivono e si scoprono nella loro lane.
 
 ### Tempesta mentale
-Magia normale · 6 Mente · stato: definitiva
+Magia normale · 4 Mente, 2 Generico · stato: definitiva
 
-Fai tornare in mano dei rispettivi proprietari tutte le creature e tutte le Strutture in campo, coperte o scoperte. I token che tornerebbero in mano scompaiono invece.
+Fai tornare in mano dei rispettivi proprietari tutte le creature scoperte e tutte le Strutture in campo. I token scoperti che tornerebbero in mano scompaiono invece. Le creature coperte restano in campo e si scoprono nella loro lane.
 
 ### Terremoto meccanico
-Magia normale · 6 Meccanico · stato: definitiva
+Magia normale · 4 Meccanico, 2 Generico · stato: definitiva
 
 Nelle prossime 3 fasi Produzioni di ciascun giocatore, a partire dalla prossima, i Terreni non producono mana. Le altre fonti di mana funzionano normalmente.
 
 ### Ritorno all'humus
-Magia normale · 6 Botanico · stato: definitiva
+Magia normale · 4 Botanico, 2 Generico · stato: definitiva
 
 Distruggi tutte le Magie reliquia in campo.
 

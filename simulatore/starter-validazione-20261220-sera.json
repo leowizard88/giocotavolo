@@ -1,0 +1,943 @@
+{
+ "matrice": {
+  "starter-botanico": {
+   "starter-mente": {
+    "vittorie": 513,
+    "partite": 1000,
+    "su_100": 51.3
+   },
+   "starter-sangue": {
+    "vittorie": 486,
+    "partite": 1000,
+    "su_100": 48.6
+   },
+   "starter-luce": {
+    "vittorie": 530,
+    "partite": 1000,
+    "su_100": 53.0
+   },
+   "starter-meccanico": {
+    "vittorie": 549,
+    "partite": 1000,
+    "su_100": 54.9
+   },
+   "_media": {
+    "vittorie": 2078,
+    "partite": 4000,
+    "su_100": 52.0
+   }
+  },
+  "starter-mente": {
+   "starter-botanico": {
+    "vittorie": 487,
+    "partite": 1000,
+    "su_100": 48.7
+   },
+   "starter-sangue": {
+    "vittorie": 503,
+    "partite": 1000,
+    "su_100": 50.3
+   },
+   "starter-luce": {
+    "vittorie": 521,
+    "partite": 1000,
+    "su_100": 52.1
+   },
+   "starter-meccanico": {
+    "vittorie": 482,
+    "partite": 1000,
+    "su_100": 48.2
+   },
+   "_media": {
+    "vittorie": 1993,
+    "partite": 4000,
+    "su_100": 49.8
+   }
+  },
+  "starter-sangue": {
+   "starter-botanico": {
+    "vittorie": 514,
+    "partite": 1000,
+    "su_100": 51.4
+   },
+   "starter-mente": {
+    "vittorie": 497,
+    "partite": 1000,
+    "su_100": 49.7
+   },
+   "starter-luce": {
+    "vittorie": 484,
+    "partite": 1000,
+    "su_100": 48.4
+   },
+   "starter-meccanico": {
+    "vittorie": 479,
+    "partite": 1000,
+    "su_100": 47.9
+   },
+   "_media": {
+    "vittorie": 1974,
+    "partite": 4000,
+    "su_100": 49.4
+   }
+  },
+  "starter-luce": {
+   "starter-botanico": {
+    "vittorie": 470,
+    "partite": 1000,
+    "su_100": 47.0
+   },
+   "starter-mente": {
+    "vittorie": 479,
+    "partite": 1000,
+    "su_100": 47.9
+   },
+   "starter-sangue": {
+    "vittorie": 516,
+    "partite": 1000,
+    "su_100": 51.6
+   },
+   "starter-meccanico": {
+    "vittorie": 481,
+    "partite": 1000,
+    "su_100": 48.1
+   },
+   "_media": {
+    "vittorie": 1946,
+    "partite": 4000,
+    "su_100": 48.6
+   }
+  },
+  "starter-meccanico": {
+   "starter-botanico": {
+    "vittorie": 451,
+    "partite": 1000,
+    "su_100": 45.1
+   },
+   "starter-mente": {
+    "vittorie": 518,
+    "partite": 1000,
+    "su_100": 51.8
+   },
+   "starter-sangue": {
+    "vittorie": 521,
+    "partite": 1000,
+    "su_100": 52.1
+   },
+   "starter-luce": {
+    "vittorie": 519,
+    "partite": 1000,
+    "su_100": 51.9
+   },
+   "_media": {
+    "vittorie": 2009,
+    "partite": 4000,
+    "su_100": 50.2
+   }
+  }
+ },
+ "partite": 10000,
+ "primo_su_100": 51.8,
+ "turni_mediana": 13,
+ "turni_media": 14.3,
+ "turni_p10": 10,
+ "turni_p90": 20,
+ "lampo_max10_turni_su_100": 15.7,
+ "lunghe_min30_turni_su_100": 0.9,
+ "timeout": 0,
+ "crash": [],
+ "carte_distinte_giocate_media": 16.8,
+ "scarti_limite_mano_per_partita": 0.33,
+ "giocate_totali": [
+  [
+   "Soldato di pietra",
+   9510
+  ],
+  [
+   "Ingegnere",
+   6378
+  ],
+  [
+   "G.R. Imperfect Machine",
+   5939
+  ],
+  [
+   "Granaio",
+   5161
+  ],
+  [
+   "Agricoltore solitario",
+   5068
+  ],
+  [
+   "Viadotto qualunque",
+   4786
+  ],
+  [
+   "Fantamasma",
+   4593
+  ],
+  [
+   "Rosario",
+   4557
+  ],
+  [
+   "Fantasma della spazzatura",
+   4270
+  ],
+  [
+   "Cannibale di pietra",
+   4179
+  ],
+  [
+   "Becchino Benson",
+   4047
+  ],
+  [
+   "Fumatore incallito",
+   3923
+  ],
+  [
+   "Muro di carne",
+   3794
+  ],
+  [
+   "Zombo",
+   3754
+  ],
+  [
+   "Malumaca",
+   3389
+  ],
+  [
+   "Piccolo uomo verdura",
+   3340
+  ],
+  [
+   "Maiale",
+   3315
+  ],
+  [
+   "V.C. 34 Il Vagabondo",
+   3262
+  ],
+  [
+   "Monti dei miracoli",
+   3189
+  ],
+  [
+   "Mecenate erbivoro",
+   3146
+  ],
+  [
+   "Studioso generico",
+   3055
+  ],
+  [
+   "Confinamento",
+   3053
+  ],
+  [
+   "Fontana della beatitudine",
+   2914
+  ],
+  [
+   "Negania dei Fiori",
+   2872
+  ],
+  [
+   "Sentiero dei miracoli",
+   2831
+  ],
+  [
+   "Paladino di Combrance",
+   2735
+  ],
+  [
+   "Serenità",
+   2640
+  ],
+  [
+   "Urlatore onesto",
+   2459
+  ],
+  [
+   "Drago volante dei novi pensieri",
+   2256
+  ],
+  [
+   "Ragno delle fogne",
+   1978
+  ],
+  [
+   "Amuleto spinato",
+   1889
+  ],
+  [
+   "Prigioni di Saegan",
+   1854
+  ],
+  [
+   "Statua di sangue",
+   1852
+  ],
+  [
+   "Agorà dell'agape",
+   1766
+  ],
+  [
+   "Vortice del terrore",
+   1744
+  ],
+  [
+   "Fauno performativo",
+   1732
+  ],
+  [
+   "Villa Morte",
+   1727
+  ],
+  [
+   "Castello soffrire",
+   1710
+  ],
+  [
+   "Campi di fango",
+   1701
+  ],
+  [
+   "Lago di ghiacciavite",
+   1693
+  ],
+  [
+   "Blob di liane",
+   1692
+  ],
+  [
+   "Festa delle baccanti",
+   1665
+  ],
+  [
+   "Sismocronimetro alato",
+   1654
+  ],
+  [
+   "Pianura lancinante",
+   1612
+  ],
+  [
+   "Foresta degli spiriti animali",
+   1596
+  ],
+  [
+   "Luria",
+   1596
+  ],
+  [
+   "Boschi di sempricerna",
+   1595
+  ],
+  [
+   "Stregone della solitudine",
+   1585
+  ],
+  [
+   "Contratto vampirico",
+   1580
+  ],
+  [
+   "Necropoli",
+   1580
+  ],
+  [
+   "Big EB 7600",
+   1569
+  ],
+  [
+   "Raffinamento BioTech",
+   1566
+  ],
+  [
+   "Sede del seme",
+   1564
+  ],
+  [
+   "Caveau sinistro",
+   1564
+  ],
+  [
+   "Mangiapietrame",
+   1559
+  ],
+  [
+   "Sacrificio del sangue",
+   1559
+  ],
+  [
+   "Fantasma silvestre",
+   1557
+  ],
+  [
+   "Centrale di produzione R-13",
+   1550
+  ],
+  [
+   "Anziano",
+   1534
+  ],
+  [
+   "Emorragia",
+   1528
+  ],
+  [
+   "Fonderia BioTech",
+   1524
+  ],
+  [
+   "Mercato",
+   1515
+  ],
+  [
+   "Rovine proibite",
+   1501
+  ],
+  [
+   "Neroinina di Gulliver",
+   1492
+  ],
+  [
+   "Praterie",
+   1483
+  ],
+  [
+   "Campi giurati",
+   1480
+  ],
+  [
+   "Olio per guarnizioni meccaniche",
+   1454
+  ],
+  [
+   "Frutteto del tutto",
+   1439
+  ],
+  [
+   "Accumulatore",
+   1426
+  ],
+  [
+   "Cubo d'erba",
+   1416
+  ],
+  [
+   "Sala studi",
+   1399
+  ],
+  [
+   "Paura",
+   1305
+  ],
+  [
+   "Rianimare",
+   1224
+  ],
+  [
+   "Ripristino creature",
+   1199
+  ],
+  [
+   "Pietra di Pulsar",
+   1117
+  ],
+  [
+   "Falciatore per disabilitazioni",
+   1007
+  ],
+  [
+   "Pietra di Howller",
+   943
+  ],
+  [
+   "Endocanalizzatore",
+   915
+  ],
+  [
+   "Valanga di sangue",
+   863
+  ],
+  [
+   "Banca della memoria",
+   856
+  ],
+  [
+   "Manipolazione",
+   850
+  ],
+  [
+   "Multa mentale",
+   714
+  ],
+  [
+   "Torre di controllo",
+   709
+  ],
+  [
+   "Lillà oscuro",
+   630
+  ],
+  [
+   "Emomagia",
+   619
+  ],
+  [
+   "Inciampare",
+   583
+  ],
+  [
+   "Elisir abietto",
+   402
+  ],
+  [
+   "Angelus Novus",
+   384
+  ],
+  [
+   "Architettare",
+   240
+  ],
+  [
+   "Tempesta mentale",
+   93
+  ],
+  [
+   "Ritorno all'humus",
+   69
+  ],
+  [
+   "Ripristino strutture",
+   12
+  ],
+  [
+   "Bomba mentale",
+   2
+  ]
+ ],
+ "carta_per_mazzo": {
+  "starter-botanico|Agricoltore solitario": {
+   "partite_giocata": 3219,
+   "vittorie_su_100": 50.5
+  },
+  "starter-botanico|Banca della memoria": {
+   "partite_giocata": 856,
+   "vittorie_su_100": 56.4
+  },
+  "starter-botanico|Blob di liane": {
+   "partite_giocata": 1686,
+   "vittorie_su_100": 46.6
+  },
+  "starter-botanico|Boschi di sempricerna": {
+   "partite_giocata": 1595,
+   "vittorie_su_100": 63.4
+  },
+  "starter-botanico|Campi giurati": {
+   "partite_giocata": 1480,
+   "vittorie_su_100": 49.9
+  },
+  "starter-botanico|Confinamento": {
+   "partite_giocata": 1433,
+   "vittorie_su_100": 54.5
+  },
+  "starter-botanico|Cubo d'erba": {
+   "partite_giocata": 1416,
+   "vittorie_su_100": 53.5
+  },
+  "starter-botanico|Falciatore per disabilitazioni": {
+   "partite_giocata": 1002,
+   "vittorie_su_100": 62.5
+  },
+  "starter-botanico|Fantasma silvestre": {
+   "partite_giocata": 1553,
+   "vittorie_su_100": 59.6
+  },
+  "starter-botanico|Fauno performativo": {
+   "partite_giocata": 1731,
+   "vittorie_su_100": 52.3
+  },
+  "starter-botanico|Fontana della beatitudine": {
+   "partite_giocata": 1178,
+   "vittorie_su_100": 53.7
+  },
+  "starter-botanico|Foresta degli spiriti animali": {
+   "partite_giocata": 1596,
+   "vittorie_su_100": 56.0
+  },
+  "starter-botanico|Lillà oscuro": {
+   "partite_giocata": 630,
+   "vittorie_su_100": 55.6
+  },
+  "starter-botanico|Maiale": {
+   "partite_giocata": 2621,
+   "vittorie_su_100": 51.9
+  },
+  "starter-botanico|Malumaca": {
+   "partite_giocata": 2675,
+   "vittorie_su_100": 53.4
+  },
+  "starter-botanico|Mecenate erbivoro": {
+   "partite_giocata": 2535,
+   "vittorie_su_100": 67.9
+  },
+  "starter-botanico|Mercato": {
+   "partite_giocata": 1515,
+   "vittorie_su_100": 48.3
+  },
+  "starter-botanico|Negania dei Fiori": {
+   "partite_giocata": 2306,
+   "vittorie_su_100": 60.0
+  },
+  "starter-botanico|Piccolo uomo verdura": {
+   "partite_giocata": 2635,
+   "vittorie_su_100": 51.3
+  },
+  "starter-botanico|Praterie": {
+   "partite_giocata": 1483,
+   "vittorie_su_100": 48.9
+  },
+  "starter-botanico|Ritorno all'humus": {
+   "partite_giocata": 69,
+   "vittorie_su_100": 56.5
+  },
+  "starter-botanico|Sede del seme": {
+   "partite_giocata": 1554,
+   "vittorie_su_100": 52.5
+  },
+  "starter-luce|Accumulatore": {
+   "partite_giocata": 1426,
+   "vittorie_su_100": 44.0
+  },
+  "starter-luce|Angelus Novus": {
+   "partite_giocata": 384,
+   "vittorie_su_100": 70.1
+  },
+  "starter-luce|Architettare": {
+   "partite_giocata": 218,
+   "vittorie_su_100": 43.6
+  },
+  "starter-luce|Cannibale di pietra": {
+   "partite_giocata": 1707,
+   "vittorie_su_100": 55.7
+  },
+  "starter-luce|Confinamento": {
+   "partite_giocata": 1620,
+   "vittorie_su_100": 49.8
+  },
+  "starter-luce|Elisir abietto": {
+   "partite_giocata": 402,
+   "vittorie_su_100": 84.3
+  },
+  "starter-luce|Fontana della beatitudine": {
+   "partite_giocata": 1584,
+   "vittorie_su_100": 46.6
+  },
+  "starter-luce|Granaio": {
+   "partite_giocata": 1676,
+   "vittorie_su_100": 46.7
+  },
+  "starter-luce|Luria": {
+   "partite_giocata": 1596,
+   "vittorie_su_100": 63.7
+  },
+  "starter-luce|Monti dei miracoli": {
+   "partite_giocata": 1497,
+   "vittorie_su_100": 47.8
+  },
+  "starter-luce|Paladino di Combrance": {
+   "partite_giocata": 2190,
+   "vittorie_su_100": 65.7
+  },
+  "starter-luce|Ripristino creature": {
+   "partite_giocata": 1113,
+   "vittorie_su_100": 46.1
+  },
+  "starter-luce|Rosario": {
+   "partite_giocata": 2977,
+   "vittorie_su_100": 49.7
+  },
+  "starter-luce|Rovine proibite": {
+   "partite_giocata": 1501,
+   "vittorie_su_100": 58.0
+  },
+  "starter-luce|Sentiero dei miracoli": {
+   "partite_giocata": 1380,
+   "vittorie_su_100": 41.5
+  },
+  "starter-luce|Serenità": {
+   "partite_giocata": 2180,
+   "vittorie_su_100": 46.9
+  },
+  "starter-luce|Sismocronimetro alato": {
+   "partite_giocata": 1648,
+   "vittorie_su_100": 48.5
+  },
+  "starter-luce|Soldato di pietra": {
+   "partite_giocata": 2678,
+   "vittorie_su_100": 51.9
+  },
+  "starter-luce|Urlatore onesto": {
+   "partite_giocata": 1989,
+   "vittorie_su_100": 67.6
+  },
+  "starter-luce|Viadotto qualunque": {
+   "partite_giocata": 1557,
+   "vittorie_su_100": 36.6
+  },
+  "starter-meccanico|Big EB 7600": {
+   "partite_giocata": 1569,
+   "vittorie_su_100": 70.9
+  },
+  "starter-meccanico|Cannibale di pietra": {
+   "partite_giocata": 2040,
+   "vittorie_su_100": 59.5
+  },
+  "starter-meccanico|Centrale di produzione R-13": {
+   "partite_giocata": 1550,
+   "vittorie_su_100": 53.8
+  },
+  "starter-meccanico|Fonderia BioTech": {
+   "partite_giocata": 1519,
+   "vittorie_su_100": 49.6
+  },
+  "starter-meccanico|Frutteto del tutto": {
+   "partite_giocata": 1439,
+   "vittorie_su_100": 41.5
+  },
+  "starter-meccanico|G.R. Imperfect Machine": {
+   "partite_giocata": 3323,
+   "vittorie_su_100": 51.8
+  },
+  "starter-meccanico|Granaio": {
+   "partite_giocata": 1604,
+   "vittorie_su_100": 48.4
+  },
+  "starter-meccanico|Ingegnere": {
+   "partite_giocata": 3483,
+   "vittorie_su_100": 49.5
+  },
+  "starter-meccanico|Olio per guarnizioni meccaniche": {
+   "partite_giocata": 1092,
+   "vittorie_su_100": 67.1
+  },
+  "starter-meccanico|Raffinamento BioTech": {
+   "partite_giocata": 1562,
+   "vittorie_su_100": 49.1
+  },
+  "starter-meccanico|Sentiero dei miracoli": {
+   "partite_giocata": 1451,
+   "vittorie_su_100": 42.9
+  },
+  "starter-meccanico|Soldato di pietra": {
+   "partite_giocata": 2963,
+   "vittorie_su_100": 57.1
+  },
+  "starter-meccanico|V.C. 34 Il Vagabondo": {
+   "partite_giocata": 2034,
+   "vittorie_su_100": 67.3
+  },
+  "starter-meccanico|Viadotto qualunque": {
+   "partite_giocata": 1505,
+   "vittorie_su_100": 50.2
+  },
+  "starter-mente|Agorà dell'agape": {
+   "partite_giocata": 1766,
+   "vittorie_su_100": 59.1
+  },
+  "starter-mente|Anziano": {
+   "partite_giocata": 1520,
+   "vittorie_su_100": 54.6
+  },
+  "starter-mente|Bomba mentale": {
+   "partite_giocata": 2,
+   "vittorie_su_100": 100.0
+  },
+  "starter-mente|Drago volante dei novi pensieri": {
+   "partite_giocata": 1850,
+   "vittorie_su_100": 63.7
+  },
+  "starter-mente|Endocanalizzatore": {
+   "partite_giocata": 915,
+   "vittorie_su_100": 69.5
+  },
+  "starter-mente|Fantamasma": {
+   "partite_giocata": 3010,
+   "vittorie_su_100": 55.3
+  },
+  "starter-mente|Fantasma della spazzatura": {
+   "partite_giocata": 2814,
+   "vittorie_su_100": 58.4
+  },
+  "starter-mente|Inciampare": {
+   "partite_giocata": 583,
+   "vittorie_su_100": 61.4
+  },
+  "starter-mente|Lago di ghiacciavite": {
+   "partite_giocata": 1693,
+   "vittorie_su_100": 59.0
+  },
+  "starter-mente|Manipolazione": {
+   "partite_giocata": 850,
+   "vittorie_su_100": 67.4
+  },
+  "starter-mente|Monti dei miracoli": {
+   "partite_giocata": 1692,
+   "vittorie_su_100": 53.3
+  },
+  "starter-mente|Multa mentale": {
+   "partite_giocata": 714,
+   "vittorie_su_100": 65.8
+  },
+  "starter-mente|Neroinina di Gulliver": {
+   "partite_giocata": 1492,
+   "vittorie_su_100": 44.4
+  },
+  "starter-mente|Pietra di Howller": {
+   "partite_giocata": 943,
+   "vittorie_su_100": 63.4
+  },
+  "starter-mente|Pietra di Pulsar": {
+   "partite_giocata": 1117,
+   "vittorie_su_100": 56.0
+  },
+  "starter-mente|Ripristino strutture": {
+   "partite_giocata": 12,
+   "vittorie_su_100": 50.0
+  },
+  "starter-mente|Sala studi": {
+   "partite_giocata": 1375,
+   "vittorie_su_100": 49.7
+  },
+  "starter-mente|Soldato di pietra": {
+   "partite_giocata": 1580,
+   "vittorie_su_100": 56.3
+  },
+  "starter-mente|Stregone della solitudine": {
+   "partite_giocata": 1580,
+   "vittorie_su_100": 58.8
+  },
+  "starter-mente|Studioso generico": {
+   "partite_giocata": 2401,
+   "vittorie_su_100": 56.4
+  },
+  "starter-mente|Tempesta mentale": {
+   "partite_giocata": 93,
+   "vittorie_su_100": 38.7
+  },
+  "starter-mente|Torre di controllo": {
+   "partite_giocata": 702,
+   "vittorie_su_100": 65.8
+  },
+  "starter-mente|Viadotto qualunque": {
+   "partite_giocata": 1724,
+   "vittorie_su_100": 47.3
+  },
+  "starter-sangue|Amuleto spinato": {
+   "partite_giocata": 1889,
+   "vittorie_su_100": 55.6
+  },
+  "starter-sangue|Becchino Benson": {
+   "partite_giocata": 3062,
+   "vittorie_su_100": 55.4
+  },
+  "starter-sangue|Campi di fango": {
+   "partite_giocata": 1701,
+   "vittorie_su_100": 54.3
+  },
+  "starter-sangue|Castello soffrire": {
+   "partite_giocata": 1704,
+   "vittorie_su_100": 41.2
+  },
+  "starter-sangue|Caveau sinistro": {
+   "partite_giocata": 1564,
+   "vittorie_su_100": 49.7
+  },
+  "starter-sangue|Contratto vampirico": {
+   "partite_giocata": 1580,
+   "vittorie_su_100": 51.1
+  },
+  "starter-sangue|Emomagia": {
+   "partite_giocata": 619,
+   "vittorie_su_100": 49.8
+  },
+  "starter-sangue|Emorragia": {
+   "partite_giocata": 1528,
+   "vittorie_su_100": 55.1
+  },
+  "starter-sangue|Festa delle baccanti": {
+   "partite_giocata": 1665,
+   "vittorie_su_100": 49.2
+  },
+  "starter-sangue|Fumatore incallito": {
+   "partite_giocata": 3017,
+   "vittorie_su_100": 54.8
+  },
+  "starter-sangue|Granaio": {
+   "partite_giocata": 1860,
+   "vittorie_su_100": 49.6
+  },
+  "starter-sangue|Mangiapietrame": {
+   "partite_giocata": 1559,
+   "vittorie_su_100": 54.9
+  },
+  "starter-sangue|Muro di carne": {
+   "partite_giocata": 2855,
+   "vittorie_su_100": 51.2
+  },
+  "starter-sangue|Necropoli": {
+   "partite_giocata": 1580,
+   "vittorie_su_100": 49.8
+  },
+  "starter-sangue|Paura": {
+   "partite_giocata": 1305,
+   "vittorie_su_100": 42.3
+  },
+  "starter-sangue|Pianura lancinante": {
+   "partite_giocata": 1612,
+   "vittorie_su_100": 44.8
+  },
+  "starter-sangue|Prigioni di Saegan": {
+   "partite_giocata": 1843,
+   "vittorie_su_100": 49.8
+  },
+  "starter-sangue|Ragno delle fogne": {
+   "partite_giocata": 1971,
+   "vittorie_su_100": 53.6
+  },
+  "starter-sangue|Rianimare": {
+   "partite_giocata": 1224,
+   "vittorie_su_100": 57.4
+  },
+  "starter-sangue|Sacrificio del sangue": {
+   "partite_giocata": 1559,
+   "vittorie_su_100": 48.3
+  },
+  "starter-sangue|Statua di sangue": {
+   "partite_giocata": 1852,
+   "vittorie_su_100": 60.7
+  },
+  "starter-sangue|Valanga di sangue": {
+   "partite_giocata": 863,
+   "vittorie_su_100": 44.6
+  },
+  "starter-sangue|Villa Morte": {
+   "partite_giocata": 1719,
+   "vittorie_su_100": 49.6
+  },
+  "starter-sangue|Vortice del terrore": {
+   "partite_giocata": 1744,
+   "vittorie_su_100": 49.4
+  },
+  "starter-sangue|Zombo": {
+   "partite_giocata": 2821,
+   "vittorie_su_100": 57.1
+  }
+ }
+}

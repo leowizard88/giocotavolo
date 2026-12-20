@@ -4,9 +4,17 @@ Data: 2026-12-20. Script: `starter_deck.py`.
 **Regole Leonardo applicate (2026-12-20 sera)**: entrare/uscire da una
 Struttura non richiede mana, solo l'azione spostamento nella fase
 spostamento; una Struttura ospita **una sola** creatura (capienza 1);
-le creature nelle Strutture **non possono essere bersaglio di nulla**
-(effetti non mirati — massa, lane, tick, sacrificio come costo, effetto
-della Struttura sull'occupante — restano come da testo). Liste e numeri
+le creature nelle Strutture **non possono essere bersaglio di nulla** e sono
+**immuni agli effetti globali**: i globali colpiscono solo le creature
+scoperte, aure/benefici propri inclusi, salvo testo esplicito sulla creatura
+coperta da quella Struttura. Ingegnere: Upgrade se coperto da una Struttura
+Meccanico. Purghe di Porcupine: Sigilla (2 Sangue + sacrificio). Foresta
+degli spiriti animali (terreno iniziale Luce) è **inerte dichiarata**: nel
+pool non esistono creature Animale/Spirito Luce, nessuna carta inventata.
+Severance costa 2 generici; Cataclisma/Terremoto/Tempesta/Valanga/Ritorno
+all'humus costano 4 elementali + 2 generici. Buff applicati: Carnificazione
+3 generici, Parassita diffusione 1 vegetale, Richiamo +3/+3 solo scoperte,
+Organigramma Depresse solo le nuove coperte, Casa fungo copia 2 vegetali. Liste e numeri
 sotto sono ricalibrati con queste regole; i dati pre-regole sono in
 `starter-deck-dati-pre-capienza1.json`. Dati: `starter-deck-dati.json`,
 liste esportabili: `starter-deck-liste.txt`, grafico matrice:
@@ -258,3 +266,23 @@ ottimizzate e validate come queste.
 - Non verificato: equivalenza Godot, gioco umano, starter in mano a
   principianti (curva/apprendimento non misurati), mirror starter contro se
   stesso a 2000 (il primo 51 e' pooled su pairing incrociati).
+
+## Validazione decisioni 2026-12-20 sera (semi freschi)
+
+Liste invariate: con le regole nuove ogni pairing resta in 45–55 su 100,
+nessuna ricalibrazione necessaria. Validazione 1000 partite/pairing, semi
+2026122000+, posti scambiati, 0 timeout, 0 crash, primo giocatore 52 su 100,
+mediana 13 turni. Margine indicativo ±3 su 100. Dati:
+`starter-validazione-20261220-sera.json`.
+
+|  | Botanico | Mente | Sangue | Luce | Meccanico |
+|---|---:|---:|---:|---:|---:|
+| Botanico | — | 51 | 49 | 53 | 55 |
+| Mente | 49 | — | 50 | 52 | 48 |
+| Sangue | 51 | 50 | — | 48 | 48 |
+| Luce | 47 | 48 | 52 | — | 48 |
+| Meccanico | 45 | 52 | 52 | 52 | — |
+
+Buff prima/dopo (mazzo test con le 5 carte buffate vs starter Botanico,
+1000 partite, stessi semi): 34 → 40 vittorie su 100. Il confronto include
+anche globali-solo-scoperte e le altre regole nuove, non solo i buff.
