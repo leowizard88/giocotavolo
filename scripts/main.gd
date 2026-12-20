@@ -548,7 +548,7 @@ func search_named_to_hand(side,name,source):
 	log_msg("🔎 %s: %s non e' nel mazzo (%s), nessuna carta cercata"%[who(side),name,source])
 	return null
 func search_named_to_field(side,name,source):
-	# Male<->Bene (testo fonte unica): cerca nel mazzo e metti in campo in un
+	# Omino del male<->Omino del bene (testo fonte unica): cerca nel mazzo e metti in campo in un
 	# Terreno legale, poi mischia. Senza Terreno legale resta nel mazzo.
 	for c in players[side].deck:
 		if c.name==name:
@@ -1355,8 +1355,8 @@ func build_plain_backdrop():
 	# Pianura dipinta dietro il tavolo: cielo pastello, colline lontane,
 	# prato con pennellate e fiori. Shader coerente con la palette morbida
 	# (niente saturazione sparata, niente sfondo bianco).
-	var backdrop=MeshInstance3D.new(); var qm=QuadMesh.new(); qm.size=Vector2(180,44)
-	backdrop.mesh=qm; backdrop.position=Vector3(0,10,-46)
+	var backdrop=MeshInstance3D.new(); var qm=QuadMesh.new(); qm.size=Vector2(180,72)
+	backdrop.mesh=qm; backdrop.position=Vector3(0,17,-46)
 	var bsh=Shader.new()
 	bsh.code="""shader_type spatial;
 render_mode unshaded, fog_disabled, depth_draw_opaque, cull_disabled;
@@ -1364,9 +1364,9 @@ float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);
 	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
 void fragment(){
-	vec2 uv=UV;
+	vec2 uv=vec2(UV.x,1.0-UV.y);
 	// cielo pastello: azzurro polvere in alto, crema all'orizzonte
-	vec3 col=mix(vec3(0.55,0.68,0.82), vec3(0.88,0.86,0.76), smoothstep(0.0,0.52,uv.y));
+	vec3 col=mix(vec3(0.55,0.68,0.82), vec3(0.88,0.86,0.76), smoothstep(0.0,0.34,uv.y));
 	// sole morbido
 	float sun_d=distance(uv*vec2(2.2,1.0), vec2(0.42,0.16));
 	col+=vec3(0.95,0.85,0.62)*smoothstep(0.34,0.0,sun_d)*0.35;
@@ -1375,17 +1375,17 @@ void fragment(){
 	float cloud=smoothstep(0.62,0.82,cl)*smoothstep(0.42,0.18,uv.y);
 	col=mix(col, vec3(0.94,0.93,0.89), cloud*0.55);
 	// colline lontane blu-verdi
-	float hill1=0.50+sin(uv.x*9.0+1.3)*0.018+sin(uv.x*23.0)*0.008;
+	float hill1=0.32+sin(uv.x*9.0+1.3)*0.018+sin(uv.x*23.0)*0.008;
 	col=mix(col, vec3(0.45,0.58,0.52), smoothstep(hill1,hill1+0.012,uv.y));
 	// colline vicine verde salvia
-	float hill2=0.56+sin(uv.x*7.0+4.0)*0.022+sin(uv.x*17.0+2.0)*0.010;
+	float hill2=0.40+sin(uv.x*7.0+4.0)*0.022+sin(uv.x*17.0+2.0)*0.010;
 	vec3 hill_col=mix(vec3(0.42,0.60,0.40), vec3(0.55,0.68,0.44), noise(uv*vec2(30.0,60.0)));
 	col=mix(col, hill_col, smoothstep(hill2,hill2+0.012,uv.y));
 	// pianura: prato a pennellate orizzontali, più caldo verso il basso
-	float meadow=smoothstep(0.63,0.645,uv.y);
+	float meadow=smoothstep(0.48,0.495,uv.y);
 	float brush=noise(vec2(uv.x*55.0, uv.y*260.0))*0.6+noise(vec2(uv.x*14.0, uv.y*60.0))*0.4;
 	vec3 grass=mix(vec3(0.48,0.66,0.40), vec3(0.68,0.76,0.48), brush);
-	grass=mix(grass, vec3(0.76,0.74,0.50), smoothstep(0.78,1.0,uv.y)*0.45);
+	grass=mix(grass, vec3(0.76,0.74,0.50), smoothstep(0.70,1.0,uv.y)*0.45);
 	col=mix(col, grass, meadow);
 	// sentiero chiaro che si perde nella pianura
 	float path=abs(uv.x-(0.5+sin(uv.y*7.0)*0.03*(uv.y-0.63)));
@@ -1405,8 +1405,8 @@ void fragment(){
 	var bsm=ShaderMaterial.new(); bsm.shader=bsh; backdrop.material_override=bsm
 	backdrop.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(backdrop)
 	# Prato che continua sotto e intorno al tavolo fino all'orizzonte dipinto.
-	var ground=MeshInstance3D.new(); var gpm=PlaneMesh.new(); gpm.size=Vector2(260,78)
-	ground.mesh=gpm; ground.position=Vector3(0,-3.78,-2)
+	var ground=MeshInstance3D.new(); var gpm=PlaneMesh.new(); gpm.size=Vector2(260,58)
+	ground.mesh=gpm; ground.position=Vector3(0,-3.78,4)
 	var gsh=Shader.new()
 	gsh.code="""shader_type spatial;
 render_mode diffuse_lambert, specular_disabled;
@@ -5209,10 +5209,19 @@ func slugify(n):
 	while out.contains("__"): out=out.replace("__","_")
 	return out.strip_edges(true,true).trim_prefix("_").trim_suffix("_")
 
+var card_texture_cache={}
 func card_texture(card):
 	var path="res://assets/cards/"+slugify(card.name)+".png"
-	if ResourceLoader.exists(path): return load(path)
-	return load("res://assets/retro.jpg")
+	if card_texture_cache.has(path): return card_texture_cache[path]
+	var tex=null
+	if ResourceLoader.exists(path): tex=load(path)
+	if tex==null and FileAccess.file_exists(path):
+		# faccia nuova non ancora importata dall'editor: carica il PNG diretto
+		var img=Image.load_from_file(ProjectSettings.globalize_path(path))
+		if img: tex=ImageTexture.create_from_image(img)
+	if tex==null: tex=load("res://assets/retro.jpg")
+	card_texture_cache[path]=tex
+	return tex
 
 func floating_label(pos,size=30):
 	var l=Label.new(); l.position=pos; l.add_theme_font_size_override("font_size",size)
@@ -14874,7 +14883,7 @@ func run_omini_test():
 	test_assert(cava.kind=="Terreno" and cava.cost.is_empty() and cava.prod.is_empty() and cava.slots==2 and identity(cava)==["Generico"],"Cava di cristalli: Terreno identità Generico, costo {}, prod {} (niente mana), 2 slot")
 	test_assert(cava.subtype=="Leggendaria" and db_rarity(cava)=="Leggendaria" and card_keywords(cava).has("Leggendaria"),"Cava Terreno leggendario: subtype/rarita deckbuilder/box Leggendaria")
 	test_assert(find_card("Ominopoli").prod=={"Mente":1} and find_card("Ominopoli").slots==2,"Ominopoli produce 1 Mente, 2 slot")
-	test_assert(find_card("Re omino").cost=={"Luce":1,"Mente":1,"Generico":2} and find_card("Omino di omini").atk==6 and find_card("Coppia di omini").cost=={"Generico":2},"costi/stat Omini invariati (Re, Colosso 6/6, Coppia di omini Gen2)")
+	test_assert(find_card("Re omino").cost=={"Luce":1,"Mente":1,"Generico":2} and find_card("Omino di omini").atk==6 and find_card("Coppia di omini").cost=={"Generico":2},"costi/stat Omini invariati (Re, Omino di omini 6/6, Coppia di omini Gen2)")
 	test_assert(not validate_deck({"Ominidi":1}).is_empty() and not validate_deck({"Cava di cristalli":2}).is_empty(),"validate: Ominidi fuori mazzo, Cava singleton Terreno")
 	for kw in ["Indistruttibile","Salute","Comitato","Viaggiare","Cristallo di mana","Omino"]:
 		test_assert(KEYWORD_DEFS.get(kw,"")!="","box keyword definita: "+kw)
@@ -15039,7 +15048,7 @@ func run_omini_test():
 	test_assert(has_first_strike(striker),"Omino amore: altri Omini Primo colpo")
 	combat_exchange(striker,defender)
 	test_assert(defender.hp<=0 and striker.hp==striker.max_hp,"Primo colpo: difensore muore prima di rispondere")
-	# Coppia di omini somma + Colosso sacrificio (gioco da mano)
+	# Coppia di omini somma + Omino di omini sacrificio (gioco da mano)
 	players[0].mana={"Generico":9,"Mente":9}
 	var cv1=spawn_creature(0,1,find_card("Omino rosso"),true)
 	var cv2=spawn_creature(0,1,find_card("Omino verde"),true)
@@ -15053,9 +15062,9 @@ func run_omini_test():
 	players[0].hand=[find_card("Omino di omini")]; selected_hand=0
 	play_selected_on_lane(2,0,0,0)
 	for i in 3:
-		test_assert(await omini_press("Sacrifica Omino bianco"),"Colosso scelta sacrificio %d/3"%(i+1))
+		test_assert(await omini_press("Sacrifica Omino bianco"),"Omino di omini scelta sacrificio %d/3"%(i+1))
 	var colosso=omini_find(0,"Omino di omini")
-	test_assert(colosso!=null and colosso.atk==6 and has_sorpassare(colosso),"Colosso 6/6 Sorpassare dopo 3 sacrifici")
+	test_assert(colosso!=null and colosso.atk==6 and has_sorpassare(colosso),"Omino di omini 6/6 Sorpassare dopo 3 sacrifici")
 	# MKULTRA controllo EOT + ritorno
 	resolve_magic_full(0,find_card("Regolatore MKULTRA"),0)
 	var mk=null
