@@ -1,11 +1,11 @@
 extends Node3D
 # Paesaggio v2 - solo carte di Leonardo. Valori da testing simulatore: vita 22, mazzo 30, mano 5 (secondo +1). Primo pesca al primo turno.
-const STRUCTURE_CAPACITY = 1 # una sola creatura ospitata per Struttura (Leonardo 2026-12-20); eccezione Bordello: 2 Omini
+const STRUCTURE_CAPACITY = 1 # una sola creatura ospitata per Struttura (Leonardo 2026-12-20); eccezione Bordello immane: 2 Omini
 const NOT_IN_DECK = ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante","G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2","G.R. Perfect Machine","Ingegnere Mk II","Bollicine d'erba","Fiore di pietra","Poltiglia di carne","Ominidi","Omino bianco","Cubo di carne"] # forme/token/speciali fuori dal mazzo
-const EL_COLORS = {"Sangue": Color(0.85,0.15,0.2), "Luce": Color(1,0.85,0.2), "Meccanico": Color(0.55,0.35,0.17), "Mente": Color(0.25,0.45,0.95), "Botanico": Color(0.2,0.75,0.3), "Generico": Color(0.54,0.53,0.5)}
+const EL_COLORS = {"Sangue": Color(0.72,0.34,0.36), "Luce": Color(0.88,0.74,0.42), "Meccanico": Color(0.58,0.44,0.32), "Mente": Color(0.42,0.56,0.82), "Botanico": Color(0.42,0.68,0.46), "Generico": Color(0.58,0.56,0.52), "Omini": Color(0.68,0.52,0.72)}
 const KEYWORD_DEFS = {
 	"Identità di mana": "Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.",
-	"Coperto / scoperta": "Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1), salvo il Bordello che ospita fino a 2 Omini (e solo Omini). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.",
+	"Coperto / scoperta": "Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1), salvo il Bordello immane che ospita fino a 2 Omini (e solo Omini). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.",
 	"Difensiva": "Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.",
 	"Trascendenza": "Può attaccare creature con o senza Trascendenza. Non può essere attaccata né scelta come difensore contro creature senza Trascendenza. Solo creature con Trascendenza possono attaccare la lane dei Giardini superiori.",
 	"Incorruttibile": "Non può essere bersaglio di Magie o abilità avversarie. Può comunque essere attaccata e subire danni da combattimento ed effetti globali che colpiscono le creature scoperte; se è coperta, è immune anche agli effetti globali (vedi Coperto / scoperta).",
@@ -61,7 +61,7 @@ const KEYWORD_DEFS = {
 	"Magia trappola": "Magia che si piazza coperta su un proprio Terreno pagandone il costo (massimo 1 per Terreno, mai su un Terreno Aperto). Si rivela quando si verifica la sua condizione, poi va al cimitero, salvo Trappola permanente (resta in campo) e token Cubo di pseudohumus (nessun limite al numero di token).",
 	"Magia oggetto": "Magia che si gioca come oggetto sul tavolo, fuori dai Terreni: non occupa slot Struttura e non può essere attaccata. Alcune restano in campo, altre si risolvono e vanno al cimitero: vale il testo della carta.",
 	"Terreno": "Carta che forma una lane: produce il mana indicato in fase Produzioni e ha gli slot Struttura indicati. Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità di mana, salvo eccezioni scritte.",
-	"Struttura": "Carta che sta su un Terreno occupando uno slot Struttura. Si distrugge con 2 colpi (3 se Difensiva) e può coprire una sola creatura (capienza 1; eccezione: il Bordello copre fino a 2 Omini, e solo Omini): la creatura coperta non è bersaglio di nulla ed è immune agli effetti globali, che colpiscono solo le scoperte.",
+	"Struttura": "Carta che sta su un Terreno occupando uno slot Struttura. Si distrugge con 2 colpi (3 se Difensiva) e può coprire una sola creatura (capienza 1; eccezione: il Bordello immane copre fino a 2 Omini, e solo Omini): la creatura coperta non è bersaglio di nulla ed è immune agli effetti globali, che colpiscono solo le scoperte.",
 	"Innesco": "Abilità che si attiva da sola quando succede quanto scritto sulla carta.",
 	"Attivata": "Abilità che il controllore può usare pagando il costo scritto prima dei due punti, nei tempi indicati sulla carta.",
 	"Continuo": "Abilità sempre attiva finché la carta resta in campo e la condizione scritta è vera.",
@@ -83,8 +83,8 @@ const KEYWORD_DEFS = {
 	"Esperienza": "Percentuale sulle G.R. Evolving Machine: sale in combattimento; a 100 la creatura può fare Upgrade alla forma successiva pagando gli ingranaggi scritti.",
 	"Omino": "Tipo di creatura. Identità comune: gli Omini possono stare insieme sullo stesso Terreno anche se i loro costi hanno elementi diversi (un Terreno Marino ospita comunque solo creature Marine). Gli effetti che dicono «altri Omini» o «tutti gli Omini» colpiscono solo gli Omini scoperti: un Omino coperto è immune e non è bersaglio di nulla, salvo sacrifici scelti dal suo controllore dove il testo lo dice.",
 	"Indistruttibile": "Non può essere distrutta e il danno letale non la uccide: resta in campo con almeno 1 vita. Non impedisce sacrificio, esilio, ritorno in mano, trasformazione, riduzione della vita massima a 0 né effetti che la mandano al cimitero senza distruggerla. Se è coperta, è immune anche agli effetti globali come ogni creatura coperta.",
-	"Salute": "La creatura coperta da Casa di cura ha Salute: all'inizio del turno del suo controllore recupera tutta la vita. È un effetto esplicito sulla creatura coperta da quella Struttura, quindi vale anche se è coperta; se la Casa di cura lascia il campo, la Salute finisce.",
-	"Comitato": "Comitato 3 del Re degli omini: quando entra in campo, sposti fino a 3 altri Omini scoperti che controlli sul suo Terreno, scelti uno alla volta (puoi fermarti prima). Se ne hai spostati esattamente 3, il Re è Indistruttibile finché tutti e 3 restano in campo; se uno lascia il campo, l'Indistruttibilità finisce subito.",
+	"Salute": "La creatura coperta da Casa di cura ha Salute: alla fine del turno del suo controllore recupera tutta la vita. È un effetto esplicito sulla creatura coperta da quella Struttura, quindi vale anche se è coperta; se la Casa di cura lascia il campo, la Salute finisce.",
+	"Comitato": "Comitato 3 del Re omino: quando entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo, prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non può andare al cimitero: resta in campo a 1 vita.",
 }
 const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzioni","Mantenimenti normali","Principale","Combattimento","Secondaria","Finale"]
 var rng = RandomNumberGenerator.new()
@@ -157,7 +157,7 @@ signal cubo_picked(annul)
 static var boot_mode="menu" # menu | game
 static var chosen_start_terrain=""
 static var custom_deck_names=[] # mazzo giocatore salvato (30 nomi, terreno iniziale incluso)
-static var chosen_starter="" # starter scelto dal menu (Botanico/Mente/Sangue/Luce/Meccanico), "" = nessuno
+static var chosen_starter="" # starter scelto dal menu (Botanico/Mente/Sangue/Luce/Meccanico/Omini), "" = nessuno
 var overlay: Control
 var drag_hand_idx=-1
 var drag_ghost: TextureRect
@@ -404,45 +404,45 @@ func card_pool():
 	C("Terremoto meccanico","Magia normale",{"Meccanico":4,"Generico":2},"Nelle prossime 3 fasi Produzioni di ciascun giocatore, a partire dalla prossima, i Terreni non producono mana. Le altre fonti di mana funzionano normalmente.",0,0,{},0,""),
 	C("Valanga di sangue","Magia normale",{"Sangue":4,"Generico":2},"Ciascun giocatore sceglie un Terreno che controlla. Distruggi quei Terreni e, nelle loro lane, le Strutture, le creature scoperte, le Magie trappola piazzate e gli Incantesimi su quei Terreni. Le creature coperte sopravvivono, si scoprono e si spostano in un’altra lane legale; se non ce n’è una, vanno al cimitero.",0,0,{},0,""),
 	C("Ritorno all'humus","Magia normale",{"Botanico":4,"Generico":2},"Distruggi tutte le Magie reliquia in campo.",0,0,{},0,""),
-	# --- Carte Omini + Cava di cristalli Leonardo 2026-12-20 sera (32 carte, pool 228; 28 da mazzo + 3 speciali fuori mazzo) ---
-	C("Regolatore MKULTRA","Magia reliquia",{"Meccanico":3},"Reliquia. Attivata (fase principale o secondaria) — Sacrifica questa reliquia: prendi il controllo di una creatura bersaglio scoperta avversaria fino alla fine del turno e spostala scoperta su un tuo Terreno legale, a tua scelta. Può attaccare in questo turno. A fine turno torna al suo controllore, nella sua lane se legale.",0,0,{},0,""),
-	C("Omino rosso","Creatura",{"Sangue":1,"Generico":1},"Incorruttibile. Attivata (fase principale o secondaria) — Se Omino rosso, Omino verde e Omino blu che controlli sono sullo stesso Terreno, sacrificali tutti e tre: evoca Ominidi scoperta su quel Terreno.",1,1,{},0,"Omino"),
-	C("Omino verde","Creatura",{"Botanico":1,"Generico":1},"Incorruttibile. Attivata (fase principale o secondaria) — Se Omino rosso, Omino verde e Omino blu che controlli sono sullo stesso Terreno, sacrificali tutti e tre: evoca Ominidi scoperta su quel Terreno.",1,1,{},0,"Omino"),
-	C("Omino blu","Creatura",{"Mente":1,"Generico":1},"Incorruttibile. Attivata (fase principale o secondaria) — Se Omino rosso, Omino verde e Omino blu che controlli sono sullo stesso Terreno, sacrificali tutti e tre: evoca Ominidi scoperta su quel Terreno.",1,1,{},0,"Omino"),
-	C("Ominidi","Creatura",{},"Forma speciale: non sta nel mazzo, entra solo sacrificando Omino rosso, Omino verde e Omino blu sullo stesso Terreno. Incorruttibile. Ossessione. Innesco — Ogni volta che infligge danno a una creatura, crea un token Cristallo di mana.",3,3,{},0,"Omino speciale"),
-	C("Omino divertente","Creatura",{"Luce":1,"Generico":1},"Innesco — Quando entra in campo, scegli uno: (1) un Omino scoperto che controlli diventa Indistruttibile in modo permanente; (2) tutti gli Omini scoperti che controlli guadagnano un counter +1/+1; (3) rimetti in campo dal tuo cimitero un Omino a tua scelta su un tuo Terreno legale.",0,1,{},0,"Omino"),
-	C("Omino nero","Creatura",{"Generico":3},"Innesco — Quando muore, cerca nel tuo mazzo un Omino a tua scelta e mettilo in campo scoperto su un tuo Terreno legale; se non puoi metterlo in campo, mettilo in mano. Poi mescola il mazzo.",1,2,{},0,"Omino"),
-	C("Omino male","Creatura",{},"Incorruttibile. Mantenimento normale: paga 1 vita; se non paghi, distruggi questa creatura. Innesco — Quando muore, cerca nel tuo mazzo Omino bene e mettilo in mano; poi mescola il mazzo. Se controlli Re degli omini, Omino male va al cimitero.",3,1,{},0,"Omino"),
-	C("Omino bene","Creatura",{},"Trascendenza. Mantenimento normale: paga 1 vita; se non paghi, distruggi questa creatura. Innesco — Quando muore, cerca nel tuo mazzo Omino male e mettilo in mano; poi mescola il mazzo.",3,1,{},0,"Omino"),
-	C("Re degli omini","Creatura",{"Luce":1,"Mente":1,"Generico":2},"Non puoi giocarlo se controlli Omino male. Innesco — Quando entra in campo, Omino male che controlli va al cimitero. Comitato 3: sposta fino a 3 altri Omini scoperti che controlli su questo Terreno, scelti uno alla volta; se ne sposti esattamente 3, Re degli omini è Indistruttibile finché tutti e 3 restano in campo.",3,3,{},0,"Omino Re"),
-	C("Omino di cristallo","Creatura",{"Generico":2},"Innesco — Ogni volta che un altro Omino che controlli muore, puoi sacrificare Omino di cristallo: crea un token Cristallo di mana.",0,1,{},0,"Omino"),
-	C("Omino fantasma","Creatura",{},"Viaggiare: attivata una volta per turno, in fase principale o secondaria, se è scoperto si sposta in un'altra tua lane legale. Non usa lo spostamento del turno.",0,1,{},0,"Omino"),
-	C("Macina degli omini","Magia reliquia",{"Generico":4},"Reliquia. Attivata (fase principale o secondaria) — Sacrifica un Omino che controlli: crea un token oggetto Cubo di carne. Cubo di carne: attivata — sacrificalo: guadagni 2 vita.",0,0,{},0,""),
-	C("Coppia di omini","Creatura",{"Generico":2},"Costo aggiuntivo: sacrifica 2 Omini che controlli, scelti da te. Attacco e vita di Coppia di omini sono pari alla somma di attacco e vita attuali degli Omini sacrificati (*/*).",0,0,{},0,"Omino"),
-	C("Stampante di omini","Magia reliquia",{"Generico":5},"Reliquia. Attivata (fase principale o secondaria) — Paga 3 vita: crea un token Omino bianco 1/2 scoperto su un tuo Terreno a tua scelta.",0,0,{},0,""),
-	C("Duplicazione","Magia normale",{"Mente":2,"Generico":2},"Una creatura scoperta che controlli con costo totale 3 o inferiore viene Sospesa per 2 turni. Quando la sospensione finisce, se è ancora in campo, crea una copia token di quella creatura sullo stesso Terreno.",0,0,{},0,""),
-	C("Ominopoli","Terreno",{"Mente":1,"Generico":1},"Continuo — Gli Omini scoperti in questa lane hanno +1 attacco. Produce 1 mana Mente. Gli Omini hanno identità comune e possono stare qui anche con costi di altri elementi.",0,0,{"Mente":1},2,""),
-	C("Casa di cura","Struttura",{"Generico":2},"Salute: la creatura coperta da questa Struttura recupera tutta la vita all'inizio del tuo turno. Innesco — Quando Omino pazzo viene coperto da questa Struttura, si trasforma in Omino per bene restando coperto.",0,0,{},0,""),
-	C("Omino pazzo","Creatura",{"Generico":2},"Innesco — All'inizio del tuo turno, tira un dado: se il risultato è dispari, una tua creatura scoperta a caso subisce 1 danno. Se viene coperto da Casa di cura, si trasforma in Omino per bene.",4,1,{},0,"Omino"),
-	C("Omino per bene","Creatura",{"Generico":2,"Luce":1},"Trascendenza. Continuo — Gli Omini scoperti su questo Terreno non possono attaccare.",3,2,{},0,"Omino"),
-	C("Affetto","Magia rapida",{"Luce":1,"Mente":1,"Generico":1},"Rapida — Una creatura bersaglio scoperta ha +2/+2 fino alla fine del turno. Le altre creature scoperte che controlli che condividono un tipo con il bersaglio hanno +1/+1 fino alla fine del turno.",0,0,{},0,""),
+	# --- Carte Omini + Cava di cristalli Leonardo 2026-12-20 sera (31 voci, pool 228; 28 da mazzo + Ominidi speciale + token Omino bianco/Cubo di carne) ---
+	C("Regolatore MKULTRA","Magia reliquia",{"Meccanico":3},"Attivata (fase principale o secondaria) — Sacrifica questa reliquia: prendi il controllo di una creatura bersaglio scoperta fino alla fine del turno. La sposti scoperta in un tuo Terreno legale per quella creatura; a fine turno torna al suo controllore, in un suo Terreno legale.",0,0,{},0,""),
+	C("Omino rosso","Creatura",{"Sangue":1,"Generico":1},"Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti sullo stesso Terreno, sacrifica tutti e tre: evoca Ominidi in quel Terreno.",1,1,{},0,"Omino"),
+	C("Omino verde","Creatura",{"Botanico":1,"Generico":1},"Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti sullo stesso Terreno, sacrifica tutti e tre: evoca Ominidi in quel Terreno.",1,1,{},0,"Omino"),
+	C("Omino blu","Creatura",{"Mente":1,"Generico":1},"Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti sullo stesso Terreno, sacrifica tutti e tre: evoca Ominidi in quel Terreno.",1,1,{},0,"Omino"),
+	C("Ominidi","Creatura",{},"Solo speciale: non può stare nel mazzo; si evoca solo sacrificando Omino rosso, Omino verde e Omino blu sullo stesso Terreno. Incorruttibile. Ossessione. Innesco — Ogni volta che questa creatura infligge danno a una creatura, crea un token Cristallo di mana.",3,3,{},0,"Omino"),
+	C("Omino divertente","Creatura",{"Luce":1,"Generico":1},"Innesco — Quando questa creatura entra in campo, scegli uno: un Omino bersaglio che controlli diventa Indistruttibile finché resta in campo; oppure tutti gli Omini scoperti che controlli hanno un counter +1/+1; oppure rianima un Omino dal tuo cimitero in un Terreno legale.",0,1,{},0,"Omino"),
+	C("Omino nero","Creatura",{"Generico":3},"Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo un Omino e mettilo in campo in un Terreno legale, poi mischia il mazzo.",1,2,{},0,"Omino"),
+	C("Omino del male","Creatura",{},"Mantenimento normale: 1 vita. Incorruttibile. Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo Omino del bene e mettilo in campo in un Terreno legale, poi mischia il mazzo.",3,1,{},0,"Omino"),
+	C("Omino del bene","Creatura",{},"Mantenimento normale: 1 vita. Trascendenza. Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo Omino del male e mettilo in campo in un Terreno legale, poi mischia il mazzo.",3,1,{},0,"Omino"),
+	C("Re omino","Creatura",{"Luce":1,"Mente":1,"Generico":2},"Può essere giocato solo se non controlli Omino del male. Continuo — Se controlli Omino del male mentre Re omino è in campo, Omino del male va al cimitero. Comitato 3 — Innesco — Quando questa creatura entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo: prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo, Re omino non può andare al cimitero.",3,3,{},0,"Omino"),
+	C("Omino di cristallo","Creatura",{"Generico":2},"Innesco — Ogni volta che un altro Omino che controlli va al cimitero, puoi sacrificare questa creatura: crea un token Cristallo di mana.",0,1,{},0,"Omino"),
+	C("Omino fantasma","Creatura",{},"Viaggiare — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre.",0,1,{},0,"Omino"),
+	C("Macina omini","Magia reliquia",{"Generico":4},"Attivata (una volta per turno, fase principale o secondaria) — Sacrifica un Omino che controlli: crea un token Cubo di carne in quel Terreno.",0,0,{},0,""),
+	C("Coppia di omini","Creatura",{"Generico":2},"Costo aggiuntivo: sacrifica due Omini che controlli. Attacco e vita massima di Coppia di omini sono pari alla somma di attacco e vita massima degli Omini sacrificati per giocarla.",0,0,{},0,"Omino"),
+	C("Stampante di omini","Magia reliquia",{"Generico":5},"Attivata (una volta per turno, fase principale o secondaria) — Paga 3 vita: crea un token Omino bianco 1/2 in un tuo Terreno a tua scelta.",0,0,{},0,""),
+	C("Duplicazione","Magia normale",{"Mente":2,"Generico":2},"Scegli una creatura bersaglio che controlli con costo totale 3 o inferiore: Sospendi quella creatura per 2 turni. Alla fine della sospensione, crea una copia token di quella creatura nel suo Terreno.",0,0,{},0,""),
+	C("Ominopoli","Terreno",{"Generico":1,"Mente":1},"Costo di gioco: 1 Generico, 1 Mente. Produce 1 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.",0,0,{"Mente":1},2,""),
+	C("Casa di cura","Struttura",{"Generico":2},"Salute — La creatura coperta da questa Struttura ripristina tutta la sua vita alla fine del turno del suo controllore. Innesco — Quando Omino pazzo entra in questa Struttura, si trasforma in Omino per bene, conservando i danni subiti.",0,0,{},0,""),
+	C("Omino pazzo","Creatura",{"Generico":2},"Innesco — Quando questa creatura attacca, tira un dado: se il risultato è dispari, una tua creatura scoperta a caso perde 1 vita.",4,1,{},0,"Omino"),
+	C("Omino per bene","Creatura",{"Generico":2,"Luce":1},"Non può attaccare. Continuo — Gli Omini scoperti nel Terreno di questa creatura hanno Trascendenza.",3,2,{},0,"Omino"),
+	C("Affetto reciproco","Magia rapida",{"Luce":1,"Mente":1,"Generico":1},"Una creatura bersaglio scoperta che controlli ha +2/+2 fino alla fine del turno. Le altre creature scoperte che controlli che condividono un tipo con essa hanno +1/+1 fino alla fine del turno.",0,0,{},0,""),
 	C("Omino amore","Creatura",{"Luce":2,"Mente":1},"Continuo — Gli altri Omini scoperti che controlli hanno Primo colpo.",0,3,{},0,"Omino"),
-	C("Omino triste","Creatura",{"Mente":2,"Generico":1},"Continuo — Quando entra in campo, gli altri Omini scoperti che controlli guadagnano un counter Scudo. Innesco — Ogni volta che un altro Omino entra in campo scoperto sotto il tuo controllo mentre Omino triste è scoperto, quell'Omino guadagna un counter Scudo.",0,3,{},0,"Omino"),
-	C("Colosso di omini","Creatura",{"Mente":2,"Generico":3},"Costo aggiuntivo: sacrifica 3 Omini che controlli, scelti da te. Sorpassare.",6,6,{},0,"Omino"),
-	C("Catapulta degli omini","Struttura",{"Generico":3},"Innesco — Ogni volta che un Omino che controlli entra scoperto in questa lane, puoi sacrificarlo: infliggi 2 danni all'avversario.",0,0,{},0,""),
-	C("Bordello","Struttura",{"Generico":4},"Capienza 2, solo Omini: può coprire fino a 2 Omini contemporaneamente (le altre Strutture ne coprono 1). Innesco — Quando un Omino è rimasto coperto da questa Struttura per 2 turni, esce scoperto in questa lane e crea un token Omino bianco 1/2 scoperto in questa lane.",0,0,{},0,""),
+	C("Omino triste","Creatura",{"Mente":2,"Generico":1},"Continuo — Gli altri Omini scoperti che controlli entrano in campo con un counter Scudo; se Omino triste entra in campo, gli altri Omini scoperti che controlli ottengono un counter Scudo se non ne hanno già uno da questa abilità.",0,3,{},0,"Omino"),
+	C("Omino di omini","Creatura",{"Mente":2,"Generico":3},"Costo aggiuntivo: sacrifica tre Omini che controlli. Sorpassare.",6,6,{},0,"Omino"),
+	C("Catapulta di omini","Struttura",{"Generico":3},"Innesco — Quando un Omino entra in questa Struttura, puoi sacrificarlo: infliggi 2 danni all'avversario.",0,0,{},0,""),
+	C("Bordello immane","Struttura",{"Generico":4},"Eccezione alla capienza: ospita fino a due Omini coperti. Dopo che un Omino è rimasto coperto qui per 2 turni del suo controllore, esce scoperto nella stessa lane; quando l'ultimo Omino di quel soggiorno esce, crea un token Omino bianco 1/2 in questa lane.",0,0,{},0,""),
 	C("Omino vampiro","Creatura",{"Sangue":3},"Drenaggio. Incorruttibile.",2,1,{},0,"Omino"),
-	C("Omino obeso","Creatura",{"Generico":4},"Continuo — A fine turno tieni 1 mana a tua scelta invece di farlo bruciare (anche con più Omini obesi tieni 1 mana in totale). Innesco — Quando muore, infliggi 1 danno all'avversario.",1,2,{},0,"Omino"),
-	C("Omino bianco","Creatura",{},"Token Omino 1/2 creato da Stampante di omini e Bordello. Non sta nel mazzo.",1,2,{},0,"Omino token"),
-	C("Cava di cristalli","Terreno",{},"Terreno leggendario: massimo 1 copia nel mazzo e unico in campo. Identità generica (interpretazione: costo e identità non detti, nessun costo di mana). In fase Produzioni crea 1 token Cristallo di mana; non produce mana. Innesco — Ogni volta che un effetto diverso da Cava di cristalli ti fa creare un token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.",0,0,{},2,"Leggendaria"),
-	C("Cubo di carne","Magia oggetto",{},"Token oggetto creato da Macina degli omini. Non sta nel mazzo. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non occupa slot Struttura e non può essere attaccato.",0,0,{},0,""),
+	C("Omino obeso","Creatura",{"Generico":4},"Continuo — Alla fine del tuo turno, se questa creatura è scoperta, puoi conservare 1 mana non speso su di essa fino alla tua prossima fase Produzioni; quel mana rientra nella tua riserva in quella fase. Innesco — Quando questa creatura va al cimitero, il mana conservato su di essa è perso e infliggi 1 danno all'avversario.",1,2,{},0,"Omino"),
+	C("Omino bianco","Creatura",{},"Token Omino 1/2 creato da Stampante di omini e Bordello immane. Non sta nel mazzo.",1,2,{},0,"Omino"),
+	C("Cava di cristalli","Terreno",{},"Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.",0,0,{},2,"Leggendaria"),
+	C("Cubo di carne","Magia oggetto",{},"Token oggetto creato da Macina omini. Non sta nel mazzo. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non occupa slot Struttura e non può essere attaccato.",0,0,{},0,""),
 ]
 
 
 # --- Omini Leonardo 2026-12-20 sera: helper condivisi ---
 # Identita' comune: gli Omini stanno sullo stesso Terreno anche con costi di
 # elementi diversi (Terreno Marino escluso: solo Marine). Coperti: immuni e
-# non bersagliabili; globali/aure solo su scoperti. Capienza 1, Bordello 2 Omini.
+# non bersagliabili; globali/aure solo su scoperti. Capienza 1, Bordello immane 2 Omini.
 func is_omino_card(card): return card!=null and card.get("subtype","").contains("Omino")
 func is_omino(cr): return cr!=null and is_omino_card(cr.card)
 func omini_in_campo(side,only_uncovered=false):
@@ -450,20 +450,16 @@ func omini_in_campo(side,only_uncovered=false):
 	for cr in all_creatures(side):
 		if cr.hp>0 and is_omino(cr) and (not only_uncovered or not cr.covered_by): out.append(cr)
 	return out
-func structure_capacity(st): return 2 if st.card.name=="Bordello" else STRUCTURE_CAPACITY
+func structure_capacity(st): return 2 if st.card.name=="Bordello immane" else STRUCTURE_CAPACITY
 func is_indestructible(cr):
 	if cr==null or cr.get("no_effects",false): return false
 	if cr.get("indestructible",false): return true
-	# Comitato 3: Re indistruttibile finche' tutti e 3 gli spostati restano in campo
+	# Comitato 3: Re non va al cimitero finche' almeno 1 membro del Comitato
+	# resta in campo sotto il suo controllo (testo fonte unica)
 	var uids=cr.get("comitato_uids",[])
-	if cr.card.name=="Re degli omini" and uids.size()==3:
-		for uid in uids:
-			var found=false
-			for s2 in 2:
-				for o in all_creatures(s2):
-					if o.get("uid",-1)==uid and o.hp>0: found=true
-			if not found: return false
-		return true
+	if cr.card.name=="Re omino" and not uids.is_empty():
+		for o in all_creatures(cr.side):
+			if o.get("uid",-1) in uids and o.hp>0: return true
 	return false
 func has_first_strike(cr):
 	if cr.get("no_effects",false) or cr.covered_by: return false
@@ -477,11 +473,9 @@ func cava_blocks_attack(cr):
 	var l=players[cr.side].lanes[cr.lane] if cr.lane>=0 and cr.lane<3 else null
 	return l!=null and l.card.name=="Cava di cristalli"
 func per_bene_blocks_attack(cr):
-	# Omino per bene scoperto: gli Omini scoperti sul suo Terreno non attaccano
-	if not is_omino(cr) or cr.covered_by: return false
-	for o in all_creatures(cr.side):
-		if o.card.name=="Omino per bene" and o.lane==cr.lane and not o.covered_by and o.hp>0 and not o.get("no_effects",false): return true
-	return false
+	# Omino per bene: non puo' attaccare lei (testo fonte unica); gli Omini
+	# scoperti nel suo Terreno hanno Trascendenza (vedi has_transcendence)
+	return cr.card.name=="Omino per bene" and not cr.covered_by
 func sacrifice_creature(cr,source=""):
 	if cr==null or cr.hp<=0: return
 	cr.sacrificed=true
@@ -553,16 +547,38 @@ func search_named_to_hand(side,name,source):
 			refresh_ui(); return c
 	log_msg("🔎 %s: %s non e' nel mazzo (%s), nessuna carta cercata"%[who(side),name,source])
 	return null
+func search_named_to_field(side,name,source):
+	# Male<->Bene (testo fonte unica): cerca nel mazzo e metti in campo in un
+	# Terreno legale, poi mischia. Senza Terreno legale resta nel mazzo.
+	for c in players[side].deck:
+		if c.name==name:
+			var lanes=[]
+			for li in 3:
+				if players[side].lanes[li] and identity_lane_ok(side,c,li): lanes.append(li)
+			if lanes.is_empty():
+				players[side].deck.shuffle()
+				log_msg("🔎 %s: %s cercato ma nessun Terreno legale, resta nel mazzo (%s)"%[who(side),name,source]); return null
+			players[side].deck.erase(c); players[side].deck.shuffle()
+			choose_lane_for(side,c,source+": "+name+" in campo",func(li):
+				var rc=spawn_creature(side,li,c,true,1)
+				if rc:
+					rc.sick=true
+					log_msg("🔎 %s cerca nel mazzo e mette in campo %s in lane %d (%s); mazzo mescolato"%[who(side),name,li+1,source])
+				else: players[side].deck.append(c)
+				refresh_ui())
+			return c
+	log_msg("🔎 %s: %s non e' nel mazzo (%s), nessuna carta cercata"%[who(side),name,source])
+	return null
 func trio_pieces(side,lane):
 	var out={}
 	for cr in all_creatures(side):
-		if cr.lane==lane and cr.hp>0 and cr.card.name in ["Omino rosso","Omino verde","Omino blu"]:
+		if cr.lane==lane and cr.hp>0 and not cr.covered_by and cr.card.name in ["Omino rosso","Omino verde","Omino blu"]:
 			if not out.has(cr.card.name): out[cr.card.name]=cr
 	return out if out.size()==3 else {}
 func trio_activate(cr):
 	var side=cr.side; var pieces=trio_pieces(side,cr.lane)
 	if pieces.is_empty():
-		log_msg("⚠ Trio Omini: servono Omino rosso, Omino verde e Omino blu sullo stesso Terreno (lane %d)"%(cr.lane+1)); return
+		log_msg("⚠ Trio Omini: servono Omino rosso, Omino verde e Omino blu scoperti sullo stesso Terreno (lane %d)"%(cr.lane+1)); return
 	var lane=cr.lane
 	for name in ["Omino rosso","Omino verde","Omino blu"]:
 		pieces[name].sacrificed=true; pieces[name].hp=0
@@ -578,7 +594,7 @@ func divertente_etb(cr):
 	var do_indestructible=func(target):
 		target.indestructible=true; update_stat(target)
 		fx(node_pos_of(target)+Vector3(0,1.6,0),Color(1,0.88,0.45),"halo","INDISTRUTTIBILE")
-		log_msg("🎭 Omino divertente: %s diventa Indistruttibile in modo permanente"%target.card.name); refresh_ui()
+		log_msg("🎭 Omino divertente: %s diventa Indistruttibile finche' resta in campo"%target.card.name); refresh_ui()
 	var do_buff=func():
 		var n=0
 		for o in omini_in_campo(side,true):
@@ -608,7 +624,7 @@ func divertente_etb(cr):
 	var opts=[]
 	for o in omini_in_campo(side,true):
 		var oo=o
-		opts.append({"label":"(1) %s Indistruttibile permanente"%oo.card.name,"icon":"🛡","card":oo.card,"action":func(): do_indestructible.call(oo)})
+		opts.append({"label":"(1) %s Indistruttibile finche' resta in campo"%oo.card.name,"icon":"🛡","card":oo.card,"action":func(): do_indestructible.call(oo)})
 	opts.append({"label":"(2) Tutti i tuoi Omini scoperti +1/+1 (counter)","icon":"✦","card":cr.card,"action":do_buff})
 	for c in revive_cands:
 		var cc=c
@@ -616,58 +632,102 @@ func divertente_etb(cr):
 	if revive_cands.is_empty():
 		opts.append({"label":"(3) Rianima un Omino: nessuno nel cimitero","icon":"⚰","card":cr.card,"enabled":false,"action":func(): pass})
 	choice_for(side,"Omino divertente entra: scegli uno dei tre effetti",opts)
+func comitato_candidates(re,chosen,common_types):
+	# Creature bersaglio scoperte che condividono un tipo (fonte unica):
+	# non il Re, non coperte/sospese, avversarie non Incorruttibili.
+	var out=[]
+	for s2 in 2:
+		for o in all_creatures(s2):
+			if o==re or o in chosen or o.covered_by or o.hp<=0 or o.suspended>0: continue
+			if o.side!=re.side and is_incorruptible(o): continue
+			var types=o.card.subtype.split(" ",false)
+			if types.is_empty(): continue
+			if not common_types.is_empty() and not types.any(func(t): return t in common_types): continue
+			out.append(o)
+	return out
+func comitato_take(re,target):
+	var from=players[target.side].lanes[target.lane]
+	if from: from.creatures.erase(target)
+	if target.covered_by: target.covered_by.covered.erase(target); target.covered_by=null
+	target.side=re.side; target.lane=re.lane; target.covered_turns=0
+	target.sick=true; target.attacked=false; target.depressed=false
+	target.control_until=-1; target.control_return_side=-1; target.control_return_lane=-1
+	players[re.side].lanes[re.lane].creatures.append(target)
+	if is_instance_valid(target.node): target.node.queue_free()
+	target.node=build_creature_node(target.card)
+	target.node.position=lane_pos(re.side,re.lane)+creature_slot_pos(re.side,players[re.side].lanes[re.lane].creatures.size()-1)
+	add_child(target.node)
+	for pk in pickables:
+		if pk.ref==target: pk.side=re.side; pk.lane=re.lane; pk.node=target.node
+	fx(node_pos_of(target)+Vector3(0,1.8,0),Color(1,0.88,0.45),"transform","COMITATO")
+	log_msg("👑 Comitato: %s prende il controllo di %s, spostata scoperta nel Terreno del Re (lane %d)"%[who(re.side),target.card.name,re.lane+1])
 func comitato_etb(re):
 	var side=re.side
 	for o in all_creatures(side).duplicate():
-		if o.card.name=="Omino male" and o.hp>0:
+		if o.card.name=="Omino del male" and o.hp>0:
 			o.sacrificed=true; o.hp=0
-			log_msg("👑 Re degli omini entra: Omino male va al cimitero")
+			log_msg("👑 Re omino entra: Omino del male va al cimitero")
 	check_deaths()
-	var moved=[]
+	var chosen=[]; var common_holder={"types":[]}
 	var finish=func():
-		re.comitato_uids=moved.map(func(o): return o.uid)
-		if moved.size()==3:
-			fx(node_pos_of(re)+Vector3(0,2.0,0),Color(1,0.88,0.45),"halo","COMITATO 3: INDISTRUTTIBILE")
-			log_msg("👑 Comitato 3 completo: Re degli omini Indistruttibile finche' i 3 Omini spostati restano in campo")
+		re.comitato_uids=chosen.map(func(o): return o.uid)
+		if chosen.size()==3:
+			fx(node_pos_of(re)+Vector3(0,2.0,0),Color(1,0.88,0.45),"halo","COMITATO 3")
+			log_msg("👑 Comitato 3 completo: finche' almeno un membro resta in campo sotto il tuo controllo, Re omino non va al cimitero")
 		else:
-			log_msg("👑 Comitato: spostati %d/3 Omini, Re degli omini NON e' Indistruttibile"%moved.size())
+			log_msg("👑 Comitato: scelte %d/3 creature, nessun Comitato completo"%chosen.size())
 		refresh_ui()
 	var step_holder={}
 	step_holder.fn=func():
-		if moved.size()>=3 or re.hp<=0: finish.call(); return
-		var cands=[]
-		for o in omini_in_campo(side,true):
-			if o!=re and o.lane!=re.lane and not (o in moved): cands.append(o)
-		if cands.is_empty(): finish.call(); return
-		if side==1 and not mp_mode:
-			cands.sort_custom(func(a,b): return creature_value(a)>creature_value(b))
-			var pick=cands[0]; move_creature_to_lane(pick,re.lane,"Comitato del Re"); moved.append(pick); step_holder.fn.call(); return
-		var opts=[]
+		if chosen.size()>=3 or re.hp<=0: finish.call(); return
+		var cands=comitato_candidates(re,chosen,common_holder.types)
+		# deve restare possibile arrivare a 3 con un tipo comune
+		var viable=[]
 		for o in cands:
+			var types=o.card.subtype.split(" ",false)
+			var inter=types if common_holder.types.is_empty() else types.filter(func(t): return t in common_holder.types)
+			var ok=false
+			for t in inter:
+				var n=chosen.size()+1
+				for o2 in cands:
+					if o2!=o and t in o2.card.subtype.split(" ",false): n+=1
+				if n>=3: ok=true
+			if ok: viable.append(o)
+		if viable.is_empty(): finish.call(); return
+		if side==1 and not mp_mode:
+			# IA: gruppo avversario piu' prezioso, altrimenti proprio (come simulatore)
+			viable.sort_custom(func(a,b): return (10.0 if a.side!=side else 0.0)+creature_value(a)>(10.0 if b.side!=side else 0.0)+creature_value(b))
+			var pick=viable[0]
+			var types2=pick.card.subtype.split(" ",false)
+			common_holder.types=types2 if common_holder.types.is_empty() else types2.filter(func(t): return t in common_holder.types)
+			chosen.append(pick); comitato_take(re,pick); step_holder.fn.call(); return
+		var opts=[]
+		for o in viable:
 			var oo=o
-			opts.append({"label":"Sposta %s (lane %d) dal Re (%d/3)"%[oo.card.name,oo.lane+1,moved.size()],"icon":"👑","card":oo.card,"action":func(): move_creature_to_lane(oo,re.lane,"Comitato del Re"); moved.append(oo); step_holder.fn.call()})
-		opts.append({"label":"Ferma Comitato a %d/3 (Re non Indistruttibile)"%moved.size(),"icon":"✕","card":re.card,"action":finish})
-		choice_for(side,"Comitato 3: sposta un altro Omino scoperto sul Terreno del Re (lane %d), %d/3 spostati"%[re.lane+1,moved.size()],opts)
+			opts.append({"label":"Comitato: prendi %s %d/%d (%s, lane %d) (%d/3)"%[oo.card.name,eff_atk(oo),oo.hp,"avversaria" if oo.side!=side else "tua",oo.lane+1,chosen.size()],"icon":"👑","card":oo.card,"action":func():
+				var types3=oo.card.subtype.split(" ",false)
+				common_holder.types=types3 if common_holder.types.is_empty() else types3.filter(func(t): return t in common_holder.types)
+				chosen.append(oo); comitato_take(re,oo); step_holder.fn.call()})
+		choice_for(side,"Comitato 3: scegli tre creature scoperte che condividono un tipo (%d/3 scelte)"%chosen.size(),opts)
 	step_holder.fn.call()
 func catapulta_offer(cr):
-	if not is_omino(cr) or cr.covered_by: return
-	var lane=players[cr.side].lanes[cr.lane]
-	if not lane: return
-	for st in lane.structures:
-		if st.card.name!="Catapulta degli omini": continue
+	# Testo fonte unica: quando un Omino entra in questa Struttura (coperto
+	# da Catapulta di omini), puoi sacrificarlo: 2 danni all'avversario.
+	if not is_omino(cr) or not cr.covered_by or cr.covered_by.card.name!="Catapulta di omini": return
+	for st in [cr.covered_by]:
 		var do_it=func():
 			if cr.hp<=0: return
-			sacrifice_creature(cr,"Catapulta degli omini")
-			damage_player(1-cr.side,2,"Catapulta degli omini")
+			sacrifice_creature(cr,"Catapulta di omini")
+			damage_player(1-cr.side,2,"Catapulta di omini")
 		if cr.side==1 and not mp_mode:
 			if players[0].life<=2 or creature_value(cr)<=3.5 or eff_atk(cr)==0: do_it.call()
-			else: log_msg("🏹 IA Catapulta: tiene %s, niente sacrificio"%cr.card.name)
+			else: log_msg("🏹 IA Catapulta di omini: tiene %s, niente sacrificio"%cr.card.name)
 		elif screenshot_mode:
-			log_msg("🏹 Catapulta degli omini: %s entra in lane %d, sacrificio non automatico in screenshot"%[cr.card.name,cr.lane+1])
+			log_msg("🏹 Catapulta di omini: %s entra nella Struttura lane %d, sacrificio non automatico in screenshot"%[cr.card.name,cr.lane+1])
 		else:
-			choice_for(cr.side,"Catapulta degli omini: %s entra in questa lane. Sacrificalo per 2 danni all'avversario?"%cr.card.name,[
+			choice_for(cr.side,"Catapulta di omini: %s entra in questa Struttura. Sacrificalo per 2 danni all'avversario?"%cr.card.name,[
 				{"label":"Sacrifica %s: 2 danni all'avversario"%cr.card.name,"icon":"🏹","card":cr.card,"action":do_it},
-				{"label":"Tieni %s in campo"%cr.card.name,"icon":"✕","card":cr.card,"action":func(): log_msg("🏹 Catapulta: %s resta in campo"%cr.card.name)}])
+				{"label":"Tieni %s in campo"%cr.card.name,"icon":"✕","card":cr.card,"action":func(): log_msg("🏹 Catapulta di omini: %s resta in campo"%cr.card.name)}])
 func control_return_creature(cr):
 	var dest_side=cr.get("control_return_side",-1); var dest_lane=cr.get("control_return_lane",-1)
 	cr.control_until=-1; cr.control_return_side=-1; cr.control_return_lane=-1
@@ -699,14 +759,15 @@ func control_return_creature(cr):
 	refresh_ui()
 func bordello_exit(cr):
 	var st=cr.covered_by
-	if not st or st.card.name!="Bordello": return
+	if not st or st.card.name!="Bordello immane": return
 	st.covered.erase(cr); cr.covered_by=null; cr.covered_turns=0; cr.depressed=false
 	var l=players[cr.side].lanes[cr.lane]
 	cr.node.position=lane_pos(cr.side,cr.lane)+creature_slot_pos(cr.side,max(l.creatures.find(cr),0))
 	cr.node.scale=Vector3.ONE*1.34
 	fx(node_pos_of(cr)+Vector3(0,1.5,0),Color(0.95,0.65,0.8),"halo","ESCE DAL BORDELLO")
-	log_msg("🚪 %s esce dal Bordello dopo 2 turni coperta, in lane %d"%[cr.card.name,cr.lane+1])
-	spawn_omino_bianco(cr.side,cr.lane,"Bordello: Omino uscito dopo 2 turni")
+	log_msg("🚪 %s esce dal Bordello immane dopo 2 turni coperta, in lane %d"%[cr.card.name,cr.lane+1])
+	# token solo quando l'ultimo Omino di quel soggiorno esce (fonte unica)
+	if st.covered.is_empty(): spawn_omino_bianco(cr.side,cr.lane,"Bordello immane: ultimo Omino del soggiorno uscito")
 	refresh_ui()
 
 func mkultra_targets(side):
@@ -756,18 +817,18 @@ func mkultra_activate(side,obj):
 func macina_activate(side,obj):
 	var cands=omini_in_campo(side)
 	if cands.is_empty():
-		log_msg("⚙ Macina degli omini: nessun Omino da sacrificare"); return
+		log_msg("⚙ Macina omini: nessun Omino da sacrificare"); return
 	var do_it=func(cr):
-		sacrifice_creature(cr,"Macina degli omini")
-		spawn_cubo_carne(side,"Macina degli omini")
+		sacrifice_creature(cr,"Macina omini")
+		spawn_cubo_carne(side,"Macina omini")
 	if side==1 and not mp_mode:
 		cands.sort_custom(func(a,b): return creature_value(a)<creature_value(b)); do_it.call(cands[0]); return
 	var opts=[]
 	for cr in cands:
 		var cc=cr
 		opts.append({"label":"Sacrifica %s %d/%d%s: Cubo di carne"%[cc.card.name,eff_atk(cc),cc.hp," coperta" if cc.covered_by else ""],"icon":"⚙","card":cc.card,"action":func(): do_it.call(cc)})
-	opts.append({"label":"Annulla (nessun sacrificio)","icon":"✕","card":obj.card,"action":func(): log_msg("✕ Macina degli omini non attivata")})
-	choice_for(side,"Macina degli omini: quale Omino sacrifichi per un Cubo di carne (sacrificalo: +2 vita)?",opts)
+	opts.append({"label":"Annulla (nessun sacrificio)","icon":"✕","card":obj.card,"action":func(): log_msg("✕ Macina omini non attivata")})
+	choice_for(side,"Macina omini: quale Omino sacrifichi per un Cubo di carne (sacrificalo: +2 vita)?",opts)
 func stampante_activate(side,obj):
 	if players[side].life<=3:
 		log_msg("🖨 Stampante di omini: servono piu' di 3 vita per pagare 3 vita (hai %d)"%players[side].life); return
@@ -776,8 +837,8 @@ func stampante_activate(side,obj):
 		if not game_over: spawn_omino_bianco(side,li,"Stampante di omini"))
 func apply_affetto(side,target):
 	if target.covered_by or target.hp<=0:
-		log_msg("💗 Affetto: bersaglio coperto o morto, effetto a vuoto"); return
-	apply_temp_buff(target,2,2,"Affetto")
+		log_msg("💗 Affetto reciproco: bersaglio coperto o morto, effetto a vuoto"); return
+	apply_temp_buff(target,2,2,"Affetto reciproco")
 	var types=target.card.subtype.split(" ",false)
 	var n=0
 	for o in all_creatures(side):
@@ -786,8 +847,8 @@ func apply_affetto(side,target):
 		for t in o.card.subtype.split(" ",false):
 			if t in types: shared=true
 		if shared:
-			apply_temp_buff(o,1,1,"Affetto stesso tipo"); n+=1
-	log_msg("💗 Affetto: %s +2/+2 fino a fine turno, %d altre creature tue dello stesso tipo +1/+1"%[target.card.name,n])
+			apply_temp_buff(o,1,1,"Affetto reciproco stesso tipo"); n+=1
+	log_msg("💗 Affetto reciproco: %s +2/+2 fino a fine turno, %d altre creature tue dello stesso tipo +1/+1"%[target.card.name,n])
 	refresh_ui()
 func apply_duplicazione(side,target):
 	if target.covered_by or target.hp<=0 or target.side!=side or cost_total(target.card)>3:
@@ -802,23 +863,22 @@ func omino_etb(cr):
 	# Omino triste: Scudo agli altri scoperti / entranti scoperti
 	if cr.card.name=="Omino triste" and not cr.covered_by:
 		for o in omini_in_campo(cr.side,true):
-			if o!=cr:
-				o.scudo=o.get("scudo",0)+1; update_stat(o)
+			if o!=cr and not o.get("scudo_da_triste",false):
+				o.scudo_da_triste=true; o.scudo=o.get("scudo",0)+1; update_stat(o)
 				log_msg("😢 Omino triste entra: %s guadagna un counter Scudo"%o.card.name)
 	elif is_omino(cr) and not cr.covered_by:
 		for o in all_creatures(cr.side):
-			if o!=cr and o.card.name=="Omino triste" and not o.covered_by and o.hp>0:
-				cr.scudo=cr.get("scudo",0)+1; update_stat(cr)
+			if o!=cr and o.card.name=="Omino triste" and not o.covered_by and o.hp>0 and not cr.get("scudo_da_triste",false):
+				cr.scudo_da_triste=true; cr.scudo=cr.get("scudo",0)+1; update_stat(cr)
 				log_msg("😢 Omino triste scoperto: %s entra e guadagna un counter Scudo"%cr.card.name)
 				break
-	if cr.card.name=="Omino male":
+	if cr.card.name=="Omino del male":
 		for o in all_creatures(cr.side):
-			if o.card.name=="Re degli omini" and o.hp>0:
-				log_msg("👑 Omino male entra mentre controlli Re degli omini: va al cimitero")
+			if o.card.name=="Re omino" and o.hp>0:
+				log_msg("👑 Omino del male entra mentre controlli Re omino: va al cimitero")
 				cr.sacrificed=true; cr.hp=0; check_deaths(); return
 	if cr.card.name=="Omino divertente": divertente_etb(cr)
-	if cr.card.name=="Re degli omini": comitato_etb(cr)
-	catapulta_offer(cr)
+	if cr.card.name=="Re omino": comitato_etb(cr)
 
 func identity(card):
 	var ids=[]
@@ -835,7 +895,7 @@ func mat(c, rough=0.72):
 	if mat_cache.has(key): return mat_cache[key]
 	if toon_shader==null:
 		toon_shader=Shader.new()
-		toon_shader.code="shader_type spatial; render_mode diffuse_toon, specular_toon; uniform vec4 albedo : source_color; uniform float rough = 0.72; void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = rough; SPECULAR = 0.32; float fres = pow(1.0 - dot(NORMAL, VIEW), 3.0); EMISSION = albedo.rgb * fres * 0.16; }"
+		toon_shader.code="shader_type spatial; render_mode diffuse_toon, specular_disabled; uniform vec4 albedo : source_color; uniform float rough = 0.85; void fragment(){ float lum = dot(albedo.rgb, vec3(0.299,0.587,0.114)); vec3 soft = mix(vec3(lum), albedo.rgb, 0.72); ALBEDO = soft * 0.92; ROUGHNESS = rough; SPECULAR = 0.08; float fres = pow(1.0 - dot(NORMAL, VIEW), 3.0); EMISSION = soft * fres * 0.03; }"
 	var m=ShaderMaterial.new(); m.shader=toon_shader
 	m.set_shader_parameter("albedo",c); m.set_shader_parameter("rough",rough)
 	mat_cache[key]=m; return m
@@ -846,14 +906,14 @@ func grass_mat(c):
 	if mat_cache.has(key): return mat_cache[key]
 	if grass_shader==null:
 		grass_shader=Shader.new()
-		grass_shader.code="shader_type spatial; render_mode diffuse_toon, specular_disabled, cull_disabled; uniform vec4 albedo : source_color; void vertex(){ float sway = sin(TIME*2.1 + VERTEX.x*1.7 + VERTEX.z*2.3) * 0.09 * max(VERTEX.y,0.0); VERTEX.x += sway; VERTEX.z += sway*0.55; } void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = 0.9; float fres = pow(1.0 - dot(NORMAL, VIEW), 2.0); EMISSION = albedo.rgb * fres * 0.12; }"
+		grass_shader.code="shader_type spatial; render_mode diffuse_toon, specular_disabled, cull_disabled; uniform vec4 albedo : source_color; void vertex(){ float sway = sin(TIME*2.1 + VERTEX.x*1.7 + VERTEX.z*2.3) * 0.09 * max(VERTEX.y,0.0); VERTEX.x += sway; VERTEX.z += sway*0.55; } void fragment(){ float lum = dot(albedo.rgb, vec3(0.299,0.587,0.114)); vec3 soft = mix(vec3(lum), albedo.rgb, 0.68); ALBEDO = soft * 0.9; ROUGHNESS = 0.95; float fres = pow(1.0 - dot(NORMAL, VIEW), 2.0); EMISSION = soft * fres * 0.02; }"
 	var m=ShaderMaterial.new(); m.shader=grass_shader
 	m.set_shader_parameter("albedo",c)
 	mat_cache[key]=m; return m
 
 func glow_mat(c, energy=1.6):
 	var m=StandardMaterial3D.new(); m.albedo_color=c; m.emission_enabled=true
-	m.emission=c; m.emission_energy_multiplier=energy; m.roughness=0.35; return m
+	m.emission=c; m.emission_energy_multiplier=energy*0.42; m.roughness=0.6; return m
 
 func glass_mat(c):
 	var m=StandardMaterial3D.new(); m.albedo_color=Color(c.r,c.g,c.b,0.38)
@@ -933,7 +993,7 @@ func burst(parent,pos,color,count=30):
 
 func water_mat():
 	var sh=Shader.new()
-	sh.code="shader_type spatial; render_mode blend_mix, depth_prepass_alpha, cull_disabled; uniform vec4 deep: source_color = vec4(0.05,0.32,0.55,0.86); uniform vec4 shallow: source_color = vec4(0.35,0.78,0.92,0.72); void vertex(){ VERTEX.y += sin(VERTEX.x*2.1+TIME*1.7)*0.025 + cos(VERTEX.z*3.0+TIME*1.3)*0.02; } void fragment(){ float w = sin(UV.x*90.0+TIME*2.2)*sin(UV.y*70.0-TIME*1.6); ALBEDO = mix(deep.rgb, shallow.rgb, 0.5+0.5*w); float foam = smoothstep(0.86,0.99,sin(UV.x*160.0+TIME*2.6)*sin(UV.y*130.0-TIME*2.0)); ALBEDO = mix(ALBEDO, vec3(1.0), foam*0.55); ALPHA = mix(deep.a, shallow.a, 0.5+0.5*w); ROUGHNESS = 0.08; METALLIC = 0.25; SPECULAR = 0.9; NORMAL_MAP = vec3(0.5+0.18*sin(UV.x*120.0+TIME*2.0), 0.5+0.18*cos(UV.y*110.0-TIME*1.7), 1.0); }"
+	sh.code="shader_type spatial; render_mode blend_mix, depth_prepass_alpha, cull_disabled; uniform vec4 deep: source_color = vec4(0.28,0.46,0.58,0.82); uniform vec4 shallow: source_color = vec4(0.58,0.74,0.8,0.68); void vertex(){ VERTEX.y += sin(VERTEX.x*2.1+TIME*1.7)*0.025 + cos(VERTEX.z*3.0+TIME*1.3)*0.02; } void fragment(){ float w = sin(UV.x*90.0+TIME*2.2)*sin(UV.y*70.0-TIME*1.6); ALBEDO = mix(deep.rgb, shallow.rgb, 0.5+0.5*w); float foam = smoothstep(0.86,0.99,sin(UV.x*160.0+TIME*2.6)*sin(UV.y*130.0-TIME*2.0)); ALBEDO = mix(ALBEDO, vec3(0.92), foam*0.32); ALPHA = mix(deep.a, shallow.a, 0.5+0.5*w); ROUGHNESS = 0.35; METALLIC = 0.0; SPECULAR = 0.25; NORMAL_MAP = vec3(0.5+0.18*sin(UV.x*120.0+TIME*2.0), 0.5+0.18*cos(UV.y*110.0-TIME*1.7), 1.0); }"
 	var m=ShaderMaterial.new(); m.shader=sh; return m
 
 func add_mesh(parent,mesh,pos,c,rot=Vector3.ZERO,scale_v=Vector3.ONE,material=null):
@@ -1293,28 +1353,28 @@ func lane_boundary(center):
 
 func build_world():
 	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-48,-34,0)
-	sun.light_color=Color(1,0.87,0.7); sun.light_energy=0.95; sun.shadow_enabled=true
-	sun.shadow_blur=1.9; sun.shadow_opacity=0.58
+	sun.light_color=Color(0.98,0.9,0.8); sun.light_energy=0.62; sun.shadow_enabled=true
+	sun.shadow_blur=2.8; sun.shadow_opacity=0.36
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance=65; add_child(sun)
 	var bounce=DirectionalLight3D.new(); bounce.rotation_degrees=Vector3(-28,58,0)
-	bounce.light_color=Color(1,0.8,0.64); bounce.light_energy=0.2; add_child(bounce)
+	bounce.light_color=Color(0.95,0.86,0.76); bounce.light_energy=0.08; add_child(bounce)
 	var rim=DirectionalLight3D.new(); rim.rotation_degrees=Vector3(-40,150,0)
-	rim.light_color=Color(0.7,0.84,1); rim.light_energy=0.13; add_child(rim)
+	rim.light_color=Color(0.78,0.86,0.95); rim.light_energy=0.05; add_child(rim)
 	var env=WorldEnvironment.new(); var e=Environment.new()
 	var sky=Sky.new(); var sky_sh=Shader.new()
-	sky_sh.code="shader_type sky; void sky(){ float h = clamp(EYEDIR.y, -0.12, 1.0); vec3 col = mix(vec3(0.93,0.9,0.8), vec3(0.5,0.72,0.95), smoothstep(-0.02,0.34,h)); col = mix(col, vec3(0.3,0.56,0.92), smoothstep(0.45,1.0,h)); float sun_d = max(dot(normalize(EYEDIR), normalize(vec3(-0.45,0.6,-0.64))),0.0); col += vec3(1.0,0.8,0.48)*pow(sun_d,160.0)*1.5 + vec3(1.0,0.76,0.5)*pow(sun_d,6.0)*0.3; vec2 cuv = EYEDIR.xz/(abs(EYEDIR.y)+0.28); float cl = sin(cuv.x*1.35+TIME*0.03)*sin(cuv.y*1.7-TIME*0.02)+sin((cuv.x+cuv.y)*2.6+TIME*0.045)*0.55; float cloud = smoothstep(0.86,1.4,cl)*smoothstep(0.04,0.32,h); col = mix(col, vec3(1.0,0.98,0.94), cloud*0.66); COLOR = col; }"
+	sky_sh.code="shader_type sky; void sky(){ float h = clamp(EYEDIR.y, -0.12, 1.0); vec3 col = mix(vec3(0.82,0.8,0.74), vec3(0.62,0.72,0.82), smoothstep(-0.02,0.34,h)); col = mix(col, vec3(0.5,0.62,0.78), smoothstep(0.45,1.0,h)); float sun_d = max(dot(normalize(EYEDIR), normalize(vec3(-0.45,0.6,-0.64))),0.0); col += vec3(0.9,0.78,0.58)*pow(sun_d,160.0)*0.5 + vec3(0.88,0.76,0.6)*pow(sun_d,6.0)*0.1; vec2 cuv = EYEDIR.xz/(abs(EYEDIR.y)+0.28); float cl = sin(cuv.x*1.35+TIME*0.03)*sin(cuv.y*1.7-TIME*0.02)+sin((cuv.x+cuv.y)*2.6+TIME*0.045)*0.55; float cloud = smoothstep(0.86,1.4,cl)*smoothstep(0.04,0.32,h); col = mix(col, vec3(0.9,0.89,0.86), cloud*0.5); COLOR = col; }"
 	var sm=ShaderMaterial.new(); sm.shader=sky_sh; sky.sky_material=sm
-	e.background_mode=Environment.BG_SKY; e.sky=sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(1,0.92,0.82); e.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
-	e.ambient_light_energy=0.22; e.tonemap_mode=Environment.TONE_MAPPER_ACES; e.tonemap_exposure=0.88; e.tonemap_white=1.04
-	e.adjustment_enabled=true; e.adjustment_saturation=1.18; e.adjustment_contrast=1.06; e.adjustment_brightness=1.0
-	e.fog_enabled=true; e.fog_light_color=Color(0.99,0.88,0.78); e.fog_density=0.0006; e.fog_sky_affect=0.0; e.fog_light_energy=0.35
+	e.background_mode=Environment.BG_SKY; e.sky=sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(0.92,0.88,0.82); e.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
+	e.ambient_light_energy=0.15; e.tonemap_mode=Environment.TONE_MAPPER_ACES; e.tonemap_exposure=0.76; e.tonemap_white=1.0
+	e.adjustment_enabled=true; e.adjustment_saturation=0.82; e.adjustment_contrast=0.96; e.adjustment_brightness=0.97
+	e.fog_enabled=true; e.fog_light_color=Color(0.86,0.82,0.76); e.fog_density=0.0006; e.fog_sky_affect=0.0; e.fog_light_energy=0.18
 	e.glow_enabled=false
 	env.environment=e; add_child(env)
 	cam=Camera3D.new(); cam.position=Vector3(0,21.5,29.5); cam.fov=46; add_child(cam); cam.look_at(Vector3(0,0.2,-0.4))
 	# tavolo di legno caldo sotto i tappetini (prospettiva 2.5D tipo TCG online)
 	var table=rbox(self,Vector3(0,-0.98,0),Vector3(48,0.95,28.5),Color.WHITE)
-	for ch in table.get_children(): ch.material_override=pbr_mat("wood028",Color(0.92,0.74,0.56),7.0)
+	for ch in table.get_children(): ch.material_override=pbr_mat("wood028",Color(0.78,0.66,0.54),7.0)
 	for sx in [-1,1]:
 		for sz in [-1,1]:
 			cyl(self,Vector3(sx*21.5,-2.5,sz*12.2),0.55,2.4,Color(0.4,0.28,0.18))
@@ -2140,8 +2200,8 @@ func omino_color(card):
 		"Omino blu": return Color(0.25,0.45,0.95)
 		"Omino bianco": return Color(0.95,0.93,0.86)
 		"Omino nero": return Color(0.2,0.19,0.26)
-		"Omino male": return Color(0.5,0.08,0.14)
-		"Omino bene": return Color(0.98,0.85,0.35)
+		"Omino del male": return Color(0.5,0.08,0.14)
+		"Omino del bene": return Color(0.98,0.85,0.35)
 		"Omino divertente": return Color(0.65,0.35,0.9)
 		"Omino di cristallo": return Color(0.45,0.9,0.95)
 		"Omino fantasma": return Color(0.82,0.9,1.0)
@@ -2151,10 +2211,10 @@ func omino_color(card):
 		"Omino triste": return Color(0.4,0.5,0.72)
 		"Omino vampiro": return Color(0.55,0.1,0.25)
 		"Omino obeso": return Color(0.68,0.46,0.28)
-		"Re degli omini": return Color(0.9,0.68,0.18)
+		"Re omino": return Color(0.9,0.68,0.18)
 		"Ominidi": return Color(0.55,0.4,0.9)
 		"Coppia di omini": return Color(0.9,0.6,0.3)
-		"Colosso di omini": return Color(0.35,0.55,0.75)
+		"Omino di omini": return Color(0.35,0.55,0.75)
 	return EL_COLORS[identity(card)[0]]
 func omino_figure_3d(b,card,off,sv):
 	var c=omino_color(card)
@@ -2169,7 +2229,7 @@ func omino_figure_3d(b,card,off,sv):
 		ms(b,off+Vector3(sx*0.6*sv,0.38*sv,0.12*sv),0.12*sv,Color(0.97,0.83,0.67))
 		limb(b,off+Vector3(sx*0.16*sv,0.24*sv,0),off+Vector3(sx*0.2*sv,0.06*sv,0.05*sv),0.11*sv,c.darkened(0.2))
 		ms(b,off+Vector3(sx*0.21*sv,0.07*sv,0.16*sv),0.13*sv,c.darkened(0.3),Vector3(1,0.55,1.45))
-	if card.name=="Re degli omini":
+	if card.name=="Re omino":
 		mt(b,off+Vector3(0,1.58*sv,0),0.24*sv,0.34*sv,Color(1,0.82,0.25))
 		for i in 5: ms(b,off+Vector3(-0.24*sv+i*0.12*sv,1.78*sv,0),0.07*sv,Color(1,0.82,0.25),Vector3(0.7,1.8,0.7))
 	if card.name=="Omino vampiro": ms(b,off+Vector3(0,0.72*sv,-0.34*sv),0.5*sv,Color(0.25,0.05,0.12),Vector3(1.25,1.5,0.22))
@@ -2179,10 +2239,10 @@ func omino_figure_3d(b,card,off,sv):
 		ms(b,off+Vector3(0,1.68*sv,0.08*sv),0.15*sv,Color(0.95,0.3,0.5),Vector3(0.85,1.1,0.7))
 	if card.name=="Omino triste": ms(b,off+Vector3(0.2*sv,1.12*sv,0.34*sv),0.07*sv,Color(0.45,0.75,1),Vector3(0.7,1.5,0.5))
 	if card.name=="Omino pazzo": spikes(b,off+Vector3(0,1.42*sv,0),0.3*sv,9,Color(0.95,0.45,0.1),0.9)
-	if card.name=="Omino male":
+	if card.name=="Omino del male":
 		for sx in [-1,1]:
 			var horn=ms(b,off+Vector3(sx*0.26*sv,1.58*sv,0),0.09*sv,Color(0.2,0.12,0.14),Vector3(0.6,1.8,0.6)); horn.rotation.z=sx*-0.4
-	if card.name=="Omino bene": mt(b,off+Vector3(0,1.78*sv,0),0.2*sv,0.28*sv,Color(1,0.88,0.4))
+	if card.name=="Omino del bene": mt(b,off+Vector3(0,1.78*sv,0),0.2*sv,0.28*sv,Color(1,0.88,0.4))
 func modellino_3d(card,height):
 	var r=RandomNumberGenerator.new(); r.seed=abs(hash(card.name))+7
 	var el=EL_COLORS[identity(card)[0]]
@@ -2209,7 +2269,7 @@ func modellino_3d(card,height):
 		if card.name=="Coppia di omini":
 			omino_figure_3d(b,card,Vector3(-0.36,0,0.05),0.82)
 			omino_figure_3d(b,card,Vector3(0.36,0,-0.05),0.82)
-		elif card.name=="Colosso di omini":
+		elif card.name=="Omino di omini":
 			omino_figure_3d(b,card,Vector3.ZERO,1.18)
 			for pp in [Vector3(-0.62,1.25,0.1),Vector3(0.62,1.3,0.05),Vector3(0,1.95,-0.15)]:
 				ms(b,pp,0.2,Color(0.97,0.83,0.67)); face(b,pp.y+0.04,pp.z+0.17,0.08,0.035)
@@ -2518,13 +2578,13 @@ func build_structure_3d(b,card,nm,r,main_c,accent,belly,dark):
 		ms(b,Vector3(0,1.42,0),0.72,Color(0.78,0.28,0.28),Vector3(1.25,0.5,1.05))
 		mc(b,Vector3(0,0.95,0.68),0.09,0.58,Color(0.88,0.16,0.2)); mc(b,Vector3(0,0.95,0.7),0.09,0.58,Color(0.88,0.16,0.2),Vector3(0,0,PI/2))
 		mc(b,Vector3(0,0.42,0.62),0.2,0.78,Color(0.45,0.32,0.22))
-	elif card.name=="Bordello":
+	elif card.name=="Bordello immane":
 		ms(b,Vector3(0,0.78,0),0.8,Color(0.74,0.38,0.52),Vector3(1.18,1.0,0.95))
 		ms(b,Vector3(0,1.5,0),0.74,Color(0.42,0.16,0.32),Vector3(1.28,0.52,1.05))
 		for sx in [-1,1]:
 			var win=ms(b,Vector3(sx*0.4,0.98,0.68),0.16,Color(1,0.72,0.5),Vector3(1,1.25,0.45)); win.material_override=glow_mat(Color(1,0.65,0.45),1.2)
 		ms(b,Vector3(-0.13,1.92,0),0.17,Color(0.95,0.35,0.6)); ms(b,Vector3(0.13,1.92,0),0.17,Color(0.95,0.35,0.6)); ms(b,Vector3(0,1.76,0),0.17,Color(0.95,0.35,0.6),Vector3(0.85,1.1,0.7))
-	elif card.name=="Catapulta degli omini":
+	elif card.name=="Catapulta di omini":
 		mc(b,Vector3(0,0.42,0),0.42,1.35,Color(0.52,0.38,0.24),Vector3(0,0,PI/2))
 		limb(b,Vector3(-0.55,0.55,0),Vector3(0.68,1.62,0),0.1,Color(0.44,0.32,0.2))
 		ms(b,Vector3(0.76,1.7,0),0.3,Color(0.62,0.46,0.3),Vector3(1,0.5,1))
@@ -2703,7 +2763,7 @@ func build_magic_3d(b,card,nm,r,main_c,accent,belly,dark,el):
 
 func flat_lane_shader(soil,accent,pattern):
 	var sh=Shader.new()
-	sh.code="shader_type spatial; render_mode diffuse_lambert, specular_disabled; uniform vec4 soil: source_color; uniform vec4 accent: source_color; uniform int pattern; void fragment(){ vec2 uv=UV*vec2(10.0,8.0); float p=0.0; if(pattern==0){ vec2 g=abs(fract(uv)-0.5); p=smoothstep(0.46,0.5,max(g.x,g.y)); } else if(pattern==1){ p=step(0.5,fract(uv.x*0.5)); } else if(pattern==2){ p=step(0.5,fract(uv.x*0.5+uv.y*0.5)); } else if(pattern==3){ vec2 c=fract(uv)-0.5; p=smoothstep(0.32,0.28,length(c)); } else if(pattern==4){ p=smoothstep(0.42,0.5,abs(sin((uv.x+uv.y*0.6)*3.14159))); } else { p=mod(floor(uv.x)+floor(uv.y),2.0); } vec3 col=mix(soil.rgb,accent.rgb,p*0.22); float edge=min(min(UV.x,1.0-UV.x)*10.0,min(UV.y,1.0-UV.y)*8.0); float glow=smoothstep(0.55,0.12,edge); col=mix(col,accent.rgb,glow*0.85); ALBEDO=col; EMISSION=accent.rgb*glow*0.55; ROUGHNESS=0.92; }"
+	sh.code="shader_type spatial; render_mode diffuse_lambert, specular_disabled; uniform vec4 soil: source_color; uniform vec4 accent: source_color; uniform int pattern; void fragment(){ vec2 uv=UV*vec2(10.0,8.0); float p=0.0; if(pattern==0){ vec2 g=abs(fract(uv)-0.5); p=smoothstep(0.46,0.5,max(g.x,g.y)); } else if(pattern==1){ p=step(0.5,fract(uv.x*0.5)); } else if(pattern==2){ p=step(0.5,fract(uv.x*0.5+uv.y*0.5)); } else if(pattern==3){ vec2 c=fract(uv)-0.5; p=smoothstep(0.32,0.28,length(c)); } else if(pattern==4){ p=smoothstep(0.42,0.5,abs(sin((uv.x+uv.y*0.6)*3.14159))); } else { p=mod(floor(uv.x)+floor(uv.y),2.0); } float sl=dot(soil.rgb,vec3(0.299,0.587,0.114)); vec3 ssoil=mix(vec3(sl),soil.rgb,0.68)*0.94; float al=dot(accent.rgb,vec3(0.299,0.587,0.114)); vec3 saccent=mix(vec3(al),accent.rgb,0.62); vec3 col=mix(ssoil,saccent,p*0.14); float edge=min(min(UV.x,1.0-UV.x)*10.0,min(UV.y,1.0-UV.y)*8.0); float glow=smoothstep(0.55,0.12,edge); col=mix(col,saccent,glow*0.42); ALBEDO=col; EMISSION=saccent*glow*0.1; ROUGHNESS=0.96; }"
 	var m=ShaderMaterial.new(); m.shader=sh
 	m.set_shader_parameter("soil",soil); m.set_shader_parameter("accent",accent); m.set_shader_parameter("pattern",pattern)
 	return m
@@ -4515,12 +4575,15 @@ const DECK_LIST_MENTE = {
 	"Legge imparziale":1,"Porta sul futuro":1}
 # Starter deck finali dal simulatore (simulatore/starter-deck-liste.txt, 30 carte,
 # terreno iniziale indicato; nomi canonici Godot per gli alias Luria/Lilla/Citta/Olio).
+# Sesto starter Omini Leonardo 2026-12-20 (simulatore DECKS["omini"], terreno
+# Ominopoli, Cava di cristalli leggendaria singleton): stessa lista legale.
 const STARTER_DECKS = {
 	"Botanico":{"terrain":"Campo agricolo","cards":{"Boschi di sempricerna":1,"Campi giurati":1,"Campo agricolo":1,"Mercato":1,"Praterie":1,"Serra di Yuva":1,"Falciatore per disabilitazioni":1,"Fontana della beatitudine":1,"Sede del seme":1,"Agricoltore solitario":3,"Blob di liane":1,"Fantasma silvestre":1,"Fauno performativo":1,"Maiale":2,"Malumaca":2,"Mecenate erbivoro":2,"Negania dei Fiori":2,"Piccolo uomo verdura":2,"Banca della memoria":1,"Cubo d'erba":1,"Lilla oscuro":1,"Ritorno all'humus":1,"Taglio viperico":1}},
 	"Mente":{"terrain":"Citta del risentimento","cards":{"Agorà dell'agape":1,"Cava di cristalloidi":1,"Citta del risentimento":1,"Lago di ghiacciavite":1,"Monti dei miracoli":1,"Neroinina di Gulliver":1,"Viadotto qualunque":1,"Sala studi":1,"Torre di controllo":1,"Anziano":1,"Drago volante dei novi pensieri":2,"Fantamasma":3,"Fantasma della spazzatura":3,"Soldato di pietra":1,"Stregone della solitudine":1,"Studioso generico":2,"Bomba mentale":1,"Endocanalizzatore":1,"Inciampare":1,"Manipolazione":1,"Multa mentale":1,"Pietra di Howller":1,"Pietra di Pulsar":1,"Porta sul futuro":1}},
 	"Sangue":{"terrain":"Fiume di sangue","cards":{"Campi di fango":1,"Caveau sinistro":1,"Festa delle baccanti":1,"Fiume di sangue":1,"Necropoli":1,"Pianura lancinante":1,"Castello soffrire":1,"Granaio":1,"Prigioni di Saegan":1,"Villa Morte":1,"Becchino Benson":2,"Fumatore incallito":2,"Muro di carne":2,"Ragno delle fogne":2,"Zombo":2,"Amuleto spinato":1,"Contratto vampirico":1,"Emomagia":1,"Emorragia":1,"Paura":1,"Rianimare":1,"Sacrificio del sangue":1,"Statua di sangue":1,"Valanga di sangue":1,"Vortice del terrore":1}},
 	"Luce":{"terrain":"Foresta degli spiriti animali","cards":{"Foresta degli spiriti animali":1,"Luria (Citta)":1,"Monti dei miracoli":1,"Rovine proibite":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Fontana della beatitudine":1,"Granaio":1,"Angelus Novus":1,"Cannibale di pietra":1,"Paladino di Combrance":2,"Sismocronimetro alato":1,"Soldato di pietra":2,"Urlatore onesto":2,"Accumulatore":1,"Architettare":3,"Confinamento":1,"Elisir abietto":1,"Ripristino creature":2,"Rosario":3,"Serenità":2}},
 	"Meccanico":{"terrain":"Yorkweather City","cards":{"Big EB 7600":1,"Centrale di produzione R-13":1,"Frutteto del tutto":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Yorkweather City":1,"Fonderia BioTech":1,"Granaio":1,"Raffinamento BioTech":1,"Cannibale di pietra":2,"G.R. Imperfect Machine":4,"Ingegnere":4,"Soldato di pietra":3,"V.C. 34 Il Vagabondo":4,"Olio per guarnizioni":4}},
+	"Omini":{"terrain":"Ominopoli","cards":{"Ominopoli":1,"Monti dei miracoli":1,"Luria (Citta)":1,"Citta del risentimento":1,"Cava di cristalli":1,"Praterie":1,"Yorkweather City":1,"Casa di cura":1,"Bordello immane":1,"Omino rosso":2,"Omino verde":2,"Omino blu":2,"Omino divertente":1,"Omino nero":1,"Omino pazzo":1,"Omino del bene":1,"Re omino":1,"Omino di cristallo":1,"Omino fantasma":1,"Omino amore":1,"Omino triste":1,"Regolatore MKULTRA":1,"Macina omini":1,"Stampante di omini":1,"Duplicazione":1,"Affetto reciproco":2}},
 }
 func starter_deck_names(element):
 	var names=[]
@@ -4916,7 +4979,7 @@ func ciclo_fauno(side,card):
 	refresh_ui()
 func spawn_creature(side,lane,card,free=false,trigger_etb=-1): # trigger_etb: -1 auto (solo se non free), 1 forza ETB, 0 niente ETB
 	var st=players[side].lanes[lane]; if not st: log_msg("Serve un terreno in quella lane"); return null
-	var ids=identity(card); var ok=card.name=="Bonosmaitropekia" or st.card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento"]
+	var ids=identity(card); var ok=card.name=="Bonosmaitropekia" or st.card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento","Cava di cristalli"]
 	for id in ids: if st.card.prod.has(id) or id=="Generico": ok=true
 	var marino=card.subtype.contains("Marino")
 	if st.card.name=="Fiume di sangue" and marino: ok=true # Marino sta anche senza identita' coincidente
@@ -4931,8 +4994,8 @@ func spawn_creature(side,lane,card,free=false,trigger_etb=-1): # trigger_etb: -1
 	node.position=lane_pos(side,lane)+creature_slot_pos(side,idx)
 	add_child(node)
 	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name=="Paladino di Combrance" else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false}
-	if card.name in ["Omino rosso","Omino verde","Omino blu","Omino male","Ominidi","Omino vampiro"]: cr.incorruptible=true
-	if card.name in ["Omino bene","Omino per bene"]: cr.transcendence=true
+	if card.name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]: cr.incorruptible=true
+	if card.name in ["Omino del bene","Omino per bene"]: cr.transcendence=true
 	if card.name=="Ominidi": cr.ossessione=true
 	if card.name=="Omino vampiro": cr.drenaggio=true
 	play_sfx("creature",-6.0)
@@ -5145,11 +5208,11 @@ func playability_reason(card):
 	if card.name=="Architettare" and players[0].graveyard.filter(func(c): return c.kind=="Struttura").is_empty(): return "nessuna Struttura nel cimitero"
 	if card.name=="Sfondacatrami" and players[1].objects.is_empty(): return "nessuna reliquia avversaria"
 	if card.name in ["Emorragia","Psicoemorragia","Crescita disumana","Deformazione innaturale","Florealizzazione","Aggrovigliare","Parassita del maiale","Inciampare","Elisir abietto","Ansiolitico d'emergenza"] and all_creatures(0).is_empty() and all_creatures(1).is_empty(): return "nessuna creatura bersaglio"
-	if card.name=="Re degli omini" and all_creatures(0).any(func(cr): return cr.card.name=="Omino male"): return "controlli Omino male: Re non giocabile"
+	if card.name=="Re omino" and all_creatures(0).any(func(cr): return cr.card.name=="Omino del male"): return "controlli Omino del male: Re non giocabile"
 	if card.name=="Coppia di omini" and omini_in_campo(0).size()<2: return "costo aggiuntivo: sacrifica 2 Omini (ne hai %d)"%omini_in_campo(0).size()
-	if card.name=="Colosso di omini" and omini_in_campo(0).size()<3: return "costo aggiuntivo: sacrifica 3 Omini (ne hai %d)"%omini_in_campo(0).size()
+	if card.name=="Omino di omini" and omini_in_campo(0).size()<3: return "costo aggiuntivo: sacrifica 3 Omini (ne hai %d)"%omini_in_campo(0).size()
 	if card.name=="Duplicazione" and all_creatures(0).filter(func(cr): return not cr.covered_by and cost_total(cr.card)<=3).is_empty(): return "serve una tua creatura scoperta costo totale 3 o inferiore"
-	if card.name=="Affetto" and all_creatures(0).filter(func(cr): return not cr.covered_by).is_empty() and all_creatures(1).filter(func(cr): return not cr.covered_by and not is_incorruptible(cr)).is_empty(): return "nessuna creatura scoperta bersaglio"
+	if card.name=="Affetto reciproco" and all_creatures(0).filter(func(cr): return not cr.covered_by).is_empty() and all_creatures(1).filter(func(cr): return not cr.covered_by and not is_incorruptible(cr)).is_empty(): return "nessuna creatura scoperta bersaglio"
 	if "Leggendaria" in card.subtype or "leggendaria" in card.text.to_lower():
 		for cr in all_creatures(0):
 			if cr.card.name==card.name: return "Leggendaria già in campo"
@@ -5215,7 +5278,7 @@ func hint_text_now():
 			var playable=0
 			for c in players[0].hand:
 				if playability_reason(c)=="": playable+=1
-			return "🎴 Fase %s: %d carte giocabili in mano (bordo verde). Clicca una carta → lane verde. Trascina una creatura su una Struttura per coprirla (niente mana, solo spostamento %s; capienza 1 (Bordello 2 Omini), coperta non bersagliabile). Clicca le tue cose per le azioni attivate. AVANTI quando hai finito."%[PHASES[phase_idx],playable,"disponibile" if moves_left>0 else "già usato"]
+			return "🎴 Fase %s: %d carte giocabili in mano (bordo verde). Clicca una carta → lane verde. Trascina una creatura su una Struttura per coprirla (niente mana, solo spostamento %s; capienza 1 (Bordello immane 2 Omini), coperta non bersagliabile). Clicca le tue cose per le azioni attivate. AVANTI quando hai finito."%[PHASES[phase_idx],playable,"disponibile" if moves_left>0 else "già usato"]
 		6:
 			var ready=0
 			for cr in all_creatures(0):
@@ -5585,7 +5648,7 @@ func refresh_ui():
 					var fc=c
 					show_choice("Fauno performativo: lo giochi oppure usi Ciclo 1?",[
 						{"label":"Giocalo: trascinalo su una lane","icon":"🦌","card":fc,"action":func(): log_msg("🦌 Fauno performativo selezionato: trascinalo su una tua lane")},
-						{"label":"Ciclo 1: scartalo, crea Cristallo","icon":"💎","card":fc,"action":func(): ciclo_fauno(0,fc)}])
+						{"label":"Ciclo 1: scartalo, crea Omino di cristallo","icon":"💎","card":fc,"action":func(): ciclo_fauno(0,fc)}])
 				show_lane_glows()
 			elif ev is InputEventMouseMotion and drag_hand_idx==idx and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 				if not drag_ghost:
@@ -5644,12 +5707,12 @@ func play_selected_on_lane(lane,target_side=0,actor=0,hand_idx=-1):
 		log_msg("⚠ Contratto vampirico: nessuna Magia reliquia Sangue nel mazzo (nessuna nel mazzo)"); return
 	if card.name in ["Emorragia","Psicoemorragia","Crescita disumana","Deformazione innaturale"] and all_creatures(actor).is_empty() and all_creatures(1-actor).is_empty():
 		log_msg("⚠ %s: nessuna creatura bersaglio in campo"%card.name); return
-	if card.name=="Re degli omini" and all_creatures(actor).any(func(cr): return cr.card.name=="Omino male"):
-		log_msg("⚠ Re degli omini non giocabile: controlli Omino male"); return
+	if card.name=="Re omino" and all_creatures(actor).any(func(cr): return cr.card.name=="Omino del male"):
+		log_msg("⚠ Re omino non giocabile: controlli Omino del male"); return
 	if card.name=="Coppia di omini" and omini_in_campo(actor).size()<2:
 		log_msg("⚠ Coppia di omini: costo aggiuntivo sacrifica 2 Omini (ne controlli %d)"%omini_in_campo(actor).size()); return
-	if card.name=="Colosso di omini" and omini_in_campo(actor).size()<3:
-		log_msg("⚠ Colosso di omini: costo aggiuntivo sacrifica 3 Omini (ne controlli %d)"%omini_in_campo(actor).size()); return
+	if card.name=="Omino di omini" and omini_in_campo(actor).size()<3:
+		log_msg("⚠ Omino di omini: costo aggiuntivo sacrifica 3 Omini (ne controlli %d)"%omini_in_campo(actor).size()); return
 	if card.name=="Duplicazione" and all_creatures(actor).filter(func(cr): return not cr.covered_by and cost_total(cr.card)<=3).is_empty():
 		log_msg("⚠ Duplicazione: serve una tua creatura scoperta con costo totale 3 o inferiore"); return
 	if card.name=="Architettare" and players[actor].graveyard.filter(func(c): return c.kind=="Struttura").is_empty():
@@ -5694,11 +5757,11 @@ func play_selected_on_lane(lane,target_side=0,actor=0,hand_idx=-1):
 	elif card.kind=="Struttura":
 		done=spawn_structure(actor,lane,card)!=null
 	elif card.kind=="Creatura":
-		if card.name in ["Coppia di omini","Colosso di omini"]:
+		if card.name in ["Coppia di omini","Omino di omini"]:
 			var need=2 if card.name=="Coppia di omini" else 3
 			choose_omini_sacrifice(actor,need,card.name+" costo aggiuntivo",func(victims):
 				var sum_atk=0; var sum_hp=0
-				for v in victims: sum_atk+=eff_atk(v); sum_hp+=max(0,v.hp)
+				for v in victims: sum_atk+=eff_atk(v); sum_hp+=eff_max_hp(v)
 				for v in victims: sacrifice_creature(v,card.name+" costo aggiuntivo")
 				var cr2=spawn_creature(actor,lane,card)
 				if cr2:
@@ -5853,8 +5916,8 @@ func check_deaths():
 						if cr.card.name=="Omino obeso":
 							log_msg("🍔 Omino obeso muore: 1 danno all'avversario")
 							damage_player(1-side,1,"Omino obeso muore")
-						if cr.card.name=="Omino male": search_named_to_hand(side,"Omino bene","Omino male muore")
-						if cr.card.name=="Omino bene": search_named_to_hand(side,"Omino male","Omino bene muore")
+						if cr.card.name=="Omino del male": search_named_to_field(side,"Omino del bene","Omino del male muore")
+						if cr.card.name=="Omino del bene": search_named_to_field(side,"Omino del male","Omino del bene muore")
 						if cr.card.name=="Omino nero":
 							var ncands=[]; var nseen={}; var do_nero=null
 							for c in players[side].deck:
@@ -6367,6 +6430,22 @@ func arc_tween(node,start,target,dur):
 	tw.tween_property(node,"position",target,dur*0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	return tw
 
+func pazzo_attack_trigger(cr):
+	# Omino pazzo (fonte unica): quando attacca, dado; dispari: una tua
+	# creatura scoperta a caso perde 1 vita.
+	if cr.card.name!="Omino pazzo" or cr.covered_by or cr.hp<=0 or cr.no_effects: return
+	var roll=rng.randi_range(1,6)
+	float_text(node_pos_of(cr)+Vector3(0,2.6,0),"🎲 %d"%roll,Color(1,0.75,0.5),72)
+	if roll%2==0:
+		log_msg("🎲 Omino pazzo attacca: dado %d pari, niente effetto"%roll); return
+	var victims=[]
+	for o in all_creatures(cr.side):
+		if not o.covered_by and o.hp>0: victims.append(o)
+	if victims.is_empty():
+		log_msg("🎲 Omino pazzo attacca: dado %d dispari, nessuna tua creatura scoperta"%roll); return
+	var victim=victims[rng.randi_range(0,victims.size()-1)]
+	log_msg("🎲 Omino pazzo attacca: dado %d dispari, %s perde 1 vita a caso"%[roll,victim.card.name])
+	damage_creature(victim,1,"Omino pazzo dado dispari")
 func attack_lane(cr,lane,actor=0):
 	if cr.card.name!="Florucertola":
 		for o in all_creatures(actor):
@@ -6378,7 +6457,7 @@ func attack_lane(cr,lane,actor=0):
 	if not arciere_can_attack(cr,lane): log_msg("🏹 %s non puo' attaccare la lane %d da lane %d (Arciere di mais: mai il centro; dal centro si devia solo su Arciere laterale)"%[cr.card.name,lane+1,cr.lane+1]); return
 	if cr.get("depressed",false): log_msg("😞 %s e depressa: non attacca"%cr.card.name); return
 	if cr.get("pacified",false): log_msg("💊 %s è Pacifizzata: non può attaccare"%cr.card.name); return
-	if per_bene_blocks_attack(cr): log_msg("🕊 Omino per bene sul Terreno: gli Omini scoperti qui non possono attaccare (%s fermo)"%cr.card.name); return
+	if per_bene_blocks_attack(cr): log_msg("🕊 Omino per bene non puo' attaccare"); return
 	if cava_blocks_attack(cr): log_msg("💎 Cava di cristalli: le creature in questa lane non possono attaccare (%s fermo)"%cr.card.name); return
 	if cr.sick: log_msg("⚠ %s: malessere da evocazione, non attacca"%cr.card.name); return
 	if cr.suspended>0: log_msg("⚠ %s sospesa per %d turni"%[cr.card.name,cr.suspended]); return
@@ -6392,7 +6471,7 @@ func attack_lane(cr,lane,actor=0):
 	if target_lane and target_lane.card.name=="Giardini superiori" and not has_transcendence(cr):
 		log_msg("⚠ Giardini superiori: solo creature con Trascendenza attaccano qui"); return
 	if not pay_attack_tax(actor): refresh_ui(); return
-	cr.attacked=true; register_attack(actor)
+	cr.attacked=true; register_attack(actor); pazzo_attack_trigger(cr)
 	play_sfx("attack")
 	log_msg("⚔ %s attacca lane %d avversaria"%[cr.card.name,lane+1])
 	burst(self,cr.node.position+Vector3(0,1.2,0),Color(1,0.86,0.5,0.95),30)
@@ -6445,7 +6524,7 @@ func ai_attack_with(cr,lane):
 	if not pay_attack_tax(1):
 		cr.attacked=true # non puo' dichiarare: salta questo combattimento
 		return
-	cr.attacked=true; register_attack(1)
+	cr.attacked=true; register_attack(1); pazzo_attack_trigger(cr)
 	play_sfx("attack")
 	log_msg("⚔ IA dichiara attaccante: %s su lane %d"%[cr.card.name,lane+1])
 	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
@@ -6653,11 +6732,8 @@ func run_phase(side):
 					check_deaths()
 				if cr.covered_by:
 					cr.covered_turns+=1
-					if cr.covered_by and cr.covered_by.card.name=="Casa di cura":
-						if cr.hp<eff_max_hp(cr): heal_creature(cr,eff_max_hp(cr),"Salute Casa di cura")
-						log_msg("🏥 Salute: %s coperta da Casa di cura recupera tutta la vita (%d/%d)"%[cr.card.name,cr.hp,eff_max_hp(cr)])
-					if cr.covered_by and cr.covered_by.card.name=="Bordello":
-						log_msg("🚪 Bordello: %s coperta da %d/2 turni"%[cr.card.name,cr.covered_turns])
+					if cr.covered_by and cr.covered_by.card.name=="Bordello immane":
+						log_msg("🚪 Bordello immane: %s coperta da %d/2 turni"%[cr.card.name,cr.covered_turns])
 						if cr.covered_turns>=2: bordello_exit(cr); continue
 					if cr.covered_by and cr.covered_by.card.name=="Granaio": heal_creature(cr,1,"Granaio")
 					if cr.covered_by and cr.covered_by.card.name=="Caverna":
@@ -6707,22 +6783,6 @@ func run_phase(side):
 					var n=1
 					for cr in st.covered: if cr.card.subtype.contains("Ingegnere"): n=2
 					gain_res2(side,"ingranaggi",n,"Fonderia BioTech")
-		for cr in all_creatures(side).duplicate():
-			if cr.card.name=="Omino pazzo" and not cr.covered_by and cr.hp>0 and not cr.no_effects:
-				var roll=rng.randi_range(1,6)
-				float_text(node_pos_of(cr)+Vector3(0,2.6,0),"🎲 %d"%roll,Color(1,0.75,0.5),72)
-				if roll%2==1:
-					var victims=[]
-					for o in all_creatures(side):
-						if not o.covered_by and o.hp>0: victims.append(o)
-					if victims.is_empty():
-						log_msg("🎲 Omino pazzo: dado %d dispari, nessuna tua creatura scoperta da colpire"%roll)
-					else:
-						var victim=victims[rng.randi_range(0,victims.size()-1)]
-						log_msg("🎲 Omino pazzo: dado %d dispari, %s subisce 1 danno a caso"%[roll,victim.card.name])
-						damage_creature(victim,1,"Omino pazzo dado dispari")
-				else:
-					log_msg("🎲 Omino pazzo: dado %d pari, niente effetto"%roll)
 		# Foresta degli spiriti animali: scelta Animale (inerte finche'
 		# non esistono Animale/Spirito nel pool)
 		for li in 3:
@@ -6947,7 +7007,7 @@ func run_phase(side):
 						log_msg("💥 Neroinina di Gulliver distrutta: mantenimento conoscenza non pagato"),
 					players[side].conoscenza>=1)
 		for cr in all_creatures(side).duplicate():
-			if cr.card.name in ["Omino male","Omino bene"] and cr.hp>0:
+			if cr.card.name in ["Omino del male","Omino del bene"] and cr.hp>0:
 				var oc=cr
 				upkeep_choice(side,oc.card,"Paga 1 vita (hai %d)"%players[side].life,
 					func(): pay_life(side,1,"mantenimento "+oc.card.name); log_msg("🧾 %s mantenuto: -1 vita"%oc.card.name),
@@ -6978,6 +7038,11 @@ func run_phase(side):
 	refresh_ui()
 
 func finale_effects(side):
+	# Salute (Casa di cura): a fine turno del controllore la coperta recupera
+	for cr in all_creatures(side):
+		if cr.covered_by and cr.covered_by.card.name=="Casa di cura" and cr.hp>0:
+			if cr.hp<eff_max_hp(cr): heal_creature(cr,eff_max_hp(cr),"Salute Casa di cura")
+			log_msg("🏥 Salute: %s coperta da Casa di cura recupera tutta la vita a fine turno (%d/%d)"%[cr.card.name,cr.hp,eff_max_hp(cr)])
 	for cr in all_creatures(side).duplicate():
 		if cr.get("control_until",-1)>=0 and cr.control_until<=global_turn:
 			control_return_creature(cr)
@@ -7182,7 +7247,7 @@ func identity_lane_ok(side,card,lane):
 		return card.subtype.contains("Marino")
 	if is_omino_card(card): return true # identita' comune Omini
 	if card.name=="Bonosmaitropekia": return true
-	if st.card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento"]: return true
+	if st.card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento","Cava di cristalli"]: return true
 	for id in identity(card):
 		if st.card.prod.has(id) or id=="Generico": return true
 	return false
@@ -7428,7 +7493,7 @@ func ai_magic_plan(card):
 				if players[0].lanes[li]: enemy_worst=min(enemy_worst,lane_value(0,li))
 				if players[1].lanes[li]: own_worst=min(own_worst,lane_value(1,li))
 			if enemy_worst>own_worst+4.0: plan={"score":(enemy_worst-own_worst)*0.8,"lane":0}
-		"Affetto":
+		"Affetto reciproco":
 			var acands2=all_creatures(1).filter(func(cr): return not cr.covered_by and eff_atk(cr)>0)
 			if not acands2.is_empty(): plan={"score":5.0+omini_in_campo(1,true).size()*0.8,"lane":acands2[0].lane}
 		"Duplicazione":
@@ -7436,7 +7501,7 @@ func ai_magic_plan(card):
 			if not dcands2.is_empty(): plan={"score":6.0,"lane":dcands2[0].lane}
 		"Regolatore MKULTRA":
 			if not mkultra_targets(1).is_empty(): plan={"score":7.0,"lane":0}
-		"Macina degli omini":
+		"Macina omini":
 			if not omini_in_campo(1).is_empty(): plan={"score":5.5,"lane":0}
 		"Stampante di omini":
 			if players[1].life>10: plan={"score":6.0,"lane":0}
@@ -7486,18 +7551,18 @@ func ai_play_score(card,lane,target_side=1):
 	if card.kind=="Creatura":
 		if not identity_lane_ok(1,card,lane): return -999.0
 		if card.name=="Bonosmaitropekia" and players[1].vegetali<3: return -999.0
-		if card.name=="Re degli omini" and all_creatures(1).any(func(cr): return cr.card.name=="Omino male"): return -999.0
+		if card.name=="Re omino" and all_creatures(1).any(func(cr): return cr.card.name=="Omino del male"): return -999.0
 		if card.name=="Coppia di omini" and omini_in_campo(1).size()<2: return -999.0
-		if card.name=="Colosso di omini" and omini_in_campo(1).size()<3: return -999.0
+		if card.name=="Omino di omini" and omini_in_campo(1).size()<3: return -999.0
 		var sc=1.2+card.atk*1.9+card.hp*1.25-cost_total(card)*0.35
 		if card.name=="Coppia di omini":
 			var ow=omini_in_campo(1); ow.sort_custom(func(a,b): return creature_value(a)<creature_value(b))
 			sc=1.2+(eff_atk(ow[0])+eff_atk(ow[1]))*1.9+(ow[0].hp+ow[1].hp)*1.25-cost_total(card)*0.35-creature_value(ow[0])-creature_value(ow[1])
-		if card.name=="Colosso di omini":
+		if card.name=="Omino di omini":
 			var ow2=omini_in_campo(1); ow2.sort_custom(func(a,b): return creature_value(a)<creature_value(b))
 			sc-=creature_value(ow2[0])+creature_value(ow2[1])+creature_value(ow2[2])
 		if is_omino_card(card) and st.card.name=="Ominopoli": sc+=1.5
-		if card.name in ["Omino male","Omino bene"]: sc+=2.0
+		if card.name in ["Omino del male","Omino del bene"]: sc+=2.0
 		match card.name:
 			"Agricoltore solitario":
 				if st.card.name in ["Campo agricolo","Campi giurati"]: sc+=3.0
@@ -7595,11 +7660,11 @@ func ai_play_card(card,lane,free=false,target_side=1):
 		spawn_structure(1,lane,card)
 	elif card.kind=="Creatura":
 		var cr=null
-		if card.name in ["Coppia di omini","Colosso di omini"]:
+		if card.name in ["Coppia di omini","Omino di omini"]:
 			var need2=2 if card.name=="Coppia di omini" else 3
 			choose_omini_sacrifice(1,need2,card.name+" costo aggiuntivo IA",func(victims):
 				var sum_atk=0; var sum_hp=0
-				for v in victims: sum_atk+=eff_atk(v); sum_hp+=max(0,v.hp)
+				for v in victims: sum_atk+=eff_atk(v); sum_hp+=eff_max_hp(v)
 				for v in victims: sacrifice_creature(v,card.name+" costo aggiuntivo IA")
 				cr=spawn_creature(1,lane,card)
 				if cr and card.name=="Coppia di omini":
@@ -7637,7 +7702,7 @@ func ai_play_card(card,lane,free=false,target_side=1):
 # creature prima delle strutture, poi magie; dentro ogni gruppo il
 # punteggio migliore finche' il mana (che brucia) lo permette.
 func ai_play_loop():
-	# Ciclo 1 Fauno: solo se il Cristallo sblocca una giocata e non c'è trappola avversaria da distruggere
+	# Ciclo 1 Fauno: solo se il Omino di cristallo sblocca una giocata e non c'è trappola avversaria da distruggere
 	for card in players[1].hand.duplicate():
 		if card.name!="Fauno performativo": continue
 		var enemy_trap=false
@@ -7695,7 +7760,7 @@ func ai_cover():
 			var st=players[1].lanes[lane]
 			if not st: continue
 			for s in st.structures:
-				if s.covered.size()>=structure_capacity(s): continue # capienza 1, Bordello 2 Omini
+				if s.covered.size()>=structure_capacity(s): continue # capienza 1, Bordello immane 2 Omini
 				if s.card.name=="Torre di controllo": continue # non puo' coprire creature
 				if s.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): continue
 				if s.card.name=="Vegefabbrica di vegetorture": continue
@@ -7713,7 +7778,7 @@ func ai_cover():
 					for l in players[0].lanes:
 						if l and l.trap: player_traps+=1
 					sc=8.0 if player_traps>0 and creature_value(cr)<=7.0 else -999.0
-				if s.card.name=="Bordello" and is_omino(cr): sc=max(sc,6.0)
+				if s.card.name=="Bordello immane" and is_omino(cr): sc=max(sc,6.0)
 				if s.card.name=="Casa di cura" and cr.card.name=="Omino pazzo": sc=10.0
 				if s.card.name=="Casa di cura" and cr.hp<eff_max_hp(cr): sc=max(sc,5.5)
 				if s.card.name=="Triste castello di Caroto": sc-=3.0
@@ -7828,7 +7893,7 @@ func _unhandled_input(event):
 				if cover_ok and drag_creature.suspended>0:
 					log_msg("⚠ %s è sospesa: non può entrare in una Struttura"%drag_creature.card.name); cover_ok=false
 				if p and p.kind=="Struttura" and p.side==0 and p.ref.covered.size()>=structure_capacity(p.ref) and drag_creature.covered_by!=p.ref:
-					log_msg("⚠ %s è piena: capienza %d%s"%( [p.ref.card.name,structure_capacity(p.ref)," (Bordello: 2 Omini)" if p.ref.card.name=="Bordello" else " (una sola creatura)"])); cover_ok=false
+					log_msg("⚠ %s è piena: capienza %d%s"%( [p.ref.card.name,structure_capacity(p.ref)," (Bordello immane: 2 Omini)" if p.ref.card.name=="Bordello immane" else " (una sola creatura)"])); cover_ok=false
 				# entrare in Struttura: niente mana, solo l'azione di spostamento
 				if cover_ok:
 					moves_left-=1
@@ -8022,7 +8087,13 @@ func eff_max_hp(cr):
 	h-=cr.get("prion",0)
 	return max(1,h)
 
-func has_transcendence(cr): return cr.transcendence or cr.card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Omino bene","Omino per bene"]
+func has_transcendence(cr):
+	if cr.transcendence or cr.card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Omino del bene","Omino per bene"]: return true
+	# Omino per bene: Omini scoperti nel suo Terreno hanno Trascendenza
+	if is_omino(cr) and not cr.covered_by:
+		for o in all_creatures(cr.side):
+			if o.card.name=="Omino per bene" and o.lane==cr.lane and not o.covered_by and o.hp>0 and not o.get("no_effects",false): return true
+	return false
 func is_generic_creature_card(card):
 	if card.kind!="Creatura": return false
 	if card.name in ["Fiore di pietra","Aberrazione filiforme","Poltiglia di carne","Rottami","Bollicine d'erba","Zombie","Omino bianco","Ominidi"]: return false
@@ -8039,7 +8110,7 @@ func mecenate_bonus(cr):
 		if o!=cr and o.card.name=="Mecenate erbivoro" and not o.covered_by and o.suspended<=0 and o.hp>0: n+=1
 	return n
 func is_incorruptible(cr):
-	if cr.card.name in ["Testuggine temporale","Spinomostro","Soldato di pietra","Omino rosso","Omino verde","Omino blu","Omino male","Ominidi","Omino vampiro"]: return true
+	if cr.card.name in ["Testuggine temporale","Spinomostro","Soldato di pietra","Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]: return true
 	var clane=lane_of(cr)
 	if clane and not cr.covered_by and clane.card.name=="Cittadella d'argento" and is_generic_creature_card(cr.card): return true
 	if cr.incorruptible: return true
@@ -8452,8 +8523,8 @@ func transform_creature(cr,new_name,keep_hp_frac=false):
 		cr.no_effects=true; cr.infected=false; cr.prion=0; cr.ossessione=false
 		cr.dolore=false; cr.rianimare=false; cr.scudo=0; cr.drenaggio=false
 		cr.furiosa=false; cr.pacified=false; cr.depressed=false
-	cr.transcendence=new_name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato","Omino bene","Omino per bene"]
-	cr.incorruptible=new_name in ["Omino rosso","Omino verde","Omino blu","Omino male","Ominidi","Omino vampiro"]
+	cr.transcendence=new_name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato","Omino del bene","Omino per bene"]
+	cr.incorruptible=new_name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]
 	cr.drenaggio=new_name=="Omino vampiro"
 	cr.ossessione=new_name=="Ominidi"
 	cr.indestructible=false; cr.comitato_uids=[]
@@ -8734,9 +8805,9 @@ func resolve_target(p):
 			else: log_msg("⚠ Sfondacatrami: bersaglio deve essere una Magia reliquia")
 		"affetto":
 			if p.kind=="Creatura" and not p.ref.covered_by:
-				if p.side==1 and is_incorruptible(p.ref): log_msg("⚠ %s Incorruttibile: Affetto a vuoto"%p.ref.card.name)
+				if p.side==1 and is_incorruptible(p.ref): log_msg("⚠ %s Incorruttibile: Affetto reciproco a vuoto"%p.ref.card.name)
 				else: apply_affetto(0,p.ref)
-			else: log_msg("⚠ Affetto: bersaglio deve essere una creatura scoperta, effetto a vuoto")
+			else: log_msg("⚠ Affetto reciproco: bersaglio deve essere una creatura scoperta, effetto a vuoto")
 		"duplicazione":
 			if p.kind=="Creatura": apply_duplicazione(0,p.ref)
 			else: log_msg("⚠ Duplicazione: bersaglio deve essere una tua creatura scoperta costo 3 o inferiore")
@@ -8873,7 +8944,7 @@ func activation_menu(p):
 				ref["used_turn"]=turn_num; players[actor].mana["Generico"]=players[actor].mana.get("Generico",0)+2; log_msg("✨ Pietra di Pulsar: +2 mana Generico"); refresh_ui()})
 		if name=="Regolatore MKULTRA":
 			opts.append({"label":"Sacrifica reliquia: controlla una creatura avversaria fino a fine turno","icon":"🧠","card":ref.card,"enabled":not mkultra_targets(actor).is_empty(),"action":func(): mkultra_activate(actor,ref)})
-		elif name=="Macina degli omini":
+		elif name=="Macina omini":
 			opts.append({"label":"Sacrifica un Omino: crea Cubo di carne (+2 vita se sacrificato)","icon":"⚙","card":ref.card,"enabled":not omini_in_campo(actor).is_empty(),"action":func(): macina_activate(actor,ref)})
 		elif name=="Stampante di omini":
 			opts.append({"label":"Paga 3 vita (hai %d): Omino bianco 1/2 su un tuo Terreno"%players[actor].life,"icon":"🖨","card":ref.card,"enabled":players[actor].life>3,"action":func(): stampante_activate(actor,ref)})
@@ -8894,7 +8965,7 @@ func activation_menu(p):
 				destroy_object(actor,ref,"sacrificato")
 				choose_element_mana(actor,1,"Cristallo di mana",ref.card)})
 		elif name=="Accumulatore":
-			opts.append({"label":"Counter Accumulo: %d. Rimuovine 3: Cristallo e -1 vita"%ref.get("accumulo",0),"icon":"🔋","card":ref.card,"enabled":ref.get("accumulo",0)>=3,"action":func():
+			opts.append({"label":"Counter Accumulo: %d. Rimuovine 3: Omino di cristallo e -1 vita"%ref.get("accumulo",0),"icon":"🔋","card":ref.card,"enabled":ref.get("accumulo",0)>=3,"action":func():
 				if ref.get("accumulo",0)<3: log_msg("⚠ Accumulatore: servono 3 counter Accumulo (hai %d)"%ref.get("accumulo",0)); return
 				ref.accumulo-=3; log_msg("🔋 Accumulatore: rimossi 3 counter Accumulo (restano %d), creato token Cristallo di mana, perdi 1 vita"%ref.accumulo)
 				spawn_token_cristallo(actor,"Accumulatore"); damage_player(actor,1,"Accumulatore"); refresh_ui()})
@@ -8928,10 +8999,10 @@ func activation_menu(p):
 			opts.append({"label":"Reliquia in campo (info nel registro)","icon":"🏺","card":ref.card,"action":func(): log_msg("🏺 %s: %s"%[ref.card.name,ref.card.text])})
 	if p.kind=="Struttura":
 		if name=="Casa di cura":
-			opts.append({"label":"Salute: coperta recupera tutta la vita a inizio turno%s"%(" ("+", ".join(ref.covered.map(func(cr): return cr.card.name+" "+str(cr.hp)+"/"+str(eff_max_hp(cr))))+")" if not ref.covered.is_empty() else " (nessuna creatura coperta: trascina qui una creatura)"),"icon":"🏥","card":ref.card,"enabled":false,"action":func(): pass})
-		if name=="Bordello":
+			opts.append({"label":"Salute: coperta recupera tutta la vita a fine turno%s"%(" ("+", ".join(ref.covered.map(func(cr): return cr.card.name+" "+str(cr.hp)+"/"+str(eff_max_hp(cr))))+")" if not ref.covered.is_empty() else " (nessuna creatura coperta: trascina qui una creatura)"),"icon":"🏥","card":ref.card,"enabled":false,"action":func(): pass})
+		if name=="Bordello immane":
 			opts.append({"label":"Capienza 2 Omini (%d/2): dopo 2 turni coperti escono + Omino bianco%s"%[ref.covered.size()," ("+", ".join(ref.covered.map(func(cr): return cr.card.name+" "+str(cr.covered_turns)+"/2"))+")" if not ref.covered.is_empty() else ""],"icon":"🚪","card":ref.card,"enabled":false,"action":func(): pass})
-		if name=="Catapulta degli omini":
+		if name=="Catapulta di omini":
 			opts.append({"label":"Omino entra scoperto in questa lane: puoi sacrificarlo per 2 danni all'avversario","icon":"🏹","card":ref.card,"enabled":false,"action":func(): pass})
 		if name=="Prigioni di Saegan":
 			opts.append({"label":"Paga 3 Sangue: Imprigiona una creatura scoperta (solo se hai perso vita questo turno; hai %d Sangue)"%players[actor].mana.get("Sangue",0),"icon":"⛓","card":ref.card,"enabled":lost_life_this_turn(actor) and players[actor].mana.get("Sangue",0)>=3,"action":func(): prigioni_activate(actor,ref)})
@@ -9669,7 +9740,7 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 							opts.append({"label":"%s lane %d %s: +2 %s"%[ee[2],ee[1]+1,who(ee[0]),ee[3]],"icon":"🏛","card":players[ee[0]].lanes[ee[1]].card,"action":func(): do_pied.call(ee)})
 						show_choice("Piedistallo promateriale: scegli un Terreno bersaglio e un tipo di mana che potrebbe produrre",opts)
 				elif card.name=="Accumulatore":
-					log_msg("🔋 Accumulatore in campo per %s: +1 counter Accumulo a inizio turno, cliccalo a destra per rimuovere 3 counter, creare un Cristallo e perdere 1 vita"%who(side))
+					log_msg("🔋 Accumulatore in campo per %s: +1 counter Accumulo a inizio turno, cliccalo a destra per rimuovere 3 counter, creare un Omino di cristallo e perdere 1 vita"%who(side))
 				elif card.name=="Banca della memoria":
 					log_msg("🧠 Banca della memoria in campo per %s: counter Memoria quando una tua creatura generica muore, conserva mana generico, cliccala per prevenire 1 danno"%who(side))
 				elif card.name=="Macinatore":
@@ -9714,22 +9785,22 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 					log_msg("🌹 Amuleto spinato in campo per %s: mantenimento 1 vita, ogni tua creatura che va al cimitero crea una Bolla di sangue"%who(side))
 				else:
 					log_msg("🗿 Statua di sangue in campo per %s: cliccala a destra, sacrifica una creatura e una creatura bersaglio acquisisce Drenaggio"%who(side))
-			"Regolatore MKULTRA","Macina degli omini","Stampante di omini":
+			"Regolatore MKULTRA","Macina omini","Stampante di omini":
 				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
 				fx(Vector3(18.7,2.0,2.5 if side==0 else -2.5),EL_COLORS[identity(card)[0]],"halo","RELIQUIA")
 				log_msg("🏺 Reliquia in campo: %s. Cliccala a destra per attivarla: %s"%[card.name,card.text])
-			"Affetto":
+			"Affetto reciproco":
 				if levitazione_target!=null and levitazione_target is Dictionary and levitazione_target.has("hp"):
 					var at=levitazione_target; levitazione_target=null
-					if at.side!=side and is_incorruptible(at): log_msg("⚠ %s Incorruttibile: Affetto a vuoto"%at.card.name)
+					if at.side!=side and is_incorruptible(at): log_msg("⚠ %s Incorruttibile: Affetto reciproco a vuoto"%at.card.name)
 					else: apply_affetto(side,at)
 				elif side==0 and not screenshot_mode:
-					start_target("affetto",card,"Affetto: scegli la creatura scoperta +2/+2 (altre tue dello stesso tipo +1/+1)")
+					start_target("affetto",card,"Affetto reciproco: scegli la creatura scoperta +2/+2 (altre tue dello stesso tipo +1/+1)")
 				else:
 					var acands=all_creatures(side).filter(func(cr): return not cr.covered_by)
 					acands.sort_custom(func(a,b): return eff_atk(a)>eff_atk(b))
 					if not acands.is_empty(): apply_affetto(side,acands[0])
-					else: log_msg("💗 Affetto: nessuna creatura scoperta, effetto a vuoto")
+					else: log_msg("💗 Affetto reciproco: nessuna creatura scoperta, effetto a vuoto")
 			"Duplicazione":
 				if levitazione_target!=null and levitazione_target is Dictionary and levitazione_target.has("hp"):
 					var dt=levitazione_target; levitazione_target=null; apply_duplicazione(side,dt)
@@ -9978,7 +10049,7 @@ func organigramma_side(side,done):
 			if cr.card.name=="Testuggine temporale": continue
 			if not can_stand(cr,players[side].lanes[st.lane].card): continue
 			if st.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): continue
-			if st.card.name=="Bordello" and not is_omino(cr): continue
+			if st.card.name=="Bordello immane" and not is_omino(cr): continue
 			legal.append(cr)
 		if legal.is_empty(): assign_holder.fn.call(idx+1); return
 		var do_assign=func(cr):
@@ -10008,7 +10079,7 @@ func can_stand(cr,terrain_card):
 		return cr.card.subtype.contains("Marino")
 	if is_omino_card(cr.card): return true # identita' comune Omini
 	if cr.card.name=="Bonosmaitropekia": return true
-	if terrain_card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento"]: return true
+	if terrain_card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento","Cava di cristalli"]: return true
 	for id in identity(cr.card):
 		if terrain_card.prod.has(id) or id=="Generico": return true
 	return false
@@ -10186,7 +10257,7 @@ func ai_activate():
 			if not tg.is_empty() and creature_value(tg[0])>=6.0: mkultra_activate(1,o)
 		if o.card.name=="Stampante di omini" and players[1].life>12 and omini_in_campo(1).size()>=1:
 			stampante_activate(1,o)
-		if o.card.name=="Macina degli omini" and players[1].life<=14:
+		if o.card.name=="Macina omini" and players[1].life<=14:
 			var ow3=omini_in_campo(1)
 			ow3.sort_custom(func(a,b): return creature_value(a)<creature_value(b))
 			if not ow3.is_empty() and creature_value(ow3[0])<=3.5: macina_activate(1,o)
@@ -10213,7 +10284,7 @@ func ai_activate():
 	for o in players[1].objects.duplicate():
 		if o.card.name=="Accumulatore":
 			while o.get("accumulo",0)>=3 and players[1].life>4:
-				o.accumulo-=3; log_msg("🔋 IA Accumulatore: rimossi 3 counter, Cristallo creato, -1 vita")
+				o.accumulo-=3; log_msg("🔋 IA Accumulatore: rimossi 3 counter, Omino di cristallo creato, -1 vita")
 				spawn_token_cristallo(1,"Accumulatore IA"); damage_player(1,1,"Accumulatore IA")
 		if o.card.name=="Macinatore":
 			var guard_m=0
@@ -10519,8 +10590,8 @@ func can_cover(cr,st):
 	if cr.get("fango",false) or cr.get("imprigionato",false): return false
 	if cr.card.name in ["Testuggine temporale","Rottami"]: return false
 	if st.card.name=="Torre di controllo": return false
-	if st.covered.size()>=structure_capacity(st): return false # capienza 1, Bordello 2 Omini
-	if st.card.name=="Bordello" and not is_omino(cr): return false # Bordello: solo Omini
+	if st.covered.size()>=structure_capacity(st): return false # capienza 1, Bordello immane 2 Omini
+	if st.card.name=="Bordello immane" and not is_omino(cr): return false # Bordello immane: solo Omini
 	if st.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): return false
 	var lane=players[cr.side].lanes[st.lane]
 	if not lane or not can_stand(cr,lane.card): return false
@@ -10528,9 +10599,9 @@ func can_cover(cr,st):
 
 func do_cover(cr,st,source=""):
 	if st.covered.size()>=structure_capacity(st) and cr.covered_by!=st:
-		log_msg("⚠ %s è piena: capienza %d%s, %s resta scoperta"%[st.card.name,structure_capacity(st)," (Bordello: 2 Omini)" if st.card.name=="Bordello" else " (una sola creatura)",cr.card.name]); return
-	if st.card.name=="Bordello" and not is_omino(cr):
-		log_msg("⚠ Bordello ospita solo Omini: %s resta scoperta"%cr.card.name); return
+		log_msg("⚠ %s è piena: capienza %d%s, %s resta scoperta"%[st.card.name,structure_capacity(st)," (Bordello immane: 2 Omini)" if st.card.name=="Bordello immane" else " (una sola creatura)",cr.card.name]); return
+	if st.card.name=="Bordello immane" and not is_omino(cr):
+		log_msg("⚠ Bordello immane ospita solo Omini: %s resta scoperta"%cr.card.name); return
 	var from=players[cr.side].lanes[cr.lane]
 	if cr.covered_by: cr.covered_by.covered.erase(cr)
 	if from and cr.lane!=st.lane:
@@ -10552,8 +10623,9 @@ func do_cover(cr,st,source=""):
 	log_msg("🏠 %s coperta in %s%s"%[cr.card.name,st.card.name," ("+source+")" if source!="" else ""])
 	if st.card.name=="Casa di cura" and cr.card.name=="Omino pazzo":
 		transform_creature(cr,"Omino per bene")
-		log_msg("🏥 Casa di cura: Omino pazzo si trasforma in Omino per bene restando coperto (Salute a inizio turno)")
+		log_msg("🏥 Casa di cura: Omino pazzo si trasforma in Omino per bene restando coperto (Salute a fine turno)")
 	refresh_ui()
+	catapulta_offer(cr)
 
 func stregone_offer(side):
 	var combos=[]
@@ -10692,7 +10764,7 @@ func spawn_token_cristallo(side,source="",from_cava=false):
 	fx(Vector3(18.7,2.0,2.5 if side==0 else -2.5),Color(0.55,0.95,0.6),"halo","CRISTALLO DI MANA")
 	play_sfx("magic",-6.0)
 	log_msg("💎 Token Cristallo di mana creato per %s%s: sta a destra con le reliquie, sacrificalo per 1 mana qualunque"%[who(side)," ("+source+")" if source!="" else ""])
-	# Cava di cristalli: +1 per ogni Cava controllata, solo se il Cristallo
+	# Cava di cristalli: +1 per ogni Cava controllata, solo se il Omino di cristallo
 	# viene da un altro effetto (quelli della Cava non innescano il bonus)
 	if not from_cava:
 		var bonus=cava_di_cristalli_count(side)
@@ -11117,7 +11189,7 @@ func is_furtivo(cr):
 func has_sorpassare(cr):
 	if cr.get("no_effects",false): return false
 	if cr.card.name=="Spinomostro": return true
-	if cr.card.name=="Colosso di omini": return true
+	if cr.card.name=="Omino di omini": return true
 	if cr.card.name=="Fumatore incallito": return lost_life_this_turn(cr.side)
 	return false
 func apply_temp_buff(cr,atk,hp,source=""):
@@ -12239,7 +12311,7 @@ func run_new_cards_test():
 	var fantasma=spawn_creature(0,2,find_card("Fantasma della spazzatura"),true)
 	var fant_atk=eff_atk(fantasma)
 	magic_played(0,find_card("Serenità"))
-	test_assert(eff_atk(fantasma)==fant_atk+1,"Fantasma: +1 attacco permanente anche a Incantesimo giocato")
+	test_assert(eff_atk(fantasma)==fant_atk+1,"Omino fantasma: +1 attacco permanente anche a Incantesimo giocato")
 	players[1].hand=[]
 	levitazione_target={"terrain_redirect":true,"side":1,"lane":0,"card":players[1].lanes[0].card}
 	resolve_magic(0,find_card("Naturalizzare"),1,0)
@@ -12403,7 +12475,7 @@ func run_sangue_test():
 	players[1].life=20
 	direct_damage(spino,1)
 	test_assert(players[1].life==14,"Sorpassare: attacco diretto al giocatore per 6")
-	# Muro/Blob/Fantasma morti + Cristallo di mana
+	# Muro/Blob/Omino fantasma morti + Cristallo di mana
 	players[0].life=18; muro.hp=0; check_deaths()
 	test_assert(players[0].life==20,"Muro di carne: morte +2 vita")
 	var blob=spawn_creature(0,2,find_card("Blob di liane"),true)
@@ -12411,7 +12483,7 @@ func run_sangue_test():
 	test_assert(players[0].objects.any(func(o): return o.card.name=="Cristallo di mana"),"Blob di liane: morte = token Cristallo di mana a destra")
 	players[0].vegetali=5; fantasma.hp=0; check_deaths()
 	await get_tree().create_timer(0.35).timeout
-	test_assert(test_press_choice("Paga 2 vegetali: Cristallo"),"Fantasma silvestre: scelta paga 2 vegetali presentata")
+	test_assert(test_press_choice("Paga 2 vegetali: Omino di cristallo"),"Fantasma silvestre: scelta paga 2 vegetali presentata")
 	await get_tree().create_timer(0.65).timeout
 	test_assert(players[0].vegetali==3 and players[0].objects.filter(func(o): return o.card.name=="Cristallo di mana").size()==2,"Fantasma silvestre: 2 vegetali = token Cristallo di mana")
 	var cristallo=players[0].objects.filter(func(o): return o.card.name=="Cristallo di mana")[0]
@@ -12784,10 +12856,10 @@ func show_main_menu():
 	starter_label.add_theme_color_override("font_color",Color(0.95,0.9,0.78)); vb.add_child(starter_label)
 	var starter_row=HBoxContainer.new(); starter_row.alignment=BoxContainer.ALIGNMENT_CENTER
 	starter_row.add_theme_constant_override("separation",14); vb.add_child(starter_row)
-	for e in ["Botanico","Mente","Sangue","Luce","Meccanico"]:
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini"]:
 		var ee=e
 		var b=Button.new(); b.text=("✓ " if chosen_starter==ee else "")+ee.to_upper()
-		b.custom_minimum_size=Vector2(252,72); b.add_theme_font_size_override("font_size",27)
+		b.custom_minimum_size=Vector2(212,72); b.add_theme_font_size_override("font_size",27)
 		b.add_theme_color_override("font_color",Color(1,0.97,0.88))
 		var col=EL_COLORS[ee].darkened(0.35)
 		b.add_theme_stylebox_override("normal",hud_style(Color(col,0.97),Color(1,0.85,0.45) if chosen_starter==ee else Color(0,0,0,0)))
@@ -13342,7 +13414,7 @@ func db_refresh_saved_opt():
 	var co=db.ui.compare_opt
 	var prev=co.get_item_text(co.selected) if co.item_count>0 else ""
 	co.clear()
-	for e in ["Botanico","Mente","Sangue","Luce","Meccanico"]: co.add_item("Starter "+e)
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini"]: co.add_item("Starter "+e)
 	co.add_item("Predefinito Generico")
 	for n in names: co.add_item(n)
 	for i in co.item_count:
@@ -13513,7 +13585,7 @@ func show_deck_builder():
 	var pre_l=db_label(row1,"Starter:",19,Color(0.93,0.87,0.73))
 	pre_l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	pre_l.autowrap_mode=TextServer.AUTOWRAP_OFF
-	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]:
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini","Generico"]:
 		var ee=e
 		db_btn(row1,e,Vector2.ZERO,Vector2(112,52),func():
 			db.counts=db_preset(ee); db.name=("Starter "+ee if STARTER_DECKS.has(ee) else "Predefinito "+ee); db.ui.name_edit.text=db.name
@@ -13522,7 +13594,7 @@ func show_deck_builder():
 	db_btn(row1,"Vuoto",Vector2.ZERO,Vector2(96,52),func():
 		db.counts={}; db_refresh_pool(); db_refresh_side(),Color(0.35,0.22,0.14,0.97),19)
 	db_btn(row1,"Casuale",Vector2.ZERO,Vector2(112,52),func():
-		var els=["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]
+		var els=["Botanico","Mente","Sangue","Luce","Meccanico","Omini","Generico"]
 		db.counts=db_preset(els[randi()%els.size()]); db_refresh_pool(); db_refresh_side(),
 		Color(0.24,0.2,0.42,0.97),19)
 	db_btn(row1,"Importa / Esporta",Vector2.ZERO,Vector2(210,52),func(): db_show_import_export(),Color(0.24,0.2,0.42,0.97),20)
@@ -13699,7 +13771,7 @@ func run_playable_test():
 	db_refresh_pool(); db_refresh_pool(); await get_tree().process_frame
 	assert_true(db.ui.pool_grid.get_child_count()==db_filtered_pool().size(),"griglia deckbuilder senza celle fantasma (%d celle, %d carte)"%[db.ui.pool_grid.get_child_count(),db_filtered_pool().size()])
 	assert_true(db_pool_total()==214,"pool deckbuilder 214 giocabili su 228, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
-	for el in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]:
+	for el in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini","Generico"]:
 		assert_true(validate_deck(db_preset(el)).is_empty(),"predefinito legale: "+el)
 	var imp=db_import_text("2x Maiale\n1x Praterie\nCarta Inventata")
 	assert_true(imp.counts.get("Maiale",0)==2 and imp.unknown.size()==1,"import lista con sconosciuta segnalata")
@@ -13906,8 +13978,8 @@ func run_audit_test():
 	assert_true(ai_tgt==null or ai_tgt.covered_by==null,"audit: IA non sceglie bersagli coperti")
 	exit_structure(own)
 	assert_true(own.covered_by==null and moves_left==0,"audit: uscita in Principale con spostamento disponibile")
-	# 19 starter deck finali: 5 mazzi legali da 30, terreno iniziale nel mazzo
-	for e in ["Botanico","Mente","Sangue","Luce","Meccanico"]:
+	# 19 starter deck finali: 6 mazzi legali da 30 (5 elementi + Omini), terreno iniziale nel mazzo
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini"]:
 		assert_true(validate_deck(STARTER_DECKS[e].cards).is_empty(),"audit: starter %s legale 30 carte"%e)
 		assert_true(starter_deck_names(e).size()==30 and STARTER_DECKS[e].cards.has(STARTER_DECKS[e].terrain),"audit: starter %s 30 nomi, terreno iniziale %s nel mazzo"%[e,STARTER_DECKS[e].terrain])
 		assert_true(db_preset(e)==STARTER_DECKS[e].cards,"audit: deckbuilder preset %s = starter finale"%e)
@@ -14230,7 +14302,7 @@ func run_carte1511_test():
 	players[0].hand=[find_card("Fauno performativo")]
 	var cristalli1=players[0].objects.filter(func(o): return o.card.name=="Cristallo di mana").size()
 	ciclo_fauno(0,players[0].hand[0])
-	test_assert(players[0].hand.is_empty() and players[0].objects.filter(func(o): return o.card.name=="Cristallo di mana").size()==cristalli1+1,"Ciclo 1: Fauno scartato, Cristallo creato")
+	test_assert(players[0].hand.is_empty() and players[0].objects.filter(func(o): return o.card.name=="Cristallo di mana").size()==cristalli1+1,"Ciclo 1: Fauno scartato, Omino di cristallo creato")
 	# Becchino IA rianima
 	players[1].graveyard=[find_card("Maiale")]
 	place_terrain(1,2,find_card("Pianura lancinante"),true)
@@ -14242,7 +14314,7 @@ func run_carte1511_test():
 	var cristalli_ia=players[1].objects.filter(func(o): return o.card.name=="Cristallo di mana").size()
 	players[1].vegetali=capacity(1,"vegetali")
 	malumaca.hp=0; check_deaths()
-	test_assert(players[1].objects.filter(func(o): return o.card.name=="Cristallo di mana").size()==cristalli_ia+1,"Malumaca muore senza capienza vegetali: Cristallo")
+	test_assert(players[1].objects.filter(func(o): return o.card.name=="Cristallo di mana").size()==cristalli_ia+1,"Malumaca muore senza capienza vegetali: Omino di cristallo")
 	# Porta sul futuro vittoria a mazzo finito
 	resolve_magic(0,find_card("Porta sul futuro"),0)
 	players[0].deck=[find_card("Maiale")]
@@ -14297,7 +14369,7 @@ func mp_execute_intent(action):
 			var dst=players[1].lanes[int(action.lane)]
 			if st2 and dst and int(action.idx)>=0 and int(action.idx)<st2.creatures.size() and int(action.struct_idx)>=0 and int(action.struct_idx)<dst.structures.size():
 				var cr=st2.creatures[int(action.idx)]; var stru=dst.structures[int(action.struct_idx)]
-				if cr.suspended>0 or not can_cover(cr,stru): return # capienza 1 (Bordello 2 Omini) / identita' / non copribile
+				if cr.suspended>0 or not can_cover(cr,stru): return # capienza 1 (Bordello immane 2 Omini) / identita' / non copribile
 				moves_left-=1
 				do_cover(cr,stru,"avversario multiplayer")
 				refresh_ui()
@@ -14697,12 +14769,12 @@ func run_omini_test():
 	test_assert(cava.kind=="Terreno" and cava.cost.is_empty() and cava.prod.is_empty() and cava.slots==2 and identity(cava)==["Generico"],"Cava di cristalli: Terreno identità Generico, costo {}, prod {} (niente mana), 2 slot")
 	test_assert(cava.subtype=="Leggendaria" and db_rarity(cava)=="Leggendaria" and card_keywords(cava).has("Leggendaria"),"Cava Terreno leggendario: subtype/rarita deckbuilder/box Leggendaria")
 	test_assert(find_card("Ominopoli").prod=={"Mente":1} and find_card("Ominopoli").slots==2,"Ominopoli produce 1 Mente, 2 slot")
-	test_assert(find_card("Re degli omini").cost=={"Luce":1,"Mente":1,"Generico":2} and find_card("Colosso di omini").atk==6 and find_card("Coppia di omini").cost=={"Generico":2},"costi/stat Omini invariati (Re, Colosso 6/6, Coppia Gen2)")
+	test_assert(find_card("Re omino").cost=={"Luce":1,"Mente":1,"Generico":2} and find_card("Omino di omini").atk==6 and find_card("Coppia di omini").cost=={"Generico":2},"costi/stat Omini invariati (Re, Colosso 6/6, Coppia di omini Gen2)")
 	test_assert(not validate_deck({"Ominidi":1}).is_empty() and not validate_deck({"Cava di cristalli":2}).is_empty(),"validate: Ominidi fuori mazzo, Cava singleton Terreno")
 	for kw in ["Indistruttibile","Salute","Comitato","Viaggiare","Cristallo di mana","Omino"]:
 		test_assert(KEYWORD_DEFS.get(kw,"")!="","box keyword definita: "+kw)
-	test_assert(card_keywords(find_card("Re degli omini")).has("Comitato") and card_keywords(find_card("Casa di cura")).has("Salute") and card_keywords(find_card("Omino fantasma")).has("Viaggiare") and card_keywords(cava).has("Cristallo di mana"),"keyword rilevate Re/Casa/Fantasma/Cava: %s %s"%[str(card_keywords(find_card("Re degli omini"))),str(card_keywords(cava))])
-	show_card(find_card("Re degli omini"))
+	test_assert(card_keywords(find_card("Re omino")).has("Comitato") and card_keywords(find_card("Casa di cura")).has("Salute") and card_keywords(find_card("Omino fantasma")).has("Viaggiare") and card_keywords(cava).has("Cristallo di mana"),"keyword rilevate Re/Casa/Omino fantasma/Cava: %s %s"%[str(card_keywords(find_card("Re omino"))),str(card_keywords(cava))])
+	show_card(find_card("Re omino"))
 	test_assert(keyword_panel.visible and keyword_text.text.contains("Comitato"),"box Comitato visibile su Re")
 	hide_card()
 	# trio identità comune su Ominopoli (Mente) -> Ominidi
@@ -14728,59 +14800,73 @@ func run_omini_test():
 	test_assert(await omini_press("Omino vampiro"),"Nero morte: UI tutore Omino")
 	test_assert(await omini_press("Lane 2: Praterie"),"Nero morte: UI scelta Terreno")
 	var vamp=omini_find(0,"Omino vampiro")
-	test_assert(vamp!=null and vamp.lane==1 and is_incorruptible(vamp) and vamp.get("drenaggio",false),"Nero tutora Vampiro in campo lane2, Drenaggio+Incorruttibile")
-	# Male/Bene morte cerca + upkeep
-	players[0].deck[0]=find_card("Omino bene")
-	var male=spawn_creature(0,1,find_card("Omino male"),true)
-	male.hp=0; check_deaths(); await get_tree().create_timer(0.3).timeout
-	test_assert(players[0].hand.any(func(c): return c.name=="Omino bene"),"Male muore: cerca Bene in mano")
-	players[0].hand=[]; players[0].deck[0]=find_card("Omino male")
-	var bene=spawn_creature(0,1,find_card("Omino bene"),true)
-	test_assert(has_transcendence(bene),"Bene Trascendenza")
+	test_assert(vamp!=null and vamp.lane==1 and is_incorruptible(vamp) and vamp.get("drenaggio",false),"Nero tutora Omino vampiro in campo lane2, Drenaggio+Incorruttibile")
+	# Omino del male/Omino del bene morte cerca + upkeep
+	players[0].deck[0]=find_card("Omino del bene")
+	var male=spawn_creature(0,1,find_card("Omino del male"),true)
+	male.hp=0; check_deaths()
+	test_assert(await omini_press("Lane 2: Praterie"),"Omino del male muore: UI Terreno per Omino del bene in campo")
+	var bene=omini_find(0,"Omino del bene")
+	test_assert(bene!=null and bene.lane==1,"Omino del male muore: cerca Omino del bene e lo mette in campo")
+	players[0].deck[0]=find_card("Omino del male")
+	test_assert(has_transcendence(bene),"Omino del bene Trascendenza")
 	var life0=players[0].life; phase_idx=4; run_phase(0)
-	test_assert(players[0].life==life0-1,"Bene upkeep normale: paga 1 vita")
-	bene.hp=0; check_deaths(); await get_tree().create_timer(0.3).timeout
-	test_assert(players[0].hand.any(func(c): return c.name=="Omino male"),"Bene muore: cerca Male in mano")
-	players[0].hand=[]
-	# Re bloccato con Male, poi Comitato 3
-	var male2=spawn_creature(0,2,find_card("Omino male"),true)
-	players[0].hand=[find_card("Re degli omini")]; selected_hand=0; phase_idx=5
+	test_assert(players[0].life==life0-1,"Omino del bene upkeep normale: paga 1 vita")
+	bene.hp=0; check_deaths()
+	test_assert(await omini_press("Lane 2: Praterie"),"Omino del bene muore: UI Terreno per Omino del male in campo")
+	test_assert(omini_find(0,"Omino del male")!=null,"Omino del bene muore: cerca Omino del male e lo mette in campo")
+	for cr in all_creatures(0):
+		if cr.card.name=="Omino del male": cr.hp=0
+	check_deaths(); await get_tree().create_timer(0.3).timeout
+	# Re bloccato con Omino del male, poi Comitato 3
+	var male2=spawn_creature(0,2,find_card("Omino del male"),true)
+	players[0].hand=[find_card("Re omino")]; selected_hand=0; phase_idx=5
 	play_selected_on_lane(0,0,0,0)
-	test_assert(players[0].hand.size()==1 and omini_find(0,"Re degli omini")==null,"Re non giocabile se controlli Male")
+	test_assert(players[0].hand.size()==1 and omini_find(0,"Re omino")==null,"Re non giocabile se controlli Omino del male")
 	players[0].hand=[]
 	var c1=spawn_creature(0,1,find_card("Omino bianco"),true)
 	var c2=spawn_creature(0,2,find_card("Omino bianco"),true)
 	var c3=spawn_creature(0,2,find_card("Omino triste"),true,1)
-	test_assert(c1.scudo>=1 and c2.scudo>=1,"Triste ETB: altri Omini scoperti Scudo")
-	var re=spawn_creature(0,0,find_card("Re degli omini"),true,1)
-	test_assert(male2.hp<=0 or omini_find(0,"Omino male")==null,"Re ETB: Male va al cimitero")
+	test_assert(c1.scudo>=1 and c2.scudo>=1,"Omino triste ETB: altri Omini scoperti Scudo")
+	var sc1_before=c1.scudo
+	var triste2=spawn_creature(0,2,find_card("Omino triste"),true,1)
+	test_assert(c1.scudo==sc1_before,"Omino triste: Scudo una sola volta da questa abilita'")
+	var re=spawn_creature(0,0,find_card("Re omino"),true,1)
+	test_assert(male2.hp<=0 or omini_find(0,"Omino del male")==null,"Re ETB: Omino del male va al cimitero")
 	for i in 3:
-		test_assert(await omini_press("Sposta Omino"),"Comitato scelta sposta %d/3"%(i+1))
-	test_assert(is_indestructible(re) and re.comitato_uids.size()==3,"Comitato 3 completo: Re Indistruttibile")
+		test_assert(await omini_press("Comitato: prendi"),"Comitato scelta prendi %d/3"%(i+1))
+	test_assert(is_indestructible(re) and re.comitato_uids.size()==3,"Comitato 3 completo: Re non va al cimitero")
 	re.scudo=0; damage_creature(re,99,"test")
 	test_assert(re.hp==1,"Indistruttibile: danno letale lascia 1 vita")
 	destroy_creature_effect(re,"test")
-	test_assert(re.hp==1 and omini_find(0,"Re degli omini")==re,"Indistruttibile: distruzione effetto non uccide")
-	c1.hp=0; check_deaths(); await get_tree().create_timer(0.3).timeout
-	test_assert(not is_indestructible(re),"Comitato membro lascia campo: Re perde Indistruttibile")
-	# Cristallo offerta
+	test_assert(re.hp==1 and omini_find(0,"Re omino")==re,"Indistruttibile: distruzione effetto non uccide")
+	var membri=[]
+	for cr in all_creatures(0):
+		if cr.get("uid",-1) in re.comitato_uids: membri.append(cr)
+	test_assert(membri.size()==3,"Comitato: 3 membri sotto controllo del Re")
+	membri[0].hp=0; check_deaths(); await get_tree().create_timer(0.3).timeout
+	test_assert(is_indestructible(re),"Comitato: un membro lascia, almeno uno resta, Re protetto")
+	for cr in membri: cr.hp=0
+	check_deaths(); await get_tree().create_timer(0.3).timeout
+	test_assert(not is_indestructible(re),"Comitato: nessun membro in campo, Re non protetto")
+	# Omino di cristallo offerta
 	var cristallo=spawn_creature(0,1,find_card("Omino di cristallo"),true)
 	var victim=spawn_creature(0,1,find_card("Omino bianco"),true)
 	cr0=omini_count_cristalli(0)
 	victim.hp=0; check_deaths()
 	test_assert(await omini_press("Sacrifica Omino di cristallo"),"Omino di cristallo: UI offerta sacrificio")
-	test_assert(omini_count_cristalli(0)==cr0+1 and omini_find(0,"Omino di cristallo")==null,"Omino di cristallo sacrificato: +1 Cristallo")
-	# Fantasma Viaggiare via activation menu
+	test_assert(omini_count_cristalli(0)==cr0+1 and omini_find(0,"Omino di cristallo")==null,"Omino di cristallo sacrificato: +1 Omino di cristallo")
+	# Omino fantasma Viaggiare via activation menu
 	var fant=spawn_creature(0,1,find_card("Omino fantasma"),true); fant.sick=false
 	activation_menu({"kind":"Creatura","ref":fant,"side":0,"lane":1})
-	test_assert(await omini_press("Viaggiare"),"Fantasma: Viaggiare nel menu attivazioni")
-	test_assert(await omini_press("Lane 3"),"Fantasma: UI lane Viaggiare")
-	test_assert(fant.lane==2 and fant.get("traveled_turn",-1)==turn_num,"Fantasma Viaggiare sposta lane, 1/turno")
-	# Macina -> Cubo -> vita; Stampante
-	resolve_magic_full(0,find_card("Macina degli omini"),0)
+	test_assert(await omini_press("Viaggiare"),"Omino fantasma: Viaggiare nel menu attivazioni")
+	test_assert(await omini_press("Lane 3"),"Omino fantasma: UI lane Viaggiare")
+	test_assert(fant.lane==2 and fant.get("traveled_turn",-1)==turn_num,"Omino fantasma Viaggiare sposta lane, 1/turno")
+	# Macina -> Cubo -> vita; Stampante di omini
+	resolve_magic_full(0,find_card("Macina omini"),0)
 	var macina=null
 	for o in players[0].objects:
-		if o.card.name=="Macina degli omini": macina=o
+		if o.card.name=="Macina omini": macina=o
 	test_assert(macina!=null,"Macina reliquia in campo")
 	macina_activate(0,macina)
 	test_assert(await omini_press("Cubo di carne"),"Macina: UI sacrifica Omino")
@@ -14798,15 +14884,15 @@ func run_omini_test():
 		if o.card.name=="Stampante di omini": stamp=o
 	life0=players[0].life
 	stampante_activate(0,stamp)
-	test_assert(await omini_press("Lane 2: Praterie"),"Stampante: UI Terreno")
-	test_assert(players[0].life==life0-3 and players[0].lanes[1].creatures.any(func(cr): return cr.card.name=="Omino bianco" and cr.hp>0),"Stampante paga 3 vita: Omino bianco su Terreno scelto")
-	# Affetto + Duplicazione
+	test_assert(await omini_press("Lane 2: Praterie"),"Stampante di omini: UI Terreno")
+	test_assert(players[0].life==life0-3 and players[0].lanes[1].creatures.any(func(cr): return cr.card.name=="Omino bianco" and cr.hp>0),"Stampante di omini paga 3 vita: Omino bianco su Terreno scelto")
+	# Affetto reciproco + Duplicazione
 	var aff_target=spawn_creature(0,1,find_card("Omino bianco"),true)
 	var aff_other=spawn_creature(0,1,find_card("Omino rosso"),true)
 	var aff_atk0=eff_atk(aff_target); var aff_other0=eff_atk(aff_other)
-	resolve_magic_full(0,find_card("Affetto"),0)
+	resolve_magic_full(0,find_card("Affetto reciproco"),0)
 	resolve_target({"kind":"Creatura","ref":aff_target,"side":0,"lane":1})
-	test_assert(eff_atk(aff_target)==aff_atk0+2 and eff_atk(aff_other)==aff_other0+1,"Affetto: bersaglio +2/+2, altro stesso tipo Omino +1/+1 EOT (%d->%d, %d->%d)"%[aff_atk0,eff_atk(aff_target),aff_other0,eff_atk(aff_other)])
+	test_assert(eff_atk(aff_target)==aff_atk0+2 and eff_atk(aff_other)==aff_other0+1,"Affetto reciproco: bersaglio +2/+2, altro stesso tipo Omino +1/+1 EOT (%d->%d, %d->%d)"%[aff_atk0,eff_atk(aff_target),aff_other0,eff_atk(aff_other)])
 	var dup_target=spawn_creature(0,1,find_card("Omino blu"),true)
 	resolve_magic_full(0,find_card("Duplicazione"),0)
 	resolve_target({"kind":"Creatura","ref":dup_target,"side":0,"lane":1})
@@ -14814,55 +14900,56 @@ func run_omini_test():
 	var blu_before=players[0].lanes[1].creatures.filter(func(cr): return cr.card.name=="Omino blu" and cr.hp>0).size()
 	phase_idx=1; run_phase(0); run_phase(0)
 	test_assert(players[0].lanes[1].creatures.filter(func(cr): return cr.card.name=="Omino blu" and cr.hp>0).size()==blu_before+1,"Duplicazione dopo sospensione: copia token stesso Terreno")
-	# Casa/Pazzo/Per bene + Bordello + Catapulta
+	# Casa/Omino pazzo/Omino per bene + Bordello immane + Catapulta di omini
 	var casa=spawn_structure(0,1,find_card("Casa di cura"),true)
 	var pazzo=spawn_creature(0,1,find_card("Omino pazzo"),true)
-	test_assert(can_cover(pazzo,casa),"Casa di cura: Pazzo puo' coprirsi")
+	test_assert(can_cover(pazzo,casa),"Casa di cura: Omino pazzo puo' coprirsi")
 	do_cover(pazzo,casa)
-	test_assert(pazzo.card.name=="Omino per bene" and pazzo.covered_by==casa,"Pazzo coperto da Casa si trasforma in Per bene restando coperto")
-	pazzo.hp=1; phase_idx=1; run_phase(0)
-	test_assert(pazzo.hp==pazzo.max_hp,"Salute: coperta da Casa recupera tutta la vita a inizio turno")
+	test_assert(pazzo.card.name=="Omino per bene" and pazzo.covered_by==casa,"Omino pazzo coperto da Casa si trasforma in Omino per bene restando coperto")
+	pazzo.hp=1; finale_effects(0)
+	test_assert(pazzo.hp==pazzo.max_hp,"Salute: coperta da Casa recupera tutta la vita a fine turno")
 	pazzo.covered_by=null; casa.covered.erase(pazzo); refresh_ui()
-	test_assert(per_bene_blocks_attack(aff_target) and has_transcendence(pazzo),"Per bene scoperto: Omini Terreno non attaccano, Trascendenza")
-	var bord=spawn_structure(0,2,find_card("Bordello"),true)
+	test_assert(per_bene_blocks_attack(pazzo) and not per_bene_blocks_attack(aff_target) and has_transcendence(pazzo),"Omino per bene scoperto: non attacca lei, Trascendenza")
+	var bord=spawn_structure(0,2,find_card("Bordello immane"),true)
 	var b1=spawn_creature(0,2,find_card("Omino bianco"),true)
 	var b2=spawn_creature(0,2,find_card("Omino rosso"),true)
 	var b3=spawn_creature(0,2,find_card("Omino verde"),true)
 	var nonom=spawn_creature(0,2,find_card("Maiale"),true)
-	var bord_ok=can_cover(b1,bord); do_cover(b1,bord); bord_ok=bord_ok and can_cover(b2,bord); do_cover(b2,bord); test_assert(bord_ok and b1.covered_by==bord and b2.covered_by==bord,"Bordello capienza 2 Omini")
-	test_assert(not can_cover(b3,bord) and not can_cover(nonom,bord),"Bordello: terzo Omino e non-Omino rifiutati")
+	var bord_ok=can_cover(b1,bord); do_cover(b1,bord); bord_ok=bord_ok and can_cover(b2,bord); do_cover(b2,bord); test_assert(bord_ok and b1.covered_by==bord and b2.covered_by==bord,"Bordello immane capienza 2 Omini")
+	test_assert(not can_cover(b3,bord) and not can_cover(nonom,bord),"Bordello immane: terzo Omino e non-Omino rifiutati")
 	b1.covered_turns=1; b2.covered_turns=1
 	var bianco2_before=players[0].lanes[2].creatures.filter(func(cr): return cr.card.name=="Omino bianco" and cr.hp>0).size()
 	phase_idx=1; run_phase(0)
-	test_assert(b1.covered_by==null and b2.covered_by==null and players[0].lanes[2].creatures.filter(func(cr): return cr.card.name=="Omino bianco" and cr.hp>0).size()>=bianco2_before+2,"Bordello dopo 2 turni: escono scoperti + Omino bianco")
-	var cata=spawn_structure(0,0,find_card("Catapulta degli omini"),true)
+	test_assert(b1.covered_by==null and b2.covered_by==null and players[0].lanes[2].creatures.filter(func(cr): return cr.card.name=="Omino bianco" and cr.hp>0).size()==bianco2_before+1,"Bordello immane dopo 2 turni: escono scoperti + 1 Omino bianco (ultimo del soggiorno)")
+	var cata=spawn_structure(0,0,find_card("Catapulta di omini"),true)
 	life0=players[1].life
-	var cata_victim=spawn_creature(0,0,find_card("Omino bianco"),true,1)
-	test_assert(await omini_press("2 danni all'avversario"),"Catapulta: UI sacrificio Omino entrante")
-	test_assert(players[1].life==life0-2,"Catapulta: 2 danni avversario")
-	# Amore Primo colpo
+	var cata_victim=spawn_creature(0,0,find_card("Omino bianco"),true)
+	do_cover(cata_victim,cata)
+	test_assert(await omini_press("2 danni all'avversario"),"Catapulta di omini: UI sacrificio Omino entrato in Struttura")
+	test_assert(players[1].life==life0-2,"Catapulta di omini: 2 danni avversario")
+	# Omino amore Primo colpo
 	var amore=spawn_creature(0,1,find_card("Omino amore"),true)
 	var striker=spawn_creature(0,1,find_card("Omino rosso"),true)
 	var defender=spawn_creature(1,1,find_card("Omino bianco"),true); defender.hp=1
-	test_assert(has_first_strike(striker),"Amore: altri Omini Primo colpo")
+	test_assert(has_first_strike(striker),"Omino amore: altri Omini Primo colpo")
 	combat_exchange(striker,defender)
 	test_assert(defender.hp<=0 and striker.hp==striker.max_hp,"Primo colpo: difensore muore prima di rispondere")
-	# Coppia somma + Colosso sacrificio (gioco da mano)
+	# Coppia di omini somma + Colosso sacrificio (gioco da mano)
 	players[0].mana={"Generico":9,"Mente":9}
 	var cv1=spawn_creature(0,1,find_card("Omino rosso"),true)
 	var cv2=spawn_creature(0,1,find_card("Omino verde"),true)
 	players[0].hand=[find_card("Coppia di omini")]; selected_hand=0; phase_idx=5; turn_owner=0
 	play_selected_on_lane(1,0,0,0)
-	test_assert(await omini_press("Sacrifica Omino rosso"),"Coppia: scelta vittima 1")
-	test_assert(await omini_press("Sacrifica Omino verde"),"Coppia: scelta vittima 2")
+	test_assert(await omini_press("Sacrifica Omino rosso"),"Coppia di omini: scelta vittima 1")
+	test_assert(await omini_press("Sacrifica Omino verde"),"Coppia di omini: scelta vittima 2")
 	var coppia=omini_find(0,"Coppia di omini")
-	test_assert(coppia!=null and coppia.atk==coppia.max_hp and coppia.atk>=2,"Coppia */*: stat somma sacrificati (%s/%s)"%[str(coppia.atk) if coppia else "null",str(coppia.max_hp) if coppia else "null"])
+	test_assert(coppia!=null and coppia.atk==coppia.max_hp and coppia.atk>=2,"Coppia di omini */*: stat somma sacrificati (%s/%s)"%[str(coppia.atk) if coppia else "null",str(coppia.max_hp) if coppia else "null"])
 	for i in 3: spawn_creature(0,2,find_card("Omino bianco"),true)
-	players[0].hand=[find_card("Colosso di omini")]; selected_hand=0
+	players[0].hand=[find_card("Omino di omini")]; selected_hand=0
 	play_selected_on_lane(2,0,0,0)
 	for i in 3:
 		test_assert(await omini_press("Sacrifica Omino bianco"),"Colosso scelta sacrificio %d/3"%(i+1))
-	var colosso=omini_find(0,"Colosso di omini")
+	var colosso=omini_find(0,"Omino di omini")
 	test_assert(colosso!=null and colosso.atk==6 and has_sorpassare(colosso),"Colosso 6/6 Sorpassare dopo 3 sacrifici")
 	# MKULTRA controllo EOT + ritorno
 	resolve_magic_full(0,find_card("Regolatore MKULTRA"),0)
@@ -14876,50 +14963,44 @@ func run_omini_test():
 	test_assert(steal.side==0 and not steal.sick and steal.control_until==global_turn,"MKULTRA: controllo fino EOT, puo' attaccare")
 	finale_effects(0)
 	test_assert(steal.side==1,"MKULTRA fine turno: torna al controllore")
-	# Pazzo dado dispari deterministico
+	# Omino pazzo: dado quando attacca (fonte unica), dispari deterministico
 	var pazzo2=spawn_creature(0,1,find_card("Omino pazzo"),true)
 	var seed_odd=-1
 	for sd in range(1,200):
 		var probe=RandomNumberGenerator.new(); probe.seed=sd
 		if probe.randi_range(1,6)%2==1: seed_odd=sd; break
+	for cr in all_creatures(0):
+		if not cr.covered_by and cr.hp>0: cr.hp=cr.max_hp; cr.scudo=0
 	var hp_before=0
-	for lane in players[0].lanes:
-		for cr in lane.creatures:
-			if not cr.covered_by and cr.hp>0: hp_before+=cr.hp
-	var pazzo_hit=false
-	for sd in range(1,41):
-		for lane in players[0].lanes:
-			for cr in lane.creatures:
-				if not cr.covered_by and cr.hp>0: cr.hp=cr.max_hp; cr.scudo=0
-		hp_before=0
-		for lane in players[0].lanes:
-			for cr in lane.creatures:
-				if not cr.covered_by and cr.hp>0: hp_before+=cr.hp
-		rng.seed=sd; phase_idx=1; run_phase(0)
-		var hp_after=0
-		for lane in players[0].lanes:
-			for cr in lane.creatures:
-				if not cr.covered_by and cr.hp>0: hp_after+=cr.hp
-		if hp_after==hp_before-1: pazzo_hit=true; break
-	test_assert(pazzo_hit,"Pazzo dado dispari: tua creatura scoperta casuale 1 danno")
-	# Obeso morte danno
+	for cr in all_creatures(0):
+		if not cr.covered_by and cr.hp>0: hp_before+=cr.hp
+	rng.seed=seed_odd; pazzo2.sick=false; pazzo2.attacked=false; turn_owner=0; phase_idx=6
+	attack_lane(pazzo2,1,0)
+	await get_tree().create_timer(0.6).timeout
+	var hp_after=0
+	for cr in all_creatures(0):
+		if not cr.covered_by and cr.hp>0: hp_after+=cr.hp
+	test_assert(hp_after==hp_before-1,"Omino pazzo attacca dado dispari: tua creatura scoperta casuale -1 vita (%d->%d)"%[hp_before,hp_after])
+	# Omino obeso morte danno
 	var obeso=spawn_creature(0,1,find_card("Omino obeso"),true)
 	life0=players[1].life; obeso.hp=0; check_deaths(); await get_tree().create_timer(0.3).timeout
-	test_assert(players[1].life==life0-1,"Obeso muore: 1 danno avversario")
+	test_assert(players[1].life==life0-1,"Omino obeso muore: 1 danno avversario")
 	# --- Cava di cristalli ---
 	place_terrain(0,2,cava,true)
 	players[0].lanes[2].age=1
 	var generic_cr=spawn_creature(0,2,find_card("Omino bianco"),true)
 	test_assert(generic_cr!=null,"Cava identità generica: Omino (identità comune) puo' stare")
-	test_assert(spawn_creature(0,2,find_card("Maiale"),true)==null,"Cava identità generica: creatura Botanico non-Omino rifiutata")
+	var maiale_cava=spawn_creature(0,2,find_card("Maiale"),true)
+	test_assert(maiale_cava!=null,"Cava identità generica: creatura Botanico non-Omino puo' stare")
+	if maiale_cava: maiale_cava.hp=0; check_deaths()
 	cr0=omini_count_cristalli(0)
 	var mana_before=str(players[0].mana)
 	phase_idx=3; run_phase(0)
 	test_assert(omini_count_cristalli(0)==cr0+1,"Cava Produzioni: +1 Cristallo di mana esatto, nessun bonus su se stessa")
 	spawn_token_cristallo(0,"test altro effetto")
-	test_assert(omini_count_cristalli(0)==cr0+3,"Cava bonus: altro effetto crea Cristallo, +1 in piu' (totale +2)")
+	test_assert(omini_count_cristalli(0)==cr0+3,"Cava bonus: altro effetto crea Omino di cristallo, +1 in piu' (totale +2)")
 	spawn_token_cristallo(0,"Cava di cristalli Produzioni",true)
-	test_assert(omini_count_cristalli(0)==cr0+4,"Cava: Cristallo da Cava non innesca bonus")
+	test_assert(omini_count_cristalli(0)==cr0+4,"Cava: Omino di cristallo da Cava non innesca bonus")
 	generic_cr.sick=false; generic_cr.attacked=false; turn_owner=0; phase_idx=6
 	test_assert(cava_blocks_attack(generic_cr),"Cava: creature in lane non possono attaccare")
 	attack_lane(generic_cr,2,0)
@@ -14929,7 +15010,7 @@ func run_omini_test():
 	players[0].hand=[cava]; selected_hand=0; phase_idx=5; turn_owner=0
 	test_assert(playability_reason(cava).contains("unico in campo"),"Cava in mano con Cava in campo: playability bloccata (%s)"%playability_reason(cava))
 	players[0].hand=[]
-	# snapshot multiplayer nuovi stati + Bordello 2 coperti
+	# snapshot multiplayer nuovi stati + Bordello immane 2 coperti
 	var snap=mp.snapshot_for_client()
 	var snap_txt=str(snap)
 	test_assert(snap_txt.contains("indestructible") and snap_txt.contains("suspended") and snap_txt.contains("Cava di cristalli"),"snapshot mp include indestructible/suspended/Cava")
@@ -14944,32 +15025,32 @@ func run_omini_screenshot():
 	new_game()
 	place_terrain(0,0,find_card("Ominopoli"),true); place_terrain(0,1,find_card("Cava di cristalli"),true); place_terrain(0,2,find_card("Praterie"),true)
 	place_terrain(1,0,find_card("Praterie"),true); place_terrain(1,1,find_card("Ominopoli"),true); place_terrain(1,2,find_card("Praterie"),true)
-	spawn_structure(0,0,find_card("Catapulta degli omini"),true)
+	spawn_structure(0,0,find_card("Catapulta di omini"),true)
 	spawn_structure(0,1,find_card("Casa di cura"),true)
-	var bord=spawn_structure(0,2,find_card("Bordello"),true)
-	spawn_structure(1,0,find_card("Bordello"),true); spawn_structure(1,2,find_card("Casa di cura"),true)
-	for n in ["Omino rosso","Omino verde","Omino blu","Re degli omini"]: spawn_creature(0,0,find_card(n),true)
+	var bord=spawn_structure(0,2,find_card("Bordello immane"),true)
+	spawn_structure(1,0,find_card("Bordello immane"),true); spawn_structure(1,2,find_card("Casa di cura"),true)
+	for n in ["Omino rosso","Omino verde","Omino blu","Re omino"]: spawn_creature(0,0,find_card(n),true)
 	for n in ["Omino di cristallo","Omino fantasma","Omino amore"]: spawn_creature(0,1,find_card(n),true)
 	for n in ["Omino vampiro","Omino obeso","Omino triste"]: spawn_creature(0,2,find_card(n),true)
 	var cov1=spawn_creature(0,2,find_card("Omino bianco"),true)
 	var cov2=spawn_creature(0,2,find_card("Omino divertente"),true)
 	if cov1 and bord: do_cover(cov1,bord)
 	if cov2 and bord: do_cover(cov2,bord)
-	for n in ["Ominidi","Omino male","Omino bene"]: spawn_creature(1,1,find_card(n),true)
+	for n in ["Ominidi","Omino del male","Omino del bene"]: spawn_creature(1,1,find_card(n),true)
 	for n in ["Omino nero","Omino pazzo"]: spawn_creature(1,0,find_card(n),true)
-	for n in ["Coppia di omini","Colosso di omini"]: spawn_creature(1,2,find_card(n),true)
+	for n in ["Coppia di omini","Omino di omini"]: spawn_creature(1,2,find_card(n),true)
 	resolve_magic_full(0,find_card("Regolatore MKULTRA"),0)
-	resolve_magic_full(0,find_card("Macina degli omini"),0)
+	resolve_magic_full(0,find_card("Macina omini"),0)
 	resolve_magic_full(0,find_card("Stampante di omini"),0)
 	spawn_token_cristallo(0,"screenshot")
-	players[0].hand=[find_card("Omino rosso"),find_card("Affetto"),find_card("Duplicazione"),find_card("Cava di cristalli"),find_card("Re degli omini")]
+	players[0].hand=[find_card("Omino rosso"),find_card("Affetto reciproco"),find_card("Duplicazione"),find_card("Cava di cristalli"),find_card("Re omino")]
 	players[0].mana={"Generico":3,"Mente":2,"Luce":2,"Sangue":1}
 	players[0].life=19; players[1].life=17
 	turn_owner=0; phase_idx=5
 	hide_card(); refresh_ui()
 	await get_tree().create_timer(0.6).timeout
 	await save_shot(ProjectSettings.globalize_path("res://screenshot-omini-campo.png"))
-	show_card(find_card("Re degli omini"))
+	show_card(find_card("Re omino"))
 	await get_tree().create_timer(0.4).timeout
 	await save_shot(ProjectSettings.globalize_path("res://screenshot-omini.png"))
 	print("SCREENSHOT_OMINI_SAVED")
