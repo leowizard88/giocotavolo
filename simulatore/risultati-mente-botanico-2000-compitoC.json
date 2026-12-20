@@ -1,0 +1,784 @@
+{
+  "partite": 2000,
+  "mazzo_primo_meta": "mente",
+  "mazzo_secondo_meta": "botanico",
+  "posti_scambiati": true,
+  "semi_accoppiati": false,
+  "vittorie_primo": 1032,
+  "vittorie_secondo": 968,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+    "mente": 1274,
+    "botanico": 726
+  },
+  "vittorie_mazzo_da_primo": {
+    "mente": 653,
+    "botanico": 379
+  },
+  "vittorie_mazzo_da_secondo": {
+    "botanico": 347,
+    "mente": 621
+  },
+  "partite_per_mazzo": {
+    "mente": 2000,
+    "botanico": 2000
+  },
+  "turni_media": 17.7,
+  "turni_mediana": 17,
+  "turni_massimo": 36,
+  "primo_vince_su_100": 51.6,
+  "intervallo_confidenza_95_su_100": [
+    49.4,
+    53.8
+  ],
+  "colpo_finale": [
+    [
+      "Golem schizofrenico",
+      341
+    ],
+    [
+      "Torturatore di Valdiria",
+      336
+    ],
+    [
+      "Drago marino",
+      327
+    ],
+    [
+      "Studioso generico",
+      258
+    ],
+    [
+      "Negania dei Fiori",
+      208
+    ],
+    [
+      "Maiale",
+      159
+    ],
+    [
+      "Grande uomo verdura",
+      125
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      89
+    ],
+    [
+      "Florucertola",
+      80
+    ],
+    [
+      "Bombospino",
+      54
+    ],
+    [
+      "Fossa Aberrante",
+      12
+    ],
+    [
+      "mazzo finito",
+      9
+    ]
+  ],
+  "giocate_totali": [
+    [
+      "Studioso generico",
+      3529
+    ],
+    [
+      "Piccolo uomo verdura",
+      2787
+    ],
+    [
+      "Agricoltore solitario",
+      2615
+    ],
+    [
+      "Maiale",
+      2528
+    ],
+    [
+      "Sentinella metaforica",
+      2275
+    ],
+    [
+      "Negania dei Fiori",
+      1452
+    ],
+    [
+      "Golem schizofrenico",
+      1319
+    ],
+    [
+      "Drago marino",
+      1291
+    ],
+    [
+      "Malattia del prione",
+      1203
+    ],
+    [
+      "Macchina per le macchine",
+      1174
+    ],
+    [
+      "Torturatore di Valdiria",
+      1141
+    ],
+    [
+      "Sala studi",
+      1138
+    ],
+    [
+      "Pietra di legno",
+      1133
+    ],
+    [
+      "Biblioliblioteca",
+      1129
+    ],
+    [
+      "Periodo",
+      1115
+    ],
+    [
+      "Rimorso",
+      1109
+    ],
+    [
+      "Microrivelazione",
+      1107
+    ],
+    [
+      "Decafantasia del prodotto mentale",
+      1039
+    ],
+    [
+      "Mangiapietrame",
+      1033
+    ],
+    [
+      "Inciampare",
+      1030
+    ],
+    [
+      "Obliterare",
+      1022
+    ],
+    [
+      "Congegno per malati",
+      1018
+    ],
+    [
+      "Granaio",
+      979
+    ],
+    [
+      "Sede del seme",
+      937
+    ],
+    [
+      "Treno dei tulipani",
+      891
+    ],
+    [
+      "Bombospino",
+      875
+    ],
+    [
+      "Frassino dell'impiccato",
+      864
+    ],
+    [
+      "Lago di ghiacciavite",
+      809
+    ],
+    [
+      "Monti dei miracoli",
+      783
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      782
+    ],
+    [
+      "Viadotto qualunque",
+      770
+    ],
+    [
+      "Cava di cristalloidi",
+      748
+    ],
+    [
+      "Foresta degli spiriti animali",
+      735
+    ],
+    [
+      "Serra di Yuva",
+      733
+    ],
+    [
+      "Casa fungo",
+      727
+    ],
+    [
+      "Sentiero dei miracoli",
+      718
+    ],
+    [
+      "Promontorio Fatato",
+      709
+    ],
+    [
+      "Campi giurati",
+      703
+    ],
+    [
+      "Praterie",
+      687
+    ],
+    [
+      "Bomba mentale",
+      620
+    ],
+    [
+      "Neroinina di Gulliver",
+      584
+    ],
+    [
+      "Grande uomo verdura",
+      581
+    ],
+    [
+      "Semitrappola",
+      469
+    ],
+    [
+      "Florucertola",
+      421
+    ],
+    [
+      "Mercato",
+      219
+    ],
+    [
+      "Lillà oscuro",
+      210
+    ],
+    [
+      "Necronegoziare",
+      79
+    ],
+    [
+      "Bonosmaitropekia",
+      20
+    ]
+  ],
+  "effetti": [
+    [
+      "pescate",
+      40841
+    ],
+    [
+      "attacchi_dichiarati",
+      28483
+    ],
+    [
+      "coperture",
+      7561
+    ],
+    [
+      "vegetali_prodotti",
+      7215
+    ],
+    [
+      "attiva_Pietra di legno",
+      5881
+    ],
+    [
+      "golem_mantenimento",
+      4888
+    ],
+    [
+      "espandi_conoscenza",
+      4613
+    ],
+    [
+      "creature_morte",
+      4250
+    ],
+    [
+      "attacchi_struttura",
+      3006
+    ],
+    [
+      "reliquie_giocate",
+      2151
+    ],
+    [
+      "studia_completata",
+      1811
+    ],
+    [
+      "strutture_distrutte",
+      1333
+    ],
+    [
+      "treno_scambio",
+      1263
+    ],
+    [
+      "torturatore_scarto",
+      1161
+    ],
+    [
+      "rimorso",
+      1109
+    ],
+    [
+      "counter",
+      1101
+    ],
+    [
+      "ostruisci",
+      1039
+    ],
+    [
+      "ossessione",
+      1036
+    ],
+    [
+      "mangiapietrame",
+      1033
+    ],
+    [
+      "inciampare",
+      1030
+    ],
+    [
+      "microrivelazione_A",
+      972
+    ],
+    [
+      "attacchi_rifiutati_scambio",
+      813
+    ],
+    [
+      "falciatore",
+      677
+    ],
+    [
+      "bomba_mentale",
+      620
+    ],
+    [
+      "congegno_pesca",
+      599
+    ],
+    [
+      "piccolo_sacrificato",
+      589
+    ],
+    [
+      "viaggiare",
+      559
+    ],
+    [
+      "neroinina_persa",
+      548
+    ],
+    [
+      "cava_pesca",
+      487
+    ],
+    [
+      "prione_tick",
+      486
+    ],
+    [
+      "prione_trappola",
+      361
+    ],
+    [
+      "piccolo_entra",
+      337
+    ],
+    [
+      "semitrappola_attivata",
+      325
+    ],
+    [
+      "dolore",
+      195
+    ],
+    [
+      "macchina_guarda_mano",
+      189
+    ],
+    [
+      "serra_token",
+      171
+    ],
+    [
+      "frassino_aberrazione",
+      159
+    ],
+    [
+      "rianimare",
+      152
+    ],
+    [
+      "fossa_aberrante",
+      141
+    ],
+    [
+      "neroinina_mantenimento",
+      141
+    ],
+    [
+      "microrivelazione_B",
+      135
+    ],
+    [
+      "lilla_germoglia",
+      131
+    ],
+    [
+      "casa_fungo_clone",
+      71
+    ],
+    [
+      "prione_contatto",
+      66
+    ],
+    [
+      "florucertola_pompa",
+      60
+    ],
+    [
+      "ossessione_rinasce",
+      55
+    ],
+    [
+      "mercato_resurrezione",
+      53
+    ],
+    [
+      "torturatore_trappola",
+      43
+    ],
+    [
+      "mercato_mana",
+      32
+    ],
+    [
+      "sede_livelli",
+      24
+    ],
+    [
+      "bonosma_copia",
+      5
+    ],
+    [
+      "mercato_cura",
+      3
+    ],
+    [
+      "bonosma_piccolo",
+      1
+    ]
+  ],
+  "max_conoscenza_media": 3.78,
+  "max_conoscenza_p90": 9,
+  "max_conoscenza_massimo": 159,
+  "carta_vittorie_quando_giocata": [
+    {
+      "mazzo": "mente",
+      "carta": "Bomba mentale",
+      "partite_giocata": 620,
+      "vittorie_su_100": 73.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 1141,
+      "vittorie_su_100": 72.7
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Drago marino",
+      "partite_giocata": 1291,
+      "vittorie_su_100": 68.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 748,
+      "vittorie_su_100": 67.5
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 809,
+      "vittorie_su_100": 67.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 1319,
+      "vittorie_su_100": 67.0
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Inciampare",
+      "partite_giocata": 1030,
+      "vittorie_su_100": 65.0
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Semitrappola",
+      "partite_giocata": 469,
+      "vittorie_su_100": 64.2
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Congegno per malati",
+      "partite_giocata": 1018,
+      "vittorie_su_100": 64.0
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Microrivelazione",
+      "partite_giocata": 1107,
+      "vittorie_su_100": 64.0
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Florucertola",
+      "partite_giocata": 421,
+      "vittorie_su_100": 63.9
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Studioso generico",
+      "partite_giocata": 1875,
+      "vittorie_su_100": 63.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Decafantasia del prodotto mentale",
+      "partite_giocata": 1039,
+      "vittorie_su_100": 63.6
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Mangiapietrame",
+      "partite_giocata": 1033,
+      "vittorie_su_100": 63.5
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Periodo",
+      "partite_giocata": 1115,
+      "vittorie_su_100": 63.5
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 1615,
+      "vittorie_su_100": 63.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 584,
+      "vittorie_su_100": 62.7
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 210,
+      "vittorie_su_100": 62.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 718,
+      "vittorie_su_100": 61.8
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 581,
+      "vittorie_su_100": 61.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 783,
+      "vittorie_su_100": 61.0
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Obliterare",
+      "partite_giocata": 1022,
+      "vittorie_su_100": 60.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Rimorso",
+      "partite_giocata": 1109,
+      "vittorie_su_100": 60.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Biblioliblioteca",
+      "partite_giocata": 1129,
+      "vittorie_su_100": 60.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 770,
+      "vittorie_su_100": 60.0
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Malattia del prione",
+      "partite_giocata": 1203,
+      "vittorie_su_100": 59.9
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sala studi",
+      "partite_giocata": 1138,
+      "vittorie_su_100": 59.2
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Pietra di legno",
+      "partite_giocata": 1133,
+      "vittorie_su_100": 58.7
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Macchina per le macchine",
+      "partite_giocata": 1174,
+      "vittorie_su_100": 54.2
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 1135,
+      "vittorie_su_100": 52.5
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 782,
+      "vittorie_su_100": 50.3
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 735,
+      "vittorie_su_100": 48.3
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 733,
+      "vittorie_su_100": 46.5
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Bombospino",
+      "partite_giocata": 875,
+      "vittorie_su_100": 43.5
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Maiale",
+      "partite_giocata": 1551,
+      "vittorie_su_100": 41.1
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Sede del seme",
+      "partite_giocata": 937,
+      "vittorie_su_100": 39.7
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 1584,
+      "vittorie_su_100": 39.1
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Casa fungo",
+      "partite_giocata": 727,
+      "vittorie_su_100": 37.8
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Granaio",
+      "partite_giocata": 979,
+      "vittorie_su_100": 36.9
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 1681,
+      "vittorie_su_100": 36.8
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Frassino dell'impiccato",
+      "partite_giocata": 864,
+      "vittorie_su_100": 36.5
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Treno dei tulipani",
+      "partite_giocata": 891,
+      "vittorie_su_100": 36.1
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Praterie",
+      "partite_giocata": 687,
+      "vittorie_su_100": 34.5
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Promontorio Fatato",
+      "partite_giocata": 709,
+      "vittorie_su_100": 33.3
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Campi giurati",
+      "partite_giocata": 703,
+      "vittorie_su_100": 32.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Necronegoziare",
+      "partite_giocata": 79,
+      "vittorie_su_100": 27.8
+    },
+    {
+      "mazzo": "botanico",
+      "carta": "Mercato",
+      "partite_giocata": 219,
+      "vittorie_su_100": 18.3
+    }
+  ],
+  "mente_vince_su_100": 63.7,
+  "intervallo_95_mente": [
+    61.6,
+    65.8
+  ]
+}

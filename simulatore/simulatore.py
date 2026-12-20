@@ -14,6 +14,20 @@ Interpretazioni ambigue segnalate in README, non regole definitive.
 import argparse, json, math, random, statistics
 from collections import Counter
 
+# Testi carta: fonte unica ../carte-testi.json (fallback copia in godot-v2).
+# Se assente, CARD_TEXTS resta vuoto e il test di coerenza lo segnala.
+import os as _os
+CARD_TEXTS={}
+for _cand in (_os.path.join(_os.path.dirname(__file__),"..","carte-testi.json"),
+              _os.path.join(_os.path.dirname(__file__),"..","godot-v2","carte-testi.json")):
+    if _os.path.exists(_cand):
+        with open(_cand,encoding="utf-8") as _f: _src=json.load(_f)
+        CARD_TEXTS={c["name"]:c for c in _src["carte"]}
+        GLOSSARIO=_src.get("glossario",{})
+        break
+else:
+    GLOSSARIO={}
+
 # nome: (tipo, costo, atk, vita, produzione, slot, sottotipo, difensiva, extra)
 def C(tipo,costo,atk,vita,prod,slot,sub=None,dif=False,extra=None):
     if isinstance(slot,str):  # creature/magie: slot omesso
@@ -91,13 +105,17 @@ CARDS = {
  "Cubo convertitore verde": C("Magia oggetto",{"Botanico":1,"Generico":1},0,0,{},"",False),
  "Lillà oscuro": C("Magia oggetto",{"Botanico":4},0,0,{},"",False,{"leggendaria":True}),
  # --- Terreni Mente / generici nuovi (Leonardo 2026-12-20) ---
- "Viadotto qualunque": C("Terreno",{},0,0,{"Generico":2},4,"",False),
- "Sentiero dei miracoli": C("Terreno",{},0,0,{"Qualunque":1},3,"",False),
- "Città del risentimento": C("Terreno",{},0,0,{"Mente":2},2,"",False),
- "Cava di cristalloidi": C("Terreno",{},0,0,{"Mente":2},1,"",False),
- "Neroinina di Gulliver": C("Terreno",{},0,0,{"Mente":3},2,"",False),
- "Lago di ghiacciavite": C("Terreno",{},0,0,{"Mente":4},1,"",False,{"marino_solo":True}),
- "Fossa Aberrante": C("Terreno",{},0,0,{"Mente":5},2,"",False,{"solo_trasformazione":True}),
+ # PROPOSTE BILANCIAMENTO 2026-12-20 (da approvare, vedi README audit):
+ # Viadotto slot 4->2, Sentiero slot 3->2, Citta' 2->1 Mente, Cava 2->1,
+ # Neroinina 3->2, Lago 4->3; Golem 3/5->3/4, Drago 4/2->3/2,
+ # Torturatore 5/3->4/3. Dati: mente-aggro 87-93% pre-pacchetto.
+ "Viadotto qualunque": C("Terreno",{},0,0,{"Generico":2},2,"",False),
+ "Sentiero dei miracoli": C("Terreno",{},0,0,{"Qualunque":1},2,"",False),
+ "Città del risentimento": C("Terreno",{},0,0,{"Mente":1},2,"",False),
+ "Cava di cristalloidi": C("Terreno",{},0,0,{"Mente":1},1,"",False),
+ "Neroinina di Gulliver": C("Terreno",{},0,0,{"Mente":2},2,"",False),
+ "Lago di ghiacciavite": C("Terreno",{},0,0,{"Mente":3},1,"",False,{"marino_solo":True}),
+ "Fossa Aberrante": C("Terreno",{},0,0,{"Mente":5},2,"",False,{"solo_trasformazione":True,"marino_solo":True}),
  # --- Strutture Mente ---
  "Macchina per le macchine": C("Struttura",{"Mente":3,"Generico":1},0,0,{},0,"",False),
  "Sala studi": C("Struttura",{"Mente":2},0,0,{},0,"",False),
@@ -108,10 +126,10 @@ CARDS = {
  "Sentinella metaforica": C("Creatura",{"Mente":1},0,1,{},"Astrazione",False),
  "Arciere di mais": C("Creatura",{"Botanico":2},3,1,{},"Bestia Guerriero",False),
  "Studioso generico": C("Creatura",{"Mente":1},1,1,{},"Umano",False),
- "Golem schizofrenico": C("Creatura",{"Mente":2,"Generico":2},3,5,{},"Golem",False,
+ "Golem schizofrenico": C("Creatura",{"Mente":2,"Generico":2},3,4,{},"Golem",False,
    {"mantenimento_generico":1}),
- "Drago marino": C("Creatura",{"Mente":2,"Generico":3},4,2,{},"Bestia Marina",False,{"marino":True}),
- "Torturatore di Valdiria": C("Creatura",{"Mente":4},5,3,{},"Bestia Marina",False,{"marino":True}),
+ "Drago marino": C("Creatura",{"Mente":2,"Generico":3},3,2,{},"Bestia Marina",False,{"marino":True}),
+ "Torturatore di Valdiria": C("Creatura",{"Mente":4},4,3,{},"Bestia Marina",False,{"marino":True}),
  # --- Magie Mente / nuove ---
  "Organigramma della disperazione": C("Magia normale",{"Generico":6},0,0,{},"",False),
  "Decafantasia del prodotto mentale": C("Magia normale",{"Mente":3},0,0,{},"",False),
@@ -127,12 +145,19 @@ CARDS = {
  "Simulatore di finzioni": C("Magia normale",{"Mente":3},0,0,{},"",False),
  "Inciampare": C("Magia normale",{"Mente":1,"Generico":2},0,0,{},"",False),
  "Mangiapietrame": C("Magia oggetto",{"Generico":2},0,0,{},"",False),
+ # --- Carte Luce/generiche presenti in Godot, aggiunte al pool (testi: carte-testi.json) ---
+ "Confinamento": C("Magia trappola",{"Generico":2},0,0,{},"",False),
+ "Rosario": C("Magia rapida",{"Luce":1},0,0,{},"",False),
+ "Ripristino del Paesaggio": C("Magia normale",{"Generico":3},0,0,{},"",False),
+ "Carnificazione": C("Magia normale",{"Generico":4},0,0,{},"",False),
+ "Poltiglia di carne": C("Creatura",{},2,1,{},"",False,{"token":True}),
+ "Cubo di pseudohumus": C("Magia trappola",{},0,0,{},"",False,{"token":True}),
  # Reliquie: restano in campo (permanenti, non vanno in cimitero alla risoluzione)
  "Congegno per malati": C("Magia reliquia",{"Generico":4},0,0,{},"",False,{"reliquia":True}),
  "Pietra di Pulsar": C("Magia reliquia",{"Generico":3},0,0,{},"",False,{"reliquia":True}),
  "Pietra di legno": C("Magia reliquia",{"Generico":1},0,0,{},"",False,{"reliquia":True}),
  "Globo della piramide": C("Magia reliquia",{"Mente":1,"Generico":1},0,0,{},"",False,{"reliquia":True}),
- "Trasmigratore": C("Magia oggetto reliquia",{"Generico":1},0,0,{},"",False,{"reliquia":True}),
+ "Trasmigratore": C("Magia reliquia",{"Generico":1},0,0,{},"",False,{"reliquia":True}),
 }
 def ctype(n): return CARDS[n][0]
 def ccost(n): return CARDS[n][1]
@@ -188,6 +213,89 @@ DECKS = {
      "Mangiapietrame","Pietra di legno","Congegno per malati",
      "Malattia del prione"])},
 }
+# --- Varianti per audit/griglia (2026-12-20): aggro/controllo per elemento
+# (Luce/Meccanico restano proxy con splash, vedi sopra) e mazzi di controllo
+# intenzionalmente sbilanciati per verificare che il simulatore NON pareggi.
+DECKS.update({
+ "botanico-aggro": {"elemento":"Botanico","inizio":"Campo agricolo","carte":
+   (["Campo agricolo","Praterie","Campi giurati","Serra di Yuva","Foresta degli spiriti animali",
+     "Promontorio Fatato","Mercato"]
+    +["Sede del seme","Falciatore per disabilitazioni"]
+    +["Maiale"]*4+["Negania dei Fiori"]*4+["Cavalier Arbusto"]*3+["Florucertola"]*2
+    +["Grande uomo verdura"]*2+["Piccolo uomo verdura"]*3+["Agricoltore solitario"]*2
+    +["Lillà oscuro"])},
+ "botanico-controllo": {"elemento":"Botanico","inizio":"Campo agricolo","carte":
+   (["Campo agricolo","Praterie","Campi giurati","Serra di Yuva","Mercato",
+     "Foresta degli spiriti animali","Promontorio Fatato"]
+    +["Sede del seme","Falciatore per disabilitazioni","Casa fungo","Frassino dell'impiccato",
+      "Treno dei tulipani","Granaio"]
+    +["Agricoltore solitario"]*3+["Piccolo uomo verdura"]*3+["Bombospino"]*2
+    +["Negania dei Fiori"]*2+["Grande uomo verdura"]+["Bonosmaitropekia"]
+    +["Aggrovigliare"]*2+["Florealizzazione","Semitrappola","Lillà oscuro"])},
+ "mente-aggro": {"elemento":"Mente","inizio":"Città del risentimento","carte":
+   (["Città del risentimento","Cava di cristalloidi","Neroinina di Gulliver",
+     "Lago di ghiacciavite","Viadotto qualunque","Sentiero dei miracoli","Monti dei miracoli"]
+    +["Sala studi"]
+    +["Studioso generico"]*4+["Sentinella metaforica"]*2+["Golem schizofrenico"]*3
+    +["Drago marino"]*2+["Torturatore di Valdiria"]*2
+    +["Bomba mentale"]*2+["Inciampare"]*2+["Periodo"]*2+["Mangiapietrame"]
+    +["Pietra di legno","Malattia del prione"])},
+ "mente-controllo": {"elemento":"Mente","inizio":"Città del risentimento","carte":
+   (["Città del risentimento","Cava di cristalloidi","Neroinina di Gulliver",
+     "Lago di ghiacciavite","Viadotto qualunque","Sentiero dei miracoli","Monti dei miracoli"]
+    +["Sala studi","Biblioliblioteca","Macchina per le macchine"]
+    +["Studioso generico"]*3+["Sentinella metaforica"]*2+["Golem schizofrenico"]
+    +["Obliterare"]*3+["Necronegoziare"]*3+["Decafantasia del prodotto mentale"]*2
+    +["Inciampare"]*2+["Microrivelazione","Periodo","Rimorso","Malattia del prione"])},
+ "luce-aggro": {"elemento":"Luce","inizio":"Foresta degli spiriti animali","carte":
+   (["Foresta degli spiriti animali","Luria","Rovine proibite","Monti dei miracoli",
+     "Campo agricolo","Praterie","Campi giurati","Serra di Yuva"]
+    +["Sede del seme","Falciatore per disabilitazioni"]
+    +["Maiale"]*4+["Negania dei Fiori"]*3+["Cavalier Arbusto"]*3+["Florucertola"]*2
+    +["Piccolo uomo verdura"]*3+["Agricoltore solitario"]*2
+    +["Lillà oscuro"]+["Cubo convertitore verde"]*2)},
+ "luce-controllo": {"elemento":"Luce","inizio":"Foresta degli spiriti animali","carte":
+   (["Foresta degli spiriti animali","Luria","Rovine proibite","Monti dei miracoli",
+     "Campo agricolo","Praterie","Campi giurati","Serra di Yuva"]
+    +["Sede del seme","Falciatore per disabilitazioni","Granaio","Caverna","Treno dei tulipani"]
+    +["Agricoltore solitario"]*3+["Piccolo uomo verdura"]*3+["Bombospino"]*2
+    +["Negania dei Fiori"]*2+["Grande uomo verdura"]
+    +["Aggrovigliare"]*2+["Semitrappola","Lillà oscuro","Sacca di Poter","Cubo convertitore verde"])},
+ "meccanico-aggro": {"elemento":"Meccanico","inizio":"Yorkweather City","carte":
+   (["Yorkweather City","Centrale di produzione R-13","Big EB 7600",
+     "Praterie","Campo agricolo","Foresta degli spiriti animali","Campi giurati"]
+    +["Fonderia BioTech","Granaio"]
+    +["G.R. Imperfect Machine"]*4+["Ingegnere"]*3+["V.C. 34 Il Vagabondo"]*4
+    +["Maiale"]*3+["Negania dei Fiori"]*2
+    +["Olio per guarnizioni meccaniche"]*3+["Piccolo uomo verdura"]*2)},
+ "meccanico-controllo": {"elemento":"Meccanico","inizio":"Yorkweather City","carte":
+   (["Yorkweather City","Centrale di produzione R-13","Big EB 7600",
+     "Praterie","Campo agricolo","Foresta degli spiriti animali","Campi giurati"]
+    +["Fonderia BioTech","Raffinamento BioTech","Granaio","Caverna","Sede del seme",
+      "Falciatore per disabilitazioni"]
+    +["G.R. Imperfect Machine"]*4+["Ingegnere"]*3+["V.C. 34 Il Vagabondo"]
+    +["Agricoltore solitario"]*2+["Piccolo uomo verdura"]+["Bombospino"]
+    +["Olio per guarnizioni meccaniche"]*3+["Semitrappola"]+["Aggrovigliare"])},
+ # Controllo sbilanciamento: curve/effetti volutamente pessimi vs ottimi.
+ "controllo-forte": {"elemento":"Botanico","inizio":"Campo agricolo","carte":
+   (["Campo agricolo","Praterie","Campi giurati","Serra di Yuva",
+     "Foresta degli spiriti animali","Promontorio Fatato","Mercato"]
+    +["Sede del seme","Falciatore per disabilitazioni"]
+    +["Negania dei Fiori"]*4+["Grande uomo verdura"]*4+["Cavalier Arbusto"]*4
+    +["Florucertola"]*3+["Maiale"]*4
+    +["Lillà oscuro","Semitrappola"])},
+ "controllo-debole": {"elemento":"Botanico","inizio":"Campo agricolo","carte":
+   (["Campo agricolo","Praterie","Campi giurati","Mercato","Purghe di Porcupine",
+     "Promontorio Fatato","Foresta degli spiriti animali"]
+    +["Granaio","Caverna"]
+    +["Piccolo uomo verdura"]*4+["Agricoltore solitario"]*4+["Bombospino"]*4
+    +["Bolle d'erba"]*4
+    +["Sacca di Poter"]*3+["Cubo convertitore verde"]*2)},
+})
+DECKS["botanico-bis"]={"elemento":"Botanico","inizio":"Campo agricolo",
+  "carte":list(DECKS["botanico"]["carte"])}  # copia identica per controlli asimmetrici
+# Soglia conoscenza Lago->Fossa Aberrante (proposta bilanciamento: vedi README)
+FOSSA_SOGLIA=20
 for _d in DECKS.values(): assert len(_d["carte"])==30, _d
 DECK = DECKS["botanico"]["carte"]
 SINGLETONS = [c for c in DECK if ctype(c) in ("Terreno","Struttura")]
@@ -197,6 +305,14 @@ EXTRA_FILLER = ["Maiale","Maiale","Agricoltore solitario","Piccolo uomo verdura"
  "Negania dei Fiori","Bombospino","Florucertola","Cavalier Arbusto","Draghetto del frutteto",
  "Bolle d'erba","Aggrovigliare","Florealizzazione","Cubo convertitore verde","Sacca di Poter",
  "Botanico zombie","Parassita del maiale","Semitrappola","Maiale"]
+
+def register_deck(name,cards,elemento,inizio):
+    """Registra un mazzo custom (ricerca combinazioni) validandolo."""
+    errs=validate_deck(cards)
+    assert not errs,(name,errs)
+    assert inizio in cards
+    DECKS[name]={"elemento":elemento,"inizio":inizio,"carte":list(cards)}
+    return name
 
 def validate_deck(cards,size=30):
     errs=[]
@@ -313,7 +429,7 @@ class Player:
         s.germoglia_count=0; s.monti_oggetti=0; s.monti_riuso=0; s.cubo_turno=-1
         s.moved=False; s.treno_usato=False
         s.played=Counter(); s.effects=Counter()
-        s.conoscenza=0; s.espansioni=0; s.reliquie=[]; s.reliquie_usate=set()
+        s.conoscenza=0; s.max_conoscenza=0; s.espansioni=0; s.reliquie=[]; s.reliquie_usate=set()
         s.conoscenza_vista=[]  # ultime carte viste espandendo (solo registro)
     def capacity(s):
         cap=0
@@ -368,20 +484,31 @@ class Player:
 
 class Game:
     def __init__(s,seed,first_draws=True,life=22,deck_size=30,hand_size=5,
-                 deck_a="botanico",deck_b="botanico"):
+                 deck_a="botanico",deck_b="botanico",life_a=None,life_b=None,
+                 hand_a=None,hand_b=None,ia_a="forte",ia_b="forte",
+                 terreno_garantito=True,counter_gratis=True,secondo_extra=True,
+                 controlli=True):
+        # Asimmetrie (audit/controlli): life_a/hand_a espliciti disattivano
+        # le compensazioni automatiche per quel lato (niente +1 secondo).
         s.first_draws=first_draws; s.deck_size=deck_size; s.life0=life; s.hand0=hand_size
+        s.ia=[ia_a,ia_b]; s.terreno_garantito=terreno_garantito; s.controlli=controlli
+        s.counter_gratis=counter_gratis; s.secondo_extra=secondo_extra
         s.rng=random.Random(seed); s.seed=seed
-        s.players=[Player(0,s.rng,life,deck_size,deck_a),Player(1,s.rng,life,deck_size,deck_b)]
+        s.players=[Player(0,s.rng,life if life_a is None else life_a,deck_size,deck_a),
+                   Player(1,s.rng,life if life_b is None else life_b,deck_size,deck_b)]
         for p in s.players: p.game=s
+        hands=[hand_size if hand_a is None else hand_a,
+               (hand_size+(1 if secondo_extra else 0)) if hand_b is None else hand_b]
         for i,p in enumerate(s.players):
-            for _ in range(hand_size+(1 if i==1 else 0)): p.hand.append(p.deck.pop())
-            if not any(ctype(c)=="Terreno" for c in p.hand):
+            for _ in range(hands[i]): p.hand.append(p.deck.pop())
+            if terreno_garantito and not any(ctype(c)=="Terreno" for c in p.hand):
                 for j,c in enumerate(p.deck):
                     if ctype(c)=="Terreno":
                         p.hand[0],p.deck[j]=p.deck[j],p.hand[0]; break
         s.turn=0; s.winner=None; s.lethal_source=None; s.current=0; s.check()
     # --- invarianti ---
     def check(s):
+        if not s.controlli: return  # bulk audit: invarianti verificate a campione
         total=0
         for p in s.players:
             assert all(v>=0 for v in p.mana.values()), "mana negativo"
@@ -463,24 +590,36 @@ class Game:
                 s.expand_knowledge(p,"Città del risentimento")
         if not cava:
             opp=s.players[1-p.idx]
+            # Accumulo Fossa: con Lago in campo e conoscenza<20 non si spende in Cava
+            _accumula=any(ln.terrain=="Lago di ghiacciavite" for ln in opp.lanes) and opp.conoscenza<20
             if any(ln.terrain=="Cava di cristalloidi" for ln in opp.lanes) \
-               and opp.conoscenza>=2 and len(opp.hand)<=6:
+               and opp.conoscenza>=2 and len(opp.hand)<=6 and not _accumula:
                 opp.conoscenza-=2; opp.effects["cava_pesca"]+=1
                 s.draw_card(opp,"Cava di cristalloidi",cava=True)
         return card
     def expand_knowledge(s,p,source):
-        """Espandi conoscenza: spendi x vita, guarda le prime x carte, +x
-        conoscenza; x=1 alla prima espansione e cresce di 1 a ogni espansione.
-        Se la vita non basta a pagare restando vivo, non espande (README)."""
+        """Espandi la conoscenza (glossario carte-testi.json): ottieni
+        1+espansioni precedenti conoscenza (1,2,3...), SENZA costo in vita.
+        Guardare le carte e' un'azione separata: look_knowledge."""
         x=p.espansioni+1
-        if p.life<=x: return 0
-        p.life-=x; p.espansioni+=1; p.conoscenza+=x
-        p.conoscenza_vista=list(reversed(p.deck[-x:])) if p.deck else []
+        p.espansioni+=1; p.conoscenza+=x
+        p.max_conoscenza=max(p.max_conoscenza,p.conoscenza)
         p.effects["espandi_conoscenza"]+=1
         s.check_lago(p); s.check_angelus(p)
         return x
+    def look_knowledge(s,p,x):
+        """Una volta per turno: paghi X vita (1<=X<=conoscenza) e guardi le
+        prime X carte del mazzo. La conoscenza non si spende. L'IA non la usa:
+        l'informazione non ha valore euristico nel simulatore (README)."""
+        if x<1 or x>p.conoscenza or p.life<=x: return None
+        if getattr(p,"conoscenza_look_turn",-1)==s.turn: return None
+        p.conoscenza_look_turn=s.turn; p.life-=x
+        p.conoscenza_vista=list(reversed(p.deck[-x:])) if p.deck else []
+        p.effects["conoscenza_guarda"]+=1
+        s.check_angelus(p)
+        return list(p.conoscenza_vista)
     def check_lago(s,p):
-        if p.conoscenza>=20:
+        if p.conoscenza>=FOSSA_SOGLIA:
             for ln in p.lanes:
                 if ln.terrain=="Lago di ghiacciavite":
                     ln.terrain="Fossa Aberrante"; p.effects["fossa_aberrante"]+=1
@@ -509,6 +648,7 @@ class Game:
         dei suoi terreni (pool istantaneo, non tracciato: README). Ritorna
         True se la carta e' counterata. Obliterare: creatura/struttura.
         Necronegoziare: magia, il caster guadagna vita pari al costo di cast."""
+        if not s.counter_gratis: return False  # ablazione audit: niente pool istantaneo
         opp=s.players[1-caster.idx]; kind=ctype(card)
         for name in ("Obliterare","Necronegoziare"):
             if name not in opp.hand: continue
@@ -524,7 +664,21 @@ class Game:
             if value<4 and not angelus_kill: continue
             opp.hand.remove(name); opp.grave.append(name); opp.played[name]+=1
             opp.effects["counter"]+=1
+            # Pila di risposta: il caster puo' rispondere al counter con
+            # Necronegoziare (annulla il counter, la carta originale si risolve).
+            # Il proprietario del counter annullato (opp) guadagna vita pari
+            # al costo di cast del counter.
+            if "Necronegoziare" in caster.hand and total_cost(card)>=3:
+                ccost_necro=s.card_cost(caster,"Necronegoziare")
+                pool2=s.counter_pool(caster); saved2=caster.mana
+                caster.mana=pool2; ok2=s.can_pay(caster,ccost_necro); caster.mana=saved2
+                if ok2:
+                    caster.hand.remove("Necronegoziare"); caster.grave.append("Necronegoziare")
+                    caster.played["Necronegoziare"]+=1; caster.effects["counter_su_counter"]+=1
+                    s.gain_life(opp,total_cost(name),"Necronegoziare")
+                    return False
             if name=="Necronegoziare":
+                # vita al proprietario della Magia annullata (il caster)
                 s.gain_life(caster,total_cost(card),name)
             return True
         return False
@@ -706,7 +860,7 @@ class Game:
                 for pl in s.players:
                     if pl.hand:
                         card=s.rng.choice(pl.hand); pl.hand.remove(card); pl.grave.append(card)
-                    cands=[c for c in pl.all_creatures() if not c.covered]
+                    cands=list(pl.all_creatures())  # anche coperte: scelta del proprietario
                     if cands: s.kill_creature(pl,min(cands,key=creature_value),
                                                "Nanoparticella involontaria")
         if s.winner is not None: return
@@ -894,6 +1048,7 @@ class Game:
         """Difensore scelto dal giocatore: minimizza perdita netta."""
         blockers=s.eligible_blockers(defender,None,attacker,lane)
         if not blockers: return None
+        if s.ia[defender.idx]=="debole": return blockers[0]  # controllo abilita' IA
         eff_atk,eff_hp=s.effective_stats(attacker,None)
         def loss(b):
             b_atk,b_hp=s.effective_stats(b,attacker)
@@ -975,15 +1130,23 @@ class Game:
             s.refresh_auras(p)
     def spend_gear(s,p,n): p.spend_gear(n)
     def creature_lanes(s,p,card):
+        # Marino (glossario): Terreno Marino (Lago/Fossa) ospita SOLO creature
+        # Marine; una creatura Marina ci sta anche se l'identita' di mana non
+        # coincide (Marino non-Mente sul Lago: legale).
+        marino=bool(cextra(card).get("marino"))
         if cextra(card).get("qualsiasi_terreno"):
             return [i for i,ln in enumerate(p.lanes) if ln.terrain
-                    and (ln.terrain!="Lago di ghiacciavite" or cextra(card).get("marino"))]
-        ids=identity(card)
-        return [i for i,ln in enumerate(p.lanes)
-                if ln.terrain and (ln.terrain!="Lago di ghiacciavite"
-                                   or cextra(card).get("marino"))
-                and (not ids or ids & set(CARDS[ln.terrain][4])
-                     or set(CARDS[ln.terrain][4]) & {"Generico","Qualunque"})]
+                    and (not cextra(ln.terrain).get("marino_solo") or marino)]
+        ids=identity(card); out=[]
+        for i,ln in enumerate(p.lanes):
+            if not ln.terrain: continue
+            if cextra(ln.terrain).get("marino_solo"):
+                if marino: out.append(i)
+                continue
+            if not ids or ids & set(CARDS[ln.terrain][4]) \
+               or set(CARDS[ln.terrain][4]) & {"Generico","Qualunque"}:
+                out.append(i)
+        return out
     def play_creatures(s,p,opp):
         while True:
             cands=[]
@@ -1016,10 +1179,13 @@ class Game:
                 else: continue
                 value=2*CARDS[card][2]+CARDS[card][3]+ENGINE_VALUE.get(card,0)
                 if card=="Florastasia Papvonka": value=2*p.vegetali+p.vegetali+6
-                score=value/(total_cost(card)+veg_cost) + 0.3*value
+                score=value/max(1,total_cost(card)+veg_cost) + 0.3*value
                 cands.append((score,card,lanes,cost,sacrifices))
             if not cands: break
-            _,card,lanes,cost,sacrifices=max(cands,key=lambda x:x[0])
+            if s.ia[p.idx]=="debole":  # controllo: gioca a caso tra le pagabili
+                _,card,lanes,cost,sacrifices=s.rng.choice(cands)
+            else:
+                _,card,lanes,cost,sacrifices=max(cands,key=lambda x:x[0])
             def lane_score(i):
                 ln=p.lanes[i]; sc=0
                 if not s.eligible_blockers(opp,p,Creature(card,i),i): sc+=2
@@ -1064,9 +1230,9 @@ class Game:
             for cr,st in zip(keep,empty):
                 # la creatura si sposta nella lane della struttura se identita' ok
                 ids=identity(cr.name); prod=set(CARDS[pl.lanes[st.lane].terrain][4])
-                if pl.lanes[st.lane].terrain=="Lago di ghiacciavite" and not cr.marino:
-                    continue
-                if ids and not (ids & prod) and not (prod & {"Generico","Qualunque"}) \
+                if cextra(pl.lanes[st.lane].terrain).get("marino_solo"):
+                    if not cr.marino: continue
+                elif ids and not (ids & prod) and not (prod & {"Generico","Qualunque"}) \
                    and cr.name!="Bonosmaitropekia" and not cr.stolen:
                     continue
                 pl.lanes[cr.lane].creatures.remove(cr); cr.lane=st.lane
@@ -1209,6 +1375,27 @@ class Game:
                 if t:
                     def effect(t=t):
                         s.kill_creature(opp,t,card); p.effects["inciampare"]+=1
+            elif card=="Rosario":
+                hurt=[c for c in p.all_creatures() if not c.covered]
+                if hurt:
+                    t=max(hurt,key=creature_value)
+                    def effect(t=t):
+                        t.maxhp+=2; t.hp+=2; p.effects["rosario"]+=1
+            elif card=="Carnificazione":
+                mine=sum(creature_value(c) for c in p.all_creatures() if not c.covered)
+                theirs=sum(creature_value(c) for c in opp.all_creatures() if not c.covered)
+                if theirs>mine+4:
+                    def effect():
+                        for pl in s.players:
+                            for c in pl.all_creatures():
+                                c.name="Poltiglia di carne"; c.base_atk_override=2
+                                c.maxhp=1+c.counters; c.hp=min(c.hp,c.maxhp)
+                                c.infected=False; c.prione=False; c.ossessione=False
+                                c.dolore=False; c.rianimare=False  # marino: dal nome (Poltiglia non Marino)
+                        p.effects["carnificazione"]+=1
+            elif card=="Ripristino del Paesaggio":
+                # Simulatore: nessuno snapshot di lane; IA non lo gioca (README).
+                effect=None
             elif card=="Mangiapietrame":
                 if p.life>6 and p.deck:
                     def effect():
@@ -1316,6 +1503,7 @@ class Game:
             for cr in ln.creatures:
                 if cr.covered or cr.suspended or cr.name=="Rottami": continue
                 for st in ln.structures:
+                    if sum(1 for c in p.all_creatures() if c.covered is st)>=2: continue
                     if st.name=="Casa fungo" and "Bestia" not in cr.subtype: continue
                     sc=0
                     if cr.name=="Agricoltore solitario": sc=10
@@ -1339,10 +1527,16 @@ class Game:
                 cr.studia=st.name; cr.studia_turns=0
             p.effects["coperture"]+=1
     def macchina_look(s,p,opp):
-        """Macchina per le macchine: scarta una carta per vedere la mano avversaria."""
-        if not any(st.name=="Macchina per le macchine" for st in p.all_structures()):
+        """Macchina per le macchine: una volta per turno per ciascuna Macchina,
+        scarta una carta per vedere la mano avversaria (frequenza dichiarata)."""
+        n_macchine=sum(1 for st in p.all_structures() if st.name=="Macchina per le macchine")
+        if not n_macchine: return None
+        if getattr(p,"macchina_turn",-1)==s.turn and getattr(p,"macchina_usi",0)>=n_macchine:
             return None
         if not p.hand: return None
+        if getattr(p,"macchina_turn",-1)!=s.turn:
+            p.macchina_turn=s.turn; p.macchina_usi=0
+        p.macchina_usi+=1
         s.discard_worst(p); p.effects["macchina_guarda_mano"]+=1
         return list(opp.hand)
     def activations(s,p,opp,secondary=False):
@@ -1578,6 +1772,42 @@ class Game:
                    and not s.eligible_blockers(opp,p,cr,j):
                     return j
         return i
+    def face_potential(s,att_pl,def_pl,exclude_att=(),exclude_def=()):
+        """Lookahead 1 turno: danno in faccia stimato il prossimo turno di
+        att_pl, lane per lane (un bloccante ne ferma uno, il piu' grosso)."""
+        total=0
+        for i in range(3):
+            if def_pl.lanes[i].terrain=="Giardini superiori":
+                atks=sorted((c.atk for c in att_pl.lanes[i].creatures
+                             if not c.covered and not c.suspended and c.atk>0
+                             and c.trascendenza and c.uid not in exclude_att),reverse=True)
+                nblock=sum(1 for c in def_pl.lanes[i].creatures
+                           if not c.covered and not c.suspended and c.trascendenza
+                           and c.uid not in exclude_def)
+            else:
+                atks=sorted((c.atk for c in att_pl.lanes[i].creatures
+                             if not c.covered and not c.suspended and c.atk>0
+                             and c.uid not in exclude_att),reverse=True)
+                nblock=sum(1 for c in def_pl.lanes[i].creatures
+                           if not c.covered and not c.suspended
+                           and c.uid not in exclude_def)
+            total+=sum(atks[nblock:])
+        return total
+    def lookahead_trade(s,p,opp,cr,b,a_dies,b_dies):
+        """Valore dello scambio guardando al turno avversario: morire apre
+        la lane al contrattacco; uccidere il bloccante apre la lane nostra.
+        Concedere lethal il prossimo turno e' quasi sempre sbagliato."""
+        before=s.face_potential(opp,p)
+        after=s.face_potential(opp,p,
+                exclude_att=(b.uid,) if b_dies else (),
+                exclude_def=(cr.uid,) if a_dies else ())
+        value=-1.2*max(0,after-before)
+        if after>=p.life and before<p.life: value-=10
+        elif p.life-after<=3 and after>before: value-=2
+        if b_dies and not a_dies:
+            rest=[c for c in opp.lanes[b.lane].creatures if c is not b and not c.covered]
+            if not rest: value+=0.5*cr.atk  # lane aperta il prossimo turno
+        return value
     def combat(s,p,opp):
         if any("Globo della piramide" in pl.reliquie for pl in s.players):
             p.effects["globo_niente_attacchi"]+=1; return
@@ -1613,10 +1843,19 @@ class Game:
                 net=(creature_value(b) if b_dies else 0.3*eff_atk) \
                    -(creature_value(cr) if a_dies else 0.3*b_atk)
                 exp_bonus=2 if cr.name in ("G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2") else 0
-                # non attaccare in scambi perdenti, salvo esperienza/struttura/lethal
-                if net+exp_bonus < -1: continue
-                if a_dies and not b_dies and exp_bonus==0: continue
+                if s.ia[p.idx]!="debole":
+                    # scambio + lookahead al contrattacco del prossimo turno
+                    look=s.lookahead_trade(p,opp,cr,b,a_dies,b_dies)
+                    if net+exp_bonus+look < -1:
+                        p.effects["attacchi_rifiutati_scambio"]+=1; continue
+                    if a_dies and not b_dies and exp_bonus==0 and look<=0:
+                        p.effects["attacchi_rifiutati_scambio"]+=1; continue
+            p.effects["attacchi_dichiarati"]+=1
             # Trappola avversaria (l'IA non ne conosce il tipo: attacca lo stesso)
+            if oln.trap=="Confinamento":
+                oln.trap=None; opp.grave.append("Confinamento")
+                cr.suspended=3; cr.covered=None; opp.effects["confinamento"]+=1
+                continue
             if oln.trap=="Semitrappola":
                 oln.trap=None; opp.grave.append("Semitrappola")
                 opp.rinvigorisci+=1; opp.effects["semitrappola_attivata"]+=1
@@ -1672,29 +1911,43 @@ class Game:
         s.gain_exp(p,cr)
 
 def play_game(seed,max_turns=200,first_draws=True,life=22,deck_size=30,hand_size=5,
-              deck_a="botanico",deck_b="botanico"):
-    g=Game(seed,first_draws,life,deck_size,hand_size,deck_a,deck_b); idx=0
+              deck_a="botanico",deck_b="botanico",**kw):
+    g=Game(seed,first_draws,life,deck_size,hand_size,deck_a,deck_b,**kw); idx=0
     while g.winner is None and g.turn<max_turns:
         g.play_turn(idx); idx=1-idx
     return g
 
 def _one_game(args):
-    seed,life,deck_size,hand_size,deck_a,deck_b=args
+    seed,life,deck_size,hand_size,deck_a,deck_b,kw=args
+    # con posti scambiati le asimmetrie seguono il mazzo, non il posto:
+    # kw contiene gia' i valori orientati per questa partita (vedi run).
     g=play_game(seed,life=life,deck_size=deck_size,hand_size=hand_size,
-                deck_a=deck_a,deck_b=deck_b)
+                deck_a=deck_a,deck_b=deck_b,**kw)
     return (g.winner,g.turn,g.lethal_source,
             dict(g.players[0].played),dict(g.players[1].played),
             dict(g.players[0].effects),dict(g.players[1].effects),
-            g.players[0].deck_name,g.players[1].deck_name)
+            g.players[0].deck_name,g.players[1].deck_name,
+            g.players[0].max_conoscenza,g.players[1].max_conoscenza,
+            g.players[0].life,g.players[1].life)
 
 def run(n=10000,seed0=1,first_draws=True,life=22,deck_size=30,hand_size=5,
-        deck_a="botanico",deck_b="botanico",swap_seats=False,workers=1):
+        deck_a="botanico",deck_b="botanico",swap_seats=False,workers=1,
+        paired_seeds=False,**kw):
     """swap_seats: meta' partite con mazzi scambiati di posto (primo/secondo),
-    per separare forza del mazzo e vantaggio del primo giocatore."""
+    per separare forza del mazzo e vantaggio del primo giocatore.
+    paired_seeds: la meta' scambiata riusa gli stessi semi (numeri casuali
+    comuni, varianza minore). Asimmetrie life_a/hand_a/ia_a seguono il mazzo
+    A anche quando cambia posto."""
     jobs=[]
     for i in range(n):
-        a,b=(deck_b,deck_a) if (swap_seats and i>=n//2) else (deck_a,deck_b)
-        jobs.append((seed0+i,life,deck_size,hand_size,a,b))
+        swapped=swap_seats and i>=n//2
+        a,b=(deck_b,deck_a) if swapped else (deck_a,deck_b)
+        seed=seed0+(i-n//2) if (paired_seeds and swapped) else seed0+i
+        k=dict(kw)
+        if swapped:
+            for x,y in (("life_a","life_b"),("hand_a","hand_b"),("ia_a","ia_b")):
+                if x in k or y in k: k[x],k[y]=k.get(y),k.get(x)
+        jobs.append((seed,life,deck_size,hand_size,a,b,k))
     if workers>1:
         from multiprocessing import Pool
         with Pool(workers) as pool: results=pool.map(_one_game,jobs,chunksize=50)
@@ -1702,19 +1955,37 @@ def run(n=10000,seed0=1,first_draws=True,life=22,deck_size=30,hand_size=5,
         results=[_one_game(j) for j in jobs]
     wins=Counter(); deck_wins=Counter(); turns=[]; lethal=Counter()
     played=Counter(); effects=Counter(); timeouts=0
-    for winner,turn,source,pl0,pl1,ef0,ef1,name0,name1 in results:
+    deck_first=Counter(); deck_second=Counter(); deck_games=Counter()
+    card_games=Counter(); card_wins=Counter(); max_con=[]
+    for winner,turn,source,pl0,pl1,ef0,ef1,name0,name1,mc0,mc1,lf0,lf1 in results:
         turns.append(turn); played.update(pl0); played.update(pl1)
-        effects.update(ef0); effects.update(ef1)
+        effects.update(ef0); effects.update(ef1); max_con += [mc0,mc1]
+        deck_games[name0]+=1; deck_games[name1]+=1
+        for pl,name,seat in ((pl0,name0,0),(pl1,name1,1)):
+            for card in pl:
+                card_games[(name,card)]+=1
+                if winner==seat: card_wins[(name,card)]+=1
         if winner is None: timeouts+=1
         else:
             wins[winner]+=1; lethal[source]+=1
-            deck_wins[name0 if winner==0 else name1]+=1
+            wname=name0 if winner==0 else name1
+            deck_wins[wname]+=1
+            (deck_first if winner==0 else deck_second)[wname]+=1
     p1=wins[0]/n; se=math.sqrt(p1*(1-p1)/n)
+    carte=[]
+    for (name,card),g_ in sorted(card_games.items()):
+        if g_>=30:
+            carte.append({"mazzo":name,"carta":card,"partite_giocata":g_,
+                          "vittorie_su_100":round(100*card_wins[(name,card)]/g_,1)})
+    carte.sort(key=lambda d:-d["vittorie_su_100"])
     out={
       "partite":n,"mazzo_primo_meta":deck_a,"mazzo_secondo_meta":deck_b,
-      "posti_scambiati":swap_seats,
+      "posti_scambiati":swap_seats,"semi_accoppiati":paired_seeds,
       "vittorie_primo":wins[0],"vittorie_secondo":wins[1],"timeout":timeouts,
       "vittorie_per_mazzo":dict(deck_wins),
+      "vittorie_mazzo_da_primo":dict(deck_first),
+      "vittorie_mazzo_da_secondo":dict(deck_second),
+      "partite_per_mazzo":dict(deck_games),
       "turni_media":round(statistics.mean(turns),1),"turni_mediana":int(statistics.median(turns)),
       "turni_massimo":max(turns),
       "primo_vince_su_100":round(p1*100,1),
@@ -1722,6 +1993,10 @@ def run(n=10000,seed0=1,first_draws=True,life=22,deck_size=30,hand_size=5,
       "colpo_finale":lethal.most_common(12),
       "giocate_totali":played.most_common(),
       "effetti":effects.most_common(),
+      "max_conoscenza_media":round(statistics.mean(max_con),2),
+      "max_conoscenza_p90":sorted(max_con)[int(0.9*len(max_con))],
+      "max_conoscenza_massimo":max(max_con),
+      "carta_vittorie_quando_giocata":carte,
     }
     if deck_a!=deck_b:
         pa=deck_wins[deck_a]/n; sea=math.sqrt(pa*(1-pa)/n)
@@ -1734,13 +2009,21 @@ if __name__=="__main__":
     ap.add_argument("--partite",type=int,default=10000)
     ap.add_argument("--seme",type=int,default=1)
     ap.add_argument("--out",default="")
-    ap.add_argument("--primo-pesca",action="store_true",default=True)
+    ap.add_argument("--primo-pesca",action=argparse.BooleanOptionalAction,default=True)
     ap.add_argument("--vita",type=int,default=22)
     ap.add_argument("--mazzo",type=int,default=30,help="dimensione mazzo")
     ap.add_argument("--mano",type=int,default=5)
     ap.add_argument("--mazzo-a",default="botanico",choices=list(DECKS))
     ap.add_argument("--mazzo-b",default="botanico",choices=list(DECKS))
     ap.add_argument("--scambia-posti",action="store_true")
+    ap.add_argument("--semi-accoppiati",action="store_true")
+    ap.add_argument("--vita-a",type=int,default=None); ap.add_argument("--vita-b",type=int,default=None)
+    ap.add_argument("--mano-a",type=int,default=None); ap.add_argument("--mano-b",type=int,default=None)
+    ap.add_argument("--ia-a",default="forte",choices=["forte","debole"])
+    ap.add_argument("--ia-b",default="forte",choices=["forte","debole"])
+    ap.add_argument("--terreno-garantito",action=argparse.BooleanOptionalAction,default=True)
+    ap.add_argument("--counter-gratis",action=argparse.BooleanOptionalAction,default=True)
+    ap.add_argument("--secondo-extra",action=argparse.BooleanOptionalAction,default=True)
     ap.add_argument("--workers",type=int,default=1)
     ap.add_argument("--griglia",action="store_true",
                     help="griglia piccola intorno a vita22/mazzo30/mano5, mirror Botanico")
@@ -1759,9 +2042,15 @@ if __name__=="__main__":
                     print(combos[-1],flush=True)
         result={"partite_per_combinazione":a.partite,"combinazioni":combos}
     else:
-        result=run(a.partite,a.seme,True,a.vita,a.mazzo,a.mano,
+        kw={"ia_a":a.ia_a,"ia_b":a.ia_b,"terreno_garantito":a.terreno_garantito,
+            "counter_gratis":a.counter_gratis,"secondo_extra":a.secondo_extra}
+        for k,v in (("life_a",a.vita_a),("life_b",a.vita_b),
+                    ("hand_a",a.mano_a),("hand_b",a.mano_b)):
+            if v is not None: kw[k]=v
+        result=run(a.partite,a.seme,a.primo_pesca,a.vita,a.mazzo,a.mano,
                    deck_a=a.mazzo_a,deck_b=a.mazzo_b,
-                   swap_seats=a.scambia_posti,workers=a.workers)
+                   swap_seats=a.scambia_posti,paired_seeds=a.semi_accoppiati,
+                   workers=a.workers,**kw)
     print(json.dumps(result,indent=2,ensure_ascii=False))
     if a.out:
         open(a.out,"w").write(json.dumps(result,indent=2,ensure_ascii=False))

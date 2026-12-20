@@ -1,0 +1,11182 @@
+[
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-9",
+    "vittorie": 387,
+    "partite": 400,
+    "su_100": 96.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 98,
+        "partite": 100,
+        "su_100": 98.0,
+        "mediana": 11
+      },
+      "mente": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 11
+      },
+      "luce": {
+        "vittorie": 97,
+        "partite": 100,
+        "su_100": 97.0,
+        "mediana": 10
+      },
+      "meccanico": {
+        "vittorie": 98,
+        "partite": 100,
+        "su_100": 98.0,
+        "mediana": 11
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Drago marino",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Sala studi",
+      "Drago marino"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-8",
+    "vittorie": 380,
+    "partite": 400,
+    "su_100": 95.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 11
+      },
+      "mente": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 11
+      },
+      "luce": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 97,
+        "partite": 100,
+        "su_100": 97.0,
+        "mediana": 11
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ]
+    ],
+    "swap": [
+      "Sala studi",
+      "Necronegoziare"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-3",
+    "vittorie": 379,
+    "partite": 400,
+    "su_100": 94.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 11
+      },
+      "mente": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 11
+      },
+      "luce": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 11
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Sala studi",
+      "Sentinella metaforica"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-1",
+    "vittorie": 373,
+    "partite": 400,
+    "su_100": 93.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 99,
+        "partite": 100,
+        "su_100": 99.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Studioso generico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ]
+    ],
+    "swap": [
+      "Pietra di legno",
+      "Studioso generico"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-46",
+    "vittorie": 373,
+    "partite": 400,
+    "su_100": 93.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 97,
+        "partite": 100,
+        "su_100": 97.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Inciampare",
+        3
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Inciampare"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-30",
+    "vittorie": 371,
+    "partite": 400,
+    "su_100": 92.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 97,
+        "partite": 100,
+        "su_100": 97.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Inciampare",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Inciampare"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-26",
+    "vittorie": 370,
+    "partite": 400,
+    "su_100": 92.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 98,
+        "partite": 100,
+        "su_100": 98.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Carnificazione",
+        1
+      ]
+    ],
+    "swap": [
+      "Pietra di legno",
+      "Carnificazione"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-32",
+    "vittorie": 370,
+    "partite": 400,
+    "su_100": 92.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 98,
+        "partite": 100,
+        "su_100": 98.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ]
+    ],
+    "swap": [
+      "Pietra di legno",
+      "Sentinella metaforica"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-6",
+    "vittorie": 369,
+    "partite": 400,
+    "su_100": 92.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 13
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 13
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Sala studi",
+      "Torturatore di Valdiria"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-6",
+    "vittorie": 368,
+    "partite": 400,
+    "su_100": 92.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 98,
+        "partite": 100,
+        "su_100": 98.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Congegno per malati",
+        1
+      ]
+    ],
+    "swap": [
+      "Pietra di legno",
+      "Congegno per malati"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-11",
+    "vittorie": 368,
+    "partite": 400,
+    "su_100": 92.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 11
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Ricerca del povero",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Ricerca del povero"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-13",
+    "vittorie": 368,
+    "partite": 400,
+    "su_100": 92.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 98,
+        "partite": 100,
+        "su_100": 98.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Malattia del prione",
+        1
+      ]
+    ],
+    "swap": [
+      "Pietra di legno",
+      "Malattia del prione"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-37",
+    "vittorie": 367,
+    "partite": 400,
+    "su_100": 91.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Inciampare",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Drago marino",
+      "Inciampare"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-43",
+    "vittorie": 367,
+    "partite": 400,
+    "su_100": 91.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 97,
+        "partite": 100,
+        "su_100": 97.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Rimorso",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Rimorso"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-0",
+    "vittorie": 366,
+    "partite": 400,
+    "su_100": 91.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 11
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Torturatore di Valdiria",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Torturatore di Valdiria"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-2",
+    "vittorie": 364,
+    "partite": 400,
+    "su_100": 91.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Bomba mentale",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ]
+    ],
+    "swap": [
+      "Bomba mentale",
+      "Obliterare"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-14",
+    "vittorie": 364,
+    "partite": 400,
+    "su_100": 91.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Studioso generico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Studioso generico"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-20",
+    "vittorie": 364,
+    "partite": 400,
+    "su_100": 91.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 97,
+        "partite": 100,
+        "su_100": 97.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Ricerca del povero",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Ricerca del povero"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-35",
+    "vittorie": 364,
+    "partite": 400,
+    "su_100": 91.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Golem schizofrenico",
+        3
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Confinamento",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Confinamento"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-45",
+    "vittorie": 364,
+    "partite": 400,
+    "su_100": 91.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 96,
+        "partite": 100,
+        "su_100": 96.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Bomba mentale",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Rimorso",
+        1
+      ]
+    ],
+    "swap": [
+      "Bomba mentale",
+      "Rimorso"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-16",
+    "vittorie": 363,
+    "partite": 400,
+    "su_100": 90.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Obliterare"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-33",
+    "vittorie": 363,
+    "partite": 400,
+    "su_100": 90.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Golem schizofrenico",
+        3
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Globo della piramide",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Globo della piramide"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-21",
+    "vittorie": 360,
+    "partite": 400,
+    "su_100": 90.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Inciampare",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Decafantasia del prodotto mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Inciampare",
+      "Decafantasia del prodotto mentale"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-47",
+    "vittorie": 360,
+    "partite": 400,
+    "su_100": 90.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Necronegoziare"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-43",
+    "vittorie": 360,
+    "partite": 400,
+    "su_100": 90.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 13
+      },
+      "mente": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Rimorso",
+        1
+      ]
+    ],
+    "swap": [
+      "Sala studi",
+      "Rimorso"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-12",
+    "vittorie": 359,
+    "partite": 400,
+    "su_100": 89.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Bomba mentale",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Decafantasia del prodotto mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Bomba mentale",
+      "Decafantasia del prodotto mentale"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-34",
+    "vittorie": 359,
+    "partite": 400,
+    "su_100": 89.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Golem schizofrenico",
+        3
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Pietra di Pulsar",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Pietra di Pulsar"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-40",
+    "vittorie": 359,
+    "partite": 400,
+    "su_100": 89.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Ripristino del Paesaggio",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Ripristino del Paesaggio"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-10",
+    "vittorie": 358,
+    "partite": 400,
+    "su_100": 89.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Golem schizofrenico",
+        3
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Carnificazione",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Carnificazione"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-23",
+    "vittorie": 358,
+    "partite": 400,
+    "su_100": 89.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Bomba mentale",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Trasmigratore",
+        1
+      ]
+    ],
+    "swap": [
+      "Bomba mentale",
+      "Trasmigratore"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-24",
+    "vittorie": 358,
+    "partite": 400,
+    "su_100": 89.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Pietra di Pulsar",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Pietra di Pulsar"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-38",
+    "vittorie": 358,
+    "partite": 400,
+    "su_100": 89.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 11
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Inciampare",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Microrivelazione",
+        1
+      ]
+    ],
+    "swap": [
+      "Inciampare",
+      "Microrivelazione"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-3",
+    "vittorie": 358,
+    "partite": 400,
+    "su_100": 89.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 13
+      },
+      "mente": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Trasmigratore",
+        1
+      ]
+    ],
+    "swap": [
+      "Sala studi",
+      "Trasmigratore"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-12",
+    "vittorie": 358,
+    "partite": 400,
+    "su_100": 89.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 13
+      },
+      "mente": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Malattia del prione",
+        1
+      ]
+    ],
+    "swap": [
+      "Sala studi",
+      "Malattia del prione"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-4",
+    "vittorie": 357,
+    "partite": 400,
+    "su_100": 89.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Carnificazione",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Carnificazione"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-7",
+    "vittorie": 357,
+    "partite": 400,
+    "su_100": 89.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Ripristino del Paesaggio",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Ripristino del Paesaggio"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-17",
+    "vittorie": 357,
+    "partite": 400,
+    "su_100": 89.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Congegno per malati",
+        1
+      ]
+    ],
+    "swap": [
+      "Drago marino",
+      "Congegno per malati"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-19",
+    "vittorie": 357,
+    "partite": 400,
+    "su_100": 89.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Pietra di legno",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Pietra di legno"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-31",
+    "vittorie": 357,
+    "partite": 400,
+    "su_100": 89.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Trasmigratore",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Trasmigratore"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-11",
+    "vittorie": 357,
+    "partite": 400,
+    "su_100": 89.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Lillà oscuro",
+      "Studioso generico"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-22",
+    "vittorie": 356,
+    "partite": 400,
+    "su_100": 89.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 11
+      },
+      "mente": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 11
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Inciampare",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Inciampare",
+      "Sentinella metaforica"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-18",
+    "vittorie": 355,
+    "partite": 400,
+    "su_100": 88.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Pietra di legno",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Pietra di legno"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-5",
+    "vittorie": 354,
+    "partite": 400,
+    "su_100": 88.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Nanoparticella involontaria",
+        1
+      ]
+    ],
+    "swap": [
+      "Pietra di legno",
+      "Nanoparticella involontaria"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-36",
+    "vittorie": 354,
+    "partite": 400,
+    "su_100": 88.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Caverna",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Caverna"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-41",
+    "vittorie": 354,
+    "partite": 400,
+    "su_100": 88.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        3
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ],
+    "swap": [
+      "Drago marino",
+      "Sentinella metaforica"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-44",
+    "vittorie": 354,
+    "partite": 400,
+    "su_100": 88.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Congegno per malati",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Congegno per malati"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-7",
+    "vittorie": 354,
+    "partite": 400,
+    "su_100": 88.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 94,
+        "partite": 100,
+        "su_100": 94.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Mangiapietrame",
+        1
+      ]
+    ],
+    "swap": [
+      "Lillà oscuro",
+      "Mangiapietrame"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-22",
+    "vittorie": 354,
+    "partite": 400,
+    "su_100": 88.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 95,
+        "partite": 100,
+        "su_100": 95.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Golem schizofrenico",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Golem schizofrenico"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-42",
+    "vittorie": 353,
+    "partite": 400,
+    "su_100": 88.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Pietra di Pulsar",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Pietra di Pulsar"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-13",
+    "vittorie": 353,
+    "partite": 400,
+    "su_100": 88.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Obliterare",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Maiale",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Maiale",
+      "Obliterare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-26",
+    "vittorie": 353,
+    "partite": 400,
+    "su_100": 88.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Maiale",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Maiale",
+      "Torturatore di Valdiria"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-45",
+    "vittorie": 353,
+    "partite": 400,
+    "su_100": 88.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 15
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Inciampare",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Inciampare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-27",
+    "vittorie": 352,
+    "partite": 400,
+    "su_100": 88.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Simulatore di finzioni",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Simulatore di finzioni"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-28",
+    "vittorie": 352,
+    "partite": 400,
+    "su_100": 88.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Trasmigratore",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Trasmigratore"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-34",
+    "vittorie": 352,
+    "partite": 400,
+    "su_100": 88.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Inciampare",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Obliterare",
+      "Inciampare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-46",
+    "vittorie": 352,
+    "partite": 400,
+    "su_100": 88.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 16
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Inciampare",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Inciampare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-23",
+    "vittorie": 350,
+    "partite": 400,
+    "su_100": 87.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Maiale",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Trasmigratore",
+        1
+      ]
+    ],
+    "swap": [
+      "Maiale",
+      "Trasmigratore"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-29",
+    "vittorie": 350,
+    "partite": 400,
+    "su_100": 87.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Mangiapietrame",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Mangiapietrame"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-15",
+    "vittorie": 349,
+    "partite": 400,
+    "su_100": 87.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Maiale",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Simulatore di finzioni",
+        1
+      ]
+    ],
+    "swap": [
+      "Maiale",
+      "Simulatore di finzioni"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-4",
+    "vittorie": 348,
+    "partite": 400,
+    "su_100": 87.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Decafantasia del prodotto mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Decafantasia del prodotto mentale"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-10",
+    "vittorie": 347,
+    "partite": 400,
+    "su_100": 86.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Ripristino del Paesaggio",
+        1
+      ]
+    ],
+    "swap": [
+      "Lillà oscuro",
+      "Ripristino del Paesaggio"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-27",
+    "vittorie": 347,
+    "partite": 400,
+    "su_100": 86.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Periodo",
+        3
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Grande uomo verdura",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Grande uomo verdura",
+      "Periodo"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-16",
+    "vittorie": 346,
+    "partite": 400,
+    "su_100": 86.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Maiale",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Granaio",
+        1
+      ]
+    ],
+    "swap": [
+      "Maiale",
+      "Granaio"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-31",
+    "vittorie": 345,
+    "partite": 400,
+    "su_100": 86.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        2
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Ricerca del povero",
+        1
+      ]
+    ],
+    "swap": [
+      "Negania dei Fiori",
+      "Ricerca del povero"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-32",
+    "vittorie": 345,
+    "partite": 400,
+    "su_100": 86.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 84,
+        "partite": 100,
+        "su_100": 84.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ]
+    ],
+    "swap": [
+      "Bomba mentale",
+      "Sentinella metaforica"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-44",
+    "vittorie": 345,
+    "partite": 400,
+    "su_100": 86.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 77,
+        "partite": 100,
+        "su_100": 77.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Periodo",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Periodo"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-15",
+    "vittorie": 344,
+    "partite": 400,
+    "su_100": 86.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 93,
+        "partite": 100,
+        "su_100": 93.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 76,
+        "partite": 100,
+        "su_100": 76.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Bomba mentale",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Biblioliblioteca",
+        1
+      ]
+    ],
+    "swap": [
+      "Bomba mentale",
+      "Biblioliblioteca"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-20",
+    "vittorie": 344,
+    "partite": 400,
+    "su_100": 86.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 78,
+        "partite": 100,
+        "su_100": 78.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Periodo",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Obliterare",
+      "Periodo"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-14",
+    "vittorie": 343,
+    "partite": 400,
+    "su_100": 85.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 75,
+        "partite": 100,
+        "su_100": 75.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Organigramma della disperazione",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Organigramma della disperazione"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-17",
+    "vittorie": 343,
+    "partite": 400,
+    "su_100": 85.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 76,
+        "partite": 100,
+        "su_100": 76.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Drago marino",
+      "Torturatore di Valdiria"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-1",
+    "vittorie": 342,
+    "partite": 400,
+    "su_100": 85.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 78,
+        "partite": 100,
+        "su_100": 78.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Obliterare",
+      "Torturatore di Valdiria"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-19",
+    "vittorie": 342,
+    "partite": 400,
+    "su_100": 85.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 75,
+        "partite": 100,
+        "su_100": 75.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Confinamento",
+        1
+      ]
+    ],
+    "swap": [
+      "Drago marino",
+      "Confinamento"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-33",
+    "vittorie": 342,
+    "partite": 400,
+    "su_100": 85.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Studioso generico",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Mangiapietrame",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Mangiapietrame"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-25",
+    "vittorie": 341,
+    "partite": 400,
+    "su_100": 85.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 92,
+        "partite": 100,
+        "su_100": 92.0,
+        "mediana": 13
+      },
+      "mente": {
+        "vittorie": 75,
+        "partite": 100,
+        "su_100": 75.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 13
+      }
+    },
+    "lista": [
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Golem schizofrenico",
+        3
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Biblioliblioteca",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Biblioliblioteca"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-0",
+    "vittorie": 341,
+    "partite": 400,
+    "su_100": 85.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 77,
+        "partite": 100,
+        "su_100": 77.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Obliterare",
+      "Sentinella metaforica"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-25",
+    "vittorie": 341,
+    "partite": 400,
+    "su_100": 85.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 16
+      },
+      "luce": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Ricerca del povero",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Ricerca del povero"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-40",
+    "vittorie": 341,
+    "partite": 400,
+    "su_100": 85.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 78,
+        "partite": 100,
+        "su_100": 78.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Ripristino del Paesaggio",
+        1
+      ]
+    ],
+    "swap": [
+      "Sentinella metaforica",
+      "Ripristino del Paesaggio"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-42",
+    "vittorie": 340,
+    "partite": 400,
+    "su_100": 85.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Trasmigratore",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Trasmigratore"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-2",
+    "vittorie": 339,
+    "partite": 400,
+    "su_100": 84.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 79,
+        "partite": 100,
+        "su_100": 79.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ]
+    ],
+    "swap": [
+      "Periodo",
+      "Necronegoziare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-5",
+    "vittorie": 339,
+    "partite": 400,
+    "su_100": 84.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 77,
+        "partite": 100,
+        "su_100": 77.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Inciampare",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Microrivelazione",
+        1
+      ]
+    ],
+    "swap": [
+      "Inciampare",
+      "Microrivelazione"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-35",
+    "vittorie": 339,
+    "partite": 400,
+    "su_100": 84.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 75,
+        "partite": 100,
+        "su_100": 75.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        2
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ]
+    ],
+    "swap": [
+      "Negania dei Fiori",
+      "Necronegoziare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-24",
+    "vittorie": 338,
+    "partite": 400,
+    "su_100": 84.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 75,
+        "partite": 100,
+        "su_100": 75.0,
+        "mediana": 16
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Globo della piramide",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Globo della piramide"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-36",
+    "vittorie": 338,
+    "partite": 400,
+    "su_100": 84.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 78,
+        "partite": 100,
+        "su_100": 78.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Studioso generico",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Simulatore di finzioni",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Simulatore di finzioni"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-28",
+    "vittorie": 337,
+    "partite": 400,
+    "su_100": 84.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 77,
+        "partite": 100,
+        "su_100": 77.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Studioso generico",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Caverna",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Caverna"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-41",
+    "vittorie": 337,
+    "partite": 400,
+    "su_100": 84.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 75,
+        "partite": 100,
+        "su_100": 75.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Grande uomo verdura",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ]
+    ],
+    "swap": [
+      "Grande uomo verdura",
+      "Necronegoziare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-37",
+    "vittorie": 336,
+    "partite": 400,
+    "su_100": 84.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 77,
+        "partite": 100,
+        "su_100": 77.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 86,
+        "partite": 100,
+        "su_100": 86.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ]
+    ],
+    "swap": [
+      "Bomba mentale",
+      "Necronegoziare"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-29",
+    "vittorie": 335,
+    "partite": 400,
+    "su_100": 83.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 74,
+        "partite": 100,
+        "su_100": 74.0,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Macchina per le macchine",
+        1
+      ]
+    ],
+    "swap": [
+      "Studioso generico",
+      "Macchina per le macchine"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-8",
+    "vittorie": 335,
+    "partite": 400,
+    "su_100": 83.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 91,
+        "partite": 100,
+        "su_100": 91.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 73,
+        "partite": 100,
+        "su_100": 73.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Bomba mentale",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ]
+    ],
+    "swap": [
+      "Drago marino",
+      "Bomba mentale"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-9",
+    "vittorie": 335,
+    "partite": 400,
+    "su_100": 83.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 73,
+        "partite": 100,
+        "su_100": 73.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Ripristino del Paesaggio",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Ripristino del Paesaggio"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-30",
+    "vittorie": 333,
+    "partite": 400,
+    "su_100": 83.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 73,
+        "partite": 100,
+        "su_100": 73.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Caverna",
+        1
+      ]
+    ],
+    "swap": [
+      "Obliterare",
+      "Caverna"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-47",
+    "vittorie": 333,
+    "partite": 400,
+    "su_100": 83.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 76,
+        "partite": 100,
+        "su_100": 76.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Golem schizofrenico",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Sentinella metaforica"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-21",
+    "vittorie": 332,
+    "partite": 400,
+    "su_100": 83.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 87,
+        "partite": 100,
+        "su_100": 87.0,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 75,
+        "partite": 100,
+        "su_100": 75.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 89,
+        "partite": 100,
+        "su_100": 89.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Golem schizofrenico",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Mangiapietrame",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Mangiapietrame"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-38",
+    "vittorie": 332,
+    "partite": 400,
+    "su_100": 83.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 90,
+        "partite": 100,
+        "su_100": 90.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 72,
+        "partite": 100,
+        "su_100": 72.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 82,
+        "partite": 100,
+        "su_100": 82.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Malattia del prione",
+        1
+      ]
+    ],
+    "swap": [
+      "Drago marino",
+      "Malattia del prione"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-mente-golem-bomba-39",
+    "vittorie": 327,
+    "partite": 400,
+    "su_100": 81.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 85,
+        "partite": 100,
+        "su_100": 85.0,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 78,
+        "partite": 100,
+        "su_100": 78.0,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 81,
+        "partite": 100,
+        "su_100": 81.0,
+        "mediana": 12
+      },
+      "meccanico": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Nanoparticella involontaria",
+        1
+      ]
+    ],
+    "swap": [
+      "Torturatore di Valdiria",
+      "Nanoparticella involontaria"
+    ],
+    "base": "opt-mente-golem-bomba"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-18",
+    "vittorie": 326,
+    "partite": 400,
+    "su_100": 81.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 72,
+        "partite": 100,
+        "su_100": 72.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 88,
+        "partite": 100,
+        "su_100": 88.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 83,
+        "partite": 100,
+        "su_100": 83.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Golem schizofrenico",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Caverna",
+        1
+      ]
+    ],
+    "swap": [
+      "Golem schizofrenico",
+      "Caverna"
+    ],
+    "base": "opt-splash-viadotto"
+  },
+  {
+    "mazzo": "climb-opt-splash-viadotto-39",
+    "vittorie": 320,
+    "partite": 400,
+    "su_100": 80.0,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 16
+      },
+      "luce": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 80,
+        "partite": 100,
+        "su_100": 80.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        2
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Nanoparticella involontaria",
+        1
+      ]
+    ],
+    "swap": [
+      "Negania dei Fiori",
+      "Nanoparticella involontaria"
+    ],
+    "base": "opt-splash-viadotto"
+  }
+]

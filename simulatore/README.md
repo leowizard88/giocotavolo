@@ -277,3 +277,116 @@ interi). Mano 6 resta candidata solo se si vogliono partite più corte.
   miracoli: riuso solo Magie oggetto.
 - Valori scelti dal testing precedente: vita 22, mazzo 30, mano 5 —
   rimisurati con IA forte e pool completo: confermati (vedi sopra).
+
+## Compito C — limiti, ambiguità, testi carta (2026-12-20)
+
+**Questa sezione sostituisce le descrizioni qui sopra dove divergono.** Pool ora **101 carte**
+(aggiunte Confinamento, Rosario, Ripristino del Paesaggio, Carnificazione, Poltiglia di carne,
+Cubo di pseudohumus). Testi da fonte unica `../carte-testi.json` (`CARD_TEXTS`/`GLOSSARIO`
+caricati a runtime, test di coerenza tipo/costo per ogni carta).
+
+- **Conoscenza**: Espandi = 1+espansioni precedenti, **senza costo in vita** (prima: triangolare in vita, uccideva l'accumulo). Guardare le carte: azione separata `look_knowledge` (1/turno, paghi X vita, conoscenza non spesa); l'IA non la usa (informazione senza valore euristico). IA Cava accumula con Lago in campo e conoscenza <20.
+- **Fossa Aberrante**: prima 3–17 volte su 2000 partite; ora **141 vs Botanico, 127 vs Luce proxy, 101 vs Meccanico** su 2000 (posti scambiati, file `risultati-mente-*-2000-compitoC.json`). Accumulo sensato senza abbassare la soglia 20.
+- **Bilanciamento (proposta DA APPROVARE, non in vigore)**: Mente ora vince 63,7% / 60,2% / 59,9% (prima ~50–54%). Misurato: Espandi a 1 vita/espansione → 62,4%/55,6% (1000 partite), Fossa ~dimezzata; vecchio costo triangolare → 58,2%/53,5%, Fossa 1–8/1000. Decisione a Leonardo.
+- **Angelus Novus** 0/1: <10 prima del danno letale resti a 1; esattamente 10/11 regole normali; >11 perdi; cure Luce invertite. **Marino**: Lago/Fossa solo Marine, Marino non-Mente legale sul Lago, nessun bonus. **Capienza** 2/Struttura imposta. **Macchina** 1/turno per Macchina. **Nanoparticella**: dado inizio turno controllore, sacrificio qualsiasi creatura (IA: la più debole).
+- **Pila di risposta**: Necronegoziare può annullare il counter avversario (vita al proprietario del counter annullato); vita di Necronegoziare al proprietario della Magia annullata; Obliterare prima degli effetti di entrata; Cubo solo abilità attivate. Limite dichiarato: il mana del difensore in risposta resta il pool istantaneo da produzione terreni, non tracciato.
+- **Pool Luce/Meccanico PROXY**: mancano creature/strutture/magie proprie per mazzi puri da 30; splash dichiarati, nessuna carta inventata in silenzio.
+- **Limiti residui**: Ripristino del Paesaggio nel pool ma IA non lo gioca (nessuno snapshot di lane nel simulatore); equivalenza azione-per-azione Godot/simulatore non provata in partita vera; bilanciamento con umani non verificabile qui. Test: 55 verdi (`python3 -m unittest test_simulatore`).
+
+## Compito B — Audit test falsati? Combinazioni, mazzi/carte forti, bilanciamento (2026-12-20)
+
+Strumenti nuovi: `audit.py` (controlli + griglia), `ottimizza.py` (ricerca
+combinazioni: mazzi teoria, hill-climbing, validazione semi freschi),
+`ablazioni.py` (una modifica alla volta). Semi freschi mai usati nel tuning
+precedente (base 100000 controlli/griglia, 300000 screen, 400000 validazione,
+700000 post-bilanciamento). Posti scambiati + semi accoppiati dove serve.
+
+### Verdetto audit: il simulatore non pareggia; i mazzi di riferimento erano tutti deboli allo stesso modo
+
+Controlli obbligatori (2000 partite/cella, posti scambiati):
+
+| Controllo | Risultato |
+|---|---|
+| controllo-forte vs controllo-debole (curve/effetti pessimi) | **1820–180 (91,0%)** |
+| controllo-debole vs Botanico | 389–1611 (19,5%) |
+| controllo-forte vs Botanico | 1469–531 (73,5%) |
+| vita 22 vs 10 (mirror identico) | 1347–653 (67,4%) |
+| vita 22 vs 16 | 1142–858 (57,1%) |
+| mano 5 vs 3 | 1176–824 (58,8%) |
+| mano 6 vs 5 | 1102–898 (55,1%: una carta ≈ +5 punti) |
+| IA forte vs IA debole (stessa lista) | 1053–947 (52,6%: differenziale abilità compresso, vedi limiti) |
+| mirror Botanico 10000 semi freschi | primo 49,2% [48,2–50,2], mediana 19 |
+
+Cause dell'equilibrio apparente, con prove:
+1. **Mirror e posti scambiati danno ~50% per costruzione**; non sono prove di bilanciamento.
+2. **Mazzi base tarati a mano fino al pareggio** (Botanico snellito, Mente a singole) e mai ottimizzati: appena si mettono copie efficienti, i numeri esplodono (sotto).
+3. **Proxy omogenei**: copie condivise su 30 — Botanico-Luce 22, Botanico-Meccanico 12, Luce-Meccanico 12, Botanico-Mente 0. Luce/Meccanico misurano in gran parte lo stesso corpo Botanico.
+4. **Compensazioni quasi esatte**: senza +1 al secondo il primo sale a 52,7%; primo che non pesca 47,9%; nessuna compensazione 52,7%; senza terreno garantito in mano primo 46,0% (il secondo con carta extra trova più spesso il terreno). Terreno iniziale scelto + garantito rimuovono molta varianza da screw.
+5. **Counter con pool istantaneo gratis**: ablazione senza pool, Mente vs Botanico 52,2% → 49,6% (2000/cella). Vale ~+3 punti a Mente, non è neutro.
+6. **IA identica ai due lati, informazione perfetta sugli scambi** (difensore ottimale noto all'attaccante), blocco obbligatorio: gli scambi perdenti rifiutati sono solo ~2% degli attacchi dichiarati, ma il differenziale forte/debole è piccolo (52,6%) — o il gioco è molto guidato da pesca/curva, o l'euristica forte non sfrutta abbastanza. Lookahead aggiunto: valore scambio + contrattacco del turno dopo (`face_potential`/`lookahead_trade`, concedere lethal penalizzato), test dedicato.
+7. **Cambio modello a metà audit (Compito C)**: Espandi conoscenza senza costo in vita. Fossa Aberrante da 2–36/2000 a 61–380/2000 a seconda del mazzo; conoscenza può esplodere (Città+Sala/Biblioteca+pesche: espansioni quadratiche, max osservato 188). Divergenza col Godot (Espandi +1 fisso) da decidere.
+
+### Griglia ampia pre-bilanciamento (2000/cella, `griglia-prima-bilanciamento.json`)
+
+Mazzi base tra loro: 47–53% (l'equilibrio sospetto). Varianti: **aggro domina ovunque** —
+Botanico-aggro 65–69% contro i base, Luce-aggro 66–71%, Meccanico-aggro 67–71%,
+**Mente-aggro 87–93%** (1856–144 vs Botanico, mediana 12 turni). Controllo debole:
+Mente-controllo 32–39%, Botanico-controllo 43–47%, Meccanico-controllo ~49%,
+Luce-controllo 58–63% (Rovine che pesca + creature efficienti).
+Valori mirror: vita 18→26 primo 48,9→47,3% mediana 18→21; mazzo 26/28/30/32/36
+primo ~48–50% mediana ~19; mano 4/5/6/7 primo 48,8/47,9/49,1/49,8% mediana
+20/19/18/18. **22/30/5 confermati** (nessun valore sposta il primo oltre il rumore;
+mano 6 accorcia di 1 turno).
+
+### Combinazioni più potenti (ricerca attiva, `ottimizza.py`)
+
+Screen 400/matchup contro il campo base, climb a swap singoli, validazione
+2000/matchup semi freschi. Pre-bilanciamento, validazione:
+climb Mente Golem/Bomba senza Sala studi **95,4%**, opt-mente-golem-bomba 92,9%,
+splash Viadotto (Mente+Negania/Grande) 87,7%, Mente counter 87,2%,
+splash Botanico-Mente 74,4%; migliori non-Mente: controllo-forte/Botanico-aggro
+~70%, Meccanico-rush 69,4%. Perché: terreni Mente producevano 2–4 mana
+(Città iniziale 2 contro Campo 1: ablazione Città 2→1 da sola −7 punti a
+Mente-aggro; budget terreni completo −14), creature efficienti in 3–4 copie
+(Golem, Torturatore, Drago), Bomba/Inciampare in copia, strutture quasi sempre
+peso morto (togliere Sala studi è lo swap migliore in climb). La lezione
+generale: **curva di creature efficienti in copia >> motore/strutture/controllo**
+con vita 22, blocco obbligatorio e danno permanente.
+
+Carte più forti (win% quando giocata, delta sul mazzo; selezione dichiarata:
+Lillà/Bonosma si giocano da avanti): Florucertola, Grande uomo verdura,
+Semitrappola, Lillà oscuro; in Mente-aggro Drago/Torturatore/Inciampare/Bomba/
+Golem tutti >91% quando giocati (mazzo al 90%: conta il delta, piccolo).
+Rotte/dominanti: produzione terreni Mente (sopra), Città+Studia+pesca
+(conoscenza quadratica), Viadotto 2 generico+4 slot+qualsiasi identità
+(budget terreni base/ricco/maledetto = mana+slot 4; Viadotto era 6, Lago 5,
+Fossa 7 ma con cancello conoscenza 20), splash via Viadotto/Sentiero.
+Troppo deboli/mai giocate: Mercato (0 mana, delta −17/−36), Sacca di Poter
+(5 giocate/2000 in un matchup), Bonosmaitropekia (costo 6+3 vegetali, giocata
+~3% delle partite ma decisiva quando entra), Raffinamento BioTech, Angelus
+Novus (6 Luce irraggiungibile nei mazzi Mente), Organigramma (6 generici),
+strutture in generale fuori da Sede/Falciatore/Fonderia, Necronegoziare in
+singola (delta −15: si tiene in mano e non si gioca), Aggrovigliare.
+
+### Proposte di bilanciamento APPLICATE per test (da approvare Leonardo)
+
+Solo Mente, dove i dati mostrano squilibrio; applicate in simulatore e gioco
+Godot (`scripts/main.gd`), mai silenziose:
+Viadotto slot 4→2; Sentiero slot 3→2; Città 2→1 Mente; Cava 2→1;
+Neroinina 3→2; Lago 4→3 Mente (Fossa resta 5/2 slot, soglia 20: ora
+raggiungibile 61–380/2000, giustificata dal cancello);
+Golem 3/5→3/4; Drago marino 4/2→3/2; Torturatore 5/3→4/3.
+Effetto collaterale: Bomba mentale su Golem 3/4 non è più giocata dall'IA
+(soglia vita>attacco+1).
+Post-bilanciamento (semi 700000, 2000/cella): Mente-aggro vs Botanico-aggro
+**53,0%**, vs controllo-forte **47,5%**, Mente base vs Botanico 47,9%
+(Fossa 238/2000), Botanico-aggro vs Botanico 72,1% (le liste base restano
+deboli: è deckbuilding, non carte). Mazzi ottimizzati Mente contro campo base
+77–84% in validazione: il campo base non è il metro; contro liste ottimizzate
+Mente è rientrata. Griglia completa post: `griglia-dopo-bilanciamento.json`.
+
+Limiti onesti: IA euristica identica ai due lati (niente bluff, niente mani
+nascoste oltre le trappole), proxy Luce/Meccanico, win% quando giocata è
+correlazione con selezione, climb su screening rumoroso (validazione fresca
+per i top), Espandi divergente tra simulatore e Godot, umani non modellati.
+Test: 59 verdi, inclusi controlli sbilanciamento e lookahead.

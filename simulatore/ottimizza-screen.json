@@ -1,0 +1,2116 @@
+[
+  {
+    "mazzo": "opt-mente-golem-bomba",
+    "vittorie": 1421,
+    "partite": 1600,
+    "su_100": 88.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 361,
+        "partite": 400,
+        "su_100": 90.2,
+        "mediana": 12
+      },
+      "mente": {
+        "vittorie": 345,
+        "partite": 400,
+        "su_100": 86.2,
+        "mediana": 12
+      },
+      "luce": {
+        "vittorie": 368,
+        "partite": 400,
+        "su_100": 92.0,
+        "mediana": 11
+      },
+      "meccanico": {
+        "vittorie": 347,
+        "partite": 400,
+        "su_100": 86.8,
+        "mediana": 12
+      }
+    },
+    "lista": [
+      [
+        "Golem schizofrenico",
+        4
+      ],
+      [
+        "Bomba mentale",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Drago marino",
+        2
+      ],
+      [
+        "Torturatore di Valdiria",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-splash-viadotto",
+    "vittorie": 1353,
+    "partite": 1600,
+    "su_100": 84.6,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 348,
+        "partite": 400,
+        "su_100": 87.0,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 327,
+        "partite": 400,
+        "su_100": 81.8,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 347,
+        "partite": 400,
+        "su_100": 86.8,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 331,
+        "partite": 400,
+        "su_100": 82.8,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Studioso generico",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Periodo",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Sentinella metaforica",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-mente-counter",
+    "vittorie": 1310,
+    "partite": 1600,
+    "su_100": 81.9,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 333,
+        "partite": 400,
+        "su_100": 83.2,
+        "mediana": 17
+      },
+      "mente": {
+        "vittorie": 326,
+        "partite": 400,
+        "su_100": 81.5,
+        "mediana": 17
+      },
+      "luce": {
+        "vittorie": 327,
+        "partite": 400,
+        "su_100": 81.8,
+        "mediana": 16
+      },
+      "meccanico": {
+        "vittorie": 324,
+        "partite": 400,
+        "su_100": 81.0,
+        "mediana": 16
+      }
+    },
+    "lista": [
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Obliterare",
+        3
+      ],
+      [
+        "Necronegoziare",
+        3
+      ],
+      [
+        "Inciampare",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Decafantasia del prodotto mentale",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Biblioliblioteca",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-splash-botanico-mente",
+    "vittorie": 1222,
+    "partite": 1600,
+    "su_100": 76.4,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 324,
+        "partite": 400,
+        "su_100": 81.0,
+        "mediana": 16
+      },
+      "mente": {
+        "vittorie": 288,
+        "partite": 400,
+        "su_100": 72.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 308,
+        "partite": 400,
+        "su_100": 77.0,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 302,
+        "partite": 400,
+        "su_100": 75.5,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Maiale",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Agricoltore solitario",
+        2
+      ],
+      [
+        "Piccolo uomo verdura",
+        2
+      ],
+      [
+        "Cavalier Arbusto",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Studioso generico",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Semitrappola",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "controllo-forte",
+    "vittorie": 1133,
+    "partite": 1600,
+    "su_100": 70.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 298,
+        "partite": 400,
+        "su_100": 74.5,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 269,
+        "partite": 400,
+        "su_100": 67.2,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 293,
+        "partite": 400,
+        "su_100": 73.2,
+        "mediana": 13
+      },
+      "meccanico": {
+        "vittorie": 273,
+        "partite": 400,
+        "su_100": 68.2,
+        "mediana": 13
+      }
+    },
+    "lista": [
+      [
+        "Negania dei Fiori",
+        4
+      ],
+      [
+        "Grande uomo verdura",
+        4
+      ],
+      [
+        "Cavalier Arbusto",
+        4
+      ],
+      [
+        "Maiale",
+        4
+      ],
+      [
+        "Florucertola",
+        3
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Promontorio Fatato",
+        1
+      ],
+      [
+        "Mercato",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Semitrappola",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "botanico-aggro",
+    "vittorie": 1112,
+    "partite": 1600,
+    "su_100": 69.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 290,
+        "partite": 400,
+        "su_100": 72.5,
+        "mediana": 15
+      },
+      "mente": {
+        "vittorie": 259,
+        "partite": 400,
+        "su_100": 64.8,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 287,
+        "partite": 400,
+        "su_100": 71.8,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 276,
+        "partite": 400,
+        "su_100": 69.0,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Maiale",
+        4
+      ],
+      [
+        "Negania dei Fiori",
+        4
+      ],
+      [
+        "Cavalier Arbusto",
+        3
+      ],
+      [
+        "Piccolo uomo verdura",
+        3
+      ],
+      [
+        "Florucertola",
+        2
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Agricoltore solitario",
+        2
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Promontorio Fatato",
+        1
+      ],
+      [
+        "Mercato",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-meccanico-rush",
+    "vittorie": 1111,
+    "partite": 1600,
+    "su_100": 69.4,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 285,
+        "partite": 400,
+        "su_100": 71.2,
+        "mediana": 16
+      },
+      "mente": {
+        "vittorie": 256,
+        "partite": 400,
+        "su_100": 64.0,
+        "mediana": 14
+      },
+      "luce": {
+        "vittorie": 283,
+        "partite": 400,
+        "su_100": 70.8,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 287,
+        "partite": 400,
+        "su_100": 71.8,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "G.R. Imperfect Machine",
+        4
+      ],
+      [
+        "Ingegnere",
+        4
+      ],
+      [
+        "V.C. 34 Il Vagabondo",
+        4
+      ],
+      [
+        "Maiale",
+        3
+      ],
+      [
+        "Olio per guarnizioni meccaniche",
+        3
+      ],
+      [
+        "Negania dei Fiori",
+        2
+      ],
+      [
+        "Piccolo uomo verdura",
+        2
+      ],
+      [
+        "Yorkweather City",
+        1
+      ],
+      [
+        "Centrale di produzione R-13",
+        1
+      ],
+      [
+        "Big EB 7600",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Fonderia BioTech",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-mente-pesca",
+    "vittorie": 1046,
+    "partite": 1600,
+    "su_100": 65.4,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 283,
+        "partite": 400,
+        "su_100": 70.8,
+        "mediana": 14
+      },
+      "mente": {
+        "vittorie": 231,
+        "partite": 400,
+        "su_100": 57.8,
+        "mediana": 13
+      },
+      "luce": {
+        "vittorie": 282,
+        "partite": 400,
+        "su_100": 70.5,
+        "mediana": 14
+      },
+      "meccanico": {
+        "vittorie": 250,
+        "partite": 400,
+        "su_100": 62.5,
+        "mediana": 14
+      }
+    },
+    "lista": [
+      [
+        "Periodo",
+        4
+      ],
+      [
+        "Rimorso",
+        4
+      ],
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Microrivelazione",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Mangiapietrame",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-botanico-clone",
+    "vittorie": 988,
+    "partite": 1600,
+    "su_100": 61.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 271,
+        "partite": 400,
+        "su_100": 67.8,
+        "mediana": 16
+      },
+      "mente": {
+        "vittorie": 225,
+        "partite": 400,
+        "su_100": 56.2,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 251,
+        "partite": 400,
+        "su_100": 62.8,
+        "mediana": 15
+      },
+      "meccanico": {
+        "vittorie": 241,
+        "partite": 400,
+        "su_100": 60.2,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "Grande uomo verdura",
+        4
+      ],
+      [
+        "Negania dei Fiori",
+        4
+      ],
+      [
+        "Agricoltore solitario",
+        3
+      ],
+      [
+        "Piccolo uomo verdura",
+        3
+      ],
+      [
+        "Cavalier Arbusto",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Mercato",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Promontorio Fatato",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Casa fungo",
+        1
+      ],
+      [
+        "Granaio",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-meccanico-vc-olio",
+    "vittorie": 935,
+    "partite": 1600,
+    "su_100": 58.4,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 236,
+        "partite": 400,
+        "su_100": 59.0,
+        "mediana": 16
+      },
+      "mente": {
+        "vittorie": 220,
+        "partite": 400,
+        "su_100": 55.0,
+        "mediana": 15
+      },
+      "luce": {
+        "vittorie": 243,
+        "partite": 400,
+        "su_100": 60.8,
+        "mediana": 15
+      },
+      "meccanico": {
+        "vittorie": 236,
+        "partite": 400,
+        "su_100": 59.0,
+        "mediana": 15
+      }
+    },
+    "lista": [
+      [
+        "V.C. 34 Il Vagabondo",
+        4
+      ],
+      [
+        "G.R. Imperfect Machine",
+        4
+      ],
+      [
+        "Olio per guarnizioni meccaniche",
+        4
+      ],
+      [
+        "Ingegnere",
+        3
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Piccolo uomo verdura",
+        2
+      ],
+      [
+        "Yorkweather City",
+        1
+      ],
+      [
+        "Centrale di produzione R-13",
+        1
+      ],
+      [
+        "Big EB 7600",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Fonderia BioTech",
+        1
+      ],
+      [
+        "Raffinamento BioTech",
+        1
+      ],
+      [
+        "Semitrappola",
+        1
+      ],
+      [
+        "Aggrovigliare",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-botanico-falciatore",
+    "vittorie": 862,
+    "partite": 1600,
+    "su_100": 53.9,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 230,
+        "partite": 400,
+        "su_100": 57.5,
+        "mediana": 18
+      },
+      "mente": {
+        "vittorie": 195,
+        "partite": 400,
+        "su_100": 48.8,
+        "mediana": 16
+      },
+      "luce": {
+        "vittorie": 219,
+        "partite": 400,
+        "su_100": 54.8,
+        "mediana": 16
+      },
+      "meccanico": {
+        "vittorie": 218,
+        "partite": 400,
+        "su_100": 54.5,
+        "mediana": 17
+      }
+    },
+    "lista": [
+      [
+        "Agricoltore solitario",
+        4
+      ],
+      [
+        "Piccolo uomo verdura",
+        4
+      ],
+      [
+        "Negania dei Fiori",
+        3
+      ],
+      [
+        "Grande uomo verdura",
+        2
+      ],
+      [
+        "Maiale",
+        2
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Mercato",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Promontorio Fatato",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Casa fungo",
+        1
+      ],
+      [
+        "Treno dei tulipani",
+        1
+      ],
+      [
+        "Frassino dell'impiccato",
+        1
+      ],
+      [
+        "Bombospino",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Semitrappola",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "meccanico",
+    "vittorie": 619,
+    "partite": 1200,
+    "su_100": 51.6,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 208,
+        "partite": 400,
+        "su_100": 52.0,
+        "mediana": 18
+      },
+      "mente": {
+        "vittorie": 203,
+        "partite": 400,
+        "su_100": 50.8,
+        "mediana": 16
+      },
+      "luce": {
+        "vittorie": 208,
+        "partite": 400,
+        "su_100": 52.0,
+        "mediana": 16
+      }
+    },
+    "lista": [
+      [
+        "G.R. Imperfect Machine",
+        4
+      ],
+      [
+        "Ingegnere",
+        3
+      ],
+      [
+        "Olio per guarnizioni meccaniche",
+        3
+      ],
+      [
+        "V.C. 34 Il Vagabondo",
+        2
+      ],
+      [
+        "Agricoltore solitario",
+        2
+      ],
+      [
+        "Yorkweather City",
+        1
+      ],
+      [
+        "Centrale di produzione R-13",
+        1
+      ],
+      [
+        "Big EB 7600",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Fonderia BioTech",
+        1
+      ],
+      [
+        "Raffinamento BioTech",
+        1
+      ],
+      [
+        "Granaio",
+        1
+      ],
+      [
+        "Caverna",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Piccolo uomo verdura",
+        1
+      ],
+      [
+        "Maiale",
+        1
+      ],
+      [
+        "Semitrappola",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-mente-studia",
+    "vittorie": 812,
+    "partite": 1600,
+    "su_100": 50.8,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 206,
+        "partite": 400,
+        "su_100": 51.5,
+        "mediana": 18
+      },
+      "mente": {
+        "vittorie": 203,
+        "partite": 400,
+        "su_100": 50.8,
+        "mediana": 18
+      },
+      "luce": {
+        "vittorie": 207,
+        "partite": 400,
+        "su_100": 51.8,
+        "mediana": 18
+      },
+      "meccanico": {
+        "vittorie": 196,
+        "partite": 400,
+        "su_100": 49.0,
+        "mediana": 17
+      }
+    },
+    "lista": [
+      [
+        "Studioso generico",
+        4
+      ],
+      [
+        "Periodo",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Golem schizofrenico",
+        2
+      ],
+      [
+        "Microrivelazione",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Obliterare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Biblioliblioteca",
+        1
+      ],
+      [
+        "Macchina per le macchine",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ],
+      [
+        "Congegno per malati",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "luce",
+    "vittorie": 608,
+    "partite": 1200,
+    "su_100": 50.7,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 205,
+        "partite": 400,
+        "su_100": 51.2,
+        "mediana": 17
+      },
+      "mente": {
+        "vittorie": 211,
+        "partite": 400,
+        "su_100": 52.8,
+        "mediana": 16
+      },
+      "meccanico": {
+        "vittorie": 192,
+        "partite": 400,
+        "su_100": 48.0,
+        "mediana": 16
+      }
+    },
+    "lista": [
+      [
+        "Agricoltore solitario",
+        3
+      ],
+      [
+        "Piccolo uomo verdura",
+        3
+      ],
+      [
+        "Maiale",
+        3
+      ],
+      [
+        "Negania dei Fiori",
+        2
+      ],
+      [
+        "Cubo convertitore verde",
+        2
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Luria",
+        1
+      ],
+      [
+        "Rovine proibite",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Granaio",
+        1
+      ],
+      [
+        "Caverna",
+        1
+      ],
+      [
+        "Treno dei tulipani",
+        1
+      ],
+      [
+        "Cavalier Arbusto",
+        1
+      ],
+      [
+        "Florucertola",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Sacca di Poter",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "mente",
+    "vittorie": 606,
+    "partite": 1200,
+    "su_100": 50.5,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 220,
+        "partite": 400,
+        "su_100": 55.0,
+        "mediana": 17
+      },
+      "luce": {
+        "vittorie": 189,
+        "partite": 400,
+        "su_100": 47.2,
+        "mediana": 16
+      },
+      "meccanico": {
+        "vittorie": 197,
+        "partite": 400,
+        "su_100": 49.2,
+        "mediana": 16
+      }
+    },
+    "lista": [
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Biblioliblioteca",
+        1
+      ],
+      [
+        "Macchina per le macchine",
+        1
+      ],
+      [
+        "Golem schizofrenico",
+        1
+      ],
+      [
+        "Drago marino",
+        1
+      ],
+      [
+        "Torturatore di Valdiria",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Rimorso",
+        1
+      ],
+      [
+        "Inciampare",
+        1
+      ],
+      [
+        "Obliterare",
+        1
+      ],
+      [
+        "Necronegoziare",
+        1
+      ],
+      [
+        "Microrivelazione",
+        1
+      ],
+      [
+        "Decafantasia del prodotto mentale",
+        1
+      ],
+      [
+        "Bomba mentale",
+        1
+      ],
+      [
+        "Mangiapietrame",
+        1
+      ],
+      [
+        "Pietra di legno",
+        1
+      ],
+      [
+        "Congegno per malati",
+        1
+      ],
+      [
+        "Malattia del prione",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-meccanico-upgrade",
+    "vittorie": 787,
+    "partite": 1600,
+    "su_100": 49.2,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 205,
+        "partite": 400,
+        "su_100": 51.2,
+        "mediana": 18
+      },
+      "mente": {
+        "vittorie": 182,
+        "partite": 400,
+        "su_100": 45.5,
+        "mediana": 16
+      },
+      "luce": {
+        "vittorie": 199,
+        "partite": 400,
+        "su_100": 49.8,
+        "mediana": 16
+      },
+      "meccanico": {
+        "vittorie": 201,
+        "partite": 400,
+        "su_100": 50.2,
+        "mediana": 16
+      }
+    },
+    "lista": [
+      [
+        "G.R. Imperfect Machine",
+        4
+      ],
+      [
+        "Ingegnere",
+        4
+      ],
+      [
+        "Olio per guarnizioni meccaniche",
+        3
+      ],
+      [
+        "V.C. 34 Il Vagabondo",
+        2
+      ],
+      [
+        "Agricoltore solitario",
+        2
+      ],
+      [
+        "Piccolo uomo verdura",
+        2
+      ],
+      [
+        "Yorkweather City",
+        1
+      ],
+      [
+        "Centrale di produzione R-13",
+        1
+      ],
+      [
+        "Big EB 7600",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Fonderia BioTech",
+        1
+      ],
+      [
+        "Raffinamento BioTech",
+        1
+      ],
+      [
+        "Granaio",
+        1
+      ],
+      [
+        "Caverna",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "botanico",
+    "vittorie": 567,
+    "partite": 1200,
+    "su_100": 47.2,
+    "dettaglio": {
+      "mente": {
+        "vittorie": 180,
+        "partite": 400,
+        "su_100": 45.0,
+        "mediana": 17
+      },
+      "luce": {
+        "vittorie": 195,
+        "partite": 400,
+        "su_100": 48.8,
+        "mediana": 17
+      },
+      "meccanico": {
+        "vittorie": 192,
+        "partite": 400,
+        "su_100": 48.0,
+        "mediana": 18
+      }
+    },
+    "lista": [
+      [
+        "Agricoltore solitario",
+        3
+      ],
+      [
+        "Piccolo uomo verdura",
+        3
+      ],
+      [
+        "Maiale",
+        3
+      ],
+      [
+        "Negania dei Fiori",
+        2
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Mercato",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Promontorio Fatato",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Treno dei tulipani",
+        1
+      ],
+      [
+        "Casa fungo",
+        1
+      ],
+      [
+        "Frassino dell'impiccato",
+        1
+      ],
+      [
+        "Granaio",
+        1
+      ],
+      [
+        "Bombospino",
+        1
+      ],
+      [
+        "Florucertola",
+        1
+      ],
+      [
+        "Bonosmaitropekia",
+        1
+      ],
+      [
+        "Grande uomo verdura",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ],
+      [
+        "Semitrappola",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "opt-botanico-bonosma",
+    "vittorie": 629,
+    "partite": 1600,
+    "su_100": 39.3,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 158,
+        "partite": 400,
+        "su_100": 39.5,
+        "mediana": 20
+      },
+      "mente": {
+        "vittorie": 147,
+        "partite": 400,
+        "su_100": 36.8,
+        "mediana": 17
+      },
+      "luce": {
+        "vittorie": 171,
+        "partite": 400,
+        "su_100": 42.8,
+        "mediana": 17
+      },
+      "meccanico": {
+        "vittorie": 153,
+        "partite": 400,
+        "su_100": 38.2,
+        "mediana": 18
+      }
+    },
+    "lista": [
+      [
+        "Agricoltore solitario",
+        4
+      ],
+      [
+        "Piccolo uomo verdura",
+        4
+      ],
+      [
+        "Bombospino",
+        2
+      ],
+      [
+        "Negania dei Fiori",
+        2
+      ],
+      [
+        "Campo agricolo",
+        1
+      ],
+      [
+        "Praterie",
+        1
+      ],
+      [
+        "Campi giurati",
+        1
+      ],
+      [
+        "Serra di Yuva",
+        1
+      ],
+      [
+        "Mercato",
+        1
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1
+      ],
+      [
+        "Giardini superiori",
+        1
+      ],
+      [
+        "Sede del seme",
+        1
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1
+      ],
+      [
+        "Casa fungo",
+        1
+      ],
+      [
+        "Frassino dell'impiccato",
+        1
+      ],
+      [
+        "Tempio del sacrificio del girasole",
+        1
+      ],
+      [
+        "Vegefabbrica di vegetorture",
+        1
+      ],
+      [
+        "Treno dei tulipani",
+        1
+      ],
+      [
+        "Bonosmaitropekia",
+        1
+      ],
+      [
+        "Florastasia Papvonka",
+        1
+      ],
+      [
+        "Grande uomo verdura",
+        1
+      ],
+      [
+        "Lillà oscuro",
+        1
+      ]
+    ]
+  },
+  {
+    "mazzo": "mente-controllo",
+    "vittorie": 623,
+    "partite": 1600,
+    "su_100": 38.9,
+    "dettaglio": {
+      "botanico": {
+        "vittorie": 130,
+        "partite": 400,
+        "su_100": 32.5,
+        "mediana": 23
+      },
+      "mente": {
+        "vittorie": 186,
+        "partite": 400,
+        "su_100": 46.5,
+        "mediana": 22
+      },
+      "luce": {
+        "vittorie": 162,
+        "partite": 400,
+        "su_100": 40.5,
+        "mediana": 22
+      },
+      "meccanico": {
+        "vittorie": 145,
+        "partite": 400,
+        "su_100": 36.2,
+        "mediana": 22
+      }
+    },
+    "lista": [
+      [
+        "Studioso generico",
+        3
+      ],
+      [
+        "Obliterare",
+        3
+      ],
+      [
+        "Necronegoziare",
+        3
+      ],
+      [
+        "Sentinella metaforica",
+        2
+      ],
+      [
+        "Decafantasia del prodotto mentale",
+        2
+      ],
+      [
+        "Inciampare",
+        2
+      ],
+      [
+        "Città del risentimento",
+        1
+      ],
+      [
+        "Cava di cristalloidi",
+        1
+      ],
+      [
+        "Neroinina di Gulliver",
+        1
+      ],
+      [
+        "Lago di ghiacciavite",
+        1
+      ],
+      [
+        "Viadotto qualunque",
+        1
+      ],
+      [
+        "Sentiero dei miracoli",
+        1
+      ],
+      [
+        "Monti dei miracoli",
+        1
+      ],
+      [
+        "Sala studi",
+        1
+      ],
+      [
+        "Biblioliblioteca",
+        1
+      ],
+      [
+        "Macchina per le macchine",
+        1
+      ],
+      [
+        "Golem schizofrenico",
+        1
+      ],
+      [
+        "Microrivelazione",
+        1
+      ],
+      [
+        "Periodo",
+        1
+      ],
+      [
+        "Rimorso",
+        1
+      ],
+      [
+        "Malattia del prione",
+        1
+      ]
+    ]
+  }
+]

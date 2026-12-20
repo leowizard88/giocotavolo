@@ -1,0 +1,468 @@
+{
+  "seme_base": 100000,
+  "celle": {
+    "forte_vs_debole": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "controllo-forte": 1820,
+        "controllo-debole": 180
+      },
+      "primo_su_100": 50.3,
+      "ic95_primo": [
+        48.1,
+        52.5
+      ],
+      "mediana_turni": 14,
+      "timeout": 0,
+      "da_primo": {
+        "controllo-forte": 913,
+        "controllo-debole": 93
+      },
+      "da_secondo": {
+        "controllo-debole": 87,
+        "controllo-forte": 907
+      },
+      "attacchi_dichiarati": 36473,
+      "attacchi_rifiutati_scambio": 566,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "controllo-forte_su_100": 91.0,
+      "ic95_controllo-forte": [
+        89.7,
+        92.3
+      ]
+    },
+    "debole_vs_botanico": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 1611,
+        "controllo-debole": 389
+      },
+      "primo_su_100": 48.9,
+      "ic95_primo": [
+        46.7,
+        51.0
+      ],
+      "mediana_turni": 24,
+      "timeout": 0,
+      "da_primo": {
+        "controllo-debole": 183,
+        "botanico": 794
+      },
+      "da_secondo": {
+        "botanico": 817,
+        "controllo-debole": 206
+      },
+      "attacchi_dichiarati": 53621,
+      "attacchi_rifiutati_scambio": 1035,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "controllo-debole_su_100": 19.4,
+      "ic95_controllo-debole": [
+        17.7,
+        21.2
+      ]
+    },
+    "forte_vs_botanico": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "controllo-forte": 1469,
+        "botanico": 531
+      },
+      "primo_su_100": 51.8,
+      "ic95_primo": [
+        49.7,
+        54.0
+      ],
+      "mediana_turni": 14,
+      "timeout": 0,
+      "da_primo": {
+        "controllo-forte": 753,
+        "botanico": 284
+      },
+      "da_secondo": {
+        "botanico": 247,
+        "controllo-forte": 716
+      },
+      "attacchi_dichiarati": 30566,
+      "attacchi_rifiutati_scambio": 268,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "controllo-forte_su_100": 73.5,
+      "ic95_controllo-forte": [
+        71.5,
+        75.4
+      ]
+    },
+    "vita_22_vs_10": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 1347,
+        "botanico-bis": 653
+      },
+      "primo_su_100": 49.1,
+      "ic95_primo": [
+        47.0,
+        51.3
+      ],
+      "mediana_turni": 16,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 665,
+        "botanico-bis": 318
+      },
+      "da_secondo": {
+        "botanico-bis": 335,
+        "botanico": 682
+      },
+      "attacchi_dichiarati": 26155,
+      "attacchi_rifiutati_scambio": 450,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "botanico_su_100": 67.3,
+      "ic95_botanico": [
+        65.3,
+        69.4
+      ]
+    },
+    "vita_22_vs_16": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 1142,
+        "botanico-bis": 858
+      },
+      "primo_su_100": 49.9,
+      "ic95_primo": [
+        47.7,
+        52.1
+      ],
+      "mediana_turni": 18,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 570,
+        "botanico-bis": 428
+      },
+      "da_secondo": {
+        "botanico-bis": 430,
+        "botanico": 572
+      },
+      "attacchi_dichiarati": 34250,
+      "attacchi_rifiutati_scambio": 576,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "botanico_su_100": 57.1,
+      "ic95_botanico": [
+        54.9,
+        59.3
+      ]
+    },
+    "mano_5_vs_3": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 1176,
+        "botanico-bis": 824
+      },
+      "primo_su_100": 54.1,
+      "ic95_primo": [
+        51.9,
+        56.3
+      ],
+      "mediana_turni": 20,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 629,
+        "botanico-bis": 453
+      },
+      "da_secondo": {
+        "botanico-bis": 371,
+        "botanico": 547
+      },
+      "attacchi_dichiarati": 40349,
+      "attacchi_rifiutati_scambio": 522,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "botanico_su_100": 58.8,
+      "ic95_botanico": [
+        56.6,
+        61.0
+      ]
+    },
+    "mano_6_vs_5": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 1102,
+        "botanico-bis": 898
+      },
+      "primo_su_100": 53.8,
+      "ic95_primo": [
+        51.6,
+        56.0
+      ],
+      "mediana_turni": 19,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 589,
+        "botanico-bis": 487
+      },
+      "da_secondo": {
+        "botanico-bis": 411,
+        "botanico": 513
+      },
+      "attacchi_dichiarati": 40068,
+      "attacchi_rifiutati_scambio": 620,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "botanico_su_100": 55.1,
+      "ic95_botanico": [
+        52.9,
+        57.3
+      ]
+    },
+    "ia_forte_vs_debole": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico-bis": 947,
+        "botanico": 1053
+      },
+      "primo_su_100": 49.0,
+      "ic95_primo": [
+        46.9,
+        51.2
+      ],
+      "mediana_turni": 20,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 517,
+        "botanico-bis": 464
+      },
+      "da_secondo": {
+        "botanico-bis": 483,
+        "botanico": 536
+      },
+      "attacchi_dichiarati": 41979,
+      "attacchi_rifiutati_scambio": 269,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0,
+      "botanico_su_100": 52.6,
+      "ic95_botanico": [
+        50.5,
+        54.8
+      ]
+    },
+    "mirror_base": {
+      "partite": 10000,
+      "vittorie_per_mazzo": {
+        "botanico": 10000
+      },
+      "primo_su_100": 49.2,
+      "ic95_primo": [
+        48.2,
+        50.1
+      ],
+      "mediana_turni": 19,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 4917
+      },
+      "da_secondo": {
+        "botanico": 5083
+      },
+      "attacchi_dichiarati": 198056,
+      "attacchi_rifiutati_scambio": 2729,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0
+    },
+    "mirror_senza_extra_secondo": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 2000
+      },
+      "primo_su_100": 52.7,
+      "ic95_primo": [
+        50.5,
+        54.9
+      ],
+      "mediana_turni": 19,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 1054
+      },
+      "da_secondo": {
+        "botanico": 946
+      },
+      "attacchi_dichiarati": 39861,
+      "attacchi_rifiutati_scambio": 551,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0
+    },
+    "mirror_primo_non_pesca": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 2000
+      },
+      "primo_su_100": 47.9,
+      "ic95_primo": [
+        45.7,
+        50.0
+      ],
+      "mediana_turni": 19,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 957
+      },
+      "da_secondo": {
+        "botanico": 1043
+      },
+      "attacchi_dichiarati": 39679,
+      "attacchi_rifiutati_scambio": 573,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0
+    },
+    "mirror_nessuna_compensazione": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 2000
+      },
+      "primo_su_100": 52.7,
+      "ic95_primo": [
+        50.5,
+        54.9
+      ],
+      "mediana_turni": 19,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 1054
+      },
+      "da_secondo": {
+        "botanico": 946
+      },
+      "attacchi_dichiarati": 39861,
+      "attacchi_rifiutati_scambio": 551,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0
+    },
+    "mirror_senza_terreno_garantito": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 2000
+      },
+      "primo_su_100": 46.0,
+      "ic95_primo": [
+        43.8,
+        48.1
+      ],
+      "mediana_turni": 20,
+      "timeout": 0,
+      "da_primo": {
+        "botanico": 919
+      },
+      "da_secondo": {
+        "botanico": 1081
+      },
+      "attacchi_dichiarati": 37989,
+      "attacchi_rifiutati_scambio": 555,
+      "fossa_aberrante": 0,
+      "max_conoscenza_media": 0,
+      "max_conoscenza_p90": 0,
+      "max_conoscenza_massimo": 0
+    },
+    "mente_vs_botanico_counter_gratis": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 957,
+        "mente": 1043
+      },
+      "primo_su_100": 49.1,
+      "ic95_primo": [
+        47.0,
+        51.3
+      ],
+      "mediana_turni": 17,
+      "timeout": 0,
+      "da_primo": {
+        "mente": 513,
+        "botanico": 470
+      },
+      "da_secondo": {
+        "botanico": 487,
+        "mente": 530
+      },
+      "attacchi_dichiarati": 25927,
+      "attacchi_rifiutati_scambio": 873,
+      "fossa_aberrante": 10,
+      "max_conoscenza_media": 1.68,
+      "max_conoscenza_p90": 6,
+      "max_conoscenza_massimo": 21,
+      "mente_su_100": 52.1,
+      "ic95_mente": [
+        50.0,
+        54.3
+      ]
+    },
+    "mente_vs_botanico_senza_counter_gratis": {
+      "partite": 2000,
+      "vittorie_per_mazzo": {
+        "botanico": 1009,
+        "mente": 991
+      },
+      "primo_su_100": 50.4,
+      "ic95_primo": [
+        48.3,
+        52.6
+      ],
+      "mediana_turni": 17,
+      "timeout": 0,
+      "da_primo": {
+        "mente": 500,
+        "botanico": 509
+      },
+      "da_secondo": {
+        "botanico": 500,
+        "mente": 491
+      },
+      "attacchi_dichiarati": 26123,
+      "attacchi_rifiutati_scambio": 858,
+      "fossa_aberrante": 9,
+      "max_conoscenza_media": 1.67,
+      "max_conoscenza_p90": 6,
+      "max_conoscenza_massimo": 21,
+      "mente_su_100": 49.5,
+      "ic95_mente": [
+        47.4,
+        51.7
+      ]
+    }
+  },
+  "copie_condivise_su_30": {
+    "botanico-luce": 22,
+    "botanico-meccanico": 12,
+    "botanico-mente": 0,
+    "luce-meccanico": 12,
+    "luce-mente": 1,
+    "meccanico-mente": 0
+  }
+}

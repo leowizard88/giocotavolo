@@ -1,0 +1,742 @@
+{
+  "partite": 2000,
+  "mazzo_primo_meta": "mente",
+  "mazzo_secondo_meta": "meccanico",
+  "posti_scambiati": true,
+  "semi_accoppiati": false,
+  "vittorie_primo": 1035,
+  "vittorie_secondo": 965,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+    "meccanico": 803,
+    "mente": 1197
+  },
+  "vittorie_mazzo_da_primo": {
+    "mente": 616,
+    "meccanico": 419
+  },
+  "vittorie_mazzo_da_secondo": {
+    "meccanico": 384,
+    "mente": 581
+  },
+  "partite_per_mazzo": {
+    "mente": 2000,
+    "meccanico": 2000
+  },
+  "turni_media": 16.4,
+  "turni_mediana": 16,
+  "turni_massimo": 38,
+  "primo_vince_su_100": 51.7,
+  "intervallo_confidenza_95_su_100": [
+    49.6,
+    53.9
+  ],
+  "colpo_finale": [
+    [
+      "G.R. Imperfect Machine",
+      324
+    ],
+    [
+      "Torturatore di Valdiria",
+      320
+    ],
+    [
+      "Golem schizofrenico",
+      320
+    ],
+    [
+      "Drago marino",
+      295
+    ],
+    [
+      "Studioso generico",
+      249
+    ],
+    [
+      "V.C. 34 Il Vagabondo",
+      212
+    ],
+    [
+      "G.R. Evolving Machine 0.1",
+      146
+    ],
+    [
+      "Ingegnere",
+      73
+    ],
+    [
+      "Maiale",
+      41
+    ],
+    [
+      "Fossa Aberrante",
+      13
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      4
+    ],
+    [
+      "mazzo finito",
+      3
+    ]
+  ],
+  "giocate_totali": [
+    [
+      "G.R. Imperfect Machine",
+      3545
+    ],
+    [
+      "Studioso generico",
+      3299
+    ],
+    [
+      "Ingegnere",
+      2766
+    ],
+    [
+      "Sentinella metaforica",
+      2110
+    ],
+    [
+      "Olio per guarnizioni meccaniche",
+      1750
+    ],
+    [
+      "Agricoltore solitario",
+      1583
+    ],
+    [
+      "Golem schizofrenico",
+      1229
+    ],
+    [
+      "Drago marino",
+      1180
+    ],
+    [
+      "Macchina per le macchine",
+      1109
+    ],
+    [
+      "Malattia del prione",
+      1092
+    ],
+    [
+      "Sala studi",
+      1073
+    ],
+    [
+      "Periodo",
+      1052
+    ],
+    [
+      "Biblioliblioteca",
+      1045
+    ],
+    [
+      "Pietra di legno",
+      1044
+    ],
+    [
+      "Rimorso",
+      1041
+    ],
+    [
+      "Microrivelazione",
+      1017
+    ],
+    [
+      "Torturatore di Valdiria",
+      991
+    ],
+    [
+      "Decafantasia del prodotto mentale",
+      984
+    ],
+    [
+      "V.C. 34 Il Vagabondo",
+      959
+    ],
+    [
+      "Mangiapietrame",
+      949
+    ],
+    [
+      "Obliterare",
+      949
+    ],
+    [
+      "Fonderia BioTech",
+      920
+    ],
+    [
+      "Granaio",
+      897
+    ],
+    [
+      "Congegno per malati",
+      891
+    ],
+    [
+      "Caverna",
+      885
+    ],
+    [
+      "Inciampare",
+      884
+    ],
+    [
+      "Maiale",
+      794
+    ],
+    [
+      "Lago di ghiacciavite",
+      789
+    ],
+    [
+      "Monti dei miracoli",
+      781
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      772
+    ],
+    [
+      "Viadotto qualunque",
+      761
+    ],
+    [
+      "Cava di cristalloidi",
+      735
+    ],
+    [
+      "Piccolo uomo verdura",
+      730
+    ],
+    [
+      "Sentiero dei miracoli",
+      712
+    ],
+    [
+      "Big EB 7600",
+      688
+    ],
+    [
+      "Foresta degli spiriti animali",
+      676
+    ],
+    [
+      "Centrale di produzione R-13",
+      657
+    ],
+    [
+      "Campo agricolo",
+      629
+    ],
+    [
+      "Praterie",
+      613
+    ],
+    [
+      "Campi giurati",
+      603
+    ],
+    [
+      "Neroinina di Gulliver",
+      573
+    ],
+    [
+      "Bomba mentale",
+      530
+    ],
+    [
+      "Sede del seme",
+      353
+    ],
+    [
+      "Raffinamento BioTech",
+      113
+    ],
+    [
+      "Semitrappola",
+      15
+    ]
+  ],
+  "effetti": [
+    [
+      "pescate",
+      37449
+    ],
+    [
+      "attacchi_dichiarati",
+      29434
+    ],
+    [
+      "coperture",
+      5439
+    ],
+    [
+      "attiva_Pietra di legno",
+      5005
+    ],
+    [
+      "ingranaggi_prodotti",
+      4997
+    ],
+    [
+      "golem_mantenimento",
+      4372
+    ],
+    [
+      "fonderia",
+      3544
+    ],
+    [
+      "espandi_conoscenza",
+      3381
+    ],
+    [
+      "creature_morte",
+      3299
+    ],
+    [
+      "attacchi_struttura",
+      2077
+    ],
+    [
+      "reliquie_giocate",
+      1935
+    ],
+    [
+      "olio_robot",
+      1686
+    ],
+    [
+      "studia_completata",
+      1606
+    ],
+    [
+      "rimorso",
+      1041
+    ],
+    [
+      "torturatore_scarto",
+      1019
+    ],
+    [
+      "ostruisci",
+      984
+    ],
+    [
+      "strutture_distrutte",
+      978
+    ],
+    [
+      "mangiapietrame",
+      949
+    ],
+    [
+      "counter",
+      949
+    ],
+    [
+      "microrivelazione_A",
+      897
+    ],
+    [
+      "ossessione",
+      889
+    ],
+    [
+      "inciampare",
+      884
+    ],
+    [
+      "upgrade_G.R. Evolving Machine 0.1",
+      723
+    ],
+    [
+      "big_eb_malus",
+      706
+    ],
+    [
+      "neroinina_persa",
+      542
+    ],
+    [
+      "bomba_mentale",
+      530
+    ],
+    [
+      "attacchi_rifiutati_scambio",
+      510
+    ],
+    [
+      "viaggiare",
+      493
+    ],
+    [
+      "prione_tick",
+      445
+    ],
+    [
+      "congegno_pesca",
+      390
+    ],
+    [
+      "prione_trappola",
+      352
+    ],
+    [
+      "vegetali_prodotti",
+      298
+    ],
+    [
+      "cava_pesca",
+      291
+    ],
+    [
+      "piccolo_entra",
+      206
+    ],
+    [
+      "microrivelazione_B",
+      120
+    ],
+    [
+      "macchina_guarda_mano",
+      115
+    ],
+    [
+      "gr_esperienza_counter",
+      113
+    ],
+    [
+      "rianimare",
+      102
+    ],
+    [
+      "fossa_aberrante",
+      101
+    ],
+    [
+      "neroinina_mantenimento",
+      93
+    ],
+    [
+      "dolore",
+      81
+    ],
+    [
+      "falciatore",
+      78
+    ],
+    [
+      "olio_ripara",
+      64
+    ],
+    [
+      "prione_contatto",
+      55
+    ],
+    [
+      "piccolo_sacrificato",
+      25
+    ],
+    [
+      "vc_solo_buff",
+      19
+    ],
+    [
+      "ossessione_rinasce",
+      16
+    ],
+    [
+      "semitrappola_attivata",
+      12
+    ],
+    [
+      "raffinamento_counter",
+      5
+    ],
+    [
+      "torturatore_trappola",
+      2
+    ]
+  ],
+  "max_conoscenza_media": 2.46,
+  "max_conoscenza_p90": 3,
+  "max_conoscenza_massimo": 145,
+  "carta_vittorie_quando_giocata": [
+    {
+      "mazzo": "mente",
+      "carta": "Bomba mentale",
+      "partite_giocata": 530,
+      "vittorie_su_100": 76.2
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 991,
+      "vittorie_su_100": 75.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Drago marino",
+      "partite_giocata": 1180,
+      "vittorie_su_100": 68.0
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 1229,
+      "vittorie_su_100": 66.9
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Congegno per malati",
+      "partite_giocata": 891,
+      "vittorie_su_100": 65.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Decafantasia del prodotto mentale",
+      "partite_giocata": 984,
+      "vittorie_su_100": 63.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Microrivelazione",
+      "partite_giocata": 1017,
+      "vittorie_su_100": 63.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 735,
+      "vittorie_su_100": 63.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 789,
+      "vittorie_su_100": 62.9
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Mangiapietrame",
+      "partite_giocata": 949,
+      "vittorie_su_100": 62.9
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Inciampare",
+      "partite_giocata": 884,
+      "vittorie_su_100": 62.7
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Periodo",
+      "partite_giocata": 1052,
+      "vittorie_su_100": 61.9
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Rimorso",
+      "partite_giocata": 1041,
+      "vittorie_su_100": 61.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Studioso generico",
+      "partite_giocata": 1823,
+      "vittorie_su_100": 61.6
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 1550,
+      "vittorie_su_100": 61.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Malattia del prione",
+      "partite_giocata": 1092,
+      "vittorie_su_100": 60.6
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 781,
+      "vittorie_su_100": 60.6
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Obliterare",
+      "partite_giocata": 949,
+      "vittorie_su_100": 60.4
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Big EB 7600",
+      "partite_giocata": 688,
+      "vittorie_su_100": 60.2
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "V.C. 34 Il Vagabondo",
+      "partite_giocata": 776,
+      "vittorie_su_100": 60.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 573,
+      "vittorie_su_100": 60.0
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 712,
+      "vittorie_su_100": 58.7
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 761,
+      "vittorie_su_100": 58.2
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Pietra di legno",
+      "partite_giocata": 1044,
+      "vittorie_su_100": 57.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sala studi",
+      "partite_giocata": 1073,
+      "vittorie_su_100": 57.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Biblioliblioteca",
+      "partite_giocata": 1045,
+      "vittorie_su_100": 55.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Macchina per le macchine",
+      "partite_giocata": 1109,
+      "vittorie_su_100": 54.0
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Olio per guarnizioni meccaniche",
+      "partite_giocata": 1246,
+      "vittorie_su_100": 48.3
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Centrale di produzione R-13",
+      "partite_giocata": 657,
+      "vittorie_su_100": 46.6
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "G.R. Imperfect Machine",
+      "partite_giocata": 1827,
+      "vittorie_su_100": 42.1
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Fonderia BioTech",
+      "partite_giocata": 920,
+      "vittorie_su_100": 40.9
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Maiale",
+      "partite_giocata": 794,
+      "vittorie_su_100": 40.9
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Caverna",
+      "partite_giocata": 885,
+      "vittorie_su_100": 40.3
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Ingegnere",
+      "partite_giocata": 1708,
+      "vittorie_su_100": 40.2
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Raffinamento BioTech",
+      "partite_giocata": 113,
+      "vittorie_su_100": 38.9
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Granaio",
+      "partite_giocata": 897,
+      "vittorie_su_100": 38.1
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 772,
+      "vittorie_su_100": 37.6
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 1201,
+      "vittorie_su_100": 36.1
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 676,
+      "vittorie_su_100": 36.1
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 730,
+      "vittorie_su_100": 35.8
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Campi giurati",
+      "partite_giocata": 603,
+      "vittorie_su_100": 33.0
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Campo agricolo",
+      "partite_giocata": 629,
+      "vittorie_su_100": 32.4
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Praterie",
+      "partite_giocata": 613,
+      "vittorie_su_100": 32.3
+    },
+    {
+      "mazzo": "meccanico",
+      "carta": "Sede del seme",
+      "partite_giocata": 353,
+      "vittorie_su_100": 29.7
+    }
+  ],
+  "mente_vince_su_100": 59.9,
+  "intervallo_95_mente": [
+    57.7,
+    62.0
+  ]
+}

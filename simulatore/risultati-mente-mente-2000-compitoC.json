@@ -1,0 +1,473 @@
+{
+  "partite": 2000,
+  "mazzo_primo_meta": "mente",
+  "mazzo_secondo_meta": "mente",
+  "posti_scambiati": false,
+  "semi_accoppiati": false,
+  "vittorie_primo": 1012,
+  "vittorie_secondo": 988,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+    "mente": 2000
+  },
+  "vittorie_mazzo_da_primo": {
+    "mente": 1012
+  },
+  "vittorie_mazzo_da_secondo": {
+    "mente": 988
+  },
+  "partite_per_mazzo": {
+    "mente": 4000
+  },
+  "turni_media": 17.5,
+  "turni_mediana": 17,
+  "turni_massimo": 41,
+  "primo_vince_su_100": 50.6,
+  "intervallo_confidenza_95_su_100": [
+    48.4,
+    52.8
+  ],
+  "colpo_finale": [
+    [
+      "Torturatore di Valdiria",
+      504
+    ],
+    [
+      "Golem schizofrenico",
+      501
+    ],
+    [
+      "Studioso generico",
+      487
+    ],
+    [
+      "Drago marino",
+      459
+    ],
+    [
+      "Fossa Aberrante",
+      29
+    ],
+    [
+      "mazzo finito",
+      20
+    ]
+  ],
+  "giocate_totali": [
+    [
+      "Studioso generico",
+      6768
+    ],
+    [
+      "Sentinella metaforica",
+      4441
+    ],
+    [
+      "Golem schizofrenico",
+      2396
+    ],
+    [
+      "Sala studi",
+      2235
+    ],
+    [
+      "Macchina per le macchine",
+      2208
+    ],
+    [
+      "Biblioliblioteca",
+      2188
+    ],
+    [
+      "Malattia del prione",
+      2180
+    ],
+    [
+      "Pietra di legno",
+      2174
+    ],
+    [
+      "Drago marino",
+      2155
+    ],
+    [
+      "Periodo",
+      2142
+    ],
+    [
+      "Rimorso",
+      2130
+    ],
+    [
+      "Inciampare",
+      2083
+    ],
+    [
+      "Microrivelazione",
+      2054
+    ],
+    [
+      "Torturatore di Valdiria",
+      2000
+    ],
+    [
+      "Mangiapietrame",
+      1937
+    ],
+    [
+      "Obliterare",
+      1937
+    ],
+    [
+      "Congegno per malati",
+      1737
+    ],
+    [
+      "Decafantasia del prodotto mentale",
+      1734
+    ],
+    [
+      "Lago di ghiacciavite",
+      1591
+    ],
+    [
+      "Viadotto qualunque",
+      1530
+    ],
+    [
+      "Monti dei miracoli",
+      1519
+    ],
+    [
+      "Cava di cristalloidi",
+      1494
+    ],
+    [
+      "Sentiero dei miracoli",
+      1448
+    ],
+    [
+      "Neroinina di Gulliver",
+      1186
+    ],
+    [
+      "Necronegoziare",
+      1112
+    ],
+    [
+      "Bomba mentale",
+      849
+    ]
+  ],
+  "effetti": [
+    [
+      "pescate",
+      44691
+    ],
+    [
+      "attacchi_dichiarati",
+      23695
+    ],
+    [
+      "attiva_Pietra di legno",
+      9533
+    ],
+    [
+      "coperture",
+      7925
+    ],
+    [
+      "espandi_conoscenza",
+      7327
+    ],
+    [
+      "golem_mantenimento",
+      6830
+    ],
+    [
+      "creature_morte",
+      4040
+    ],
+    [
+      "reliquie_giocate",
+      3634
+    ],
+    [
+      "studia_completata",
+      2847
+    ],
+    [
+      "counter",
+      2738
+    ],
+    [
+      "rimorso",
+      2130
+    ],
+    [
+      "inciampare",
+      2083
+    ],
+    [
+      "mangiapietrame",
+      1937
+    ],
+    [
+      "microrivelazione_A",
+      1937
+    ],
+    [
+      "ostruisci",
+      1734
+    ],
+    [
+      "ossessione",
+      1640
+    ],
+    [
+      "attacchi_struttura",
+      1554
+    ],
+    [
+      "torturatore_trappola",
+      1127
+    ],
+    [
+      "neroinina_persa",
+      1122
+    ],
+    [
+      "torturatore_scarto",
+      973
+    ],
+    [
+      "strutture_distrutte",
+      941
+    ],
+    [
+      "bomba_mentale",
+      849
+    ],
+    [
+      "cava_pesca",
+      831
+    ],
+    [
+      "viaggiare",
+      709
+    ],
+    [
+      "congegno_pesca",
+      670
+    ],
+    [
+      "rianimare",
+      637
+    ],
+    [
+      "counter_su_counter",
+      311
+    ],
+    [
+      "prione_trappola",
+      302
+    ],
+    [
+      "neroinina_mantenimento",
+      255
+    ],
+    [
+      "prione_tick",
+      248
+    ],
+    [
+      "attacchi_rifiutati_scambio",
+      224
+    ],
+    [
+      "fossa_aberrante",
+      221
+    ],
+    [
+      "dolore",
+      210
+    ],
+    [
+      "macchina_guarda_mano",
+      151
+    ],
+    [
+      "microrivelazione_B",
+      117
+    ],
+    [
+      "ossessione_rinasce",
+      78
+    ],
+    [
+      "prione_contatto",
+      23
+    ]
+  ],
+  "max_conoscenza_media": 5.56,
+  "max_conoscenza_p90": 15,
+  "max_conoscenza_massimo": 157,
+  "carta_vittorie_quando_giocata": [
+    {
+      "mazzo": "mente",
+      "carta": "Bomba mentale",
+      "partite_giocata": 849,
+      "vittorie_su_100": 70.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 2000,
+      "vittorie_su_100": 62.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Drago marino",
+      "partite_giocata": 2155,
+      "vittorie_su_100": 58.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Inciampare",
+      "partite_giocata": 2083,
+      "vittorie_su_100": 57.7
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 2396,
+      "vittorie_su_100": 57.6
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Decafantasia del prodotto mentale",
+      "partite_giocata": 1734,
+      "vittorie_su_100": 54.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Mangiapietrame",
+      "partite_giocata": 1937,
+      "vittorie_su_100": 54.3
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 1591,
+      "vittorie_su_100": 54.2
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Congegno per malati",
+      "partite_giocata": 1737,
+      "vittorie_su_100": 53.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 1494,
+      "vittorie_su_100": 53.6
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 3192,
+      "vittorie_su_100": 51.5
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Studioso generico",
+      "partite_giocata": 3663,
+      "vittorie_su_100": 51.5
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Microrivelazione",
+      "partite_giocata": 2054,
+      "vittorie_su_100": 51.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Periodo",
+      "partite_giocata": 2142,
+      "vittorie_su_100": 51.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Obliterare",
+      "partite_giocata": 1937,
+      "vittorie_su_100": 51.2
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Rimorso",
+      "partite_giocata": 2130,
+      "vittorie_su_100": 50.9
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Malattia del prione",
+      "partite_giocata": 2180,
+      "vittorie_su_100": 50.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 1186,
+      "vittorie_su_100": 49.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 1448,
+      "vittorie_su_100": 48.4
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 1519,
+      "vittorie_su_100": 48.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Sala studi",
+      "partite_giocata": 2235,
+      "vittorie_su_100": 47.8
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 1530,
+      "vittorie_su_100": 47.7
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Pietra di legno",
+      "partite_giocata": 2174,
+      "vittorie_su_100": 47.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Biblioliblioteca",
+      "partite_giocata": 2188,
+      "vittorie_su_100": 46.6
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Necronegoziare",
+      "partite_giocata": 1112,
+      "vittorie_su_100": 45.1
+    },
+    {
+      "mazzo": "mente",
+      "carta": "Macchina per le macchine",
+      "partite_giocata": 2208,
+      "vittorie_su_100": 41.6
+    }
+  ]
+}

@@ -346,6 +346,7 @@ class TestMente(unittest.TestCase):
         self.assertEqual(g.winner,1)
     def test_counter_e_inciampare(self):
         g=fresh("botanico","mente"); p,opp=g.players
+        set_terrain(g,opp,"Viadotto qualunque",0)  # pool counter: Citta' 1 + Viadotto 2
         opp.hand=["Obliterare"]; fix(g)
         p.hand=["Grande uomo verdura"]; p.mana=Counter({"Botanico":1,"Generico":3}); fix(g)
         g.play_creatures(p,opp)
@@ -505,13 +506,13 @@ class TestMente(unittest.TestCase):
         g=fresh("mente","mente"); p,opp=g.players
         # espandi: x cresce
         p.life=20; self.assertEqual(g.expand_knowledge(p,"test"),1)
-        self.assertEqual((p.life,p.conoscenza),(19,1))
+        self.assertEqual((p.life,p.conoscenza),(20,1))  # espandere non costa vita
         self.assertEqual(g.expand_knowledge(p,"test"),2)
-        self.assertEqual((p.life,p.conoscenza),(17,3))
+        self.assertEqual((p.life,p.conoscenza),(20,3))
         # Città: pesca con creatura che studia qui -> espande
         st=add_st(g,p,"Sala studi"); cr=add(g,p,"Studioso generico"); cr.covered=st
         life0,con0=p.life,p.conoscenza; g.draw_card(p,"test")
-        self.assertGreater(p.conoscenza,con0); self.assertLess(p.life,life0)
+        self.assertGreater(p.conoscenza,con0); self.assertEqual(p.life,life0)
         # Cava: avversario pesca, spendi 2 conoscenze e peschi
         set_terrain(g,opp,"Cava di cristalloidi",0); opp.conoscenza=2; opp.hand=[]
         fix(g); g.draw_card(p,"test")
@@ -530,6 +531,7 @@ class TestMente(unittest.TestCase):
     def test_bomba_golem_torturatore(self):
         g=fresh("mente","botanico"); p,opp=g.players
         cr=add(g,p,"Golem schizofrenico"); p.life=20
+        cr.maxhp=5; cr.hp=5  # Bomba: scambia atk/vita max (Golem base ora 3/4)
         p.hand=["Bomba mentale"]; p.mana=Counter({"Mente":2}); fix(g)
         g.play_spells(p,opp)
         self.assertEqual((cr.atk,cr.maxhp),(5,3)); self.assertGreater(p.conoscenza,0)
@@ -544,4 +546,106 @@ class TestMente(unittest.TestCase):
         add(g3,m,"Torturatore di Valdiria")
         self.assertIsNone(o3.lanes[0].trap); self.assertGreater(m.conoscenza,0)
 
+    def test_angelus_10_11_e_conoscenza_guarda(self):
+        # Angelus: vita esattamente 10/11 regole normali; <10 prima del danno resti a 1
+        for vita,perde in ((9,False),(10,True),(11,True)):
+            g=fresh("mente","botanico"); p,opp=g.players
+            p.life=vita; add(g,p,"Angelus Novus"); p.life=vita; g.winner=None; fix(g)
+            g.damage_player(p,20,"test")
+            self.assertEqual(g.winner is not None,perde,f"vita {vita}")
+            if not perde: self.assertEqual(p.life,1)
+        g=fresh("mente","botanico"); p,opp=g.players
+        add(g,p,"Angelus Novus"); p.life=12; g.check_angelus(p)
+        self.assertEqual(g.winner,1)
+        # Conoscenza guarda: paghi X vita, conoscenza non si spende, 1/turno
+        g2=fresh("mente","mente"); q=g2.players[0]
+        q.conoscenza=3; q.life=20
+        viste=g2.look_knowledge(q,2)
+        self.assertEqual(len(viste),2); self.assertEqual((q.life,q.conoscenza),(18,3))
+        self.assertIsNone(g2.look_knowledge(q,1))
+    def test_marino_pila_capienza_macchina(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        set_terrain(g,p,"Lago di ghiacciavite",1)
+        self.assertNotIn(1,g.creature_lanes(p,"Studioso generico"))
+        self.assertIn(1,g.creature_lanes(p,"Drago marino"))
+        # Marino non-Mente: identita' ignorata sul Terreno Marino
+        import simulatore as sim
+        sim.CARDS["Prova Marino Botanico"]=sim.C("Creatura",{"Botanico":1},1,1,{},"Bestia Marina",False,{"marino":True})
+        try:
+            self.assertIn(1,g.creature_lanes(p,"Prova Marino Botanico"))
+        finally:
+            del sim.CARDS["Prova Marino Botanico"]
+        set_terrain(g,p,"Fossa Aberrante",1)
+        self.assertNotIn(1,g.creature_lanes(p,"Studioso generico"))
+        # Pila: Necronegoziare sul counter avversario salva la Magia
+        g2=fresh("mente","mente"); a,b=g2.players
+        set_terrain(g2,a,"Città del risentimento",0); set_terrain(g2,b,"Città del risentimento",0)
+        for ln in a.lanes+b.lanes: ln.age=2
+        a.hand=["Necronegoziare"]; b.hand=["Necronegoziare"]; a.life=b.life=10; fix(g2)
+        self.assertFalse(g2.try_counter(a,"Carnificazione"))
+        self.assertEqual(b.life,11)  # proprietario del counter annullato: +1 (costo Necro)
+        # Necronegoziare semplice: vita al proprietario della Magia annullata
+        g3=fresh("mente","mente"); a,b=g3.players
+        set_terrain(g3,b,"Città del risentimento",0)
+        for ln in a.lanes+b.lanes: ln.age=2
+        a.hand=[]; b.hand=["Necronegoziare"]; a.life=b.life=10; fix(g3)
+        self.assertTrue(g3.try_counter(a,"Carnificazione"))
+        self.assertEqual((a.life,b.life),(14,10))
+        # Capienza 2 + Macchina 1/turno
+        g4=fresh("mente","botanico"); a,b=g4.players
+        st=add_st(g4,a,"Macchina per le macchine")
+        for _ in range(3):
+            cr=add(g4,a,"Studioso generico")
+        a.mana=Counter({"Generico":3}); fix(g4)
+        g4.cover_move(a,b)
+        self.assertLessEqual(sum(1 for c in a.all_creatures() if c.covered is st),2)
+        a.hand=["Periodo","Rimorso"]
+        self.assertIsNotNone(g4.macchina_look(a,b))
+        self.assertIsNone(g4.macchina_look(a,b))
+    def test_coerenza_fonte_unica_testi(self):
+        import simulatore as sim
+        self.assertTrue(sim.CARD_TEXTS,"carte-testi.json non caricato")
+        for name,card in sim.CARD_TEXTS.items():
+            sim_name=name if name in sim.CARDS else next(
+                (a for a in card.get("alias",[]) if a in sim.CARDS),None)
+            self.assertIsNotNone(sim_name,f"{name} assente nel pool simulatore")
+            self.assertEqual(sim.ctype(sim_name),card["kind"],name)
+            self.assertEqual(dict(sim.ccost(sim_name)),card["cost"],name)
+        self.assertIn("Conoscenza / Espandi la conoscenza",sim.GLOSSARIO)
+
+
 if __name__=="__main__": unittest.main()
+
+class TestAuditControlli(unittest.TestCase):
+    """Controlli obbligatori audit 2026-12-20: il simulatore deve sbilanciare
+    quando gli input sono sbilanciati (niente pareggio artificiale)."""
+    def test_forte_vs_debole_sbilanciato(self):
+        from simulatore import run
+        r=run(400,100000,deck_a="controllo-forte",deck_b="controllo-debole",
+              swap_seats=True,paired_seeds=True,workers=2,controlli=False)
+        self.assertGreaterEqual(r["vittorie_per_mazzo"]["controllo-forte"],320)  # >=80%
+    def test_vita_e_mano_asimmetriche(self):
+        from simulatore import run
+        r=run(400,100000,deck_a="botanico",deck_b="botanico-bis",life_a=22,life_b=10,
+              swap_seats=True,paired_seeds=True,workers=2,controlli=False)
+        self.assertGreaterEqual(r["vittorie_per_mazzo"]["botanico"],240)  # >=60%
+        r=run(400,100000,deck_a="botanico",deck_b="botanico-bis",hand_a=5,hand_b=3,
+              swap_seats=True,paired_seeds=True,workers=2,controlli=False)
+        self.assertGreaterEqual(r["vittorie_per_mazzo"]["botanico"],220)  # >=55%
+    def test_lookahead_non_concede_lethal(self):
+        # Scambio pari 3/3 vs 3/3 ma dietro il bloccante c'e' un 5 attacco:
+        # morire apre la lane e concede lethal il turno dopo -> non attaccare.
+        g=fresh(); p,opp=g.players
+        set_terrain(g,opp,"Viadotto qualunque",1)
+        cr=add(g,p,"Negania dei Fiori"); p.life=4
+        b=add(g,opp,"Torturatore di Valdiria")  # 4/3
+        # se Negania muore e Torturatore resta: faccia 4 il turno dopo = lethal
+        self.assertEqual(g.face_potential(opp,p),0)
+        self.assertLess(g.lookahead_trade(p,opp,cr,b,a_dies=True,b_dies=False),-10)
+        # se invece muore il bloccante e Negania resta: lane aperta, valore >=0
+        self.assertGreaterEqual(g.lookahead_trade(p,opp,cr,b,a_dies=False,b_dies=True),0)
+    def test_varianti_legali(self):
+        for name in ("botanico-aggro","botanico-controllo","mente-aggro","mente-controllo",
+                     "luce-aggro","luce-controllo","meccanico-aggro","meccanico-controllo",
+                     "controllo-forte","controllo-debole"):
+            self.assertEqual(validate_deck(DECKS[name]["carte"]),[],name)

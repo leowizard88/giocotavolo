@@ -1,0 +1,130 @@
+{
+  "base": {
+    "su_100_campo": 94.5,
+    "dettaglio": {
+      "botanico": 96.3,
+      "luce": 95.2,
+      "meccanico": 92.0
+    }
+  },
+  "viadotto_slot2": {
+    "su_100_campo": 94.5,
+    "dettaglio": {
+      "botanico": 96.3,
+      "luce": 95.2,
+      "meccanico": 92.0
+    }
+  },
+  "lago_3mana": {
+    "su_100_campo": 94.4,
+    "dettaglio": {
+      "botanico": 96.3,
+      "luce": 95.0,
+      "meccanico": 91.8
+    }
+  },
+  "lago_2mana": {
+    "su_100_campo": 94.1,
+    "dettaglio": {
+      "botanico": 96.2,
+      "luce": 94.5,
+      "meccanico": 91.7
+    }
+  },
+  "citta_1mana": {
+    "su_100_campo": 87.2,
+    "dettaglio": {
+      "botanico": 90.7,
+      "luce": 86.5,
+      "meccanico": 84.5
+    }
+  },
+  "cava_1mana": {
+    "su_100_campo": 93.5,
+    "dettaglio": {
+      "botanico": 95.7,
+      "luce": 93.8,
+      "meccanico": 91.0
+    }
+  },
+  "neroinina_2mana": {
+    "su_100_campo": 94.1,
+    "dettaglio": {
+      "botanico": 95.5,
+      "luce": 94.7,
+      "meccanico": 92.2
+    }
+  },
+  "terreni_mente_budget": {
+    "su_100_campo": 80.9,
+    "dettaglio": {
+      "botanico": 84.0,
+      "luce": 79.5,
+      "meccanico": 79.2
+    }
+  },
+  "golem_3_4": {
+    "su_100_campo": 93.4,
+    "dettaglio": {
+      "botanico": 96.3,
+      "luce": 93.7,
+      "meccanico": 90.3
+    }
+  },
+  "torturatore_4_3": {
+    "su_100_campo": 94.1,
+    "dettaglio": {
+      "botanico": 96.3,
+      "luce": 94.5,
+      "meccanico": 91.3
+    }
+  },
+  "drago_3_2": {
+    "su_100_campo": 94.1,
+    "dettaglio": {
+      "botanico": 96.2,
+      "luce": 94.2,
+      "meccanico": 92.0
+    }
+  },
+  "studioso_costo2": {
+    "su_100_campo": 93.9,
+    "dettaglio": {
+      "botanico": 96.3,
+      "luce": 94.0,
+      "meccanico": 91.3
+    }
+  },
+  "inciampare_costo4": {
+    "su_100_campo": 93.8,
+    "dettaglio": {
+      "botanico": 95.7,
+      "luce": 94.7,
+      "meccanico": 91.2
+    }
+  },
+  "bomba_costo3": {
+    "su_100_campo": 94.1,
+    "dettaglio": {
+      "botanico": 96.3,
+      "luce": 94.7,
+      "meccanico": 91.3
+    }
+  },
+  "creature_mente_nerf": {
+    "su_100_campo": 92.4,
+    "dettaglio": {
+      "botanico": 96.0,
+      "luce": 91.8,
+      "meccanico": 89.5
+    }
+  },
+  "pacchetto_mente": {
+    "su_100_campo": 84.4,
+    "dettaglio": {
+      "botanico": 88.8,
+      "luce": 83.0,
+      "meccanico": 81.5
+    }
+  }
+}

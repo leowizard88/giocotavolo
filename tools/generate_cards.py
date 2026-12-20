@@ -849,13 +849,21 @@ def make_card(c):
         x-=32
     # description box
     d.rounded_rectangle([40,486,472,676],10,fill=(250,246,232),outline=(35,32,28),width=5)
-    bf=ImageFont.truetype(SERIF_R,23)
-    lines=wrap(d,c["text"],bf,396)[:6]
-    y=506
+    # testo completo dalla fonte unica: font ridotto finche' entra nel box, mai troncato
+    size=23
+    while size>11:
+        bf=ImageFont.truetype(SERIF_R,size)
+        lines=wrap(d,c["text"],bf,396)
+        if len(lines)*(size+7)<=178: break
+        size-=1
+    bf=ImageFont.truetype(SERIF_R,size)
+    lines=wrap(d,c["text"],bf,396)
+    assert len(lines)*(size+7)<=186, (c["name"],len(lines),size)
+    y=500
     for ln in lines:
         tw=d.textlength(ln,font=bf)
         d.text(((W-tw)/2+8,y),ln,font=bf,fill=(52,46,38))
-        y+=30
+        y+=size+7
     if c["kind"]=="Creatura":
         for i,val in enumerate([c["atk"],c["hp"]]):
             x0=40+i*54

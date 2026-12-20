@@ -1,0 +1,58 @@
+botanico vs mente {'mente': 928, 'botanico': 1072} med 20 fossa 205
+botanico vs luce {'luce': 1038, 'botanico': 962} med 17 fossa 0
+botanico vs meccanico {'botanico': 971, 'meccanico': 1029} med 18 fossa 0
+mente vs luce {'mente': 891, 'luce': 1109} med 18 fossa 140
+mente vs meccanico {'mente': 812, 'meccanico': 1188} med 18 fossa 142
+luce vs meccanico {'meccanico': 1065, 'luce': 935} med 16 fossa 0
+botanico-aggro vs mente {'botanico-aggro': 1492, 'mente': 508} med 15 fossa 148
+botanico-aggro vs luce {'botanico-aggro': 1372, 'luce': 628} med 14 fossa 0
+botanico-aggro vs meccanico {'botanico-aggro': 1316, 'meccanico': 684} med 14 fossa 0
+botanico-controllo vs mente {'botanico-controllo': 1045, 'mente': 955} med 21 fossa 240
+botanico-controllo vs luce {'botanico-controllo': 922, 'luce': 1078} med 18 fossa 0
+botanico-controllo vs meccanico {'botanico-controllo': 872, 'meccanico': 1128} med 18 fossa 0
+mente-aggro vs botanico {'mente-aggro': 1603, 'botanico': 397} med 16 fossa 100
+mente-aggro vs luce {'mente-aggro': 1520, 'luce': 480} med 15 fossa 73
+mente-aggro vs meccanico {'mente-aggro': 1433, 'meccanico': 567} med 15 fossa 72
+mente-controllo vs botanico {'botanico': 1033, 'mente-controllo': 967} med 25 fossa 251
+mente-controllo vs luce {'mente-controllo': 949, 'luce': 1051} med 22 fossa 170
+mente-controllo vs meccanico {'meccanico': 1142, 'mente-controllo': 858} med 22 fossa 145
+luce-aggro vs botanico {'botanico': 591, 'luce-aggro': 1409} med 15 fossa 0
+luce-aggro vs mente {'mente': 458, 'luce-aggro': 1542} med 15 fossa 79
+luce-aggro vs meccanico {'meccanico': 614, 'luce-aggro': 1386} med 14 fossa 0
+luce-controllo vs botanico {'luce-controllo': 1252, 'botanico': 748} med 17 fossa 0
+luce-controllo vs mente {'mente': 739, 'luce-controllo': 1261} med 18 fossa 149
+luce-controllo vs meccanico {'luce-controllo': 1247, 'meccanico': 753} med 16 fossa 0
+meccanico-aggro vs botanico {'meccanico-aggro': 1413, 'botanico': 587} med 16 fossa 0
+meccanico-aggro vs mente {'meccanico-aggro': 1546, 'mente': 454} med 16 fossa 116
+meccanico-aggro vs luce {'meccanico-aggro': 1425, 'luce': 575} med 14 fossa 0
+meccanico-controllo vs botanico {'botanico': 1017, 'meccanico-controllo': 983} med 18 fossa 0
+meccanico-controllo vs mente {'meccanico-controllo': 1139, 'mente': 861} med 19 fossa 153
+meccanico-controllo vs luce {'luce': 1029, 'meccanico-controllo': 971} med 17 fossa 0
+botanico-aggro vs botanico-controllo {'botanico-aggro': 1451, 'botanico-controllo': 549} med 15 fossa 0
+mente-aggro vs mente-controllo {'mente-aggro': 1653, 'mente-controllo': 347} med 20 fossa 171
+luce-aggro vs luce-controllo {'luce-controllo': 822, 'luce-aggro': 1178} med 15 fossa 0
+meccanico-aggro vs meccanico-controllo {'meccanico-aggro': 1474, 'meccanico-controllo': 526} med 15 fossa 0
+botanico-aggro vs botanico {'botanico-aggro': 1391, 'botanico': 609} med 15 fossa 0
+botanico-controllo vs botanico {'botanico-controllo': 911, 'botanico': 1089} med 21 fossa 0
+mente-aggro vs mente {'mente-aggro': 1659, 'mente': 341} med 16 fossa 167
+mente-controllo vs mente {'mente-controllo': 1170, 'mente': 830} med 26 fossa 363
+luce-aggro vs luce {'luce': 570, 'luce-aggro': 1430} med 14 fossa 0
+luce-controllo vs luce {'luce-controllo': 1297, 'luce': 703} med 16 fossa 0
+meccanico-aggro vs meccanico {'meccanico-aggro': 1427, 'meccanico': 573} med 14 fossa 0
+meccanico-controllo vs meccanico {'meccanico': 1055, 'meccanico-controllo': 945} med 17 fossa 0
+vita18 primo% 49.1 med 17
+vita20 primo% 48.8 med 18
+vita22 primo% 48.0 med 19
+vita24 primo% 48.1 med 20
+vita26 primo% 47.4 med 21
+mazzo26 primo% 49.5 med 19
+mazzo28 primo% 49.0 med 19
+mazzo30 primo% 48.0 med 19
+mazzo32 primo% 49.3 med 19
+mazzo36 primo% 50.2 med 18
+mano4 primo% 49.0 med 20
+mano5 primo% 48.0 med 19
+mano6 primo% 49.2 med 18
+mano7 primo% 49.5 med 18
+carte top [{'mazzo': 'botanico-aggro', 'carta': 'Lillà oscuro', 'partite_giocata': 396, 'vittorie_su_100': 94.4}, {'mazzo': 'botanico-aggro', 'carta': 'Florucertola', 'partite_giocata': 2298, 'vittorie_su_100': 94.0}, {'mazzo': 'botanico', 'carta': 'Bonosmaitropekia', 'partite_giocata': 288, 'vittorie_su_100': 93.4}, {'mazzo': 'mente-aggro', 'carta': 'Torturatore di Valdiria', 'partite_giocata': 3902, 'vittorie_su_100': 90.0}, {'mazzo': 'mente-aggro', 'carta': 'Lago di ghiacciavite', 'partite_giocata': 3877, 'vittorie_su_100': 89.6}, {'mazzo': 'luce-aggro', 'carta': 'Lillà oscuro', 'partite_giocata': 676, 'vittorie_su_100': 89.3}, {'mazzo': 'botanico-controllo', 'carta': 'Bonosmaitropekia', 'partite_giocata': 312, 'vittorie_su_100': 88.5}, {'mazzo': 'botanico-aggro', 'carta': 'Cavalier Arbusto', 'partite_giocata': 5940, 'vittorie_su_100': 87.3}, {'mazzo': 'mente-aggro', 'carta': 'Drago marino', 'partite_giocata': 3895, 'vittorie_su_100': 87.3}, {'mazzo': 'luce-aggro', 'carta': 'Florucertola', 'partite_giocata': 4295, 'vittorie_su_100': 86.6}]
+carte bottom [{'mazzo': 'mente', 'carta': 'Cava di cristalloidi', 'partite_giocata': 8220, 'vittorie_su_100': 32.5}, {'mazzo': 'botanico-aggro', 'carta': 'Mercato', 'partite_giocata': 976, 'vittorie_su_100': 32.5}, {'mazzo': 'mente', 'carta': 'Viadotto qualunque', 'partite_giocata': 8634, 'vittorie_su_100': 32.1}, {'mazzo': 'mente', 'carta': 'Sentiero dei miracoli', 'partite_giocata': 8072, 'vittorie_su_100': 31.7}, {'mazzo': 'luce', 'carta': 'Monti dei miracoli', 'partite_giocata': 6456, 'vittorie_su_100': 31.4}, {'mazzo': 'luce', 'carta': 'Luria', 'partite_giocata': 7168, 'vittorie_su_100': 31.3}, {'mazzo': 'mente', 'carta': 'Necronegoziare', 'partite_giocata': 1471, 'vittorie_su_100': 29.0}, {'mazzo': 'meccanico-controllo', 'carta': 'Aggrovigliare', 'partite_giocata': 1383, 'vittorie_su_100': 25.3}, {'mazzo': 'botanico-controllo', 'carta': 'Mercato', 'partite_giocata': 1607, 'vittorie_su_100': 22.0}, {'mazzo': 'botanico', 'carta': 'Mercato', 'partite_giocata': 2814, 'vittorie_su_100': 21.7}]
