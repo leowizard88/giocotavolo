@@ -56,9 +56,9 @@ class TestBase(unittest.TestCase):
                or sim.cextra(n).get("solo_upgrade")
                or sim.cextra(n).get("solo_speciale")
                or sim.cextra(n).get("solo_trasformazione")]
-        self.assertEqual(len(CARDS),239)
-        self.assertEqual(len(fuori),17,fuori)
-        self.assertEqual(len(CARDS)-len(fuori),222)
+        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(fuori),18,fuori)
+        self.assertEqual(len(CARDS)-len(fuori),226)
         alias={"Luria":"Luria (Citta)","Olio per guarnizioni meccaniche":"Olio per guarnizioni",
                "Lillà oscuro":"Lilla oscuro","Città del risentimento":"Citta del risentimento"}
         for n in fuori:
@@ -747,7 +747,7 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),239)  # 181 pool + 2 token (18 carte 15:11)
+        self.assertEqual(len(CARDS),244)  # 181 pool + 2 token (18 carte 15:11)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
@@ -932,7 +932,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
      "Testuggine temporale","Anziano","Architettare",
      "Stregone della solitudine","Endocanalizzatore"]
     def test_pool_tipi_costi_mazzi(self):
-        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(CARDS),244)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         from simulatore import ccost
         self.assertEqual(ctype("Pioggia"),"Incantesimo")
@@ -1223,7 +1223,7 @@ class TestSangueBotanico28(unittest.TestCase):
      "Taglio viperico","Deformazione innaturale","Blob di liane",
      "Fantasma silvestre"]
     def test_pool_mazzi_costi(self):
-        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(CARDS),244)
         for c in self.NUOVE+["Zombie","Cristallo di mana"]:
             self.assertIn(c,CARDS,c)
         from simulatore import ccost
@@ -1430,7 +1430,7 @@ class TestCarte1511(unittest.TestCase):
      "Grande tundra piangente","Mecenate erbivoro","Malumaca",
      "Fauno performativo","Richiamo della natura"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(CARDS),244)
         for c in self.NUOVE: self.assertIn(c,CARDS,c)
         from simulatore import ccost, CARDS as C2
         self.assertEqual(C2["Lande di cemento"][4],{"Generico":4})
@@ -1563,7 +1563,7 @@ class TestCarteNuoveSera20261220(unittest.TestCase):
      "Cataclisma divino","Tempesta mentale","Terremoto meccanico",
      "Valanga di sangue","Ritorno all'humus"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(CARDS),244)
         for c in self.NUOVE+["Bolla di sangue"]: self.assertIn(c,CARDS,c)
         from simulatore import ccost
         self.assertEqual(ccost("Severance"),{"Generico":2})  # nerf Leonardo: 2 generici
@@ -2137,7 +2137,7 @@ class TestOmini20261220(unittest.TestCase):
     """Omini Leonardo 2026-12-20: effetto per carta, glossario, starter."""
     def test_pool_testi_glossario_starter(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(CARDS),244)
         for name in ("Regolatore MKULTRA","Omino rosso","Omino verde","Omino blu",
                      "Ominidi","Omino divertente","Omino nero","Omino del male","Omino del bene",
                      "Re omino","Omino di cristallo","Omino fantasma","Macina omini","Coppia di omini",
@@ -2395,7 +2395,7 @@ class TestOmini20261220(unittest.TestCase):
         self.assertEqual(opp.life,vita_opp-1)
     def test_cava_di_cristalli(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(CARDS),244)
         self.assertEqual(sim.CARDS["Cava di cristalli"][1],{})  # costo 0 dichiarato
         self.assertEqual(sim.CARDS["Cava di cristalli"][5],2)   # 2 slot
         self.assertEqual(sim.CARDS["Cava di cristalli"][4],{})  # niente mana
@@ -2435,7 +2435,7 @@ class TestOmini20261220(unittest.TestCase):
 class TestAkranosLuce20261220(unittest.TestCase):
     def test_pool_e_terreni(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),239)
+        self.assertEqual(len(CARDS),244)
         self.assertEqual(CARDS["Laghetto celeste"][4],{"Luce":3})
         self.assertEqual(CARDS["Laghetto celeste"][5],2)
         self.assertEqual(CARDS["Grande tempio di Akranos"][4],{"Luce":4})
@@ -2512,5 +2512,262 @@ class TestAkranosLuce20261220(unittest.TestCase):
         vita=opp.life; g.combat(p,opp)
         self.assertGreaterEqual(p.effects["akranos_buff_attaccanti"],1)
         self.assertLess(opp.life,vita); g.check()
+
+
+class TestPlasmicDuplodiotaCervoGiocattolo20261220(unittest.TestCase):
+    def test_pool_testi_starter_luce(self):
+        import simulatore as sim
+        self.assertEqual(len(CARDS),244)
+        for n in ("Plasmic","Duplodiota","Cervo felice","Giocattolo eterno","Miracolo"):
+            self.assertIn(n,CARDS); self.assertIn(n,sim.CARD_TEXTS)
+        self.assertEqual(sim.CARD_TEXTS["Miracolo"]["stato"],"token/forma")
+        self.assertIn("Miracolo",sim.GLOSSARIO)
+        self.assertTrue(validate_deck(["Miracolo"]+["Maiale"]*29))
+        luce=DECKS["luce"]["carte"]
+        self.assertEqual(luce.count("Cervo felice"),2)
+        self.assertEqual(luce.count("Giocattolo eterno"),1)
+        self.assertEqual(validate_deck(luce),[])
+        self.assertEqual(CARDS["Plasmic"][1],{"Generico":1})
+        self.assertEqual(CARDS["Duplodiota"][2:4],(1,1))
+        self.assertEqual(CARDS["Cervo felice"][1],{"Luce":2})
+        self.assertEqual(CARDS["Giocattolo eterno"][1],{"Luce":2,"Generico":1})
+
+    def test_plasmic_clone_costo_stati_una_volta_e_riclona(self):
+        g=fresh(); p,opp=g.players
+        plasmic=add(g,p,"Plasmic",lane=1,sick=True)
+        add(g,p,"Maiale",lane=1)
+        plasmic.counters=1; plasmic.maxhp=2; plasmic.hp=1  # 1 danno, 1 counter
+        p.mana=Counter({"Botanico":1,"Generico":3})
+        target=[c for c in p.all_creatures() if c.name=="Maiale"][0]
+        self.assertTrue(g.plasmic_clone(p,plasmic,target))
+        self.assertEqual(plasmic.name,"Maiale")
+        self.assertEqual(plasmic.card_name,"Plasmic")
+        self.assertEqual((plasmic.atk,plasmic.hp,plasmic.maxhp),(2,1,2))
+        self.assertTrue(plasmic.sick); self.assertTrue(plasmic.plasmic)
+        self.assertEqual(sum(p.mana.values()),0)  # 1B+1G del Maiale +2G
+        # una volta per turno
+        p.mana=Counter({"Botanico":2,"Generico":3})
+        self.assertFalse(g.plasmic_clone(p,plasmic,target))
+        # turno dopo riclona una creatura diversa pagando il nuovo costo+2
+        negania=add(g,p,"Negania dei Fiori",lane=1)
+        g.turn+=1
+        self.assertTrue(g.plasmic_clone(p,plasmic,negania))
+        self.assertEqual(plasmic.name,"Negania dei Fiori")
+        self.assertEqual((plasmic.atk,plasmic.hp,plasmic.maxhp),(3,2,3))
+        g.check()
+
+    def test_plasmic_coperto_identita_leggendaria_niente_etb(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Praterie",0); set_terrain(g,p,"Grande tempio di Akranos",1)
+        plasmic=add(g,p,"Plasmic",lane=0)
+        ak=add(g,p,"Akranos sovrano dei cieli",lane=1)
+        st=add_st(g,p,"Granaio",lane=0)
+        g.enter_structure(p,plasmic,st)
+        p.mana=Counter({"Luce":3,"Generico":5})
+        self.assertTrue(g.plasmic_clone(p,plasmic,ak))  # anche coperto
+        self.assertIs(plasmic.covered,st)  # resta coperto
+        self.assertEqual(plasmic.name,"Akranos sovrano dei cieli")
+        self.assertTrue(plasmic.leggendaria)  # copia coesiste con originale
+        self.assertIn(ak,p.all_creatures())
+        self.assertEqual(plasmic.akranos_turni,0)
+        g.check()  # identita' Luce su Praterie: legale, resta sulla lane
+        # niente ETB: clonare Guerriero divergente non da' il counter Scudo
+        g2=fresh(); a,b=g2.players
+        set_terrain(g2,a,"Luria",1)
+        pl=add(g2,a,"Plasmic",lane=1)
+        div=add(g2,a,"Guerriero divergente",lane=1)
+        self.assertEqual(div.scudo,1)
+        a.mana=Counter({"Luce":1,"Meccanico":1,"Generico":2})
+        self.assertTrue(g2.plasmic_clone(a,pl,div))
+        self.assertEqual(pl.scudo,0)
+        # bersaglio coperto illegale, nessun pagamento
+        g3=fresh(); a,b=g3.players
+        pl=add(g3,a,"Plasmic",lane=1); maiale=add(g3,a,"Maiale",lane=1)
+        st=add_st(g3,a,"Granaio",lane=1); g3.enter_structure(a,maiale,st)
+        a.mana=Counter({"Botanico":1,"Generico":3})
+        self.assertFalse(g3.plasmic_clone(a,pl,maiale))
+        self.assertEqual(sum(a.mana.values()),4)
+
+    def test_plasmic_danno_conservato_uccide_e_ia(self):
+        g=fresh(); p,opp=g.players
+        plasmic=add(g,p,"Plasmic",lane=1)
+        maiale=add(g,p,"Maiale",lane=1)
+        plasmic.maxhp=3; plasmic.hp=1  # 2 danni conservati, nuova vita 1
+        p.mana=Counter({"Botanico":1,"Generico":3})
+        self.assertTrue(g.plasmic_clone(p,plasmic,maiale))
+        self.assertNotIn(plasmic,p.all_creatures())
+        self.assertIn("Plasmic",p.grave)
+        # IA: clona il Paladino se il guadagno supera il costo
+        g2=fresh(); a,b=g2.players
+        set_terrain(g2,a,"Luria",1)
+        pl=add(g2,a,"Plasmic",lane=1)
+        add(g2,a,"Paladino di Combrance",lane=1)
+        a.mana=Counter({"Luce":3,"Generico":3})
+        g2.activations(a,b)
+        self.assertEqual(pl.name,"Paladino di Combrance")
+
+    def test_duplodiota_innesco_token_coperto_e_snapshot(self):
+        g=fresh(); p,opp=g.players
+        duo=add(g,p,"Duplodiota",lane=1)
+        maiale=add(g,opp,"Maiale",lane=1)
+        g.kill_creature(opp,maiale,"test")
+        tokens=[c for c in p.all_creatures() if c.name=="Duplodiota" and c.token]
+        self.assertEqual(len(tokens),1)
+        self.assertEqual(tokens[0].lane,1)
+        self.assertEqual((tokens[0].atk,tokens[0].hp),(1,1))
+        # morte di una propria creatura: nessun innesco
+        mio=add(g,p,"Maiale",lane=1)
+        g.kill_creature(p,mio,"test")
+        self.assertEqual(len([c for c in p.all_creatures()
+                              if c.name=="Duplodiota"]),2)
+        # due Duplodiota (uno coperto) -> due token, i nuovi non
+        # innescano la stessa morte (totale 4, non di piu')
+        g2=fresh(); a,b=g2.players
+        d1=add(g2,a,"Duplodiota",lane=1); d2=add(g2,a,"Duplodiota",lane=1)
+        st=add_st(g2,a,"Granaio",lane=1); g2.enter_structure(a,d2,st)
+        vittima=add(g2,b,"Maiale",lane=1)
+        g2.kill_creature(b,vittima,"test")
+        self.assertEqual(len([c for c in a.all_creatures()
+                              if c.name=="Duplodiota"]),4)
+        self.assertEqual(a.effects["duplodiota_token"],2)
+        g2.check()
+
+    def test_cervo_primo_colpo_e_viaggiare(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Luria",1); set_terrain(g,opp,"Campo agricolo",1)
+        cervo=add(g,p,"Cervo felice",lane=1)
+        self.assertTrue(cervo.primo_colpo)
+        self.assertEqual((cervo.atk,cervo.hp),(2,2))
+        add(g,opp,"Negania dei Fiori",lane=1)  # 2/2: muore prima di rispondere
+        vita=opp.life; g.combat(p,opp)
+        self.assertIn(cervo,p.all_creatures()); self.assertEqual(cervo.hp,2)
+        self.assertEqual(opp.life,vita)
+        # Viaggiare: lane bloccata -> si sposta in lane Luce libera
+        g2=fresh(); a,b=g2.players
+        set_terrain(g2,a,"Luria",0); set_terrain(g2,a,"Foresta degli spiriti animali",1)
+        cervo=add(g2,a,"Cervo felice",lane=1)
+        add(g2,b,"Maiale",lane=1)
+        g2.activations(a,b)
+        self.assertEqual(cervo.lane,0)
+        self.assertEqual(a.effects["viaggiare"],1)
+
+    def _giocattolo(self,g,p,mana):
+        p.reliquie.append("Giocattolo eterno"); fix(g)
+        p.mana=Counter(mana)
+
+    def test_giocattolo_modalita1_miracolo_e_una_volta(self):
+        g=fresh(); p,opp=g.players
+        self._giocattolo(g,p,{"Luce":3})
+        self.assertTrue(g.giocattolo_eterno(p,opp,1))
+        self.assertEqual(p.miracoli,1)
+        self.assertEqual(p.mana["Luce"],2)
+        self.assertFalse(g.giocattolo_eterno(p,opp,1))  # 1 modalita'/turno
+        self.assertEqual(p.miracoli,1)
+        # il token resta finche' non viene consumato
+        g.play_turn(1)
+        self.assertEqual(p.miracoli,1)
+
+    def test_giocattolo_modalita2_cura_creatura_e_struttura(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Luria",1)
+        pal=add(g,p,"Paladino di Combrance",lane=1); pal.hp=1
+        self._giocattolo(g,p,{"Luce":2})
+        self.assertTrue(g.giocattolo_eterno(p,opp,2,target=pal))
+        self.assertEqual(pal.hp,pal.maxhp)
+        # Struttura: rimuove tutti i colpi
+        g2=fresh(); a,b=g2.players
+        st=add_st(g2,a,"Granaio",lane=1); st.hits=1
+        self._giocattolo(g2,a,{"Luce":2})
+        self.assertTrue(g2.giocattolo_eterno(a,b,2,target=st))
+        self.assertEqual(st.hits,0)
+        # bersaglio coperto illegale, nessun pagamento
+        g3=fresh(); a,b=g3.players
+        maiale=add(g3,a,"Maiale",lane=1); maiale.hp=1; maiale.maxhp=3
+        st=add_st(g3,a,"Granaio",lane=1); g3.enter_structure(a,maiale,st)
+        self._giocattolo(g3,a,{"Luce":2})
+        self.assertFalse(g3.giocattolo_eterno(a,b,2,target=maiale))
+        self.assertEqual(a.mana["Luce"],2)
+
+    def test_giocattolo_modalita3_salute_solo_da_coperta(self):
+        g=fresh(); p,opp=g.players
+        pal=add(g,p,"Paladino di Combrance",lane=1)
+        set_terrain(g,p,"Luria",1)
+        self._giocattolo(g,p,{"Luce":3})
+        self.assertTrue(g.giocattolo_eterno(p,opp,3,target=pal))
+        self.assertTrue(pal.salute)
+        self.assertFalse(g.giocattolo_eterno(p,opp,3,target=pal))  # gia' Salute
+        pal.hp=1
+        st=add_st(g,p,"Granaio",lane=1); g.enter_structure(p,pal,st)
+        p.reliquie.remove("Giocattolo eterno"); p.grave.append("Giocattolo eterno")
+        fix(g); g.play_turn(0)
+        self.assertEqual(pal.hp,pal.maxhp)  # Salute cura da coperta a fine turno
+        # scoperta: Salute non cura
+        g2=fresh(); a,b=g2.players
+        set_terrain(g2,a,"Luria",1)
+        pal=add(g2,a,"Paladino di Combrance",lane=1)
+        pal.salute=True; pal.hp=1; pal.atk_perm=-4  # non attacca/muore in turno
+        g2.play_turn(0)
+        self.assertLess(pal.hp,pal.maxhp)
+
+    def test_giocattolo_modalita4_protezione_lane(self):
+        g=fresh(); p,opp=g.players
+        self._giocattolo(g,p,{"Luce":4})
+        self.assertTrue(g.giocattolo_eterno(p,opp,4,lane=1))
+        self.assertEqual(p.lane_protette[1],g.turn+1)
+        attaccante=add(g,opp,"Negania dei Fiori",lane=1)
+        g.turn+=1  # prossimo turno: niente dichiarazioni verso lane 1
+        self.assertEqual(g.lethal_damage(opp,p),0)
+        vita=p.life; g.combat(opp,p)
+        self.assertEqual(p.life,vita)
+        self.assertEqual(opp.effects["giocattolo_protezione_blocca"],1)
+        # lane senza Terreno illegale
+        g2=fresh(); a,b=g2.players
+        self._giocattolo(g2,a,{"Luce":4})
+        self.assertFalse(g2.giocattolo_eterno(a,b,4,lane=0))
+        self.assertEqual(a.mana["Luce"],4)
+
+    def test_miracolo_consumo_costo_lane_sickness_ritorno(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Luria",1)
+        p.grave=["Paladino di Combrance","Cervo felice"]; fix(g)
+        p.miracoli=1
+        # Paladino costo convertito 4 > 3: non rianimabile
+        self.assertIsNone(g.consuma_miracolo(p,card="Paladino di Combrance",lane=1))
+        self.assertEqual(p.miracoli,1)
+        cervo=g.consuma_miracolo(p,card="Cervo felice",lane=1)
+        self.assertIsNotNone(cervo)
+        self.assertFalse(cervo.sick)  # senza mal d'evocazione
+        self.assertEqual(p.miracoli,0)
+        self.assertNotIn("Cervo felice",p.grave)
+        g.play_turn(0)  # a fine turno torna al cimitero
+        self.assertNotIn(cervo,p.all_creatures())
+        self.assertIn("Cervo felice",p.grave)
+        g.check()
+
+    def test_giocattolo_e_miracolo_ia(self):
+        # IA: modalita' 1 + consumo immediato su creatura di valore
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Luria",1)
+        p.grave=["Guerriero disonesto"]; fix(g)
+        self._giocattolo(g,p,{"Luce":1})
+        g.activations(p,opp)
+        self.assertEqual(p.miracoli,0)
+        guer=[c for c in p.all_creatures() if c.name=="Guerriero disonesto"]
+        self.assertEqual(len(guer),1); self.assertFalse(guer[0].sick)
+        # IA: modalita' 4 su lane minacciata
+        g2=fresh(); a,b=g2.players
+        add(g2,b,"Negania dei Fiori",lane=1)
+        add(g2,b,"Grande uomo verdura",lane=1)
+        self._giocattolo(g2,a,{"Luce":4})
+        g2.activations(a,b)
+        self.assertEqual(a.lane_protette.get(1),g2.turn+1)
+        # IA: consuma un Miracolo gia' in campo
+        g3=fresh(); a,b=g3.players
+        set_terrain(g3,a,"Luria",1)
+        a.grave=["Guerriero disonesto"]; fix(g3); a.miracoli=1
+        g3.activations(a,b)
+        self.assertEqual(a.miracoli,0)
+        self.assertTrue(any(c.name=="Guerriero disonesto"
+                            for c in a.all_creatures()))
 
 if __name__=="__main__": unittest.main()

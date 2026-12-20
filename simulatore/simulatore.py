@@ -348,6 +348,22 @@ CARDS = {
    {"scudo_iniziale":1}),
  "Riposo": C("Magia normale",{"Luce":1},0,0,{},"",False),
  "Sangue del martire": C("Magia reliquia",{"Luce":3},0,0,{},"",False,{"reliquia":True}),
+ # --- Carte Leonardo 2026-12-20 notte (4 carte + token Miracolo, pool 244) ---
+ # Interpretazioni dichiarate in ../carte-testi.json (nota/glossario):
+ # Plasmic paga costo di mana stampato +2 generici, niente ETB, attivabile
+ # anche coperto/con mal d'evocazione (conservati con danno/counter),
+ # identita' clonata ma resta legalmente sulla lane attuale, copia di
+ # leggendaria coesiste con l'originale. Duplodiota innesca anche coperto
+ # (innesco proprio, non bersaglio: come Anziano/magic_played), snapshot
+ # alla morte. Giocattolo: 1 modalita'/turno per copia; Salute permanente
+ # cura a fine turno solo se coperta (glossario); Terreno protetto niente
+ # dichiarazioni di attacco nel prossimo turno. Miracolo token fuori mazzo.
+ "Plasmic": C("Creatura",{"Generico":1},0,1,{},"Mutaforme",False,{"plasmic":True}),
+ "Duplodiota": C("Creatura",{"Generico":1},1,1,{},"Idiota",False),
+ "Cervo felice": C("Creatura",{"Luce":2},2,2,{},"Animale",False,
+   {"primo_colpo":True,"viaggiare":True}),
+ "Giocattolo eterno": C("Magia reliquia",{"Luce":2,"Generico":1},0,0,{},"",False,{"reliquia":True}),
+ "Miracolo": C("Magia oggetto",{},0,0,{},"Token Miracolo",False,{"token":True}),
 }
 def ctype(n): return CARDS[n][0]
 def is_magia(n):
@@ -461,15 +477,19 @@ DECKS = {
   # Florucertola, Naturalizzare.
   # 2026-12-20 sera: Paladino x3, Urlatore x2, Cataclisma, Rubino.
   # Fuori: Serra, Treno, Caverna, 1 Piccolo, Maiale, 1 Soldato, Gigante.
+  # 2026-12-20 notte: Cervo felice x2, Giocattolo eterno. Fuori: Piccolo
+  # uomo verdura x2 (splash Botanico), 1 Negania. Luce era debole vs
+  # Botanico (37,5/100, 200 partite semi 500, posti scambiati): rinforzo
+  # Luce puro senza togliere le firme, da rivalidare con gli stessi semi.
   "carte":(["Foresta degli spiriti animali","Luria","Rovine proibite","Monti dei miracoli",
     "Campo agricolo","Lande di cemento","Cittadella d'argento"]
    +["Sede del seme","Falciatore per disabilitazioni","Granaio"]
-   +["Agricoltore solitario"]*3+["Piccolo uomo verdura"]*2
-   +["Negania dei Fiori"]*2+["Soldato di pietra"]
+   +["Agricoltore solitario"]*3+["Cervo felice"]*2
+   +["Negania dei Fiori"]+["Soldato di pietra"]
    +["Paladino di Combrance"]*3+["Urlatore onesto"]*2
    +["Lillà oscuro","Ripristino creature","Serenità",
      "Architettare","Piedistallo promateriale","Cataclisma divino",
-     "Rubino dell'immortalità"])},
+     "Rubino dell'immortalità","Giocattolo eterno"])},
  "meccanico": {  # splash Botanico leggero: pool Meccanico insufficiente da solo
   "elemento":"Meccanico","inizio":"Yorkweather City",
   # 15:11: Lande, Macinatore, Accumulatore, Soldato. Fuori: Campi giurati,
@@ -729,7 +749,8 @@ class Creature:
      "pacifizzata","furiosa","aura_hp_serenita","anziano_turno","stregone_turno","imprigionata",
      "incorruttibile_base","scudo","drenaggio","patto","prigione","prigione_st","upgrade_ready",
      "indistruttibile","comitato","primo_colpo_dyn","trascendenza_aura","scudo_da_triste",
-     "obeso_mana","bordello_turni","trasformato","indistruttibile_temp","akranos_turni")
+     "obeso_mana","bordello_turni","trasformato","indistruttibile_temp","akranos_turni",
+     "plasmic","plasmic_turno","salute","miracolo_ritorno")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
@@ -750,6 +771,8 @@ class Creature:
         s.trascendenza_aura=False; s.scudo_da_triste=False
         s.obeso_mana=None; s.bordello_turni=0; s.trasformato=False
         s.indistruttibile_temp=False; s.akranos_turni=0
+        s.plasmic=bool(cextra(name).get("plasmic")); s.plasmic_turno=-1
+        s.salute=False; s.miracolo_ritorno=False
     @property
     def atk(s):
         if s.base_atk_override is not None: base=s.base_atk_override
@@ -809,7 +832,8 @@ ENGINE_VALUE={"Agricoltore solitario":3,"Ingegnere":3,"Bonosmaitropekia":6,
  "Amuleto spinato":4,"Statua di sangue":4,"Villa Morte":5,
  "Castello soffrire":4,"Prigioni di Saegan":5,"Fumatore incallito":3,
  "Paladino di Combrance":4,"Urlatore onesto":4,"Akranos sovrano dei cieli":8,
- "Sangue del martire":5,"Guerriero disonesto":4,"Guerriero divergente":3}
+ "Sangue del martire":5,"Guerriero disonesto":4,"Guerriero divergente":3,
+ "Plasmic":3,"Duplodiota":4,"Cervo felice":3,"Giocattolo eterno":5}
 def creature_value(cr):
     v=2*cr.atk+cr.hp+ENGINE_VALUE.get(cr.name,0)+2*cr.counters
     if cr.name.startswith("G.R."): v+= {"G.R. Imperfect Machine":1,"G.R. Evolving Machine 0.1":3,
@@ -828,6 +852,8 @@ def creature_value(cr):
     if cr.drenaggio: v+=2
     if cr.indistruttibile: v+=4
     if cr.primo_colpo_dyn: v+=2
+    if cr.plasmic and cr.name!="Plasmic": v+=2  # puo' riclonare
+    if cr.salute: v+=2
     if cr.comitato: v+=1
     if cr.patto: v-=1  # Patto completato: -1 vita massima gia' applicato
     if cr.imprigionata: v-=cr.atk+2  # non attacca ne' difende
@@ -866,6 +892,8 @@ class Player:
         s.life_lost_turn=-1; s.life_lost_amount=0  # vita persa in questo turno
         s.statua_turn=-1; s.statua_usi=0; s.prigioni_turn=-1; s.prigioni_usi=0
         s.snapshot_lanes=[None,None,None]  # Ripristino del Paesaggio: fine turno proprio
+        s.miracoli=0  # token Miracolo (Giocattolo eterno), accanto alle reliquie
+        s.lane_protette={}  # lane -> turno globale in cui niente dichiarazioni di attacco
     def capacity(s):
         cap=0
         for ln in s.lanes:
@@ -996,7 +1024,7 @@ class Game:
                     if st.name=="Torre di controllo":
                         assert not any(c.covered is st for c in ln.creatures), "Torre non copre"
                 assert ln.trap_tokens>=0 and ln.sangue_counters>=0
-                assert p.cristalli>=0 and p.bolle>=0
+                assert p.cristalli>=0 and p.bolle>=0 and p.miracoli>=0
                 for cr in ln.creatures:
                     assert cr.hp>0, f"{cr.name} hp {cr.hp}"
                     assert cr.suspended>=0 and cr.exp>=0
@@ -1661,13 +1689,140 @@ class Game:
             p.effects["re_male_cimitero"]+=1
             s.kill_creature(p,cr,"Re omino in campo: Omino del male al cimitero")
         return cr
+    def lane_protetta(s,owner,lane,turno=None):
+        """Giocattolo eterno modalita' 4: niente dichiarazioni di attacco
+        verso questa lane nel turno indicato (default: turno corrente)."""
+        return owner.lane_protette.get(lane,-1)==(s.turn if turno is None else turno)
+    def plasmic_clone(s,p,cr,target):
+        """Plasmic (Leonardo 2026-12-20 notte): una volta per turno paga il
+        costo di mana stampato di un'altra tua creatura scoperta +2
+        generici e ne diventa una copia, conservando abilita' Plasmic,
+        danno, counter (Scudo incluso), coperto/scoperto e mal
+        d'evocazione. Attivabile anche coperto/con mal d'evocazione;
+        niente ETB della forma copiata, niente costi aggiuntivi/sconti.
+        Identita' = quella copiata, ma resta legalmente sulla lane
+        attuale (anche Terreno Marino); copia di leggendaria coesiste
+        con l'originale. Se il danno conservato >= nuova vita, muore."""
+        if not cr.plasmic or cr not in p.lanes[cr.lane].creatures: return False
+        if cr.plasmic_turno==s.turn or cr.suspended or cr.imprigionata: return False
+        if target is cr or target not in p.all_creatures(): return False
+        if target.covered or target.suspended or target.imprigionata: return False
+        cost=dict(ccost(target.name)); cost["Generico"]=cost.get("Generico",0)+2
+        if not s.can_pay(p,cost): return False
+        s.pay(p,cost); cr.plasmic_turno=s.turn
+        dmg=cr.maxhp-cr.hp; old_name=cr.name
+        cr.name=target.name; cr.trasformato=True
+        cr.base_atk_override=None
+        if cextra(cr.name).get("incorruttibile"):
+            cr.incorruttibile=True; cr.incorruttibile_base=True
+        if cextra(cr.name).get("ossessione"): cr.ossessione=True
+        if cextra(cr.name).get("drenaggio"): cr.drenaggio=True
+        if cr.name=="Akranos sovrano dei cieli" and old_name!=cr.name:
+            cr.akranos_turni=0  # mantenimento cumulativo riparte da 1 Luce
+        base=p.vegetali if cr.name=="Florastasia Papvonka" else CARDS[cr.name][3]
+        cr.maxhp=max(1,base+cr.counters+cr.temp_hp+cr.aura_hp
+                     +cr.aura_hp_serenita-(1 if cr.patto else 0))
+        cr.hp=cr.maxhp-dmg
+        p.effects["plasmic_clone"]+=1
+        p.clamp_resources(); s.refresh_auras(p)
+        if cr.hp<=0 and cr in p.lanes[cr.lane].creatures:
+            s.kill_creature(p,cr,"Plasmic: danno conservato oltre la nuova vita")
+        elif cr.name=="Angelus Novus":
+            s.check_angelus(p)
+        return True
+    def miracolo_candidati(s,p):
+        """Creature dal cimitero rianimabili con un Miracolo: carta
+        creatura non token/speciale/Upgrade, costo convertito <=3, lane
+        legale, niente seconda copia di leggendaria gia' controllata."""
+        out=[]
+        for card in dict.fromkeys(p.grave):
+            if ctype(card)!="Creatura" or total_cost(card)>3: continue
+            if cextra(card).get("token") or cextra(card).get("solo_speciale") \
+               or cextra(card).get("solo_upgrade") \
+               or cextra(card).get("solo_trasformazione"): continue
+            if cextra(card).get("leggendaria") and any(
+                    c.name==card for c in p.all_creatures()): continue
+            lanes=s.creature_lanes(p,card)
+            if lanes: out.append((card,lanes))
+        return out
+    def consuma_miracolo(s,p,card=None,lane=None):
+        """Consuma un token Miracolo: creatura dal cimitero costo
+        convertito <=3 in lane legale, senza mal d'evocazione, torna al
+        cimitero a fine turno (inneschi di morte normali). Senza card/
+        lane l'IA sceglie la migliore e la lane piu' libera."""
+        if p.miracoli<=0: return None
+        cands=s.miracolo_candidati(p)
+        if card is None:
+            if not cands: return None
+            card,lanes=max(cands,key=lambda x:2*CARDS[x[0]][2]+CARDS[x[0]][3]
+                           +ENGINE_VALUE.get(x[0],0))
+        else:
+            lanes=dict(cands).get(card,[])
+            if not lanes: return None
+        if lane is None:
+            opp=s.players[1-p.idx]
+            lane=min(lanes,key=lambda i:len(s.eligible_blockers(
+                opp,p,Creature(card,i),i)))
+        elif lane not in lanes: return None
+        p.miracoli-=1; p.grave.remove(card)
+        cr=s.add_creature(p,card,lane,sick=False)
+        if cr is None:  # creazione bloccata (Marino/identita'): niente consumo
+            p.miracoli+=1; p.grave.append(card); return None
+        cr.miracolo_ritorno=True; p.effects["miracolo_consumato"]+=1
+        return cr
+    def giocattolo_eterno(s,p,opp,mode,target=None,target_owner=None,lane=None):
+        """Giocattolo eterno: una modalita' per turno per copia, costo in
+        Luce. 1 crea token Miracolo; 2 cura completa creatura scoperta o
+        Struttura bersaglio (colpi rimossi); 3 creatura scoperta bersaglio
+        acquisisce Salute permanente (cura a fine turno solo se coperta);
+        4 Terreno bersaglio (lane di target_owner, default p) niente
+        dichiarazioni di attacco nel prossimo turno. Bersagli coperti/
+        sospesi/imprigionati illegali; Incorruttibile blocca solo le
+        abilita' avversarie. Pagamento solo se la modalita' e' legale."""
+        if p.reliquie_usate["Giocattolo eterno"]>=p.reliquie.count("Giocattolo eterno"):
+            return False
+        if mode not in (1,2,3,4): return False
+        owner=target_owner if target_owner is not None else p
+        if mode==2 and isinstance(target,Creature):
+            if target.covered or target.suspended or target.imprigionata: return False
+            if target not in owner.all_creatures(): return False
+            if owner is not p and target.incorruttibile: return False
+            if target.hp>=target.maxhp: return False
+        elif mode==2 and isinstance(target,Structure):
+            if target not in owner.all_structures() or target.hits<=0: return False
+        elif mode==2:
+            return False
+        elif mode==3:
+            if not isinstance(target,Creature): return False
+            if target.covered or target.suspended or target.imprigionata: return False
+            if target not in owner.all_creatures() or target.salute: return False
+            if owner is not p and target.incorruttibile: return False
+        elif mode==4:
+            if lane is None or not owner.lanes[lane].terrain: return False
+            if s.lane_protetta(owner,lane,turno=s.turn+1): return False
+        if not s.can_pay(p,{"Luce":mode}): return False
+        s.pay(p,{"Luce":mode}); p.reliquie_usate["Giocattolo eterno"]+=1
+        if mode==1:
+            p.miracoli+=1; p.effects["giocattolo_miracolo"]+=1
+        elif mode==2 and isinstance(target,Creature):
+            p.effects["giocattolo_cura"]+=target.maxhp-target.hp
+            target.hp=target.maxhp
+        elif mode==2:
+            p.effects["giocattolo_cura_struttura"]+=target.hits; target.hits=0
+        elif mode==3:
+            target.salute=True; p.effects["giocattolo_salute"]+=1
+        else:
+            owner.lane_protette[lane]=s.turn+1
+            p.effects["giocattolo_protezione"]+=1
+        return True
     def enforce_marino(s,p):
         """Trasformazioni/movimenti: chi non e' Marino e si ritrova su un
         Terreno Marino (Lago/Fossa) muore subito (regola Marino)."""
         for ln in p.lanes:
             if marino_solo(ln.terrain):
                 for cr in list(ln.creatures):
-                    if not cr.marino:
+                    if not cr.marino and not cr.plasmic:  # Plasmic resta legale dov'e'
+
                         p.effects["marino_trasformazione_morta"]+=1
                         s.kill_creature(p,cr,f"non-Marino su {ln.terrain}")
     def congegno_trigger(s,owner):
@@ -1706,6 +1861,11 @@ class Game:
             owner.effects["ossessione_rinasce"]+=1; s.refresh_auras(owner); return
         _florastasia_presente=(cr.covered is None and any(c.name=="Florastasia Papvonka" and not c.covered for c in owner.all_creatures()))  # globali solo scoperte
         ln.creatures.remove(cr)
+        # Duplodiota avversario: snapshot alla morte (anche coperti:
+        # innesco proprio, non bersaglio). I token creati non innescano
+        # questa morte; creazione dopo gli altri inneschi di morte.
+        _duplodioti=[c.lane for c in s.players[1-owner.idx].all_creatures()
+                     if c.name=="Duplodiota"]
         if not cr.token: owner.grave.append(cr.card_name)
         owner.effects["creature_morte"]+=1
         # Omini: trigger di morte (Nero tutora, Omino del male<->Omino del bene, Omino obeso, Omino di cristallo)
@@ -1855,6 +2015,11 @@ class Game:
             owner.effects["bonosma_piccolo"]+=1
         if _florastasia_presente:
             owner.rinvigorisci+=1; owner.effects["florastasia_rinvigorisci"]+=1
+        if _duplodioti and s.winner is None:
+            _opp=s.players[1-owner.idx]
+            for _lane in _duplodioti:
+                if s.add_creature(_opp,"Duplodiota",_lane,token=True) is not None:
+                    _opp.effects["duplodiota_token"]+=1
         owner.clamp_resources(); s.refresh_auras(owner)
         s.congegno_trigger(owner)
     def damage_creature(s,owner,cr,n,source,source_cr=None,source_owner=None):
@@ -1977,7 +2142,8 @@ class Game:
         for cr in list(ln.creatures):
             ln.creatures.remove(cr)
             dest=[i for i,l in enumerate(p.lanes) if l.terrain
-                  and (identity_ok(cr.name,l.terrain) or cr.stolen or cr.imprigionata)]
+                  and (identity_ok(cr.name,l.terrain) or cr.stolen or cr.imprigionata
+                       or cr.trasformato)]
             if dest:
                 cr.lane=dest[0]; cr.covered=None; p.lanes[dest[0]].creatures.append(cr)
             elif not cr.token: p.grave.append(cr.card_name)
@@ -2634,10 +2800,22 @@ class Game:
             if take>0:
                 st["stored"]+=take; p.mana["Generico"]-=take
                 p.effects["banca_memoria_deposito"]+=take
-        # Casa di cura Salute: coperta ripristina vita a fine turno
+        # Salute: coperta ripristina vita a fine turno del controllore
+        # (Casa di cura, o Salute permanente da Giocattolo eterno se coperta)
         for cr in p.all_creatures():
-            if cr.covered and cr.covered.name=="Casa di cura" and cr.hp<cr.maxhp:
-                cr.hp=cr.maxhp; p.effects["casa_di_cura_salute"]+=1
+            if cr.covered and cr.hp<cr.maxhp and \
+               (cr.covered.name=="Casa di cura" or cr.salute):
+                cr.hp=cr.maxhp
+                p.effects["casa_di_cura_salute" if cr.covered.name=="Casa di cura"
+                          else "salute_cura"]+=1
+        # Miracolo: la creatura rianimata torna al cimitero a fine turno
+        # (anche se rubata/coperta; inneschi di morte normali)
+        for pl in s.players:
+            for cr in list(pl.all_creatures()):
+                if cr.miracolo_ritorno:
+                    s.kill_creature(pl,cr,"Miracolo: torna al cimitero a fine turno")
+                    if cr not in pl.lanes[cr.lane].creatures:
+                        p.effects["miracolo_ritorno"]+=1
         # Omino obeso scoperto: conserva 1 mana non speso tra i turni
         for cr in p.all_creatures():
             if cr.name=="Omino obeso" and not cr.covered and not cr.obeso_mana \
@@ -2713,9 +2891,11 @@ class Game:
                 for cr in ln.creatures:
                     if cr.covered or cr.sick or cr.suspended or cr.atk<=0 or cr.pacifizzata: continue
                     if cr.imprigionata or cextra(cr.name).get("solo_difesa"): continue
+                    if s.lane_protetta(opp,i): continue  # Giocattolo eterno
                     if s.has_sorpassare(cr) and not BAL["sorpassare_godot"]:
                         total+=cr.atk; continue
                     j=s.attack_lane(p,opp,cr,i) if hasattr(s,"attack_lane") else i
+                    if s.lane_protetta(opp,j): continue
                     if opp.lanes[j].terrain=="Giardini superiori" and not cr.trascendenza: continue
                     if not s.eligible_blockers(opp,p,cr,j): total+=cr.atk
         if any(st.name=="Falciatore per disabilitazioni" for st in p.all_structures()):
@@ -3747,6 +3927,10 @@ class Game:
                     useful=len(s.omini(p))>=2 or p.life<=10 and len(s.omini(p))>=1
                 if card=="Stampante di omini":
                     useful=p.life>8
+                if card=="Giocattolo eterno":
+                    useful=(p.mana.get("Luce",0)>=1 or "Sangue del martire" in p.reliquie
+                            or any(ln.terrain and "Luce" in CARDS[ln.terrain][4]
+                                   for ln in p.lanes))
                 if useful:
                     def effect(card=card):
                         p.reliquie.append(card); p.effects["reliquie_giocate"]+=1
@@ -4015,6 +4199,9 @@ class Game:
                     elif st.name=="Castello soffrire" and cr.atk>=1 and p.life>8: sc=7
                     elif st.name=="Casa di cura" and cr.name=="Omino pazzo": sc=9
                     elif st.name=="Casa di cura" and cr.hp<cr.maxhp and creature_value(cr)>=5: sc=6
+                    elif cr.salute and cr.hp<cr.maxhp: sc=7  # Salute cura da coperta
+                    elif cr.name=="Duplodiota": sc=6  # innesca anche coperto, protetto
+                    elif cr.plasmic and cr.atk==0: sc=5  # clona anche coperto
                     elif st.name=="Bordello immane" and is_omino(cr.name) and creature_value(cr)<=6: sc=6
                     elif st.name=="Catapulta di omini" and is_omino(cr.name) and creature_value(cr)<=4 and opp.life<=10: sc=7
                     if sc and (best is None or sc>best[0]): best=(sc,cr,st)
@@ -4038,7 +4225,111 @@ class Game:
         p.macchina_usi+=1
         s.discard_worst(p); p.effects["macchina_guarda_mano"]+=1
         return list(opp.hand)
+    def plasmic_ia(s,p,opp):
+        """IA Plasmic: clona la propria creatura scoperta migliore se il
+        guadagno di valore supera il costo (mana stampato +2); niente
+        cloni che muoiono per il danno conservato, Angelus a vita >11 o
+        forme con mantenimento insostenibile."""
+        for cr in list(p.all_creatures()):
+            if not cr.plasmic or cr.plasmic_turno==s.turn: continue
+            if cr.suspended or cr.imprigionata: continue
+            best=None
+            for t in p.all_creatures():
+                if t is cr or t.covered or t.suspended or t.imprigionata: continue
+                cost=dict(ccost(t.name)); cost["Generico"]=cost.get("Generico",0)+2
+                if not s.can_pay(p,cost): continue
+                if t.name=="Angelus Novus" and p.life>11: continue
+                if t.name=="Florastasia Papvonka" and p.vegetali<3: continue
+                new_hp=(p.vegetali if t.name=="Florastasia Papvonka"
+                        else CARDS[t.name][3])+cr.counters-(cr.maxhp-cr.hp)
+                if new_hp<=0: continue
+                gain=(2*CARDS[t.name][2]+new_hp+ENGINE_VALUE.get(t.name,0)
+                      -creature_value(cr)-sum(cost.values()))
+                if cextra(t.name).get("mantenimento_cumulativo_luce"): gain-=2
+                if best is None or gain>best[0]: best=(gain,t)
+            if best and best[0]>=2:
+                s.plasmic_clone(p,cr,best[1])
+    def giocattolo_ia(s,p,opp,secondary=False):
+        """IA Giocattolo eterno + Miracolo: consuma Miracoli di valore;
+        poi per copia sceglie la modalita' migliore tra protezione lane
+        minacciata (4), Miracolo+rianimazione immediata (1), cura
+        creatura/Struttura (2), Salute a creatura di valore (3) e
+        Miracolo in banca col mana che altrimenti brucia (1, secondaria)."""
+        while p.miracoli>0 and s.winner is None:
+            cands=s.miracolo_candidati(p)
+            if not cands: break
+            card,_=max(cands,key=lambda x:2*CARDS[x[0]][2]+CARDS[x[0]][3]
+                       +ENGINE_VALUE.get(x[0],0))
+            value=2*CARDS[card][2]+CARDS[card][3]+ENGINE_VALUE.get(card,0)
+            if value>=(5 if secondary else 6) or CARDS[card][2]>=opp.life:
+                if s.consuma_miracolo(p) is None: break
+            else: break
+        for _ in range(p.reliquie.count("Giocattolo eterno")):
+            if p.reliquie_usate["Giocattolo eterno"]>=p.reliquie.count("Giocattolo eterno"):
+                break
+            if s.winner is not None: break
+            luce=p.mana.get("Luce",0)
+            # 4: lane minacciata il prossimo turno avversario
+            if luce>=4:
+                threats=[]
+                for i in range(3):
+                    if not p.lanes[i].terrain or s.lane_protetta(p,i,turno=s.turn+1):
+                        continue
+                    atks=sorted((c.atk for c in opp.lanes[i].creatures
+                                 if not c.covered and not c.suspended and c.atk>0
+                                 and not c.pacifizzata and not c.imprigionata
+                                 and not cextra(c.name).get("solo_difesa")),reverse=True)
+                    nblock=sum(1 for c in p.lanes[i].creatures
+                               if not c.covered and not c.suspended
+                               and not c.imprigionata)
+                    threats.append((sum(atks[nblock:]),i))
+                if threats:
+                    threat,lane=max(threats)
+                    if threat>=5 or threat>=p.life-1:
+                        if s.giocattolo_eterno(p,opp,4,lane=lane): continue
+            # 1: Miracolo con rianimazione immediata di valore
+            cands=s.miracolo_candidati(p)
+            best_dead=None
+            if cands:
+                card,_=max(cands,key=lambda x:2*CARDS[x[0]][2]+CARDS[x[0]][3]
+                           +ENGINE_VALUE.get(x[0],0))
+                best_dead=(2*CARDS[card][2]+CARDS[card][3]
+                           +ENGINE_VALUE.get(card,0),card)
+            if luce>=1 and best_dead and (best_dead[0]>=6
+                                          or CARDS[best_dead[1]][2]>=opp.life):
+                if s.giocattolo_eterno(p,opp,1):
+                    s.consuma_miracolo(p); continue
+            # 2: cura creatura danneggiata di valore / Struttura quasi rotta
+            if luce>=2:
+                hurt=[c for c in p.all_creatures() if not c.covered
+                      and not c.suspended and c.maxhp-c.hp>=2
+                      and creature_value(c)>=6]
+                damaged=[st for st in p.all_structures()
+                         if st.hits>=st.maxhits-1 and st.hits>0
+                         and structure_value(st)>=4]
+                if hurt:
+                    t=max(hurt,key=lambda c:(c.maxhp-c.hp)+creature_value(c))
+                    if s.giocattolo_eterno(p,opp,2,target=t): continue
+                if damaged:
+                    st=max(damaged,key=structure_value)
+                    if s.giocattolo_eterno(p,opp,2,target=st): continue
+            # 3: Salute permanente a una creatura di valore con Struttura vicina
+            if luce>=3:
+                targets=[c for c in p.all_creatures() if not c.covered
+                         and not c.suspended and not c.salute
+                         and creature_value(c)>=8
+                         and p.lanes[c.lane].structures]
+                if targets:
+                    t=max(targets,key=creature_value)
+                    if s.giocattolo_eterno(p,opp,3,target=t): continue
+            # 1 in banca: mana Luce che brucia in secondaria
+            if secondary and luce>=1 and (best_dead or luce>=3):
+                if s.giocattolo_eterno(p,opp,1): continue
+            break
     def activations(s,p,opp,secondary=False):
+        # Plasmic/Giocattolo eterno/Miracolo (Leonardo 2026-12-20 notte)
+        if s.winner is None:
+            s.giocattolo_ia(p,opp,secondary); s.plasmic_ia(p,opp)
         # Omini: trio Ominidi, reliquie, Cubo di carne, Catapulta di omini
         if s.winner is None: s.trio_ominidi(p)
         if "Regolatore MKULTRA" in p.reliquie and s.winner is None:
@@ -4247,9 +4538,12 @@ class Game:
                         if card in p.grave and lane in s.creature_lanes(p,card):
                             p.grave.remove(card); s.add_creature(p,card,lane)
                             p.effects["rianimare"]+=1
-        # Viaggiare: Studioso generico cambia terreno 1/turno verso lane libera
+        # Viaggiare: Studioso/Omino fantasma/Akranos/Cervo felice cambiano
+        # terreno 1/turno verso lane libera (extra viaggiare in CARDS)
         for cr in list(p.all_creatures()):
-            if cr.name in ("Studioso generico","Omino fantasma","Akranos sovrano dei cieli") and not cr.covered and not cr.sick \
+            if (cr.name in ("Studioso generico","Omino fantasma",
+                            "Akranos sovrano dei cieli","Cervo felice")
+                or cextra(cr.name).get("viaggiare")) and not cr.covered and not cr.sick \
                and cr.viaggiato_turno!=s.turn:
                 dest=[i for i in s.creature_lanes(p,cr.name) if i!=cr.lane
                       and not s.eligible_blockers(opp,p,cr,i)]
@@ -4464,14 +4758,15 @@ class Game:
         """Arciere di mais: attacca lane destra/sinistra, non centro; dal
         centro avversario si puo' attaccare l'Arciere in lane laterale."""
         if cextra(cr.name).get("furtivo") and not BAL["furtivo_godot"]:
-            lanes=[j for j in range(3)
-                   if opp.lanes[j].terrain!="Giardini superiori" or cr.trascendenza]
+            lanes=[j for j in range(3) if not s.lane_protetta(opp,j)
+                   and (opp.lanes[j].terrain!="Giardini superiori" or cr.trascendenza)]
             if not lanes: return i
             return min(lanes,key=lambda j:(len(s.eligible_blockers(opp,p,cr,j)),
                        sum(c.atk for c in s.eligible_blockers(opp,p,cr,j))))
         if cr.name=="Arciere di mais":
             if i==1:
-                return min((0,2),key=lambda j:len(s.eligible_blockers(opp,p,cr,j)))
+                cand=[j for j in (0,2) if not s.lane_protetta(opp,j)] or [0,2]
+                return min(cand,key=lambda j:len(s.eligible_blockers(opp,p,cr,j)))
             return i
         if i==1 and s.eligible_blockers(opp,p,cr,1):
             for j in (0,2):
@@ -4486,6 +4781,8 @@ class Game:
         for i in range(3):
             if att_pl.lanes[i].terrain=="Cava di cristalli":
                 continue  # creature in Cava non attaccano
+            if s.lane_protetta(def_pl,i,turno=s.turn+1):
+                continue  # Giocattolo eterno: niente dichiarazioni quel turno
             if def_pl.lanes[i].terrain=="Giardini superiori":
                 atks=sorted((c.atk for c in att_pl.lanes[i].creatures
                              if not c.covered and not c.suspended and c.atk>0
@@ -4541,6 +4838,8 @@ class Game:
             if s.winner is not None: return
             ln=p.lanes[i]
             if cr not in ln.creatures or cr.covered or cr.suspended: continue
+            if s.lane_protetta(opp,s.attack_lane(p,opp,cr,i)):
+                p.effects["giocattolo_protezione_blocca"]+=1; continue
             # Florucertola pompa: lethal o uccisione in scambio
             if cr.name=="Florucertola" and p.vegetali>=BAL["florucertola_pompa_vegetali"]:
                 blockers=s.eligible_blockers(opp,p,cr,i)

@@ -4,7 +4,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 ## Pool incompleti (proxy dichiarati)
 
-- **Luce**: POOL LUCE AMPLIATO 2026-12-20 (carte Akranos di Leonardo): 6 Terreni Luce (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli, Laghetto celeste, Grande tempio di Akranos), creature Luce Angelus Novus, Paladino di Combrance, Urlatore onesto, Akranos sovrano dei cieli, Guerriero disonesto (Luce/Sangue), Guerriero divergente (Luce/Meccanico); magie Akranos impazzirà, Riposo, Sangue del martire. Restano assenti Struttura Luce propria e creature Animale/Spirito Luce (Foresta degli spiriti animali inerte negli effetti). Lo starter Luce usa ancora qualche carta generica, dichiarato in STARTER-DECK.md. Nessuna carta Luce è stata inventata.
+- **Luce**: POOL LUCE AMPLIATO 2026-12-20 (Akranos + Cervo felice/Giocattolo eterno di Leonardo): 6 Terreni Luce (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli, Laghetto celeste, Grande tempio di Akranos), creature Luce Angelus Novus, Paladino di Combrance, Urlatore onesto, Akranos sovrano dei cieli, Cervo felice (Animale, Primo colpo, Viaggiare), Guerriero disonesto (Luce/Sangue), Guerriero divergente (Luce/Meccanico); magie Akranos impazzirà, Riposo, Sangue del martire, Giocattolo eterno (reliquia modale) e token Miracolo fuori mazzo. Resta assente una Struttura Luce propria e creature Spirito Luce (Foresta degli spiriti animali inerte negli effetti). Lo starter Luce del simulatore include Cervo felice e Giocattolo eterno e usa ancora qualche carta generica/splash, dichiarato nel simulatore. Nessuna carta Luce è stata inventata.
 - **Meccanico**: POOL INCOMPLETO — PROXY DICHIARATO: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza carte generiche. Lo starter Meccanico usa carte generiche, dichiarato in STARTER-DECK.md. Nessuna carta Meccanico è stata inventata.
 - **Sangue**: POOL AGGIORNATO: Sangue ha anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue (ora 4 Sangue + 2 generici). Nessuna carta Sangue è stata inventata.
 - **Omini**: Gruppo multicolore: costi con Sangue, Botanico, Mente, Luce, Meccanico e generici; uno starter Omini legale usa Terreni di più elementi e identità per lane (almeno un elemento in comune, generiche ovunque).
@@ -64,14 +64,15 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Bolla di sangue** — Token oggetto creato da Amuleto spinato ogni volta che una creatura del suo controllore va al cimitero. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
 - **Mazzo vuoto / pescare** — Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.
 - **Indistruttibile** — Una creatura Indistruttibile non può andare al cimitero per danni o per vita pari o inferiore a 0: se il danno la porterebbe a 0 vita o sotto, resta in campo a 1 vita. Sacrificio, esilio, rimbalzo in mano ed effetti che la mandano al cimitero senza infliggerle danno la rimuovono normalmente.
-- **Salute** — La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero.
+- **Salute** — La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero. Una creatura che acquisisce Salute (Giocattolo eterno) la conserva in modo permanente: alla fine del turno del suo controllore, se è coperta da una Struttura, ripristina tutta la sua vita.
 - **Comitato 3** — Quando Re omino entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo: prendine il controllo e spostale scoperte nel Terreno di Re omino; sono il suo Comitato. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non può andare al cimitero: se un danno o una distruzione lo manderebbe al cimitero, resta in campo a 1 vita. Se Re omino lascia il campo, le creature del Comitato restano sotto il controllo di chi le controlla.
-- **Viaggiare** — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Definizione già usata da Studioso generico, ora nel glossario per Omino fantasma.
+- **Viaggiare** — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Usata da Studioso generico, Omino fantasma, Akranos sovrano dei cieli e Cervo felice.
 - **Omino bianco** — Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).
 - **Cubo di carne** — Token creatura 0/1 creato da Macina omini. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non è una carta del mazzo.
 - **Omino** — Tipo di creatura delle carte Omini di Leonardo (2026-12-20). Gli effetti che riguardano gli Omini riguardano le creature con tipo Omino, token Omino bianco e Ominidi inclusi; le aure valgono solo per gli Omini scoperti.
 - **Aperto / Aperta** — Un Terreno Aperto (o Aperta) non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.
 - **Mantenimento cumulativo** — Mantenimento che cresce a ogni tuo turno in cui il permanente resta in campo: Akranos sovrano dei cieli costa 1 Luce il primo turno, 2 il secondo, 4 il terzo, raddoppiando ogni turno. Puoi scegliere di non pagare: in quel caso va al cimitero.
+- **Miracolo** — Token fuori dal mazzo creato da Giocattolo eterno (accanto alle reliquie): resta in campo finché non viene consumato. Attivata (fase principale o secondaria) — Consuma un token Miracolo: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno (con i normali inneschi di morte). Non occupa slot, non può essere attaccato e non può stare nel mazzo.
 
 ## Carte
 
@@ -133,7 +134,7 @@ Innesco — All'inizio del tuo turno, se non controlli creature né Strutture in
 ### Foresta degli spiriti animali
 Terreno · produce 1 Luce, 1 Botanico, 0 slot Struttura · stato: definitiva
 
-Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno. (Nel pool attuale non esistono creature Animale o Spirito Luce: gli effetti di questa carta sono inerti finché non entreranno nel pool.)
+Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno. (Nel pool attuale Cervo felice è una creatura Animale Luce ma non esistono creature Spirito: gli effetti di questa carta restano inerti.)
 
 ### Monti dei miracoli
 Terreno · produce 1 Luce, 1 Mente, 1 slot Struttura · stato: definitiva
@@ -1269,3 +1270,28 @@ Cura completamente una creatura bersaglio: rimuovi tutto il danno da essa, ripor
 Magia reliquia · 3 Luce · stato: definitiva
 
 Reliquia. Innesco — Nella tua fase Produzioni, produci 2 mana Luce se controlli una creatura leggendaria, altrimenti 1 mana Luce.
+
+### Plasmic
+Creatura · Mutaforme · 1 Generico 0/1 · stato: definitiva
+
+Attivata (una volta per turno, fase principale o secondaria) — Paga il costo di evocazione di un'altra creatura scoperta che controlli più 2 mana generici: Plasmic diventa una copia di quella creatura (nome, tipo, attacco, vita, effetti), conservando danno, counter, copertura, mal d'evocazione e questa abilità. Non attiva gli effetti di entrata. Resta sul suo Terreno anche se la copia non vi è ammessa; una copia leggendaria coesiste con l'originale.
+
+### Duplodiota
+Creatura · Idiota · 1 Generico 1/1 · stato: definitiva
+
+Innesco — Ogni volta che una creatura avversaria muore, per ogni Duplodiota che controlli in quel momento (anche coperto) crea un token copia Duplodiota 1/1 nella lane di quel Duplodiota. I token creati da questo innesco non innescano la stessa morte.
+
+### Cervo felice
+Creatura · Animale · 2 Luce 2/2 · stato: definitiva
+
+Primo colpo. Viaggiare.
+
+### Giocattolo eterno
+Magia reliquia · 2 Luce, 1 Generico · stato: definitiva
+
+Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Scegli una modalità pagando Luce: 1: crea un token Miracolo a destra. 2: cura completamente una creatura scoperta bersaglio o rimuovi tutti i colpi da una Struttura bersaglio. 3: una creatura scoperta bersaglio acquisisce Salute finché resta in campo. 4: un Terreno bersaglio che controlli non può essere attaccato nel prossimo turno avversario.
+
+### Miracolo
+Magia oggetto · Token Miracolo · — · stato: token/forma
+
+Token fuori dal mazzo: non può stare nel mazzo. Attivata (fase principale o secondaria) — Consuma questo token: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno. Non occupa slot e non può essere attaccato.

@@ -72,7 +72,7 @@ const KEYWORD_DEFS = {
 	"Vegetali": "Risorsa botanica: si ottiene da effetti e Terreni, si spende per abilità. Senza un contenitore (Sede del seme, Bombospino, Cubo d'erba) la capacità è 0 e l'eccedenza si perde.",
 	"Ingranaggi": "Risorsa meccanica: la Fonderia BioTech li produce e contiene (10), il Raffinamento BioTech li contiene soltanto (20). Si spendono per Upgrade e abilità. Senza contenitori la capacità è 0 e l'eccedenza si perde.",
 	"Mana": "Risorsa per pagare i costi: i Terreni lo producono in fase Produzioni, il mana non speso brucia a fine turno. Il mana generico si può pagare con mana di qualsiasi elemento.",
-	"Viaggiare": "Abilità attivata, una volta per turno, in fase principale o secondaria: questa creatura scoperta si sposta in un'altra tua lane legale (identità di mana e Marino rispettati; gli Omini hanno identità comune). Non usa lo spostamento del turno e non può essere usata se è coperta. Vale per Studioso generico, Omino fantasma e Akranos sovrano dei cieli.",
+	"Viaggiare": "Abilità attivata, una volta per turno, in fase principale o secondaria: questa creatura scoperta si sposta in un'altra tua lane legale (identità di mana e Marino rispettati; gli Omini hanno identità comune). Non usa lo spostamento del turno e non può essere usata se è coperta. Vale per Studioso generico, Omino fantasma, Akranos sovrano dei cieli e Cervo felice.",
 	"Trappola permanente": "Magia trappola che, rivelata, resta in campo invece di andare al cimitero e continua a innescarsi come scritto sulla carta.",
 	"Risposta": "Etichetta del token Cubo di pseudohumus: si rivela in risposta a un'abilità attivata o innescata avversaria per annullarla. Non annulla attacchi né carte giocate.",
 	"Counter +1/+1": "Segnalino su una creatura: +1 attacco e +1 vita massima finché resta su di lei. Da non confondere con Counter (annullare una carta).",
@@ -85,7 +85,8 @@ const KEYWORD_DEFS = {
 	"Esperienza": "Percentuale sulle G.R. Evolving Machine: sale in combattimento; a 100 la creatura può fare Upgrade alla forma successiva pagando gli ingranaggi scritti.",
 	"Omino": "Tipo di creatura. Identità comune: gli Omini possono stare insieme sullo stesso Terreno anche se i loro costi hanno elementi diversi (un Terreno Marino ospita comunque solo creature Marine). Gli effetti che dicono «altri Omini» o «tutti gli Omini» colpiscono solo gli Omini scoperti: un Omino coperto è immune e non è bersaglio di nulla, salvo sacrifici scelti dal suo controllore dove il testo lo dice.",
 	"Indistruttibile": "Non può essere distrutta e il danno letale non la uccide: resta in campo con almeno 1 vita. Non impedisce sacrificio, esilio, ritorno in mano, trasformazione, riduzione della vita massima a 0 né effetti che la mandano al cimitero senza distruggerla. Se è coperta, è immune anche agli effetti globali come ogni creatura coperta.",
-	"Salute": "La creatura coperta da Casa di cura ha Salute: alla fine del turno del suo controllore recupera tutta la vita. È un effetto esplicito sulla creatura coperta da quella Struttura, quindi vale anche se è coperta; se la Casa di cura lascia il campo, la Salute finisce.",
+	"Salute": "La creatura coperta da Casa di cura ha Salute: alla fine del turno del suo controllore recupera tutta la vita; se la Casa di cura lascia il campo, la Salute finisce. Una creatura che acquisisce Salute da Giocattolo eterno la conserva finché resta in campo e recupera tutta la vita alla fine del turno del suo controllore, anche se scoperta.",
+	"Miracolo": "Token oggetto creato dalla prima modalità di Giocattolo eterno. Attivata (fase principale o secondaria del tuo turno) — Sacrifica questo token: scegli una creatura nel tuo cimitero con costo totale 3 o inferiore e mettila in campo scoperta in una tua lane legale, senza malessere da evocazione. Alla fine del turno quella carta torna nel tuo cimitero (non muore: nessun innesco di morte). Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.",
 	"Comitato": "Comitato 3 del Re omino: quando entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo, prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non può andare al cimitero: resta in campo a 1 vita.",
 }
 const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzioni","Mantenimenti normali","Principale","Combattimento","Secondaria","Finale"]
@@ -221,7 +222,7 @@ func card_pool():
 	C("Purghe di Porcupine","Terreno",{},"Innesco — Ogni volta che una creatura avversaria attacca questa lane, quella creatura subisce 1 danno prima della scelta dei difensori. Innesco — Quando una tua creatura in questa lane va al cimitero, Sigilla: puoi rievocarla in questa lane pagando 2 mana Sangue e sacrificando una creatura che controlli.",0,0,{"Sangue":1},0),
 	C("Luria (Citta)","Terreno",{},"Innesco — All'inizio del tuo turno, guadagni 1 vita per ogni gruppo completo di tre creature coperte che controlli.",0,0,{"Luce":2},2),
 	C("Rovine proibite","Terreno",{},"Innesco — All'inizio del tuo turno, se non controlli creature né Strutture in questa lane, pesca una carta. Innesco — Alla fine del tuo turno, scegli uno: distruggi una tua creatura, distruggi una tua Struttura, oppure perdi 2 vita.",0,0,{"Luce":2},1),
-	C("Foresta degli spiriti animali","Terreno",{},"Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno. (Nel pool attuale non esistono creature Animale o Spirito Luce: gli effetti di questa carta sono inerti finché non entreranno nel pool.)",0,0,{"Luce":1,"Botanico":1},0),
+	C("Foresta degli spiriti animali","Terreno",{},"Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno. (Nel pool attuale Cervo felice è una creatura Animale Luce ma non esistono creature Spirito: gli effetti di questa carta restano inerti.)",0,0,{"Luce":1,"Botanico":1},0),
 	C("Monti dei miracoli","Terreno",{},"Continuo — Se controlli una Struttura in questa lane, conta le Magie oggetto che giochi: dopo ogni quinta, la prossima Magia oggetto che giochi si risolve una seconda volta; se è Luce o Mente, si risolve una terza volta.",0,0,{"Luce":1,"Mente":1},1),
 	C("Yorkweather City","Terreno",{},"Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature scoperte che controlli hanno +1/+1.",0,0,{"Meccanico":1},3),
 	C("Centrale di produzione R-13","Terreno",{},"Attivata — Mentre giochi una creatura Robot, puoi sacrificare creature coperte che controlli: costa 1 mana Meccanico in meno per ciascuna sacrificata e entra con un counter +1/+1 per ciascuna sacrificata.",0,0,{"Meccanico":2},2),
@@ -455,6 +456,11 @@ func card_pool():
 	C("Guerriero divergente","Creatura",{"Luce":1,"Meccanico":1},"Entra in campo con un counter Scudo. Innesco — Quando il Guerriero divergente muore, un Guerriero bersaglio prende un counter +1/+1.",2,2,{},0,"Costrutto Guerriero"),
 	C("Riposo","Magia normale",{"Luce":1},"Cura completamente una creatura bersaglio: rimuovi tutto il danno da essa, riportandola alla sua vita massima.",0,0,{},0,""),
 	C("Sangue del martire","Magia reliquia",{"Luce":3},"Reliquia. Innesco — Nella tua fase Produzioni, produci 2 mana Luce se controlli una creatura leggendaria, altrimenti 1 mana Luce.",0,0,{},0,""),
+	# --- Carte Leonardo 2026-12-20 sera (4 carte, pool 236 -> 240; token Miracolo fuori pool) ---
+	C("Plasmic","Creatura",{"Generico":1},"Attivata (una volta per turno, fase principale o secondaria) — Paga il costo di evocazione di un'altra creatura scoperta che controlli più 2 mana generici: Plasmic diventa una copia di quella creatura (nome, tipo, attacco, vita, effetti), conservando danno, counter, copertura, mal d'evocazione e questa abilità. Non attiva gli effetti di entrata. Resta sul suo Terreno anche se la copia non vi è ammessa; una copia leggendaria coesiste con l'originale.",0,1,{},0,"Mutaforme"),
+	C("Duplodiota","Creatura",{"Generico":1},"Innesco — Ogni volta che una creatura avversaria muore, per ogni Duplodiota che controlli in quel momento (anche coperto) crea un token copia Duplodiota 1/1 nella lane di quel Duplodiota. I token creati da questo innesco non innescano la stessa morte.",1,1,{},0,"Idiota"),
+	C("Cervo felice","Creatura",{"Luce":2},"Primo colpo. Viaggiare.",2,2,{},0,"Animale"),
+	C("Giocattolo eterno","Magia reliquia",{"Luce":2,"Generico":1},"Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Scegli una modalità pagando Luce: 1: crea un token Miracolo a destra. 2: cura completamente una creatura scoperta bersaglio o rimuovi tutti i colpi da una Struttura bersaglio. 3: una creatura scoperta bersaglio acquisisce Salute finché resta in campo. 4: un Terreno bersaglio che controlli non può essere attaccato nel prossimo turno avversario.",0,0,{},0,""),
 ]
 
 
@@ -483,7 +489,7 @@ func is_indestructible(cr):
 	return false
 func has_first_strike(cr):
 	if cr.get("no_effects",false) or cr.covered_by: return false
-	if cr.card.name in ["Florucertola","Guerriero disonesto"]: return true
+	if cr.card.name in ["Florucertola","Guerriero disonesto","Cervo felice"]: return true
 	if is_omino(cr):
 		for o in all_creatures(cr.side):
 			if o!=cr and o.card.name=="Omino amore" and not o.covered_by and o.hp>0 and not o.get("no_effects",false): return true
@@ -1164,7 +1170,7 @@ func label3d(parent,pos,text,size=64,c=Color.WHITE,max_w=3.1):
 func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot") or OS.get_cmdline_user_args().has("--screenshot-grafica")
-	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove") or OS.get_cmdline_user_args().has("--test-sangue") or OS.get_cmdline_user_args().has("--test-carte-1511") or OS.get_cmdline_user_args().has("--test-carte-16") or OS.get_cmdline_user_args().has("--test-audit") or OS.get_cmdline_user_args().has("--test-omini")
+	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove") or OS.get_cmdline_user_args().has("--test-sangue") or OS.get_cmdline_user_args().has("--test-carte-1511") or OS.get_cmdline_user_args().has("--test-carte-16") or OS.get_cmdline_user_args().has("--test-audit") or OS.get_cmdline_user_args().has("--test-omini") or OS.get_cmdline_user_args().has("--test-carte4")
 	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-omini") or OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi") or OS.get_cmdline_user_args().has("--screenshot-ui") or OS.get_cmdline_user_args().has("--screenshot-sangue") or OS.get_cmdline_user_args().has("--screenshot-carte-1511") or OS.get_cmdline_user_args().has("--screenshot-carte-16") or OS.get_cmdline_user_args().has("--screenshot-keyword") or OS.get_cmdline_user_args().has("--screenshot-stats")
 	if test_mode: rng.seed=20261220
 	load_saved_deck()
@@ -1242,7 +1248,9 @@ func _ready():
 	if mente_screenshot:
 		await run_mente_screenshot(); return
 	if test_mode:
-		if OS.get_cmdline_user_args().has("--test-omini"):
+		if OS.get_cmdline_user_args().has("--test-carte4"):
+			await run_carte4_test()
+		elif OS.get_cmdline_user_args().has("--test-omini"):
 			await run_omini_test()
 		elif OS.get_cmdline_user_args().has("--test-audit"):
 			await run_audit_test()
@@ -2394,7 +2402,128 @@ func modellino_3d(card,height):
 	var nm=card.name.to_lower(); var sub=str(card.get("sottotipo","")).to_lower()
 	var bw=r.randf_range(0.88,1.14) # larghezza corpo unica
 	var hr=r.randf_range(0.9,1.12) # testa unica
-	if card.kind=="Struttura":
+	if card.name=="Plasmic":
+		# Plasmic: gel mutaforme traslucido, nucleo, pseudopodi e mini-copia
+		var gel=Color(0.45,0.9,0.82)
+		var body=ms(b,Vector3(0,0.72,0),0.52,gel,Vector3(1.12,0.98,0.95))
+		body.material_override=glass_mat(gel)
+		for pp in [Vector3(-0.42,0.42,0.18),Vector3(0.44,0.4,0.12),Vector3(-0.2,1.12,-0.08),Vector3(0.3,1.08,0.05)]:
+			var blob=ms(b,pp,0.3,gel.lightened(0.12),Vector3(1,0.9,0.9))
+			blob.material_override=glass_mat(gel.lightened(0.12))
+		var nucleus=ms(b,Vector3(0,0.74,0.22),0.24,Color(0.72,0.4,0.95),Vector3(1,1.12,0.72))
+		nucleus.material_override=glow_mat(Color(0.72,0.4,0.95),1.15)
+		for sx in [-1,1]:
+			limb(b,Vector3(sx*0.42,0.62,0.1),Vector3(sx*0.78,0.3,0.3),0.13,gel.darkened(0.06))
+			ms(b,Vector3(sx*0.82,0.27,0.34),0.16,gel.lightened(0.18))
+			limb(b,Vector3(sx*0.18,1.18,0.08),Vector3(sx*0.3,1.52,0.2),0.055,gel.darkened(0.1))
+			ms(b,Vector3(sx*0.32,1.58,0.24),0.13,Color.WHITE)
+			ms(b,Vector3(sx*0.32,1.58,0.35),0.065,Color(0.12,0.1,0.16))
+		face(b,0.88,0.47,0.17,0.055)
+		var morph=mt(b,Vector3(0,0.78,-0.08),0.56,0.68,Color(0.72,0.4,0.95),Vector3(0.5,0,0.35))
+		morph.material_override=glow_mat(Color(0.72,0.4,0.95),0.8)
+		var mini=ms(b,Vector3(0.68,1.28,-0.12),0.22,Color(0.95,0.72,0.4),Vector3(1,1.08,0.9))
+		mini.material_override=glass_mat(Color(0.95,0.72,0.4))
+		face(b,1.34,0.08,0.08,0.035)
+	elif card.name=="Duplodiota":
+		# Duplodiota: testone tondo, mini-testa duplicata sulla spalla, cappello a punta morbido
+		var skin=Color(0.98,0.78,0.58); var shirt=Color(0.55,0.72,0.35)
+		ms(b,Vector3(0,0.52,0),0.42,shirt,Vector3(1.05,0.95,0.9))
+		ms(b,Vector3(0,0.46,0.3),0.3,shirt.lightened(0.3),Vector3(1,0.95,0.55))
+		ms(b,Vector3(-0.08,1.22,0),0.46,skin,Vector3(1.02,1.08,0.95))
+		for sx in [-1,1]:
+			ms(b,Vector3(-0.08+sx*0.46,1.2,0),0.14,skin,Vector3(0.55,0.9,0.8))
+			limb(b,Vector3(sx*0.4,0.72,0.05),Vector3(sx*0.68,0.38,0.22),0.11,shirt.darkened(0.08))
+			ms(b,Vector3(sx*0.7,0.34,0.26),0.13,skin)
+			limb(b,Vector3(sx*0.18,0.22,0),Vector3(sx*0.22,0.05,0.08),0.12,Color(0.42,0.36,0.55))
+			ms(b,Vector3(sx*0.23,0.06,0.2),0.14,Color(0.3,0.24,0.42),Vector3(1,0.55,1.45))
+		face(b,1.3,0.42,0.17,0.06)
+		ms(b,Vector3(-0.08,1.08,0.46),0.09,Color.WHITE,Vector3(0.72,1.25,0.45)) # dentone
+		var drool=ms(b,Vector3(0.14,0.92,0.42),0.06,Color(0.65,0.88,1),Vector3(0.7,1.6,0.7))
+		drool.material_override=glass_mat(Color(0.65,0.88,1))
+		var cap=ms(b,Vector3(-0.12,1.78,-0.04),0.3,Color(0.95,0.55,0.3),Vector3(0.82,1.55,0.82))
+		cap.rotation.z=0.16
+		ms(b,Vector3(-0.2,2.22,-0.04),0.11,Color(1,0.85,0.4))
+		# la copia che sta nascendo: stessa faccia in piccolo sulla spalla
+		ms(b,Vector3(0.58,1.02,0.12),0.24,skin,Vector3(1,1.05,0.92))
+		face(b,1.06,0.33,0.09,0.04)
+		ms(b,Vector3(0.58,1.34,0.08),0.16,Color(0.95,0.55,0.3),Vector3(0.82,1.35,0.82))
+	elif card.name=="Cervo felice":
+		# Cervo felice: corpo liscio, corna ramificate tonde, macchie, sorriso
+		var coat=Color(0.78,0.55,0.34); var cream=Color(0.98,0.9,0.74)
+		ms(b,Vector3(-0.08,0.78,0),0.46,coat,Vector3(1.35,0.92,0.88))
+		ms(b,Vector3(-0.02,0.66,0.3),0.34,cream,Vector3(1.25,0.85,0.5))
+		for pp in [Vector3(-0.42,0.98,0.34),Vector3(-0.12,1.08,0.36),Vector3(0.18,0.96,0.34),Vector3(-0.28,0.76,0.4)]:
+			ms(b,pp,0.09,cream,Vector3(1,0.8,0.35))
+		limb(b,Vector3(0.42,0.92,0),Vector3(0.68,1.34,0.02),0.17,coat)
+		ms(b,Vector3(0.76,1.48,0.04),0.3,coat.lightened(0.08),Vector3(1.05,1,0.92))
+		ms(b,Vector3(1.0,1.36,0.12),0.18,cream,Vector3(1.2,0.78,0.88))
+		ms(b,Vector3(1.16,1.42,0.2),0.075,Color(0.35,0.2,0.18))
+		for sx in [-1,1]:
+			ms(b,Vector3(0.72,1.56,sx*0.26),0.075,Color(0.12,0.1,0.1),Vector3(1,1.25,0.6))
+			ms(b,Vector3(0.74,1.6,sx*0.31),0.028,Color.WHITE)
+			var ear=ms(b,Vector3(0.52,1.72,sx*0.34),0.16,coat,Vector3(1.25,0.55,0.72))
+			ear.rotation.x=sx*0.55; ear.rotation.z=0.35
+			# corna: rami a capsule con punte tonde, niente coni
+			limb(b,Vector3(0.62,1.74,sx*0.14),Vector3(0.42,2.14,sx*0.3),0.055,Color(0.62,0.48,0.34))
+			limb(b,Vector3(0.52,1.96,sx*0.22),Vector3(0.72,2.2,sx*0.34),0.045,Color(0.62,0.48,0.34))
+			limb(b,Vector3(0.42,2.14,sx*0.3),Vector3(0.24,2.34,sx*0.38),0.04,Color(0.68,0.54,0.38))
+			for tip in [Vector3(0.72,2.22,sx*0.34),Vector3(0.22,2.36,sx*0.38)]:
+				ms(b,tip,0.065,Color(0.85,0.72,0.5))
+			for lx in [-0.48,0.34]:
+				limb(b,Vector3(lx,0.52,sx*0.26),Vector3(lx+0.04,0.1,sx*0.3),0.1,coat.darkened(0.08))
+				ms(b,Vector3(lx+0.08,0.07,sx*0.32),0.12,Color(0.42,0.3,0.22),Vector3(1.25,0.55,1))
+		limb(b,Vector3(-0.68,0.9,0),Vector3(-0.92,1.12,0.05),0.1,coat)
+		ms(b,Vector3(-0.96,1.16,0.06),0.14,cream)
+		flower_top(b,Vector3(0.34,1.66,0.3),0.62,Color(1,0.72,0.82),Color(1,0.88,0.45))
+		var halo=mt(b,Vector3(0.72,1.98,0),0.2,0.28,Color(1,0.88,0.45),Vector3(0.25,0,0))
+		halo.material_override=glow_mat(Color(1,0.88,0.45),0.9)
+	elif card.name=="Giocattolo eterno":
+		# Giocattolo eterno: carillon a carica, chiave tonda, 4 sfere-modalita'
+		var tin=Color(0.85,0.42,0.38); var gold=Color(0.95,0.72,0.3)
+		ms(b,Vector3(0,0.62,0),0.46,tin,Vector3(1.08,1,0.92))
+		ms(b,Vector3(0,0.56,0.32),0.32,Color(0.98,0.9,0.74),Vector3(1,1,0.5))
+		mt(b,Vector3(0,0.62,0.42),0.2,0.3,gold,Vector3(PI/2,0,0))
+		ms(b,Vector3(0,1.3,0),0.36,Color(0.98,0.84,0.66),Vector3(1,1.05,0.94))
+		face(b,1.38,0.32,0.14,0.055)
+		ms(b,Vector3(0,1.66,-0.04),0.34,Color(0.4,0.62,0.9),Vector3(1.08,0.62,1))
+		limb(b,Vector3(0,1.84,0),Vector3(0,2.08,0),0.045,gold)
+		var star=ms(b,Vector3(0,2.18,0),0.15,gold,Vector3(1,1.25,0.55))
+		star.material_override=glow_mat(gold,1.2)
+		for sx in [-1,1]:
+			limb(b,Vector3(sx*0.44,0.82,0.05),Vector3(sx*0.72,0.55,0.2),0.1,tin.darkened(0.1))
+			ms(b,Vector3(sx*0.75,0.5,0.24),0.13,Color(0.98,0.84,0.66))
+			ms(b,Vector3(sx*0.34,0.14,0.28),0.17,gold,Vector3(1,1,0.55))
+			ms(b,Vector3(sx*0.34,0.14,-0.3),0.17,gold.darkened(0.12),Vector3(1,1,0.55))
+		# chiave di carica sul fianco
+		limb(b,Vector3(0.48,0.78,-0.18),Vector3(0.82,0.92,-0.3),0.06,gold.darkened(0.15))
+		mt(b,Vector3(0.96,0.98,-0.34),0.13,0.22,gold,Vector3(0,PI/2,0.4))
+		mt(b,Vector3(0.96,0.72,-0.34),0.1,0.18,gold,Vector3(0,PI/2,-0.4))
+		# quattro modalita': sfere luminose in arco (1/2/3/4 Luce)
+		var mode_cols=[Color(1,0.95,0.7),Color(0.62,0.95,0.68),Color(0.62,0.85,1),Color(1,0.78,0.45)]
+		for i in 4:
+			var a=-0.95+i*0.63
+			var orb=ms(b,Vector3(sin(a)*0.78,1.62+cos(a)*0.22,0.28),0.1+i*0.018,mode_cols[i])
+			orb.material_override=glow_mat(mode_cols[i],1.25)
+	elif card.name=="Miracolo":
+		# Token Miracolo: cuore luminoso, ali morbide, aureola e raggi tondi
+		var heart=ms(b,Vector3(0,1.02,0.08),0.34,Color(1,0.72,0.62),Vector3(1,1.08,0.78))
+		heart.material_override=glow_mat(Color(1,0.72,0.62),1.0)
+		ms(b,Vector3(0,0.72,0.1),0.24,Color(1,0.62,0.55),Vector3(0.82,1.15,0.7))
+		face(b,1.1,0.34,0.13,0.05)
+		for sx in [-1,1]:
+			var wing=ms(b,Vector3(sx*0.58,1.18,-0.12),0.4,Color(0.96,0.97,1),Vector3(1.35,0.62,0.2))
+			wing.rotation.z=sx*0.5
+			var wing2=ms(b,Vector3(sx*0.52,0.88,-0.16),0.32,Color(0.88,0.92,1),Vector3(1.3,0.55,0.18))
+			wing2.rotation.z=sx*0.15
+			limb(b,Vector3(sx*0.3,0.78,0.12),Vector3(sx*0.58,0.5,0.28),0.08,Color(1,0.85,0.7))
+			ms(b,Vector3(sx*0.6,0.46,0.3),0.1,Color(1,0.9,0.78))
+		var halo2=mt(b,Vector3(0,1.62,0),0.26,0.36,Color(1,0.88,0.45),Vector3(0.3,0,0))
+		halo2.material_override=glow_mat(Color(1,0.88,0.45),1.3)
+		for i in 8:
+			var a=TAU*i/8
+			limb(b,Vector3(cos(a)*0.52,1.02+sin(a)*0.52,-0.2),Vector3(cos(a)*0.72,1.02+sin(a)*0.72,-0.2),0.035,Color(1,0.88,0.5))
+		flower_top(b,Vector3(0,0.34,0.34),0.8,Color(1,0.96,0.9),Color(1,0.85,0.4))
+	elif card.kind=="Struttura":
 		build_structure_3d(b,card,nm,r,main_c,accent,belly,dark)
 	elif card.kind!="Creatura":
 		build_magic_3d(b,card,nm,r,main_c,accent,belly,dark,el)
@@ -4862,11 +4991,12 @@ func find_card(n):
 	return null
 
 func token_card(n):
-	# token fuori pool (facce/modelli propri): Zombie, Cristallo di mana, Bolla di sangue
+	# token fuori pool (facce/modelli propri): Zombie, Cristallo di mana, Bolla di sangue, Miracolo
 	match n:
 		"Zombie": return {"name":"Zombie","kind":"Creatura","cost":{},"text":"Token creatura 1/1.","atk":1,"hp":1,"prod":{},"slots":0,"subtype":"Non-morto","defensive":false}
 		"Cristallo di mana": return {"name":"Cristallo di mana","kind":"Magia oggetto","cost":{},"text":"Token oggetto. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non occupa slot Struttura e non può essere attaccato.","atk":0,"hp":0,"prod":{},"slots":0,"subtype":"","defensive":false}
 		"Bolla di sangue": return {"name":"Bolla di sangue","kind":"Magia oggetto","cost":{"Sangue":0},"text":"Token oggetto. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non occupa slot Struttura e non può essere attaccato.","atk":0,"hp":0,"prod":{},"slots":0,"subtype":"","defensive":false}
+		"Miracolo": return {"name":"Miracolo","kind":"Magia oggetto","cost":{"Luce":0},"text":"Token oggetto. Attivata (fase principale o secondaria del tuo turno) — Sacrifica questo token: scegli una creatura nel tuo cimitero con costo totale 3 o inferiore e mettila in campo scoperta in una tua lane legale, senza malessere da evocazione. Alla fine del turno quella carta torna nel tuo cimitero. Non occupa slot Struttura e non può essere attaccato.","atk":0,"hp":0,"prod":{},"slots":0,"subtype":"","defensive":false}
 	return null
 
 func find_card_or_token(n):
@@ -4920,7 +5050,7 @@ func card_keywords(card,ref=null):
 		["Esilio",["esilio","esilia","esiliata","esiliato"]],
 		["Counter Controllo",["counter controllo"]],
 		["Studiato",["studiato","studiata","completato uno studio","completato lo studio"]],["Danno diretto",["danno diretto"]],
-		["Cura",["cura:","cura una","cura tutte","curare"]],["Sorpassare",["sorpassare"]],
+		["Cura",["cura:","cura una","cura tutte","curare","cura completamente"]],["Sorpassare",["sorpassare"]],
 		["Furtivo",["furtivo","furtiva"]],["Macina X",["macina"]],
 		["Imprigionata",["imprigionat"]],["Contatore Sangue",["contatore sangue","contatori sangue"]],
 		["Cristallo di mana",["cristallo di mana"]],["Aperto / Aperta",["aperto —","aperta —","terreno aperto"]],
@@ -4935,7 +5065,7 @@ func card_keywords(card,ref=null):
 		["Counter Accumulo",["counter accumulo"]],
 		["Counter Memoria",["counter memoria"]],
 		["Lane legale",["lane legale"]],
-		["Costo totale",["costo totale","costo convertito"]],["Esperienza",["esperienza"]],["Indistruttibile",["indistruttibile"]],["Salute",["salute"]],["Comitato",["comitato"]],
+		["Costo totale",["costo totale","costo convertito"]],["Esperienza",["esperienza"]],["Indistruttibile",["indistruttibile"]],["Salute",["salute"]],["Comitato",["comitato"]],["Miracolo",["token miracolo"]],["Malessere da evocazione",["malessere da evocazione"]],
 	]
 	for p in pats:
 		for pat in p[1]:
@@ -4952,7 +5082,7 @@ func card_keywords(card,ref=null):
 			["imprigionato","Imprigionata"],["pacified","Pacifizza / Pacifizzata"],["furiosa","Furiosa"],
 			["depressed","Depressa"],["prion","Prione"],["infected","Infetta"],["studiato","Studiato"],
 			["ossessione","Ossessione"],["transcendence","Trascendenza"],["incorruptible","Incorruttibile"],
-			["fango","Imprigionata"],["indestructible","Indistruttibile"]]
+			["fango","Imprigionata"],["indestructible","Indistruttibile"],["salute","Salute"]]
 		for sk in state_kw:
 			var v=ref.get(sk[0],false)
 			if ((v is bool and v) or (v is int and v>0)) and not out.has(sk[1]): out.append(sk[1])
@@ -5119,7 +5249,7 @@ func place_terrain(side,lane,card,free=false):
 	var node=Node3D.new(); node.position=lane_pos(side,lane); add_child(node)
 	decorate_terrain(node,card)
 	label3d(node,Vector3(0,0.55,3.55),card.name.to_upper(),34,Color.WHITE,5.2)
-	var st={"card":card,"node":node,"age":0 if not free else 1,"terrain_ready":free or phase_idx<4,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null,"enchantments":[],"sangue":0}
+	var st={"card":card,"node":node,"age":0 if not free else 1,"terrain_ready":free or phase_idx<4,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null,"enchantments":[],"sangue":0,"protected_turn":-1}
 	players[side].lanes[lane]=st
 	if card.name=="Caveau sinistro":
 		st["sangue_label"]=label3d(node,Vector3(0,2.5,0),"COUNTER SANGUE 0",52,Color(1,0.55,0.55),5.0)
@@ -5190,13 +5320,13 @@ func ciclo_fauno(side,card):
 	play_sfx("magic",-5.0)
 	spawn_token_cristallo(side,"Ciclo 1 Fauno performativo")
 	refresh_ui()
-func spawn_creature(side,lane,card,free=false,trigger_etb=-1): # trigger_etb: -1 auto (solo se non free), 1 forza ETB, 0 niente ETB
+func spawn_creature(side,lane,card,free=false,trigger_etb=-1,force_identity=false): # trigger_etb: -1 auto (solo se non free), 1 forza ETB, 0 niente ETB; force_identity: snapshot MP / copia Plasmic / token Duplodiota su Terreno incompatibile
 	var st=players[side].lanes[lane]; if not st: log_msg("Serve un terreno in quella lane"); return null
-	var ids=identity(card); var ok=card.name=="Bonosmaitropekia" or st.card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento","Cava di cristalli"]
+	var ids=identity(card); var ok=force_identity or card.name=="Bonosmaitropekia" or st.card.name in ["Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto","Lande di cemento","Cittadella d'argento","Cava di cristalli"]
 	for id in ids: if st.card.prod.has(id) or id=="Generico": ok=true
 	var marino=card.subtype.contains("Marino")
 	if st.card.name in ["Fiume di sangue","Laghetto celeste"] and marino: ok=true # Marino sta anche senza identita' coincidente
-	if st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"]:
+	if st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"] and not force_identity:
 		if not marino:
 			log_msg("🌊 Terreno Marino: solo creature Marine possono stare qui (%s no)"%card.name); return null
 		ok=true # Marino sta sul Terreno Marino anche senza identita' coincidente
@@ -5206,7 +5336,7 @@ func spawn_creature(side,lane,card,free=false,trigger_etb=-1): # trigger_etb: -1
 	var idx=st.creatures.size()
 	node.position=lane_pos(side,lane)+creature_slot_pos(side,idx)
 	add_child(node)
-	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name in ["Paladino di Combrance","Guerriero disonesto","Guerriero divergente"] else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"indestructible_until":-1,"akranos_turns":0,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false}
+	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name in ["Paladino di Combrance","Guerriero disonesto","Guerriero divergente"] else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"indestructible_until":-1,"akranos_turns":0,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false,"plasmic":card.name=="Plasmic","plasmic_used_global":-1,"clone_of":"","salute":false,"miracolo_until":-1,"miracolo_card":null}
 	if card.name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]: cr.incorruptible=true
 	if card.name in ["Omino del bene","Omino per bene"]: cr.transcendence=true
 	if card.name=="Ominidi": cr.ossessione=true
@@ -5767,6 +5897,9 @@ func modifier_sources(cr):
 					out.append("Urlatore onesto: +1 attacco")
 	if cr.get("prion",0)!=0: out.append("Prione: %s attacco, %s vita massima"%[signed_stat(-cr.get("prion",0)),signed_stat(-cr.get("prion",0))])
 	if cr.get("atk_perm",0)!=0: out.append("Perdita permanente: %s attacco"%signed_stat(-cr.get("atk_perm",0)))
+	if cr.get("plasmic",false): out.append("Plasmic: copia di %s, conserva l'abilità di riclonare (1/turno)"%cr.card.name)
+	if cr.get("salute",false): out.append("Salute (Giocattolo eterno): recupera tutta la vita a fine turno")
+	if cr.get("miracolo_until",-1)>=0: out.append("Miracolo: torna nel cimitero a fine turno")
 	if cr.hp<eff_max_hp(cr): out.append("Danni subiti: vita attuale %d/%d"%[max(0,cr.hp),eff_max_hp(cr)])
 	return out
 
@@ -5869,6 +6002,10 @@ func refresh_mana_pips():
 		mana_pips_layer.add_child(pip)
 
 func on_relic_clicked(side,obj):
+	if mp_mode and not mp_is_host:
+		if side==0 and turn_owner==0:
+			mp.client_intent({"type":"relic_activation","idx":players[0].objects.find(obj),"name":obj.card.name})
+		return
 	log_msg("🏺 %s (%s) — %s"%[obj.card.name,obj.card.kind,obj.card.text])
 	var p={"node":null,"kind":"Reliquia","side":side,"lane":obj.get("lane",0),"ref":obj}
 	if not pending_target.is_empty():
@@ -5933,6 +6070,7 @@ func refresh_relics():
 					play_sfx("click",-6.0); on_relic_clicked(sd,ob))
 			relic_layer.add_child(tr)
 func refresh_ui():
+	update_protection_indicators()
 	if not life_label: return
 	opp_label.text="Avversario   ♥ %d"%players[1].life
 	var opp_sub=ui.get_node_or_null("opp_sub")
@@ -6280,6 +6418,7 @@ func check_deaths():
 					if cr.covered_by: cr.covered_by.covered.erase(cr); cr.covered_by=null
 					if not cr.get("token",false): players[side].graveyard.append(cr.card)
 					log_msg("☠ %s va al cimitero"%cr.card.name)
+					duplodiota_trigger(side,cr)
 					for o in players[side].objects.duplicate():
 						if o.card.name=="Amuleto spinato": spawn_token_bolla(side,"Amuleto spinato: %s va al cimitero"%cr.card.name)
 					if lane.card.name=="Necropoli" and not game_over:
@@ -6464,6 +6603,9 @@ func creature_value(cr):
 	if cr.hp<=0: return 0.0
 	var v=1.2+eff_atk(cr)*1.9+cr.hp*1.25+cost_total(cr.card)*0.55+cr.counters*2.6
 	match cr.card.name:
+		"Duplodiota": v+=2.5
+		"Cervo felice": v+=2.0
+		"Plasmic": v+=1.5
 		"Agricoltore solitario": v+=4.5 if cr.covered_by else 2.0
 		"Negania dei Fiori": v+=3.5
 		"Florucertola": v+=3.0
@@ -6575,6 +6717,7 @@ func ai_face_damage_potential(side):
 	atks.sort(); atks.reverse()
 	var best=0
 	for lane in 3:
+		if is_lane_protected(def_side,lane): continue
 		var st=players[def_side].lanes[lane]
 		var pool=atks.duplicate()
 		if st and st.card.name=="Giardini superiori":
@@ -6612,6 +6755,7 @@ func ai_attack_lane_score(attacker,lane):
 		return -999.0
 	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker):
 		return -999.0
+	if is_lane_protected(def_side,lane): return -999.0
 	if globo_active(): return -999.0
 	if not arciere_can_attack(attacker,lane): return -999.0
 	if attacker.get("depressed",false): return -999.0
@@ -6643,6 +6787,7 @@ func ai_attack_lane_score(attacker,lane):
 	return score
 
 func ai_structure_attack_score(attacker,lane,s):
+	if is_lane_protected(1-attacker.side,lane): return -999.0
 	if globo_active(): return -999.0
 	if not arciere_can_attack(attacker,lane): return -999.0
 	var def_side=1-attacker.side
@@ -6872,6 +7017,8 @@ func attack_lane(cr,lane,actor=0):
 	if cr.get("imprigionato",false): log_msg("⛓ %s Imprigionata: non attacca (liberala pagando vita pari al suo costo)"%cr.card.name); return
 	if paura_blocks(actor): log_msg("😱 Paura: puoi attaccare con una sola creatura in questo turno"); return
 	if eff_atk(cr)<=0: log_msg("⚠ %s ha attacco 0 (Muro: può solo difendere)"%cr.card.name); return
+	if is_lane_protected(1-actor,lane):
+		log_msg("🛡 Lane %d non attaccabile in questo turno (Giocattolo eterno modalità 4): dichiarazione di attacco bloccata"%[lane+1]); return
 	var target_lane=players[1-actor].lanes[lane]
 	if target_lane and target_lane.card.name=="Giardini superiori" and not has_transcendence(cr):
 		log_msg("⚠ Giardini superiori: solo creature con Trascendenza attaccano qui"); return
@@ -6923,6 +7070,8 @@ func ai_attack_with(cr,lane):
 		return
 	if paura_blocks(1):
 		log_msg("😱 Paura: l'IA può attaccare con una sola creatura in questo turno"); return
+	if is_lane_protected(0,lane):
+		log_msg("🛡 IA: lane %d non attaccabile in questo turno (Giocattolo eterno), attacco bloccato"%[lane+1]); return
 	var st=players[0].lanes[lane]
 	if st and st.card.name=="Giardini superiori" and not has_transcendence(cr):
 		log_msg("⚠ Giardini superiori: %s non puo' attaccare qui"%cr.card.name); return
@@ -7052,7 +7201,7 @@ func advance_phase():
 		mp.client_intent({"type":"advance"}); return
 	if phase_idx==6 and not globo_active():
 		for cr in all_creatures(turn_owner):
-			if cr.get("furiosa",false) and not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and not cr.get("pacified",false) and not cr.get("depressed",false) and eff_atk(cr)>0 and not per_bene_blocks_attack(cr) and not cava_blocks_attack(cr):
+			if cr.get("furiosa",false) and not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and not cr.get("pacified",false) and not cr.get("depressed",false) and eff_atk(cr)>0 and not per_bene_blocks_attack(cr) and not cava_blocks_attack(cr) and can_attack_any_lane(cr):
 				log_msg("🧪 %s è Furiosa: deve attaccare prima di lasciare la fase di combattimento"%cr.card.name)
 				refresh_ui(); return
 	play_sfx("phase",-8.0)
@@ -7464,11 +7613,15 @@ func run_phase(side):
 	refresh_ui()
 
 func finale_effects(side):
-	# Salute (Casa di cura): a fine turno del controllore la coperta recupera
+	# Salute (Casa di cura coperta, o acquisita da Giocattolo eterno anche scoperta)
 	for cr in all_creatures(side):
-		if cr.covered_by and cr.covered_by.card.name=="Casa di cura" and cr.hp>0:
-			if cr.hp<eff_max_hp(cr): heal_creature(cr,eff_max_hp(cr),"Salute Casa di cura")
-			log_msg("🏥 Salute: %s coperta da Casa di cura recupera tutta la vita a fine turno (%d/%d)"%[cr.card.name,cr.hp,eff_max_hp(cr)])
+		if cr.hp>0 and ((cr.covered_by and cr.covered_by.card.name=="Casa di cura") or cr.get("salute",false)):
+			if cr.hp<eff_max_hp(cr): heal_creature(cr,eff_max_hp(cr),"Salute")
+			log_msg("🏥 Salute: %s recupera tutta la vita a fine turno (%d/%d)"%[cr.card.name,cr.hp,eff_max_hp(cr)])
+	# Miracolo: la carta rianimata torna nel cimitero a fine turno (non muore)
+	for cr in all_creatures(side).duplicate():
+		if cr.get("miracolo_until",-1)>=0 and cr.miracolo_until<=global_turn:
+			miracolo_return(cr)
 	for cr in all_creatures(side).duplicate():
 		if cr.get("control_until",-1)>=0 and cr.control_until<=global_turn:
 			control_return_creature(cr)
@@ -7704,6 +7857,8 @@ func ai_magic_plan(card):
 					plan={"score":2.0+(eff_max_hp(cr)-cr.hp)*1.5,"lane":cr.lane}
 		"Sangue del martire":
 			plan={"score":7.0,"lane":0}
+		"Giocattolo eterno":
+			plan={"score":7.5,"lane":0}
 		"Parassita del maiale":
 			if target and creature_value(target)>=6.5:
 				plan={"score":creature_value(target)*0.75+(2.0 if target.hp<=2 else 0.0),"lane":target.lane}
@@ -8032,6 +8187,10 @@ func ai_play_score(card,lane,target_side=1):
 				for o in st.creatures:
 					if identity(o.card).has("Botanico"): sc+=1.2
 			"Malumaca": sc+=1.0
+			"Duplodiota": sc+=2.5
+			"Cervo felice": sc+=2.0
+			"Plasmic":
+				sc+=2.0 if all_creatures(1).any(func(o): return not o.covered_by and creature_value(o)>=7.0) else 0.5
 			"Fauno performativo":
 				for li in 3:
 					var ost=players[0].lanes[li]
@@ -8470,6 +8629,7 @@ func handle_click(pos):
 			show_lane_glows(); refresh_ui()
 			return
 		if p.kind=="Struttura" and p.side==1 and selected_attacker and phase_idx==6:
+			if is_lane_protected(1,p.lane): log_msg("🛡 Lane %d non attaccabile in questo turno (Giocattolo eterno): attacco alla Struttura bloccato"%[p.lane+1]); return
 			if globo_active(): log_msg("🔮 Globo della piramide: nessuno puo attaccare"); return
 			if has_sorpassare(selected_attacker): log_msg("🦔 %s ha Sorpassare: attacca direttamente il giocatore, non le Strutture"%selected_attacker.card.name); return
 			if not arciere_can_attack(selected_attacker,p.lane): log_msg("🏹 %s non puo' colpire strutture in lane %d (regola Arciere di mais)"%[selected_attacker.card.name,p.lane+1]); return
@@ -9494,6 +9654,10 @@ func activation_menu(p):
 			opts.append({"label":"Bersaglio: %s lane %d, +2 mana %s"%[ref.get("pied_terrain","nessuno"),ref.get("pied_lane",-1)+1,ref.get("pied_tipo","")],"icon":"🏛","card":ref.card,"enabled":false,"action":func(): pass})
 		elif name=="Porta sul futuro":
 			opts.append({"label":"Carte nel tuo mazzo: %d. A mazzo finito vinci"%players[actor].deck.size(),"icon":"🚪","card":ref.card,"enabled":false,"action":func(): pass})
+		elif name=="Giocattolo eterno":
+			opts.append({"label":"Modalità 1/2/3/4 Luce: Miracolo / Cura / Salute / Terreno non attaccabile (1/turno%s)"%(", già usato questo turno" if int(ref.get("used_global",-1))==global_turn else ""),"icon":"🧸","card":ref.card,"enabled":int(ref.get("used_global",-1))!=global_turn,"action":func(): giocattolo_activate(actor,ref)})
+		elif name=="Miracolo":
+			opts.append({"label":"Consuma token: rianima creatura costo totale ≤3 dal tuo cimitero fino a fine turno","icon":"✨","card":ref.card,"action":func(): miracolo_activate(actor,ref)})
 		elif name=="Cubo d'erba":
 			opts.append({"label":"Capacità vegetali +4 (totale %d)"%capacity(actor,"vegetali"),"icon":"🧊","card":ref.card,"enabled":false,"action":func(): pass})
 		else:
@@ -9595,7 +9759,9 @@ func activation_menu(p):
 		if name in ["Omino rosso","Omino verde","Omino blu"]:
 			var trio_ok=not trio_pieces(actor,ref.lane).is_empty()
 			opts.append({"label":"Trio Omini: sacrifica Rosso+Verde+Blu stesso Terreno, evoca Ominidi 3/3" if trio_ok else "Trio Omini incompleto: servono Rosso+Verde+Blu sullo stesso Terreno","icon":"🔴","card":ref.card,"enabled":trio_ok,"action":func(): trio_activate(ref)})
-		if name in ["Studioso generico","Omino fantasma","Akranos sovrano dei cieli"] and ref.traveled_turn!=turn_num and not ref.covered_by:
+		if ref.get("plasmic",false) and not ref.covered_by:
+			opts.append({"label":"Plasmic: copia una tua creatura scoperta (costo di evocazione +2 Generici, 1/turno%s)"%(", già usato questo turno" if int(ref.get("plasmic_used_global",-1))==global_turn else ""),"icon":"🧬","card":ref.card,"enabled":int(ref.get("plasmic_used_global",-1))!=global_turn,"action":func(): plasmic_activate(ref)})
+		if name in ["Studioso generico","Omino fantasma","Akranos sovrano dei cieli","Cervo felice"] and ref.traveled_turn!=turn_num and not ref.covered_by:
 			opts.append({"label":"Viaggiare: altra lane (1/turno, niente spostamento)","icon":"🧭","card":ref.card,"action":func():
 				var lopts=[]
 				for li in 3:
@@ -9819,6 +9985,10 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
 				fx(Vector3(18.7,2.0,2.5 if side==0 else -2.5),Color(1,0.8,0.45),"halo","RELIQUIA")
 				log_msg("🩸 Sangue del martire in campo per %s: in Produzioni +2 mana Luce con una leggendaria, altrimenti +1"%who(side))
+			"Giocattolo eterno":
+				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane,"used_global":-1,"last_mode":0})
+				fx(Vector3(18.7,2.0,2.5 if side==0 else -2.5),Color(1,0.85,0.5),"halo","GIOCATTOLO ETERNO")
+				log_msg("🧸 Giocattolo eterno in campo a destra per %s: cliccalo una volta per turno, modalità 1/2/3/4 Luce (Miracolo/Cura/Salute/Terreno non attaccabile)"%who(side))
 			"Rosario":
 				var redirected=levitazione_target!=null
 				if redirected:
@@ -10789,6 +10959,10 @@ func ai_upgrade_ready(cr):
 	return false
 
 func ai_activate():
+	ai_plasmic()
+	for o in players[1].objects.duplicate():
+		if o.card.name=="Giocattolo eterno": ai_giocattolo(o)
+	ai_miracolo_tokens()
 	for cr in all_creatures(1).duplicate():
 		if cr.card.name in ["Omino rosso","Omino verde","Omino blu"] and not trio_pieces(1,cr.lane).is_empty():
 			trio_activate(cr); break
@@ -11365,6 +11539,398 @@ func spawn_token_bolla(side,source=""):
 	log_msg("🩸 Token Bolla di sangue creato per %s%s: sta a destra con le reliquie, sacrificalo per 3 danni a una creatura o a un giocatore"%[who(side)," ("+source+")" if source!="" else ""])
 	refresh_ui()
 	return obj
+
+# --- Carte Leonardo 2026-12-20 sera: Plasmic / Duplodiota / Cervo felice / Giocattolo eterno ---
+# Interpretazioni dichiarate: Plasmic scoperto, bersaglio proprio scoperto diverso da se',
+# costo stampato della clonata +2 Generici (niente sconti), copia solo testo/effetti stampati
+# (non i modificatori del bersaglio), resta sul Terreno anche se incompatibile/Marino.
+# Duplodiota si innesca anche se coperta e anche su token avversari morti/sacrificati;
+# i token appena creati non si innescano per la stessa morte (lista fotografata prima).
+# Giocattolo: modalita' 4 solo su un tuo Terreno; Miracolo resta a destra finche' non lo
+# consumi in Principale/Secondaria del tuo turno; la carta rianimata torna al cimitero in
+# Finale senza morire (niente inneschi di morte), con ETB all'entrata.
+func is_lane_protected(side,lane_idx):
+	if lane_idx<0 or lane_idx>2: return false
+	var lane=players[side].lanes[lane_idx]
+	return lane!=null and int(lane.get("protected_turn",-1))==global_turn
+
+func update_protection_indicators():
+	if players.size()<2: return
+	for side in 2:
+		for li in 3:
+			var lane=players[side].lanes[li]
+			if not lane: continue
+			var active=int(lane.get("protected_turn",-1))>=global_turn
+			var lbl=lane.get("protection_label",null)
+			if active and (lbl==null or not is_instance_valid(lbl)):
+				var ring=mt(lane.node,Vector3(0,0.32,0),4.35,4.62,Color(1,0.86,0.42))
+				ring.scale=Vector3(1.12,1,0.82); ring.material_override=glow_mat(Color(1,0.86,0.42),1.1)
+				lbl=label3d(lane.node,Vector3(0,2.65,3.15 if side==0 else -3.15),"🛡 NON ATTACCABILE",46,Color(1,0.9,0.55),6.4)
+				lane["protection_label"]=lbl; lane["protection_ring"]=ring
+			elif not active and lbl!=null and is_instance_valid(lbl):
+				lbl.queue_free(); lane["protection_label"]=null
+				var ring2=lane.get("protection_ring",null)
+				if ring2!=null and is_instance_valid(ring2): ring2.queue_free()
+				lane["protection_ring"]=null
+
+func can_attack_any_lane(cr):
+	if globo_active(): return false
+	for li in 3:
+		if is_lane_protected(1-cr.side,li): continue
+		if not arciere_can_attack(cr,li): continue
+		var tl=players[1-cr.side].lanes[li]
+		if tl and tl.card.name=="Giardini superiori" and not has_transcendence(cr): continue
+		return true
+	return false
+
+func replace_creature_model(cr):
+	var pos=cr.node.position if is_instance_valid(cr.node) else creature_home_position(cr)
+	var scl=cr.node.scale if is_instance_valid(cr.node) else creature_base_scale(cr)
+	var rot=cr.node.rotation if is_instance_valid(cr.node) else Vector3.ZERO
+	if is_instance_valid(cr.node): cr.node.queue_free()
+	var node=build_creature_node(cr.card)
+	node.position=pos; node.scale=scl; node.rotation=rot; add_child(node); cr.node=node
+	for pk in pickables:
+		if pk.ref==cr: pk.node=node
+	update_stat(cr)
+
+func plasmic_cost(target):
+	var cost=target.card.cost.duplicate()
+	cost["Generico"]=int(cost.get("Generico",0))+2
+	return cost
+
+func plasmic_targets(cr):
+	var out=[]
+	for o in all_creatures(cr.side):
+		if o!=cr and o.hp>0 and not o.covered_by: out.append(o)
+	return out
+
+func plasmic_clone(cr,target):
+	if cr==null or target==null or cr.hp<=0 or target.hp<=0: return false
+	var dmg=max(0,eff_max_hp(cr)-cr.hp)
+	if not cr.has("plasmic_base") or cr.plasmic_base.is_empty():
+		cr["plasmic_base"]={"transcendence":cr.get("transcendence",false),"incorruptible":cr.get("incorruptible",false),
+			"drenaggio":cr.get("drenaggio",false),"ossessione":cr.get("ossessione",false),"double_strike":cr.get("double_strike",false)}
+	var base=cr.plasmic_base
+	var nc=target.card.duplicate(true)
+	cr.card=nc; cr.form=nc.name; cr.clone_of=nc.name; cr.plasmic=true
+	cr.atk=nc.atk; cr.max_hp=nc.hp
+	cr.transcendence=base.transcendence or nc.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato","Omino del bene","Omino per bene"]
+	cr.incorruptible=base.incorruptible or nc.name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]
+	cr.drenaggio=base.drenaggio or nc.name=="Omino vampiro"
+	cr.ossessione=base.ossessione or nc.name=="Ominidi"
+	cr.double_strike=base.double_strike or nc.name=="G.R. Perfect Machine"
+	cr.hp=eff_max_hp(cr)-dmg
+	replace_creature_model(cr)
+	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(0.45,0.95,0.85),"transform","PLASMIC: "+nc.name.to_upper())
+	play_sfx("magic",-5.0)
+	log_msg("🧬 Plasmic diventa copia di %s (%d/%d, tipo %s) in lane %d: conserva danno %d, counter %d, copertura %s, malessere %s e l'abilità di riclonare; resta sul suo Terreno anche se incompatibile"%[nc.name,eff_atk(cr),eff_max_hp(cr),nc.subtype,cr.lane+1,dmg,cr.counters,"si" if cr.covered_by else "no","si" if cr.sick else "no"])
+	refresh_ui()
+	if cr.hp<=0:
+		log_msg("🧬 Plasmic: il danno conservato (%d) è letale per la copia %s"%[dmg,nc.name])
+		check_deaths()
+	return true
+
+func plasmic_activate(cr):
+	var side=cr.side
+	if not cr.get("plasmic",false) or cr.get("no_effects",false):
+		log_msg("⚠ Plasmic: abilità non disponibile"); return
+	if cr.covered_by:
+		log_msg("⚠ Plasmic coperta: non può attivare la copia, esci prima dalla Struttura"); return
+	if cr.suspended>0 or cr.get("imprigionato",false):
+		log_msg("⚠ Plasmic sospesa/Imprigionata: abilità attivata non disponibile"); return
+	if turn_owner!=side or not (phase_idx in [5,7]):
+		log_msg("⚠ Plasmic: copia solo nel tuo turno, in fase Principale o Secondaria"); return
+	if int(cr.get("plasmic_used_global",-1))==global_turn:
+		log_msg("⚠ Plasmic ha già copiato in questo turno (una volta per turno)"); return
+	var targets=plasmic_targets(cr)
+	if targets.is_empty():
+		log_msg("⚠ Plasmic: nessuna altra tua creatura scoperta da copiare"); return
+	var opts=[]
+	for t in targets:
+		var tt=t; var cost=plasmic_cost(tt)
+		var cost_txt=", ".join(cost.keys().map(func(k): return "%d %s"%[cost[k],k]))
+		opts.append({"label":"Copia %s %d/%d — paga %s"%[tt.card.name,eff_atk(tt),eff_max_hp(tt),cost_txt],"icon":"🧬","card":tt.card,
+			"enabled":can_pay(side,cost),
+			"action":func():
+				if int(cr.get("plasmic_used_global",-1))==global_turn or cr.hp<=0 or tt.hp<=0 or tt.covered_by:
+					log_msg("⚠ Plasmic: bersaglio non più valido, nessun costo pagato"); return
+				if not can_pay(side,cost):
+					log_msg("⚠ Plasmic: mana insufficiente per copiare %s (costo %s)"%[tt.card.name,cost_txt]); return
+				pay(side,cost)
+				cr.plasmic_used_global=global_turn
+				plasmic_clone(cr,tt)})
+	opts.append({"label":"Annulla (nessun costo pagato)","icon":"✕","action":func(): log_msg("✕ Plasmic: copia annullata, nessun costo pagato")})
+	choice_for(side,"Plasmic: quale tua creatura scoperta copi? (costo di evocazione +2 Generici, 1/turno)",opts)
+
+func duplodiota_trigger(dead_side,dead_cr):
+	var side=1-dead_side
+	var sources=[]
+	for cr in all_creatures(side):
+		if cr.card.name=="Duplodiota" and cr.hp>0 and not cr.get("no_effects",false):
+			sources.append(cr)
+	# lista fotografata: i token creati ora non si innescano per questa stessa morte
+	for src in sources:
+		if src.hp<=0: continue
+		var tok=spawn_creature(side,src.lane,find_card("Duplodiota"),true,0,true)
+		if tok:
+			tok.token=true; tok.sick=true
+			fx(node_pos_of(tok)+Vector3(0,1.4,0),Color(0.72,0.95,0.5),"transform","DUPLOTOKEN 1/1")
+			log_msg("👥 Duplodiota (%s): creatura avversaria %s morta, token copia Duplodiota 1/1 in lane %d (malessere da evocazione)"%[who(side),dead_cr.card.name,src.lane+1])
+	if not sources.is_empty(): refresh_ui()
+
+func spawn_token_miracolo(side,source=""):
+	var obj={"card":token_card("Miracolo"),"node":null,"side":side,"lane":0,"token":true}
+	players[side].objects.append(obj)
+	fx(Vector3(18.7,2.2,2.5 if side==0 else -2.5),Color(1,0.88,0.5),"halo","TOKEN MIRACOLO")
+	play_sfx("magic",-6.0)
+	log_msg("✨ Token Miracolo creato a destra per %s%s: cliccalo in Principale/Secondaria per rianimare una creatura costo totale ≤3 dal tuo cimitero fino a fine turno"%[who(side)," ("+source+")" if source!="" else ""])
+	refresh_ui()
+	return obj
+
+func miracolo_candidates(side):
+	var out=[]
+	for c in players[side].graveyard:
+		if c.kind!="Creatura" or cost_total(c)>3: continue
+		for li in 3:
+			if identity_lane_ok(side,c,li):
+				out.append(c); break
+	return out
+
+func miracolo_use(side,obj,card,lane):
+	if not players[side].objects.has(obj): return false
+	if not players[side].graveyard.has(card) or card.kind!="Creatura" or cost_total(card)>3:
+		log_msg("⚠ Miracolo: serve una creatura del tuo cimitero con costo totale 3 o inferiore, token non consumato"); return false
+	if not identity_lane_ok(side,card,lane):
+		log_msg("⚠ Miracolo: %s non può stare in lane %d (identità/Marino), token non consumato"%[card.name,lane+1]); return false
+	players[side].graveyard.erase(card)
+	var cr=spawn_creature(side,lane,card,true,1)
+	if cr==null:
+		players[side].graveyard.append(card)
+		log_msg("⚠ Miracolo: %s non è entrata in lane %d, token non consumato"%[card.name,lane+1]); return false
+	players[side].objects.erase(obj)
+	cr.sick=false; cr.miracolo_until=global_turn; cr.miracolo_card=card
+	fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(1,0.88,0.5),"halo","MIRACOLO: "+card.name.to_upper())
+	play_sfx("magic",-5.0)
+	log_msg("✨ Miracolo consumato: %s torna dal cimitero in lane %d scoperta, senza malessere da evocazione; torna nel cimitero a fine turno"%[card.name,lane+1])
+	refresh_ui()
+	return true
+
+func miracolo_activate(side,obj):
+	if turn_owner!=side or not (phase_idx in [5,7]):
+		log_msg("⚠ Miracolo: consumalo nel tuo turno, in fase Principale o Secondaria"); return
+	var cands=miracolo_candidates(side)
+	if cands.is_empty():
+		log_msg("⚠ Miracolo: nessuna creatura costo totale ≤3 nel tuo cimitero con una lane legale, token resta a destra"); return
+	var opts=[]
+	for c in cands:
+		var cc=c
+		opts.append({"label":"Rianima %s %d/%d (costo totale %d) fino a fine turno"%[cc.name,cc.atk,cc.hp,cost_total(cc)],"icon":"✨","card":cc,
+			"action":func():
+				var lanes=[]
+				for li in 3:
+					if identity_lane_ok(side,cc,li): lanes.append(li)
+				if lanes.size()==1:
+					miracolo_use(side,obj,cc,lanes[0]); return
+				var lopts=[]
+				for li in lanes:
+					var lidx=li
+					lopts.append({"label":"Lane %d: %s"%[lidx+1,players[side].lanes[lidx].card.name],"icon":"🌍","card":players[side].lanes[lidx].card,
+						"action":func(): miracolo_use(side,obj,cc,lidx)})
+				lopts.append({"label":"Annulla (token non consumato)","icon":"✕","action":func(): log_msg("✕ Miracolo annullato, token resta a destra")})
+				choice_for(side,"Miracolo: in quale tua lane legale entra %s?"%cc.name,lopts)})
+	opts.append({"label":"Annulla (token non consumato)","icon":"✕","action":func(): log_msg("✕ Miracolo annullato, token resta a destra")})
+	choice_for(side,"Miracolo: quale creatura del tuo cimitero (costo totale ≤3) rianimi fino a fine turno?",opts)
+
+func miracolo_return(cr):
+	var side=cr.side
+	var lane=players[side].lanes[cr.lane] if cr.lane>=0 and cr.lane<3 else null
+	if lane: lane.creatures.erase(cr)
+	if cr.covered_by:
+		cr.covered_by.covered.erase(cr); cr.covered_by=null
+	for pk in pickables.duplicate():
+		if pk.ref==cr: pickables.erase(pk)
+	fx(node_pos_of(cr)+Vector3(0,1.6,0),Color(1,0.88,0.5),"halo","MIRACOLO FINITO")
+	var back=cr.get("miracolo_card",null)
+	if back==null: back=cr.card
+	players[side].graveyard.append(back)
+	log_msg("✨ Miracolo finito: %s torna nel cimitero di %s a fine turno (non muore)"%[back.name,who(side)])
+	if is_instance_valid(cr.node): cr.node.queue_free()
+	refresh_ui()
+
+func giocattolo_targets(side,mode):
+	var out=[]
+	if mode==2:
+		for ts in 2:
+			for cr in all_creatures(ts):
+				if cr.hp<=0 or cr.covered_by: continue
+				if ts!=side and is_incorruptible(cr): continue
+				if cr.hp<eff_max_hp(cr):
+					out.append({"kind":"Creatura","ref":cr,"side":ts,"lane":cr.lane,
+						"label":"Cura completamente %s %d/%d (%s)"%[cr.card.name,cr.hp,eff_max_hp(cr),who(ts)]})
+			for li in 3:
+				var lane=players[ts].lanes[li]
+				if not lane: continue
+				for st in lane.structures:
+					if st.hits>0:
+						out.append({"kind":"Struttura","ref":st,"side":ts,"lane":li,
+							"label":"Ripara %s: rimuovi %d colpi (%s, lane %d)"%[st.card.name,st.hits,who(ts),li+1]})
+	elif mode==3:
+		for ts in 2:
+			for cr in all_creatures(ts):
+				if cr.hp<=0 or cr.covered_by or cr.get("salute",false): continue
+				if ts!=side and is_incorruptible(cr): continue
+				out.append({"kind":"Creatura","ref":cr,"side":ts,"lane":cr.lane,
+					"label":"Salute a %s %d/%d (%s)"%[cr.card.name,cr.hp,eff_max_hp(cr),who(ts)]})
+	elif mode==4:
+		for li in 3:
+			var lane=players[side].lanes[li]
+			if lane and int(lane.get("protected_turn",-1))<global_turn+1:
+				out.append({"kind":"Terreno","ref":lane,"side":side,"lane":li,
+					"label":"Proteggi lane %d: %s non attaccabile il prossimo turno avversario"%[li+1,lane.card.name]})
+	return out
+
+func giocattolo_apply(side,obj,mode,target=null):
+	if not players[side].objects.has(obj): return false
+	if int(obj.get("used_global",-1))==global_turn:
+		log_msg("⚠ Giocattolo eterno già attivato in questo turno (una volta per turno)"); return false
+	if turn_owner!=side or not (phase_idx in [5,7]):
+		log_msg("⚠ Giocattolo eterno: attivalo nel tuo turno, in fase Principale o Secondaria"); return false
+	if not can_pay(side,{"Luce":mode}):
+		log_msg("⚠ Giocattolo eterno modalità %d: servono %d mana Luce"%[mode,mode]); return false
+	if mode>1 and target==null:
+		log_msg("⚠ Giocattolo eterno modalità %d: nessun bersaglio scelto, nessun costo pagato"%mode); return false
+	pay(side,{"Luce":mode})
+	obj["used_global"]=global_turn; obj["last_mode"]=mode
+	if mode==1:
+		log_msg("🧸 Giocattolo eterno modalità 1 (1 Luce): crea un token Miracolo a destra")
+		spawn_token_miracolo(side,"Giocattolo eterno modalità 1")
+	elif mode==2:
+		if target.kind=="Creatura":
+			heal_creature(target.ref,eff_max_hp(target.ref),"Giocattolo eterno modalità 2")
+			log_msg("🧸 Giocattolo eterno modalità 2 (2 Luce): %s curata completamente (%d/%d)"%[target.ref.card.name,target.ref.hp,eff_max_hp(target.ref)])
+		else:
+			target.ref.hits=0
+			fx(node_pos_of(target.ref)+Vector3(0,1.7,0),Color(0.65,0.95,0.7),"heal","RIPARATA")
+			log_msg("🧸 Giocattolo eterno modalità 2 (2 Luce): %s riparata, tutti i colpi rimossi"%target.ref.card.name)
+	elif mode==3:
+		target.ref.salute=true; update_stat(target.ref)
+		fx(node_pos_of(target.ref)+Vector3(0,1.7,0),Color(0.65,0.95,0.7),"halo","SALUTE")
+		log_msg("🧸 Giocattolo eterno modalità 3 (3 Luce): %s acquisisce Salute finché resta in campo (recupera tutta la vita a fine turno del controllore)"%target.ref.card.name)
+	elif mode==4:
+		target.ref.protected_turn=global_turn+1
+		update_protection_indicators()
+		fx(lane_pos(side,target.lane)+Vector3(0,2.2,0),Color(1,0.88,0.5),"halo","NON ATTACCABILE")
+		log_msg("🧸 Giocattolo eterno modalità 4 (4 Luce): lane %d (%s) non può essere attaccata nel prossimo turno avversario"%[target.lane+1,target.ref.card.name])
+	refresh_ui()
+	return true
+
+func giocattolo_activate(side,obj):
+	if int(obj.get("used_global",-1))==global_turn:
+		log_msg("⚠ Giocattolo eterno già attivato in questo turno (una volta per turno)"); return
+	if turn_owner!=side or not (phase_idx in [5,7]):
+		log_msg("⚠ Giocattolo eterno: attivalo nel tuo turno, in fase Principale o Secondaria"); return
+	var labels={1:"1 Luce: crea un token Miracolo a destra",
+		2:"2 Luce: Cura completamente una creatura scoperta o ripara una Struttura",
+		3:"3 Luce: una creatura scoperta acquisisce Salute",
+		4:"4 Luce: un tuo Terreno non attaccabile il prossimo turno avversario"}
+	var icons={1:"✨",2:"✚",3:"🏥",4:"🛡"}
+	var opts=[]
+	for mode in [1,2,3,4]:
+		var m=mode
+		var targets=giocattolo_targets(side,m)
+		opts.append({"label":labels[m],"icon":icons[m],"card":obj.card,
+			"enabled":can_pay(side,{"Luce":m}) and (m==1 or not targets.is_empty()),
+			"action":func():
+				if m==1:
+					giocattolo_apply(side,obj,1,null); return
+				var topts=[]
+				for t in giocattolo_targets(side,m):
+					var tt=t
+					topts.append({"label":tt.label,"icon":icons[m],"card":tt.ref.card,
+						"action":func(): giocattolo_apply(side,obj,m,tt)})
+				topts.append({"label":"Annulla (nessun costo pagato, modalità non usata)","icon":"✕",
+					"action":func(): log_msg("✕ Giocattolo eterno annullato prima del pagamento")})
+				choice_for(side,"Giocattolo eterno modalità %d (%d Luce): scegli il bersaglio"%[m,m],topts)})
+	opts.append({"label":"Annulla (nessun costo pagato)","icon":"✕","action":func(): log_msg("✕ Giocattolo eterno annullato, nessun costo pagato")})
+	choice_for(side,"Giocattolo eterno: scegli una modalità (una volta per turno)",opts)
+
+func ai_giocattolo(obj):
+	var side=1
+	if int(obj.get("used_global",-1))==global_turn or not can_pay(side,{"Luce":1}): return
+	var best_score=3.2; var best_mode=0; var best_target=null
+	# modalità 1: rianima per attaccare subito (solo Principale)
+	if phase_idx==5 and can_pay(side,{"Luce":1}):
+		for c in miracolo_candidates(side):
+			var sc=2.6+c.atk*1.25+c.hp*0.45-cost_total(c)*0.2
+			if sc>best_score: best_score=sc; best_mode=1; best_target=null
+	# modalità 2: cura/ripara solo roba propria che vale
+	if can_pay(side,{"Luce":2}):
+		for t in giocattolo_targets(side,2):
+			if t.side!=side: continue
+			var sc=0.0
+			if t.kind=="Creatura": sc=(eff_max_hp(t.ref)-t.ref.hp)*1.45+creature_value(t.ref)*0.35-1.1
+			else: sc=t.ref.hits*2.1+structure_value(t.ref)*0.4-1.1
+			if sc>best_score: best_score=sc; best_mode=2; best_target=t
+	# modalità 3: Salute su pezzo grosso
+	if can_pay(side,{"Luce":3}):
+		for t in giocattolo_targets(side,3):
+			if t.side!=side or creature_value(t.ref)<7.0: continue
+			var sc=1.2+creature_value(t.ref)*0.45+(eff_max_hp(t.ref)-t.ref.hp)*0.5-1.65
+			if sc>best_score: best_score=sc; best_mode=3; best_target=t
+	# modalità 4: proteggi la lane minacciata / anti-letale
+	if can_pay(side,{"Luce":4}):
+		for t in giocattolo_targets(side,4):
+			var threat=0
+			for cr in all_creatures(0):
+				if not cr.covered_by and cr.hp>0 and (cr.lane==t.lane or is_furtivo(cr)):
+					threat+=eff_atk(cr)
+			if threat>=5 or players[side].life<=threat:
+				var sc=2.4+threat*0.75-2.2
+				if players[side].life<=threat: sc+=4.0
+				if sc>best_score: best_score=sc; best_mode=4; best_target=t
+	if best_mode>0:
+		log_msg("🧸 IA Giocattolo eterno: modalità %d (punteggio %d)"%[best_mode,int(best_score)])
+		giocattolo_apply(side,obj,best_mode,best_target)
+
+func ai_miracolo_tokens():
+	if phase_idx!=5: return
+	for obj in players[1].objects.duplicate():
+		if obj.card.name!="Miracolo": continue
+		var cands=miracolo_candidates(1)
+		if cands.is_empty(): return
+		cands.sort_custom(func(a,b): return (a.atk*2+a.hp)>(b.atk*2+b.hp))
+		var c=cands[0]
+		if c.atk<2 and c.hp<3: return
+		var best_lane=-1; var best_defs=99
+		for li in 3:
+			if not identity_lane_ok(1,c,li): continue
+			var defs=0
+			var ost=players[0].lanes[li]
+			if ost:
+				for d in ost.creatures:
+					if not d.covered_by and d.hp>0: defs+=1
+			if defs<best_defs: best_defs=defs; best_lane=li
+		if best_lane>=0:
+			log_msg("✨ IA Miracolo: rianima %s in lane %d per attaccare subito"%[c.name,best_lane+1])
+			miracolo_use(1,obj,c,best_lane)
+
+func ai_plasmic():
+	for cr in all_creatures(1).duplicate():
+		if not cr.get("plasmic",false) or cr.covered_by or cr.hp<=0 or cr.get("no_effects",false): continue
+		if int(cr.get("plasmic_used_global",-1))==global_turn: continue
+		var best=null; var best_gain=0.0
+		for t in plasmic_targets(cr):
+			var cost=plasmic_cost(t)
+			if not can_pay(1,cost): continue
+			var gain=creature_value(t)-creature_value(cr)-(cost_total(t.card)+2)*0.8
+			if t.atk>=2 and gain>best_gain: best_gain=gain; best=t
+		if best and best_gain>1.2:
+			pay(1,plasmic_cost(best))
+			cr.plasmic_used_global=global_turn
+			log_msg("🧬 IA Plasmic copia %s"%best.card.name)
+			plasmic_clone(cr,best)
+
 
 func purghe_sigilla_offer(side,li,dead_card):
 	# Sigilla: rievoca la creatura appena andata al cimitero in questa lane
@@ -12493,7 +13059,7 @@ func run_mente_screenshot():
 func run_mente_test():
 	print("TEST_MENTE_START display=",DisplayServer.get_name())
 	var pool=card_pool()
-	test_assert(pool.size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%pool.size())
+	test_assert(pool.size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%pool.size())
 	var names={}
 	var faces_ok=true
 	for c in pool:
@@ -12765,7 +13331,7 @@ func run_new_cards_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var new_names=["Ripristino creature","Ripristino strutture","Cannibale di pietra","Pioggia","Serenità","Naturalizzare","Necrosi","Igiene mentale","Bisturi di mana","Ansiolitico d'emergenza","Elisir abietto","Testuggine temporale","Anziano","Architettare","Stregone della solitudine","Endocanalizzatore"]
-	test_assert(card_pool().size()==236,"pool 236 carte (%d)"%card_pool().size())
+	test_assert(card_pool().size()==240,"pool 240 carte (%d)"%card_pool().size())
 	for n in new_names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool/deckbuilder: "+n)
@@ -12975,7 +13541,7 @@ func run_sangue_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var names=["Fiume di sangue","Caveau sinistro","Pianura lancinante","Festa delle baccanti","Landa Laida","Sacrificio del sangue","Muro di carne","Vortice del terrore","Rianimare","Zombo","Emomagia","Emorragia","Psicoemorragia","Pira di Zusan","Paura","Contratto vampirico","Campi di fango","Boschi di sempricerna","Clessidra vegetale","Crescita disumana","Lapide animale","Pietra di Shekara","Spinomostro","Fontana della beatitudine","Taglio viperico","Deformazione innaturale","Blob di liane","Fantasma silvestre"]
-	test_assert(card_pool().size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%card_pool().size())
+	test_assert(card_pool().size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%card_pool().size())
 	for n in names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool/deckbuilder: "+n)
@@ -12994,7 +13560,7 @@ func run_sangue_test():
 	test_assert(identity(find_card("Fontana della beatitudine"))==["Generico"],"Fontana generica (fascia grigia)")
 	test_assert(identity(find_card("Fiume di sangue"))==["Sangue"] and identity(find_card("Boschi di sempricerna"))==["Botanico"],"terreni Sangue rosso / Botanico verde")
 	test_assert(card_pool().filter(func(c): return c.kind=="Magia reliquia" and identity(c).has("Sangue")).size()==2,"reliquie Sangue nel pool: Amuleto spinato e Statua di sangue (Contratto vampirico ora trova bersagli)")
-	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali con pool 236")
+	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali con pool 240")
 	# setup campo
 	players[0].hand=[]; players[1].hand=[]; players[0].life=22; players[1].life=22
 	place_terrain(0,0,find_card("Fiume di sangue"),true)
@@ -13762,7 +14328,7 @@ func db_import_text(txt):
 func db_filtered_pool():
 	var out=[]
 	for c in card_pool():
-		if c.name in NOT_IN_DECK: continue # forme/token/speciali fuori dal mazzo (pool deckbuilder 222)
+		if c.name in NOT_IN_DECK: continue # forme/token/speciali fuori dal mazzo (pool deckbuilder 226)
 		if db.search!="" and not (c.name+" "+c.kind+" "+c.subtype+" "+c.text).to_lower().contains(db.search.to_lower()): continue
 		if db.f_element!="Tutti" and not identity(c).has(db.f_element): continue
 		if db.f_type!="Tutti" and c.kind!=db.f_type: continue
@@ -14317,6 +14883,8 @@ func show_lane_glows():
 				var tst=players[1].lanes[lane]
 				if tst and tst.card.name=="Giardini superiori" and not has_transcendence(selected_attacker):
 					legal=[false,"Giardini superiori: solo Trascendenza"]
+				if is_lane_protected(1,lane):
+					legal=[false,"non attaccabile (Giocattolo eterno)"]
 			elif card:
 				if side==1 and card.kind!="Incantesimo": continue
 				legal=lane_legality(card,lane,side)
@@ -14371,7 +14939,7 @@ func run_playable_test():
 	assert_true(overlay!=null,"deck builder visibile")
 	db_refresh_pool(); db_refresh_pool(); await get_tree().process_frame
 	assert_true(db.ui.pool_grid.get_child_count()==db_filtered_pool().size(),"griglia deckbuilder senza celle fantasma (%d celle, %d carte)"%[db.ui.pool_grid.get_child_count(),db_filtered_pool().size()])
-	assert_true(db_pool_total()==222,"pool deckbuilder 222 giocabili su 236, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
+	assert_true(db_pool_total()==226,"pool deckbuilder 226 giocabili su 240, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
 	for el in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini","Generico"]:
 		assert_true(validate_deck(db_preset(el)).is_empty(),"predefinito legale: "+el)
 	var imp=db_import_text("2x Maiale\n1x Praterie\nCarta Inventata")
@@ -14637,7 +15205,7 @@ func run_audit_test():
 	chosen_starter=""; chosen_start_terrain=""
 	# 20 verifica finale/chiarezza: deckbuilder 186, box keyword senza falsi positivi
 	db={"search":"","f_element":"Tutti","f_type":"Tutti","f_cost":"Tutti","f_rarity":"Tutte","f_keyword":"Tutte","only_deck":false,"counts":{},"sort_by":"Nome"}
-	assert_true(db_filtered_pool().size()==222 and db_pool_total()==222,"verifica finale: deckbuilder 222 carte giocabili (forme/token/solo-Upgrade escluse)")
+	assert_true(db_filtered_pool().size()==226 and db_pool_total()==226,"verifica finale: deckbuilder 226 carte giocabili (forme/token/solo-Upgrade escluse)")
 	assert_true(KEYWORD_DEFS["Struttura"].contains("capienza 1") and KEYWORD_DEFS["Struttura"].contains("Bordello immane copre fino a 2 Omini"),"chiarezza: glossario Struttura capienza 1, eccezione Bordello")
 	assert_true(not card_keywords(find_card("Angelus Novus")).has("Letale") and card_keywords(find_card("Ragno delle fogne")).has("Letale"),"chiarezza: Letale solo keyword vera, non danno letale")
 	assert_true(card_keywords(find_card("Fantamasma")).has("Studiato") and card_keywords(find_card("Studioso generico")).has("Viaggiare"),"chiarezza: Studiato/Viaggiare nel box")
@@ -14851,7 +15419,7 @@ func run_carte1511_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var names=["Lande di cemento","Cittadella d'argento","Frutteto del tutto","Piedistallo promateriale","Accumulatore","Banca della memoria","Gigante severo","Macinatore","Soldato di pietra","Porta sul futuro","Ragno delle fogne","Becchino Benson","Cubo d'erba","Grande tundra piangente","Mecenate erbivoro","Malumaca","Fauno performativo","Richiamo della natura"]
-	test_assert(card_pool().size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%card_pool().size())
+	test_assert(card_pool().size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%card_pool().size())
 	for n in names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool: "+n)
@@ -14866,7 +15434,7 @@ func run_carte1511_test():
 	test_assert(identity(find_card("Porta sul futuro"))==["Mente"],"Porta identita Mente fascia blu")
 	test_assert(identity(find_card("Becchino Benson"))==["Sangue"],"Becchino identita Sangue fascia rossa")
 	test_assert(identity(find_card("Gigante severo"))==["Generico"] and identity(find_card("Lande di cemento"))==["Generico"],"generiche fascia grigia")
-	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali 30 pool 236: %s %s"%[str(validate_deck(DECK_LIST)),str(validate_deck(DECK_LIST_MENTE))])
+	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali 30 pool 240: %s %s"%[str(validate_deck(DECK_LIST)),str(validate_deck(DECK_LIST_MENTE))])
 	players[0].life=22; players[1].life=22; phase_idx=5; turn_owner=0
 	place_terrain(0,0,find_card("Lande di cemento"),true)
 	place_terrain(0,1,find_card("Cittadella d'argento"),true)
@@ -15027,6 +15595,13 @@ func mp_execute_intent(action):
 		"activation":
 			var pk=mp_resolve_pick(action.pick)
 			if pk: activation_menu(pk)
+		"relic_activation":
+			if turn_owner!=1: return
+			var ridx=int(action.get("idx",-1))
+			if ridx>=0 and ridx<players[1].objects.size():
+				var robj=players[1].objects[ridx]
+				if robj.card.name==str(action.get("name","")):
+					activation_menu({"node":null,"kind":"Reliquia","side":1,"lane":robj.get("lane",0),"ref":robj})
 		"target":
 			var pk2=mp_resolve_pick(action.pick)
 			if pk2: resolve_target(pk2)
@@ -15035,6 +15610,7 @@ func mp_execute_intent(action):
 func apply_mp_snapshot(snap):
 	# client: ricostruisce la vista dallo snapshot host (prospettiva: io side 0)
 	mp_pending_target=snap.get("pending_target",false)
+	global_turn=int(snap.get("global_turn",global_turn))
 	for pk in pickables:
 		if is_instance_valid(pk.node): pk.node.queue_free()
 	pickables=[]
@@ -15048,7 +15624,7 @@ func apply_mp_snapshot(snap):
 		else:
 			for i in int(sp.hand_n): pl.hand.append(find_card("Periodo"))
 		for n in sp.graveyard: pl.graveyard.append(find_card_or_token(n))
-		for o in sp.objects: pl.objects.append({"card":find_card_or_token(o.name),"node":null,"side":local,"lane":0,"token":o.get("token",false),"accumulo":o.get("accumulo",0),"memoria":o.get("memoria",0)})
+		for o in sp.objects: pl.objects.append({"card":find_card_or_token(o.name),"node":null,"side":local,"lane":0,"token":o.get("token",false),"accumulo":o.get("accumulo",0),"memoria":o.get("memoria",0),"used_global":int(o.get("used_global",-1)),"last_mode":int(o.get("last_mode",0))})
 		if sp.get("lost_life_this_turn",false): pl.lost_life_turn=global_turn; pl.lost_life_amt=1
 		players.append(pl)
 	terremoto_prod=[int(snap.players[0].get("terremoto",0)),int(snap.players[1].get("terremoto",0))]
@@ -15059,7 +15635,7 @@ func apply_mp_snapshot(snap):
 			var sl=sp2.lanes[li]
 			if sl==null: continue
 			var st=place_terrain(local,li,find_card(sl.card),true)
-			st.age=int(sl.age); st.sangue=int(sl.get("sangue",0))
+			st.age=int(sl.age); st.sangue=int(sl.get("sangue",0)); st.protected_turn=int(sl.get("protected_turn",-1))
 			if sl.trap!="":
 				st.trap=find_card(sl.trap) if sl.trap!="__coperta__" else find_card("Semitrappola")
 				var tn=build_magic_node(st.trap); tn.position=lane_pos(local,li)+Vector3(4.15,0.15,2.7 if local==0 else -2.7); add_child(tn)
@@ -15070,7 +15646,7 @@ func apply_mp_snapshot(snap):
 				var sref=spawn_structure(local,li,find_card(ss.name),true)
 				if sref: sref.hits=int(ss.hits); sref.max_hits=int(ss.max_hits); sref.level=int(ss.get("level",1)); sref.controllo=int(ss.get("controllo",0))
 			for sc in sl.creatures:
-				var cr=spawn_creature(local,li,find_card_or_token(sc.name),true)
+				var cr=spawn_creature(local,li,find_card_or_token(sc.name),true,-1,true) # snapshot host: anche copia Plasmic su Terreno incompatibile
 				if cr:
 					cr.hp=int(sc.hp); cr.atk=int(sc.atk); cr.max_hp=int(sc.max_hp); cr.counters=int(sc.counters)
 					cr.sick=sc.sick; cr.attacked=sc.attacked; cr.depressed=sc.get("depressed",false)
@@ -15079,12 +15655,16 @@ func apply_mp_snapshot(snap):
 					cr.scudo=int(sc.get("scudo",0)); cr.drenaggio=sc.get("drenaggio",false); cr.patto_sangue=sc.get("patto_sangue",false)
 					cr.imprigionato=sc.get("imprigionato",false); cr.covered_turns=int(sc.get("covered_turns",0)); cr.incorruptible=sc.get("incorruptible",false)
 					cr.indestructible=sc.get("indestructible",false); cr.suspended=int(sc.get("suspended",0)); cr.duplicazione=sc.get("duplicazione",false); cr.akranos_turns=int(sc.get("akranos_turns",0)); cr.indestructible_until=int(sc.get("indestructible_until",-1))
+					cr.plasmic=sc.get("plasmic",false); cr.plasmic_used_global=int(sc.get("plasmic_used_global",-1)); cr.clone_of=sc.get("clone_of",""); cr.salute=sc.get("salute",false)
+					cr.miracolo_until=int(sc.get("miracolo_until",-1)); cr.miracolo_card=find_card_or_token(sc.get("miracolo_card_name","")) if sc.get("miracolo_card_name","")!="" else null
+					cr.temp_atk=int(sc.get("temp_atk",0)); cr.temp_hp=int(sc.get("temp_hp",0)); cr.buff_atk=int(sc.get("buff_atk",0)); cr.buff_hp=int(sc.get("buff_hp",0)); cr.buff_until=int(sc.get("buff_until",-1)); cr.form=sc.get("form",sc.name)
 			for si in sl.structures.size():
 				if si>=st.structures.size(): break
 				for ci in sl.structures[si].covered_idx:
 					if ci>=0 and ci<st.creatures.size():
 						st.creatures[ci].covered_by=st.structures[si]
 						st.structures[si].covered.append(st.creatures[ci])
+	update_protection_indicators()
 	log_queue=snap.log.duplicate()
 	if log_text:
 		log_text.clear()
@@ -15204,7 +15784,7 @@ func run_carte16_screenshot():
 func run_carte16_test():
 	# pool, definizioni, facce, illustrazioni, modelli, deckbuilder, keyword
 	var pool=card_pool()
-	test_assert(pool.size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%pool.size())
+	test_assert(pool.size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%pool.size())
 	var names16=["Severance","Amuleto spinato","Statua di sangue","Villa Morte","Castello soffrire","Prigioni di Saegan","Fumatore incallito","Necropoli","Rubino dell'immortalità","Paladino di Combrance","Urlatore onesto","Cataclisma divino","Tempesta mentale","Terremoto meccanico","Valanga di sangue","Ritorno all'humus"]
 	var expect_id={"Severance":"Generico","Amuleto spinato":"Sangue","Statua di sangue":"Sangue","Villa Morte":"Sangue","Castello soffrire":"Sangue","Prigioni di Saegan":"Sangue","Fumatore incallito":"Sangue","Necropoli":"Sangue","Rubino dell'immortalità":"Generico","Paladino di Combrance":"Luce","Urlatore onesto":"Luce","Cataclisma divino":"Luce","Tempesta mentale":"Mente","Terremoto meccanico":"Meccanico","Valanga di sangue":"Sangue","Ritorno all'humus":"Botanico","Bolla di sangue":"Sangue"}
 	for n in names16+["Bolla di sangue"]:
@@ -15415,7 +15995,7 @@ func run_omini_test():
 	players[0].mana={"Generico":9,"Sangue":9,"Botanico":9,"Mente":9,"Luce":9,"Meccanico":9}
 	turn_owner=0; phase_idx=5; turn_num=3; game_over=false
 	# dati/pool/deckbuilder/box
-	test_assert(card_pool().size()==236 and db_pool_total()==222,"pool 236 (%d), deckbuilder 222 (%d) giocabili"%[card_pool().size(),db_pool_total()])
+	test_assert(card_pool().size()==240 and db_pool_total()==226,"pool 240 (%d), deckbuilder 226 (%d) giocabili"%[card_pool().size(),db_pool_total()])
 	var cava=find_card("Cava di cristalli")
 	test_assert(cava.kind=="Terreno" and cava.cost.is_empty() and cava.prod.is_empty() and cava.slots==2 and identity(cava)==["Generico"],"Cava di cristalli: Terreno identità Generico, costo {}, prod {} (niente mana), 2 slot")
 	test_assert(cava.subtype=="Leggendaria" and db_rarity(cava)=="Leggendaria" and card_keywords(cava).has("Leggendaria"),"Cava Terreno leggendario: subtype/rarita deckbuilder/box Leggendaria")
@@ -15706,3 +16286,172 @@ func run_omini_screenshot():
 	await save_shot(ProjectSettings.globalize_path("res://screenshot-omini.png"))
 	print("SCREENSHOT_OMINI_SAVED")
 	get_tree().quit()
+
+# Uso: godot --headless --path . -- --test-carte4
+func run_carte4_test():
+	test_failures=[]
+	await get_tree().process_frame; await get_tree().process_frame
+	test_assert(card_pool().size()==240,"carte4: pool 240 (236+4), ottenuto %d"%card_pool().size())
+	test_assert(db_pool_total()==226,"carte4: deckbuilder 226 giocabili, ottenuto %d"%db_pool_total())
+	var plasmic_c=find_card("Plasmic"); var duplo_c=find_card("Duplodiota")
+	var cervo_c=find_card("Cervo felice"); var gioc_c=find_card("Giocattolo eterno")
+	test_assert(plasmic_c.kind=="Creatura" and plasmic_c.subtype=="Mutaforme" and plasmic_c.cost=={"Generico":1} and plasmic_c.atk==0 and plasmic_c.hp==1,"carte4: Plasmic Creatura Mutaforme 1 Generico 0/1")
+	test_assert(duplo_c.kind=="Creatura" and duplo_c.subtype=="Idiota" and duplo_c.cost=={"Generico":1} and duplo_c.atk==1 and duplo_c.hp==1,"carte4: Duplodiota Creatura Idiota 1 Generico 1/1")
+	test_assert(cervo_c.kind=="Creatura" and cervo_c.subtype=="Animale" and cervo_c.cost=={"Luce":2} and cervo_c.atk==2 and cervo_c.hp==2,"carte4: Cervo felice Animale 2 Luce 2/2")
+	test_assert(gioc_c.kind=="Magia reliquia" and gioc_c.cost=={"Luce":2,"Generico":1},"carte4: Giocattolo eterno Magia reliquia 2 Luce+1 Generico")
+	test_assert(find_card("Miracolo")==null and token_card("Miracolo")!=null and not validate_deck({"Miracolo":30}).is_empty(),"carte4: token Miracolo fuori pool/mazzo come Zombie/Cristallo/Bolla")
+	test_assert(card_keywords(cervo_c).has("Primo colpo") and card_keywords(cervo_c).has("Viaggiare"),"carte4: box keyword Cervo = Primo colpo + Viaggiare (%s)"%str(card_keywords(cervo_c)))
+	test_assert(card_keywords(gioc_c).has("Miracolo") and card_keywords(gioc_c).has("Salute") and card_keywords(gioc_c).has("Cura"),"carte4: box keyword Giocattolo contiene Miracolo/Salute/Cura (%s)"%str(card_keywords(gioc_c)))
+	test_assert(card_keywords(plasmic_c).has("Attivata") and card_keywords(duplo_c).has("Innesco") and card_keywords(duplo_c).has("Token"),"carte4: box keyword Plasmic/Duplodiota")
+	for c in [plasmic_c,duplo_c,cervo_c,gioc_c,token_card("Miracolo")]:
+		var node=build_creature_node(c) if c.kind=="Creatura" else build_magic_node(c)
+		test_assert(count_meshes(node)>=12,"carte4: modellino smooth unico %s (%d mesh)"%[c.name,count_meshes(node)])
+		node.queue_free()
+	# campo deterministico
+	players[0].hand=[]; players[1].hand=[]
+	place_terrain(0,0,find_card("Praterie"),true)
+	place_terrain(0,1,find_card("Luria (Citta)"),true)
+	place_terrain(0,2,find_card("Sentiero dei miracoli"),true)
+	place_terrain(1,0,find_card("Campo agricolo"),true)
+	place_terrain(1,1,find_card("Luria (Citta)"),true)
+	place_terrain(1,2,find_card("Praterie"),true)
+	turn_owner=0; phase_idx=5; global_turn=10
+	players[0].mana={"Luce":10,"Generico":10,"Botanico":2}
+	players[1].mana={"Luce":6,"Generico":4}
+	var cervo=spawn_creature(0,1,cervo_c,true)
+	cervo.sick=false
+	test_assert(has_first_strike(cervo),"carte4: Cervo felice ha Primo colpo")
+	activation_menu({"node":cervo.node,"kind":"Creatura","side":0,"lane":1,"ref":cervo})
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("Viaggiare"),"carte4: Cervo Viaggiare nel menu click")
+	await get_tree().create_timer(0.35).timeout
+	test_assert(test_press_choice("Lane 3"),"carte4: Cervo Viaggiare scelta lane legale")
+	await get_tree().create_timer(0.35).timeout
+	test_assert(cervo.lane==2,"carte4: Cervo viaggiato in lane 3 legale")
+	# Plasmic: copia Cervo restando su Praterie (identita' Luce incompatibile)
+	var plasmic=spawn_creature(0,0,plasmic_c,true)
+	plasmic.sick=true
+	add_counter(plasmic,1,"test carte4")
+	plasmic.hp-=1 # danno conservato: 1 su vita massima effettiva 2
+	var mana_before=mana_total(0)
+	activation_menu({"node":plasmic.node,"kind":"Creatura","side":0,"lane":0,"ref":plasmic})
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("Plasmic: copia"),"carte4: Plasmic opzione nel menu click")
+	await get_tree().create_timer(0.35).timeout
+	test_assert(test_press_choice("Copia Cervo felice"),"carte4: Plasmic scelta copia al click")
+	await get_tree().create_timer(0.35).timeout
+	test_assert(plasmic.card.name=="Cervo felice" and plasmic.lane==0 and plasmic.plasmic,"carte4: Plasmic copia nome/tipo e resta sul Terreno incompatibile")
+	test_assert(eff_atk(plasmic)==3 and eff_max_hp(plasmic)==3 and plasmic.hp==2 and plasmic.counters==1 and plasmic.sick,"carte4: Plasmic conserva danno/counter/malessere (3/2 su max 3, ottenuto %d/%d max %d)"%[eff_atk(plasmic),plasmic.hp,eff_max_hp(plasmic)])
+	test_assert(has_first_strike(plasmic) and mana_total(0)==mana_before-4,"carte4: Plasmic copia effetti (Primo colpo), pagati 2 Luce+2 Generici")
+	plasmic_activate(plasmic)
+	test_assert(mana_total(0)==mana_before-4,"carte4: Plasmic seconda copia nello stesso turno bloccata, nessun costo")
+	# turno dopo: riclona Duplodiota, poi trigger a morte avversaria
+	global_turn+=1
+	var duplo=spawn_creature(0,1,duplo_c,true)
+	duplo.sick=false
+	players[0].mana={"Luce":6,"Generico":6}
+	plasmic_activate(plasmic)
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("Copia Duplodiota"),"carte4: Plasmic riclona il turno dopo (effetto conservato)")
+	await get_tree().create_timer(0.35).timeout
+	test_assert(plasmic.card.name=="Duplodiota" and plasmic.plasmic,"carte4: Plasmic ora copia Duplodiota")
+	var duplo_before=all_creatures(0).filter(func(cr): return cr.card.name=="Duplodiota").size()
+	var victim=spawn_creature(1,0,find_card("Maiale"),true)
+	victim.hp=0; check_deaths()
+	var duplos_after=all_creatures(0).filter(func(cr): return cr.card.name=="Duplodiota")
+	test_assert(duplos_after.size()==duplo_before+2,"carte4: ogni Duplodiota crea 1 token alla morte avversaria, nuovi non innescano la stessa morte (%d->%d)"%[duplo_before,duplos_after.size()])
+	test_assert(duplos_after.filter(func(cr): return cr.get("token",false) and cr.sick).size()==2,"carte4: token Duplodiota con malessere da evocazione")
+	# Giocattolo eterno: reliquia a destra, modalita' 1 Miracolo
+	resolve_magic(0,gioc_c,-1)
+	var gioc=null
+	for o in players[0].objects:
+		if o.card.name=="Giocattolo eterno": gioc=o
+	test_assert(gioc!=null,"carte4: Giocattolo eterno resta a destra come reliquia")
+	players[0].mana={"Luce":10,"Generico":2}
+	players[0].graveyard=[find_card("Maiale")]
+	giocattolo_activate(0,gioc)
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("1 Luce: crea un token Miracolo"),"carte4: Giocattolo scelta modalita' 1")
+	await get_tree().create_timer(0.35).timeout
+	var miracolo=null
+	for o in players[0].objects:
+		if o.card.name=="Miracolo": miracolo=o
+	test_assert(miracolo!=null and gioc.last_mode==1 and players[0].mana.get("Luce",0)==9,"carte4: modalita' 1 crea token Miracolo a destra per 1 Luce")
+	test_assert(not giocattolo_apply(0,gioc,1,null),"carte4: Giocattolo seconda modalita' nello stesso turno bloccata")
+	miracolo_activate(0,miracolo)
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("Rianima Maiale"),"carte4: Miracolo scelta creatura cimitero costo totale ≤3")
+	await get_tree().create_timer(0.35).timeout
+	test_assert(test_press_choice("Lane 1"),"carte4: Miracolo scelta lane legale")
+	await get_tree().create_timer(0.35).timeout
+	var maiale=null
+	for cr in players[0].lanes[0].creatures:
+		if cr.card.name=="Maiale": maiale=cr
+	test_assert(maiale!=null and not maiale.sick and maiale.miracolo_until==global_turn,"carte4: Miracolo rianima scoperta senza malessere")
+	test_assert(not players[0].objects.has(miracolo) and players[0].graveyard.is_empty(),"carte4: token Miracolo consumato, carta fuori dal cimitero")
+	finale_effects(0)
+	test_assert(not players[0].lanes[0].creatures.has(maiale) and players[0].graveyard.size()==1 and players[0].graveyard[0].name=="Maiale","carte4: Miracolo torna nel cimitero a fine turno senza morire")
+	# modalita' 2/3/4
+	global_turn+=1; gioc.used_global=-1
+	cervo.hp=1
+	var t2=giocattolo_targets(0,2).filter(func(t): return t.kind=="Creatura" and t.ref==cervo)[0]
+	test_assert(giocattolo_apply(0,gioc,2,t2) and cervo.hp==eff_max_hp(cervo),"carte4: modalita' 2 cura completamente la creatura")
+	var granaio=spawn_structure(0,1,find_card("Granaio"),true)
+	granaio.hits=1; gioc.used_global=-1
+	var t2s=giocattolo_targets(0,2).filter(func(t): return t.kind=="Struttura" and t.ref==granaio)[0]
+	test_assert(giocattolo_apply(0,gioc,2,t2s) and granaio.hits==0,"carte4: modalita' 2 rimuove tutti i colpi dalla Struttura")
+	gioc.used_global=-1
+	var t3=giocattolo_targets(0,3).filter(func(t): return t.ref==cervo)[0]
+	test_assert(giocattolo_apply(0,gioc,3,t3) and cervo.salute,"carte4: modalita' 3 concede Salute")
+	cervo.hp=1; finale_effects(0)
+	test_assert(cervo.hp==eff_max_hp(cervo),"carte4: Salute recupera tutta la vita a fine turno controllore")
+	gioc.used_global=-1
+	players[0].mana={"Luce":10}
+	var t4=giocattolo_targets(0,4).filter(func(t): return t.lane==1)[0]
+	test_assert(giocattolo_apply(0,gioc,4,t4) and players[0].lanes[1].protected_turn==global_turn+1,"carte4: modalita' 4 protegge il Terreno il prossimo turno avversario")
+	global_turn+=1; turn_owner=1; phase_idx=6
+	test_assert(is_lane_protected(0,1) and players[0].lanes[1].get("protection_label",null)!=null,"carte4: lane protetta attiva con indicatore NON ATTACCABILE")
+	var ai_atk=spawn_creature(1,1,find_card("Cervo felice"),true)
+	ai_atk.sick=false
+	test_assert(ai_attack_lane_score(ai_atk,1)<-900.0,"carte4: IA non dichiara attacchi verso lane protetta (score)")
+	ai_attack_with(ai_atk,1)
+	test_assert(not ai_atk.attacked,"carte4: dichiarazione attacco IA verso lane protetta bloccata")
+	players[1].lanes[1].protected_turn=global_turn
+	turn_owner=0; cervo.sick=false; cervo.attacked=false; cervo.lane=1
+	# cervo e' in lane 3: spostalo davvero in lane 2 per la dichiarazione
+	players[0].lanes[2].creatures.erase(cervo); players[0].lanes[1].creatures.append(cervo); cervo.lane=1
+	attack_lane(cervo,1,0)
+	test_assert(not cervo.attacked,"carte4: dichiarazione attacco giocatore verso lane protetta bloccata")
+	# IA Giocattolo + Miracolo
+	turn_owner=1; phase_idx=5
+	resolve_magic(1,find_card("Giocattolo eterno"),-1)
+	var gioc_ai=null
+	for o in players[1].objects:
+		if o.card.name=="Giocattolo eterno": gioc_ai=o
+	players[1].mana={"Luce":4}
+	players[1].graveyard=[find_card("Cervo felice")]
+	ai_giocattolo(gioc_ai)
+	test_assert(gioc_ai.last_mode>0 and players[1].mana.get("Luce",0)<4,"carte4: IA usa una modalita' Giocattolo pagando Luce (modalita' %d)"%gioc_ai.last_mode)
+	ai_miracolo_tokens()
+	# snapshot multiplayer: clone incompatibile, protezione, modalita' usata, token Miracolo
+	plasmic_clone(plasmic,cervo)
+	spawn_token_miracolo(0,"test carte4 snapshot")
+	mp_mode=true; mp_is_host=true
+	var snap=mp.snapshot_for_client()
+	var snap_plasmic=null
+	for sc in snap.players[1].lanes[0].creatures:
+		if sc.get("plasmic",false): snap_plasmic=sc
+	test_assert(snap_plasmic!=null and snap_plasmic.name=="Cervo felice" and snap_plasmic.clone_of=="Cervo felice","carte4 MP: snapshot sincronizza stato clone Plasmic")
+	test_assert(int(snap.players[1].lanes[1].get("protected_turn",-1))==global_turn,"carte4 MP: snapshot sincronizza protezione terreno")
+	test_assert(snap.players[1].objects.any(func(o): return o.name=="Giocattolo eterno" and int(o.get("last_mode",0))>0),"carte4 MP: snapshot sincronizza modalita' Giocattolo usata")
+	test_assert(snap.players[1].objects.any(func(o): return o.name=="Miracolo" and o.get("token",false)),"carte4 MP: snapshot sincronizza token Miracolo")
+	mp_is_host=false
+	apply_mp_snapshot(snap)
+	var rebuilt=null
+	for cr in players[1].lanes[0].creatures:
+		if cr.get("plasmic",false): rebuilt=cr
+	test_assert(rebuilt!=null and rebuilt.card.name=="Cervo felice" and rebuilt.lane==0,"carte4 MP: client ricostruisce copia Plasmic su Terreno incompatibile")
+	test_assert(is_lane_protected(1,1),"carte4 MP: client vede lane protetta")
+	if test_failures.is_empty(): print("TEST_CARTE4 ALL PASS")
+	else: print("TEST_CARTE4 FAILURES: ",test_failures)
+	get_tree().quit(0 if test_failures.is_empty() else 1)

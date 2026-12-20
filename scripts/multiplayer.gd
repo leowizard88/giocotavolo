@@ -263,19 +263,19 @@ func snapshot_for_client():
 				structs.append({"name":s.card.name,"hits":s.hits,"max_hits":s.max_hits,"level":s.get("level",1),"controllo":s.get("controllo",0),"covered_idx":covered_idx})
 			var cres=[]
 			for cr in st.creatures:
-				cres.append({"name":cr.card.name,"hp":cr.hp,"atk":cr.atk,"max_hp":cr.max_hp,"counters":cr.counters,"sick":cr.sick,"attacked":cr.attacked,"covered":cr.covered_by!=null,"depressed":cr.get("depressed",false),"pacified":cr.get("pacified",false),"furiosa":cr.get("furiosa",false),"studiato":cr.get("studiato",false),"transcendence":cr.get("transcendence",false),"token":cr.get("token",false),"scudo":cr.get("scudo",0),"drenaggio":cr.get("drenaggio",false),"patto_sangue":cr.get("patto_sangue",false),"imprigionato":cr.get("imprigionato",false),"covered_turns":cr.get("covered_turns",0),"incorruptible":cr.get("incorruptible",false),"indestructible":cr.get("indestructible",false) or (game.is_indestructible(cr) if game.has_method("is_indestructible") else false),"suspended":int(cr.get("suspended",0)),"duplicazione":cr.get("duplicazione",false),"akranos_turns":int(cr.get("akranos_turns",0)),"indestructible_until":int(cr.get("indestructible_until",-1))})
+				cres.append({"name":cr.card.name,"hp":cr.hp,"atk":cr.atk,"max_hp":cr.max_hp,"counters":cr.counters,"sick":cr.sick,"attacked":cr.attacked,"covered":cr.covered_by!=null,"depressed":cr.get("depressed",false),"pacified":cr.get("pacified",false),"furiosa":cr.get("furiosa",false),"studiato":cr.get("studiato",false),"transcendence":cr.get("transcendence",false),"token":cr.get("token",false),"scudo":cr.get("scudo",0),"drenaggio":cr.get("drenaggio",false),"patto_sangue":cr.get("patto_sangue",false),"imprigionato":cr.get("imprigionato",false),"covered_turns":cr.get("covered_turns",0),"incorruptible":cr.get("incorruptible",false),"indestructible":cr.get("indestructible",false) or (game.is_indestructible(cr) if game.has_method("is_indestructible") else false),"suspended":int(cr.get("suspended",0)),"duplicazione":cr.get("duplicazione",false),"akranos_turns":int(cr.get("akranos_turns",0)),"indestructible_until":int(cr.get("indestructible_until",-1)),"plasmic":cr.get("plasmic",false),"plasmic_used_global":int(cr.get("plasmic_used_global",-1)),"clone_of":cr.get("clone_of",""),"salute":cr.get("salute",false),"miracolo_until":int(cr.get("miracolo_until",-1)),"miracolo_card_name":(cr.miracolo_card.name if cr.get("miracolo_card",null)!=null else ""),"temp_atk":int(cr.get("temp_atk",0)),"temp_hp":int(cr.get("temp_hp",0)),"buff_atk":int(cr.get("buff_atk",0)),"buff_hp":int(cr.get("buff_hp",0)),"buff_until":int(cr.get("buff_until",-1)),"form":cr.get("form",cr.card.name)})
 			var ench=[]
 			for e in st.get("enchantments",[]): ench.append({"name":e.card.name,"turns":e.get("turns",0)})
-			lanes.append({"card":st.card.name,"age":st.age,"sangue":st.get("sangue",0),
+			lanes.append({"card":st.card.name,"age":st.age,"sangue":st.get("sangue",0),"protected_turn":int(st.get("protected_turn",-1)),
 				"trap":(st.trap.name if (st.trap and local==0) else ("__coperta__" if st.trap else "")),
 				"traps_n":st.traps.size(),"structures":structs,"creatures":cres,"enchantments":ench})
 		var objs=[]
-		for o in p.objects: objs.append({"name":o.card.name,"accumulo":o.get("accumulo",0),"memoria":o.get("memoria",0),"token":o.get("token",false)})
+		for o in p.objects: objs.append({"name":o.card.name,"accumulo":o.get("accumulo",0),"memoria":o.get("memoria",0),"token":o.get("token",false),"used_global":int(o.get("used_global",-1)),"last_mode":int(o.get("last_mode",0))})
 		ps.append({"life":p.life,"mana":p.mana,"vegetali":p.vegetali,"ingranaggi":p.ingranaggi,"conoscenza":p.conoscenza,
 			"hand":(p.hand.map(func(c): return c.name) if local==0 else []),"hand_n":p.hand.size(),"deck_n":p.deck.size(),
 			"graveyard":p.graveyard.map(func(c): return c.name),"esilio":p.esilio.map(func(c): return c.name if c is Dictionary else str(c)),
 			"objects":objs,"lanes":lanes,"lost_life_this_turn":game.lost_life_this_turn(side),"terremoto":game.terremoto_prod[side]})
-	return {"players":ps,"turn_owner":1-game.turn_owner,"phase_idx":game.phase_idx,"turn_num":game.turn_num,
+	return {"players":ps,"global_turn":game.global_turn,"turn_owner":1-game.turn_owner,"phase_idx":game.phase_idx,"turn_num":game.turn_num,
 		"moves_left":game.moves_left,"game_over":game.game_over,"pending_target":not game.pending_target.is_empty(),"log":game.log_queue.slice(max(0,game.log_queue.size()-14))}
 
 func send_snapshot():
