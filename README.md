@@ -93,3 +93,12 @@ Ogni carta ha modello 3D unico e faccia con illustrazione unica (48/48, generate
 
 ## Lane uguali e leggibili
 Tutte le 6 lane hanno lo stesso perimetro favola (siepe bassa con fiori, pietre chiare, arbusti agli angoli), decorazioni e landmark contenuti dentro la lane, lane vuote a prato chiaro con confini evidenti. Camera centrata e simmetrica (FOV 50), così le tre colonne hanno larghezza apparente uguale.
+
+## Mazzo sensato e IA contro IA
+Mazzo Botanico vegetali/agricoltori, 40 carte, legale (Terreni/Strutture singleton, Creature/Magie max 4 copie), stesso mazzo per giocatore e IA, terreno iniziale scelto: Campo agricolo.
+- Terreni (8): Campo agricolo (iniziale), Praterie, Campi giurati, Serra di Yuva, Mercato, Promontorio Fatato, Foresta degli spiriti animali, Purghe di Porcupine (unico splash Sangue: punisce chi attacca quella lane).
+- Strutture (6): Sede del seme (contenitore vegetali), Falciatore per disabilitazioni, Casa fungo, Granaio, Caverna, Triste castello di Caroto.
+- Creature (22): Agricoltore solitario x4, Piccolo uomo verdura x4, Maiale x4, Negania dei Fiori x3, Bombospino x2 (contenitore), Cavalier Arbusto x2, Florucertola x2, Grande uomo verdura x1.
+- Magie (4): Semitrappola x2 (trappola), Parassita del maiale x1 (normale), Sacca di Poter x1 (rapida).
+Perché: identità quasi tutta Botanico, coerente coi terreni; curva bassa (molte carte da 1-2 mana, poche da 4) perché con 3 lane il mana per turno è poco; motore Agricoltore coperto + Campo agricolo produce vegetali, Sede del seme e Bombospino li contengono (capacità base 0), Falciatore e Semitrappola li convertono in danno/controllo. Botanico zombie è fuori dal mazzo: costa 2 Sangue ma solo Purghe produce Sangue (1), quindi sarebbe ingiocabile.
+Simulazione IA contro IA (`tools/simulate.gd`, stesso mazzo, regole implementate): 100 partite headless, vittorie primo giocatore 57, secondo 43, timeout 0, durata media 14 turni, massimo 40. Nessuna carta mai giocata (Campo agricolo è il terreno iniziale, non si gioca dalla mano). Carte più decisive: Semitrappola e Negania dei Fiori. Nessun loop o crash; nessuna regola anti-stallo aggiunta. Limite: la simulazione applica gli effetti implementati in gioco; effetti complessi restano semplificati come sopra.

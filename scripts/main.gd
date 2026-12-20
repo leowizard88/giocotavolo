@@ -997,14 +997,24 @@ func _process(delta):
 			a.node.rotation.z = sin(t*a.speed+a.phase)*0.04
 		if a.has("spin"): a.node.rotation.y += a.spin*0.016
 
+# Mazzo sensato Botanico vegetali/agricoltori (40 carte, legale):
+# Terreni/Strutture singleton, Creature/Magie max 4 copie, identita' Botanico
+# (Purghe di Porcupine Sangue e' l'unico splash: punisce chi attacca quella lane).
+const DECK_LIST = {
+	"Campo agricolo":1,"Praterie":1,"Campi giurati":1,"Serra di Yuva":1,"Mercato":1,
+	"Promontorio Fatato":1,"Foresta degli spiriti animali":1,"Purghe di Porcupine":1,
+	"Sede del seme":1,"Falciatore per disabilitazioni":1,"Casa fungo":1,"Granaio":1,
+	"Caverna":1,"Triste castello di Caroto":1,
+	"Agricoltore solitario":4,"Piccolo uomo verdura":4,"Maiale":4,"Bombospino":2,
+	"Cavalier Arbusto":2,"Negania dei Fiori":3,"Florucertola":2,"Grande uomo verdura":1,
+	"Semitrappola":2,"Parassita del maiale":1,"Sacca di Poter":1}
+
 func make_deck():
-	var pool=card_pool(); var deck=[]
-	for c in pool:
-		var copies=1
-		if c.kind=="Creatura": copies=2
-		if c.kind.begins_with("Magia"): copies=1
-		for i in copies: deck.append(c.duplicate(true))
-	deck.shuffle(); return deck.slice(0,40)
+	var deck=[]
+	for name in DECK_LIST.keys():
+		if name=="Campo agricolo": continue # terreno iniziale scelto, gia' in campo
+		for i in DECK_LIST[name]: deck.append(find_card(name))
+	deck.shuffle(); return deck
 
 func new_player():
 	return {"life":25,"deck":make_deck(),"hand":[],"mana":{},"vegetali":0,"ingranaggi":0,"lanes":[null,null,null]}
@@ -1013,16 +1023,12 @@ func new_game():
 	players=[new_player(),new_player()]
 	for side in 2:
 		# starting terrain chosen: player Praterie for demo/choice via log, AI Yorkweather
-		var start_name = "Praterie" if side==0 else "Yorkweather City"
+		var start_name = "Campo agricolo"
 		for c in card_pool():
 			if c.name==start_name: place_terrain(side,0,c,true)
 		draw_cards(side,5)
 		ensure_terrain_in_hand(side)
-	# demo pieces so board is alive immediately (Leonardo cards)
-	spawn_creature(0,0,find_card("Maiale"),true)
-	spawn_structure(0,0,find_card("Granaio"),true)
-	spawn_creature(1,0,find_card("Ingegnere"),true)
-	log_msg("Terreno iniziale scelto: Praterie. Clicca una carta in mano, poi una lane. Trascina Maiale nel Granaio per coprirlo.")
+	log_msg("Terreno iniziale scelto: Campo agricolo. Clicca una carta in mano, poi una lane.")
 	refresh_ui()
 
 func find_card(n):
@@ -1159,7 +1165,7 @@ func build_ui():
 	card_view.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.pressed: hide_card())
 	ui.add_child(card_view)
-	show_card(find_card("Praterie"))
+	show_card(find_card("Campo agricolo"))
 
 func hide_card():
 	if card_view:
