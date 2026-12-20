@@ -1243,7 +1243,7 @@ class TestSangueBotanico28(unittest.TestCase):
     def test_magie_sangue(self):
         g=fresh("sangue","botanico"); p,opp=g.players
         victim=add(g,opp,"Negania dei Fiori",1)
-        p.hand=["Emorragia"]; p.mana=Counter({"Sangue":1}); fix(g)
+        p.hand=["Emorragia"]; p.mana=Counter({"Sangue":2}); fix(g)
         g.play_spells(p,opp)
         self.assertNotIn(victim,opp.lanes[1].creatures)
         # Psicoemorragia: -3 e Macina 2
@@ -1272,8 +1272,8 @@ class TestSangueBotanico28(unittest.TestCase):
         g=fresh("sangue","botanico"); p,opp=g.players
         p.hand=["Sacrificio del sangue","Cannibale di pietra"]
         p.mana=Counter({"Sangue":2}); life=p.life; fix(g)
-        g.play_spells(p,opp)  # -2 vita, +3 Sangue: sblocca Cannibale
-        self.assertEqual(p.life,life-2); self.assertEqual(p.mana["Sangue"],4)
+        g.play_spells(p,opp)  # -2 vita, +2 Sangue: sblocca Cannibale
+        self.assertEqual(p.life,life-2); self.assertEqual(p.mana["Sangue"],3)
         # Contratto senza reliquia Sangue nel mazzo: IA non lo gioca
         p.hand=["Contratto vampirico"]; p.mana=Counter({"Sangue":2}); fix(g)
         g.play_spells(p,opp); self.assertIn("Contratto vampirico",p.hand)
@@ -1338,7 +1338,7 @@ class TestSangueBotanico28(unittest.TestCase):
         g.kill_creature(p,maiale,"test"); self.assertEqual(p.life,life+1)
         # Taglio viperico countera una Magia avversaria pagando vegetali
         p.lanes[1].trap="Taglio viperico"; p.vegetali=5; fix(g)
-        opp.hand=["Emorragia"]; opp.mana=Counter({"Sangue":1})
+        opp.hand=["Emorragia"]; opp.mana=Counter({"Sangue":2})
         victim=add(g,p,"Negania dei Fiori",1); fix(g)
         g.play_spells(opp,p)
         self.assertIn(victim,p.lanes[1].creatures)

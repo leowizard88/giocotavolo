@@ -382,3 +382,14 @@ in validazione 79/69/66/79: niente crollo da overfitting ai semi.
   sostituti negli scenari 3-5 dichiarati sopra, quindi il delta
   misura rimozione+sostituti, non la carta nel vuoto; margine con
   2000 partite circa 2 punti su 100 per matchup.
+
+## Nerf Sangue decisi da Leonardo 2026-12-20
+
+Applicati ovunque, nessun altro nerf: Zombo costo 2 Sangue; Sacrificio del
+sangue aggiunge 2 mana Sangue; Emorragia costo 1 Sangue + 1 Generico;
+Pianura lancinante produce 3 Sangue. Validazione 2000 partite per matchup,
+posti scambiati, semi freschi 2026122200 (`nerf_sangue.py`,
+`nerf-sangue-validazione.json`, grafico 18). Vittorie Sangue su 100,
+prima (baseline ablazioni) → dopo: Botanico 90 → 89, Mente 81 → 78,
+Luce proxy 91 → 90, Meccanico proxy 94 → 93. Timeout 0. I nerf muovono
+poco: Sangue resta fuori scala nel simulatore.

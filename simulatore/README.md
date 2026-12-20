@@ -660,3 +660,8 @@ Sangue resta forte). Dati `ablazioni-sangue.json`, grafici 16/17,
 dettaglio in ANALISI-COMBINAZIONI.md. Nessun nerf applicato; flag
 diagnostici in BAL (`niente_token_zombie`, `furtivo_godot`,
 `sorpassare_godot`, default 0). Test: 106 verdi.
+
+Nerf Sangue 2026-12-20 (Leonardo): Zombo 2 Sangue, Sacrificio +2 mana,
+Emorragia 1 Sangue + 1 Generico, Pianura produce 3. Validazione
+`nerf_sangue.py`: Botanico 89, Mente 78, Luce proxy 90, Meccanico proxy 93
+su 100 (2000 ciascuno, semi freschi). Sangue resta fuori scala.

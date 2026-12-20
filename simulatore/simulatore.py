@@ -204,14 +204,14 @@ CARDS = {
  # --- Carte Sangue/Botanico Leonardo 2026-12-20 (28 carte + 2 token, pool 165) ---
  "Fiume di sangue": C("Terreno",{},0,0,{"Sangue":2},2,"",False,{"marino_normale":True}),
  "Caveau sinistro": C("Terreno",{},0,0,{"Sangue":1},3,"",False),
- "Pianura lancinante": C("Terreno",{},0,0,{"Sangue":4},1,"",False),
+ "Pianura lancinante": C("Terreno",{},0,0,{"Sangue":3},1,"",False),
  "Festa delle baccanti": C("Terreno",{},0,0,{"Sangue":2},3,"",False),
  "Landa Laida": C("Terreno",{},0,0,{"Sangue":2},2,"",False),
  "Campi di fango": C("Terreno",{},0,0,{"Sangue":2},1,"",False),
  "Boschi di sempricerna": C("Terreno",{},0,0,{"Botanico":4},1,"",False),
  "Fontana della beatitudine": C("Struttura",{"Generico":3},0,0,{},0,"",False),
  "Muro di carne": C("Creatura",{"Sangue":2},0,4,{},"Muro",False,{"solo_difesa":True}),
- "Zombo": C("Creatura",{"Sangue":1},2,1,{},"Zombie",False),
+ "Zombo": C("Creatura",{"Sangue":2},2,1,{},"Zombie",False),
  "Blob di liane": C("Creatura",{"Botanico":2},0,4,{},"Muro",False),
  "Fantasma silvestre": C("Creatura",{"Botanico":1,"Generico":2},2,1,{},"Fantasma",False,{"furtivo":True}),
  "Spinomostro": C("Creatura",{"Botanico":4,"Generico":2},6,6,{},"Bestia",False,
@@ -220,7 +220,7 @@ CARDS = {
  "Vortice del terrore": C("Magia trappola",{"Sangue":2},0,0,{},"",False),
  "Rianimare": C("Magia normale",{"Sangue":2,"Generico":1},0,0,{},"",False),
  "Emomagia": C("Magia normale",{"Sangue":3},0,0,{},"",False),
- "Emorragia": C("Magia rapida",{"Sangue":1},0,0,{},"",False),
+ "Emorragia": C("Magia rapida",{"Sangue":1,"Generico":1},0,0,{},"",False),
  "Psicoemorragia": C("Magia rapida",{"Sangue":1,"Mente":1},0,0,{},"",False),
  "Pira di Zusan": C("Magia normale",{"Sangue":4},0,0,{},"",False),
  "Paura": C("Magia rapida",{"Sangue":1,"Generico":1},0,0,{},"",False),
@@ -2287,19 +2287,19 @@ class Game:
                                -(3 if c.name=="Zombo" else 0)
                                -(2 if c.token else 0)))
                 if card=="Sacrificio del sangue":
-                    # +3 Sangue solo se sblocca una giocata in mano
+                    # +2 Sangue solo se sblocca una giocata in mano
                     unlock=False
                     for c in p.hand:
                         if c==card or ctype(c)=="Terreno": continue
                         if s.can_pay_card(p,c): continue
-                        trial=Counter(p.mana); trial["Sangue"]+=3
+                        trial=Counter(p.mana); trial["Sangue"]+=2
                         saved=p.mana; p.mana=trial
                         unlock=s.can_pay_card(p,c); p.mana=saved
                         if unlock: break
                     if unlock and p.life>4:
                         def effect():
                             p.life-=2; p.effects["sacrificio_sangue"]+=1
-                            p.mana["Sangue"]+=3
+                            p.mana["Sangue"]+=2
                             if p.life<=0 and s.winner is None:
                                 s.winner=opp.idx; s.lethal_source=card
                         # mana subito: le giocate successive nella stessa

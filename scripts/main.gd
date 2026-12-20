@@ -236,22 +236,22 @@ func card_pool():
 	# --- Carte Sangue/Botanico Leonardo 2026-12-20 (28 carte, pool 163) ---
 	C("Fiume di sangue","Terreno",{},"Terreno Marino e normale: ospita creature Marine e non Marine. Innesco — All'inizio del tuo turno, ogni creatura non Zombie in questa lane subisce 1 danno.",0,0,{"Sangue":2},2),
 	C("Caveau sinistro","Terreno",{},"Innesco — Quando una creatura muore in questa lane, metti un counter Sangue su questo Terreno. Attivata (fase principale o secondaria) — Rimuovi un counter Sangue: infliggi 1 danno a una creatura bersaglio.",0,0,{"Sangue":1},3),
-	C("Pianura lancinante","Terreno",{},"Innesco — All'inizio del tuo turno, ogni creatura in questa lane subisce 1 danno.",0,0,{"Sangue":4},1),
+	C("Pianura lancinante","Terreno",{},"Innesco — All'inizio del tuo turno, ogni creatura in questa lane subisce 1 danno.",0,0,{"Sangue":3},1),
 	C("Festa delle baccanti","Terreno",{},"Continuo — Questo Terreno non può essere bersaglio di Incantesimi.",0,0,{"Sangue":2},3),
 	C("Landa Laida","Terreno",{},"Continuo — Le Strutture in questa lane hanno -1 difesa, minimo 1. Innesco — Quando una Struttura viene distrutta in questa lane, crea in questa lane un token Zombie 1/1.",0,0,{"Sangue":2},2),
 	C("Campi di fango","Terreno",{},"Innesco — Quando una creatura Umano o Bestia con costo totale 3 o inferiore attacca questa lane, dopo il danno resta imprigionata nel fango su questo Terreno: non può attaccare, difendere o spostarsi.",0,0,{"Sangue":2},1),
 	C("Boschi di sempricerna","Terreno",{},"Innesco — Nella tua fase Produzioni, se non controlli Strutture in questa lane, ottieni 1 vegetale. Continuo — Finché controlli un Umano in questa lane, questo Terreno produce 1 mana Botanico in meno.",0,0,{"Botanico":4},1),
 	C("Muro di carne","Creatura",{"Sangue":2},"Muro: può solo difendere. Innesco — Quando questa creatura muore, guadagni 2 vita.",0,4,{},0,"Muro"),
-	C("Zombo","Creatura",{"Sangue":1},"Innesco — Quando questa creatura muore, crea nella stessa lane un token Zombie 1/1.",2,1,{},0,"Zombie"),
+	C("Zombo","Creatura",{"Sangue":2},"Innesco — Quando questa creatura muore, crea nella stessa lane un token Zombie 1/1.",2,1,{},0,"Zombie"),
 	C("Spinomostro","Creatura",{"Botanico":4,"Generico":2},"Incorruttibile. Sorpassare: il danno in eccesso in combattimento va al giocatore avversario. Mantenimento speciale: 3 vegetali.",6,6,{},0,"Bestia"),
 	C("Blob di liane","Creatura",{"Botanico":2},"Muro: può solo difendere. Innesco — Quando questa creatura muore, crea un token Cristallo di mana.",0,4,{},0,"Muro"),
 	C("Fantasma silvestre","Creatura",{"Botanico":1,"Generico":2},"Furtivo: può essere difeso solo da creature Furtive. Innesco — Quando questa creatura muore, puoi pagare 2 vegetali: crea un token Cristallo di mana.",2,1,{},0,"Fantasma"),
 	C("Fontana della beatitudine","Struttura",{"Generico":3},"Innesco — Quando una creatura entra in questa Struttura, guadagni 1 vita. Innesco — Quando questa Struttura viene distrutta, l'avversario perde 5 vita.",0,0,{},0),
-	C("Sacrificio del sangue","Magia normale",{"Sangue":1},"Perdi 2 vita. Aggiungi 3 mana Sangue."),
+	C("Sacrificio del sangue","Magia normale",{"Sangue":1},"Perdi 2 vita. Aggiungi 2 mana Sangue."),
 	C("Vortice del terrore","Magia trappola",{"Sangue":2},"Trappola — Quando una creatura in questa lane muore in combattimento, rivela questa carta: la creatura attaccante va al cimitero. Poi questa carta va al cimitero."),
 	C("Rianimare","Magia normale",{"Sangue":2,"Generico":1},"Rimetti in campo in questa lane una creatura con costo totale 3 o inferiore dal tuo cimitero."),
 	C("Emomagia","Magia normale",{"Sangue":3},"Sacrifica una creatura che controlli: guadagni vita pari alla sua vita attuale."),
-	C("Emorragia","Magia rapida",{"Sangue":1},"Rapida — Una creatura bersaglio subisce 3 danni."),
+	C("Emorragia","Magia rapida",{"Sangue":1,"Generico":1},"Rapida — Una creatura bersaglio subisce 3 danni."),
 	C("Psicoemorragia","Magia rapida",{"Sangue":1,"Mente":1},"Rapida — Una creatura bersaglio subisce 3 danni e il suo controllore macina 2 carte."),
 	C("Pira di Zusan","Magia normale",{"Sangue":4},"Sacrifica una creatura che controlli: esilia una carta a tua scelta dal cimitero avversario."),
 	C("Paura","Magia rapida",{"Sangue":1,"Generico":1},"Rapida — L'avversario può attaccare con una sola creatura in questo turno, o nel suo prossimo turno se la giochi nel tuo turno."),
@@ -6435,9 +6435,9 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 					show_choice("Architettare: quale Struttura dal cimitero metti in mano?",opts)
 			"Sacrificio del sangue":
 				damage_player(side,2,"Sacrificio del sangue")
-				players[side].mana["Sangue"]=players[side].mana.get("Sangue",0)+3
-				fx(lane_pos(side,lane)+Vector3(0,1.9,0),Color(0.9,0.3,0.35),"burst","+3 Sangue")
-				log_msg("🩸 Sacrificio del sangue: %s perde 2 vita e aggiunge 3 mana Sangue (ora %d)"%[who(side),players[side].mana["Sangue"]])
+				players[side].mana["Sangue"]=players[side].mana.get("Sangue",0)+2
+				fx(lane_pos(side,lane)+Vector3(0,1.9,0),Color(0.9,0.3,0.35),"burst","+2 Sangue")
+				log_msg("🩸 Sacrificio del sangue: %s perde 2 vita e aggiunge 2 mana Sangue (ora %d)"%[who(side),players[side].mana["Sangue"]])
 				refresh_ui()
 			"Rianimare":
 				var cands=[]
@@ -8654,7 +8654,7 @@ func run_sangue_test():
 	# Magie Sangue
 	players[0].life=21; players[0].mana={"Sangue":0}
 	resolve_magic(0,find_card("Sacrificio del sangue"),0)
-	test_assert(players[0].life==19 and players[0].mana.get("Sangue",0)==3,"Sacrificio del sangue: -2 vita, +3 mana Sangue")
+	test_assert(players[0].life==19 and players[0].mana.get("Sangue",0)==2,"Sacrificio del sangue: -2 vita, +2 mana Sangue")
 	var bersaglio=spawn_creature(1,2,find_card("Zombo"),true)
 	bersaglio.hp=3; bersaglio.max_hp=3
 	resolve_magic(0,find_card("Emorragia"),2)

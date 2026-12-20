@@ -1,0 +1,40 @@
+{
+ "semi_base": 2026122200,
+ "partite_per_matchup": 2000,
+ "prima_su_100": {
+  "botanico": 90,
+  "mente": 81,
+  "luce": 91,
+  "meccanico": 94
+ },
+ "matchup": {
+  "sangue vs botanico": {
+   "vittorie_sangue": 1777,
+   "su_100": 89,
+   "turni_mediana": 17,
+   "timeout": 0,
+   "crash": 0
+  },
+  "sangue vs mente": {
+   "vittorie_sangue": 1564,
+   "su_100": 78,
+   "turni_mediana": 17,
+   "timeout": 0,
+   "crash": 0
+  },
+  "sangue vs luce": {
+   "vittorie_sangue": 1796,
+   "su_100": 90,
+   "turni_mediana": 16,
+   "timeout": 0,
+   "crash": 0
+  },
+  "sangue vs meccanico": {
+   "vittorie_sangue": 1865,
+   "su_100": 93,
+   "turni_mediana": 19,
+   "timeout": 0,
+   "crash": 0
+  }
+ }
+}

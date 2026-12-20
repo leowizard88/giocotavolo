@@ -2297,7 +2297,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Sangue": 4
+    "Sangue": 3
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -2350,7 +2350,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Perdi 2 vita. Aggiungi 3 mana Sangue.",
+   "testo": "Perdi 2 vita. Aggiungi 2 mana Sangue.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2407,7 +2407,7 @@
    "name": "Zombo",
    "kind": "Creatura",
    "cost": {
-    "Sangue": 1
+    "Sangue": 2
    },
    "atk": 2,
    "hp": 1,
@@ -2439,7 +2439,8 @@
    "name": "Emorragia",
    "kind": "Magia rapida",
    "cost": {
-    "Sangue": 1
+    "Sangue": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,

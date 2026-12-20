@@ -467,3 +467,8 @@ Interpretazioni da confermare con Leonardo (dichiarate, non regole sue):
 - Boschi di sempricerna: +1 vegetale soggetto a capacita' vegetali.
 Limiti: non verificato su Godot 4.7/GPU/audio/partita manuale; simulatore e
 carte-testi.json non toccati da questa parte (lavoro parallelo).
+
+Nerf Sangue 2026-12-20 (Leonardo): Zombo 2 Sangue, Sacrificio del sangue
++2 mana, Emorragia 1 Sangue + 1 Generico, Pianura lancinante produce 3.
+Allineati Godot, simulatore, fonte testi, facce e PDF. Playable e test
+Sangue PASS (Godot 4.3 headless/Xvfb qui).

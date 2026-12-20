@@ -743,7 +743,7 @@ Terreno · produce 1 Sangue, 3 slot Struttura · stato: definitiva
 Innesco — Ogni volta che una creatura in questa lane va al cimitero, metti un Contatore Sangue su questo Terreno. Attivata — Rimuovi un Contatore Sangue da questo Terreno: infliggi 1 danno a una creatura bersaglio.
 
 ### Pianura lancinante
-Terreno · produce 4 Sangue, 1 slot Struttura · stato: definitiva
+Terreno · produce 3 Sangue, 1 slot Struttura · stato: definitiva
 
 Innesco — All'inizio del tuo turno, ogni creatura in questa lane subisce 1 danno.
 
@@ -760,7 +760,7 @@ Continuo — Le Strutture in questa lane hanno 1 punto difesa in meno, minimo 1.
 ### Sacrificio del sangue
 Magia normale · 1 Sangue · stato: definitiva
 
-Perdi 2 vita. Aggiungi 3 mana Sangue.
+Perdi 2 vita. Aggiungi 2 mana Sangue.
 
 ### Muro di carne
 Creatura · Muro · 2 Sangue 0/4 · stato: definitiva
@@ -778,7 +778,7 @@ Magia normale · 2 Sangue, 1 Generico · stato: definitiva
 Rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura.
 
 ### Zombo
-Creatura · Zombie · 1 Sangue 2/1 · stato: definitiva
+Creatura · Zombie · 2 Sangue 2/1 · stato: definitiva
 
 Innesco — Quando questa creatura va al cimitero, crea nella sua lane un token creatura Zombie 1/1.
 
@@ -788,7 +788,7 @@ Magia normale · 3 Sangue · stato: definitiva
 Costo aggiuntivo: sacrifica una creatura. Guadagni vita pari alla vita attuale della creatura sacrificata.
 
 ### Emorragia
-Magia rapida · 1 Sangue · stato: definitiva
+Magia rapida · 1 Sangue, 1 Generico · stato: definitiva
 
 Rapida — Infliggi 3 danni a una creatura bersaglio.
 
