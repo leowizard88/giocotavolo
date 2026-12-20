@@ -12493,7 +12493,7 @@ func run_mente_screenshot():
 func run_mente_test():
 	print("TEST_MENTE_START display=",DisplayServer.get_name())
 	var pool=card_pool()
-	test_assert(pool.size()==228,"pool 228 carte (197+31 Omini+Cava di cristalli), ottenuto %d"%pool.size())
+	test_assert(pool.size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%pool.size())
 	var names={}
 	var faces_ok=true
 	for c in pool:
@@ -12765,7 +12765,7 @@ func run_new_cards_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var new_names=["Ripristino creature","Ripristino strutture","Cannibale di pietra","Pioggia","Serenità","Naturalizzare","Necrosi","Igiene mentale","Bisturi di mana","Ansiolitico d'emergenza","Elisir abietto","Testuggine temporale","Anziano","Architettare","Stregone della solitudine","Endocanalizzatore"]
-	test_assert(card_pool().size()==228,"pool 228 carte (%d)"%card_pool().size())
+	test_assert(card_pool().size()==236,"pool 236 carte (%d)"%card_pool().size())
 	for n in new_names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool/deckbuilder: "+n)
@@ -12975,7 +12975,7 @@ func run_sangue_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var names=["Fiume di sangue","Caveau sinistro","Pianura lancinante","Festa delle baccanti","Landa Laida","Sacrificio del sangue","Muro di carne","Vortice del terrore","Rianimare","Zombo","Emomagia","Emorragia","Psicoemorragia","Pira di Zusan","Paura","Contratto vampirico","Campi di fango","Boschi di sempricerna","Clessidra vegetale","Crescita disumana","Lapide animale","Pietra di Shekara","Spinomostro","Fontana della beatitudine","Taglio viperico","Deformazione innaturale","Blob di liane","Fantasma silvestre"]
-	test_assert(card_pool().size()==228,"pool 228 carte (197+31 Omini+Cava), ottenuto %d"%card_pool().size())
+	test_assert(card_pool().size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%card_pool().size())
 	for n in names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool/deckbuilder: "+n)
@@ -12994,7 +12994,7 @@ func run_sangue_test():
 	test_assert(identity(find_card("Fontana della beatitudine"))==["Generico"],"Fontana generica (fascia grigia)")
 	test_assert(identity(find_card("Fiume di sangue"))==["Sangue"] and identity(find_card("Boschi di sempricerna"))==["Botanico"],"terreni Sangue rosso / Botanico verde")
 	test_assert(card_pool().filter(func(c): return c.kind=="Magia reliquia" and identity(c).has("Sangue")).size()==2,"reliquie Sangue nel pool: Amuleto spinato e Statua di sangue (Contratto vampirico ora trova bersagli)")
-	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali con pool 228")
+	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali con pool 236")
 	# setup campo
 	players[0].hand=[]; players[1].hand=[]; players[0].life=22; players[1].life=22
 	place_terrain(0,0,find_card("Fiume di sangue"),true)
@@ -14637,7 +14637,7 @@ func run_audit_test():
 	chosen_starter=""; chosen_start_terrain=""
 	# 20 verifica finale/chiarezza: deckbuilder 186, box keyword senza falsi positivi
 	db={"search":"","f_element":"Tutti","f_type":"Tutti","f_cost":"Tutti","f_rarity":"Tutte","f_keyword":"Tutte","only_deck":false,"counts":{},"sort_by":"Nome"}
-	assert_true(db_filtered_pool().size()==214 and db_pool_total()==214,"verifica finale: deckbuilder 214 carte giocabili (forme/token/solo-Upgrade escluse)")
+	assert_true(db_filtered_pool().size()==222 and db_pool_total()==222,"verifica finale: deckbuilder 222 carte giocabili (forme/token/solo-Upgrade escluse)")
 	assert_true(KEYWORD_DEFS["Struttura"].contains("capienza 1") and KEYWORD_DEFS["Struttura"].contains("Bordello immane copre fino a 2 Omini"),"chiarezza: glossario Struttura capienza 1, eccezione Bordello")
 	assert_true(not card_keywords(find_card("Angelus Novus")).has("Letale") and card_keywords(find_card("Ragno delle fogne")).has("Letale"),"chiarezza: Letale solo keyword vera, non danno letale")
 	assert_true(card_keywords(find_card("Fantamasma")).has("Studiato") and card_keywords(find_card("Studioso generico")).has("Viaggiare"),"chiarezza: Studiato/Viaggiare nel box")
@@ -14851,7 +14851,7 @@ func run_carte1511_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var names=["Lande di cemento","Cittadella d'argento","Frutteto del tutto","Piedistallo promateriale","Accumulatore","Banca della memoria","Gigante severo","Macinatore","Soldato di pietra","Porta sul futuro","Ragno delle fogne","Becchino Benson","Cubo d'erba","Grande tundra piangente","Mecenate erbivoro","Malumaca","Fauno performativo","Richiamo della natura"]
-	test_assert(card_pool().size()==228,"pool 228 carte (197+31 Omini+Cava), ottenuto %d"%card_pool().size())
+	test_assert(card_pool().size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%card_pool().size())
 	for n in names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool: "+n)
@@ -14866,7 +14866,7 @@ func run_carte1511_test():
 	test_assert(identity(find_card("Porta sul futuro"))==["Mente"],"Porta identita Mente fascia blu")
 	test_assert(identity(find_card("Becchino Benson"))==["Sangue"],"Becchino identita Sangue fascia rossa")
 	test_assert(identity(find_card("Gigante severo"))==["Generico"] and identity(find_card("Lande di cemento"))==["Generico"],"generiche fascia grigia")
-	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali 30 pool 228: %s %s"%[str(validate_deck(DECK_LIST)),str(validate_deck(DECK_LIST_MENTE))])
+	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali 30 pool 236: %s %s"%[str(validate_deck(DECK_LIST)),str(validate_deck(DECK_LIST_MENTE))])
 	players[0].life=22; players[1].life=22; phase_idx=5; turn_owner=0
 	place_terrain(0,0,find_card("Lande di cemento"),true)
 	place_terrain(0,1,find_card("Cittadella d'argento"),true)
@@ -15204,7 +15204,7 @@ func run_carte16_screenshot():
 func run_carte16_test():
 	# pool, definizioni, facce, illustrazioni, modelli, deckbuilder, keyword
 	var pool=card_pool()
-	test_assert(pool.size()==228,"pool 228 carte (197+31 Omini+Cava), ottenuto %d"%pool.size())
+	test_assert(pool.size()==236,"pool 236 carte (228+8 Luce Akranos), ottenuto %d"%pool.size())
 	var names16=["Severance","Amuleto spinato","Statua di sangue","Villa Morte","Castello soffrire","Prigioni di Saegan","Fumatore incallito","Necropoli","Rubino dell'immortalità","Paladino di Combrance","Urlatore onesto","Cataclisma divino","Tempesta mentale","Terremoto meccanico","Valanga di sangue","Ritorno all'humus"]
 	var expect_id={"Severance":"Generico","Amuleto spinato":"Sangue","Statua di sangue":"Sangue","Villa Morte":"Sangue","Castello soffrire":"Sangue","Prigioni di Saegan":"Sangue","Fumatore incallito":"Sangue","Necropoli":"Sangue","Rubino dell'immortalità":"Generico","Paladino di Combrance":"Luce","Urlatore onesto":"Luce","Cataclisma divino":"Luce","Tempesta mentale":"Mente","Terremoto meccanico":"Meccanico","Valanga di sangue":"Sangue","Ritorno all'humus":"Botanico","Bolla di sangue":"Sangue"}
 	for n in names16+["Bolla di sangue"]:
@@ -15415,7 +15415,7 @@ func run_omini_test():
 	players[0].mana={"Generico":9,"Sangue":9,"Botanico":9,"Mente":9,"Luce":9,"Meccanico":9}
 	turn_owner=0; phase_idx=5; turn_num=3; game_over=false
 	# dati/pool/deckbuilder/box
-	test_assert(card_pool().size()==228 and db_pool_total()==214,"pool 228 (%d), deckbuilder 214 (%d) giocabili"%[card_pool().size(),db_pool_total()])
+	test_assert(card_pool().size()==236 and db_pool_total()==222,"pool 236 (%d), deckbuilder 222 (%d) giocabili"%[card_pool().size(),db_pool_total()])
 	var cava=find_card("Cava di cristalli")
 	test_assert(cava.kind=="Terreno" and cava.cost.is_empty() and cava.prod.is_empty() and cava.slots==2 and identity(cava)==["Generico"],"Cava di cristalli: Terreno identità Generico, costo {}, prod {} (niente mana), 2 slot")
 	test_assert(cava.subtype=="Leggendaria" and db_rarity(cava)=="Leggendaria" and card_keywords(cava).has("Leggendaria"),"Cava Terreno leggendario: subtype/rarita deckbuilder/box Leggendaria")
