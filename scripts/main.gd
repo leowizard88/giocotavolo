@@ -178,6 +178,9 @@ var obeso_keep_el="" # Omino obeso: elemento del mana tenuto a fine turno (scelt
 var obeso_choice_done=false
 var hint_label: Label
 var hint_panel: PanelContainer
+var hint_close_btn: Button
+var hint_open_btn: Button
+var hint_closed=false
 var advance_btn: Button
 var cancel_btn: Button
 var help_panel: PanelContainer
@@ -4769,9 +4772,12 @@ func drain_gain(cr,amt):
 	if amt<=0 or not cr.get("drenaggio",false): return
 	heal_player(cr.side,amt,"Drenaggio di "+cr.card.name)
 
-# --- Box keyword: ogni keyword/abilità presente sulla carta, definita dal glossario ---
+# --- Box keyword: SOLO keyword/abilità scritte sulla carta (testo + sottotipo).
+# Niente tipi generici (Terreno/Struttura/Magia...), niente regole inferite
+# (pesca -> limite di mano/mazzo vuoto, rapida -> pila), niente riferimenti
+# a nomi di altre carte: Leonardo 2026-12-20, "solo le abilità e le keyword".
 func card_keywords(card,ref=null):
-	var hay=(card.name+" "+card.kind+" "+card.get("subtype","")+" "+card.text).to_lower()
+	var hay=(card.get("subtype","")+" "+card.text).to_lower()
 	var out=[]
 	var pats=[
 		["Trascendenza",["trascendenza"]],["Incorruttibile",["incorruttibile"]],
@@ -4780,7 +4786,7 @@ func card_keywords(card,ref=null):
 		["Sospendi X turni",["sospendi","sospesa","sospeso"]],["Infetta",["infetta"]],
 		["Prione",["prione"]],["Depressa",["depressa"]],
 		["Pacifizza / Pacifizzata",["pacifizz"]],["Furiosa",["furiosa","furioso"]],
-		["Studia",["studia","studiando","sala studi","biblioliblioteca","completato uno studio"]],
+		["Studia",["studia "]],
 		["Dolore",["dolore"]],["Rianimare",["rianimare"]],["Ossessione",["ossessione"]],
 		["Marino",["marino","marina"]],
 		["Conoscenza / Espandi la conoscenza",["conoscenz","espandi"]],
@@ -4788,42 +4794,34 @@ func card_keywords(card,ref=null):
 		["Leggendaria",["leggendaria"]],["Solace",["solace"]],["Sigilla",["sigilla"]],
 		["Upgrade",["upgrade"]],["Mantenimento",["mantenimento"]],["Osserva X",["osserva"]],
 		["Esilio",["esilio","esilia","esiliata","esiliato"]],
-		["Counter Controllo",["counter controllo","torre di controllo"]],
+		["Counter Controllo",["counter controllo"]],
 		["Studiato",["studiato","studiata","completato uno studio","completato lo studio"]],["Danno diretto",["danno diretto"]],
-		["Cura",["cura ","curare","guarisci"]],["Sorpassare",["sorpassare"]],
+		["Cura",["cura:","cura una","cura tutte","curare"]],["Sorpassare",["sorpassare"]],
 		["Furtivo",["furtivo","furtiva"]],["Macina X",["macina"]],
-		["Imprigionata",["imprigionat"]],["Contatore Sangue",["contatore sangue","contatori sangue","caveau sinistro"]],
-		["Cristallo di mana",["cristallo di mana"]],["Aperta",["aperta","aperto"]],
+		["Imprigionata",["imprigionat"]],["Contatore Sangue",["contatore sangue","contatori sangue"]],
+		["Cristallo di mana",["cristallo di mana"]],["Aperta",["terreno aperto","aperta —"]],
 		["Letale",["letale.","letale —"]],["Ciclo 1",["ciclo 1"]],
 		["Drenaggio",["drenaggio"]],["Patto di sangue",["patto di sangue"]],
 		["Scudo",["scudo"]],["Bolla di sangue",["bolla di sangue"]],
-		["Coperto / scoperta",["coperta","coperto","coprire","copre","coprendola","scoperta","scoperto"]],
-		["Identità di mana",["identità"]],
-		["Reliquia",["reliquia"]],["Incantesimo",["incantesimo"]],
-		["Magia normale",["magia normale"]],["Magia rapida",["magia rapida"]],
-		["Magia trappola",["magia trappola"]],["Magia oggetto",["magia oggetto"]],
-		["Struttura",["slot struttura","coperta da questa struttura","strutture in questa lane"]],
+		["Coperto / scoperta",["coperta","coperto","coprire","copre","coprendola"]],
 		["Innesco",["innesco"]],["Attivata",["attivata"]],["Continuo",["continuo"]],
 		["Costo aggiuntivo",["costo aggiuntivo"]],["Token",["token"]],
-		["Vegetali",["vegetali"]],["Ingranaggi",["ingranaggi"]],
 		["Viaggiare",["viaggiare"]],["Trappola permanente",["trappola permanente"]],
 		["Risposta",["risposta —"]],["Counter +1/+1",["counter +1/+1"]],
-		["Counter Accumulo",["counter accumulo","accumulatore"]],
-		["Counter Memoria",["counter memoria","banca della memoria"]],
-		["Arciere di mais",["arciere di mais"]],["Lane legale",["lane legale"]],
-		["Costo totale",["costo totale","costo convertito"]],["Esperienza",["esperienza"]],["Omino",["omino","omini","ominidi"]],["Indistruttibile",["indistruttibile"]],["Salute",["salute"]],["Comitato",["comitato"]],
+		["Counter Accumulo",["counter accumulo"]],
+		["Counter Memoria",["counter memoria"]],
+		["Lane legale",["lane legale"]],
+		["Costo totale",["costo totale","costo convertito"]],["Esperienza",["esperienza"]],["Indistruttibile",["indistruttibile"]],["Salute",["salute"]],["Comitato",["comitato"]],
 	]
 	for p in pats:
 		for pat in p[1]:
 			if pat in hay:
 				if not out.has(p[0]): out.append(p[0])
 				break
+	# keyword di sottotipo/abilità speciale senza nome nel testo: solo queste
 	if card.kind=="Struttura" and card.get("defensive",false) and not out.has("Difensiva"): out.append("Difensiva")
-	if card.kind=="Terreno" and not out.has("Terreno"): out.append("Terreno")
-	if card.kind=="Struttura" and not out.has("Struttura"): out.append("Struttura")
-	if "pesca" in hay and not out.has("Limite di mano"): out.append("Limite di mano")
-	if ("Macina X" in out or "pesca" in hay or card.name=="Porta sul futuro") and not out.has("Mazzo vuoto / pescare"): out.append("Mazzo vuoto / pescare")
-	if ("Magia rapida" in out or "Counter" in out) and not out.has("Pila di risposta"): out.append("Pila di risposta")
+	if "omino" in card.get("subtype","").to_lower() and not out.has("Omino"): out.append("Omino")
+	if card.name=="Arciere di mais" and not out.has("Arciere di mais"): out.append("Arciere di mais")
 	# stati acquisiti in campo (ref creatura/oggetto): keyword anche se non scritte sulla carta
 	if ref!=null and ref is Dictionary:
 		var state_kw=[["drenaggio","Drenaggio"],["scudo","Scudo"],["patto_sangue","Patto di sangue"],
@@ -4840,10 +4838,21 @@ func card_keywords(card,ref=null):
 		if ref.get("covered_by",null)!=null and ref.covered_by.card.name=="Casa di cura" and not out.has("Salute"): out.append("Salute")
 	return out
 
+func keyword_short_def(kw):
+	# definizione essenziale per il box: prime frasi, non tutto il glossario
+	var d=KEYWORD_DEFS.get(kw,"")
+	if d.length()<=240: return d
+	var out=""
+	for s in d.split(". "):
+		var cand=s if out=="" else out+". "+s
+		if cand.length()>240 and out!="": break
+		out=cand
+	return out if out.ends_with(".") else out+"."
+
 func keyword_defs_text(card,ref=null,bbcode=true):
 	var parts=[]
 	for kw in card_keywords(card,ref):
-		var d=KEYWORD_DEFS.get(kw,"")
+		var d=keyword_short_def(kw)
 		if d=="": continue
 		parts.append(("[b][color=#7a1f1f]%s[/color][/b]\n%s"%[kw,d]) if bbcode else ("%s: %s"%[kw,d]))
 	return ("\n\n" if bbcode else "\n").join(parts)
@@ -5469,6 +5478,25 @@ func build_ui():
 	hint_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; hint_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	hint_label.add_theme_font_size_override("font_size",24); hint_label.add_theme_color_override("font_color",Color(0.95,0.98,0.88))
 	hint_label.mouse_filter=Control.MOUSE_FILTER_IGNORE; hint_panel.add_child(hint_label)
+	# X per chiudere la box verde; piccolo pulsante per riaprirla, fuori dal campo
+	hint_close_btn=Button.new(); hint_close_btn.text="✕"; hint_close_btn.position=Vector2(1412,164); hint_close_btn.size=Vector2(42,42)
+	hint_close_btn.tooltip_text="Chiudi la box dei suggerimenti"
+	hint_close_btn.add_theme_font_size_override("font_size",26)
+	hint_close_btn.add_theme_color_override("font_color",Color(1,0.95,0.88))
+	hint_close_btn.add_theme_stylebox_override("normal",hud_style(Color(0.45,0.16,0.12,0.95)))
+	hint_close_btn.add_theme_stylebox_override("hover",hud_style(Color(0.65,0.22,0.16,0.98),Color(1,0.85,0.45)))
+	hint_close_btn.pressed.connect(func():
+		hint_closed=true; hint_panel.visible=false; hint_close_btn.visible=false; hint_open_btn.visible=true)
+	ui.add_child(hint_close_btn)
+	hint_open_btn=Button.new(); hint_open_btn.text="?"; hint_open_btn.position=Vector2(1412,164); hint_open_btn.size=Vector2(42,42)
+	hint_open_btn.tooltip_text="Mostra la box dei suggerimenti"
+	hint_open_btn.add_theme_font_size_override("font_size",26)
+	hint_open_btn.add_theme_color_override("font_color",Color(0.95,0.98,0.88))
+	hint_open_btn.add_theme_stylebox_override("normal",hud_style(Color(0.12,0.16,0.1,0.92),Color(0.65,0.95,0.55)))
+	hint_open_btn.add_theme_stylebox_override("hover",hud_style(Color(0.18,0.28,0.14,0.97),Color(1,0.85,0.45)))
+	hint_open_btn.pressed.connect(func():
+		hint_closed=false; hint_panel.visible=true; hint_close_btn.visible=true; hint_open_btn.visible=false)
+	hint_open_btn.visible=false; ui.add_child(hint_open_btn)
 	cancel_btn=Button.new(); cancel_btn.text="✕ ANNULLA SELEZIONE"; cancel_btn.position=Vector2(1476,158); cancel_btn.size=Vector2(300,64)
 	cancel_btn.add_theme_font_size_override("font_size",24)
 	cancel_btn.add_theme_stylebox_override("normal",hud_style(Color(0.45,0.16,0.12,0.95)))
@@ -13543,7 +13571,7 @@ func show_deck_builder():
 	var title_box=db_box(head_row,true,2)
 	db.ui.head_title=db_label(title_box,"✦  ATELIER DEL MAZZO",36,Color(1,0.9,0.62))
 	db.ui.head_title.autowrap_mode=TextServer.AUTOWRAP_OFF
-	db.ui.head_sub=db_label(title_box,"%d carte giocabili · illustrazioni favola · validazione in diretta"%db_pool_total(),17,Color(0.93,0.87,0.73))
+	db.ui.head_sub=db_label(title_box,"%d carte giocabili · illustrazioni Redon · validazione in diretta"%db_pool_total(),17,Color(0.93,0.87,0.73))
 	db.ui.head_sub.autowrap_mode=TextServer.AUTOWRAP_OFF
 	var name_edit=LineEdit.new(); name_edit.text=db.name
 	name_edit.custom_minimum_size=Vector2(300,52)
@@ -13587,7 +13615,10 @@ func show_deck_builder():
 		db_refresh_pool(),Color(0.24,0.2,0.42,0.97),20)
 	db.ui.view_btn=view_btn
 	var filters2=db_flow(left_box,8)
-	var kw=["Tutte"]; kw.append_array(KEYWORD_DEFS.keys()) # filtro = voci del box keyword
+	var kw=["Tutte"] # filtro = solo keyword/abilità davvero presenti sulle carte
+	for c in card_pool():
+		for k in card_keywords(c):
+			if not kw.has(k): kw.append(k)
 	db_option(filters2,kw,Vector2.ZERO,Vector2(210,46),func(v): db.f_keyword=v; db_refresh_pool())
 	db_option(filters2,["Tutte","Comune","Rara","Epica","Leggendaria"],Vector2.ZERO,Vector2(180,46),func(v): db.f_rarity=v; db_refresh_pool())
 	var ord_l=db_label(filters2,"Ordina:",19,Color(0.93,0.87,0.73))
@@ -14107,7 +14138,9 @@ func run_audit_test():
 	assert_true(not card_keywords(find_card("Angelus Novus")).has("Letale") and card_keywords(find_card("Ragno delle fogne")).has("Letale"),"chiarezza: Letale solo keyword vera, non danno letale")
 	assert_true(card_keywords(find_card("Fantamasma")).has("Studiato") and card_keywords(find_card("Studioso generico")).has("Viaggiare"),"chiarezza: Studiato/Viaggiare nel box")
 	assert_true(card_keywords(find_card("Taglio viperico")).has("Counter") and card_keywords(find_card("Cava di cristalloidi")).has("Conoscenza / Espandi la conoscenza"),"chiarezza: Counter/Conoscenza rilevati")
-	assert_true(card_keywords(find_card("Arciere di mais")).has("Arciere di mais") and card_keywords(find_card("Periodo")).has("Limite di mano"),"chiarezza: Arciere/Limite di mano nel box")
+	assert_true(card_keywords(find_card("Arciere di mais")).has("Arciere di mais") and card_keywords(find_card("Periodo")).is_empty(),"box solo keyword carta: Arciere sì, Periodo (pesca) nessuna regola inferita")
+	assert_true(card_keywords(find_card("Spinomostro"))==["Incorruttibile","Sorpassare","Mantenimento"],"box solo keyword carta: Spinomostro esatte %s"%str(card_keywords(find_card("Spinomostro"))))
+	assert_true(not card_keywords(find_card("Campo agricolo")).has("Terreno") and not card_keywords(find_card("Amuleto spinato")).has("Reliquia") and not card_keywords(find_card("Severance")).has("Mazzo vuoto / pescare"),"box solo keyword carta: niente tipi generici né regole inferite")
 	assert_true(db_keywords(find_card("Studioso generico"))==card_keywords(find_card("Studioso generico")),"chiarezza: deckbuilder keyword = box keyword")
 	# 21 decisioni Leonardo 2026-12-20 sera
 	assert_true(find_card("Severance").cost=={"Generico":2},"decisioni: Severance costo 2 generici")
@@ -14246,7 +14279,7 @@ func save_shot(path):
 	img.save_png(path); print("SHOT ",path," ",img.get_size())
 
 func run_screens_screenshot():
-	# screenshot aggiornati con illustrazioni favola piatta su tutte le superfici
+	# screenshot aggiornati con illustrazioni Redon su tutte le superfici
 	var root=ProjectSettings.globalize_path("res://")
 	show_main_menu(); await save_shot(root+"screenshot-menu.png")
 	show_terrain_choice(); await save_shot(root+"screenshot-scelta-terreno.png")
