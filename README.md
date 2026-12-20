@@ -90,3 +90,6 @@ Ogni carta ha modello 3D unico e faccia con illustrazione unica (48/48, generate
 
 ## Effetti sonori (niente glitch)
 17 SFX generati proceduralmente da `tools/generate_sfx.py` in `assets/sfx/` (sintesi morbida pentatonica, inviluppi dolci, fade, picco max 0.68, zero clipping, DC ~0, volumi bilanciati, pool di 10 player con pitch quasi identico): hover, click, pesca, trasformazione terreno, creatura, struttura, drag, copertura, attacco, impatto, danno, distruzione struttura, magia, trappola, cambio fase, vittoria, sconfitta. Nessun campione esterno, nessuna licenza da citare.
+
+## Lane uguali e leggibili
+Tutte le 6 lane hanno lo stesso perimetro favola (siepe bassa con fiori, pietre chiare, arbusti agli angoli), decorazioni e landmark contenuti dentro la lane, lane vuote a prato chiaro con confini evidenti. Camera centrata e simmetrica (FOV 50), così le tre colonne hanno larghezza apparente uguale.

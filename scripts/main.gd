@@ -359,6 +359,24 @@ func _ready():
 		print("SCREENSHOT_SAVED ", img.get_size())
 		get_tree().quit()
 
+func lane_boundary(center):
+	# Identical fairytale perimeter for every lane: low hedge balls, pale stepping
+	# stones and corner shrubs, all strictly inside the 10.7 x 8.6 lane.
+	for i in 15:
+		var x=-5.05+i*0.72
+		for z in [-4.08,4.08]:
+			sphere(self,center+Vector3(x,0.28,z),0.34,Color(0.3,0.58,0.32),Vector3(1.15,0.72,0.9))
+			if i%3==0: flower(self,center+Vector3(x,0.58,z),[Color(1,0.62,0.72),Color(1,0.88,0.4),Color(0.96,0.96,1)][(i/3)%3])
+	for i in 11:
+		var z=-3.6+i*0.72
+		for x in [-5.12,5.12]:
+			sphere(self,center+Vector3(x,0.28,z),0.34,Color(0.32,0.6,0.34),Vector3(0.9,0.72,1.15))
+			if i%3==1: disc(self,center+Vector3(x*0.94,0.2,z),0.2,0.07,Color(0.86,0.8,0.66))
+	for sx in [-1,1]:
+		for sz in [-1,1]:
+			sphere(self,center+Vector3(sx*5.05,0.42,sz*4.02),0.46,Color(0.26,0.52,0.3),Vector3(1.1,0.85,1.0))
+			flower(self,center+Vector3(sx*5.05,0.82,sz*4.02),Color(1,0.72,0.8))
+
 func build_world():
 	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-52,-32,0)
 	sun.light_color=Color(1,0.9,0.76); sun.light_energy=0.9; sun.shadow_enabled=true
@@ -376,7 +394,7 @@ func build_world():
 	e.fog_enabled=true; e.fog_light_color=Color(0.98,0.84,0.78); e.fog_density=0.0009; e.fog_sky_affect=0.0; e.fog_light_energy=0.4
 	e.glow_enabled=false; e.glow_intensity=0.28; e.glow_strength=0.72; e.glow_bloom=0.08
 	env.environment=e; add_child(env)
-	cam=Camera3D.new(); cam.position=Vector3(0,17.2,21.2); cam.fov=55; add_child(cam); cam.look_at(Vector3(0,0,-1.1))
+	cam=Camera3D.new(); cam.position=Vector3(0,19.5,23.5); cam.fov=50; add_child(cam); cam.look_at(Vector3(0,0,-0.7))
 	# broad sculpted ground with rounded rim
 	var ground=rbox(self,Vector3(0,-0.42,0),Vector3(43,0.65,24.5),Color.WHITE)
 	for ch in ground.get_children(): ch.material_override=pbr_mat("grass001",Color(0.55,0.72,0.5),16.0)
@@ -411,15 +429,16 @@ func build_world():
 			var z = 5.4 if side==0 else -5.4
 			var center=Vector3(-11.4+lane*11.4,0,z)
 			var lg=rbox(self,center+Vector3(0,-0.02,0),Vector3(10.7,0.34,8.6),Color.WHITE)
-			for ch in lg.get_children(): ch.material_override=pbr_mat("grass001",Color(0.62,0.8,0.55),5.0)
-			grass_patch(self,center+Vector3(0,0.16,0),Vector3(5.0,0,3.9),30,0.4)
+			for ch in lg.get_children(): ch.material_override=pbr_mat("grass001",Color(0.78,0.95,0.62),5.0)
+			lane_boundary(center)
+			grass_patch(self,center+Vector3(0,0.16,0),Vector3(4.4,0,3.3),30,0.4)
 			for i in 7:
-				flower(self,center+Vector3(rng.randf_range(-4.8,4.8),0.16,rng.randf_range(-3.7,3.7)),[Color(1,0.55,0.65),Color(1,0.86,0.35),Color(0.95,0.95,1)][i%3])
+				flower(self,center+Vector3(rng.randf_range(-4.2,4.2),0.16,rng.randf_range(-3.2,3.2)),[Color(1,0.55,0.65),Color(1,0.86,0.35),Color(0.95,0.95,1)][i%3])
 			butterfly(self,center+Vector3(rng.randf_range(-2.5,2.5),1.25,rng.randf_range(-2,2)),Color(0.95,0.62,0.85))
-			tree(self,center+Vector3(-4.7,0.15,-3.5),0.95)
-			tree(self,center+Vector3(4.8,0.15,3.6),0.8)
-			rock(self,center+Vector3(4.6,0.2,-3.4),0.42)
-			model(self,"plant_bushDetailed.glb",center+Vector3(-4.6,0.15,3.6),1.7,rng.randf()*6.28)
+			tree(self,center+Vector3(-4.15,0.15,-3.05),0.8)
+			tree(self,center+Vector3(4.2,0.15,3.05),0.68)
+			rock(self,center+Vector3(4.15,0.2,-3.0),0.36)
+			model(self,"plant_bushDetailed.glb",center+Vector3(-4.15,0.15,3.05),1.35,rng.randf()*6.28)
 			falling_particles(self,center+Vector3(0,3.4,0),Color(1,0.82,0.9,0.75),16,4.6,0.065)
 
 func build_deck():
@@ -476,9 +495,9 @@ func decorate_terrain(node, card):
 		for i in 6:
 			tree(node,Vector3(-3.0+i*1.18,0.18,-2.15+(i%2)*0.42),0.92+(i%3)*0.13,Color(0.23,0.54,0.29).lightened(0.04*(i%3)))
 		tree(node,Vector3(3.15,0.18,2.25),0.78,Color(0.3,0.62,0.32))
-		grass_patch(node,Vector3(0,0.2,0.7),Vector3(4.9,0,3.1),58,0.56)
+		grass_patch(node,Vector3(0,0.2,0.7),Vector3(4.3,0,2.9),58,0.56)
 		for i in 20:
-			flower(node,Vector3(rng.randf_range(-4.9,4.9),0.2,rng.randf_range(-3.6,3.6)),[Color(1,0.52,0.64),Color(1,0.86,0.32),Color(0.96,0.96,1),Color(0.72,0.58,0.98)][i%4])
+			flower(node,Vector3(rng.randf_range(-4.3,4.3),0.2,rng.randf_range(-3.2,3.2)),[Color(1,0.52,0.64),Color(1,0.86,0.32),Color(0.96,0.96,1),Color(0.72,0.58,0.98)][i%4])
 		for i in 3: cloud(node,Vector3(-2.4+i*2.4,4.7,-1.7),0.66)
 		for i in 3: butterfly(node,Vector3(-2.2+i*2.1,1.35,0.9-i*0.5),[Color(0.96,0.62,0.85),Color(0.55,0.78,1),Color(1,0.82,0.35)][i])
 		# little pond with reeds
@@ -728,7 +747,7 @@ func build_structure_node(card):
 
 # ---------- modelli unici per carta (nessuna coppia condivide modello) ----------
 func unique_landmark(node,card):
-	var n=Node3D.new(); n.position=Vector3(4.15,0.18,-3.15); node.add_child(n)
+	var n=Node3D.new(); n.position=Vector3(3.65,0.18,-2.75); n.scale=Vector3.ONE*0.85; node.add_child(n)
 	match card.name:
 		"Praterie":
 			disc(n,Vector3(0,0.1,0),0.85,0.12,Color(0.5,0.8,0.95))
