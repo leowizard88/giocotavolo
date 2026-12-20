@@ -18,7 +18,7 @@ try:
 except Exception as e:
     print("ottimizza non importato:", e)
 
-RNG = random.Random(20261223)  # semi freschi post-bilanciamento
+RNG = random.Random(202612211511)  # semi freschi post nerf Sangue + 18 carte 15:11
 OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "grafici-combinazioni")
 
 # Fiore di pietra e Aberrazione filiforme sono trasformazioni/token, non carte
@@ -106,7 +106,9 @@ def gen_random_deck(primary, splash, archetype):
                 w *= 2.5 if c in ("Sala studi", "Biblioliblioteca", "Bomba mentale",
                                   "Lillà oscuro", "Bonosmaitropekia", "Florastasia Papvonka",
                                   "Macchina per le macchine", "Congegno per malati",
-                                  "Falciatore per disabilitazioni", "Sede del seme") else 1.0
+                                  "Falciatore per disabilitazioni", "Sede del seme",
+                                  "Porta sul futuro", "Macinatore", "Banca della memoria",
+                                  "Piedistallo promateriale", "Accumulatore", "Cubo d'erba") else 1.0
             else:
                 w *= 1.6 if ctype(c) == "Creatura" else 1.0
             if primary in identity(c):
@@ -277,14 +279,14 @@ def main():
     seeds = list(decks.items())
 
     # campione stratificato casuale
-    primaries = ["Botanico", "Mente", "Meccanico", "Luce"]
+    primaries = ["Botanico", "Mente", "Meccanico", "Luce", "Sangue", "Generico"]
     splashes = [None, None, "Botanico", "Mente", "Meccanico", "Luce", "Sangue"]
     archetypes = ["aggro", "controllo", "combo", "midrange"]
     i = 0
-    while i < 170:
-        primary = primaries[i % 4]
+    while i < 192:
+        primary = primaries[i % 6]
         splash = RNG.choice([s for s in splashes if s != primary])
-        arch = archetypes[(i // 4) % 4]
+        arch = archetypes[(i // 6) % 4]
         got = gen_random_deck(primary, splash, arch)
         if got and add_deck(f"campione-{i:03d}-{primary.lower()}-{arch}",
                             got[0], got[1], got[2], f"stratificato {primary}+{splash} {arch}"):
@@ -338,7 +340,7 @@ def main():
                     pairings.append((a, partner, 40))
                     used.add(a); used.add(partner)
                     played_pairs.add(frozenset((a, partner)))
-            results = run_pairings(pairings, 71000000 + rnd * 1000000, pool)
+            results = run_pairings(pairings, 121000000 + rnd * 1000000, pool)
             stats.add(results)
             for r in results:
                 for d in (r["a"], r["b"]):
@@ -393,7 +395,7 @@ def main():
     evo_stats = Stats()
     with Pool(4, initializer=_init, initargs=(all_specs,)) as pool:
         pairings = [(child, opp, 24) for child in offspring for opp in panel if opp != child]
-        results = run_pairings(pairings, 81000000, pool)
+        results = run_pairings(pairings, 131000000, pool)
         evo_stats.add(results)
         stats.add(results)
         print(f"evoluzione: partite totali {stats.total}", flush=True)
@@ -410,10 +412,15 @@ def main():
         pairings = [(finalists[i], finalists[j], 80)
                     for i in range(len(finalists)) for j in range(i + 1, len(finalists))]
         fin_stats = Stats()
-        results = run_pairings(pairings, 91000000, pool)
+        results = run_pairings(pairings, 141000000, pool)
         fin_stats.add(results)
         stats.add(results)
         print(f"round-robin finale: partite totali {stats.total}", flush=True)
+        # Controllo sbilanciato: forte deve stravincere, altrimenti il
+        # simulatore pareggerebbe artificialmente.
+        ctrl = run_pairings([("controllo-forte", "controllo-debole", 400)], 151000000, pool)
+        ctrl_wins = ctrl[0]["wins"].get("controllo-forte", 0)
+        print(f"controllo forte/debole: {ctrl_wins} su 400", flush=True)
 
     fin_rank = sorted(finalists, key=lambda n: -(fin_stats.wins[n] / fin_stats.games[n]))
     space = legal_space_upper_bound()
@@ -444,10 +451,23 @@ def main():
                      for c in set(pres_top) | set(pres_bot)}
 
     card_played = {}
-    for c in set(stats.played_win) | set(stats.played_loss):
+    nuove = ["Lande di cemento", "Cittadella d'argento", "Frutteto del tutto",
+             "Piedistallo promateriale", "Accumulatore", "Banca della memoria",
+             "Gigante severo", "Macinatore", "Soldato di pietra", "Porta sul futuro",
+             "Ragno delle fogne", "Becchino Benson", "Cubo d'erba",
+             "Grande tundra piangente", "Mecenate erbivoro", "Malumaca",
+             "Fauno performativo", "Richiamo della natura"]
+    deck_presence = Counter()
+    for n in decks:
+        for c in set(decks[n]["cards"]):
+            deck_presence[c] += 1
+    for c in set(stats.played_win) | set(stats.played_loss) | set(nuove):
         w, l = stats.played_win[c], stats.played_loss[c]
-        if w + l >= 200:
-            card_played[c] = {"partite_giocata": w + l, "vittorie_quando_giocata_su_100": round(100 * w / (w + l))}
+        if w + l >= 100 or c in nuove:
+            card_played[c] = {"partite_giocata": w + l,
+                              "vittorie_quando_giocata_su_100": round(100 * w / (w + l)) if w + l else None,
+                              "mazzi_campione_con_carta": deck_presence.get(c, 0)}
+    mai_giocate = sorted([c for c in LEGAL if stats.played_win[c] + stats.played_loss[c] == 0])
 
     data = {
         "partite_totali": stats.total, "timeout": stats.timeouts,
@@ -475,6 +495,10 @@ def main():
         "matrice_archetipi": group_matrix("archetipo"),
         "presenza_carte_vincenti_vs_perdenti": card_presence,
         "carte_quando_giocate": card_played,
+        "carte_nuove_1511": {c: card_played.get(c) for c in nuove},
+        "mai_giocate": mai_giocate,
+        "controllo_forte_debole": {"vittorie_forte": ctrl_wins, "partite": 400,
+                                   "su_100": round(100 * ctrl_wins / 400)},
         "colpo_finale": stats.lethal.most_common(15),
         "liste_mazzi": {n: Counter(decks[n]["cards"]).most_common() for n in decks},
         "meta_mazzi": {n: {k: decks[n][k] for k in ("elemento", "start", "origine",
@@ -503,11 +527,11 @@ def make_graphs(data, ranking1, winrate, stats, decks, fin_rank, fin_stats):
     ax.set_xlabel("vittorie su 100 partite (Swiss, posti scambiati)")
     ax.set_ylabel("numero di mazzi")
     ax.set_title(f"Distribuzione forza di {len(ranking1)} mazzi campione")
-    ax.legend(); fig.tight_layout(); fig.savefig(f"{OUTDIR}/1-distribuzione-mazzi.png"); plt.close(fig)
+    ax.legend(); fig.tight_layout(); fig.savefig(f"{OUTDIR}/19-distribuzione-mazzi-1511.png"); plt.close(fig)
 
     # 2-3 heatmap
-    for key, fname, title in (("matrice_elementi", "2-heatmap-elementi.png", "Elemento contro elemento (vittorie su 100)"),
-                              ("matrice_archetipi", "3-heatmap-archetipi.png", "Archetipo contro archetipo (vittorie su 100)")):
+    for key, fname, title in (("matrice_elementi", "20-heatmap-elementi-1511.png", "Elemento contro elemento (vittorie su 100)"),
+                              ("matrice_archetipi", "21-heatmap-archetipi-1511.png", "Archetipo contro archetipo (vittorie su 100)")):
         labels = sorted({k.split("|")[0] for k in data[key]} | {k.split("|")[1] for k in data[key]})
         M = [[data[key].get(f"{a}|{b}", {}).get("su_100", float("nan")) for b in labels] for a in labels]
         fig, ax = plt.subplots(figsize=(1.1 * len(labels) + 3, 0.9 * len(labels) + 2.5))
@@ -531,7 +555,7 @@ def make_graphs(data, ranking1, winrate, stats, decks, fin_rank, fin_stats):
     ax.axvline(0, color="black", lw=0.8)
     ax.set_xlabel("differenza presenza: mazzi vincenti meno perdenti (su 100 mazzi)")
     ax.set_title("Carte dei mazzi vincenti (verde) e dei perdenti (rosso)")
-    fig.tight_layout(); fig.savefig(f"{OUTDIR}/4-carte-vincenti-perdenti.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(f"{OUTDIR}/22-carte-vincenti-perdenti-1511.png"); plt.close(fig)
 
     # 5 durata + primo
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
@@ -544,7 +568,7 @@ def make_graphs(data, ranking1, winrate, stats, decks, fin_rank, fin_stats):
                 color=["#33658a", "#999999"])
     axes[1].set_ylim(0, 100); axes[1].set_ylabel("vittorie su 100")
     axes[1].set_title(f"Vantaggio primo giocatore ({data['partite_totali']} partite)")
-    fig.tight_layout(); fig.savefig(f"{OUTDIR}/5-durata-e-primo.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(f"{OUTDIR}/23-durata-e-primo-1511.png"); plt.close(fig)
 
     # 6 carte quando giocate: più forti/deboli
     cp = sorted(data["carte_quando_giocate"].items(),
@@ -556,7 +580,7 @@ def make_graphs(data, ranking1, winrate, stats, decks, fin_rank, fin_stats):
     ax.axvline(50, color="black", ls="--", lw=0.8)
     ax.set_xlabel("vittorie su 100 quando la carta viene giocata (correlazione, non prova)")
     ax.set_title("Carte più forti e più deboli quando giocate")
-    fig.tight_layout(); fig.savefig(f"{OUTDIR}/6-carte-forti-deboli.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(f"{OUTDIR}/24-carte-forti-deboli-1511.png"); plt.close(fig)
 
     # 7 round-robin finale
     fig, ax = plt.subplots(figsize=(10, 6.5))
@@ -565,7 +589,25 @@ def make_graphs(data, ranking1, winrate, stats, decks, fin_rank, fin_stats):
     ax.axvline(50, color="crimson", ls="--")
     ax.set_xlabel("vittorie su 100 nel round-robin finale (semi freschi)")
     ax.set_title("I 32 mazzi finalisti, tutti contro tutti")
-    fig.tight_layout(); fig.savefig(f"{OUTDIR}/7-round-robin-finale.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(f"{OUTDIR}/25-round-robin-finale-1511.png"); plt.close(fig)
+
+    # 26 carte nuove 15:11 quando giocate
+    items = [(c, v) for c, v in data["carte_nuove_1511"].items() if v and v["vittorie_quando_giocata_su_100"] is not None]
+    items.sort(key=lambda kv: kv[1]["vittorie_quando_giocata_su_100"])
+    fig, ax = plt.subplots(figsize=(10, 7))
+    ax.barh([f"{c} ({v['partite_giocata']} partite)" for c, v in items],
+            [v["vittorie_quando_giocata_su_100"] for _, v in items], color="#33658a")
+    ax.axvline(50, color="crimson", ls="--")
+    ax.set_xlabel("vittorie su 100 quando giocata (correlazione con selezione, non prova)")
+    ax.set_title("Le 18 carte nuove 15:11 quando giocate")
+    fig.tight_layout(); fig.savefig(f"{OUTDIR}/26-carte-nuove-1511-giocate.png"); plt.close(fig)
+    # 27 controllo forte/debole
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    cf = data["controllo_forte_debole"]["su_100"]
+    ax.bar(["controllo-forte", "controllo-debole"], [cf, 100 - cf], color=["#4a7c59", "#b03a2e"])
+    ax.set_ylim(0, 100); ax.set_ylabel("vittorie su 100 (400 partite, posti scambiati)")
+    ax.set_title("Controllo sbilanciato: il simulatore non pareggia artificialmente")
+    fig.tight_layout(); fig.savefig(f"{OUTDIR}/27-controllo-forte-debole-1511.png"); plt.close(fig)
 
 # Numeri PRIMA del bilanciamento approvato (analisi 140240 partite,
 # semi vecchi): confronto prima/dopo nel report. Non ricalcolati qui.
@@ -588,7 +630,7 @@ def make_report(data):
         return v["su_100"] if v else None
     lines = []
     lines.append("# Analisi combinazioni mazzi — statistiche e problemi\n")
-    lines.append("## Dopo il bilanciamento approvato (semi freschi)\n")
+    lines.append("## Dopo nerf Sangue e 18 carte nuove 15:11 (pool 181 + 2 token, semi freschi)\n")
     lines.append(f"Partite giocate: **{data['partite_totali']}**, timeout {data['timeout']}, "
                  f"crash simulatore **{data.get('crash_simulatore', 0)}**, "
                  f"primo vince {data['primo_vince_su_100']} su 100, durata mediana "
@@ -610,6 +652,14 @@ def make_report(data):
             "vittorie_quando_giocata_su_100", "non giocata abbastanza")
         lines.append(f"| {carta} quando giocata (su 100) | {prima} | {dopo} |")
     lines.append("")
+    cf = data["controllo_forte_debole"]
+    lines.append(f"Controllo sbilanciato forte contro debole: **{cf['vittorie_forte']} vittorie su {cf['partite']}** "
+                 f"({cf['su_100']} su 100, posti scambiati): il simulatore non pareggia artificialmente.\n")
+    lines.append("Carte nuove 15:11 quando giocate (partite, vittorie su 100, mazzi campione con la carta): " +
+                 ", ".join(f"{c} {v['partite_giocata']}/{v['vittorie_quando_giocata_su_100']}/{v['mazzi_campione_con_carta']}"
+                           for c, v in data["carte_nuove_1511"].items() if v) + ".\n")
+    lines.append("Mai giocate in tutto il campione: " +
+                 (", ".join(data["mai_giocate"]) if data["mai_giocate"] else "nessuna") + ".\n")
     lines.append("Regola Marino applicata (fix crash): un non-Marino non puo' restare su "
                  "Lago/Fossa; token/clone non vengono creati li', le trasformazioni in "
                  "forma non-Marino (Poltiglia, Fiore, Aberrazione, upgrade) muoiono.\n")
@@ -664,16 +714,17 @@ def make_report(data):
     lines.append(f"- **Primo giocatore**: vince {data['primo_vince_su_100']} su 100 su tutto il campione.")
     lines.append(f"- **Durata**: mediana {data['turni_mediana']} turni (prima {PRIMA['mediana']}).")
     lines.append("\n## Problemi e limiti\n")
-    lines.append("- Luce non ha creature/strutture/magie proprie e Meccanico ha pochi terreni/creature: "
+    lines.append("- Luce e Meccanico restano pool incompleti/proxy dichiarati (le generiche nuove aiutano ma non sono carte Luce/Meccanico proprie): "
                  "i loro mazzi sono proxy con splash, i numeri Luce/Meccanico non misurano mazzi puri.")
-    lines.append("- IA euristica identica ai due lati, niente bluff: misura il deckbuilding contro "
-                 "quell'IA, non il gioco umano ottimale.")
+    lines.append("- IA euristica identica ai due lati con lookahead di 1 turno sul contrattacco, "
+                 "niente bluff: misura il deckbuilding contro quell'IA, non il gioco umano ottimale. "
+                 "Le rapide non sono simulate come risposta completa nel turno avversario.")
     lines.append("- Campione stratificato ma non esaustivo: combinazioni mai generate possono esistere "
                  "e battere i finalisti; l'evoluzione esplora solo intorno ai migliori trovati.")
     lines.append("- Le percentuali dei singoli pairing finali hanno margine di errore: 80 partite "
                  "per coppia, circa più o meno 11 su 100 al 95%. Le medie su tutto il round-robin "
-                 "(2480 partite a mazzo) sono molto più strette, circa più o meno 2.")
-    lines.append("- Grafici in `grafici-combinazioni/`, dati grezzi in `combinazioni-dati.json`, "
+                 "(2480 partite a mazzo) sono molto più strette, circa più o meno 2. Semi freschi 121-151 milioni, posti scambiati a metà di ogni pairing.")
+    lines.append("- Grafici nuovi numerati 19-27 in `grafici-combinazioni/` (1-18 storici), dati grezzi in `combinazioni-dati.json`, "
                  "codice in `combinazioni.py`.\n")
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ANALISI-COMBINAZIONI.md")
     open(path, "w").write("\n".join(lines) + "\n")

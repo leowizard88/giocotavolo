@@ -6,7 +6,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 - **Luce**: POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) e, tra le altre carte, Angelus Novus, Rosario, Ripristino creature, Architettare, Serenità e Confinamento; mancano creature e Strutture Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.
 - **Meccanico**: POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 1 Magia; un mazzo puro da 30 è impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata.
-- **Sangue**: POOL PARZIALE: Sangue ha 7 Terreni propri (con Purghe di Porcupine e Necrosi già nel pool), ma solo 2 tipi di creatura Sangue (Zombo, Muro di carne) e nessuna Magia reliquia con Sangue nel costo: Contratto vampirico non ha bersagli nel pool attuale e Psicoemorragia richiede mana Mente che i Terreni Sangue non producono. Il mazzo Sangue del simulatore è Sangue + generiche dichiarate; nessuna carta Sangue è stata inventata.
+- **Sangue**: POOL PARZIALE: Sangue ha 7 Terreni propri (con Purghe di Porcupine e Necrosi già nel pool) e 4 tipi di creatura Sangue (Zombo, Muro di carne, Ragno delle fogne, Becchino Benson), ma nessuna Magia reliquia con Sangue nel costo: Contratto vampirico non ha bersagli nel pool attuale e Psicoemorragia richiede mana Mente che i Terreni Sangue non producono. Il mazzo Sangue del simulatore è Sangue + generiche dichiarate; nessuna carta Sangue è stata inventata.
 
 ## Glossario (parole chiave definite una volta)
 
@@ -53,7 +53,10 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Macina X** — Metti le prime X carte del mazzo di quel giocatore nel suo cimitero. Se il mazzo ha meno di X carte, Macina quelle che restano: Macinare non fa perdere vita per mazzo finito.
 - **Imprigionata** — Una creatura Imprigionata resta in campo nella lane in cui è imprigionata, ma non può attaccare, difendere, spostarsi né entrare o uscire da una Struttura, e le sue abilità attivate non possono essere usate. Può essere bersaglio di Magie e subire danni ed effetti.
 - **Contatore Sangue** — Contatore che si accumula su Caveau sinistro: 1 per ogni creatura che va al cimitero in quella lane. Rimuovendone 1, infliggi 1 danno a una creatura bersaglio. Se il Terreno lascia il campo, i Contatori Sangue su di esso vanno persi.
-- **Cristallo di mana** — Token oggetto creato da Blob di liane e Fantasma silvestre. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
+- **Cristallo di mana** — Token oggetto creato da effetti che creano un token Cristallo di mana. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
+- **Aperta** — Un Terreno Aperto non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.
+- **Letale** — Una creatura con Letale uccide ogni creatura a cui infligge danno, indipendentemente dalla vita che le resterebbe. Se tutto il danno viene prevenuto, Letale non uccide.
+- **Ciclo 1** — Invece di giocare questa carta, in fase principale o secondaria puoi scartarla dalla mano: crea 1 token Cristallo di mana. La carta scartata va al cimitero.
 
 ## Carte
 
@@ -871,6 +874,96 @@ Innesco — Quando questa creatura va al cimitero, crea un token Cristallo di ma
 Creatura · Fantasma · 1 Botanico, 2 Generico 2/1 · stato: definitiva
 
 Furtivo. Innesco — Quando questa creatura va al cimitero, puoi pagare 2 vegetali. Se lo fai, crea un token Cristallo di mana.
+
+### Lande di cemento
+Terreno · produce 4 Generico, 3 slot Struttura · stato: definitiva
+
+Aperta — Non può avere una carta Magia trappola.
+
+### Cittadella d'argento
+Terreno · produce 5 Generico, 1 slot Struttura · stato: definitiva
+
+Aperta — Non può avere una carta Magia trappola. Continuo — Le creature generiche in questa lane sono Incorruttibili.
+
+### Frutteto del tutto
+Terreno · produce 1 Generico, 1 slot Struttura · stato: definitiva
+
+In fase Produzioni, produce 1 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
+
+### Piedistallo promateriale
+Magia reliquia · 5 Generico · stato: definitiva
+
+Reliquia. Quando entra in campo, scegli un Terreno bersaglio e un tipo di mana che quel Terreno potrebbe produrre. Continuo — Finché questa reliquia è in campo, quel Terreno produce 2 mana aggiuntivi del tipo scelto.
+
+### Accumulatore
+Magia reliquia · 3 Generico · stato: definitiva
+
+Reliquia. Innesco — All'inizio del tuo turno, metti un counter Accumulo su questa reliquia. Attivata — Rimuovi 3 counter Accumulo da questa reliquia: crea un token Cristallo di mana e perdi 1 vita.
+
+### Banca della memoria
+Magia reliquia · 4 Generico · stato: definitiva
+
+Reliquia. Innesco — Quando una creatura generica che controlli muore, metti un counter Memoria su questa reliquia. Continuo — Alla fine del tuo turno, conserva in questa reliquia mana generico non speso fino a un massimo pari ai counter Memoria su di essa, invece di farlo bruciare; il mana conservato si aggiunge alla tua riserva nella tua fase Produzioni. Attivata — Rimuovi un counter Memoria da questa reliquia: previeni 1 danno a una creatura bersaglio.
+
+### Gigante severo
+Creatura · Gigante · 10 Generico 10/10 · stato: definitiva
+
+Nessuna abilità.
+
+### Macinatore
+Magia reliquia · 4 Generico · stato: definitiva
+
+Reliquia. Attivata — Paga 1 mana generico: l'avversario macina 1 carta.
+
+### Soldato di pietra
+Creatura · Soldato · 3 Generico 2/2 · stato: definitiva
+
+Incorruttibile. Innesco — Quando questa creatura muore, crea un token Cristallo di mana.
+
+### Porta sul futuro
+Magia reliquia · 3 Mente, 4 Generico · stato: definitiva
+
+Reliquia. Continuo — Se il tuo mazzo è finito, vinci la partita.
+
+### Ragno delle fogne
+Creatura · Bestia · 1 Sangue 1/1 · stato: definitiva
+
+Letale.
+
+### Becchino Benson
+Creatura · Non-morto · 2 Sangue, 1 Generico 2/3 · stato: definitiva
+
+Innesco — Quando questa creatura muore, puoi pagare 2 vita. Se lo fai, rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura.
+
+### Cubo d'erba
+Magia reliquia · 2 Botanico · stato: definitiva
+
+Reliquia. Continuo — Puoi contenere 4 vegetali in più.
+
+### Grande tundra piangente
+Terreno · produce 4 Botanico, 1 slot Struttura · stato: definitiva
+
+Aperta — Non può avere una carta Magia trappola.
+
+### Mecenate erbivoro
+Creatura · Umano · 3 Botanico 3/3 · stato: definitiva
+
+Continuo — Le altre creature botaniche in questa lane hanno +1/+1.
+
+### Malumaca
+Creatura · Bestia · 1 Botanico 1/1 · stato: definitiva
+
+Innesco — Quando questa creatura muore, crea un token Cristallo di mana oppure ottieni 1 vegetale.
+
+### Fauno performativo
+Creatura · Bestia · 2 Botanico, 1 Generico 3/2 · stato: definitiva
+
+Ciclo 1. Innesco — Quando questa creatura entra in campo, distruggi una carta Magia trappola bersaglio.
+
+### Richiamo della natura
+Magia rapida · 4 Botanico · stato: definitiva
+
+Rapida — Puoi pagare 4 vegetali invece del costo di mana di questa carta. Le creature che controlli hanno +3 vita massima fino alla fine del turno.
 
 ### Zombie
 Creatura · Token Zombie · — 1/1 · stato: token/forma

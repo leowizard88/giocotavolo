@@ -472,3 +472,36 @@ Nerf Sangue 2026-12-20 (Leonardo): Zombo 2 Sangue, Sacrificio del sangue
 +2 mana, Emorragia 1 Sangue + 1 Generico, Pianura lancinante produce 3.
 Allineati Godot, simulatore, fonte testi, facce e PDF. Playable e test
 Sangue PASS (Godot 4.3 headless/Xvfb qui).
+
+## Carte 15:11 2026-12-20 (18 carte, pool 181 + 2 token)
+
+Aggiunte ovunque (pool, facce uniche 183 con token, modelli/decorazioni unici,
+mazzi predefiniti legali 30, IA, PDF): Lande di cemento (produce 4 Generico,
+3 slot, Aperta), Cittadella d'argento (5 Generico, 1 slot, Aperta, creature
+generiche Incorruttibili), Frutteto del tutto (1 mana elemento a scelta in
+Produzioni, ospita qualsiasi identità), Piedistallo promateriale, Accumulatore,
+Banca della memoria, Gigante severo 10/10, Macinatore, Soldato di pietra,
+Porta sul futuro, Ragno delle fogne Letale, Becchino Benson, Cubo d'erba,
+Grande tundra piangente (4 Botanico, Aperta), Mecenate erbivoro, Malumaca,
+Fauno performativo Ciclo 1, Richiamo della natura (4 vegetali invece del mana).
+Glossario Aperta/Letale/Ciclo 1 nella fonte unica e nel PDF.
+Interpretazioni dichiarate: creatura generica = nessuna identità elementale
+nel costo; Banca capacità = counter Memoria, deposito fine turno, rientro
+Produzioni, prevenzione come scudo scelto dal menu reliquia a destra (prevenzione
+totale blocca Letale); Porta vittoria immediata a mazzo vuoto anche pescando
+l'ultima carta; Becchino può rianimare se stesso; Richiamo +3 vita massima.
+Test: `--test-carte-1511` 82 assert PASS, playable/sangue/carte-nuove/mente/
+defender/ai-turn PASS (Godot 4.3 headless), screenshot
+`screenshot-carte-1511.png` 1920x1080 Xvfb verificato a vista. Non verificati:
+Godot 4.7/GPU/audio/partita manuale di Leonardo.
+
+## Illustrazioni favola piatta (183)
+Ogni carta del pool finale (181 + 2 token) ha un'illustrazione vera in stile
+favola piatta e pulita approvata da Leonardo, generata a fogli 3x3 ritagliati
+(+1 singola Clessidra vegetale), in `assets/illustrazioni/<slug>.webp` con
+`manifest.json`; `tools/generate_cards.py` la integra nella faccia sostituendo
+la grafica procedurale (fallback motivo se manca). Audit: 183 facce e 183
+illustrazioni uniche. Screenshot ventaglio/carta grande verificato a vista:
+`screenshot-carte-1511.png`. Limite onesto: controllo visivo completo cella per
+cella non fatto su tutte le 183; verificati foglio campione, ventaglio e carta
+grande, audit unicità automatico.

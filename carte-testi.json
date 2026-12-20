@@ -1,10 +1,10 @@
 {
- "versione": "2026-12-20 carte Sangue/Botanico di Leonardo (28 carte + 2 token: Zombie, Cristallo di mana) — pool 165 voci, fonte unica; Godot da allineare (Parte B)",
+ "versione": "2026-12-20 carte di Leonardo 15:11 (18 carte: generiche, Mente, Sangue, Botanico) — pool 181 carte + 2 token (Zombie, Cristallo di mana), fonte unica",
  "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi.",
  "proxy_pool": {
   "Luce": "POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) e, tra le altre carte, Angelus Novus, Rosario, Ripristino creature, Architettare, Serenità e Confinamento; mancano creature e Strutture Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.",
   "Meccanico": "POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 1 Magia; un mazzo puro da 30 è impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata.",
-  "Sangue": "POOL PARZIALE: Sangue ha 7 Terreni propri (con Purghe di Porcupine e Necrosi già nel pool), ma solo 2 tipi di creatura Sangue (Zombo, Muro di carne) e nessuna Magia reliquia con Sangue nel costo: Contratto vampirico non ha bersagli nel pool attuale e Psicoemorragia richiede mana Mente che i Terreni Sangue non producono. Il mazzo Sangue del simulatore è Sangue + generiche dichiarate; nessuna carta Sangue è stata inventata."
+  "Sangue": "POOL PARZIALE: Sangue ha 7 Terreni propri (con Purghe di Porcupine e Necrosi già nel pool) e 4 tipi di creatura Sangue (Zombo, Muro di carne, Ragno delle fogne, Becchino Benson), ma nessuna Magia reliquia con Sangue nel costo: Contratto vampirico non ha bersagli nel pool attuale e Psicoemorragia richiede mana Mente che i Terreni Sangue non producono. Il mazzo Sangue del simulatore è Sangue + generiche dichiarate; nessuna carta Sangue è stata inventata."
  },
  "glossario": {
   "Identità di mana": "Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.",
@@ -50,7 +50,10 @@
   "Macina X": "Metti le prime X carte del mazzo di quel giocatore nel suo cimitero. Se il mazzo ha meno di X carte, Macina quelle che restano: Macinare non fa perdere vita per mazzo finito.",
   "Imprigionata": "Una creatura Imprigionata resta in campo nella lane in cui è imprigionata, ma non può attaccare, difendere, spostarsi né entrare o uscire da una Struttura, e le sue abilità attivate non possono essere usate. Può essere bersaglio di Magie e subire danni ed effetti.",
   "Contatore Sangue": "Contatore che si accumula su Caveau sinistro: 1 per ogni creatura che va al cimitero in quella lane. Rimuovendone 1, infliggi 1 danno a una creatura bersaglio. Se il Terreno lascia il campo, i Contatori Sangue su di esso vanno persi.",
-  "Cristallo di mana": "Token oggetto creato da Blob di liane e Fantasma silvestre. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato."
+  "Cristallo di mana": "Token oggetto creato da effetti che creano un token Cristallo di mana. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.",
+  "Aperta": "Un Terreno Aperto non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.",
+  "Letale": "Una creatura con Letale uccide ogni creatura a cui infligge danno, indipendentemente dalla vita che le resterebbe. Se tutto il danno viene prevenuto, Letale non uccide.",
+  "Ciclo 1": "Invece di giocare questa carta, in fase principale o secondaria puoi scartarla dalla mano: crea 1 token Cristallo di mana. La carta scartata va al cimitero."
  },
  "carte": [
   {
@@ -2710,6 +2713,297 @@
    "sottotipo": "Fantasma",
    "difensiva": false,
    "testo": "Furtivo. Innesco — Quando questa creatura va al cimitero, puoi pagare 2 vegetali. Se lo fai, crea un token Cristallo di mana.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Lande di cemento",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Generico": 4
+   },
+   "slot_struttura": 3,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Aperta — Non può avere una carta Magia trappola.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Cittadella d'argento",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Generico": 5
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Aperta — Non può avere una carta Magia trappola. Continuo — Le creature generiche in questa lane sono Incorruttibili.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Frutteto del tutto",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Generico": 1
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "In fase Produzioni, produce 1 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Piedistallo promateriale",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Generico": 5
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Quando entra in campo, scegli un Terreno bersaglio e un tipo di mana che quel Terreno potrebbe produrre. Continuo — Finché questa reliquia è in campo, quel Terreno produce 2 mana aggiuntivi del tipo scelto.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Accumulatore",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Generico": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Innesco — All'inizio del tuo turno, metti un counter Accumulo su questa reliquia. Attivata — Rimuovi 3 counter Accumulo da questa reliquia: crea un token Cristallo di mana e perdi 1 vita.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Banca della memoria",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Generico": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Innesco — Quando una creatura generica che controlli muore, metti un counter Memoria su questa reliquia. Continuo — Alla fine del tuo turno, conserva in questa reliquia mana generico non speso fino a un massimo pari ai counter Memoria su di essa, invece di farlo bruciare; il mana conservato si aggiunge alla tua riserva nella tua fase Produzioni. Attivata — Rimuovi un counter Memoria da questa reliquia: previeni 1 danno a una creatura bersaglio.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Gigante severo",
+   "kind": "Creatura",
+   "cost": {
+    "Generico": 10
+   },
+   "atk": 10,
+   "hp": 10,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Gigante",
+   "difensiva": false,
+   "testo": "Nessuna abilità.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Macinatore",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Generico": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Attivata — Paga 1 mana generico: l'avversario macina 1 carta.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Soldato di pietra",
+   "kind": "Creatura",
+   "cost": {
+    "Generico": 3
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Soldato",
+   "difensiva": false,
+   "testo": "Incorruttibile. Innesco — Quando questa creatura muore, crea un token Cristallo di mana.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Porta sul futuro",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Mente": 3,
+    "Generico": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Continuo — Se il tuo mazzo è finito, vinci la partita.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Ragno delle fogne",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 1
+   },
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bestia",
+   "difensiva": false,
+   "testo": "Letale.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Becchino Benson",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 2,
+    "Generico": 1
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Non-morto",
+   "difensiva": false,
+   "testo": "Innesco — Quando questa creatura muore, puoi pagare 2 vita. Se lo fai, rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Cubo d'erba",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Botanico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Continuo — Puoi contenere 4 vegetali in più.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Grande tundra piangente",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 4
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Aperta — Non può avere una carta Magia trappola.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Mecenate erbivoro",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 3
+   },
+   "atk": 3,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Continuo — Le altre creature botaniche in questa lane hanno +1/+1.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Malumaca",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 1
+   },
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bestia",
+   "difensiva": false,
+   "testo": "Innesco — Quando questa creatura muore, crea un token Cristallo di mana oppure ottieni 1 vegetale.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Fauno performativo",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 2,
+    "Generico": 1
+   },
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bestia",
+   "difensiva": false,
+   "testo": "Ciclo 1. Innesco — Quando questa creatura entra in campo, distruggi una carta Magia trappola bersaglio.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Richiamo della natura",
+   "kind": "Magia rapida",
+   "cost": {
+    "Botanico": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rapida — Puoi pagare 4 vegetali invece del costo di mana di questa carta. Le creature che controlli hanno +3 vita massima fino alla fine del turno.",
    "alias": [],
    "stato": "definitiva"
   },

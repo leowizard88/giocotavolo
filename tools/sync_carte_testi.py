@@ -58,7 +58,7 @@ def sync_main_gd(data):
     sottotipo/difensiva gia' in main.gd."""
     path = os.path.join(ROOT, "scripts", "main.gd")
     src = open(path).read()
-    by = {c["name"]: c for c in data["carte"]}
+    by = {c["name"]: c for c in data["carte"] if not str(c.get("stato","")).startswith("token")}  # i 2 token non sono nel pool mazzo
     seen = set()
     pat = re.compile(
         r'\tC\("(?P<name>[^"]+)","[^"]+",\{[^}]*\},"[^"]*"'

@@ -665,3 +665,20 @@ Nerf Sangue 2026-12-20 (Leonardo): Zombo 2 Sangue, Sacrificio +2 mana,
 Emorragia 1 Sangue + 1 Generico, Pianura produce 3. Validazione
 `nerf_sangue.py`: Botanico 89, Mente 78, Luce proxy 90, Meccanico proxy 93
 su 100 (2000 ciascuno, semi freschi). Sangue resta fuori scala.
+
+## Carte 15:11 2026-12-20 (18 carte, pool 181 + 2 token)
+
+Implementate nel simulatore con stato reliquie per copia (Piedistallo bersaglio/
+tipo, Accumulatore counter, Banca counter+mana conservato), Aperta blocca
+trappole, Cittadella Incorruttibile generiche, Frutteto produzione Qualunque,
+Letale con prevenzione Banca, Ciclo Fauno, Richiamo pagato in vegetali,
+Porta vittoria a mazzo finito, Macinatore/Accumulatore/Banca attivazioni IA
+euristiche dichiarate (Accumulatore solo vita >4, Banca previene danno letale
+su creatura di valore, Macinatore surplus/mazzo avversario corto). Mazzi
+aggiornati legali 30 con le nuove carte dove sensato; Luce/Meccanico restano
+proxy dichiarati. Test: 113 unittest OK inclusa classe TestCarte1511.
+Analisi ampia aggiornata: vedi ANALISI-COMBINAZIONI.md e grafici 19-27
+(campione stratificato con Sangue/Generico, evoluzione, round-robin finalisti,
+semi freschi, posti scambiati, controllo forte/debole). IA euristica con
+lookahead 1 turno, niente bluff; rapide non simulate come risposta completa
+nel turno avversario.

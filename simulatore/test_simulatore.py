@@ -318,7 +318,7 @@ class TestMente(unittest.TestCase):
          "Simulatore di finzioni","Inciampare"]
         for c in attese: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
-        self.assertIn("Pioggia",DECKS["mente"]["carte"])  # Inciampare fuori dal mazzo 2026-12-20 (16 carte nuove)
+        self.assertIn("Porta sul futuro",DECKS["mente"]["carte"])  # 15:11: Pioggia fuori, Porta dentro
         self.assertTrue(validate_deck(["Fossa Aberrante"]+["Maiale"]*29))
         for a,b in [("mente","botanico"),("mente","luce"),("mente","meccanico")]:
             g=play_game(11,deck_a=a,deck_b=b); g.check()
@@ -717,7 +717,7 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),165)  # 135 + 28 Sangue/Botanico + 2 token
+        self.assertEqual(len(CARDS),183)  # 181 pool + 2 token (18 carte 15:11)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
@@ -903,7 +903,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
      "Testuggine temporale","Anziano","Architettare",
      "Stregone della solitudine","Endocanalizzatore"]
     def test_pool_tipi_costi_mazzi(self):
-        self.assertEqual(len(CARDS),165)
+        self.assertEqual(len(CARDS),183)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         from simulatore import ccost
         self.assertEqual(ctype("Pioggia"),"Incantesimo")
@@ -912,10 +912,10 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         self.assertEqual(ccost("Testuggine temporale"),{"Mente":4})
         self.assertEqual(ccost("Endocanalizzatore"),{"Mente":2,"Generico":1})
         for c in ("Anziano","Stregone della solitudine","Endocanalizzatore",
-                  "Igiene mentale","Ansiolitico d'emergenza","Pioggia"):
+                  "Igiene mentale","Porta sul futuro","Banca della memoria"):
             self.assertIn(c,DECKS["mente"]["carte"],c)
         for c in ("Ripristino creature","Serenità",
-                  "Naturalizzare","Architettare","Cannibale di pietra"):
+                  "Piedistallo promateriale","Architettare","Soldato di pietra"):
             self.assertIn(c,DECKS["luce"]["carte"],c)
         self.assertIn("Ripristino strutture",DECKS["luce-controllo"]["carte"])
         for name in ("mente","mente-aggro","mente-controllo","luce",
@@ -1180,7 +1180,7 @@ class TestAuditControlli(unittest.TestCase):
 
 
 class TestSangueBotanico28(unittest.TestCase):
-    """28 carte Sangue/Botanico Leonardo 2026-12-20 + 2 token, pool 165."""
+    """28 carte Sangue/Botanico Leonardo 2026-12-20 + 2 token, pool poi 181+2."""
     NUOVE=["Fiume di sangue","Caveau sinistro","Pianura lancinante",
      "Festa delle baccanti","Landa Laida","Sacrificio del sangue",
      "Muro di carne","Vortice del terrore","Rianimare","Zombo","Emomagia",
@@ -1191,7 +1191,7 @@ class TestSangueBotanico28(unittest.TestCase):
      "Taglio viperico","Deformazione innaturale","Blob di liane",
      "Fantasma silvestre"]
     def test_pool_mazzi_costi(self):
-        self.assertEqual(len(CARDS),165)
+        self.assertEqual(len(CARDS),183)
         for c in self.NUOVE+["Zombie","Cristallo di mana"]:
             self.assertIn(c,CARDS,c)
         from simulatore import ccost
@@ -1255,7 +1255,7 @@ class TestSangueBotanico28(unittest.TestCase):
         p.grave.append("Zombo"); fix(g)
         p.hand=["Rianimare"]; p.mana=Counter({"Sangue":2,"Generico":1}); fix(g)
         g.play_spells(p,opp)
-        self.assertTrue(any(c.name=="Zombo" for c in p.lanes[1].creatures))
+        self.assertTrue(any(c.name in ("Zombo","Soldato di pietra") for c in p.lanes[1].creatures))  # IA sceglie la migliore costo<=3
         # Emomagia: sacrifica Muro 0/4, +4 vita (e +2 alla morte del Muro)
         muro=add(g,p,"Muro di carne",1); p.life=10
         p.hand=["Emomagia"]; p.mana=Counter({"Sangue":3}); fix(g)
@@ -1382,4 +1382,136 @@ class TestSangueBotanico28(unittest.TestCase):
                     ("sangue","meccanico"),("botanico","mente"),
                     ("botanico","luce"),("botanico","meccanico")]:
             g=play_game(31,deck_a=a,deck_b=b); g.check()
+            self.assertEqual(sum(p.card_count() for p in g.players),60,(a,b))
+
+
+class TestCarte1511(unittest.TestCase):
+    """18 carte Leonardo 2026-12-20 15:11, pool 181 + 2 token."""
+    NUOVE=["Lande di cemento","Cittadella d'argento","Frutteto del tutto",
+     "Piedistallo promateriale","Accumulatore","Banca della memoria",
+     "Gigante severo","Macinatore","Soldato di pietra","Porta sul futuro",
+     "Ragno delle fogne","Becchino Benson","Cubo d'erba",
+     "Grande tundra piangente","Mecenate erbivoro","Malumaca",
+     "Fauno performativo","Richiamo della natura"]
+    def test_pool_costi_mazzi(self):
+        self.assertEqual(len(CARDS),183)
+        for c in self.NUOVE: self.assertIn(c,CARDS,c)
+        from simulatore import ccost, CARDS as C2
+        self.assertEqual(C2["Lande di cemento"][4],{"Generico":4})
+        self.assertEqual(C2["Cittadella d'argento"][4],{"Generico":5})
+        self.assertEqual(C2["Grande tundra piangente"][4],{"Botanico":4})
+        self.assertEqual(ccost("Gigante severo"),{"Generico":10})
+        self.assertEqual(ccost("Porta sul futuro"),{"Mente":3,"Generico":4})
+        self.assertEqual(ccost("Ragno delle fogne"),{"Sangue":1})
+        for name,d in DECKS.items():
+            self.assertEqual(validate_deck(d["carte"]),[],name)
+        # ogni carta nuova in almeno un mazzo sensato
+        in_decks=set()
+        for d in DECKS.values(): in_decks.update(d["carte"])
+        for c in self.NUOVE: self.assertIn(c,in_decks,c)
+    def test_aperta_e_cittadella(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        set_terrain(g,p,"Lande di cemento",0)
+        set_terrain(g,p,"Cittadella d'argento",1)
+        soldato=add(g,p,"Soldato di pietra",1)
+        maiale=add(g,p,"Maiale",1)
+        self.assertTrue(soldato.incorruttibile)  # generica su Cittadella + base
+        self.assertFalse(maiale.incorruttibile)  # Botanico: non generica
+        p.hand=["Vortice del terrore"]; p.mana=Counter({"Sangue":2}); fix(g)
+        g.play_spells(p,opp)  # lane 1 iniziale Fiume: trappola li', non su Aperte
+        self.assertIsNone(p.lanes[0].trap); self.assertIsNone(p.lanes[1].trap)
+        g.check()
+    def test_piedistallo_accumulatore_macinatore(self):
+        g=fresh("luce","botanico"); p,opp=g.players
+        p.hand=["Piedistallo promateriale"]; p.mana=Counter({"Generico":5}); fix(g)
+        g.play_spells(p,opp)
+        self.assertIn("Piedistallo promateriale",p.reliquie)
+        prod=g.lane_production(p.lanes[1])
+        self.assertEqual(sum(prod.values()),
+                         sum(__import__("simulatore").CARDS[p.lanes[1].terrain][4].values())+2)
+        # Accumulatore: 3 counter -> Cristallo, -1 vita
+        p.reliquie.append("Accumulatore"); fix(g); g.sync_relic_state(p)
+        p.accumulo[0]=3; life=p.life
+        g.activations(p,opp)
+        self.assertEqual(p.accumulo[0],0); self.assertEqual(p.life,life-1)
+        self.assertGreaterEqual(p.cristalli+p.effects["cristallo_mana"],1)
+        # Macinatore: surplus secondaria, avversario macina
+        p.reliquie.append("Macinatore"); fix(g)
+        p.mana=Counter({"Generico":3}); deck0=len(opp.deck)
+        g.activations(p,opp,secondary=True)
+        self.assertLess(len(opp.deck),deck0); g.check()
+    def test_banca_memoria_e_porta(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.reliquie.append("Banca della memoria"); fix(g); g.sync_relic_state(p)
+        soldato=add(g,p,"Soldato di pietra",1)
+        g.kill_creature(p,soldato,"test")  # generica muore: +1 counter, +Cristallo
+        self.assertEqual(p.memoria[0]["counters"],1)
+        self.assertEqual(p.cristalli,1)
+        # prevenzione: danno letale a creatura di valore
+        gigante=add(g,p,"Gigante severo",1); gigante.hp=1
+        g.damage_creature(p,gigante,1,"test")
+        self.assertIn(gigante,p.lanes[1].creatures)
+        self.assertEqual(p.memoria[0]["counters"],0)
+        # Porta: mazzo finito = vittoria
+        p.reliquie.append("Porta sul futuro"); fix(g)
+        p.grave.extend(p.deck); p.deck=[]; fix(g)
+        self.assertTrue(g.check_porta(p)); self.assertEqual(g.winner,0)
+    def test_letale_becchino_malumaca(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        ragno=add(g,p,"Ragno delle fogne",1); ragno.sick=False
+        grande=add(g,opp,"Grande uomo verdura",1)
+        g.combat(p,opp)  # Letale: 1 danno uccide 3/4 (se bloccato) o faccia
+        if grande in opp.lanes[1].creatures:
+            # IA avversaria non ha bloccato: verifica diretta Letale
+            g.damage_creature(opp,grande,1,"Ragno delle fogne",
+                              source_cr=ragno,source_owner=p)
+        self.assertNotIn(grande,opp.lanes[1].creatures)
+        # Becchino: muore, paga 2, rianima costo<=3
+        p.grave.append("Zombo"); fix(g); life=p.life
+        becchino=add(g,p,"Becchino Benson",1)
+        g.kill_creature(p,becchino,"test")
+        self.assertEqual(p.life,life-2)
+        self.assertTrue(any(c.name in ("Zombo","Becchino Benson")
+                            for c in p.lanes[1].creatures))
+        # Malumaca senza capienza vegetali: Cristallo
+        cristalli=p.cristalli
+        malumaca=add(g,p,"Malumaca",1); g.kill_creature(p,malumaca,"test")
+        self.assertEqual(p.cristalli,cristalli+1); g.check()
+    def test_cubo_mecenate_fauno_richiamo(self):
+        g=fresh("botanico","sangue"); p,opp=g.players
+        p.reliquie.append("Cubo d'erba"); fix(g)
+        cap0=p.capacity(); self.assertGreaterEqual(cap0,4)
+        mecenate=add(g,p,"Mecenate erbivoro",1)
+        maiale=add(g,p,"Maiale",1); g.refresh_auras(p)
+        self.assertEqual((maiale.atk,maiale.hp),(2,2))  # +1/+1 botanica in lane
+        self.assertEqual((mecenate.atk,mecenate.hp),(3,3))
+        # Fauno entra: distrugge trappola avversaria
+        opp.lanes[1].trap="Vortice del terrore"; fix(g)
+        add(g,p,"Fauno performativo",1)
+        self.assertIsNone(opp.lanes[1].trap)
+        self.assertIn("Vortice del terrore",opp.grave)
+        # Ciclo: Fauno in mano, Cristallo sblocca Negania
+        g2=fresh("botanico","sangue"); q,o2=g2.players
+        q.hand=["Fauno performativo","Negania dei Fiori"]
+        q.mana=Counter({"Botanico":2}); fix(g2)
+        g2.play_creatures(q,o2)
+        self.assertEqual(q.effects["ciclo_fauno"],1)
+        self.assertIn("Fauno performativo",q.grave)
+        # Richiamo pagato in vegetali: +3 vita massima a tutte
+        g3=fresh("botanico","sangue"); r,o3=g3.players
+        add_st(g3,r,"Sede del seme",1); r.vegetali=10
+        a=add(g3,r,"Maiale",1); b=add(g3,r,"Negania dei Fiori",1)
+        a.sick=False; b.sick=False
+        # contrattacco stimato alto: avversario grosso in lane libera
+        set_terrain(g3,o3,"Praterie",0); set_terrain(g3,o3,"Campi giurati",2)
+        add(g3,o3,"Grande uomo verdura",0); add(g3,o3,"Grande uomo verdura",2)
+        r.life=8  # contrattacco stimato 6 >= vita-3: Richiamo utile
+        r.hand=["Richiamo della natura"]; r.mana=Counter(); fix(g3)
+        g3.play_spells(r,o3)
+        self.assertEqual(r.effects["richiamo_vegetali"],1)
+        self.assertEqual(a.maxhp,4); g3.check()
+    def test_partite_nuove_invarianti(self):
+        for a,b in [("sangue","botanico"),("mente","luce"),("meccanico","sangue"),
+                    ("botanico","mente"),("luce","meccanico")]:
+            g=play_game(97,deck_a=a,deck_b=b); g.check()
             self.assertEqual(sum(p.card_count() for p in g.players),60,(a,b))
