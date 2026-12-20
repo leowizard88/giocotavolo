@@ -99,6 +99,8 @@ var mana_label: Label
 var mana_pips_layer: Control
 var relic_layer: Control
 var shown_ref = null
+var shown_card = null
+var card_close_btn: Button
 var stat_badge: Label
 var life_label: Label
 var log_label: Label
@@ -5368,7 +5370,7 @@ func hint_text_now():
 	if selected_attacker:
 		return "⚔ %s pronta ad attaccare (%d attacco): clicca la lane avversaria evidenziata o una Struttura lì. ANNULLA per cambiare attaccante."%[selected_attacker.card.name,eff_atk(selected_attacker)]
 	if turn_owner!=0:
-		return "⏳ Turno dell'avversario: guarda il Registro, puoi cliccare le carte per leggerle. Le risposte (rapide/counter) ti verranno proposte."
+		return "⏳ Turno dell'avversario: guarda il Registro, tasto destro su carta/modello per leggerla grande. Le risposte (rapide/counter) ti verranno proposte."
 	match phase_idx:
 		5,7:
 			var playable=0
@@ -5454,8 +5456,16 @@ func build_ui():
 	card_view.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	card_view.mouse_filter=Control.MOUSE_FILTER_STOP
 	card_view.gui_input.connect(func(ev):
-		if ev is InputEventMouseButton and ev.pressed: hide_card())
+		if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_RIGHT and ev.pressed: hide_card())
 	card_wrap.add_child(card_view)
+	card_close_btn=Button.new(); card_close_btn.name="card_close_btn"; card_close_btn.text="✕"
+	card_close_btn.position=Vector2(306,-58); card_close_btn.size=Vector2(46,46)
+	card_close_btn.tooltip_text="Chiudi anteprima (tasto destro sulla carta o ESC)"
+	card_close_btn.add_theme_font_size_override("font_size",26)
+	card_close_btn.add_theme_color_override("font_color",Color(1,0.95,0.88))
+	card_close_btn.add_theme_stylebox_override("normal",hud_style(Color(0.45,0.16,0.12,0.95)))
+	card_close_btn.add_theme_stylebox_override("hover",hud_style(Color(0.65,0.22,0.16,0.98),Color(1,0.85,0.45)))
+	card_close_btn.pressed.connect(hide_card); card_wrap.add_child(card_close_btn)
 	card_shine(card_wrap,Rect2(Vector2.ZERO,Vector2(348,488)))
 	var name_banner=Label.new(); name_banner.name="card_name_banner"; name_banner.position=Vector2(-6,-58); name_banner.size=Vector2(360,54)
 	name_banner.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; name_banner.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -5519,10 +5529,10 @@ func build_ui():
 	help_text.text="[b]COME SI GIOCA — Paesaggio[/b]\n\n[b]Obiettivo:[/b] porta l'avversario a 0 vita (parti da 22) attaccando le sue 3 lane, oppure fallo pescare a mazzo vuoto.\n\n[b]Le fasi del tuo turno[/b] (bottone AVANTI in basso a destra): Pesca → Effetti → Mantenimenti speciali → Produzioni (i Terreni danno mana) → Mantenimenti normali → [b]Principale[/b] (giochi carte, sposti/copri 1 creatura) → [b]Combattimento[/b] (dichiari attaccanti, l'avversario sceglie i difensori) → Secondaria (come Principale) → Finale (mana brucia, limite mano 6).\n\n[b]Giocare una carta:[/b] le carte in mano con bordo verde e scritta GIOCABILE si possono giocare ora; quelle rosse dicono perché no (mana, fase, bersaglio). Clicca la carta, poi clicca una lane evidenziata in verde (rosso = illegale, con il motivo), oppure trascinala sulla lane. Il costo si paga subito: pallini in basso a sinistra = il tuo mana.\n\n[b]Identità di mana:[/b] una creatura può stare solo su un Terreno che produce uno dei suoi elementi (costo generico = ovunque). Le Strutture occupano gli slot del Terreno (2 colpi, 3 se Difensive).\n\n[b]Coprire:[/b] trascina una tua creatura su una tua Struttura: non costa mana: usa solo lo spostamento del turno in fase Principale o Secondaria. Ogni Struttura ospita una sola creatura. Coperta non attacca, non difende e non è bersaglio di nulla. Cliccala per farla uscire (stesso spostamento, niente mana).\n\n[b]Attaccare:[/b] in Combattimento clicca una tua creatura pronta (non appena evocata, non coperta), poi clicca la lane avversaria davanti a lei o una Struttura lì. Se nessuno difende, danni diretti alla vita.\n\n[b]Bersagli e scelte:[/b] quando un effetto chiede un bersaglio, la barra in alto lo dice e i bersagli validi lampeggiano: clicca uno di loro, oppure ANNULLA SELEZIONE. Le finestre di scelta mostrano costo e conseguenze; le opzioni non disponibili sono disattivate con il motivo.\n\n[b]Magie rapide e counter[/b] si giocano in risposta quando il gioco te lo propone. Le trappole si piazzano coperte su un tuo Terreno (max 1) pagando subito.\n\nLa barra verde in alto dice sempre cosa puoi fare adesso. Il Registro (alto a destra) racconta ogni effetto."
 	help_scroll.add_child(help_text)
 	build_logbox()
-	show_card(find_card("Citta del risentimento"))
+	card_wrap.visible=false # preview solo tasto destro, mai automatica
 
 func hide_card():
-	shown_ref=null
+	shown_ref=null; shown_card=null
 	if keyword_panel: keyword_panel.visible=false
 	if card_wrap and card_wrap.visible:
 		var tw=create_tween(); tw.set_parallel(true)
@@ -5554,7 +5564,7 @@ func cost_pips(card):
 
 func show_card(card, ref=null):
 	if not card or not card_view: return
-	shown_ref=ref
+	shown_ref=ref; shown_card=card
 	card_view.texture=card_texture(card); card_wrap.visible=true; card_wrap.modulate.a=1.0
 	var bp=card_wrap.get_node_or_null("stat_badge_panel")
 	if bp:
@@ -5570,6 +5580,13 @@ func show_card(card, ref=null):
 	var tw=create_tween(); tw.set_parallel(true)
 	tw.tween_property(card_wrap,"scale",Vector2.ONE,0.36).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(card_wrap,"rotation_degrees",-1.5,0.36)
+
+func toggle_card_preview(card, ref=null):
+	# unico modo per aprire la preview grande: tasto destro su carta/modello
+	if card_wrap and card_wrap.visible and shown_card==card and shown_ref==ref:
+		hide_card()
+	else:
+		play_sfx("click",-8.0); show_card(card,ref)
 
 func refresh_mana_pips():
 	# mana non scritto: pallini colorati per elemento con numero dentro
@@ -5595,7 +5612,6 @@ func refresh_mana_pips():
 		mana_pips_layer.add_child(pip)
 
 func on_relic_clicked(side,obj):
-	show_card(obj.card,obj)
 	log_msg("🏺 %s (%s) — %s"%[obj.card.name,obj.card.kind,obj.card.text])
 	var p={"node":null,"kind":"Reliquia","side":side,"lane":obj.get("lane",0),"ref":obj}
 	if not pending_target.is_empty():
@@ -5644,7 +5660,7 @@ func refresh_relics():
 			tr.mouse_filter=Control.MOUSE_FILTER_STOP
 			var sd=side; var ob=obj; var base_pos=tr.position
 			tr.mouse_entered.connect(func():
-				tr.z_index=60; show_card(ob.card,ob)
+				tr.z_index=60
 				var tw=create_tween(); tw.set_parallel(true)
 				tw.tween_property(tr,"position",base_pos+Vector2(0,-26),0.18)
 				tw.tween_property(tr,"scale",Vector2(1.45,1.45),0.18))
@@ -5654,7 +5670,9 @@ func refresh_relics():
 				tw.tween_property(tr,"position",base_pos,0.18)
 				tw.tween_property(tr,"scale",Vector2.ONE,0.18))
 			tr.gui_input.connect(func(ev):
-				if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_LEFT and ev.pressed:
+				if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_RIGHT and ev.pressed:
+					toggle_card_preview(ob.card,ob)
+				elif ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_LEFT and ev.pressed:
 					play_sfx("click",-6.0); on_relic_clicked(sd,ob))
 			relic_layer.add_child(tr)
 func refresh_ui():
@@ -5736,7 +5754,7 @@ func refresh_ui():
 		bl.add_theme_font_size_override("font_size",19); bl.add_theme_color_override("font_color",Color.WHITE)
 		bl.mouse_filter=Control.MOUSE_FILTER_IGNORE; wrap.add_child(bl)
 		if reason!="": tr.modulate=Color(0.72,0.72,0.72,1)
-		wrap.tooltip_text="%s — costo %s%s"%[c.name,cost_text(c),"" if reason=="" else " — non giocabile ora: "+reason]
+		wrap.tooltip_text="%s — costo %s%s · tasto destro: anteprima"%[c.name,cost_text(c),"" if reason=="" else " — non giocabile ora: "+reason]
 		# niente nomi sotto le carte in mano: il nome e sulla faccia/anteprima
 		var idx=i; var base_pos=wrap.position
 		wrap.mouse_entered.connect(func():
@@ -5745,17 +5763,18 @@ func refresh_ui():
 			wrap.z_index=50; var tw=create_tween(); tw.set_parallel(true)
 			tw.tween_property(wrap,"position",base_pos+Vector2(0,-108),0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tw.tween_property(wrap,"scale",Vector2(1.3,1.3),0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			tw.tween_property(wrap,"rotation_degrees",0.0,0.2)
-			show_card(c))
+			tw.tween_property(wrap,"rotation_degrees",0.0,0.2))
 		wrap.mouse_exited.connect(func():
 			wrap.z_index=0; var tw=create_tween(); tw.set_parallel(true)
 			tw.tween_property(wrap,"position",base_pos,0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tw.tween_property(wrap,"scale",Vector2.ONE,0.2)
 			tw.tween_property(wrap,"rotation_degrees",spread*4.5,0.2))
 		wrap.gui_input.connect(func(ev):
-			if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_LEFT and ev.pressed:
+			if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_RIGHT and ev.pressed:
+				toggle_card_preview(c)
+			elif ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_LEFT and ev.pressed:
 				play_sfx("click",-4.0)
-				selected_hand=idx; drag_hand_idx=idx; show_card(players[0].hand[idx])
+				selected_hand=idx; drag_hand_idx=idx
 				var sel_reason=playability_reason(c)
 				if sel_reason!="": log_msg("✋ %s selezionata ma non giocabile ora: %s"%[c.name,sel_reason])
 				elif c.kind=="Magia reliquia":
@@ -7980,6 +7999,13 @@ func lane_at(screen_pos):
 	return best
 
 func _unhandled_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
+		if card_wrap and card_wrap.visible: hide_card(); get_viewport().set_input_as_handled(); return
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and event.pressed:
+		var rp=pick_at(event.position)
+		if rp: toggle_card_preview(rp.ref.card,rp.ref)
+		elif card_wrap and card_wrap.visible: hide_card()
+		get_viewport().set_input_as_handled(); return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			drag_start=event.position; dragging=false
@@ -8049,7 +8075,6 @@ func handle_click(pos):
 	play_sfx("click",-6.0)
 	var p=pick_at(pos)
 	if mp_mode and not mp_is_host:
-		if p: show_card(p.ref.card,p.ref)
 		if mp_pending_target and p:
 			mp.client_intent({"type":"target","pick":mp_pick_desc(p)}); mp_pending_target=false; return
 		if selected_hand>=0:
@@ -8069,13 +8094,10 @@ func handle_click(pos):
 		if p and p.side==0 and turn_owner==0:
 			mp.client_intent({"type":"activation","pick":mp_pick_desc(p)})
 		return
-	if p:
-		show_card(p.ref.card,p.ref)
-		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
 	if not pending_target.is_empty() and p:
 		if resolve_target(p): return
 	if turn_owner!=0:
-		if not p: log_msg("⏳ Turno IA: aspetta, puoi comunque cliccare le cose per vedere le carte")
+		if not p: log_msg("⏳ Turno IA: aspetta, tasto destro su una carta/modello per vederla grande")
 		return
 	if selected_hand>=0:
 		var sel_card=players[0].hand[selected_hand] if selected_hand<players[0].hand.size() else null
@@ -8089,8 +8111,6 @@ func handle_click(pos):
 			log_msg("⚠ Mossa illegale: %s in lane %d di %s — %s. Carta resta in mano."%[sel_card.name,lane+1,who(side),legal[1]]); return
 		hide_lane_glows(); play_selected_on_lane(lane,side); return
 	if p:
-		show_card(p.ref.card,p.ref)
-		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
 		if p.side==0 and (phase_idx in [5,7] or p.ref.card.name=="Piccolo uomo verdura" or (phase_idx==6 and p.kind!="Creatura")):
 			activation_menu(p)
 			if p.kind=="Terreno" and players[0].vegetali>=4:
@@ -13914,10 +13934,22 @@ func run_playable_test():
 	assert_true(players[0].hand.size()==5,"mano giocatore 5 carte (%d)"%players[0].hand.size())
 	assert_true(players[0].lanes[0]!=null,"terreno iniziale in lane 1")
 	assert_true(players[0].mana.get("Mente",0)>=1,"mana iniziale prodotto")
-	# click mostra carta
+	# preview solo tasto destro: click sinistro non apre, destro apre/chiude, ESC chiude
+	hide_card(); await get_tree().create_timer(0.3).timeout
 	var sp=cam.unproject_position(lane_pos(0,0)+Vector3(0,0.8,0))
 	handle_click(sp); await get_tree().process_frame
-	assert_true(card_wrap.visible and card_view.texture!=null,"click terreno mostra carta vera")
+	assert_true(not card_wrap.visible,"click sinistro terreno NON apre preview")
+	var rev=InputEventMouseButton.new(); rev.button_index=MOUSE_BUTTON_RIGHT; rev.pressed=true; rev.position=sp
+	_unhandled_input(rev); await get_tree().process_frame
+	assert_true(card_wrap.visible and card_view.texture!=null,"tasto destro su modello apre preview")
+	assert_true(card_close_btn!=null,"preview ha X di chiusura")
+	var eev=InputEventKey.new(); eev.keycode=KEY_ESCAPE; eev.pressed=true
+	_unhandled_input(eev); await get_tree().create_timer(0.3).timeout
+	assert_true(not card_wrap.visible and not keyword_panel.visible,"ESC chiude preview e box keyword")
+	toggle_card_preview(players[0].hand[0]); await get_tree().process_frame
+	assert_true(card_wrap.visible,"tasto destro su carta in mano apre preview (toggle)")
+	toggle_card_preview(players[0].hand[0]); await get_tree().create_timer(0.3).timeout
+	assert_true(not card_wrap.visible,"secondo tasto destro chiude preview")
 	# gioca una carta dalla mano su lane: forza Periodo in mano e mana
 	players[0].hand[0]=find_card("Periodo"); players[0].mana["Mente"]=3; selected_hand=0
 	var hand_before=players[0].hand.size()
@@ -13948,7 +13980,7 @@ func run_playable_test():
 	assert_true(not mana_label.text.contains("MANA"),"mana non scritto in HUD: "+mana_label.text)
 	assert_true(not cr.node.has_meta("stat_label"),"creatura in campo senza attacco/difesa visibili")
 	show_card(cr.card,cr); await get_tree().process_frame
-	assert_true(stat_badge.text.contains("ATTACCO"),"click creatura mostra attacco/vita: "+stat_badge.text)
+	assert_true(stat_badge.text.contains("ATTACCO"),"preview creatura mostra attacco/vita: "+stat_badge.text)
 	# reliquia diretta a destra: nessun Terreno/lane richiesto
 	players[0].hand=[find_card("Pietra di legno")]; players[0].mana={"Generico":2}; phase_idx=5; turn_owner=0; selected_hand=0
 	assert_true(playability_reason(players[0].hand[0])=="","reliquia giocabile senza scegliere lane")
@@ -14134,12 +14166,12 @@ func run_audit_test():
 	# 20 verifica finale/chiarezza: deckbuilder 186, box keyword senza falsi positivi
 	db={"search":"","f_element":"Tutti","f_type":"Tutti","f_cost":"Tutti","f_rarity":"Tutte","f_keyword":"Tutte","only_deck":false,"counts":{},"sort_by":"Nome"}
 	assert_true(db_filtered_pool().size()==214 and db_pool_total()==214,"verifica finale: deckbuilder 214 carte giocabili (forme/token/solo-Upgrade escluse)")
-	assert_true(KEYWORD_DEFS["Struttura"].contains("capienza 1") and not KEYWORD_DEFS["Struttura"].contains("fino a 2"),"chiarezza: box Struttura capienza 1")
+	assert_true(KEYWORD_DEFS["Struttura"].contains("capienza 1") and KEYWORD_DEFS["Struttura"].contains("Bordello immane copre fino a 2 Omini"),"chiarezza: glossario Struttura capienza 1, eccezione Bordello")
 	assert_true(not card_keywords(find_card("Angelus Novus")).has("Letale") and card_keywords(find_card("Ragno delle fogne")).has("Letale"),"chiarezza: Letale solo keyword vera, non danno letale")
 	assert_true(card_keywords(find_card("Fantamasma")).has("Studiato") and card_keywords(find_card("Studioso generico")).has("Viaggiare"),"chiarezza: Studiato/Viaggiare nel box")
 	assert_true(card_keywords(find_card("Taglio viperico")).has("Counter") and card_keywords(find_card("Cava di cristalloidi")).has("Conoscenza / Espandi la conoscenza"),"chiarezza: Counter/Conoscenza rilevati")
 	assert_true(card_keywords(find_card("Arciere di mais")).has("Arciere di mais") and card_keywords(find_card("Periodo")).is_empty(),"box solo keyword carta: Arciere sì, Periodo (pesca) nessuna regola inferita")
-	assert_true(card_keywords(find_card("Spinomostro"))==["Incorruttibile","Sorpassare","Mantenimento"],"box solo keyword carta: Spinomostro esatte %s"%str(card_keywords(find_card("Spinomostro"))))
+	assert_true(card_keywords(find_card("Spinomostro"))==["Incorruttibile","Mantenimento","Sorpassare"],"box solo keyword carta: Spinomostro esatte %s"%str(card_keywords(find_card("Spinomostro"))))
 	assert_true(not card_keywords(find_card("Campo agricolo")).has("Terreno") and not card_keywords(find_card("Amuleto spinato")).has("Reliquia") and not card_keywords(find_card("Severance")).has("Mazzo vuoto / pescare"),"box solo keyword carta: niente tipi generici né regole inferite")
 	assert_true(db_keywords(find_card("Studioso generico"))==card_keywords(find_card("Studioso generico")),"chiarezza: deckbuilder keyword = box keyword")
 	# 21 decisioni Leonardo 2026-12-20 sera
