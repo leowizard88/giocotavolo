@@ -109,6 +109,52 @@ func glass_mat(c):
 	var m=StandardMaterial3D.new(); m.albedo_color=Color(c.r,c.g,c.b,0.38)
 	m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.roughness=0.12; m.metallic=0.15; return m
 
+var model_cache={}
+func pbr_mat(name,tint=Color.WHITE,uv=6.0):
+	var key=name+str(tint)+str(uv)
+	if mat_cache.has(key): return mat_cache[key]
+	var m=StandardMaterial3D.new()
+	m.albedo_texture=load("res://assets/textures/"+name+"_color.jpg")
+	m.albedo_color=tint
+	m.normal_enabled=true; m.normal_texture=load("res://assets/textures/"+name+"_normal.jpg"); m.normal_scale=0.85
+	m.roughness_texture=load("res://assets/textures/"+name+"_rough.jpg"); m.roughness=1.0
+	m.uv1_scale=Vector3(uv,uv,uv); m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	mat_cache[key]=m; return m
+
+func model(parent,file,pos,scale_v=1.0,rot_y=0.0):
+	if not model_cache.has(file): model_cache[file]=load("res://assets/models/"+file)
+	var inst=model_cache[file].instantiate()
+	inst.position=pos; inst.rotation.y=rot_y
+	inst.scale=Vector3.ONE*scale_v if scale_v is float else scale_v
+	parent.add_child(inst)
+	if file.begins_with("tree_") or file.begins_with("plant_"):
+		for mi in inst.find_children("*","MeshInstance3D",true,false):
+			var mm=StandardMaterial3D.new(); mm.albedo_color=Color(0.16,0.48,0.22); mm.roughness=0.9
+			mi.material_override=mm
+	var ap=inst.find_child("AnimationPlayer",true,false)
+	if ap:
+		for a in ap.get_animation_list():
+			if a.to_lower().contains("idle"): ap.play(a); break
+	return inst
+
+func particles(parent,pos,color,count=42,spread=2.6,rise=1.1,size=0.055):
+	var p=GPUParticles3D.new(); p.position=pos; p.amount=count; p.lifetime=3.4; p.preprocess=3.4
+	var pm=ParticleProcessMaterial.new()
+	pm.direction=Vector3(0,1,0); pm.spread=42.0; pm.initial_velocity_min=0.16; pm.initial_velocity_max=0.42
+	pm.gravity=Vector3(0.05,rise*0.16,0); pm.scale_min=0.55; pm.scale_max=1.25
+	pm.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX; pm.emission_box_extents=Vector3(spread,0.25,spread*0.7)
+	p.process_material=pm
+	var q=QuadMesh.new(); q.size=Vector2(size,size)
+	var m=StandardMaterial3D.new(); m.albedo_color=color; m.emission_enabled=true; m.emission=color; m.emission_energy_multiplier=1.35
+	m.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES; m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	q.material=m; p.draw_pass_1=q; parent.add_child(p); return p
+
+func water_mat():
+	var sh=Shader.new()
+	sh.code="shader_type spatial; render_mode blend_mix, depth_prepass_alpha, cull_disabled; uniform vec4 deep: source_color = vec4(0.05,0.32,0.55,0.86); uniform vec4 shallow: source_color = vec4(0.35,0.78,0.92,0.72); void vertex(){ VERTEX.y += sin(VERTEX.x*2.1+TIME*1.7)*0.025 + cos(VERTEX.z*3.0+TIME*1.3)*0.02; } void fragment(){ float w = sin(UV.x*90.0+TIME*2.2)*sin(UV.y*70.0-TIME*1.6); ALBEDO = mix(deep.rgb, shallow.rgb, 0.5+0.5*w); ALPHA = mix(deep.a, shallow.a, 0.5+0.5*w); ROUGHNESS = 0.08; METALLIC = 0.25; SPECULAR = 0.9; NORMAL_MAP = vec3(0.5+0.18*sin(UV.x*120.0+TIME*2.0), 0.5+0.18*cos(UV.y*110.0-TIME*1.7), 1.0); }"
+	var m=ShaderMaterial.new(); m.shader=sh; return m
+
 func add_mesh(parent,mesh,pos,c,rot=Vector3.ZERO,scale_v=Vector3.ONE,material=null):
 	var n=MeshInstance3D.new(); n.mesh=mesh; n.position=pos; n.rotation=rot; n.scale=scale_v
 	n.material_override=material if material else mat(c); n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -165,32 +211,20 @@ func _leaf(parent,pos,size,c,rot):
 	var n=sphere(parent,pos,size,c,Vector3(1.7,0.28,0.75)); n.rotation=rot; return n
 
 func rock(parent,pos,r,c=Color(0.52,0.5,0.47)):
-	var n=sphere(parent,pos,r,c,Vector3(1.15,0.82,0.95)); n.rotation=Vector3(rng.randf_range(-.2,.2),rng.randf()*3,rng.randf_range(-.2,.2))
-	sphere(parent,pos+Vector3(r*.45,r*.35,0),r*.55,c.lightened(0.08),Vector3(1,0.8,0.9))
+	var n=model(parent,"rock_largeA.glb",pos-Vector3(0,r*0.35,0),r*2.4,rng.randf()*3.0)
 	return n
 
 func tree(parent,pos,s=1.0,leaf_c=Color(0.24,0.55,0.28)):
-	var n=Node3D.new(); n.position=pos; n.scale=Vector3.ONE*s; parent.add_child(n)
-	cyl(n,Vector3(0,0.55,0),0.13,1.15,Color(0.42,0.29,0.18),Vector3(0.06,0,0.08),0.085)
-	beam(n,Vector3(0,0.85,0),Vector3(0.42,1.35,0.1),0.055,Color(0.42,0.29,0.18))
-	beam(n,Vector3(0,0.95,0),Vector3(-0.4,1.45,-0.08),0.05,Color(0.42,0.29,0.18))
-	var blobs=[[0,1.75,0,0.72],[0.48,1.5,0.12,0.5],[-0.48,1.55,-0.1,0.52],[0.15,2.12,-0.15,0.5],[-0.2,1.35,0.38,0.42],[0.3,1.3,-0.38,0.44]]
-	for i in blobs.size():
-		var b=blobs[i]
-		sphere(n,Vector3(b[0],b[1],b[2]),b[3],leaf_c.lightened(0.05*(i%3)),Vector3(1.08,0.92,1.0))
-	for i in 7:
-		sphere(n,Vector3(rng.randf_range(-.65,.65),rng.randf_range(1.25,2.15),rng.randf_range(-.55,.55)),0.055,Color(0.92,0.45,0.35))
-	animated.append({"node":n,"base":pos,"speed":1.05,"phase":rng.randf()*6,"sway":0.035})
+	var files=["tree_oak.glb","tree_detailed.glb","tree_pineDefaultA.glb"]
+	var n=Node3D.new(); n.position=pos; parent.add_child(n)
+	model(n,files[rng.randi()%3],Vector3.ZERO,s*1.45,rng.randf()*6.28)
+	model(n,"plant_bushDetailed.glb",Vector3(0.55*s,0,0.35*s),s*1.35,rng.randf()*6.28)
+	animated.append({"node":n,"base":pos,"speed":1.05,"phase":rng.randf()*6,"sway":0.03})
 	return n
 
 func flower(parent,pos,c):
-	var n=Node3D.new(); n.position=pos; parent.add_child(n)
-	cyl(n,Vector3(0,0.16,0),0.018,0.32,Color(0.28,0.55,0.28))
-	for i in 6:
-		var a=i*PI/3
-		_leaf(n,Vector3(cos(a)*0.09,0.36,sin(a)*0.09),0.075,c,Vector3(0,-a,0.25))
-	sphere(n,Vector3(0,0.39,0),0.055,Color(1,0.82,0.25))
-	animated.append({"node":n,"base":pos,"speed":2.1,"phase":rng.randf()*6,"sway":0.025})
+	var files=["flower_redA.glb","flower_yellowA.glb","flower_purpleA.glb"]
+	var n=model(parent,files[rng.randi()%3],pos,1.15,rng.randf()*6.28)
 	return n
 
 func grass_patch(parent,center,spread,count,tall=0.42):
@@ -269,25 +303,27 @@ func _ready():
 
 func build_world():
 	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-52,-32,0)
-	sun.light_color=Color(1,0.93,0.82); sun.light_energy=1.02; sun.shadow_enabled=true
+	sun.light_color=Color(1,0.93,0.82); sun.light_energy=0.82; sun.shadow_enabled=true
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance=60; add_child(sun)
 	var fill=DirectionalLight3D.new(); fill.rotation_degrees=Vector3(-35,55,0)
 	fill.light_color=Color(0.72,0.84,1); fill.light_energy=0.14; add_child(fill)
 	var env=WorldEnvironment.new(); var e=Environment.new()
 	var sky=Sky.new(); var sm=ProceduralSkyMaterial.new()
-	sm.sky_top_color=Color(0.18,0.46,0.88); sm.sky_horizon_color=Color(0.78,0.9,0.98)
+	sm.sky_top_color=Color(0.12,0.38,0.82); sm.sky_horizon_color=Color(0.78,0.9,0.98)
 	sm.ground_bottom_color=Color(0.32,0.5,0.34); sm.ground_horizon_color=Color(0.72,0.86,0.9)
 	sm.sun_angle_max=18; sky.sky_material=sm
-	e.background_mode=Environment.BG_COLOR; e.background_color=Color(0.42,0.7,0.94); e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(0.78,0.86,0.98)
-	e.ambient_light_energy=0.34; e.tonemap_mode=Environment.TONE_MAPPER_LINEAR
-	e.adjustment_enabled=false; e.adjustment_saturation=1.22; e.adjustment_contrast=1.06
-	e.fog_enabled=false; e.fog_light_color=Color(0.78,0.88,0.96); e.fog_density=0.0018
-	e.glow_enabled=false; e.glow_intensity=0.35; e.glow_strength=0.8
+	e.background_mode=Environment.BG_COLOR; e.background_color=Color(0.36,0.64,0.92); e.sky=sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(0.72,0.82,0.95); e.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
+	e.ambient_light_energy=0.38; e.tonemap_mode=Environment.TONE_MAPPER_ACES; e.tonemap_exposure=0.92; e.tonemap_white=1.05
+	e.adjustment_enabled=true; e.adjustment_saturation=1.22; e.adjustment_contrast=1.06
+	e.fog_enabled=true; e.fog_light_color=Color(0.78,0.88,0.96); e.fog_density=0.0022; e.fog_sky_affect=0.0; e.fog_light_energy=0.4
+	e.glow_enabled=false; e.glow_intensity=0.28; e.glow_strength=0.72; e.glow_bloom=0.08
 	env.environment=e; add_child(env)
 	cam=Camera3D.new(); cam.position=Vector3(0,15.2,18.2); cam.fov=56; add_child(cam); cam.look_at(Vector3(0,0,-0.9))
 	# broad sculpted ground with rounded rim
-	rbox(self,Vector3(0,-0.42,0),Vector3(35,0.65,19.5),Color(0.34,0.56,0.32))
+	var ground=rbox(self,Vector3(0,-0.42,0),Vector3(35,0.65,19.5),Color.WHITE)
+	for ch in ground.get_children(): ch.material_override=pbr_mat("grass001",Color(0.55,0.72,0.5),16.0)
+	particles(self,Vector3(0,0.7,0),Color(1,0.92,0.62,0.75),130,15.0,0.75,0.045)
 	for i in 46:
 		var x=-17+i*0.76
 		sphere(self,Vector3(x,-0.18,9.55),0.42,Color(0.38,0.62,0.34),Vector3(1.25,0.55,0.8))
@@ -309,11 +345,14 @@ func build_world():
 			animated.append({"node":sp,"base":sp.position,"speed":2.4,"phase":i,"sway":0.18})
 		rock(self,Vector3(x,0.08,z+0.86),0.17,Color(0.62,0.6,0.55))
 		rock(self,Vector3(x+0.4,0.08,z-0.86),0.15,Color(0.58,0.57,0.52))
+	var river=MeshInstance3D.new(); var rpm=PlaneMesh.new(); rpm.size=Vector2(34,1.55); rpm.subdivide_width=96; rpm.subdivide_depth=8
+	river.mesh=rpm; river.position=Vector3(0,0.14,0); river.material_override=water_mat(); add_child(river)
 	for side in 2:
 		for lane in 3:
 			var z = 4.1 if side==0 else -4.1
 			var center=Vector3(-8.6+lane*8.6,0,z)
-			rbox(self,center+Vector3(0,-0.02,0),Vector3(8.05,0.34,6.45),Color(0.42,0.68,0.36))
+			var lg=rbox(self,center+Vector3(0,-0.02,0),Vector3(8.05,0.34,6.45),Color.WHITE)
+			for ch in lg.get_children(): ch.material_override=pbr_mat("grass001",Color(0.62,0.8,0.55),5.0)
 			grass_patch(self,center+Vector3(0,0.16,0),Vector3(3.75,0,2.9),54,0.38)
 			for i in 9:
 				flower(self,center+Vector3(rng.randf_range(-3.6,3.6),0.16,rng.randf_range(-2.8,2.8)),[Color(1,0.55,0.65),Color(1,0.86,0.35),Color(0.95,0.95,1)][i%3])
@@ -347,7 +386,13 @@ func decorate_terrain(node, card):
 	elif name.contains("Campo") or name.contains("Campi"): ground_c=Color(0.68,0.58,0.32)
 	elif name.contains("Mercato"): ground_c=Color(0.8,0.68,0.46)
 	elif name.contains("Serra") or name.contains("Giardini"): ground_c=Color(0.4,0.74,0.42)
-	rbox(node,Vector3(0,0.03,0),Vector3(8.05,0.36,6.45),ground_c)
+	var tg=rbox(node,Vector3(0,0.03,0),Vector3(8.05,0.36,6.45),Color.WHITE)
+	var tex="grass001"
+	if name.contains("Caverna") or name.contains("Purghe") or name.contains("Rovine"): tex="rock023"
+	elif name.contains("Campo") or name.contains("Campi") or name.contains("Mercato"): tex="ground037"
+	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB"): tex="metal032"
+	for ch in tg.get_children(): ch.material_override=pbr_mat(tex,ground_c.lightened(0.55),5.0)
+	particles(node,Vector3(0,0.65,0),Color(1,0.9,0.58,0.7),34,3.4,0.9,0.04)
 	# stepping-stone path + wooden fences with rails
 	for i in 9:
 		var z=-2.75+i*0.68
@@ -444,52 +489,11 @@ func build_creature_node(card):
 	# soft contact shadow disc
 	disc(n,Vector3(0,0.035,0),0.72,0.035,Color(0.18,0.3,0.18))
 	if card.name.contains("Maiale"):
-		var pink=Color(0.96,0.62,0.69); var pink_d=Color(0.9,0.5,0.6)
-		sphere(n,Vector3(0,0.68,0),0.63,pink,Vector3(1.28,0.88,0.92))
-		sphere(n,Vector3(0.28,0.58,0.28),0.34,pink.lightened(0.1),Vector3(1.2,0.72,0.8))
-		sphere(n,Vector3(0.78,0.78,0),0.43,pink)
-		var snout=cyl(n,Vector3(1.16,0.72,0),0.21,0.24,pink_d,Vector3(0,0,PI/2))
-		sphere(n,Vector3(1.3,0.76,0.09),0.045,Color(0.55,0.28,0.34)); sphere(n,Vector3(1.3,0.76,-0.09),0.045,Color(0.55,0.28,0.34))
-		for sz in [-1,1]:
-			var ear=cone(n,Vector3(0.58,1.22,sz*0.26),0.17,0.38,pink_d,Vector3(sz*0.35,0,-0.25))
-			animated.append({"node":ear,"base":ear.position,"speed":2.6,"phase":sz,"sway":0.025})
-			sphere(n,Vector3(0.96,0.94,sz*0.24),0.065,Color(0.14,0.1,0.1))
-			sphere(n,Vector3(0.99,0.97,sz*0.27),0.022,Color.WHITE)
-			sphere(n,Vector3(0.88,0.62,sz*0.36),0.11,Color(0.98,0.55,0.62),Vector3(0.7,0.55,0.35))
-		for dx in [-0.48,0.42]: for dz in [-0.32,0.32]:
-			capsule(n,Vector3(dx,0.28,dz),0.12,0.52,pink)
-			disc(n,Vector3(dx+0.05,0.07,dz),0.14,0.09,pink_d)
-		var tail=torus(n,Vector3(-0.84,0.82,0),0.1,0.19,pink_d,Vector3(0,PI/2,0.4))
-		animated.append({"node":tail,"base":tail.position,"speed":3.4,"phase":0,"sway":0.045})
-		# little flower on head
-		flower(n,Vector3(0.48,1.28,0.12),Color(1,0.72,0.82))
+		model(n,"pig.glb",Vector3(0,0.02,0),0.82,PI/2)
+		particles(n,Vector3(0,1.25,0),Color(1,0.72,0.82,0.8),16,0.7,0.7,0.04)
 	elif card.subtype.contains("Robot") or card.subtype.contains("Ingegnere"):
-		var metal=Color(0.66,0.72,0.8); var metal_d=Color(0.45,0.5,0.58); var accent=Color(0.25,0.85,0.95)
-		rbox(n,Vector3(0,0.92,0),Vector3(0.88,1.02,0.68),metal)
-		rbox(n,Vector3(0,1.02,0.36),Vector3(0.58,0.62,0.07),metal_d)
-		sphere(n,Vector3(0,1.08,0.43),0.16,accent,Vector3.ONE,glow_mat(accent,1.8))
-		for i in 3: box(n,Vector3(-0.18+i*0.18,0.72,0.43),Vector3(0.09,0.2,0.04),accent)
-		rbox(n,Vector3(0,1.78,0),Vector3(0.7,0.58,0.62),metal.lightened(0.1))
-		rbox(n,Vector3(0,1.8,0.33),Vector3(0.52,0.34,0.05),Color(0.14,0.2,0.28))
-		for sx in [-1,1]:
-			sphere(n,Vector3(sx*0.16,1.84,0.38),0.075,accent,Vector3.ONE,glow_mat(accent,2.0))
-			cyl(n,Vector3(sx*0.42,1.78,0),0.13,0.16,metal_d,Vector3(0,0,PI/2))
-			# arms with shoulder/elbow/hand
-			sphere(n,Vector3(sx*0.56,1.28,0),0.19,metal_d)
-			capsule(n,Vector3(sx*0.66,0.98,0),0.13,0.62,metal,Vector3(0,0,sx*0.16))
-			sphere(n,Vector3(sx*0.72,0.66,0),0.15,metal_d)
-			for f in 3: capsule(n,Vector3(sx*0.72+(f-1)*0.09,0.48,0.03),0.035,0.24,metal_d,Vector3(0.25,0,(f-1)*0.3))
-			# legs/feet
-			capsule(n,Vector3(sx*0.26,0.34,0),0.15,0.58,metal_d)
-			rbox(n,Vector3(sx*0.27,0.09,0.1),Vector3(0.34,0.16,0.52),metal_d)
-		cyl(n,Vector3(0,2.28,0),0.035,0.5,metal_d)
-		var beacon=sphere(n,Vector3(0,2.58,0),0.12,Color(1,0.42,0.32),Vector3.ONE,glow_mat(Color(1,0.4,0.3),2.0))
-		animated.append({"node":beacon,"base":beacon.position,"speed":3.2,"phase":0,"sway":0.035})
-		gear(n,Vector3(0,0.92,-0.42),0.3,Color(0.78,0.62,0.32))
-		if card.subtype.contains("Ingegnere"):
-			disc(n,Vector3(0,2.08,0),0.46,0.07,Color(0.95,0.72,0.25)); sphere(n,Vector3(0,2.14,0),0.34,Color(0.95,0.72,0.25),Vector3(1,0.55,1))
-			beam(n,Vector3(0.72,0.62,0.1),Vector3(1.05,0.95,0.25),0.045,Color(0.6,0.62,0.66))
-			torus(n,Vector3(1.1,1.02,0.28),0.09,0.16,Color(0.6,0.62,0.66))
+		model(n,"robot.glb",Vector3(0,0.02,0),0.92,0.0)
+		particles(n,Vector3(0,1.7,0),Color(0.45,0.9,1,0.8),18,0.75,0.8,0.04)
 	elif card.subtype.contains("Vegetale") or card.name.contains("verdura") or card.name.contains("Arbusto") or card.name.contains("Florucertola") or card.name.contains("Negania") or card.name.contains("Bombospino"):
 		var green=Color(0.36,0.68,0.32); var green_d=Color(0.25,0.52,0.27)
 		capsule(n,Vector3(0,0.72,0),0.2,1.25,green_d)
