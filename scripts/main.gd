@@ -28,7 +28,7 @@ const KEYWORD_DEFS = {
 	"Ostruisci": "Guarda la mano di un giocatore avversario e scegli una carta: quel giocatore la scarta.",
 	"Counter": "Annullare una carta mentre viene giocata, prima che entri in campo o si risolva. Vedi Pila di risposta.",
 	"Pila di risposta": "Quando una carta viene giocata o un'abilità attivata/innescata viene annunciata, l'avversario può rispondere con Magie rapide e token Cubo di pseudohumus legali; poi il primo giocatore può rispondere a sua volta, e così via. Le risposte si risolvono in ordine inverso (l'ultima annunciata si risolve per prima). Una carta annullata va al cimitero senza risolversi. Le Magie trappola, una volta rivelate, non sono rispondibili con Magie rapide. I costi si pagano all'annuncio e non vengono rimborsati se la carta viene annullata.",
-	"Reliquia": "Magia che resta in campo dopo essere stata giocata, finché non viene distrutta o sacrificata. Non è una creatura né una Struttura: non occupa slot e non può essere attaccata.",
+	"Reliquia": "Magia che resta in campo dopo essere stata giocata, finché non viene distrutta o sacrificata. Non è una creatura né una Struttura: non occupa slot, non va su un Terreno/lane: si gioca direttamente e sta a destra. Non può essere attaccata.",
 	"Incantesimo": "Tipo di carta a sé, che si gioca come una Magia normale (fase principale o secondaria del proprio turno) su un Terreno bersaglio e resta attaccato a quel Terreno per la durata scritta sulla carta; poi va al cimitero. Ai fini di inneschi ed effetti che riguardano le Magie giocate, conta come una Magia; in campo non è una creatura, una Struttura né una reliquia, non occupa slot Struttura e non può essere attaccato. La durata si conta in turni del controllore del Terreno incantato: un contatore viene rimosso alla fine di ciascuno di quei turni e, rimosso l'ultimo, l'Incantesimo va al cimitero. Se il Terreno lascia il campo, l'Incantesimo va al cimitero.",
 	"Leggendaria": "Massimo 1 copia nel mazzo. Se ne controlli già una con lo stesso nome, non puoi giocarne un'altra. Un Terreno leggendario è unico in campo: se è già in campo da qualsiasi lato, non puoi giocarne un altro.",
 	"Solace": "Abilità attivata dal cimitero, come scritto sulla carta.",
@@ -640,7 +640,7 @@ func comitato_candidates(re,chosen,common_types):
 		for o in all_creatures(s2):
 			if o==re or o in chosen or o.covered_by or o.hp<=0 or o.suspended>0: continue
 			if o.side!=re.side and is_incorruptible(o): continue
-			var types=o.card.subtype.split(" ",false)
+			var types=Array(o.card.subtype.split(" ",false))
 			if types.is_empty(): continue
 			if not common_types.is_empty() and not types.any(func(t): return t in common_types): continue
 			out.append(o)
@@ -684,13 +684,13 @@ func comitato_etb(re):
 		# deve restare possibile arrivare a 3 con un tipo comune
 		var viable=[]
 		for o in cands:
-			var types=o.card.subtype.split(" ",false)
+			var types=Array(o.card.subtype.split(" ",false))
 			var inter=types if common_holder.types.is_empty() else types.filter(func(t): return t in common_holder.types)
 			var ok=false
 			for t in inter:
 				var n=chosen.size()+1
 				for o2 in cands:
-					if o2!=o and t in o2.card.subtype.split(" ",false): n+=1
+					if o2!=o and t in Array(o2.card.subtype.split(" ",false)): n+=1
 				if n>=3: ok=true
 			if ok: viable.append(o)
 		if viable.is_empty(): finish.call(); return
@@ -698,14 +698,14 @@ func comitato_etb(re):
 			# IA: gruppo avversario piu' prezioso, altrimenti proprio (come simulatore)
 			viable.sort_custom(func(a,b): return (10.0 if a.side!=side else 0.0)+creature_value(a)>(10.0 if b.side!=side else 0.0)+creature_value(b))
 			var pick=viable[0]
-			var types2=pick.card.subtype.split(" ",false)
+			var types2=Array(pick.card.subtype.split(" ",false))
 			common_holder.types=types2 if common_holder.types.is_empty() else types2.filter(func(t): return t in common_holder.types)
 			chosen.append(pick); comitato_take(re,pick); step_holder.fn.call(); return
 		var opts=[]
 		for o in viable:
 			var oo=o
 			opts.append({"label":"Comitato: prendi %s %d/%d (%s, lane %d) (%d/3)"%[oo.card.name,eff_atk(oo),oo.hp,"avversaria" if oo.side!=side else "tua",oo.lane+1,chosen.size()],"icon":"👑","card":oo.card,"action":func():
-				var types3=oo.card.subtype.split(" ",false)
+				var types3=Array(oo.card.subtype.split(" ",false))
 				common_holder.types=types3 if common_holder.types.is_empty() else types3.filter(func(t): return t in common_holder.types)
 				chosen.append(oo); comitato_take(re,oo); step_holder.fn.call()})
 		choice_for(side,"Comitato 3: scegli tre creature scoperte che condividono un tipo (%d/3 scelte)"%chosen.size(),opts)
@@ -839,12 +839,12 @@ func apply_affetto(side,target):
 	if target.covered_by or target.hp<=0:
 		log_msg("💗 Affetto reciproco: bersaglio coperto o morto, effetto a vuoto"); return
 	apply_temp_buff(target,2,2,"Affetto reciproco")
-	var types=target.card.subtype.split(" ",false)
+	var types=Array(target.card.subtype.split(" ",false))
 	var n=0
 	for o in all_creatures(side):
 		if o==target or o.covered_by or o.hp<=0: continue
 		var shared=false
-		for t in o.card.subtype.split(" ",false):
+		for t in Array(o.card.subtype.split(" ",false)):
 			if t in types: shared=true
 		if shared:
 			apply_temp_buff(o,1,1,"Affetto reciproco stesso tipo"); n+=1
@@ -1351,6 +1351,80 @@ func lane_boundary(center):
 			sphere(self,center+Vector3(sx*5.05,0.3,sz*4.02),0.36,Color(0.26,0.5,0.3),Vector3(1.1,0.8,1.0))
 			flower(self,center+Vector3(sx*5.05,0.62,sz*4.02),Color(1,0.72,0.8))
 
+func build_plain_backdrop():
+	# Pianura dipinta dietro il tavolo: cielo pastello, colline lontane,
+	# prato con pennellate e fiori. Shader coerente con la palette morbida
+	# (niente saturazione sparata, niente sfondo bianco).
+	var backdrop=MeshInstance3D.new(); var qm=QuadMesh.new(); qm.size=Vector2(180,44)
+	backdrop.mesh=qm; backdrop.position=Vector3(0,10,-46)
+	var bsh=Shader.new()
+	bsh.code="""shader_type spatial;
+render_mode unshaded, fog_disabled, depth_draw_opaque, cull_disabled;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);
+	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+void fragment(){
+	vec2 uv=UV;
+	// cielo pastello: azzurro polvere in alto, crema all'orizzonte
+	vec3 col=mix(vec3(0.55,0.68,0.82), vec3(0.88,0.86,0.76), smoothstep(0.0,0.52,uv.y));
+	// sole morbido
+	float sun_d=distance(uv*vec2(2.2,1.0), vec2(0.42,0.16));
+	col+=vec3(0.95,0.85,0.62)*smoothstep(0.34,0.0,sun_d)*0.35;
+	// nuvole dipinte a pennellate
+	float cl=noise(vec2(uv.x*9.0+TIME*0.008, uv.y*16.0))*0.65+noise(vec2(uv.x*22.0,uv.y*38.0))*0.35;
+	float cloud=smoothstep(0.62,0.82,cl)*smoothstep(0.42,0.18,uv.y);
+	col=mix(col, vec3(0.94,0.93,0.89), cloud*0.55);
+	// colline lontane blu-verdi
+	float hill1=0.50+sin(uv.x*9.0+1.3)*0.018+sin(uv.x*23.0)*0.008;
+	col=mix(col, vec3(0.45,0.58,0.52), smoothstep(hill1,hill1+0.012,uv.y));
+	// colline vicine verde salvia
+	float hill2=0.56+sin(uv.x*7.0+4.0)*0.022+sin(uv.x*17.0+2.0)*0.010;
+	vec3 hill_col=mix(vec3(0.42,0.60,0.40), vec3(0.55,0.68,0.44), noise(uv*vec2(30.0,60.0)));
+	col=mix(col, hill_col, smoothstep(hill2,hill2+0.012,uv.y));
+	// pianura: prato a pennellate orizzontali, più caldo verso il basso
+	float meadow=smoothstep(0.63,0.645,uv.y);
+	float brush=noise(vec2(uv.x*55.0, uv.y*260.0))*0.6+noise(vec2(uv.x*14.0, uv.y*60.0))*0.4;
+	vec3 grass=mix(vec3(0.48,0.66,0.40), vec3(0.68,0.76,0.48), brush);
+	grass=mix(grass, vec3(0.76,0.74,0.50), smoothstep(0.78,1.0,uv.y)*0.45);
+	col=mix(col, grass, meadow);
+	// sentiero chiaro che si perde nella pianura
+	float path=abs(uv.x-(0.5+sin(uv.y*7.0)*0.03*(uv.y-0.63)));
+	col=mix(col, vec3(0.84,0.78,0.62), smoothstep(0.035,0.012,path)*meadow*0.5);
+	// fiori sparsi nel prato
+	vec2 fuv=uv*vec2(260.0,130.0); vec2 cell=floor(fuv);
+	float fl=step(0.988,hash(cell))*smoothstep(0.45,0.2,distance(fract(fuv),vec2(0.5)))*meadow;
+	vec3 fl_col=mix(vec3(0.95,0.80,0.82), vec3(0.96,0.88,0.60), step(0.5,hash(cell+7.0)));
+	col=mix(col, fl_col, fl*0.8);
+	// alberi lontani: macchie scure sulla linea delle colline
+	float tree=noise(vec2(uv.x*90.0,0.0));
+	float tree_band=smoothstep(0.035,0.0,abs(uv.y-(hill2+0.012)))*step(0.55,tree);
+	col=mix(col, vec3(0.30,0.47,0.34), tree_band*0.7);
+	ALBEDO=col;
+}
+"""
+	var bsm=ShaderMaterial.new(); bsm.shader=bsh; backdrop.material_override=bsm
+	backdrop.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(backdrop)
+	# Prato che continua sotto e intorno al tavolo fino all'orizzonte dipinto.
+	var ground=MeshInstance3D.new(); var gpm=PlaneMesh.new(); gpm.size=Vector2(260,78)
+	ground.mesh=gpm; ground.position=Vector3(0,-3.78,-2)
+	var gsh=Shader.new()
+	gsh.code="""shader_type spatial;
+render_mode diffuse_lambert, specular_disabled;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);
+	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+void fragment(){
+	float patch=noise(UV*vec2(36.0,26.0))*0.65+noise(UV*vec2(120.0,90.0))*0.35;
+	vec3 col=mix(vec3(0.44,0.62,0.39), vec3(0.63,0.73,0.47), patch);
+	col=mix(col, vec3(0.72,0.72,0.50), smoothstep(0.75,1.0,UV.y)*0.35);
+	vec2 fuv=UV*vec2(520.0,380.0); vec2 cell=floor(fuv);
+	col=mix(col, vec3(0.95,0.84,0.78), step(0.994,hash(cell))*smoothstep(0.45,0.2,distance(fract(fuv),vec2(0.5)))*0.7);
+	ALBEDO=col; ROUGHNESS=0.95;
+}
+"""
+	var gsm=ShaderMaterial.new(); gsm.shader=gsh; ground.material_override=gsm
+	ground.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(ground)
+
 func build_world():
 	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-48,-34,0)
 	sun.light_color=Color(0.98,0.9,0.8); sun.light_energy=0.62; sun.shadow_enabled=true
@@ -1372,6 +1446,7 @@ func build_world():
 	e.glow_enabled=false
 	env.environment=e; add_child(env)
 	cam=Camera3D.new(); cam.position=Vector3(0,21.5,29.5); cam.fov=46; add_child(cam); cam.look_at(Vector3(0,0.2,-0.4))
+	build_plain_backdrop()
 	# tavolo di legno caldo sotto i tappetini (prospettiva 2.5D tipo TCG online)
 	var table=rbox(self,Vector3(0,-0.98,0),Vector3(48,0.95,28.5),Color.WHITE)
 	for ch in table.get_children(): ch.material_override=pbr_mat("wood028",Color(0.78,0.66,0.54),7.0)
@@ -5219,6 +5294,7 @@ func playability_reason(card):
 		for o in players[0].objects:
 			if o.card.name==card.name: return "Leggendaria già in campo"
 		if legendary_terrain_in_field(card): return "Terreno leggendario unico in campo: già in campo"
+	if card.kind=="Magia reliquia": return "" # reliquia: diretta a destra, nessun Terreno/lane
 	# almeno una lane legale?
 	var any_lane=false
 	for lane in 3:
@@ -5227,6 +5303,7 @@ func playability_reason(card):
 	if not any_lane: return "nessuna lane legale"
 	return ""
 func lane_legality(card,lane,target_side):
+	if card.kind=="Magia reliquia": return [false,"reliquia: giocala direttamente, sta a destra senza Terreno"]
 	var st=players[target_side].lanes[lane]
 	match card.kind:
 		"Terreno":
@@ -5268,6 +5345,7 @@ func hint_text_now():
 		var c=players[0].hand[selected_hand]
 		var reason=playability_reason(c)
 		if reason!="": return "✋ %s selezionata ma NON giocabile ora: %s. Clicca un'altra carta o ANNULLA."%[c.name,reason]
+		if c.kind=="Magia reliquia": return "🏺 %s (costo %s): reliquia, cliccala in mano per giocarla direttamente a destra, senza Terreno/lane."%[c.name,cost_text(c)]
 		return "✋ %s (costo %s): clicca una lane VERDE evidenziata per giocarla, o trascinala lì. Rosso = illegale (motivo sulla lane)."%[c.name,cost_text(c)]
 	if selected_attacker:
 		return "⚔ %s pronta ad attaccare (%d attacco): clicca la lane avversaria evidenziata o una Struttura lì. ANNULLA per cambiare attaccante."%[selected_attacker.card.name,eff_atk(selected_attacker)]
@@ -5278,7 +5356,7 @@ func hint_text_now():
 			var playable=0
 			for c in players[0].hand:
 				if playability_reason(c)=="": playable+=1
-			return "🎴 Fase %s: %d carte giocabili in mano (bordo verde). Clicca una carta → lane verde. Trascina una creatura su una Struttura per coprirla (niente mana, solo spostamento %s; capienza 1 (Bordello immane 2 Omini), coperta non bersagliabile). Clicca le tue cose per le azioni attivate. AVANTI quando hai finito."%[PHASES[phase_idx],playable,"disponibile" if moves_left>0 else "già usato"]
+			return "🎴 Fase %s: %d carte giocabili in mano (bordo verde). Clicca una carta → lane verde; reliquie clic dirette a destra senza terreno. Trascina una creatura su una Struttura per coprirla (niente mana, solo spostamento %s; capienza 1 (Bordello immane 2 Omini), coperta non bersagliabile). Clicca le tue cose per le azioni attivate. AVANTI quando hai finito."%[PHASES[phase_idx],playable,"disponibile" if moves_left>0 else "già usato"]
 		6:
 			var ready=0
 			for cr in all_creatures(0):
@@ -5643,6 +5721,9 @@ func refresh_ui():
 				selected_hand=idx; drag_hand_idx=idx; show_card(players[0].hand[idx])
 				var sel_reason=playability_reason(c)
 				if sel_reason!="": log_msg("✋ %s selezionata ma non giocabile ora: %s"%[c.name,sel_reason])
+				elif c.kind=="Magia reliquia":
+					log_msg("🏺 %s: reliquia giocata direttamente a destra, senza Terreno/lane"%c.name)
+					drag_hand_idx=-1; play_selected_on_lane(-1,0); return
 				else: log_msg("✋ %s selezionata (costo %s): clicca una lane VERDE evidenziata o trascinala lì"%[c.name,cost_text(c)])
 				if c.name=="Fauno performativo" and phase_idx in [5,7] and not screenshot_mode:
 					var fc=c
@@ -5661,7 +5742,9 @@ func refresh_ui():
 				var was_drag=drag_ghost!=null
 				if drag_ghost: drag_ghost.queue_free(); drag_ghost=null
 				hide_lane_glows(); drag_hand_idx=-1
-				if was_drag:
+				if was_drag and c.kind=="Magia reliquia":
+					selected_hand=idx; play_selected_on_lane(-1,0)
+				elif was_drag:
 					var la=lane_at(get_viewport().get_mouse_position())
 					if la<0: log_msg("⚠ Rilasciata lontano dalle lane: %s resta in mano (trascinala su una lane verde)"%c.name)
 					else:
@@ -5813,7 +5896,8 @@ func play_selected_on_lane(lane,target_side=0,actor=0,hand_idx=-1):
 			players[actor].vegetali-=4; log_msg("🌿 Richiamo della natura: pagati 4 vegetali invece del costo di mana (restano %d)"%players[actor].vegetali)
 		else: pay(actor,eff_cost(actor,card))
 		players[actor].hand.remove_at(idx); if actor==0: selected_hand=-1
-		log_msg("🎴 Giocata "+card.name)
+		if card.kind=="Magia reliquia": log_msg("🏺 Giocata reliquia %s direttamente a destra, senza Terreno/lane"%card.name)
+		else: log_msg("🎴 Giocata "+card.name)
 		if card.kind in ["Magia oggetto","Magia reliquia"]:
 			burst(self,Vector3(18.7,1.6,2.5 if actor==0 else -2.5),EL_COLORS[identity(card)[0]],40)
 			resolve_magic(actor,card,lane,target_side)
@@ -7547,6 +7631,9 @@ func ai_play_score(card,lane,target_side=1):
 					if card.prod.has(id): sc+=1.0
 		return sc
 	if card.kind=="Incantesimo": st=players[target_side].lanes[lane]
+	if card.kind=="Magia reliquia":
+		var plan_r=ai_magic_plan(card)
+		return plan_r.score-cost_total(card)*0.3 if lane==0 else -999.0 # diretta a destra, lane solo sentinella
 	if not st: return -999.0
 	if card.kind=="Creatura":
 		if not identity_lane_ok(1,card,lane): return -999.0
@@ -7653,7 +7740,8 @@ func ai_play_card(card,lane,free=false,target_side=1):
 	elif not free: pay(1,eff_cost(1,card))
 	players[1].hand.erase(card)
 	if is_magia(card): magic_played(1,card)
-	log_msg("🎴 IA gioca %s in lane %d"%[card.name,lane+1])
+	if card.kind=="Magia reliquia": log_msg("🏺 IA gioca %s direttamente a destra, senza Terreno/lane"%card.name)
+	else: log_msg("🎴 IA gioca %s in lane %d"%[card.name,lane+1])
 	if card.kind=="Terreno":
 		place_terrain(1,lane,card)
 	elif card.kind=="Struttura":
@@ -7928,8 +8016,9 @@ func handle_click(pos):
 		if mp_pending_target and p:
 			mp.client_intent({"type":"target","pick":mp_pick_desc(p)}); mp_pending_target=false; return
 		if selected_hand>=0:
-			var la=lane_at(pos); var lane=la/10; var side=la%10
 			var sel_card=players[0].hand[selected_hand] if selected_hand<players[0].hand.size() else null
+			if sel_card and sel_card.kind=="Magia reliquia": play_selected_on_lane(-1,0); return
+			var la=lane_at(pos); var lane=la/10; var side=la%10
 			if side==0: play_selected_on_lane(lane,0); return
 			elif sel_card and sel_card.kind=="Incantesimo": play_selected_on_lane(lane,1); return
 		if p and p.kind=="Creatura" and p.side==0 and phase_idx==6:
@@ -7952,8 +8041,9 @@ func handle_click(pos):
 		if not p: log_msg("⏳ Turno IA: aspetta, puoi comunque cliccare le cose per vedere le carte")
 		return
 	if selected_hand>=0:
-		var la=lane_at(pos)
 		var sel_card=players[0].hand[selected_hand] if selected_hand<players[0].hand.size() else null
+		if sel_card and sel_card.kind=="Magia reliquia": hide_lane_glows(); play_selected_on_lane(-1,0); return
+		var la=lane_at(pos)
 		if la<0 or sel_card==null:
 			log_msg("✋ Carta resta selezionata: clicca una lane evidenziata in verde per giocarla, o ANNULLA SELEZIONE"); return
 		var lane=la/10; var side=la%10
@@ -13706,6 +13796,7 @@ func load_saved_deck():
 
 func show_lane_glows():
 	hide_lane_glows()
+	if selected_hand>=0 and selected_hand<players[0].hand.size() and players[0].hand[selected_hand].kind=="Magia reliquia": return # nessuna lane da evidenziare
 	var card=players[0].hand[selected_hand] if selected_hand>=0 and selected_hand<players[0].hand.size() else null
 	for side in 2:
 		for lane in 3:
@@ -13818,6 +13909,20 @@ func run_playable_test():
 	assert_true(not cr.node.has_meta("stat_label"),"creatura in campo senza attacco/difesa visibili")
 	show_card(cr.card,cr); await get_tree().process_frame
 	assert_true(stat_badge.text.contains("ATTACCO"),"click creatura mostra attacco/vita: "+stat_badge.text)
+	# reliquia diretta a destra: nessun Terreno/lane richiesto
+	players[0].hand=[find_card("Pietra di legno")]; players[0].mana={"Generico":2}; phase_idx=5; turn_owner=0; selected_hand=0
+	assert_true(playability_reason(players[0].hand[0])=="","reliquia giocabile senza scegliere lane")
+	assert_true(not lane_legality(players[0].hand[0],0,0)[0],"reliquia non si piazza su lane/terreno")
+	show_lane_glows(); assert_true(lane_glows.is_empty(),"reliquia: nessuna lane evidenziata")
+	play_selected_on_lane(-1,0); await get_tree().process_frame
+	assert_true(players[0].objects.any(func(o): return o.card.name=="Pietra di legno" and o.lane==-1),"reliquia giocata diretta a destra (lane -1)")
+	var ai_lanes_bak=players[1].lanes.duplicate(); players[1].lanes=[null,null,null]
+	assert_true(ai_play_score(find_card("Pietra di legno"),0)>-100,"IA: reliquia valutabile senza terreni")
+	players[1].lanes=ai_lanes_bak
+	players[1].hand=[find_card("Pietra di legno")]; players[1].mana={"Generico":2}; turn_owner=1; phase_idx=5
+	mp_execute_intent({"type":"play","hand_idx":0,"lane":-1,"target_side":0}); await get_tree().process_frame
+	assert_true(players[1].objects.any(func(o): return o.card.name=="Pietra di legno"),"multiplayer host: reliquia client giocata senza lane")
+	turn_owner=0; phase_idx=5
 	var rel=spawn_object_free(1,0,find_card("Pietra di Howller"))
 	refresh_ui(); await get_tree().process_frame
 	assert_true(rel.node==null and relic_layer.get_child_count()>0,"reliquia come carta a destra, non nel terreno")
@@ -14846,7 +14951,7 @@ func run_omini_test():
 	test_assert(membri.size()==3,"Comitato: 3 membri sotto controllo del Re")
 	membri[0].hp=0; check_deaths(); await get_tree().create_timer(0.3).timeout
 	test_assert(is_indestructible(re),"Comitato: un membro lascia, almeno uno resta, Re protetto")
-	for cr in membri: cr.hp=0
+	for cr in membri: cr.ossessione=false; cr.hp=0
 	check_deaths(); await get_tree().create_timer(0.3).timeout
 	test_assert(not is_indestructible(re),"Comitato: nessun membro in campo, Re non protetto")
 	# Omino di cristallo offerta
