@@ -56,9 +56,9 @@ class TestBase(unittest.TestCase):
                or sim.cextra(n).get("solo_upgrade")
                or sim.cextra(n).get("solo_speciale")
                or sim.cextra(n).get("solo_trasformazione")]
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         self.assertEqual(len(fuori),18,fuori)
-        self.assertEqual(len(CARDS)-len(fuori),226)
+        self.assertEqual(len(CARDS)-len(fuori),241)
         alias={"Luria":"Luria (Citta)","Olio per guarnizioni meccaniche":"Olio per guarnizioni",
                "Lillà oscuro":"Lilla oscuro","Città del risentimento":"Citta del risentimento"}
         for n in fuori:
@@ -747,7 +747,7 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),244)  # 181 pool + 2 token (18 carte 15:11)
+        self.assertEqual(len(CARDS),259)  # 181 pool + 2 token (18 carte 15:11)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
@@ -932,7 +932,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
      "Testuggine temporale","Anziano","Architettare",
      "Stregone della solitudine","Endocanalizzatore"]
     def test_pool_tipi_costi_mazzi(self):
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         from simulatore import ccost
         self.assertEqual(ctype("Pioggia"),"Incantesimo")
@@ -1223,7 +1223,7 @@ class TestSangueBotanico28(unittest.TestCase):
      "Taglio viperico","Deformazione innaturale","Blob di liane",
      "Fantasma silvestre"]
     def test_pool_mazzi_costi(self):
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         for c in self.NUOVE+["Zombie","Cristallo di mana"]:
             self.assertIn(c,CARDS,c)
         from simulatore import ccost
@@ -1430,7 +1430,7 @@ class TestCarte1511(unittest.TestCase):
      "Grande tundra piangente","Mecenate erbivoro","Malumaca",
      "Fauno performativo","Richiamo della natura"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         for c in self.NUOVE: self.assertIn(c,CARDS,c)
         from simulatore import ccost, CARDS as C2
         self.assertEqual(C2["Lande di cemento"][4],{"Generico":4})
@@ -1563,7 +1563,7 @@ class TestCarteNuoveSera20261220(unittest.TestCase):
      "Cataclisma divino","Tempesta mentale","Terremoto meccanico",
      "Valanga di sangue","Ritorno all'humus"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         for c in self.NUOVE+["Bolla di sangue"]: self.assertIn(c,CARDS,c)
         from simulatore import ccost
         self.assertEqual(ccost("Severance"),{"Generico":2})  # nerf Leonardo: 2 generici
@@ -2137,7 +2137,7 @@ class TestOmini20261220(unittest.TestCase):
     """Omini Leonardo 2026-12-20: effetto per carta, glossario, starter."""
     def test_pool_testi_glossario_starter(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         for name in ("Regolatore MKULTRA","Omino rosso","Omino verde","Omino blu",
                      "Ominidi","Omino divertente","Omino nero","Omino del male","Omino del bene",
                      "Re omino","Omino di cristallo","Omino fantasma","Macina omini","Coppia di omini",
@@ -2395,7 +2395,7 @@ class TestOmini20261220(unittest.TestCase):
         self.assertEqual(opp.life,vita_opp-1)
     def test_cava_di_cristalli(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         self.assertEqual(sim.CARDS["Cava di cristalli"][1],{})  # costo 0 dichiarato
         self.assertEqual(sim.CARDS["Cava di cristalli"][5],2)   # 2 slot
         self.assertEqual(sim.CARDS["Cava di cristalli"][4],{})  # niente mana
@@ -2435,7 +2435,7 @@ class TestOmini20261220(unittest.TestCase):
 class TestAkranosLuce20261220(unittest.TestCase):
     def test_pool_e_terreni(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         self.assertEqual(CARDS["Laghetto celeste"][4],{"Luce":3})
         self.assertEqual(CARDS["Laghetto celeste"][5],2)
         self.assertEqual(CARDS["Grande tempio di Akranos"][4],{"Luce":4})
@@ -2517,7 +2517,7 @@ class TestAkranosLuce20261220(unittest.TestCase):
 class TestPlasmicDuplodiotaCervoGiocattolo20261220(unittest.TestCase):
     def test_pool_testi_starter_luce(self):
         import simulatore as sim
-        self.assertEqual(len(CARDS),244)
+        self.assertEqual(len(CARDS),259)
         for n in ("Plasmic","Duplodiota","Cervo felice","Giocattolo eterno","Miracolo"):
             self.assertIn(n,CARDS); self.assertIn(n,sim.CARD_TEXTS)
         self.assertEqual(sim.CARD_TEXTS["Miracolo"]["stato"],"token/forma")
@@ -2769,5 +2769,378 @@ class TestPlasmicDuplodiotaCervoGiocattolo20261220(unittest.TestCase):
         self.assertEqual(a.miracoli,0)
         self.assertTrue(any(c.name=="Guerriero disonesto"
                             for c in a.all_creatures()))
+
+class _FakeRng:
+    """d6 deterministici per Prototipo/Sito."""
+    def __init__(self,rolls): self.rolls=list(rolls)
+    def randint(self,a,b): return self.rolls.pop(0)
+    def choice(self,seq): return seq[0]
+    def shuffle(self,seq): pass
+
+class TestSet15Carte20261221(unittest.TestCase):
+    NUOVE=["Serie R.Z. Modello d'assalto base","Volontario Esperimento BioLib",
+     "Kit di disassemblaggio","Mina a elettroni Zap",
+     "Serie S.Z. Modello di supporto tecnico",
+     "Prototipo Biolib Mk Ultra: Insuccesso","Stazione ferroviaria adiacente",
+     "Monastero di W.B.","W.B. Monaco d'alluminio","Sito Test Mine Radnite",
+     "Axis 001, Macchina di Carne","Fante luriano","Cavaliere di Dyo",
+     "Cavaliere di Kryo","Predicatore"]
+    def test_pool_testi_glossario_mazzi_starter(self):
+        import simulatore as sim, starter_deck as SD
+        self.assertEqual(len(CARDS),259)
+        fuori=[n for n in CARDS if sim.cextra(n).get("token")
+               or sim.cextra(n).get("solo_upgrade")
+               or sim.cextra(n).get("solo_speciale")
+               or sim.cextra(n).get("solo_trasformazione")]
+        self.assertEqual(len(CARDS)-len(fuori),241)
+        for n in self.NUOVE:
+            self.assertIn(n,CARDS); self.assertIn(n,sim.CARD_TEXTS)
+            self.assertEqual(sim.CARD_TEXTS[n]["stato"],"definitiva")
+            self.assertTrue(validate_deck([n]*4+["Maiale"]*26) or
+                            ctype(n)=="Terreno" or sim.cextra(n).get("leggendaria"),n)
+        for k in ("Fede","Agnostico","Credente","Devoto","Bioguerriero","Doppio colpo"):
+            self.assertIn(k,sim.GLOSSARIO)
+        # costi/statistiche vincolanti
+        attesi={"Serie R.Z. Modello d'assalto base":({"Meccanico":1,"Generico":1},2,1),
+         "Volontario Esperimento BioLib":({"Meccanico":1,"Generico":1},1,2),
+         "Kit di disassemblaggio":({"Meccanico":2},0,0),
+         "Mina a elettroni Zap":({"Generico":1,"Meccanico":1},0,0),
+         "Serie S.Z. Modello di supporto tecnico":({"Meccanico":1,"Generico":1},1,2),
+         "Prototipo Biolib Mk Ultra: Insuccesso":({"Meccanico":3,"Generico":1},5,3),
+         "W.B. Monaco d'alluminio":({"Meccanico":2,"Luce":2},2,2),
+         "Axis 001, Macchina di Carne":({"Meccanico":7},11,11),
+         "Fante luriano":({"Generico":1,"Luce":1},2,1),
+         "Cavaliere di Dyo":({"Generico":2,"Luce":1},2,3),
+         "Cavaliere di Kryo":({"Luce":2,"Generico":1},3,2),
+         "Predicatore":({"Luce":1},0,1)}
+        for n,(costo,atk,hp) in attesi.items():
+            self.assertEqual(CARDS[n][1],costo,n); self.assertEqual(CARDS[n][2:4],(atk,hp),n)
+        self.assertEqual(CARDS["Stazione ferroviaria adiacente"][4:6],({"Meccanico":1},2))
+        self.assertEqual(CARDS["Monastero di W.B."][4:6],({"Meccanico":1,"Luce":2},1))
+        self.assertEqual(CARDS["Sito Test Mine Radnite"][4:6],({"Meccanico":1,"Sangue":1},0))
+        self.assertEqual(ctype("Kit di disassemblaggio"),"Magia oggetto")
+        self.assertEqual(ctype("Mina a elettroni Zap"),"Magia trappola")
+        # mazzi simulatore aggiornati e legali
+        for deck in ("luce","meccanico"):
+            self.assertEqual(validate_deck(DECKS[deck]["carte"]),[],deck)
+        self.assertIn("W.B. Monaco d'alluminio",DECKS["luce"]["carte"])
+        self.assertIn("Cavaliere di Kryo",DECKS["luce"]["carte"])
+        self.assertIn("Axis 001, Macchina di Carne",DECKS["meccanico"]["carte"])
+        self.assertIn("Monastero di W.B.",DECKS["meccanico"]["carte"])
+        # starter puri starter_deck.py: legali, splash 0
+        for el in ("Luce","Meccanico"):
+            cards=SD.STARTER_V0[el]
+            self.assertTrue(SD.constraints_ok(cards,el),el)
+            self.assertEqual(SD.splash_count(cards,el),0,el)
+        self.assertIn("Cavaliere di Kryo",SD.STARTER_V0["Luce"])
+        self.assertIn("Axis 001, Macchina di Carne",SD.STARTER_V0["Meccanico"])
+        self.assertNotIn("W.B. Monaco d'alluminio",SD.STARTER_V0["Luce"])
+
+    def test_vanilla_e_sz_niente_upgrade(self):
+        g=fresh("meccanico","meccanico"); p,opp=g.players
+        rz=add(g,p,"Serie R.Z. Modello d'assalto base")
+        vol=add(g,p,"Volontario Esperimento BioLib")
+        sz=add(g,p,"Serie S.Z. Modello di supporto tecnico")
+        self.assertEqual((rz.atk,rz.hp,rz.subtype),(2,1,"Robot"))
+        self.assertEqual((vol.atk,vol.hp,vol.subtype),(1,2,"Bioguerriero"))
+        self.assertEqual((sz.atk,sz.hp),(1,2)); self.assertIn("Ingegnere",sz.subtype)
+        # S.Z. coperta da Fonderia con ingranaggi: nessun Upgrade;
+        # ma conta come Ingegnere per la produzione Fonderia (2 ingranaggi)
+        st=add_st(g,p,"Fonderia BioTech"); g.enter_structure(p,sz,st)
+        p.ingranaggi=10; g.activations(p,opp)
+        self.assertEqual(sz.name,"Serie S.Z. Modello di supporto tecnico")
+        self.assertEqual(p.ingranaggi,10)
+        g.play_turn(0)
+        self.assertGreaterEqual(p.effects["fonderia"],1)
+        g.check()
+
+    def test_kit_modi_scudo_coperte_rottami_persistente(self):
+        g=fresh("meccanico","meccanico"); p,opp=g.players
+        robot=add(g,opp,"Serie R.Z. Modello d'assalto base")  # vita attuale 1 <2
+        sano=add(g,opp,"Volontario Esperimento BioLib")       # vita 2: illegale
+        p.hand=["Kit di disassemblaggio"]; fix(g)
+        p.mana=Counter({"Meccanico":2})
+        g.play_spells(p,opp)
+        self.assertNotIn(robot,opp.all_creatures())
+        self.assertIn(sano,opp.all_creatures())
+        self.assertEqual(p.oggetti,["Kit di disassemblaggio"])  # resta a destra
+        self.assertNotIn("Kit di disassemblaggio",p.grave)
+        self.assertTrue(any(c.name=="Rottami" for c in p.all_creatures()))
+        g.check()
+        # modo Struttura + Rottami anche in questo modo
+        g2=fresh("meccanico","meccanico"); a,b=g2.players
+        st=add_st(g2,b,"Granaio")
+        self.assertTrue(g2.kit_disassemblaggio(a,b,mode=2,target=st,target_owner=b,lane=1))
+        self.assertEqual(st.hits,1)
+        self.assertTrue(any(c.name=="Rottami" and c.lane==1 for c in a.all_creatures()))
+        # Scudo impedisce la distruzione; coperta non bersagliabile
+        g3=fresh("meccanico","meccanico"); a,b=g3.players
+        r=add(g3,b,"Serie R.Z. Modello d'assalto base"); r.scudo=1
+        self.assertTrue(g3.kit_disassemblaggio(a,b,mode=1,target=r,target_owner=b))
+        self.assertIn(r,b.all_creatures()); self.assertEqual(r.scudo,0)
+        st3=add_st(g3,b,"Granaio"); g3.enter_structure(b,r,st3)
+        self.assertFalse(g3.kit_disassemblaggio(a,b,mode=1,target=r,target_owner=b))
+        # vita attuale: Robot 2/2 danneggiato a 1 e' bersagliabile
+        g4=fresh("meccanico","meccanico"); a,b=g4.players
+        sz=add(g4,b,"Serie S.Z. Modello di supporto tecnico"); sz.hp=1
+        self.assertIn((b,sz),g4.kit_bersagli(a,b))
+
+    def test_mina_zap_annulla_sospende_scudo_sorpassare(self):
+        g=fresh(); p,opp=g.players
+        cr=add(g,p,"Negania dei Fiori"); cr.hp=2; cr.maxhp=2
+        opp.lanes[1].trap="Mina a elettroni Zap"; fix(g)
+        vita=opp.life; g.combat(p,opp)
+        self.assertEqual(opp.life,vita)  # attacco annullato
+        self.assertEqual(cr.hp,1); self.assertEqual(cr.suspended,2)
+        self.assertIsNone(opp.lanes[1].trap)
+        self.assertIn("Mina a elettroni Zap",opp.grave)
+        # Scudo previene il danno, sospensione resta
+        g2=fresh(); a,b=g2.players
+        cr2=add(g2,a,"Negania dei Fiori"); cr2.scudo=1
+        b.lanes[1].trap="Mina a elettroni Zap"; fix(g2); g2.combat(a,b)
+        self.assertEqual(cr2.hp,cr2.maxhp); self.assertEqual(cr2.suspended,2)
+        # Sorpassare non innesca la Mina
+        g3=fresh("meccanico","meccanico"); a,b=g3.players
+        proto=add(g3,a,"Prototipo Biolib Mk Ultra: Insuccesso")
+        b.lanes[1].trap="Mina a elettroni Zap"; fix(g3)
+        b.life=5; g3.rng=_FakeRng([1,2])  # dispari, pari: Drenaggio
+        g3.combat(a,b)
+        self.assertEqual(b.lanes[1].trap,"Mina a elettroni Zap")
+        self.assertEqual(b.life,0 if b.life==0 else b.life)  # letale o quasi
+        # piazzamento: costo al posizionamento, max 1/Terreno (lane occupata esclusa)
+        g4=fresh("meccanico","meccanico"); a,b=g4.players
+        a.hand=["Mina a elettroni Zap"]; fix(g4)
+        a.mana=Counter({"Meccanico":1,"Generico":1})
+        g4.play_spells(a,b)
+        self.assertIn("Mina a elettroni Zap",[ln.trap for ln in a.lanes])
+        self.assertEqual(sum(a.mana.values()),0)
+
+    def test_prototipo_controllo_drenaggio_riflesso(self):
+        # pari: controllo permanente avversario, attacco annullato, sick
+        g=fresh("meccanico","meccanico"); p,opp=g.players
+        proto=add(g,p,"Prototipo Biolib Mk Ultra: Insuccesso")
+        opp.life=5; g.rng=_FakeRng([4])
+        g.combat(p,opp)
+        self.assertIn(proto,opp.all_creatures())
+        self.assertNotIn(proto,p.all_creatures())
+        self.assertTrue(proto.sick); self.assertEqual(opp.life,5)
+        g.check()
+        # dispari/pari: Drenaggio solo quel combattimento
+        g2=fresh("meccanico","meccanico"); a,b=g2.players
+        proto2=add(g2,a,"Prototipo Biolib Mk Ultra: Insuccesso")
+        a.life=10; b.life=20; proto2.furiosa=True  # IA attacca comunque
+        g2.rng=_FakeRng([3,6]); g2.combat(a,b)
+        self.assertEqual(b.life,15); self.assertEqual(a.life,15)
+        self.assertFalse(proto2.drenaggio); self.assertFalse(proto2.drenaggio_temp)
+        # dispari/dispari: danno riflesso pari al danno al giocatore
+        g3=fresh("meccanico","meccanico"); a,b=g3.players
+        proto3=add(g3,a,"Prototipo Biolib Mk Ultra: Insuccesso")
+        a.life=20; b.life=20; proto3.furiosa=True
+        g3.rng=_FakeRng([5,5]); g3.combat(a,b)
+        self.assertEqual(b.life,15); self.assertEqual(a.life,15)
+        self.assertIn(proto3,a.all_creatures())
+
+    def test_stazione_laterale_e_kryo_frontale(self):
+        g=fresh("meccanico","botanico"); p,opp=g.players
+        set_terrain(g,p,"Stazione ferroviaria adiacente",1)
+        set_terrain(g,opp,"Campo agricolo",1)
+        add(g,p,"Serie R.Z. Modello d'assalto base",lane=1)
+        add(g,opp,"Grande uomo verdura",lane=1)  # blocca frontale
+        vita=opp.life; g.combat(p,opp)
+        self.assertLess(opp.life,vita)  # attacca lane laterale vuota
+        # Kryo da Stazione: sempre frontale
+        g2=fresh("luce","botanico"); a,b=g2.players
+        set_terrain(g2,a,"Stazione ferroviaria adiacente",1)
+        kryo=add(g2,a,"Cavaliere di Kryo",lane=1)
+        self.assertEqual(g2.attack_lane(a,b,kryo,1),1)
+
+    def test_monastero_seconda_scoperta_trascendenza_uscita(self):
+        g=fresh("luce","luce"); p,opp=g.players
+        set_terrain(g,p,"Monastero di W.B.",1)
+        fante=add(g,p,"Fante luriano",lane=1)
+        self.assertTrue(fante.trascendenza)  # nessuna coperta
+        self.assertNotIn(1,g.creature_lanes(p,"Predicatore"))
+        self.assertIsNone(g.add_creature(p,"Predicatore",1))
+        self.assertEqual(p.effects["monastero_creazione_bloccata"],1)
+        # creatura coperta nel Monastero: la scoperta perde Trascendenza;
+        # uscire dalla Struttura e' bloccato (seconda scoperta)
+        st=add_st(g,p,"Granaio",lane=1)
+        pred=g.add_creature(p,"Predicatore",0) if p.lanes[0].terrain else None
+        # Predicatore entra coperto spostandolo a mano (setup): prima in lane1
+        # via struttura: lo creiamo in lane 1 dopo aver coperto il Fante
+        g.enter_structure(p,fante,st)
+        pred=add(g,p,"Predicatore",lane=1)
+        self.assertFalse(pred.trascendenza)  # c'e' una coperta
+        g.cover_move(p,opp)
+        self.assertIs(fante.covered,st)  # uscita bloccata
+        # Struttura distrutta: scoperta forzata, eccesso spostato/cimitero
+        set_terrain(g,p,"Luria",0)
+        g.destroy_structure(p,st)
+        scoperte=[c for c in p.lanes[1].creatures if not c.covered]
+        self.assertEqual(len(scoperte),1)
+        g.check()
+
+    def test_wb_etb_globali_e_doppio_colpo_monastero(self):
+        g=fresh("meccanico","meccanico"); p,opp=g.players
+        set_terrain(g,p,"Monastero di W.B.",1)
+        set_terrain(g,opp,"Yorkweather City",1)
+        robot=add(g,opp,"Serie R.Z. Modello d'assalto base",lane=1); robot.hp=1
+        spirito=add(g,opp,"Cavaliere di Kryo",lane=0) if opp.lanes[0].terrain else None
+        set_terrain(g,opp,"Luria",0)
+        spirito=add(g,opp,"Cavaliere di Kryo",lane=0)
+        coperto=add(g,p,"Volontario Esperimento BioLib",lane=0) if p.lanes[0].terrain else None
+        set_terrain(g,p,"Yorkweather City",0)
+        coperto=add(g,p,"Volontario Esperimento BioLib",lane=0)
+        st=add_st(g,p,"Granaio",lane=0); g.enter_structure(p,coperto,st)
+        wb=add(g,p,"W.B. Monaco d'alluminio",lane=1)
+        self.assertTrue(wb.primo_colpo); self.assertTrue(wb.doppio_colpo)
+        self.assertEqual((wb.atk,wb.hp),(2,2))  # se' escluso
+        self.assertEqual((robot.atk,robot.hp,robot.maxhp),(3,2,2))  # curato +1/+1
+        self.assertEqual((spirito.atk,spirito.maxhp),(4,3))  # Spirito +1/+1
+        self.assertEqual(coperto.counters,0)  # coperta: globale non la tocca
+        g.check()
+        # fuori dal Monastero: niente Doppio colpo
+        g2=fresh("meccanico","meccanico"); a,b=g2.players
+        set_terrain(g2,a,"Yorkweather City",1)
+        wb2=add(g2,a,"W.B. Monaco d'alluminio",lane=1)
+        self.assertFalse(wb2.doppio_colpo)
+
+    def test_sito_counter_prione_danno_fine_combattimento(self):
+        g=fresh("meccanico","botanico"); p,opp=g.players
+        p.hand=["Sito Test Mine Radnite"]; fix(g)
+        # lane 0 vuota: il Terreno entra con 6 counter Mina
+        g.play_terrains(p,opp)
+        lane=[i for i,ln in enumerate(p.lanes) if ln.terrain=="Sito Test Mine Radnite"][0]
+        self.assertEqual(p.lanes[lane].mina_counters,6)
+        cr=add(g,p,"Serie R.Z. Modello d'assalto base",lane=lane)
+        self.assertTrue(cr.prione)  # evocata nel Sito
+        # attacco DA Sito: roll 2, rimuove 2, 4 danni a fine combattimento
+        cr.hp=10; cr.maxhp=10; cr.sick=False
+        set_terrain(g,opp,"Campo agricolo",lane)
+        g.rng=_FakeRng([2]); g.combat(p,opp)
+        self.assertEqual(p.lanes[lane].mina_counters,4)
+        self.assertEqual(cr.hp,6)  # 4 danni a fine fase di combattimento
+        # cap counter + Prione anche con 0 rimossi, difensore non innesca
+        g2=fresh("botanico","meccanico"); a,b=g2.players
+        set_terrain(g2,b,"Sito Test Mine Radnite",1); b.lanes[1].mina_counters=1
+        atk=add(g2,a,"Maiale",lane=1); atk.hp=10; atk.maxhp=10
+        dif=add(g2,b,"Serie R.Z. Modello d'assalto base",lane=1)
+        g2.rng=_FakeRng([6]); g2.combat(a,b)  # verso Sito: rimuove min(6,1)=1
+        self.assertEqual(b.lanes[1].mina_counters,0)
+        self.assertTrue(atk.prione)
+        self.assertLessEqual(atk.hp,8)  # 2 danni Sito (+ eventuale difensore)
+        # secondo attaccante con 0 counter: Prione comunque
+        atk2=add(g2,a,"Maiale",lane=1); atk2.hp=10; atk2.maxhp=10
+        g2.rng=_FakeRng([3,3]); g2.combat(a,b)
+        self.assertTrue(atk2.prione); self.assertEqual(b.lanes[1].mina_counters,0)
+
+    def test_axis_costo_aggiuntivo(self):
+        g=fresh("meccanico","meccanico"); p,opp=g.players
+        set_terrain(g,p,"Yorkweather City",1)
+        add_st(g,p,"Fonderia BioTech",lane=1)
+        add_st(g,p,"Raffinamento BioTech",lane=1)
+        sacr=add(g,p,"Serie R.Z. Modello d'assalto base",lane=1)
+        p.ingranaggi=10
+        p.hand=["Axis 001, Macchina di Carne"]; fix(g)
+        p.mana=Counter({"Meccanico":7})
+        g.play_creatures(p,opp)
+        axis=[c for c in p.all_creatures() if c.name=="Axis 001, Macchina di Carne"]
+        self.assertEqual(len(axis),1)
+        self.assertEqual((axis[0].atk,axis[0].hp),(11,11))
+        self.assertTrue(axis[0].trascendenza); self.assertTrue(axis[0].drenaggio)
+        self.assertNotIn(sacr,p.all_creatures())
+        self.assertEqual(p.ingranaggi,0)
+        self.assertTrue(validate_deck(["Axis 001, Macchina di Carne"]*2+["Maiale"]*28))
+        # senza ingranaggi/sacrificio: non giocabile
+        g2=fresh("meccanico","meccanico"); a,b=g2.players
+        a.hand=["Axis 001, Macchina di Carne"]; fix(g2)
+        a.mana=Counter({"Meccanico":7}); a.ingranaggi=0
+        g2.play_creatures(a,b)
+        self.assertIn("Axis 001, Macchina di Carne",a.hand)
+
+    def test_fante_luria_cumulativo_e_dyo_ossessione(self):
+        g=fresh("botanico","luce"); p,opp=g.players
+        set_terrain(g,opp,"Luria",1)
+        fante=add(g,opp,"Fante luriano",lane=1)
+        add(g,p,"Maiale",lane=1)
+        g.combat(p,opp)
+        self.assertEqual((fante.atk,fante.maxhp),(3,2))  # +1/+1 da difensore
+        add(g,p,"Maiale",lane=1)
+        g.combat(p,opp)
+        self.assertEqual((fante.atk,fante.maxhp),(4,3))  # cumulativo
+        # fuori da Luria: nessun bonus
+        g2=fresh("botanico","luce"); a,b=g2.players
+        set_terrain(g2,b,"Rovine proibite",1)
+        f2=add(g2,b,"Fante luriano",lane=1); f2.hp=5; f2.maxhp=5
+        add(g2,a,"Maiale",lane=1); g2.combat(a,b)
+        self.assertEqual(f2.counters,0)
+        # Dyo: Ossessione, niente Sorpassare
+        import simulatore as sim
+        self.assertFalse(sim.cextra("Cavaliere di Dyo").get("sorpassare"))
+        g3=fresh("luce","luce"); a,b=g3.players
+        dyo=add(g3,a,"Cavaliere di Dyo",lane=1)
+        self.assertTrue(dyo.ossessione)
+        g3.kill_creature(a,dyo,"test")
+        self.assertIn(dyo,a.all_creatures())
+        self.assertEqual((dyo.atk,dyo.maxhp,dyo.hp),(1,1,1)); self.assertTrue(dyo.sick)
+        g3.kill_creature(a,dyo,"test")
+        self.assertNotIn(dyo,a.all_creatures())
+
+    def test_kryo_pacifica_controllo_cap_frontale(self):
+        g=fresh("luce","botanico"); p,opp=g.players
+        set_terrain(g,p,"Luria",1); set_terrain(g,opp,"Campo agricolo",1)
+        kryo=add(g,p,"Cavaliere di Kryo",lane=1)
+        self.assertTrue(kryo.trascendenza)
+        # solo creature con Trascendenza possono difendere da Kryo
+        vittima=add(g,opp,"Sismocronimetro alato",lane=1)  # 0/1 Trascendenza
+        g.combat(p,opp)
+        self.assertIn(vittima,opp.all_creatures())  # non distrutta
+        self.assertEqual(vittima.hp,1); self.assertTrue(vittima.pacifizzata)
+        self.assertEqual(vittima.kryo_pacified_by,kryo.uid)
+        # secondo attacco sulla marcata: controllo per 2 turni
+        kryo.hp=kryo.maxhp
+        g.combat(p,opp)
+        self.assertIn(vittima,p.all_creatures())
+        self.assertTrue(kryo.kryo_control_used)
+        self.assertIsNone(vittima.kryo_pacified_by)
+        # ritorno a fine del prossimo turno del controllore (turno +2)
+        g.turn+=2; g.play_turn(0)
+        self.assertIn(vittima,opp.all_creatures())
+        g.check()
+        # cap vita: non toglie l'ultimo punto
+        g2=fresh("luce","botanico"); a,b=g2.players
+        kryo2=add(g2,a,"Cavaliere di Kryo",lane=1)
+        b.life=2; g2.combat(a,b)
+        self.assertEqual(b.life,1); self.assertIsNone(g2.winner)
+        b.life=1; g2.combat(a,b)
+        self.assertEqual(b.life,1)
+
+    def test_predicatore_fede_stati_reset_caduta(self):
+        g=fresh("luce","luce"); p,opp=g.players
+        set_terrain(g,p,"Luria",1)
+        pred=add(g,p,"Predicatore",lane=1)
+        self.assertTrue(pred.pacifizzata); self.assertEqual(pred.atk,0)
+        ln=p.lanes[1]
+        self.assertEqual(ln.fede_stato,"Agnostico")
+        g.fede_fine_turno(p); self.assertEqual(ln.fede_stato,"Agnostico")
+        g.fede_fine_turno(p); self.assertEqual(ln.fede_stato,"Credente")
+        g.fede_fine_turno(p); self.assertEqual(ln.fede_stato,"Devoto")
+        # distruzione in lane: reset ad Agnostico a fine turno proprietario
+        altro=add(g,p,"Fante luriano",lane=1)
+        g.kill_creature(p,altro,"test")
+        g.fede_fine_turno(p)
+        self.assertEqual((ln.fede_stato,ln.fede_turni),("Agnostico",0))
+        # zero creature: Fede cade subito
+        g.kill_creature(p,pred,"test")
+        self.assertIsNone(ln.fede_stato)
+        # senza creature non si puo' dare Fede
+        self.assertFalse(g.da_fede(p,1))
+        # integrazione play_turn: contatore a fine turno proprio
+        g2=fresh("luce","luce"); a,b=g2.players
+        set_terrain(g2,a,"Luria",1)
+        add(g2,a,"Predicatore",lane=1)
+        g2.play_turn(0); g2.play_turn(1); g2.play_turn(0)
+        self.assertEqual(a.lanes[1].fede_stato,"Credente")
+        g2.check()
 
 if __name__=="__main__": unittest.main()

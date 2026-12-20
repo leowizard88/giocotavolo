@@ -4,8 +4,8 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 ## Pool incompleti (proxy dichiarati)
 
-- **Luce**: POOL LUCE AMPLIATO 2026-12-20 (Akranos + Cervo felice/Giocattolo eterno di Leonardo): 6 Terreni Luce (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli, Laghetto celeste, Grande tempio di Akranos), creature Luce Angelus Novus, Paladino di Combrance, Urlatore onesto, Akranos sovrano dei cieli, Cervo felice (Animale, Primo colpo, Viaggiare), Guerriero disonesto (Luce/Sangue), Guerriero divergente (Luce/Meccanico); magie Akranos impazzirà, Riposo, Sangue del martire, Giocattolo eterno (reliquia modale) e token Miracolo fuori mazzo. Resta assente una Struttura Luce propria e creature Spirito Luce (Foresta degli spiriti animali inerte negli effetti). Lo starter Luce del simulatore include Cervo felice e Giocattolo eterno e usa ancora qualche carta generica/splash, dichiarato nel simulatore. Nessuna carta Luce è stata inventata.
-- **Meccanico**: POOL INCOMPLETO — PROXY DICHIARATO: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza carte generiche. Lo starter Meccanico usa carte generiche, dichiarato in STARTER-DECK.md. Nessuna carta Meccanico è stata inventata.
+- **Luce**: POOL LUCE AMPLIATO 2026-12-21 (set 15 carte): creature Luce Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo (Spirito, Trascendenza), Predicatore (Fede), W.B. Monaco d'alluminio (Meccanico/Luce, Robot Spirito) e Terreno Monastero di W.B. (1 Meccanico + 2 Luce). Esistono creature Spirito: Foresta degli spiriti animali può attivarsi. Resta assente una Struttura Luce propria. Lo starter Luce del simulatore usa Monastero/Stazione come splash Meccanico dichiarato per W.B.; lo starter Luce puro in starter_deck.py usa solo carte Luce/generiche.
+- **Meccanico**: POOL MECCANICO AMPLIATO 2026-12-21 (set 15 carte): creature Serie R.Z., Volontario Esperimento BioLib, Serie S.Z., Prototipo Biolib Mk Ultra, W.B. Monaco d'alluminio, Axis 001; Magie Kit di disassemblaggio e Mina a elettroni Zap; Terreni Stazione ferroviaria adiacente, Monastero di W.B. (anche Luce), Sito Test Mine Radnite (anche Sangue). Lo starter Meccanico del simulatore non usa più splash Botanico; lo starter Meccanico puro in starter_deck.py esclude Monastero/Sito/W.B. (splash).
 - **Sangue**: POOL AGGIORNATO: Sangue ha anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue (ora 4 Sangue + 2 generici). Nessuna carta Sangue è stata inventata.
 - **Omini**: Gruppo multicolore: costi con Sangue, Botanico, Mente, Luce, Meccanico e generici; uno starter Omini legale usa Terreni di più elementi e identità per lane (almeno un elemento in comune, generiche ovunque).
 
@@ -73,6 +73,11 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Aperto / Aperta** — Un Terreno Aperto (o Aperta) non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.
 - **Mantenimento cumulativo** — Mantenimento che cresce a ogni tuo turno in cui il permanente resta in campo: Akranos sovrano dei cieli costa 1 Luce il primo turno, 2 il secondo, 4 il terzo, raddoppiando ogni turno. Puoi scegliere di non pagare: in quel caso va al cimitero.
 - **Miracolo** — Token fuori dal mazzo creato da Giocattolo eterno (accanto alle reliquie): resta in campo finché non viene consumato. Attivata (fase principale o secondaria) — Consuma un token Miracolo: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno (con i normali inneschi di morte). Non occupa slot, non può essere attaccato e non può stare nel mazzo.
+- **Fede** — Stato di un Terreno, dato da effetti (Predicatore): un Terreno può avere Fede solo se ci sono creature in quella lane e inizia Agnostico. A fine turno del proprietario del Terreno: se in quel turno in quella lane non è stata distrutta nessuna creatura né Struttura, il contatore sale di 1 (2 turni totali = Credente, 3 = Devoto); se c'è stata una distruzione, contatore e stato tornano ad Agnostico. Se non restano creature nella lane o il Terreno lascia il campo, la Fede cade. La Fede non ha effetti propri: carte future la sfrutteranno.
+- **Agnostico** — Primo stato della Fede di un Terreno (0-1 turni senza distruzioni in lane). Vedi Fede.
+- **Credente** — Stato della Fede dopo 2 turni del proprietario senza distruzioni in quella lane. Vedi Fede.
+- **Devoto** — Stato della Fede dopo 3 turni totali del proprietario senza distruzioni in quella lane. Vedi Fede.
+- **Bioguerriero** — Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot.
 
 ## Carte
 
@@ -1295,3 +1300,78 @@ Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Scegl
 Magia oggetto · Token Miracolo · — · stato: token/forma
 
 Token fuori dal mazzo: non può stare nel mazzo. Attivata (fase principale o secondaria) — Consuma questo token: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno. Non occupa slot e non può essere attaccato.
+
+### Serie R.Z. Modello d'assalto base
+Creatura · Robot · 1 Meccanico, 1 Generico 2/1 · stato: definitiva
+
+Nessuna abilità.
+
+### Volontario Esperimento BioLib
+Creatura · Bioguerriero · 1 Meccanico, 1 Generico 1/2 · stato: definitiva
+
+Nessuna abilità.
+
+### Kit di disassemblaggio
+Magia oggetto · 2 Meccanico · stato: definitiva
+
+Magia oggetto. Resta in campo a destra. Quando entra, scegli una modalità: • Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2. • Infliggi 1 colpo a una Struttura bersaglio. In entrambi i casi, crea un token Rottami 0/1 in una tua lane a scelta.
+
+### Mina a elettroni Zap
+Magia trappola · 1 Generico, 1 Meccanico · stato: definitiva
+
+Trappola — Piazzala su una lane pagando il suo costo (massimo una trappola per Terreno). Quando una creatura avversaria attacca questa lane, rivela questa carta: quella creatura subisce 1 danno, viene Sospesa per 2 turni e il suo attacco è annullato. Poi questa carta va al cimitero.
+
+### Serie S.Z. Modello di supporto tecnico
+Creatura · Robot Ingegnere · 1 Meccanico, 1 Generico 1/2 · stato: definitiva
+
+Nessuna abilità. Non può usare Upgrade.
+
+### Prototipo Biolib Mk Ultra: Insuccesso
+Creatura · Bioguerriero · 3 Meccanico, 1 Generico 5/3 · stato: definitiva
+
+Sorpassare. Innesco — Quando attacca, prima dell'attacco lancia un d6: • Pari: l'avversario ne prende il controllo in modo permanente e l'attacco è annullato; può stare in qualsiasi lane ignorando l'identità di mana, con mal d'evocazione. • Dispari: resta tuo e lancia un altro d6 prima di attaccare: pari, ha Drenaggio per questo combattimento; dispari, subisci lo stesso danno che causa al giocatore avversario.
+
+### Stazione ferroviaria adiacente
+Terreno · produce 1 Meccanico, 2 slot Struttura · stato: definitiva
+
+Le creature che attaccano da questo Terreno possono attaccare anche le lane laterali adiacenti.
+
+### Monastero di W.B.
+Terreno · produce 1 Meccanico, 2 Luce, 1 slot Struttura · stato: definitiva
+
+Solo una creatura può rimanere scoperta in questo Terreno: evocare, creare o spostare una seconda creatura scoperta qui è illegale. Se nessuna creatura è coperta in questo Terreno, la creatura scoperta qui ha Trascendenza.
+
+### W.B. Monaco d'alluminio
+Creatura · Robot Spirito · 2 Meccanico, 2 Luce 2/2 · stato: definitiva
+
+Primo colpo. Innesco — Quando entra in campo: • Tutte le creature Robot scoperte in campo vengono curate completamente e prendono +1/+1 permanente. • Tutte le creature Spirito scoperte in campo prendono +1/+1 permanente. Escluso sé stesso da entrambi i bonus. Se viene evocato nel Monastero di W.B., ha Doppio colpo.
+
+### Sito Test Mine Radnite
+Terreno · produce 1 Meccanico, 1 Sangue, 0 slot Struttura · stato: definitiva
+
+Le creature evocate in questo Terreno hanno Prione. Entra in campo con 6 counter Mina. Innesco — Quando qualsiasi creatura attacca da o verso questo Terreno, il proprietario di questo Terreno lancia un d6 e rimuove altrettanti counter Mina (massimo quelli rimasti): a fine fase di combattimento, la creatura che ha attaccato subisce 2 danni per ogni counter rimosso e contrae Prione.
+
+### Axis 001, Macchina di Carne
+Creatura · Robot Bioguerriero Leggendaria · 7 Meccanico 11/11 · stato: definitiva
+
+Leggendaria. Trascendenza. Drenaggio. Costo aggiuntivo: sacrifica una creatura Robot o Bioguerriero che controlli e paga 10 ingranaggi.
+
+### Fante luriano
+Creatura · Umano · 1 Generico, 1 Luce 2/1 · stato: definitiva
+
+Innesco — Quando viene scelto come difensore mentre è sul Terreno Luria, prende +1/+1 permanente.
+
+### Cavaliere di Dyo
+Creatura · Umano · 2 Generico, 1 Luce 2/3 · stato: definitiva
+
+Ossessione.
+
+### Cavaliere di Kryo
+Creatura · Spirito · 2 Luce, 1 Generico 3/2 · stato: definitiva
+
+Trascendenza. Attacca solo la lane frontale. Se attaccando distrugge una creatura, quella creatura invece viene Pacifizzata con 1 vita e marcata da questo Cavaliere di Kryo; se la attacca di nuovo e la distruggerebbe, prendi il controllo di quella creatura per 2 turni (una volta sola). Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Non può togliere l'ultimo punto vita all'avversario.
+
+### Predicatore
+Creatura · Umano · 1 Luce 0/1 · stato: definitiva
+
+Pacifizzata. Innesco — Quando entra in campo, dai Fede al Terreno in cui è posto.

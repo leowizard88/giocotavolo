@@ -364,6 +364,29 @@ CARDS = {
    {"primo_colpo":True,"viaggiare":True}),
  "Giocattolo eterno": C("Magia reliquia",{"Luce":2,"Generico":1},0,0,{},"",False,{"reliquia":True}),
  "Miracolo": C("Magia oggetto",{},0,0,{},"Token Miracolo",False,{"token":True}),
+ # --- Set Leonardo 2026-12-21 (15 carte, pool 259, 241 giocabili) ---
+ # Interpretazioni dichiarate in ../carte-testi.json (nota/glossario) e
+ # nei docstring dei metodi: Kit oggetto persistente a destra, Mina
+ # annulla l'attacco, Prototipo controllo permanente, Monastero seconda
+ # scoperta illegale, W.B. globali anche avversarie solo scoperte,
+ # Sito danno/Prione a fine fase di combattimento, Kryo controllo 2
+ # turni alla seconda distruzione, Fede contatore a fine turno proprio.
+ "Serie R.Z. Modello d'assalto base": C("Creatura",{"Meccanico":1,"Generico":1},2,1,{},"Robot",False),
+ "Volontario Esperimento BioLib": C("Creatura",{"Meccanico":1,"Generico":1},1,2,{},"Bioguerriero",False),
+ "Kit di disassemblaggio": C("Magia oggetto",{"Meccanico":2},0,0,{},"",False,{"oggetto_persistente":True}),
+ "Mina a elettroni Zap": C("Magia trappola",{"Generico":1,"Meccanico":1},0,0,{},"",False),
+ "Serie S.Z. Modello di supporto tecnico": C("Creatura",{"Meccanico":1,"Generico":1},1,2,{},"Robot Ingegnere",False),
+ "Prototipo Biolib Mk Ultra: Insuccesso": C("Creatura",{"Meccanico":3,"Generico":1},5,3,{},"Bioguerriero",False,{"sorpassare":True}),
+ "Stazione ferroviaria adiacente": C("Terreno",{},0,0,{"Meccanico":1},2,"",False),
+ "Monastero di W.B.": C("Terreno",{},0,0,{"Meccanico":1,"Luce":2},1,"",False),
+ "W.B. Monaco d'alluminio": C("Creatura",{"Meccanico":2,"Luce":2},2,2,{},"Robot Spirito",False,{"primo_colpo":True}),
+ "Sito Test Mine Radnite": C("Terreno",{},0,0,{"Meccanico":1,"Sangue":1},0,"",False),
+ "Axis 001, Macchina di Carne": C("Creatura",{"Meccanico":7},11,11,{},"Robot Bioguerriero Leggendaria",False,
+   {"leggendaria":True,"trascendenza":True,"drenaggio":True,"sacrifica_robot_bioguerriero":1,"ingranaggi":10}),
+ "Fante luriano": C("Creatura",{"Generico":1,"Luce":1},2,1,{},"Umano",False),
+ "Cavaliere di Dyo": C("Creatura",{"Generico":2,"Luce":1},2,3,{},"Umano",False,{"ossessione":True}),
+ "Cavaliere di Kryo": C("Creatura",{"Luce":2,"Generico":1},3,2,{},"Spirito",False,{"trascendenza":True}),
+ "Predicatore": C("Creatura",{"Luce":1},0,1,{},"Umano",False,{"pacifizzata":True}),
 }
 def ctype(n): return CARDS[n][0]
 def is_magia(n):
@@ -481,28 +504,42 @@ DECKS = {
   # uomo verdura x2 (splash Botanico), 1 Negania. Luce era debole vs
   # Botanico (37,5/100, 200 partite semi 500, posti scambiati): rinforzo
   # Luce puro senza togliere le firme, da rivalidare con gli stessi semi.
+  # 2026-12-21 set 15 carte: Monastero/Stazione (splash Meccanico
+  # dichiarato, serve a W.B. 2 Meccanico), Fante x2, Dyo, Kryo,
+  # Predicatore x2, W.B., Fontana. Fuori: Campo, Cittadella, Sede,
+  # Falciatore, Agricoltore x3, Negania, 1 Paladino, Lilla'.
   "carte":(["Foresta degli spiriti animali","Luria","Rovine proibite","Monti dei miracoli",
-    "Campo agricolo","Lande di cemento","Cittadella d'argento"]
-   +["Sede del seme","Falciatore per disabilitazioni","Granaio"]
-   +["Agricoltore solitario"]*3+["Cervo felice"]*2
-   +["Negania dei Fiori"]+["Soldato di pietra"]
-   +["Paladino di Combrance"]*3+["Urlatore onesto"]*2
-   +["Lillà oscuro","Ripristino creature","Serenità",
+    "Monastero di W.B.","Stazione ferroviaria adiacente","Cittadella d'argento"]
+   +["Granaio","Fontana della beatitudine"]
+   +["Cervo felice"]*2+["Soldato di pietra"]
+   +["Paladino di Combrance"]*2+["Urlatore onesto"]*2
+   +["Fante luriano"]*2+["Cavaliere di Dyo","Cavaliere di Kryo"]
+   +["Predicatore"]*2+["W.B. Monaco d'alluminio"]
+   +["Ripristino creature","Serenità",
      "Architettare","Piedistallo promateriale","Cataclisma divino",
      "Rubino dell'immortalità","Giocattolo eterno"])},
  "meccanico": {  # splash Botanico leggero: pool Meccanico insufficiente da solo
   "elemento":"Meccanico","inizio":"Yorkweather City",
   # 15:11: Lande, Macinatore, Accumulatore, Soldato. Fuori: Campi giurati,
   # 1 Olio, Semitrappola, Piccolo.
+  # 2026-12-21 set 15 carte: Stazione/Monastero/Sito, R.Z. x3,
+  # Volontario x2, S.Z. x2, Prototipo, W.B., Axis, Kit, Mina.
+  # Fuori: Praterie, Campo, Foresta, Sede, Falciatore, Agricoltore x2,
+  # Maiale, Soldato, Macinatore, Terremoto, Rubino, 1 G.R., 1 Ingegnere,
+  # 1 V.C. Niente splash Botanico: identita' Meccanico (+Luce/Sangue
+  # solo nella produzione di Monastero/Sito).
   "carte":(["Yorkweather City","Centrale di produzione R-13","Big EB 7600",
-    "Praterie","Campo agricolo","Foresta degli spiriti animali","Lande di cemento"]
-   +["Fonderia BioTech","Raffinamento BioTech","Granaio","Caverna","Sede del seme",
-     "Falciatore per disabilitazioni"]
-   +["G.R. Imperfect Machine"]*4+["Ingegnere"]*3+["V.C. 34 Il Vagabondo"]*2
-   +["Agricoltore solitario"]*2+["Maiale","Soldato di pietra"]
-   # 2026-12-20 sera: Terremoto, Rubino. Fuori: 1 Olio, Accumulatore.
-   +["Olio per guarnizioni meccaniche"]+["Macinatore",
-     "Terremoto meccanico","Rubino dell'immortalità"])},
+    "Stazione ferroviaria adiacente","Monastero di W.B.",
+    "Sito Test Mine Radnite","Lande di cemento"]
+   +["Fonderia BioTech","Raffinamento BioTech","Granaio","Caverna"]
+   +["G.R. Imperfect Machine"]*3+["Ingegnere"]*2+["V.C. 34 Il Vagabondo"]
+   +["Serie R.Z. Modello d'assalto base"]*3
+   +["Volontario Esperimento BioLib"]*2
+   +["Serie S.Z. Modello di supporto tecnico"]*2
+   +["Prototipo Biolib Mk Ultra: Insuccesso","W.B. Monaco d'alluminio",
+     "Axis 001, Macchina di Carne"]
+   +["Kit di disassemblaggio","Mina a elettroni Zap",
+     "Terremoto meccanico"])},
  "mente": {
   "elemento":"Mente","inizio":"Città del risentimento",
   # Aggiornato 2026-12-20 con le carte nuove: Agorà, Camera, Torre, Banca,
@@ -750,7 +787,9 @@ class Creature:
      "incorruttibile_base","scudo","drenaggio","patto","prigione","prigione_st","upgrade_ready",
      "indistruttibile","comitato","primo_colpo_dyn","trascendenza_aura","scudo_da_triste",
      "obeso_mana","bordello_turni","trasformato","indistruttibile_temp","akranos_turni",
-     "plasmic","plasmic_turno","salute","miracolo_ritorno")
+     "plasmic","plasmic_turno","salute","miracolo_ritorno",
+     "doppio_colpo_perm","kryo_pacified_by","kryo_control_used",
+     "drenaggio_temp","riflesso_temp")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
@@ -773,6 +812,8 @@ class Creature:
         s.indistruttibile_temp=False; s.akranos_turni=0
         s.plasmic=bool(cextra(name).get("plasmic")); s.plasmic_turno=-1
         s.salute=False; s.miracolo_ritorno=False
+        s.doppio_colpo_perm=False; s.kryo_pacified_by=None
+        s.kryo_control_used=False; s.drenaggio_temp=False; s.riflesso_temp=False
     @property
     def atk(s):
         if s.base_atk_override is not None: base=s.base_atk_override
@@ -781,8 +822,16 @@ class Creature:
     @property
     def subtype(s): return CARDS[s.name][6]
     @property
-    def trascendenza(s): return (s.trascendenza_dyn or s.trascendenza_aura
-                                  or bool(cextra(s.name).get("trascendenza")))
+    def trascendenza(s):
+        if s.trascendenza_dyn or s.trascendenza_aura \
+           or cextra(s.name).get("trascendenza"): return True
+        # Monastero di W.B.: se nessuna creatura coperta in quel Terreno,
+        # la (unica) scoperta ha Trascendenza.
+        if s.owner is not None and not s.covered:
+            ln=s.owner.lanes[s.lane]
+            if ln.terrain=="Monastero di W.B." \
+               and not any(c.covered for c in ln.creatures): return True
+        return False
     @property
     def marino(s): return bool(cextra(s.name).get("marino"))
     @property
@@ -790,7 +839,8 @@ class Creature:
     @property
     def primo_colpo(s): return s.primo_colpo_dyn or bool(cextra(s.name).get("primo_colpo"))
     @property
-    def doppio_colpo(s): return s.double_temp or bool(cextra(s.name).get("doppio_colpo"))
+    def doppio_colpo(s): return (s.double_temp or s.doppio_colpo_perm
+                                  or bool(cextra(s.name).get("doppio_colpo")))
 
 class Structure:
     __slots__=("name","lane","hits","level","defense_bonus","controllo","banca","landa_malus","uid")
@@ -802,11 +852,16 @@ class Structure:
     def maxhits(s): return max(1,(3 if CARDS[s.name][7] else 2)+s.defense_bonus-s.landa_malus)
 
 class Lane:
-    __slots__=("terrain","age","structures","creatures","trap","trap_tokens","enchantments","sangue_counters","terrain_ready")
+    __slots__=("terrain","age","structures","creatures","trap","trap_tokens","enchantments","sangue_counters","terrain_ready",
+               "mina_counters","fede_stato","fede_turni","fede_sporco")
     def __init__(s):
         s.terrain=None; s.age=0; s.structures=[]; s.creatures=[]; s.trap=None; s.trap_tokens=0
         s.enchantments=[]; s.sangue_counters=0  # Incantesimi; Contatori Sangue (Caveau)
         s.terrain_ready=False  # in campo a inizio turno: produce alle Produzioni
+        s.mina_counters=0  # Sito Test Mine Radnite: entra con 6 counter Mina
+        # Fede (2026-12-21): None oppure Agnostico/Credente/Devoto;
+        # fede_turni = turni propri consecutivi senza distruzioni in lane.
+        s.fede_stato=None; s.fede_turni=0; s.fede_sporco=False
 
 ENGINE_VALUE={"Agricoltore solitario":3,"Ingegnere":3,"Bonosmaitropekia":6,
  "Florastasia Papvonka":6,"Sede del seme":8,"Falciatore per disabilitazioni":8,
@@ -833,7 +888,11 @@ ENGINE_VALUE={"Agricoltore solitario":3,"Ingegnere":3,"Bonosmaitropekia":6,
  "Castello soffrire":4,"Prigioni di Saegan":5,"Fumatore incallito":3,
  "Paladino di Combrance":4,"Urlatore onesto":4,"Akranos sovrano dei cieli":8,
  "Sangue del martire":5,"Guerriero disonesto":4,"Guerriero divergente":3,
- "Plasmic":3,"Duplodiota":4,"Cervo felice":3,"Giocattolo eterno":5}
+ "Plasmic":3,"Duplodiota":4,"Cervo felice":3,"Giocattolo eterno":5,
+ "Serie S.Z. Modello di supporto tecnico":3,
+ "Prototipo Biolib Mk Ultra: Insuccesso":2,"W.B. Monaco d'alluminio":6,
+ "Axis 001, Macchina di Carne":8,"Fante luriano":2,"Cavaliere di Dyo":3,
+ "Cavaliere di Kryo":5,"Predicatore":2}
 def creature_value(cr):
     v=2*cr.atk+cr.hp+ENGINE_VALUE.get(cr.name,0)+2*cr.counters
     if cr.name.startswith("G.R."): v+= {"G.R. Imperfect Machine":1,"G.R. Evolving Machine 0.1":3,
@@ -850,6 +909,8 @@ def creature_value(cr):
     if cr.incorruttibile: v+=2
     if cr.scudo: v+=3
     if cr.drenaggio: v+=2
+    if cr.doppio_colpo_perm: v+=2
+    if cr.kryo_pacified_by is not None: v-=1  # a rischio controllo Kryo
     if cr.indistruttibile: v+=4
     if cr.primo_colpo_dyn: v+=2
     if cr.plasmic and cr.name!="Plasmic": v+=2  # puo' riclonare
@@ -871,6 +932,7 @@ class Player:
         rng.shuffle(s.deck)
         s.hand=[]; s.grave=[]; s.lanes=[Lane() for _ in range(3)]
         s.lanes[1].terrain=s.start_terrain; s.lanes[1].age=1; s.lanes[1].terrain_ready=True
+        if s.start_terrain=="Sito Test Mine Radnite": s.lanes[1].mina_counters=6
         s.mana=Counter(); s.vegetali=0; s.ingranaggi=0; s.rinvigorisci=0
         s.germoglia_count=0; s.monti_oggetti=0; s.monti_riuso=0; s.cubo_turno=-1
         s.moved=False; s.treno_usato=False
@@ -894,6 +956,7 @@ class Player:
         s.snapshot_lanes=[None,None,None]  # Ripristino del Paesaggio: fine turno proprio
         s.miracoli=0  # token Miracolo (Giocattolo eterno), accanto alle reliquie
         s.lane_protette={}  # lane -> turno globale in cui niente dichiarazioni di attacco
+        s.oggetti=[]  # Magie oggetto persistenti a destra (Kit di disassemblaggio)
     def capacity(s):
         cap=0
         for ln in s.lanes:
@@ -957,7 +1020,7 @@ class Player:
     def all_structures(s): return [st for ln in s.lanes for st in ln.structures]
     def has_bonosma(s): return any(c.name=="Bonosmaitropekia" and not c.suspended and not c.covered for c in s.all_creatures())  # aura/continuo: solo scoperta
     def card_count(s):
-        n=len(s.deck)+len(s.hand)+len(s.grave)+len(s.reliquie)+len(s.esilio)+s.bisturi_in_campo
+        n=len(s.deck)+len(s.hand)+len(s.grave)+len(s.reliquie)+len(s.esilio)+s.bisturi_in_campo+len(s.oggetti)
         for ln in s.lanes:
             n+=(1 if ln.terrain else 0)+len(ln.structures)+(1 if ln.trap else 0)+len(ln.enchantments)
             n+=sum(1 for c in ln.creatures if not c.token)
@@ -991,6 +1054,7 @@ class Game:
         s.terremoto_da=-1; s.terremoto_a=-1  # Terreni senza produzione
         s.controlli_temporanei=[]  # MKULTRA: (creatura, proprietario, lane, turno)
         s.duplicazioni=[]  # (proprietario, nome, lane, turni rimasti)
+        s.sito_pending=[]  # Sito: (attaccante, proprietario Sito, lane, counter rimossi)
         s.check()
     # --- invarianti ---
     def check(s):
@@ -1024,6 +1088,15 @@ class Game:
                     if st.name=="Torre di controllo":
                         assert not any(c.covered is st for c in ln.creatures), "Torre non copre"
                 assert ln.trap_tokens>=0 and ln.sangue_counters>=0
+                assert 0<=ln.mina_counters<=6, "counter Mina"
+                assert ln.fede_stato in (None,"Agnostico","Credente","Devoto")
+                assert ln.fede_turni>=0
+                if ln.fede_stato is not None:
+                    assert ln.terrain and ln.creatures, "Fede senza creature/Terreno"
+                if ln.terrain=="Monastero di W.B.":
+                    assert sum(1 for c in ln.creatures if not c.covered)<=1, \
+                        "Monastero: piu' di una scoperta"
+                assert all(cextra(o).get("oggetto_persistente") for o in p.oggetti)
                 assert p.cristalli>=0 and p.bolle>=0 and p.miracoli>=0
                 for cr in ln.creatures:
                     assert cr.hp>0, f"{cr.name} hp {cr.hp}"
@@ -1585,6 +1658,8 @@ class Game:
                 for t in c.subtype.split(): by.setdefault(t,[]).append(c)
             return [sorted(v,key=creature_value,reverse=True)[:3]
                     for v in by.values() if len(v)>=3]
+        if p.lanes[re.lane].terrain=="Monastero di W.B." and not re.covered:
+            return []  # seconda scoperta illegale nel Monastero
         cand=[(sum(creature_value(c) for c in g),opp,g) for g in groups(opp)]
         if not cand:
             cand=[(sum(creature_value(c) for c in g),p,g) for g in groups(p)]
@@ -1622,6 +1697,171 @@ class Game:
         s.kill_creature(p,cr,"Catapulta di omini")
         p.effects["catapulta"]+=1; s.damage_player(opp,2,"Catapulta di omini")
         return True
+    # --- Set Leonardo 2026-12-21: Fede, Monastero, controllo, Kit ---
+    def da_fede(s,p,lane):
+        """Dare Fede a un Terreno: solo se ci sono creature in quella
+        lane. Inizia Agnostico; se ha gia' Fede, stato/contatore non si
+        resettano (interpretazione dichiarata)."""
+        ln=p.lanes[lane]
+        if not ln.terrain or not ln.creatures: return False
+        if ln.fede_stato is None:
+            ln.fede_stato="Agnostico"; ln.fede_turni=0; ln.fede_sporco=False
+            p.effects["fede_data"]+=1
+        return True
+    def fede_distruzione(s,p,lane):
+        """Una creatura/Struttura in quella lane e' stata distrutta (o
+        sacrificata/morta: vedi nota in carte-testi.json): il contatore
+        Fede si resetta a fine turno del proprietario."""
+        ln=p.lanes[lane]
+        if ln.fede_stato is not None: ln.fede_sporco=True
+    def fede_controlla(s,p,lane):
+        """Fede cade subito se il Terreno sparisce o non restano creature."""
+        ln=p.lanes[lane]
+        if ln.fede_stato is not None and (not ln.terrain or not ln.creatures):
+            ln.fede_stato=None; ln.fede_turni=0; ln.fede_sporco=False
+            p.effects["fede_caduta"]+=1
+            return False
+        return ln.fede_stato is not None
+    def fede_fine_turno(s,p):
+        """Contatore Fede a fine turno del proprietario del Terreno:
+        turno senza distruzioni in lane +1; 2 turni totali = Credente,
+        3 = Devoto; una distruzione resetta a 0/Agnostico. Le
+        distruzioni prima che la Fede fosse data non contano."""
+        for i,ln in enumerate(p.lanes):
+            if ln.fede_stato is None: continue
+            if not s.fede_controlla(p,i): continue
+            if ln.fede_sporco:
+                ln.fede_turni=0; ln.fede_stato="Agnostico"; ln.fede_sporco=False
+                p.effects["fede_resettata"]+=1
+            else:
+                ln.fede_turni+=1
+                ln.fede_stato=("Devoto" if ln.fede_turni>=3 else
+                               "Credente" if ln.fede_turni>=2 else "Agnostico")
+                p.effects[f"fede_{ln.fede_stato.lower()}"]+=1
+    def monastero_scoperte(s,p,lane):
+        return [c for c in p.lanes[lane].creatures if not c.covered]
+    def monastero_puo_entrare_scoperta(s,p,lane,cr=None):
+        """Monastero di W.B.: una sola creatura scoperta per Terreno.
+        Evocazione/token/effetto che creerebbe la seconda scoperta:
+        illegale. Se cr e' gia' la scoperta presente, puo' restare."""
+        ln=p.lanes[lane]
+        if ln.terrain!="Monastero di W.B.": return True
+        return all(c is cr for c in s.monastero_scoperte(p,lane))
+    def enforce_monastero(s,p,keep=None):
+        """Scoperta forzata (Struttura distrutta, sospensione, ritorno
+        Ossessione): la scoperta gia' presente resta; l'eccesso si
+        sposta scoperto in un'altra lane legale del controllore
+        (identita'/Marino/Monastero rispettati, salvo stolen/trasformato)
+        o va al cimitero se nessuna lane lo ospita (token sparisce)."""
+        for i,ln in enumerate(p.lanes):
+            if ln.terrain!="Monastero di W.B.": continue
+            scoperte=s.monastero_scoperte(p,i)
+            if len(scoperte)<=1: continue
+            keeper=keep if keep in scoperte else scoperte[0]
+            for cr in [c for c in scoperte if c is not keeper]:
+                dest=[j for j,l2 in enumerate(p.lanes) if j!=i and l2.terrain
+                      and puo_restare(cr.name,l2.terrain)
+                      and (identity_ok(cr.name,l2.terrain) or cr.stolen
+                           or cr.trasformato or cr.imprigionata)
+                      and s.monastero_puo_entrare_scoperta(p,j,cr)]
+                ln.creatures.remove(cr)
+                if dest:
+                    cr.lane=dest[0]; cr.covered=None
+                    p.lanes[dest[0]].creatures.append(cr)
+                    p.effects["monastero_spostata"]+=1
+                else:
+                    if not cr.token: p.grave.append(cr.card_name)
+                    p.effects["monastero_cimitero"]+=1
+                s.fede_controlla(p,i)
+            s.refresh_auras(p)
+    def cambia_controllo(s,cr,nuovo,permanente=True,turni=None):
+        """Cambio controllo (Prototipo permanente, Kryo temporaneo):
+        la creatura puo' stare in qualsiasi lane del nuovo controllore
+        (identita' di mana ignorata), salvo Terreno Marino e limite
+        Monastero. Lane preferita: stessa lane frontale, poi le altre.
+        Entra scoperta con mal d'evocazione. Ritorna True se spostata."""
+        vecchio=s.actual_owner(cr)
+        if vecchio is None or nuovo is vecchio: return False
+        dest=[j for j in [cr.lane]+[x for x in range(3) if x!=cr.lane]
+              if nuovo.lanes[j].terrain
+              and puo_restare(cr.name,nuovo.lanes[j].terrain)
+              and s.monastero_puo_entrare_scoperta(nuovo,j)]
+        if not dest: return False
+        lane_vecchia=cr.lane
+        vecchio.lanes[cr.lane].creatures.remove(cr)
+        if not permanente:
+            # scadenza: fine del turno globale turni dopo questo
+            s.controlli_temporanei.append(
+                (cr,vecchio,lane_vecchia,s.turn,nuovo.idx,s.turn+(turni or 2)))
+        cr.lane=dest[0]; cr.covered=None; cr.covered_turns=0
+        cr.owner=nuovo; cr.stolen=True; cr.sick=True
+        nuovo.lanes[dest[0]].creatures.append(cr)
+        s.fede_controlla(vecchio,lane_vecchia)
+        vecchio.clamp_resources(); nuovo.clamp_resources()
+        s.refresh_auras(vecchio); s.refresh_auras(nuovo)
+        return True
+    def kit_bersagli(s,p,opp):
+        """Kit di disassemblaggio, modalita' 1: creatura Robot o
+        Bioguerriero scoperta (propria o avversaria) con vita attuale
+        inferiore a 2. Coperte non bersagliabili; Incorruttibile
+        avversaria non bersagliabile."""
+        out=[]
+        for owner in (p,opp):
+            for c in owner.all_creatures():
+                if c.covered or c.hp>=2: continue
+                if not ({"Robot","Bioguerriero"} & set(c.subtype.split())): continue
+                if owner is opp and c.incorruttibile: continue
+                out.append((owner,c))
+        return out
+    def kit_disassemblaggio(s,p,opp,mode=None,target=None,target_owner=None,lane=None):
+        """Kit (Magia oggetto persistente: resta a destra, effetto alla
+        giocata; riuso Monti dei miracoli ripete l'effetto). Modalita'
+        1: distruggi Robot/Bioguerriero scoperto con vita attuale <2
+        (Scudo impedisce la distruzione). Modalita' 2: 1 colpo a una
+        Struttura a scelta (propria o avversaria). In entrambi i modi
+        crea un token Rottami 0/1 in una tua lane a scelta (rispetta
+        Marino/Monastero: se nessuna lane legale, nessun token).
+        Senza mode/target l'IA sceglie: uccisione avversaria > colpo a
+        Struttura avversaria quasi distrutta > uccisione propria debole."""
+        if mode is None:
+            cand=[(o,c) for o,c in s.kit_bersagli(p,opp) if o is opp]
+            if cand:
+                target_owner,target=max(cand,key=lambda x:creature_value(x[1]))
+                mode=1
+            else:
+                structs=[st for st in opp.all_structures()]
+                if structs:
+                    target=max(structs,key=lambda st:(st.hits>=st.maxhits-1,
+                                                      structure_value(st)))
+                    target_owner=opp; mode=2
+                else:
+                    cand=s.kit_bersagli(p,opp)
+                    if not cand: return False
+                    target_owner,target=min(cand,key=lambda x:creature_value(x[1]))
+                    mode=1
+        if mode==1:
+            if target is None or (target_owner,target) not in s.kit_bersagli(p,opp):
+                return False
+            s.kill_creature(target_owner,target,"Kit di disassemblaggio",destroy=True)
+            p.effects["kit_distrugge"]+=1
+        elif mode==2:
+            if target is None or target not in target_owner.all_structures():
+                return False
+            s.hit_structure(target_owner,target,"Kit di disassemblaggio")
+            p.effects["kit_struttura"]+=1
+        else:
+            return False
+        lanes=[i for i,ln in enumerate(p.lanes) if ln.terrain
+               and puo_restare("Rottami",ln.terrain)
+               and s.monastero_puo_entrare_scoperta(p,i)]
+        if lane is not None:
+            lanes=[lane] if lane in lanes else []
+        if lanes:
+            dest=lane if lane is not None else min(
+                lanes,key=lambda i:len(p.lanes[i].creatures))
+            if s.add_creature(p,"Rottami",dest,token=True) is not None:
+                p.effects["kit_rottami"]+=1
+        return True
     def add_creature(s,p,name,lane,token=False,sick=True,stats=None):
         if not puo_restare(name,p.lanes[lane].terrain):
             # Token/clone/resurrezione non-Marino su Lago/Fossa: non creata
@@ -1632,6 +1872,10 @@ class Game:
             # Es. Piccolo uomo verdura da Bonosma morta su terreno Meccanico:
             # identita' Botanico incompatibile, token non creato.
             p.effects["identita_creazione_bloccata"]+=1; return None
+        if not s.monastero_puo_entrare_scoperta(p,lane):
+            # Monastero di W.B.: seconda scoperta illegale, anche da
+            # effetti/token/rianimazione (creazione bloccata).
+            p.effects["monastero_creazione_bloccata"]+=1; return None
         cr=Creature(name,lane,token=token,origin=p.idx); cr.owner=p; cr.sick=sick
         if stats is not None:  # Coppia di omini */*: somma degli Omini sacrificati
             cr.base_atk_override,cr.maxhp=stats; cr.hp=cr.maxhp
@@ -1639,6 +1883,12 @@ class Game:
         if cextra(name).get("ossessione"): cr.ossessione=True
         if cextra(name).get("drenaggio"): cr.drenaggio=True
         if name=="Paladino di Combrance" or cextra(name).get("scudo_iniziale"): cr.scudo=cextra(name).get("scudo_iniziale",1)  # counter Scudo
+        if cextra(name).get("pacifizzata"): cr.pacifizzata=True  # Predicatore
+        if p.lanes[lane].terrain=="Sito Test Mine Radnite":
+            cr.prione=True  # evocate (token inclusi) nel Sito: Prione
+        if name=="W.B. Monaco d'alluminio" \
+           and p.lanes[lane].terrain=="Monastero di W.B.":
+            cr.doppio_colpo_perm=True  # evocato nel Monastero
         p.lanes[lane].creatures.append(cr)
         if name=="Florastasia Papvonka": p._sync_florastasia()
         # Serra di Yuva: token Cubo di pseudohumus pagando 1 vegetale + 1 Botanico
@@ -1688,6 +1938,25 @@ class Game:
                 c.name=="Re omino" for c in p.all_creatures()):
             p.effects["re_male_cimitero"]+=1
             s.kill_creature(p,cr,"Re omino in campo: Omino del male al cimitero")
+        if name=="W.B. Monaco d'alluminio" and cr in ln.creatures:
+            # ETB: tutte le Robot scoperte in campo (anche avversarie,
+            # globali solo scoperte) curate completamente e +1/+1
+            # permanente; tutte le Spirito scoperte +1/+1 permanente;
+            # se' stesso escluso da entrambi. Robot Spirito altrui:
+            # entrambi i bonus (+2/+2 e cura).
+            for pl in s.players:
+                for c in pl.all_creatures():
+                    if c is cr or c.covered: continue
+                    tipi=set(c.subtype.split()); bonus=0
+                    if "Robot" in tipi: bonus+=1
+                    if "Spirito" in tipi: bonus+=1
+                    if bonus:
+                        c.counters+=bonus; c.maxhp+=bonus; c.hp+=bonus
+                        if "Robot" in tipi: c.hp=c.maxhp  # cura completa
+                        p.effects["wb_etb_bonus"]+=bonus
+            s.refresh_auras(s.players[0]); s.refresh_auras(s.players[1])
+        if name=="Predicatore" and cr in ln.creatures:
+            s.da_fede(p,cr.lane)  # Fede al Terreno in cui e' posto
         return cr
     def lane_protetta(s,owner,lane,turno=None):
         """Giocattolo eterno modalita' 4: niente dichiarazioni di attacco
@@ -1854,13 +2123,20 @@ class Game:
         # finche' non e' 1/1; a 1/1 muore definitivamente.
         if cr.ossessione and not (cr.atk<=1 and cr.maxhp<=1) \
            and puo_restare(cr.name,ln.terrain):
+            s.fede_distruzione(owner,cr.lane)  # muore e ritorna: conta
             cr.base_atk_override=max(1,cr.atk//2)
             cr.maxhp=max(1,cr.maxhp//2); cr.hp=cr.maxhp
             cr.counters=0; cr.temp_atk=0; cr.temp_hp=0; cr.atk_perm=0
             cr.covered=None; cr.covered_turns=0; cr.sick=True
-            owner.effects["ossessione_rinasce"]+=1; s.refresh_auras(owner); return
+            cr.kryo_pacified_by=None
+            owner.effects["ossessione_rinasce"]+=1
+            s.enforce_monastero(owner)
+            s.refresh_auras(owner); return
         _florastasia_presente=(cr.covered is None and any(c.name=="Florastasia Papvonka" and not c.covered for c in owner.all_creatures()))  # globali solo scoperte
+        _lane_morte=cr.lane
         ln.creatures.remove(cr)
+        s.fede_distruzione(owner,_lane_morte)
+        cr.kryo_pacified_by=None
         # Duplodiota avversario: snapshot alla morte (anche coperti:
         # innesco proprio, non bersaglio). I token creati non innescano
         # questa morte; creazione dopo gli altri inneschi di morte.
@@ -2021,8 +2297,9 @@ class Game:
                 if s.add_creature(_opp,"Duplodiota",_lane,token=True) is not None:
                     _opp.effects["duplodiota_token"]+=1
         owner.clamp_resources(); s.refresh_auras(owner)
+        s.fede_controlla(owner,_lane_morte)
         s.congegno_trigger(owner)
-    def damage_creature(s,owner,cr,n,source,source_cr=None,source_owner=None):
+    def damage_creature(s,owner,cr,n,source,source_cr=None,source_owner=None,attacking=False):
         if n<=0: return
         owner=s.actual_owner(cr,owner)
         if owner is None: return
@@ -2046,11 +2323,30 @@ class Game:
                             st["stored"]=st["counters"]
                         break
             if n<=0: return
+        # Cavaliere di Kryo attaccante: se distruggerebbe una creatura,
+        # invece la Pacifizza con 1 vita e la marca; se attacca di nuovo
+        # la creatura marcata e la distruggerebbe, ne prende il controllo
+        # per 2 turni (una volta sola per copia di Kryo). Scudo/Banca
+        # sopra possono prevenire il danno: allora nessuna pacificazione.
+        # Indistruttibile: non verrebbe distrutta, nessuna pacificazione.
+        if attacking and source_cr is not None \
+           and source_cr.name=="Cavaliere di Kryo" and n>=cr.hp \
+           and not (cr.indistruttibile or cr.indistruttibile_temp) \
+           and source_owner is not None and owner is not source_owner:
+            if cr.kryo_pacified_by==source_cr.uid \
+               and not source_cr.kryo_control_used:
+                source_cr.kryo_control_used=True; cr.kryo_pacified_by=None
+                source_owner.effects["kryo_controllo"]+=1
+                s.cambia_controllo(cr,source_owner,permanente=False,turni=2)
+                return
+            cr.hp=1; cr.pacifizzata=True; cr.kryo_pacified_by=source_cr.uid
+            source_owner.effects["kryo_pacifica"]+=1
+            return
         testuggine=(cr.name=="Testuggine temporale")
         cr.hp-=n
         # Drenaggio: il controllore della fonte guadagna vita pari al danno
         if source_cr is not None and source_owner is not None \
-           and source_cr.drenaggio and s.winner is None:
+           and (source_cr.drenaggio or source_cr.drenaggio_temp) and s.winner is None:
             source_owner.effects["drenaggio"]+=n
             s.gain_life(source_owner,n,"Drenaggio")
         if source_cr is not None and source_cr.name=="Ominidi" \
@@ -2104,6 +2400,7 @@ class Game:
         if st not in ln.structures: return
         if preventable and s.cavalier_prevents(owner,st): return
         ln.structures.remove(st); owner.grave.append(st.name)
+        s.fede_distruzione(owner,st.lane)
         if st.name=="Prigioni di Saegan":
             for pl in s.players:
                 for c in pl.all_creatures():
@@ -2123,7 +2420,9 @@ class Game:
             if s.add_creature(owner,"Zombie",st.lane,token=True) is not None:
                 owner.effects["landa_zombie"]+=1
         owner.clamp_resources(); owner.effects["strutture_distrutte"]+=1
-        s.refresh_auras(owner); s.congegno_trigger(owner)
+        s.enforce_monastero(owner)
+        s.refresh_auras(owner); s.fede_controlla(owner,st.lane)
+        s.congegno_trigger(owner)
     def remove_terrain(s,p,lane):
         ln=p.lanes[lane]
         if not ln.terrain: return
@@ -2138,17 +2437,20 @@ class Game:
                     owner.piedistalli[i]=None
         for st in list(ln.structures): s.destroy_structure(p,st,preventable=False)
         if ln.trap: p.grave.append(ln.trap); ln.trap=None
-        ln.trap_tokens=0; ln.sangue_counters=0
+        ln.trap_tokens=0; ln.sangue_counters=0; ln.mina_counters=0
+        ln.fede_stato=None; ln.fede_turni=0; ln.fede_sporco=False
         for cr in list(ln.creatures):
             ln.creatures.remove(cr)
             dest=[i for i,l in enumerate(p.lanes) if l.terrain
                   and (identity_ok(cr.name,l.terrain) or cr.stolen or cr.imprigionata
-                       or cr.trasformato)]
+                       or cr.trasformato)
+                  and s.monastero_puo_entrare_scoperta(p,i,cr)]
             if dest:
                 cr.lane=dest[0]; cr.covered=None; p.lanes[dest[0]].creatures.append(cr)
             elif not cr.token: p.grave.append(cr.card_name)
         p.clamp_resources(); s.refresh_auras(p)
     def refresh_auras(s,p):
+        for i in range(3): s.fede_controlla(p,i)  # zero creature: Fede cade
         for i,ln in enumerate(p.lanes):
             for st in ln.structures:
                 st.landa_malus=1 if ln.terrain=="Landa Laida" else 0
@@ -2341,7 +2643,10 @@ class Game:
                 "structures":structs,"creatures":creatures,
                 "trap":ln.trap,"trap_tokens":ln.trap_tokens,
                 "enchantments":[dict(e) for e in ln.enchantments],
-                "sangue_counters":ln.sangue_counters}
+                "sangue_counters":ln.sangue_counters,
+                "mina_counters":ln.mina_counters,
+                "fede_stato":ln.fede_stato,"fede_turni":ln.fede_turni,
+                "fede_sporco":ln.fede_sporco}
     def snapshot_value(s,snap):
         if not snap: return -99
         v=2*sum(CARDS[snap["terrain"]][4].values())+CARDS[snap["terrain"]][5] if snap["terrain"] else 0
@@ -2392,6 +2697,9 @@ class Game:
                     zone.remove(snap["trap"]); ln.trap=snap["trap"]; break
         ln.trap_tokens=snap.get("trap_tokens",0)
         ln.sangue_counters=snap.get("sangue_counters",0)
+        ln.mina_counters=snap.get("mina_counters",0)
+        ln.fede_stato=snap.get("fede_stato"); ln.fede_turni=snap.get("fede_turni",0)
+        ln.fede_sporco=snap.get("fede_sporco",False)
         _snap_ench=[dict(e) for e in snap.get("enchantments",[])]
         for ench in list(ln.enchantments):
             if ench not in _snap_ench:
@@ -2409,7 +2717,8 @@ class Game:
             if ln.trap: p.grave.append(ln.trap); ln.trap=None
             for ench in ln.enchantments:
                 s.players[ench["owner"]].grave.append(ench["name"])
-            ln.enchantments=[]; ln.trap_tokens=0
+            ln.enchantments=[]; ln.trap_tokens=0; ln.mina_counters=0
+            ln.fede_stato=None; ln.fede_turni=0; ln.fede_sporco=False
             p.effects["ripristino_paesaggio"]+=1; s.refresh_auras(p); return True
         # Strutture dello snapshot
         restored_st={}
@@ -2486,7 +2795,8 @@ class Game:
             if st.name!="Bordello immane": continue
             occ=structure_occupants(p,st)
             for cr in occ: cr.bordello_turni+=1
-            usciti=[cr for cr in occ if cr.bordello_turni>=2]
+            usciti=[cr for cr in occ if cr.bordello_turni>=2
+                    and s.monastero_puo_entrare_scoperta(p,st.lane,cr)]
             for cr in usciti:
                 cr.covered=None; cr.covered_turns=0; cr.bordello_turni=-1
                 p.effects["bordello_uscita"]+=1
@@ -2594,8 +2904,8 @@ class Game:
                     cr.raff_turns=0  # non piu' coperta da Raffinamento: riparte
             for st in ln.structures:
                 if st.name=="Fonderia BioTech":
-                    ing=any(c.name in ("Ingegnere","Ingegnere Mk II") and c.covered is st
-                            for c in ln.creatures)
+                    ing=any("Ingegnere" in c.subtype and c.covered is st
+                            for c in ln.creatures)  # anche S.Z. (niente Upgrade)
                     p.gain_gear(2 if ing else 1); p.effects["fonderia"]+=1
         if s.winner is not None: return
         # Produzioni (Banca: il mana conservato rientra in riserva)
@@ -2823,23 +3133,33 @@ class Game:
                 el=p.element if p.mana.get(p.element,0)>0 else max(
                     p.mana,key=lambda k:p.mana[k])
                 p.mana[el]-=1; cr.obeso_mana=el; p.effects["obeso_mana_conservato"]+=1
-        # Regolatore MKULTRA: controllo fino a fine turno, poi torna
+        # Fede: contatore a fine turno del proprietario del Terreno
+        s.fede_fine_turno(p)
+        # Controlli temporanei: MKULTRA fino a fine turno dell'attivatore;
+        # Kryo per 2 turni (scadenza = fine del turno globale +2, cioe'
+        # fine del prossimo turno del controllore Kryo). Ritorno nella
+        # lane originale se possibile (identita' ignorata, Marino e
+        # Monastero rispettati), altrimenti altra lane, altrimenti cimitero.
         for entry in list(s.controlli_temporanei):
-            cr,orig,lane0,turn0,attivatore=entry
-            if attivatore!=idx or turn0>s.turn: continue
+            cr,orig,lane0,turn0,attivatore=entry[:5]
+            scadenza=entry[5] if len(entry)>5 else turn0
+            if s.turn<scadenza: continue
+            if scadenza==turn0 and attivatore!=idx: continue
             s.controlli_temporanei.remove(entry)
             if cr not in p.lanes[cr.lane].creatures: continue
             p.lanes[cr.lane].creatures.remove(cr)
             lanes=[i for i,ln in enumerate(orig.lanes)
-                   if ln.terrain and (identity_ok(cr.name,ln.terrain) or cr.stolen)]
+                   if ln.terrain and puo_restare(cr.name,ln.terrain)
+                   and s.monastero_puo_entrare_scoperta(orig,i)]
             if lane0 in lanes: dest=lane0
             elif lanes: dest=lanes[0]
             else:
                 if not cr.token: orig.grave.append(cr.card_name)
+                s.fede_controlla(p,cr.lane)
                 continue
             cr.lane=dest; cr.covered=None; cr.owner=orig; cr.sick=True
             orig.lanes[dest].creatures.append(cr)
-            p.effects["mkultra_ritorno"]+=1
+            p.effects["controllo_temporaneo_ritorno"]+=1
             s.refresh_auras(p); s.refresh_auras(orig)
         # Mana brucia (entrambi: niente trascinamenti), temporanei scadono
         for pl in s.players: pl.mana=Counter()
@@ -2894,6 +3214,12 @@ class Game:
                     if s.lane_protetta(opp,i): continue  # Giocattolo eterno
                     if s.has_sorpassare(cr) and not BAL["sorpassare_godot"]:
                         total+=cr.atk; continue
+                    if cr.name=="Cavaliere di Kryo":
+                        # non puo' togliere l'ultimo punto vita avversario
+                        _j=s.attack_lane(p,opp,cr,i)
+                        if not s.eligible_blockers(opp,p,cr,_j):
+                            total+=min(cr.atk,max(0,opp.life-1))
+                        continue
                     j=s.attack_lane(p,opp,cr,i) if hasattr(s,"attack_lane") else i
                     if s.lane_protetta(opp,j): continue
                     if opp.lanes[j].terrain=="Giardini superiori" and not cr.trascendenza: continue
@@ -2933,6 +3259,9 @@ class Game:
                 l-=creature_value(attacker)
             else: l-=0.3*b_atk
             if b.name=="V.C. 34 Il Vagabondo" and sum(1 for c in defender.lanes[lane].creatures if not c.covered)==1: l-=2
+            if b.name=="Fante luriano" and defender.lanes[lane].terrain=="Luria": l-=2
+            if attacker is not None and attacker.name=="Cavaliere di Kryo" \
+               and b.kryo_pacified_by==attacker.uid: l+=creature_value(b)
             return l
         return min(blockers,key=loss)
     def effective_stats(s,cr,opponent_cr):
@@ -3004,7 +3333,8 @@ class Game:
             if not empty: break
             harmful=card in ("Rovine proibite","Big EB 7600","Giardini superiori",
                              "Neroinina di Gulliver","Lago di ghiacciavite",
-                             "Pianura lancinante","Fiume di sangue")
+                             "Pianura lancinante","Fiume di sangue",
+                             "Sito Test Mine Radnite")  # Prione+mine proprie
             if card=="Pianura lancinante" and sum(
                     sum(CARDS[ln.terrain][4].values()) for ln in p.lanes if ln.terrain)<6:
                 harmful=False  # 4 Sangue/turno vale il tick se il mana scarseggia
@@ -3029,6 +3359,8 @@ class Game:
             i=empty[0]; ln=p.lanes[i]
             if ccost(card): s.pay_card(p,card)  # Ominopoli: 1G+1M
             ln.terrain=card; ln.age=0; p.hand.remove(card); p.played[card]+=1
+            ln.mina_counters=6 if card=="Sito Test Mine Radnite" else 0
+            ln.fede_stato=None; ln.fede_turni=0; ln.fede_sporco=False
     def play_structures(s,p,opp):
         order={"Sede del seme":0,"Fonderia BioTech":0,"Falciatore per disabilitazioni":1,
                "Raffinamento BioTech":1,"Treno dei tulipani":2}
@@ -3066,7 +3398,8 @@ class Game:
         # Marine; una creatura Marina ci sta anche se l'identita' di mana non
         # coincide (Marino non-Mente sul Lago: legale).
         return [i for i,ln in enumerate(p.lanes)
-                if ln.terrain and identity_ok(card,ln.terrain)]
+                if ln.terrain and identity_ok(card,ln.terrain)
+                and s.monastero_puo_entrare_scoperta(p,i)]
     def play_creatures(s,p,opp):
         # Ciclo 1 (Fauno performativo): scarta dalla mano, crea Omino di cristallo.
         # IA: cicla se non puo' castarlo e il Omino di cristallo sblocca un'altra
@@ -3116,6 +3449,14 @@ class Game:
                     continue  # giocabile solo senza Omino del male in campo
                 if card=="Omino del male" and any(c.name=="Re omino" for c in p.all_creatures()):
                     continue  # andrebbe subito al cimitero
+                # Axis 001: costo aggiuntivo 1 Robot/Bioguerriero + 10 ingranaggi
+                axis_sacr=None
+                if cextra(card).get("sacrifica_robot_bioguerriero"):
+                    if p.ingranaggi<cextra(card).get("ingranaggi",0): continue
+                    _pool=[c for c in p.all_creatures()
+                           if {"Robot","Bioguerriero"} & set(c.subtype.split())]
+                    if not _pool: continue
+                    axis_sacr=min(_pool,key=creature_value)
                 need_omini=cextra(card).get("sacrifica_omini",0)
                 omini_sacr=[]
                 if need_omini:
@@ -3146,13 +3487,15 @@ class Game:
                     value=sum(2*c.atk+c.maxhp for c in omini_sacr)
                 if need_omini:
                     value-=sum(creature_value(c) for c in omini_sacr)//2
+                if axis_sacr is not None:
+                    value-=creature_value(axis_sacr)//2+3  # sacrificio+ingranaggi
                 score=value/max(1,total_cost(card)+veg_cost) + 0.3*value
-                cands.append((score,card,lanes,cost,sacrifices,omini_sacr))
+                cands.append((score,card,lanes,cost,sacrifices,omini_sacr,axis_sacr))
             if not cands: break
             if s.ia[p.idx]=="debole":  # controllo: gioca a caso tra le pagabili
-                _,card,lanes,cost,sacrifices,omini_sacr=s.rng.choice(cands)
+                _,card,lanes,cost,sacrifices,omini_sacr,axis_sacr=s.rng.choice(cands)
             else:
-                _,card,lanes,cost,sacrifices,omini_sacr=max(cands,key=lambda x:x[0])
+                _,card,lanes,cost,sacrifices,omini_sacr,axis_sacr=max(cands,key=lambda x:x[0])
             def lane_score(i):
                 ln=p.lanes[i]; sc=0
                 if not s.eligible_blockers(opp,p,Creature(card,i),i): sc+=2
@@ -3172,6 +3515,11 @@ class Game:
                 if any(st.name=="Raffinamento BioTech" for st in ln.structures) \
                    and "Robot" in CARDS[card][6]: sc+=3
                 if is_omino(card) and ln.terrain=="Ominopoli": sc+=3
+                if card=="W.B. Monaco d'alluminio" and ln.terrain=="Monastero di W.B.": sc+=6
+                if card=="Predicatore" and ln.creatures and ln.fede_stato is None: sc+=3
+                if ln.terrain=="Sito Test Mine Radnite": sc-=4  # Prione all'evocazione
+                if ln.terrain=="Monastero di W.B." and card!="W.B. Monaco d'alluminio": sc-=2
+                if card=="Fante luriano" and ln.terrain=="Luria": sc+=5
                 if ln.terrain=="Cava di cristalli":
                     sc+=3 if card in ("Omino di cristallo","Ominidi") else -3
                 if card in ("Omino rosso","Omino verde","Omino blu") and any(
@@ -3180,6 +3528,12 @@ class Game:
                 return sc
             i=max(lanes,key=lane_score)
             s.pay(p,cost); p.hand.remove(card); p.played[card]+=1
+            if axis_sacr is not None:
+                # Costo aggiuntivo pagato alla giocata (anche se counterata)
+                p.spend_gear(cextra(card).get("ingranaggi",0))
+                if axis_sacr in p.lanes[axis_sacr.lane].creatures:
+                    s.kill_creature(p,axis_sacr,f"costo aggiuntivo {card}")
+                p.effects["axis_costo_aggiuntivo"]+=1
             veg_cost=cextra(card).get("vegetali",0)
             if veg_cost: p.spend_veg(veg_cost)
             if s.try_counter(p,card):
@@ -3409,6 +3763,7 @@ class Game:
                 if t:
                     def effect(t=t):
                         t.suspended=BAL["aggrovigliare_turni"]; t.covered=None; p.effects["aggrovigliare"]+=1
+                        s.enforce_monastero(opp)
             elif card=="Sacca di Poter":
                 hurt=sorted([c for c in p.all_creatures() if c.hp<c.maxhp and not c.covered],
                             key=lambda c:(c.maxhp-c.hp)+creature_value(c),reverse=True)
@@ -3829,6 +4184,12 @@ class Game:
                                 if c.covered: continue
                                 c.temp_atk+=3; c.temp_hp+=3; c.maxhp+=3; c.hp+=3  # buff: +3/+3
                             p.effects["richiamo_natura"]+=1
+            elif card=="Kit di disassemblaggio":
+                # IA: solo se un modo e' utile (uccisione avversaria o
+                # colpo a Struttura avversaria); Rottami in entrambi.
+                _cand=[(o,c) for o,c in s.kit_bersagli(p,opp) if o is opp]
+                if _cand or opp.all_structures():
+                    effect=lambda: s.kit_disassemblaggio(p,opp)
             elif card=="Severance":
                 # Perdi meta' vita (difetto), giocatore bersaglio macina
                 # meta' mazzo (eccesso). IA: avversario con mazzo corto;
@@ -3877,6 +4238,7 @@ class Game:
                     t=max(cands,key=creature_value)
                     def effect(t=t):
                         t.suspended=2; t.covered=None
+                        s.enforce_monastero(p)
                         s.duplicazioni.append([p.idx,t.card_name,t.lane,2])
                         p.effects["duplicazione"]+=1
             elif card=="Affetto reciproco" and not secondary:
@@ -3973,6 +4335,9 @@ class Game:
                 elif card=="Bisturi di mana":
                     p.bisturi_in_campo+=1; effect()  # resta in campo (testo)
                     s.oggetto_effect(p,opp,card)
+                elif cextra(card).get("oggetto_persistente"):
+                    p.oggetti.append(card); effect()  # Kit: resta a destra
+                    s.oggetto_effect(p,opp,card)
                 else:
                     p.grave.append(card); effect()
                     if kind in ("Magia oggetto","Magia oggetto reliquia"):
@@ -4020,6 +4385,7 @@ class Game:
         if card=="Aggrovigliare":
             def effect(t=t):
                 t.suspended=BAL["aggrovigliare_turni"]; t.covered=None
+            s.enforce_monastero(owner)
             return effect
         if card=="Inciampare":
             return lambda: s.kill_creature(owner,t,card)
@@ -4097,6 +4463,10 @@ class Game:
                 for st in p.all_structures(): st.defense_bonus+=bonus
                 p.rinvigorisci+=BAL["lilla_rinvigorisci"]
                 p.effects["lilla_germoglia"]+=1
+            elif card=="Kit di disassemblaggio":
+                if uses>1:  # prima risoluzione gia' in play_spells; Monti ripete
+                    for _ in range(uses-1):
+                        if not s.kit_disassemblaggio(p,opp): break
             elif card=="Cubo convertitore verde":
                 p.cubo_turno=s.turn  # dura un turno
                 while p.vegetali>=4:
@@ -4113,6 +4483,8 @@ class Game:
         for ln in p.lanes:
             for cr in list(ln.creatures):
                 if not cr.covered or cr.suspended: continue
+                if not s.monastero_puo_entrare_scoperta(p,cr.lane,cr):
+                    continue  # uscire creerebbe la seconda scoperta
                 # Studia: bloccata 3 turni, poi esce con Trascendenza + Dolore/Rianimare
                 if cr.covered.name in ("Sala studi","Biblioliblioteca"):
                     if cr.studia_turns>=BAL["studia_turni"]:
@@ -4339,17 +4711,19 @@ class Game:
             if targets and creature_value(max(targets,key=creature_value))>=6:
                 t=max(targets,key=creature_value)
                 lanes=[i for i,ln in enumerate(p.lanes)
-                       if ln.terrain and identity_ok(t.name,ln.terrain)]
-                dest=t.lane if t.lane in lanes else lanes[0]
-                p.reliquie.remove("Regolatore MKULTRA")
-                p.grave.append("Regolatore MKULTRA")
-                opp.lanes[t.lane].creatures.remove(t)
-                s.controlli_temporanei.append((t,opp,t.lane,s.turn,p.idx))
-                t.lane=dest; t.covered=None; t.owner=p; t.stolen=True
-                p.lanes[dest].creatures.append(t)
-                p.effects["mkultra_controllo"]+=1
-                opp.clamp_resources(); p.clamp_resources()
-                s.refresh_auras(p); s.refresh_auras(opp)
+                       if ln.terrain and identity_ok(t.name,ln.terrain)
+                       and s.monastero_puo_entrare_scoperta(p,i)]
+                if lanes:
+                    dest=t.lane if t.lane in lanes else lanes[0]
+                    p.reliquie.remove("Regolatore MKULTRA")
+                    p.grave.append("Regolatore MKULTRA")
+                    opp.lanes[t.lane].creatures.remove(t)
+                    s.controlli_temporanei.append((t,opp,t.lane,s.turn,p.idx))
+                    t.lane=dest; t.covered=None; t.owner=p; t.stolen=True
+                    p.lanes[dest].creatures.append(t)
+                    p.effects["mkultra_controllo"]+=1
+                    opp.clamp_resources(); p.clamp_resources()
+                    s.refresh_auras(p); s.refresh_auras(opp)
         for card in ("Macina omini","Stampante di omini"):
             for _ in range(p.reliquie.count(card)):
                 if p.reliquie_usate[card]>=p.reliquie.count(card): break
@@ -4517,7 +4891,8 @@ class Game:
             if st.name!="Torre di controllo" or st.controllo<5: continue
             targets=[c for c in opp.all_creatures() if not c.incorruttibile
                      and not c.covered  # in Struttura: non bersagliabile
-                     and not c.suspended and puo_restare(c.name,p.lanes[st.lane].terrain)]
+                     and not c.suspended and puo_restare(c.name,p.lanes[st.lane].terrain)
+                     and s.monastero_puo_entrare_scoperta(p,st.lane)]
             if targets and creature_value(max(targets,key=creature_value))>=6:
                 t=max(targets,key=creature_value); st.controllo-=5
                 opp.lanes[t.lane].creatures.remove(t)
@@ -4585,11 +4960,15 @@ class Game:
                         p.lanes[t.lane].structures.append(t); p.lanes[o.lane].structures.append(o)
                         for cr in p.all_creatures():
                             if cr.covered in (t,o): cr.covered=None; cr.covered_turns=0
+                        s.enforce_monastero(p)
                         break
                 p.treno_usato=True; p.gain_veg(1,"Treno dei tulipani")
                 p.effects["treno_scambio"]+=1; s.refresh_auras(p)
-        # Upgrade Meccanico (ingranaggi)
+        # Upgrade Meccanico (ingranaggi). Se Axis 001 e' in mano, l'IA
+        # riserva 10 ingranaggi per il suo costo aggiuntivo.
+        _riserva_axis=10 if "Axis 001, Macchina di Carne" in p.hand else 0
         for cr in list(p.all_creatures()):
+            if p.ingranaggi-_riserva_axis<3: break
             if cr.name=="G.R. Imperfect Machine" and p.ingranaggi>=3:
                 s.upgrade(p,cr,"G.R. Evolving Machine 0.1",3)
             elif cr.name=="G.R. Evolving Machine 0.1" and (cr.upgrade_ready or cr.exp>=4) and p.ingranaggi>=10:
@@ -4603,7 +4982,7 @@ class Game:
                     s.upgrade(p,cr,"Ingegnere Mk II",5)
         # Raffinamento: counter +1/+1 dopo 3 turni stanziati, 5 ingranaggi
         for cr in p.all_creatures():
-            if cr.raff_turns>=BAL["raffinamento_turni"] and p.ingranaggi>=BAL["raffinamento_counter_ingranaggi"] and cr.atk>=1:
+            if cr.raff_turns>=BAL["raffinamento_turni"] and p.ingranaggi-_riserva_axis>=BAL["raffinamento_counter_ingranaggi"] and cr.atk>=1:
                 p.spend_gear(BAL["raffinamento_counter_ingranaggi"]); cr.counters+=1; cr.hp+=1; cr.maxhp+=1; cr.raff_turns=0
                 p.effects["raffinamento_counter"]+=1
         # Sede del seme livelli
@@ -4755,14 +5134,27 @@ class Game:
             p.effects["gr_esperienza_counter"]+=1
     # --- combattimento IA forte ---
     def attack_lane(s,p,opp,cr,i):
-        """Arciere di mais: attacca lane destra/sinistra, non centro; dal
-        centro avversario si puo' attaccare l'Arciere in lane laterale."""
+        """Lane attaccata. Cavaliere di Kryo: sempre frontale (anche da
+        Stazione). Stazione ferroviaria adiacente: chi attacca da quel
+        Terreno puo' attaccare anche le lane laterali adiacenti (IA:
+        quella con meno difensori, evitando lane protette/Giardini).
+        Arciere di mais/Furtivo: regole esistenti."""
         if cextra(cr.name).get("furtivo") and not BAL["furtivo_godot"]:
             lanes=[j for j in range(3) if not s.lane_protetta(opp,j)
                    and (opp.lanes[j].terrain!="Giardini superiori" or cr.trascendenza)]
             if not lanes: return i
             return min(lanes,key=lambda j:(len(s.eligible_blockers(opp,p,cr,j)),
                        sum(c.atk for c in s.eligible_blockers(opp,p,cr,j))))
+        if cr.name=="Cavaliere di Kryo":
+            return i
+        if p.lanes[i].terrain=="Stazione ferroviaria adiacente":
+            cand=[j for j in (i-1,i,i+1) if 0<=j<3
+                  and not s.lane_protetta(opp,j)
+                  and (opp.lanes[j].terrain!="Giardini superiori" or cr.trascendenza)]
+            if cand:
+                return min(cand,key=lambda j:(len(s.eligible_blockers(opp,p,cr,j)),
+                           sum(c.atk for c in s.eligible_blockers(opp,p,cr,j)),
+                           abs(j-i)))
         if cr.name=="Arciere di mais":
             if i==1:
                 cand=[j for j in (0,2) if not s.lane_protetta(opp,j)] or [0,2]
@@ -4816,6 +5208,60 @@ class Game:
             rest=[c for c in opp.lanes[b.lane].creatures if c is not b and not c.covered]
             if not rest: value+=0.5*cr.atk  # lane aperta il prossimo turno
         return value
+    def sito_innesco(s,p,opp,cr,i,j):
+        """Sito Test Mine Radnite: se una creatura attacca da quel
+        Terreno (lane i propria) o verso quel Terreno (lane j avversaria,
+        Sorpassare incluso: attacca la lane frontale), il proprietario
+        del Sito lancia d6 e rimuove quel numero di counter Mina (cap:
+        counter rimasti). Ogni Sito coinvolto innesca una volta per
+        attaccante; i difensori non innescano. Danno (2 per counter
+        rimosso) e Prione si applicano a fine fase di combattimento."""
+        for owner,lane in ((p,i),(opp,j)):
+            ln=owner.lanes[lane]
+            if ln.terrain!="Sito Test Mine Radnite": continue
+            roll=s.rng.randint(1,6)
+            removed=min(roll,ln.mina_counters)
+            ln.mina_counters-=removed
+            owner.effects["sito_counter_rimossi"]+=removed
+            s.sito_pending.append((cr,owner,lane,removed))
+    def sito_fine_combattimento(s):
+        """Fine fase di combattimento: l'attaccante subisce 2 danni per
+        ogni counter Mina rimosso (istanza separata per Sito: Scudo puo'
+        prevenirla) e contrae Prione (anche con 0 counter rimossi o
+        danno prevenuto). Se e' morto o ha cambiato controllo, il danno
+        segue la creatura se e' ancora in campo."""
+        pending,s.sito_pending=s.sito_pending,[]
+        for cr,owner,lane,removed in pending:
+            if s.winner is not None: return
+            attuale=s.actual_owner(cr)
+            if attuale is None: continue
+            cr.prione=True; owner.effects["sito_prione"]+=1
+            if removed:
+                s.damage_creature(attuale,cr,2*removed,
+                                  "Sito Test Mine Radnite")
+    def prototipo_innesco(s,p,opp,cr):
+        """Prototipo Biolib Mk Ultra: Insuccesso, quando attacca (prima
+        dell'attacco, Sorpassare frontale): d6 pari = l'avversario ne
+        prende il controllo permanente e l'attacco in corso e' annullato
+        (qualsiasi lane, identita' ignorata, mal d'evocazione: attacca
+        dal turno dopo il prossimo del nuovo controllore). Dispari:
+        resta tuo, altro d6 prima di attaccare: pari Drenaggio solo per
+        questo combattimento, dispari subisci lo stesso danno che causi
+        al giocatore avversario. Ritorna False se l'attacco e' annullato."""
+        roll=s.rng.randint(1,6)
+        if roll%2==0:
+            p.effects["prototipo_controllo_avversario"]+=1
+            if not s.cambia_controllo(cr,opp,permanente=True):
+                # nessuna lane avversaria ospita (Marino/Monastero):
+                # resta tuo, attacco comunque annullato (dichiarato)
+                p.effects["prototipo_controllo_bloccato"]+=1
+            return False
+        roll2=s.rng.randint(1,6)
+        if roll2%2==0:
+            cr.drenaggio_temp=True; p.effects["prototipo_drenaggio"]+=1
+        else:
+            cr.riflesso_temp=True; p.effects["prototipo_riflesso"]+=1
+        return True
     def combat(s,p,opp):
         if any("Globo della piramide" in pl.reliquie for pl in s.players):
             p.effects["globo_niente_attacchi"]+=1; return
@@ -4828,14 +5274,19 @@ class Game:
                 if cr.imprigionata or cextra(cr.name).get("solo_difesa"): continue
                 if opp.lanes[i].terrain=="Giardini superiori" and not cr.trascendenza \
                    and not (s.has_sorpassare(cr) and not BAL["sorpassare_godot"]) \
-                   and not (cextra(cr.name).get("furtivo") and not BAL["furtivo_godot"]): continue
+                   and not (cextra(cr.name).get("furtivo") and not BAL["furtivo_godot"]) \
+                   and not (ln.terrain=="Stazione ferroviaria adiacente"
+                            and cr.name!="Cavaliere di Kryo"
+                            and any(0<=j<3 and opp.lanes[j].terrain!="Giardini superiori"
+                                    for j in (i-1,i+1))): continue
                 attackers.append((i,cr))
         attackers.sort(key=lambda x:(x[1].name!="Florucertola",-x[1].atk))  # Florucertola prima
         if p.paura_turn==s.turn and len(attackers)>1:
             # Paura: al massimo un attaccante dichiarato (IA: il piu' grosso)
             attackers=attackers[:1]; p.effects["paura_limita"]+=1
         for i,cr in attackers:
-            if s.winner is not None: return
+            if s.winner is not None:
+                s.sito_pending=[]; return
             ln=p.lanes[i]
             if cr not in ln.creatures or cr.covered or cr.suspended: continue
             if s.lane_protetta(opp,s.attack_lane(p,opp,cr,i)):
@@ -4849,6 +5300,18 @@ class Game:
                     p.effects["florucertola_pompa"]+=1
             j=s.attack_lane(p,opp,cr,i)
             oln=opp.lanes[j]
+            # IA Prototipo: 50% perdi un 5/3, 25% danno riflesso: attacca
+            # solo per letale potenziale o in vantaggio netto (Furiosa a parte)
+            if cr.name=="Prototipo Biolib Mk Ultra: Insuccesso" and not cr.furiosa \
+               and opp.life>cr.atk and not (p.life>=15 and opp.life<=10):
+                p.effects["prototipo_non_attacca"]+=1; continue
+            # IA Sito: attaccare da/verso counter Mina e' quasi suicida
+            _sito=[(p,i),(opp,j)]
+            if any(owner.lanes[l].terrain=="Sito Test Mine Radnite"
+                   and 2*min(owner.lanes[l].mina_counters,3)>=cr.hp
+                   for owner,l in _sito) \
+               and not lethal and not cr.furiosa and creature_value(cr)>=5:
+                p.effects["sito_attacco_rifiutato"]+=1; continue
             blockers=s.eligible_blockers(opp,p,cr,j)
             if blockers and not lethal and not s.has_sorpassare(cr):
                 b=s.best_blocker(opp,cr,j)
@@ -4861,6 +5324,11 @@ class Game:
                         and not (first and b_dies))
                 net=(creature_value(b) if b_dies else 0.3*eff_atk) \
                    -(creature_value(cr) if a_dies else 0.3*b_atk)
+                if cr.name=="Cavaliere di Kryo" and b_dies:
+                    # pacifica, non uccide: il bloccante resta; se gia'
+                    # marcato, invece ne prende il controllo
+                    net+=(-0.5*creature_value(b) if b.kryo_pacified_by!=cr.uid
+                          else creature_value(b))
                 exp_bonus=2 if cr.name in ("G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2") else 0
                 if s.ia[p.idx]!="debole" and not cr.furiosa:
                     # Furiosa: attacca ogni turno se puo', anche in scambio
@@ -4879,6 +5347,10 @@ class Game:
                     p.effects["legge_imparziale_blocca"]+=1; continue
                 s.pay(p,{"Generico":tax}); p.effects["legge_imparziale_tassa"]+=tax
             p.effects["attacchi_dichiarati"]+=1
+            s.sito_innesco(p,opp,cr,i,j)  # da/verso Sito, anche Sorpassare
+            if cr.name=="Prototipo Biolib Mk Ultra: Insuccesso":
+                if not s.prototipo_innesco(p,opp,cr):
+                    continue  # controllo avversario: attacco annullato
             if cr.name=="Akranos sovrano dei cieli":
                 for _i2,_c2 in attackers:
                     if _c2 is not cr and "Luce" in identity(_c2.name) and _c2 in p.lanes[_i2].creatures and not _c2.covered:
@@ -4900,8 +5372,19 @@ class Game:
                 s.face_damage(p,opp,cr,i); continue
             _def_before={c.uid for c in oln.creatures}
             # Trappola avversaria (l'IA non ne conosce il tipo: attacca lo stesso)
-            if oln.trap in ("Confinamento","Semitrappola") and s.trap_blocked(opp):
+            if oln.trap in ("Confinamento","Semitrappola","Mina a elettroni Zap") and s.trap_blocked(opp):
                 opp.effects["camera_blocca_trappola"]+=1  # resta piazzata, non si attiva
+            elif oln.trap=="Mina a elettroni Zap":
+                # Mina: 1 danno e Sospendi 2 turni, attacco annullato
+                # (coerente con Confinamento). Sorpassare non la innesca.
+                # La sospensione vale anche se Scudo previene il danno.
+                oln.trap=None; opp.grave.append("Mina a elettroni Zap")
+                opp.effects["mina_zap"]+=1
+                s.damage_creature(p,cr,1,"Mina a elettroni Zap")
+                if cr in ln.creatures:
+                    cr.suspended=2; cr.covered=None
+                    s.enforce_monastero(p)
+                continue
             elif oln.trap=="Confinamento":
                 oln.trap=None; opp.grave.append("Confinamento")
                 cr.suspended=3; cr.covered=None; opp.effects["confinamento"]+=1
@@ -4929,6 +5412,11 @@ class Game:
                 b_atk,b_hp=b.atk,b.hp
                 _b_hp_before=b.hp
                 cr.attacked_by.add(b.uid); b.attacked_by.add(cr.uid)
+                if b.name=="Fante luriano" and oln.terrain=="Luria":
+                    # scelto come difensore su Luria: +1/+1 permanente,
+                    # cumulativo, prima del danno
+                    b.counters+=1; b.maxhp+=1; b.hp+=1
+                    opp.effects["fante_luria"]+=1
                 if b.name=="V.C. 34 Il Vagabondo" and sum(1 for c in oln.creatures if not c.covered)==1 and b.vc_timer==0:
                     # +2/+2 fino a fine del tuo prossimo turno, poi
                     # cimitero + Rottami (vc_timer=1 turno proprio)
@@ -4937,7 +5425,7 @@ class Game:
                     b_atk,b_hp=b.atk,b.hp
                 first=cr.name=="Florucertola" or cr.doppio_colpo or cr.primo_colpo
                 if first:
-                    s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
+                    s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p,attacking=True)
                     if b not in oln.creatures and cr.doppio_colpo and cr in ln.creatures \
                        and s.winner is None:
                         # Doppio colpo: secondo attacco, nuovo bersaglio (IA: giocatore)
@@ -4946,14 +5434,14 @@ class Game:
                     elif b in oln.creatures:
                         s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
                         if cr.doppio_colpo and cr in ln.creatures and b in oln.creatures:
-                            s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
+                            s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p,attacking=True)
                 elif b.primo_colpo:
                     # Primo colpo del difensore (Omino amore): colpisce prima
                     s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
                     if cr in ln.creatures:
-                        s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
+                        s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p,attacking=True)
                 else:
-                    s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
+                    s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p,attacking=True)
                     s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
                 if _vc_old is not None and cr in ln.creatures:
                     s.vc_swap_end(p,cr,_vc_old)
@@ -4977,7 +5465,9 @@ class Game:
             # durante l'attacco -> l'attaccante va al cimitero.
             if s.winner is None and cr in ln.creatures \
                and oln.trap=="Vortice del terrore" and not s.trap_blocked(opp) \
-               and _def_before-{c.uid for c in oln.creatures}:
+               and _def_before-{c.uid for c in oln.creatures} \
+               and not (cr.name=="Cavaliere di Kryo"
+                        and any(c.uid in _def_before for c in p.all_creatures())):
                 oln.trap=None; opp.grave.append("Vortice del terrore")
                 opp.effects["vortice_terrore"]+=1
                 s.kill_creature(p,cr,"Vortice del terrore")
@@ -4989,11 +5479,22 @@ class Game:
                and ("Umano" in cr.subtype or "Bestia" in cr.subtype):
                 cr.imprigionata=True; cr.covered=None
                 opp.effects["campi_fango"]+=1
+            cr.drenaggio_temp=False; cr.riflesso_temp=False
+        s.sito_fine_combattimento()
         s.check()
     def face_damage(s,p,opp,cr,lane):
-        s.damage_player(opp,cr.atk,cr.name)
-        if cr.drenaggio and s.winner is None:
-            p.effects["drenaggio"]+=cr.atk; s.gain_life(p,cr.atk,"Drenaggio")
+        dmg=cr.atk
+        if cr.name=="Cavaliere di Kryo":
+            dmg=min(dmg,max(0,opp.life-1))  # mai l'ultimo punto vita
+            if dmg<cr.atk: p.effects["kryo_cap_vita"]+=1
+        if dmg: s.damage_player(opp,dmg,cr.name)
+        if (cr.drenaggio or cr.drenaggio_temp) and dmg and s.winner is None:
+            p.effects["drenaggio"]+=dmg; s.gain_life(p,dmg,"Drenaggio")
+        if cr.riflesso_temp and dmg and s.winner is None:
+            # Prototipo dispari/dispari: stesso danno causato al giocatore
+            p.effects["prototipo_danno_riflesso"]+=dmg
+            s.damage_player(p,dmg,"Prototipo Biolib Mk Ultra: Insuccesso")
+        cr.drenaggio_temp=False; cr.riflesso_temp=False
         # Agorrare: danno diretto da attacco, rivela (obbligatorio), esilia
         # una Magia dalla mano, giocabile a costo zero al prossimo turno.
         if s.winner is None and not s.trap_blocked(opp):
@@ -5009,10 +5510,10 @@ class Game:
                     else:
                         opp.effects["agorrare_vuota"]+=1
                     break
-        if p.lanes[lane].terrain=="Foresta degli spiriti animali" \
+        if dmg and p.lanes[lane].terrain=="Foresta degli spiriti animali" \
            and "Animale" in cr.subtype and "Spirito" in cr.subtype:
-            s.gain_life(p,cr.atk,"Foresta degli spiriti animali")
-            p.effects["foresta_lifelink"]+=cr.atk
+            s.gain_life(p,dmg,"Foresta degli spiriti animali")
+            p.effects["foresta_lifelink"]+=dmg
         s.gain_exp(p,cr)
 
 def play_game(seed,max_turns=200,first_draws=True,life=22,deck_size=30,hand_size=5,

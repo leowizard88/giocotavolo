@@ -184,6 +184,15 @@ _FIX86 = {
 FOCUS.update({k: v[0] for k, v in _FIX86.items()})
 ZOOM.update({k: v[1] for k, v in _FIX86.items()})
 
+# Set 15 carte R.Z./Luce 2026-12-21: testa tagliata dalla barra nome
+# in Serie R.Z. e Prototipo Biolib (audit visivo contact sheet).
+FOCUS.update({"Serie R.Z. Modello d'assalto base": (500, 450),
+              "Prototipo Biolib Mk Ultra: Insuccesso": (500, 440),
+              "Predicatore": (500, 460)})
+ZOOM.update({"Serie R.Z. Modello d'assalto base": 0.80,
+             "Prototipo Biolib Mk Ultra: Insuccesso": 0.80,
+             "Predicatore": 0.85})
+
 
 
 def identity(c):
@@ -415,14 +424,22 @@ def indicator(im, cat, box, icon, value, label, col):
     im.paste(ov, (x0 + 12, cy - 22), ov)
     d = ImageDraw.Draw(im, "RGBA")
     d.text((x0 + 68, cy - 12), value, font=F(SANSB, 30), fill=CREAM, anchor="lm")
-    d.text((x0 + 68, cy + 19), label.upper(), font=F(SANSB, 14), fill=(232, 214, 174), anchor="lm")
+    lsize = 14
+    while lsize > 9 and d.textlength(label.upper(), font=F(SANSB, lsize)) > x1 - x0 - 84:
+        lsize -= 1
+    d.text((x0 + 68, cy + 19), label.upper(), font=F(SANSB, lsize), fill=(232, 214, 174), anchor="lm")
 
 
 def indicators(c, cat):
     out = []
     if cat == "Terreno":
         if c["prod"]:
-            label = "produce " + " ".join(f"+{v} {k}" for k, v in c["prod"].items())
+            abbr = {"Meccanico": "Mecc.", "Botanico": "Bot.", "Generico": "Gen."}
+            if len(c["prod"]) > 1:  # etichetta intera tagliata dal box (Monastero/Sito)
+                label = "produce " + " ".join(
+                    f"+{v} {abbr.get(k, k)}" for k, v in c["prod"].items())
+            else:
+                label = "produce " + " ".join(f"+{v} {k}" for k, v in c["prod"].items())
             first = next(iter(c["prod"]))
             out.append(("leaf", f"+{sum(c['prod'].values())}", label, EL[first]))
         else:

@@ -102,3 +102,5 @@
 
 - **Aperto / Aperta** — Un Terreno Aperto/Aperta non può avere una carta Magia trappola: nessuna trappola può esservi piazzata (Laghetto celeste, Grande tempio di Akranos, Lande di cemento, Cittadella d'argento, Grande tundra piangente).
 - **Mantenimento cumulativo** — Nei Mantenimenti normali paghi il costo indicato, che raddoppia a ogni tuo turno successivo finché la carta resta in campo (Akranos sovrano dei cieli: 1, poi 2, poi 4 Luce...); se non paghi, la carta va al cimitero.
+
+- **Fede (stadi: Agnostico / Credente / Devoto)** — Stato di un Terreno, dato da effetti (Predicatore): un Terreno può avere Fede solo se ci sono creature in quella lane e inizia Agnostico. A fine turno del proprietario del Terreno: se in quel turno in quella lane non è stata distrutta nessuna creatura né Struttura, il contatore sale di 1 (2 turni totali = Credente, 3 = Devoto); se c'è stata una distruzione, contatore e stato tornano ad Agnostico. Se non restano creature nella lane o il Terreno lascia il campo, la Fede cade. La Fede non ha effetti propri: carte future la sfrutteranno. (Glossario fonte unica `carte-testi.json`, set 15 carte R.Z./Luce 2026-12-20.)

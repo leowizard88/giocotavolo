@@ -64,7 +64,7 @@ def sync_main_gd(data):
         r'\tC\("(?P<name>[^"]+)","[^"]+",\{[^}]*\},"[^"]*"'
         r'(?P<rest>,\d+,\d+'
         r'(?P<prodpart>,\{[^}]*\},\d+'
-        r'(?:,"(?P<sub>[^"]*)"(?P<dif>,true)?)?)?)?\),?')
+        r'(?:,"(?P<sub>[^"]*)"(?P<dif>,true|,false)?)?)?)?\),?')
     def repl(m):
         name = m.group("name")
         if name not in by:
@@ -80,7 +80,7 @@ def sync_main_gd(data):
                          f',{c["slot_struttura"]}')
             if m.group("sub") is not None:
                 line += f',"{m.group("sub")}"'
-                if m.group("dif"):
+                if m.group("dif")==",true":
                     line += ",true"
         return line + "),"
     src2 = pat.sub(repl, src)

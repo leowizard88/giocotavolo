@@ -1,10 +1,14 @@
+# Starter deck consegnati (STARTER_DECKS Godot, nomi simulatore) — aggiornato 2026-12-21, set 15 carte R.Z./Luce
+# I DECKS tarati del simulatore (simulatore.py) NON coincidono con queste liste:
+# Luce/Meccanico simulatore sono forti (swing circa +20 dichiarato), non ribilanciati: differenze in fondo.
+
 # Starter Botanico — terreno iniziale: Campo agricolo
 1x Boschi di sempricerna
 1x Campi giurati
 1x Campo agricolo
-1x Foresta degli spiriti animali
 1x Mercato
 1x Praterie
+1x Serra di Yuva
 1x Falciatore per disabilitazioni
 1x Fontana della beatitudine
 1x Sede del seme
@@ -18,13 +22,14 @@
 2x Negania dei Fiori
 2x Piccolo uomo verdura
 1x Banca della memoria
-1x Confinamento
 1x Cubo d'erba
 1x Lillà oscuro
 1x Ritorno all'humus
+1x Taglio viperico
 
 # Starter Mente — terreno iniziale: Città del risentimento
 1x Agorà dell'agape
+1x Cava di cristalloidi
 1x Città del risentimento
 1x Lago di ghiacciavite
 1x Monti dei miracoli
@@ -46,8 +51,7 @@
 1x Multa mentale
 1x Pietra di Howller
 1x Pietra di Pulsar
-1x Ripristino strutture
-1x Tempesta mentale
+1x Porta sul futuro
 
 # Starter Sangue — terreno iniziale: Fiume di sangue
 1x Campi di fango
@@ -63,13 +67,12 @@
 2x Becchino Benson
 2x Fumatore incallito
 2x Muro di carne
-1x Ragno delle fogne
+2x Ragno delle fogne
 2x Zombo
 1x Amuleto spinato
 1x Contratto vampirico
 1x Emomagia
 1x Emorragia
-1x Mangiapietrame
 1x Paura
 1x Rianimare
 1x Sacrificio del sangue
@@ -81,7 +84,7 @@
 1x Foresta degli spiriti animali
 1x Luria
 1x Monti dei miracoli
-1x Rovine proibite
+1x Monastero di W.B.
 1x Sentiero dei miracoli
 1x Viadotto qualunque
 1x Fontana della beatitudine
@@ -91,31 +94,70 @@
 1x Cannibale di pietra
 2x Paladino di Combrance
 1x Sismocronimetro alato
-2x Soldato di pietra
-2x Urlatore onesto
+1x Soldato di pietra
+1x Urlatore onesto
 1x Accumulatore
 1x Akranos impazzirà
 1x Architettare
 1x Confinamento
+1x Ripristino creature
 1x Riposo
-2x Ripristino creature
-2x Rosario
+1x Rosario
 1x Sangue del martire
-2x Serenità
+1x Serenità
+2x Fante luriano
+1x Cavaliere di Dyo
+1x Cavaliere di Kryo
+1x Predicatore
 
 # Starter Meccanico — terreno iniziale: Yorkweather City
 1x Big EB 7600
 1x Centrale di produzione R-13
-1x Frutteto del tutto
+1x Stazione ferroviaria adiacente
 1x Sentiero dei miracoli
 1x Viadotto qualunque
 1x Yorkweather City
 1x Fonderia BioTech
 1x Granaio
 1x Raffinamento BioTech
-2x Cannibale di pietra
+1x Cannibale di pietra
 4x G.R. Imperfect Machine
-4x Ingegnere
-3x Soldato di pietra
-4x V.C. 34 Il Vagabondo
-4x Olio per guarnizioni meccaniche
+3x Ingegnere
+2x Soldato di pietra
+3x V.C. 34 Il Vagabondo
+2x Olio per guarnizioni meccaniche
+2x Serie R.Z. Modello d'assalto base
+1x Volontario Esperimento BioLib
+1x Serie S.Z. Modello di supporto tecnico
+1x Kit di disassemblaggio
+1x Mina a elettroni Zap
+
+# Sesto starter Omini (identico Godot/simulatore, terreno iniziale Ominopoli):
+# Ominopoli, Monti dei miracoli, Luria, Città del risentimento, Cava di cristalli, Praterie,
+# Yorkweather City, Casa di cura, Bordello immane, 2x Omino rosso, 2x Omino verde, 2x Omino blu,
+# Omino divertente, Omino nero, Omino pazzo, Omino del bene, Re omino, Omino di cristallo,
+# Omino fantasma, Omino amore, Omino triste, Regolatore MKULTRA, Macina omini, Stampante di omini,
+# Duplicazione, 2x Affetto reciproco.
+
+# Differenze DECKS simulatore vs starter Godot sopra (2026-12-21, conteggi per carta)
+# Botanico sim: +Grande tundra piangente/Spinomostro/Bonosmaitropekia/Rubino dell'immortalità;
+#   Godot: +1 Maiale/+1 Malumaca/+1 Negania dei Fiori/Banca della memoria.
+# Mente sim: +Frutteto del tutto/Camera di prismi/Banca di mana/Legge caldaica/Levitazione/
+#   Legge imparziale/Tempesta mentale/Rubino/Severance; Godot: +Monti dei miracoli/Anziano/
+#   +1 Drago volante/+1 Fantamasma/+1 Fantasma della spazzatura/+1 Studioso generico/
+#   Bomba mentale/Inciampare/Pietra di Pulsar.
+# Sangue sim: +Lande di cemento/Landa Laida/+1 Zombo/+1 Ragno delle fogne/+1 Fumatore incallito/
+#   2x Severance/Rubino; Godot: +Campi di fango/Caveau sinistro/+1 Muro di carne/Contratto
+#   vampirico/Paura/Rianimare/Sacrificio del sangue/Vortice del terrore.
+# Luce sim (FORTE, swing ~+20, non ribilanciato): Cervo felice x2, Predicatore x2, W.B. Monaco
+#   d'alluminio, Giocattolo eterno, Cataclisma divino, Rubino, Cittadella d'argento, Stazione
+#   ferroviaria adiacente (splash Meccanico dichiarato), Rovine proibite, +1 Urlatore onesto,
+#   Piedistallo promateriale; Godot Luce: Akranos sovrano, Angelus Novus, Rosario, Riposo,
+#   Sangue del martire, Architettare, Accumulatore, Akranos impazzirà, Confinamento, Cannibale
+#   di pietra, Sismocronimetro alato, Sentiero dei miracoli, Viadotto qualunque.
+# Meccanico sim (FORTE, swing ~+20, non ribilanciato): Axis 001, Prototipo Biolib, W.B., Sito
+#   Test Mine Radnite, Monastero di W.B., Serie R.Z. x3, Volontario x2, Serie S.Z. x2,
+#   Terremoto meccanico, Lande di cemento, Caverna; Godot Meccanico senza Axis/Prototipo/W.B./
+#   Sito/Monastero: Sentiero, Viadotto, Cannibale, +1 G.R. Imperfect, +1 Ingegnere,
+#   +2 Soldato di pietra, +2 V.C. 34, +2 Olio per guarnizioni meccaniche.
+# Terreni iniziali: stessi Godot/simulatore per tutti e sei gli starter.

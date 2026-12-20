@@ -64,21 +64,33 @@ STARTER_V0 = {
   + ["Emorragia","Paura","Rianimare","Vortice del terrore","Amuleto spinato",
      "Statua di sangue","Emomagia","Sacrificio del sangue","Contratto vampirico",
      "Valanga di sangue"]),
+ # 2026-12-21: Fante x2, Dyo, Kryo, Predicatore (Luce pura; Monastero/
+ # W.B. fuori: splash Meccanico). Fuori 1 Rosario/Serenita'/Ripristino/
+ # Architettare, Elisir, Accumulatore. Giocattolo eterno dentro.
  "Luce": (["Luria","Rovine proibite","Foresta degli spiriti animali",
            "Monti dei miracoli","Viadotto qualunque","Sentiero dei miracoli"]
   + ["Granaio","Caverna","Fontana della beatitudine"]
   + ["Paladino di Combrance"]*2 + ["Urlatore onesto"]*2 + ["Angelus Novus"]
   + ["Soldato di pietra"]*2 + ["Cannibale di pietra","Sismocronimetro alato"]
-  + ["Rosario"]*2 + ["Serenità"]*2 + ["Ripristino creature"]*2
-  + ["Architettare"]*2 + ["Cataclisma divino","Confinamento","Elisir abietto",
-     "Accumulatore"]),
+  + ["Fante luriano"]*2 + ["Cavaliere di Dyo","Cavaliere di Kryo","Predicatore"]
+  + ["Rosario","Serenità","Ripristino creature","Architettare",
+     "Cataclisma divino","Confinamento","Giocattolo eterno"]),
+ # 2026-12-21: Stazione, R.Z. x3, Volontario x2, S.Z. x2, Prototipo,
+ # Axis, Kit, Mina (Meccanico puro; Monastero/Sito/W.B. fuori: splash
+ # Luce/Sangue nella produzione/costo). Fuori Soldato x3, Cannibale,
+ # Granaio, Terremoto, 1 G.R./Ingegnere, 2 V.C., 2 Olio.
  "Meccanico": (["Yorkweather City","Centrale di produzione R-13","Big EB 7600",
+                "Stazione ferroviaria adiacente",
                 "Viadotto qualunque","Sentiero dei miracoli","Frutteto del tutto"]
   + ["Fonderia BioTech","Raffinamento BioTech"]
-  + ["G.R. Imperfect Machine"]*4 + ["Ingegnere"]*4
-  + ["V.C. 34 Il Vagabondo"]*4
-  + ["Olio per guarnizioni meccaniche"]*4 + ["Terremoto meccanico"]
-  + ["Soldato di pietra"]*3 + ["Cannibale di pietra","Granaio"]),
+  + ["G.R. Imperfect Machine"]*3 + ["Ingegnere"]*3
+  + ["V.C. 34 Il Vagabondo"]*2
+  + ["Serie R.Z. Modello d'assalto base"]*3
+  + ["Volontario Esperimento BioLib"]*2
+  + ["Serie S.Z. Modello di supporto tecnico"]*2
+  + ["Prototipo Biolib Mk Ultra: Insuccesso","Axis 001, Macchina di Carne"]
+  + ["Kit di disassemblaggio","Mina a elettroni Zap"]
+  + ["Olio per guarnizioni meccaniche"]*2),
 }
 
 # Starter Omini Leonardo 2026-12-20: multicolore dichiarato (non uno

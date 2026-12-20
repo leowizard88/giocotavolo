@@ -1,9 +1,9 @@
 {
- "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci + carte Luce Akranos Leonardo 2026-12-20: 8 carte (Akranos impazzirà, Akranos sovrano dei cieli, Laghetto celeste, Grande tempio di Akranos, Guerriero disonesto, Guerriero divergente, Riposo cura completa, Sangue del martire) — pool 239 voci + carte Leonardo 2026-12-20 notte: Plasmic, Duplodiota, Cervo felice, Giocattolo eterno + token Miracolo fuori mazzo — pool 244 voci (226 giocabili, 18 fuori mazzo)",
- "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi. Formato: mazzo 30, vita 22, mano 5, primo pesca, limite mano 6. Capienza Struttura 1, entrare/uscire niente mana solo spostamento, creatura coperta non bersagliabile e immune agli effetti globali (solo le scoperte ne sono colpite). Foresta degli spiriti animali: con Cervo felice esiste una creatura Animale Luce, ma nessuna creatura Spirito, quindi i suoi effetti restano inerti nel pool attuale. Omini: nomi canonici completi di Leonardo ovunque (Omino del male, Omino del bene, Omino di cristallo, Omino fantasma, Coppia di omini, Omino amore, Omino triste, Omino pazzo, Omino per bene, Omino vampiro, Omino obeso, Re omino, Omino di omini, Macina omini, Stampante di omini, Catapulta di omini, Bordello immane, Affetto reciproco); tutte le creature del gruppo hanno tipo Omino. Ominopoli costa 1 Generico + 1 Mente e produce 1 Mente (produzione non detta: interpretazione dichiarata). Cubo di carne 0/1 (statistiche non dette: interpretazione dichiarata). Cava di cristalli: costo e identità non detti; interpretazione dichiarata costo 0 come gli altri Terreni (salvo Ominopoli) e identità generica (qualsiasi creatura può stare in quella lane, salvo Terreni Marino); il cristallo si crea in fase Produzioni e il bonus vale solo per effetti diversi dalla Cava stessa, +1 per evento di creazione. Cava di cristalli è Terreno leggendario: singleton nel mazzo e unico in campo (globale). Plasmic/Duplodiota/Cervo felice/Giocattolo eterno/Miracolo (Leonardo 2026-12-20 notte), interpretazioni dichiarate: Plasmic paga il solo costo di mana stampato della creatura copiata +2 generici (niente costi aggiuntivi né sconti, niente effetti di entrata; bersaglio un'altra tua creatura scoperta; attivabile anche coperto o con mal d'evocazione, che conserva con danno e counter; copia di leggendaria coesiste con l'originale). Duplodiota innesca anche coperto (innesco proprio, non bersaglio, come Anziano/magic_played nel simulatore); snapshot dei Duplodiota presenti alla morte, i nuovi token non innescano la stessa morte. Giocattolo eterno: una modalità per turno per copia; Salute acquisita è permanente e cura a fine turno del controllore solo se la creatura è coperta (coerente col glossario Salute; il bersaglio deve essere scoperto perché le coperte non sono bersagliabili); il Terreno protetto non riceve dichiarazioni di attacco nel prossimo turno (quello avversario). Miracolo è un token fuori mazzo che resta finché non viene consumato; la creatura rianimata (costo convertito <=3, lane legale, senza mal d'evocazione) torna al cimitero a fine turno con i normali inneschi di morte.",
+ "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci + carte Luce Akranos Leonardo 2026-12-20: 8 carte (Akranos impazzirà, Akranos sovrano dei cieli, Laghetto celeste, Grande tempio di Akranos, Guerriero disonesto, Guerriero divergente, Riposo cura completa, Sangue del martire) — pool 239 voci + carte Leonardo 2026-12-20 notte: Plasmic, Duplodiota, Cervo felice, Giocattolo eterno + token Miracolo fuori mazzo — pool 244 voci (226 giocabili, 18 fuori mazzo) + set Leonardo 2026-12-21: 15 carte (Serie R.Z., Volontario Esperimento BioLib, Kit di disassemblaggio, Mina a elettroni Zap, Serie S.Z., Prototipo Biolib Mk Ultra: Insuccesso, Stazione ferroviaria adiacente, Monastero di W.B., W.B. Monaco d'alluminio, Sito Test Mine Radnite, Axis 001 Macchina di Carne, Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo, Predicatore) + meccanica Fede — pool 259 voci (241 giocabili, 18 fuori mazzo)",
+ "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi. Formato: mazzo 30, vita 22, mano 5, primo pesca, limite mano 6. Capienza Struttura 1, entrare/uscire niente mana solo spostamento, creatura coperta non bersagliabile e immune agli effetti globali (solo le scoperte ne sono colpite). Foresta degli spiriti animali: con Cervo felice esiste una creatura Animale Luce, ma nessuna creatura Spirito, quindi i suoi effetti restano inerti nel pool attuale. Omini: nomi canonici completi di Leonardo ovunque (Omino del male, Omino del bene, Omino di cristallo, Omino fantasma, Coppia di omini, Omino amore, Omino triste, Omino pazzo, Omino per bene, Omino vampiro, Omino obeso, Re omino, Omino di omini, Macina omini, Stampante di omini, Catapulta di omini, Bordello immane, Affetto reciproco); tutte le creature del gruppo hanno tipo Omino. Ominopoli costa 1 Generico + 1 Mente e produce 1 Mente (produzione non detta: interpretazione dichiarata). Cubo di carne 0/1 (statistiche non dette: interpretazione dichiarata). Cava di cristalli: costo e identità non detti; interpretazione dichiarata costo 0 come gli altri Terreni (salvo Ominopoli) e identità generica (qualsiasi creatura può stare in quella lane, salvo Terreni Marino); il cristallo si crea in fase Produzioni e il bonus vale solo per effetti diversi dalla Cava stessa, +1 per evento di creazione. Cava di cristalli è Terreno leggendario: singleton nel mazzo e unico in campo (globale). Plasmic/Duplodiota/Cervo felice/Giocattolo eterno/Miracolo (Leonardo 2026-12-20 notte), interpretazioni dichiarate: Plasmic paga il solo costo di mana stampato della creatura copiata +2 generici (niente costi aggiuntivi né sconti, niente effetti di entrata; bersaglio un'altra tua creatura scoperta; attivabile anche coperto o con mal d'evocazione, che conserva con danno e counter; copia di leggendaria coesiste con l'originale). Duplodiota innesca anche coperto (innesco proprio, non bersaglio, come Anziano/magic_played nel simulatore); snapshot dei Duplodiota presenti alla morte, i nuovi token non innescano la stessa morte. Giocattolo eterno: una modalità per turno per copia; Salute acquisita è permanente e cura a fine turno del controllore solo se la creatura è coperta (coerente col glossario Salute; il bersaglio deve essere scoperto perché le coperte non sono bersagliabili); il Terreno protetto non riceve dichiarazioni di attacco nel prossimo turno (quello avversario). Miracolo è un token fuori mazzo che resta finché non viene consumato; la creatura rianimata (costo convertito <=3, lane legale, senza mal d'evocazione) torna al cimitero a fine turno con i normali inneschi di morte. Set Leonardo 2026-12-21, interpretazioni dichiarate: Kit di disassemblaggio è Magia oggetto persistente che resta a destra con effetto alla giocata (riuso Monti dei miracoli ripete l'effetto); bersaglio Robot/Bioguerriero scoperto proprio o avversario con vita attuale inferiore a 2 (coperte non bersagliabili, Incorruttibile avversaria no), Scudo impedisce la distruzione, 1 danno a Struttura = 1 colpo, token Rottami in entrambi i modi in una propria lane legale (Marino/Monastero rispettati, altrimenti nessun token). Mina a elettroni Zap: costo al posizionamento, massimo una trappola per Terreno, attacco annullato come Confinamento, sospensione anche se Scudo previene il danno, Sorpassare non la innesca. Serie S.Z. è Ingegnere di tipo (conta per Fonderia BioTech) ma non ha Upgrade. Prototipo: controllo avversario permanente, attacco in corso annullato, qualsiasi lane ignorando identità (Marino/Monastero rispettati), mal d'evocazione; Drenaggio solo per quel combattimento; danno riflesso solo sul danno al giocatore. Stazione: lane laterali adiacenti; Cavaliere di Kryo attacca sempre frontale. Monastero di W.B.: seconda scoperta illegale anche da effetti/token/rianimazione; uscire da una Struttura è bloccato se creerebbe la seconda scoperta; scoperta forzata (Struttura distrutta, sospensione) sposta l'eccesso in un'altra lane legale o al cimitero. W.B.: bonus globali solo a scoperte, avversarie incluse, sé escluso, Robot Spirito altrui prende entrambi i bonus; Doppio colpo permanente se entra nel Monastero. Sito Test Mine Radnite: Prione a ogni creatura evocata/creata lì; ogni Sito attaccato da/verso (Sorpassare incluso) innesca una volta per attaccante, counter rimossi con cap ai rimasti, più attaccanti innescano ciascuno, difensori no; danno e Prione a fine fase di combattimento, Prione anche con 0 counter rimossi o danno prevenuto da Scudo. Axis 001: costo aggiuntivo pagato alla giocata anche se counterata, sacrificio di una propria creatura Robot o Bioguerriero coperta o scoperta. Fante luriano: innesco alla scelta come difensore su Luria, cumulativo. Cavaliere di Kryo: difensore scelto dall'avversario; marcatura legata alla copia di Kryo; controllo per 2 turni quando la seconda distruzione della creatura marcata avverrebbe (ritorno a fine del prossimo turno del controllore di Kryo, lane originale se legale); danno diretto limitato a vita avversaria meno 1. Fede: contatore a fine turno del proprietario del Terreno, 2 turni senza distruzioni in lane = Credente, 3 totali = Devoto, una distruzione in lane (morte, sacrificio o Struttura distrutta) resetta ad Agnostico, zero creature o Terreno perso = Fede cade; nessun effetto proprio per ora. Foresta degli spiriti animali non è più inerte: esistono creature Spirito (W.B., Cavaliere di Kryo).",
  "proxy_pool": {
-  "Luce": "POOL LUCE AMPLIATO 2026-12-20 (Akranos + Cervo felice/Giocattolo eterno di Leonardo): 6 Terreni Luce (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli, Laghetto celeste, Grande tempio di Akranos), creature Luce Angelus Novus, Paladino di Combrance, Urlatore onesto, Akranos sovrano dei cieli, Cervo felice (Animale, Primo colpo, Viaggiare), Guerriero disonesto (Luce/Sangue), Guerriero divergente (Luce/Meccanico); magie Akranos impazzirà, Riposo, Sangue del martire, Giocattolo eterno (reliquia modale) e token Miracolo fuori mazzo. Resta assente una Struttura Luce propria e creature Spirito Luce (Foresta degli spiriti animali inerte negli effetti). Lo starter Luce del simulatore include Cervo felice e Giocattolo eterno e usa ancora qualche carta generica/splash, dichiarato nel simulatore. Nessuna carta Luce è stata inventata.",
-  "Meccanico": "POOL INCOMPLETO — PROXY DICHIARATO: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza carte generiche. Lo starter Meccanico usa carte generiche, dichiarato in STARTER-DECK.md. Nessuna carta Meccanico è stata inventata.",
+  "Luce": "POOL LUCE AMPLIATO 2026-12-21 (set 15 carte): creature Luce Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo (Spirito, Trascendenza), Predicatore (Fede), W.B. Monaco d'alluminio (Meccanico/Luce, Robot Spirito) e Terreno Monastero di W.B. (1 Meccanico + 2 Luce). Esistono creature Spirito: Foresta degli spiriti animali può attivarsi. Resta assente una Struttura Luce propria. Lo starter Luce del simulatore usa Monastero/Stazione come splash Meccanico dichiarato per W.B.; lo starter Luce puro in starter_deck.py usa solo carte Luce/generiche.",
+  "Meccanico": "POOL MECCANICO AMPLIATO 2026-12-21 (set 15 carte): creature Serie R.Z., Volontario Esperimento BioLib, Serie S.Z., Prototipo Biolib Mk Ultra, W.B. Monaco d'alluminio, Axis 001; Magie Kit di disassemblaggio e Mina a elettroni Zap; Terreni Stazione ferroviaria adiacente, Monastero di W.B. (anche Luce), Sito Test Mine Radnite (anche Sangue). Lo starter Meccanico del simulatore non usa più splash Botanico; lo starter Meccanico puro in starter_deck.py esclude Monastero/Sito/W.B. (splash).",
   "Sangue": "POOL AGGIORNATO: Sangue ha anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue (ora 4 Sangue + 2 generici). Nessuna carta Sangue è stata inventata.",
   "Omini": "Gruppo multicolore: costi con Sangue, Botanico, Mente, Luce, Meccanico e generici; uno starter Omini legale usa Terreni di più elementi e identità per lane (almeno un elemento in comune, generiche ovunque)."
  },
@@ -69,7 +69,12 @@
   "Omino": "Tipo di creatura delle carte Omini di Leonardo (2026-12-20). Gli effetti che riguardano gli Omini riguardano le creature con tipo Omino, token Omino bianco e Ominidi inclusi; le aure valgono solo per gli Omini scoperti.",
   "Aperto / Aperta": "Un Terreno Aperto (o Aperta) non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.",
   "Mantenimento cumulativo": "Mantenimento che cresce a ogni tuo turno in cui il permanente resta in campo: Akranos sovrano dei cieli costa 1 Luce il primo turno, 2 il secondo, 4 il terzo, raddoppiando ogni turno. Puoi scegliere di non pagare: in quel caso va al cimitero.",
-  "Miracolo": "Token fuori dal mazzo creato da Giocattolo eterno (accanto alle reliquie): resta in campo finché non viene consumato. Attivata (fase principale o secondaria) — Consuma un token Miracolo: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno (con i normali inneschi di morte). Non occupa slot, non può essere attaccato e non può stare nel mazzo."
+  "Miracolo": "Token fuori dal mazzo creato da Giocattolo eterno (accanto alle reliquie): resta in campo finché non viene consumato. Attivata (fase principale o secondaria) — Consuma un token Miracolo: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno (con i normali inneschi di morte). Non occupa slot, non può essere attaccato e non può stare nel mazzo.",
+  "Fede": "Stato di un Terreno, dato da effetti (Predicatore): un Terreno può avere Fede solo se ci sono creature in quella lane e inizia Agnostico. A fine turno del proprietario del Terreno: se in quel turno in quella lane non è stata distrutta nessuna creatura né Struttura, il contatore sale di 1 (2 turni totali = Credente, 3 = Devoto); se c'è stata una distruzione, contatore e stato tornano ad Agnostico. Se non restano creature nella lane o il Terreno lascia il campo, la Fede cade. La Fede non ha effetti propri: carte future la sfrutteranno.",
+  "Agnostico": "Primo stato della Fede di un Terreno (0-1 turni senza distruzioni in lane). Vedi Fede.",
+  "Credente": "Stato della Fede dopo 2 turni del proprietario senza distruzioni in quella lane. Vedi Fede.",
+  "Devoto": "Stato della Fede dopo 3 turni totali del proprietario senza distruzioni in quella lane. Vedi Fede.",
+  "Bioguerriero": "Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot."
  },
  "carte": [
   {
@@ -4037,6 +4042,257 @@
    "testo": "Token fuori dal mazzo: non può stare nel mazzo. Attivata (fase principale o secondaria) — Consuma questo token: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno. Non occupa slot e non può essere attaccato.",
    "alias": [],
    "stato": "token/forma"
+  },
+  {
+   "name": "Serie R.Z. Modello d'assalto base",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1,
+    "Generico": 1
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Robot",
+   "difensiva": false,
+   "testo": "Nessuna abilità.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Volontario Esperimento BioLib",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1,
+    "Generico": 1
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bioguerriero",
+   "difensiva": false,
+   "testo": "Nessuna abilità.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Kit di disassemblaggio",
+   "kind": "Magia oggetto",
+   "cost": {
+    "Meccanico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Magia oggetto. Resta in campo a destra. Quando entra, scegli una modalità: • Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2. • Infliggi 1 colpo a una Struttura bersaglio. In entrambi i casi, crea un token Rottami 0/1 in una tua lane a scelta.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Mina a elettroni Zap",
+   "kind": "Magia trappola",
+   "cost": {
+    "Generico": 1,
+    "Meccanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Trappola — Piazzala su una lane pagando il suo costo (massimo una trappola per Terreno). Quando una creatura avversaria attacca questa lane, rivela questa carta: quella creatura subisce 1 danno, viene Sospesa per 2 turni e il suo attacco è annullato. Poi questa carta va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Serie S.Z. Modello di supporto tecnico",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1,
+    "Generico": 1
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Robot Ingegnere",
+   "difensiva": false,
+   "testo": "Nessuna abilità. Non può usare Upgrade.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Prototipo Biolib Mk Ultra: Insuccesso",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 3,
+    "Generico": 1
+   },
+   "atk": 5,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bioguerriero",
+   "difensiva": false,
+   "testo": "Sorpassare. Innesco — Quando attacca, prima dell'attacco lancia un d6: • Pari: l'avversario ne prende il controllo in modo permanente e l'attacco è annullato; può stare in qualsiasi lane ignorando l'identità di mana, con mal d'evocazione. • Dispari: resta tuo e lancia un altro d6 prima di attaccare: pari, ha Drenaggio per questo combattimento; dispari, subisci lo stesso danno che causa al giocatore avversario.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Stazione ferroviaria adiacente",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Le creature che attaccano da questo Terreno possono attaccare anche le lane laterali adiacenti.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Monastero di W.B.",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 1,
+    "Luce": 2
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Solo una creatura può rimanere scoperta in questo Terreno: evocare, creare o spostare una seconda creatura scoperta qui è illegale. Se nessuna creatura è coperta in questo Terreno, la creatura scoperta qui ha Trascendenza.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "W.B. Monaco d'alluminio",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 2,
+    "Luce": 2
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Robot Spirito",
+   "difensiva": false,
+   "testo": "Primo colpo. Innesco — Quando entra in campo: • Tutte le creature Robot scoperte in campo vengono curate completamente e prendono +1/+1 permanente. • Tutte le creature Spirito scoperte in campo prendono +1/+1 permanente. Escluso sé stesso da entrambi i bonus. Se viene evocato nel Monastero di W.B., ha Doppio colpo.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Sito Test Mine Radnite",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 1,
+    "Sangue": 1
+   },
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Le creature evocate in questo Terreno hanno Prione. Entra in campo con 6 counter Mina. Innesco — Quando qualsiasi creatura attacca da o verso questo Terreno, il proprietario di questo Terreno lancia un d6 e rimuove altrettanti counter Mina (massimo quelli rimasti): a fine fase di combattimento, la creatura che ha attaccato subisce 2 danni per ogni counter rimosso e contrae Prione.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Axis 001, Macchina di Carne",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 7
+   },
+   "atk": 11,
+   "hp": 11,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Robot Bioguerriero Leggendaria",
+   "difensiva": false,
+   "testo": "Leggendaria. Trascendenza. Drenaggio. Costo aggiuntivo: sacrifica una creatura Robot o Bioguerriero che controlli e paga 10 ingranaggi.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Fante luriano",
+   "kind": "Creatura",
+   "cost": {
+    "Generico": 1,
+    "Luce": 1
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Innesco — Quando viene scelto come difensore mentre è sul Terreno Luria, prende +1/+1 permanente.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Cavaliere di Dyo",
+   "kind": "Creatura",
+   "cost": {
+    "Generico": 2,
+    "Luce": 1
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Ossessione.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Cavaliere di Kryo",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2,
+    "Generico": 1
+   },
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Spirito",
+   "difensiva": false,
+   "testo": "Trascendenza. Attacca solo la lane frontale. Se attaccando distrugge una creatura, quella creatura invece viene Pacifizzata con 1 vita e marcata da questo Cavaliere di Kryo; se la attacca di nuovo e la distruggerebbe, prendi il controllo di quella creatura per 2 turni (una volta sola). Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Non può togliere l'ultimo punto vita all'avversario.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Predicatore",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Pacifizzata. Innesco — Quando entra in campo, dai Fede al Terreno in cui è posto.",
+   "alias": [],
+   "stato": "definitiva"
   }
  ]
 }

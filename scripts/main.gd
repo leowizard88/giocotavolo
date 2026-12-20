@@ -87,6 +87,7 @@ const KEYWORD_DEFS = {
 	"Indistruttibile": "Non può essere distrutta e il danno letale non la uccide: resta in campo con almeno 1 vita. Non impedisce sacrificio, esilio, ritorno in mano, trasformazione, riduzione della vita massima a 0 né effetti che la mandano al cimitero senza distruggerla. Se è coperta, è immune anche agli effetti globali come ogni creatura coperta.",
 	"Salute": "La creatura coperta da Casa di cura ha Salute: alla fine del turno del suo controllore recupera tutta la vita; se la Casa di cura lascia il campo, la Salute finisce. Una creatura che acquisisce Salute da Giocattolo eterno la conserva finché resta in campo e recupera tutta la vita alla fine del turno del suo controllore, anche se scoperta.",
 	"Miracolo": "Token oggetto creato dalla prima modalità di Giocattolo eterno. Attivata (fase principale o secondaria del tuo turno) — Sacrifica questo token: scegli una creatura nel tuo cimitero con costo totale 3 o inferiore e mettila in campo scoperta in una tua lane legale, senza malessere da evocazione. Alla fine del turno quella carta torna nel tuo cimitero (non muore: nessun innesco di morte). Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.",
+	"Fede": "Stato di un Terreno che ha creature: nasce Agnostico (Predicatore). Dopo 2 turni del controllore del Terreno senza distruzioni di creature o Strutture in quella lane diventa Credente; dopo altri 3 turni puliti diventa Devoto. Una distruzione in lane lo riporta Agnostico; se il Terreno resta senza creature, la Fede cade. La Fede non ha effetti propri.",
 	"Comitato": "Comitato 3 del Re omino: quando entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo, prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non può andare al cimitero: resta in campo a 1 vita.",
 }
 const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzioni","Mantenimenti normali","Principale","Combattimento","Secondaria","Finale"]
@@ -461,6 +462,22 @@ func card_pool():
 	C("Duplodiota","Creatura",{"Generico":1},"Innesco — Ogni volta che una creatura avversaria muore, per ogni Duplodiota che controlli in quel momento (anche coperto) crea un token copia Duplodiota 1/1 nella lane di quel Duplodiota. I token creati da questo innesco non innescano la stessa morte.",1,1,{},0,"Idiota"),
 	C("Cervo felice","Creatura",{"Luce":2},"Primo colpo. Viaggiare.",2,2,{},0,"Animale"),
 	C("Giocattolo eterno","Magia reliquia",{"Luce":2,"Generico":1},"Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Scegli una modalità pagando Luce: 1: crea un token Miracolo a destra. 2: cura completamente una creatura scoperta bersaglio o rimuovi tutti i colpi da una Struttura bersaglio. 3: una creatura scoperta bersaglio acquisisce Salute finché resta in campo. 4: un Terreno bersaglio che controlli non può essere attaccato nel prossimo turno avversario.",0,0,{},0,""),
+	# --- Set Leonardo 15 carte (pool 240 -> 255; deckbuilder 226 -> 241) ---
+	C("Serie R.Z. Modello d'assalto base","Creatura",{"Meccanico":1,"Generico":1},"Nessuna abilità.",2,1,{},0,"Robot"),
+	C("Volontario Esperimento BioLib","Creatura",{"Meccanico":1,"Generico":1},"Nessuna abilità.",1,2,{},0,"Bioguerriero"),
+	C("Kit di disassemblaggio","Magia oggetto",{"Meccanico":2},"Magia oggetto. Resta in campo a destra. Quando entra, scegli una modalità: • Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2. • Infliggi 1 colpo a una Struttura bersaglio. In entrambi i casi, crea un token Rottami 0/1 in una tua lane a scelta.",0,0,{},0,""),
+	C("Mina a elettroni Zap","Magia trappola",{"Generico":1,"Meccanico":1},"Trappola — Piazzala su una lane pagando il suo costo (massimo una trappola per Terreno). Quando una creatura avversaria attacca questa lane, rivela questa carta: quella creatura subisce 1 danno, viene Sospesa per 2 turni e il suo attacco è annullato. Poi questa carta va al cimitero.",0,0,{},0,""),
+	C("Serie S.Z. Modello di supporto tecnico","Creatura",{"Meccanico":1,"Generico":1},"Nessuna abilità. Non può usare Upgrade.",1,2,{},0,"Robot Ingegnere"),
+	C("Prototipo Biolib Mk Ultra: Insuccesso","Creatura",{"Meccanico":3,"Generico":1},"Sorpassare. Innesco — Quando attacca, prima dell'attacco lancia un d6: • Pari: l'avversario ne prende il controllo in modo permanente e l'attacco è annullato; può stare in qualsiasi lane ignorando l'identità di mana, con mal d'evocazione. • Dispari: resta tuo e lancia un altro d6 prima di attaccare: pari, ha Drenaggio per questo combattimento; dispari, subisci lo stesso danno che causa al giocatore avversario.",5,3,{},0,"Bioguerriero"),
+	C("Stazione ferroviaria adiacente","Terreno",{},"Le creature che attaccano da questo Terreno possono attaccare anche le lane laterali adiacenti.",0,0,{"Meccanico":1},2),
+	C("Monastero di W.B.","Terreno",{},"Solo una creatura può rimanere scoperta in questo Terreno: evocare, creare o spostare una seconda creatura scoperta qui è illegale. Se nessuna creatura è coperta in questo Terreno, la creatura scoperta qui ha Trascendenza.",0,0,{"Meccanico":1,"Luce":2},1),
+	C("W.B. Monaco d'alluminio","Creatura",{"Meccanico":2,"Luce":2},"Primo colpo. Innesco — Quando entra in campo: • Tutte le creature Robot scoperte in campo vengono curate completamente e prendono +1/+1 permanente. • Tutte le creature Spirito scoperte in campo prendono +1/+1 permanente. Escluso sé stesso da entrambi i bonus. Se viene evocato nel Monastero di W.B., ha Doppio colpo.",2,2,{},0,"Robot Spirito"),
+	C("Sito Test Mine Radnite","Terreno",{},"Le creature evocate in questo Terreno hanno Prione. Entra in campo con 6 counter Mina. Innesco — Quando qualsiasi creatura attacca da o verso questo Terreno, il proprietario di questo Terreno lancia un d6 e rimuove altrettanti counter Mina (massimo quelli rimasti): a fine fase di combattimento, la creatura che ha attaccato subisce 2 danni per ogni counter rimosso e contrae Prione.",0,0,{"Meccanico":1,"Sangue":1},0),
+	C("Axis 001, Macchina di Carne","Creatura",{"Meccanico":7},"Leggendaria. Trascendenza. Drenaggio. Costo aggiuntivo: sacrifica una creatura Robot o Bioguerriero che controlli e paga 10 ingranaggi.",11,11,{},0,"Robot Bioguerriero Leggendaria"),
+	C("Fante luriano","Creatura",{"Generico":1,"Luce":1},"Innesco — Quando viene scelto come difensore mentre è sul Terreno Luria, prende +1/+1 permanente.",2,1,{},0,"Umano"),
+	C("Cavaliere di Dyo","Creatura",{"Generico":2,"Luce":1},"Ossessione.",2,3,{},0,"Umano"),
+	C("Cavaliere di Kryo","Creatura",{"Luce":2,"Generico":1},"Trascendenza. Attacca solo la lane frontale. Se attaccando distrugge una creatura, quella creatura invece viene Pacifizzata con 1 vita e marcata da questo Cavaliere di Kryo; se la attacca di nuovo e la distruggerebbe, prendi il controllo di quella creatura per 2 turni (una volta sola). Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Non può togliere l'ultimo punto vita all'avversario.",3,2,{},0,"Spirito"),
+	C("Predicatore","Creatura",{"Luce":1},"Pacifizzata. Innesco — Quando entra in campo, dai Fede al Terreno in cui è posto.",0,1,{},0,"Umano"),
 ]
 
 
@@ -489,7 +506,7 @@ func is_indestructible(cr):
 	return false
 func has_first_strike(cr):
 	if cr.get("no_effects",false) or cr.covered_by: return false
-	if cr.card.name in ["Florucertola","Guerriero disonesto","Cervo felice"]: return true
+	if cr.card.name in ["Florucertola","Guerriero disonesto","Cervo felice","W.B. Monaco d'alluminio"]: return true
 	if is_omino(cr):
 		for o in all_creatures(cr.side):
 			if o!=cr and o.card.name=="Omino amore" and not o.covered_by and o.hp>0 and not o.get("no_effects",false): return true
@@ -906,6 +923,257 @@ func omino_etb(cr):
 	if cr.card.name=="Omino divertente": divertente_etb(cr)
 	if cr.card.name=="Re omino": comitato_etb(cr)
 
+# --- Set Leonardo 15 carte: helper condivisi ---
+# Interpretazioni dichiarate: Kit effetto all'entrata poi resta a destra (niente
+# riattivazione gratuita); Stazione attacca lane adiacenti (|diff|=1) oltre frontale;
+# Monastero max 1 scoperta (coperte ammesse), Trascendenza se nessuna coperta;
+# Fede conta a fine turno del controllore del Terreno; controllo Kryo 2 turni =
+# torna a fine del secondo turno pieno del nuovo controllore; Prototipo/Kryo
+# controllo in qualsiasi lane del nuovo controllore (identita' ignorata).
+func is_double_strike(cr):
+	return cr.get("double_strike",false) or cr.get("wb_double",false)
+func monastery_uncovered(lane):
+	var n=0
+	if lane:
+		for cr in lane.creatures:
+			if not cr.covered_by and cr.hp>0: n+=1
+	return n
+func monastery_blocks_spawn(side,lane_idx):
+	var st=players[side].lanes[lane_idx] if lane_idx>=0 and lane_idx<3 else null
+	return st!=null and st.card.name=="Monastero di W.B." and monastery_uncovered(st)>=1
+func axis_sacrifice_candidates(side):
+	var out=[]
+	for cr in all_creatures(side):
+		if cr.hp>0 and (cr.card.subtype.contains("Robot") or cr.card.subtype.contains("Bioguerriero")): out.append(cr)
+	return out
+func kit_targets(side):
+	var out=[]
+	for s2 in 2:
+		for cr in all_creatures(s2):
+			if cr.covered_by or cr.hp>=2 or cr.hp<=0: continue
+			if not (cr.card.subtype.contains("Robot") or cr.card.subtype.contains("Bioguerriero")): continue
+			if s2!=side and is_incorruptible(cr): continue
+			out.append({"kind":"Creatura","ref":cr,"side":s2,"lane":cr.lane})
+		for li in 3:
+			var l=players[s2].lanes[li]
+			if l:
+				for st in l.structures: out.append({"kind":"Struttura","ref":st,"side":s2,"lane":li})
+	return out
+func fede_label_text(lane):
+	if not lane or lane.get("fede_stage","")=="": return ""
+	var need=2 if lane.fede_stage=="Agnostico" else (3 if lane.fede_stage=="Credente" else 0)
+	if need==0: return "🕯 FEDE: DEVOTO"
+	return "🕯 FEDE: %s %d/%d turni puliti"%[lane.fede_stage.to_upper(),int(lane.get("fede_turns",0)),need]
+func update_lane_state_labels():
+	if players.size()<2: return
+	for side in 2:
+		for li in 3:
+			var lane=players[side].lanes[li]
+			if not lane or not is_instance_valid(lane.get("node",null)): continue
+			var fl=lane.get("fede_label",null)
+			if fl==null or not is_instance_valid(fl):
+				fl=label3d(lane.node,Vector3(-2.9,2.35,3.15 if side==0 else -3.15),"",40,Color(1,0.92,0.62),5.6)
+				lane["fede_label"]=fl
+			fl.text=fede_label_text(lane); fl.visible=fl.text!=""
+			var ml=lane.get("mine_label",null)
+			if ml==null or not is_instance_valid(ml):
+				ml=label3d(lane.node,Vector3(2.9,2.35,3.15 if side==0 else -3.15),"",42,Color(1,0.72,0.5),5.6)
+				lane["mine_label"]=ml
+			if lane.card.name=="Sito Test Mine Radnite":
+				ml.text="💣 COUNTER MINA %d/6"%int(lane.get("mine_counters",0)); ml.visible=true
+				var orbs=lane.node.find_child("MineOrbs",true,false)
+				if orbs:
+					for i in orbs.get_child_count(): orbs.get_child(i).visible=i<int(lane.get("mine_counters",0))
+			else: ml.visible=false
+			var halo=lane.node.find_child("FedeHalo",true,false)
+			if lane.get("fede_stage","")!="":
+				if not halo:
+					halo=mt(lane.node,Vector3(0,2.9,0),0.55,0.72,Color(1,0.9,0.55),Vector3(0.35,0,0))
+					halo.name="FedeHalo"; halo.material_override=glow_mat(Color(1,0.9,0.55),1.1)
+				halo.visible=true
+				halo.scale=Vector3.ONE*(1.0 if lane.fede_stage=="Agnostico" else (1.35 if lane.fede_stage=="Credente" else 1.75))
+			elif halo: halo.visible=false
+func fede_destruction(side,lane_idx,what):
+	if players.size()<2 or lane_idx<0 or lane_idx>2: return
+	var lane=players[side].lanes[lane_idx]
+	if not lane or lane.get("fede_stage","")=="": return
+	lane.fede_last_destruction=global_turn
+	if lane.fede_stage!="Agnostico" or int(lane.get("fede_turns",0))>0:
+		log_msg("🕯 Fede su %s (lane %d %s): distruzione di %s, torna Agnostico e contatore azzerato"%[lane.card.name,lane_idx+1,who(side),what])
+	lane.fede_stage="Agnostico"; lane.fede_turns=0
+	update_lane_state_labels()
+func fede_check_empty(side,lane_idx):
+	var lane=players[side].lanes[lane_idx] if lane_idx>=0 and lane_idx<3 else null
+	if not lane or lane.get("fede_stage","")=="": return
+	var any=false
+	for cr in lane.creatures:
+		if cr.hp>0: any=true
+	if not any:
+		log_msg("🕯 Fede su %s (lane %d %s) cade: nessuna creatura sul Terreno"%[lane.card.name,lane_idx+1,who(side)])
+		lane.fede_stage=""; lane.fede_turns=0; update_lane_state_labels()
+func fede_finale(side):
+	for li in 3:
+		var lane=players[side].lanes[li]
+		if not lane or lane.get("fede_stage","")=="": continue
+		fede_check_empty(side,li)
+		if lane.get("fede_stage","")=="" or lane.fede_stage=="Devoto": continue
+		if int(lane.get("fede_last_destruction",-99))>=global_turn:
+			log_msg("🕯 Fede su %s: turno non pulito (distruzione in lane), resta %s %d turni puliti"%[lane.card.name,lane.fede_stage,int(lane.get("fede_turns",0))])
+			continue
+		lane.fede_turns=int(lane.get("fede_turns",0))+1
+		var need=2 if lane.fede_stage=="Agnostico" else 3
+		if lane.fede_turns>=need:
+			lane.fede_stage="Credente" if lane.fede_stage=="Agnostico" else "Devoto"
+			lane.fede_turns=0
+			fx(lane_pos(side,li)+Vector3(0,2.2,0),Color(1,0.9,0.55),"halo","FEDE: "+lane.fede_stage.to_upper())
+			log_msg("🕯 Fede su %s (lane %d %s): diventa %s"%[lane.card.name,li+1,who(side),lane.fede_stage])
+		else:
+			log_msg("🕯 Fede su %s (lane %d %s): %s, %d/%d turni puliti"%[lane.card.name,li+1,who(side),lane.fede_stage,lane.fede_turns,need])
+	update_lane_state_labels()
+func control_creature_to(target,new_side,dest_lane,until_global,source,can_attack_now=false):
+	# qualsiasi lane del nuovo controllore, scoperta; until_global<0 = permanente
+	var orig_side=target.side; var orig_lane=target.lane
+	var from=players[orig_side].lanes[orig_lane]
+	if from: from.creatures.erase(target)
+	if target.covered_by: target.covered_by.covered.erase(target); target.covered_by=null
+	target.side=new_side; target.lane=dest_lane; target.covered_turns=0; target.depressed=false
+	target.sick=not can_attack_now; target.attacked=true
+	if until_global>=0:
+		target.control_until=until_global; target.control_return_side=orig_side; target.control_return_lane=orig_lane
+	else:
+		target.control_until=-1; target.control_return_side=-1; target.control_return_lane=-1
+	players[new_side].lanes[dest_lane].creatures.append(target)
+	if is_instance_valid(target.node): target.node.queue_free()
+	target.node=build_creature_node(target.card)
+	target.node.position=lane_pos(new_side,dest_lane)+creature_slot_pos(new_side,players[new_side].lanes[dest_lane].creatures.size()-1)
+	add_child(target.node)
+	for pk in pickables:
+		if pk.ref==target: pk.side=new_side; pk.lane=dest_lane; pk.node=target.node
+	fx(node_pos_of(target)+Vector3(0,1.8,0),Color(0.55,0.8,1),"transform","CONTROLLO")
+	log_msg("🧠 %s: %s prende il controllo di %s%s, spostata scoperta in lane %d"%[source,who(new_side),target.card.name," in modo permanente" if until_global<0 else " per 2 turni",dest_lane+1])
+	refresh_ui()
+func choose_control_lane(new_side,target,source,until_global):
+	var lanes=[]
+	for li in 3:
+		if players[new_side].lanes[li]: lanes.append(li)
+	if lanes.is_empty():
+		log_msg("🧠 %s: %s non ha lane, controllo senza spostamento"%[source,who(new_side)]); return
+	if new_side==1 and not mp_mode:
+		var best=lanes[0]; var best_n=99
+		for li in lanes:
+			var n=players[new_side].lanes[li].creatures.size()
+			if players[new_side].lanes[li].card.name=="Monastero di W.B." and monastery_uncovered(players[new_side].lanes[li])>=1: n+=50
+			if n<best_n: best_n=n; best=li
+		control_creature_to(target,new_side,best,until_global,source); return
+	var opts=[]
+	for li in lanes:
+		var lidx=li
+		opts.append({"label":"Lane %d: %s"%( [lidx+1,players[new_side].lanes[lidx].card.name]),"icon":"🧠","card":target.card,"action":func(): control_creature_to(target,new_side,lidx,until_global,source)})
+	choice_for(new_side,"%s: in quale tua lane sposti %s? (qualsiasi lane)"%[source,target.card.name],opts)
+func prototipo_pre_attack(cr,lane):
+	# true = attacco prosegue; false = annullato per controllo avversario
+	cr.proto_drain=false; cr.proto_reflect=false
+	if cr.card.name!="Prototipo Biolib Mk Ultra: Insuccesso" or cr.get("no_effects",false): return true
+	var roll=rng.randi_range(1,6)
+	float_text(node_pos_of(cr)+Vector3(0,2.7,0),"🎲 %d"%roll,Color(1,0.75,0.5),76)
+	if roll%2==0:
+		log_msg("🎲 Prototipo Biolib Mk Ultra: Insuccesso prima dell'attacco, dado %d pari: %s prende il controllo permanente e l'attacco è annullato"%[roll,who(1-cr.side)])
+		fx(node_pos_of(cr)+Vector3(0,1.9,0),Color(0.55,0.8,1),"transform","CONTROLLO PERMANENTE")
+		choose_control_lane(1-cr.side,cr,"Prototipo Biolib Mk Ultra: Insuccesso dado pari",-1)
+		return false
+	var roll2=rng.randi_range(1,6)
+	float_text(node_pos_of(cr)+Vector3(0,3.2,0),"🎲 %d"%roll2,Color(0.65,0.95,0.7),76)
+	if roll2%2==0:
+		cr.proto_drain=true
+		log_msg("🎲 Prototipo Biolib Mk Ultra: Insuccesso dadi %d dispari, %d pari: Drenaggio per quel combattimento"%[roll,roll2])
+	else:
+		cr.proto_reflect=true
+		log_msg("🎲 Prototipo Biolib Mk Ultra: Insuccesso dadi %d dispari, %d dispari: subirai danno pari al danno che causi al giocatore in quel combattimento"%[roll,roll2])
+	return true
+func mine_check(attacker,def_side,lane):
+	# Sito Test Mine Radnite da/verso: true = attacco prosegue
+	var sites=[]
+	var home=players[attacker.side].lanes[attacker.lane]
+	var target=players[def_side].lanes[lane]
+	if home and home.card.name=="Sito Test Mine Radnite": sites.append([attacker.side,attacker.lane,home,"da"])
+	if target and target.card.name=="Sito Test Mine Radnite": sites.append([def_side,lane,target,"verso"])
+	for entry in sites:
+		var st=entry[2]
+		if int(st.get("mine_counters",0))<=0:
+			log_msg("💣 Sito Test Mine Radnite (%s lane %d): nessun counter Mina rimasto, nessun dado"%[entry[3],entry[1]+1]); continue
+		var roll=rng.randi_range(1,6)
+		var removed=min(roll,int(st.get("mine_counters",0)))
+		st.mine_counters=int(st.get("mine_counters",0))-removed
+		float_text(lane_pos(entry[0],entry[1])+Vector3(0,2.9,0),"🎲 %d 💣-%d"%[roll,removed],Color(1,0.72,0.5),72)
+		log_msg("💣 Sito Test Mine Radnite (%s lane %d): dado %d, rimossi %d counter Mina (restano %d), %s subisce %d danni e a fine combattimento contrae il Prione"%[entry[3],entry[1]+1,roll,removed,st.mine_counters,attacker.card.name,removed*2])
+		attacker.mine_prione=true
+		update_lane_state_labels()
+		damage_creature(attacker,removed*2,"Sito Test Mine Radnite")
+		if attacker.hp<=0:
+			finish_combat_flags(attacker); return false
+	return true
+func finish_combat_flags(cr):
+	if cr.get("mine_prione",false):
+		cr.mine_prione=false
+		if cr.hp>0 and cr.get("prion",0)==0:
+			cr.prion=1; update_stat(cr)
+			fx(node_pos_of(cr)+Vector3(0,1.5,0),Color(0.62,0.85,0.5),"spore","PRIONE")
+			log_msg("🦠 Sito Test Mine Radnite: fine combattimento, %s contrae il Prione"%cr.card.name)
+	cr.proto_drain=false; cr.proto_reflect=false
+func wb_etb(cr):
+	var robots=0; var spirits=0
+	for s2 in 2:
+		for o in all_creatures(s2).duplicate():
+			if o==cr or o.covered_by or o.hp<=0: continue
+			if o.card.subtype.contains("Robot"):
+				heal_creature(o,eff_max_hp(o),"W.B. Monaco d'alluminio")
+				add_counter(o,1,"W.B. Monaco d'alluminio"); robots+=1
+			if o.card.subtype.contains("Spirito"):
+				o.perm_atk=int(o.get("perm_atk",0))+1; o.perm_hp=int(o.get("perm_hp",0))+1; o.hp+=1
+				update_stat(o); spirits+=1
+				fx(node_pos_of(o)+Vector3(0,1.6,0),Color(1,0.9,0.55),"halo","+1/+1 PERMANENTE")
+	log_msg("🛕 W.B. Monaco d'alluminio entra: %d Robot scoperti curati con counter +1/+1, %d Spiriti scoperti +1/+1 permanente (escluso sé, avversari inclusi)"%[robots,spirits])
+func kit_resolve(side,card,lane):
+	players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
+	log_msg("🧰 Kit di disassemblaggio entra e resta a destra come Magia oggetto persistente")
+	var targets=kit_targets(side)
+	var do_rottami=func():
+		var dest=lane
+		if not players[side].lanes[dest]:
+			for li in 3:
+				if players[side].lanes[li]: dest=li; break
+		if players[side].lanes[dest]:
+			var rot=spawn_creature(side,dest,find_card("Rottami"),true,0,true)
+			if rot:
+				rot.token=true; rot.sick=true
+				fx(node_pos_of(rot)+Vector3(0,1.4,0),Color(0.85,0.7,0.45),"transform","ROTTAMI 0/1")
+				log_msg("🧰 Kit di disassemblaggio: creato token Rottami 0/1 in lane %d di %s"%[dest+1,who(side)])
+		refresh_ui()
+	if targets.is_empty():
+		log_msg("🧰 Kit di disassemblaggio: nessun Robot/Bioguerriero scoperto con vita <2 né Struttura bersaglio")
+		do_rottami.call(); return
+	var apply_target=func(t):
+		if t.kind=="Creatura":
+			log_msg("🧰 Kit di disassemblaggio: distrugge %s (vita attuale %d <2)"%[t.ref.card.name,t.ref.hp])
+			destroy_creature_effect(t.ref,"Kit di disassemblaggio")
+		else:
+			log_msg("🧰 Kit di disassemblaggio: 1 colpo a Struttura %s in lane %d"%[t.ref.card.name,t.lane+1])
+			hit_structure(t.side,t.lane,t.ref,"Kit di disassemblaggio")
+		do_rottami.call()
+	if side==1 and not mp_mode:
+		var best=targets[0]; var best_v=-999.0
+		for t in targets:
+			var v=creature_value(t.ref)+10.0 if t.kind=="Creatura" and t.side==0 else (structure_value(t.ref) if t.kind=="Struttura" and t.side==0 else -5.0)
+			if t.kind=="Struttura" and t.side==0 and t.ref.hits+1>=t.ref.max_hits: v+=8.0
+			if v>best_v: best_v=v; best=t
+		apply_target.call(best); return
+	var opts=[]
+	for t in targets:
+		var tt=t
+		var label=("Distruggi %s %d/%d (%s lane %d)"%[tt.ref.card.name,eff_atk(tt.ref),tt.ref.hp,"avversaria" if tt.side!=side else "tua",tt.lane+1]) if tt.kind=="Creatura" else ("1 colpo a %s (%s lane %d, %d/%d)"%[tt.ref.card.name,"avversaria" if tt.side!=side else "tua",tt.lane+1,tt.ref.hits,tt.ref.max_hits])
+		opts.append({"label":label,"icon":"🧰","card":tt.ref.card,"action":func(): apply_target.call(tt)})
+	choice_for(side,"Kit di disassemblaggio: scegli il bersaglio (poi Rottami 0/1 in lane %d)"%(lane+1),opts)
+
 func identity(card):
 	var ids=[]
 	for k in card.cost.keys():
@@ -1170,8 +1438,8 @@ func label3d(parent,pos,text,size=64,c=Color.WHITE,max_w=3.1):
 func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot") or OS.get_cmdline_user_args().has("--screenshot-grafica")
-	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove") or OS.get_cmdline_user_args().has("--test-sangue") or OS.get_cmdline_user_args().has("--test-carte-1511") or OS.get_cmdline_user_args().has("--test-carte-16") or OS.get_cmdline_user_args().has("--test-audit") or OS.get_cmdline_user_args().has("--test-omini") or OS.get_cmdline_user_args().has("--test-carte4")
-	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-omini") or OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi") or OS.get_cmdline_user_args().has("--screenshot-ui") or OS.get_cmdline_user_args().has("--screenshot-sangue") or OS.get_cmdline_user_args().has("--screenshot-carte-1511") or OS.get_cmdline_user_args().has("--screenshot-carte-16") or OS.get_cmdline_user_args().has("--screenshot-keyword") or OS.get_cmdline_user_args().has("--screenshot-stats")
+	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove") or OS.get_cmdline_user_args().has("--test-sangue") or OS.get_cmdline_user_args().has("--test-carte-1511") or OS.get_cmdline_user_args().has("--test-carte-16") or OS.get_cmdline_user_args().has("--test-audit") or OS.get_cmdline_user_args().has("--test-omini") or OS.get_cmdline_user_args().has("--test-carte4") or OS.get_cmdline_user_args().has("--test-carte15")
+	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-omini") or OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi") or OS.get_cmdline_user_args().has("--screenshot-ui") or OS.get_cmdline_user_args().has("--screenshot-sangue") or OS.get_cmdline_user_args().has("--screenshot-carte-1511") or OS.get_cmdline_user_args().has("--screenshot-carte-16") or OS.get_cmdline_user_args().has("--screenshot-keyword") or OS.get_cmdline_user_args().has("--screenshot-stats") or OS.get_cmdline_user_args().has("--screenshot-carte15")
 	if test_mode: rng.seed=20261220
 	load_saved_deck()
 	mp=preload("res://scripts/multiplayer.gd").new(); add_child(mp); mp.setup(self)
@@ -1231,6 +1499,9 @@ func _ready():
 		await run_terreni_screenshot(); return
 	if OS.get_cmdline_user_args().has("--screenshot-omini"):
 		await run_omini_screenshot(); return
+	if OS.get_cmdline_user_args().has("--screenshot-carte15"):
+		screenshot_mode=true
+		await run_carte15_screenshot(); return
 	if OS.get_cmdline_user_args().has("--screenshot-carte-16") or OS.get_cmdline_user_args().has("--screenshot-keyword"):
 		screenshot_mode=true
 		await run_carte16_screenshot(); return
@@ -1248,7 +1519,9 @@ func _ready():
 	if mente_screenshot:
 		await run_mente_screenshot(); return
 	if test_mode:
-		if OS.get_cmdline_user_args().has("--test-carte4"):
+		if OS.get_cmdline_user_args().has("--test-carte15"):
+			await run_carte15_test()
+		elif OS.get_cmdline_user_args().has("--test-carte4"):
 			await run_carte4_test()
 		elif OS.get_cmdline_user_args().has("--test-omini"):
 			await run_omini_test()
@@ -1707,6 +1980,9 @@ func decorate_terrain(node, card):
 		"Frutteto del tutto": soil=Color(0.3,0.66,0.34); rim_c=Color(0.42,0.3,0.2); accent=Color(0.95,0.45,0.4)
 		"Grande tundra piangente": soil=Color(0.55,0.72,0.66); tex="rock023"; rim_c=Color(0.75,0.88,0.92); accent=Color(0.55,0.8,1)
 		"Necropoli": soil=Color(0.32,0.24,0.3); tex="ground037"; rim_c=Color(0.2,0.16,0.24); accent=Color(0.92,0.3,0.35)
+		"Stazione ferroviaria adiacente": soil=Color(0.42,0.46,0.55); tex="metal032"; rim_c=Color(0.85,0.62,0.3); accent=Color(0.55,0.85,1)
+		"Monastero di W.B.": soil=Color(0.88,0.86,0.78); tex="ground037"; rim_c=Color(0.75,0.78,0.82); accent=Color(1,0.88,0.45)
+		"Sito Test Mine Radnite": soil=Color(0.5,0.38,0.28); tex="ground037"; rim_c=Color(0.72,0.3,0.2); accent=Color(1,0.62,0.3)
 	# Lane piatta Card Wars: tappetino colorato con pattern proprio, bordo
 	# luminoso, spessore sottile sul tavolo di legno. Niente isola diorama.
 	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(11.25,9.7)
@@ -1726,6 +2002,64 @@ func decorate_terrain(node, card):
 	props.scale=Vector3(1.06,0.85,1.06); props.position=Vector3(0,0.04,0)
 	lane_node.add_child(props); node=props
 	match name:
+		"Stazione ferroviaria adiacente":
+			# rotaie a capsule, traversine morbide, treno tondo, orologio, segnali
+			for rz in [-1.55,1.55]:
+				for rx in [-0.28,0.28]:
+					limb(node,Vector3(-4.7,0.34,rz+rx),Vector3(4.7,0.34,rz+rx),0.055,Color(0.72,0.76,0.82))
+				for i in 9:
+					var tie=ms(node,Vector3(-4.2+i*1.05,0.28,rz),0.34,Color(0.42,0.3,0.2),Vector3(0.42,0.22,1.15))
+			for i in 3:
+				var wagon=mc(node,Vector3(-2.6+i*2.15,0.92,-1.55),0.52,1.75,[Color(0.78,0.3,0.26),Color(0.28,0.52,0.82),Color(0.9,0.68,0.28)][i],Vector3(0,0,PI/2))
+				ms(node,Vector3(-2.6+i*2.15,1.28,-1.08),0.34,Color(0.78,0.9,1),Vector3(1.5,0.55,0.35))
+				for wx in [-0.55,0.55]: mt(node,Vector3(-2.6+i*2.15+wx,0.42,-1.05),0.16,0.26,Color(0.22,0.2,0.24),Vector3(PI/2,0,0))
+			limb(node,Vector3(3.9,0.25,2.5),Vector3(3.9,2.7,2.5),0.09,Color(0.35,0.32,0.3))
+			mt(node,Vector3(3.9,3.05,2.5),0.42,0.58,Color(0.95,0.9,0.78),Vector3(PI/2,0,0))
+			ms(node,Vector3(3.9,3.05,2.56),0.4,Color(0.99,0.97,0.9),Vector3(1,1,0.18))
+			limb(node,Vector3(3.9,3.05,2.66),Vector3(3.9,3.38,2.66),0.035,Color(0.2,0.18,0.2))
+			limb(node,Vector3(3.9,3.05,2.66),Vector3(4.18,2.92,2.66),0.035,Color(0.2,0.18,0.2))
+			for sx in [-4.1,0.0,4.1]:
+				limb(node,Vector3(sx,0.25,3.15),Vector3(sx,1.65,3.15),0.07,Color(0.3,0.3,0.34))
+				for j in 3:
+					var lamp=ms(node,Vector3(sx,1.45-j*0.34,3.28),0.13,[Color(0.9,0.25,0.22),Color(1,0.78,0.3),Color(0.35,0.9,0.45)][j])
+					lamp.material_override=glow_mat([Color(0.9,0.25,0.22),Color(1,0.78,0.3),Color(0.35,0.9,0.45)][j],1.2)
+		"Monastero di W.B.":
+			# cupola alluminio, colonne capsule, campana, giardino, aureola
+			ms(node,Vector3(0,0.42,-2.35),1.55,Color(0.9,0.88,0.8),Vector3(1.35,0.42,0.85))
+			var dome=ms(node,Vector3(0,1.55,-2.35),1.15,Color(0.78,0.82,0.88),Vector3(1.2,0.95,0.9))
+			dome.material_override=glass_mat(Color(0.78,0.84,0.9))
+			mt(node,Vector3(0,2.85,-2.35),0.5,0.66,Color(1,0.86,0.4),Vector3(0.3,0,0))
+			ms(node,Vector3(0,2.42,-2.35),0.3,Color(0.92,0.72,0.32),Vector3(1,1.25,1))
+			ms(node,Vector3(0,2.05,-2.35),0.16,Color(0.55,0.42,0.25))
+			for i in 6:
+				var a=TAU*i/6
+				mc(node,Vector3(cos(a)*1.95,1.0,-2.35+sin(a)*0.95),0.17,1.65,Color(0.94,0.92,0.85))
+				ms(node,Vector3(cos(a)*1.95,1.92,-2.35+sin(a)*0.95),0.24,Color(1,0.86,0.45))
+			for pp in [Vector3(-3.5,0.55,2.3),Vector3(-2.2,0.45,2.9),Vector3(2.4,0.5,2.7),Vector3(3.7,0.62,2.1),Vector3(0,0.4,3.25)]:
+				ms(node,pp,0.55,Color(0.4,0.72,0.38),Vector3(1.15,0.75,1))
+				flower_top(node,pp+Vector3(0,0.42,0.25),0.8,Color(1,0.95,0.85),Color(1,0.82,0.35))
+			for i in 8:
+				var bead=ms(node,Vector3(-2.8+i*0.8,0.34,1.15+sin(i*1.3)*0.22),0.14,Color(0.72,0.5,0.3))
+		"Sito Test Mine Radnite":
+			# crateri, 6 mine visibili (MineOrbs: nascoste coi counter), segnali
+			for pp in [Vector3(-3.6,0.28,-2.4),Vector3(-0.6,0.28,2.7),Vector3(2.8,0.28,-2.8),Vector3(3.9,0.28,1.8)]:
+				t_disc(node,pp,0.95,0.1,Color(0.3,0.22,0.17))
+				t_disc(node,pp+Vector3(0,0.06,0),0.6,0.08,Color(0.18,0.13,0.11))
+			var orbs=Node3D.new(); orbs.name="MineOrbs"; node.add_child(orbs)
+			for i in 6:
+				var mp=Vector3(-3.9+i*1.56,0.62,3.25 if i%2==0 else -3.25)
+				var holder=Node3D.new(); holder.position=mp; orbs.add_child(holder)
+				ms(holder,Vector3.ZERO,0.34,Color(0.32,0.3,0.34),Vector3(1,0.82,1))
+				mt(holder,Vector3(0,0.08,0),0.3,0.42,Color(0.95,0.55,0.25),Vector3(0.45,0,0.3))
+				for j in 6:
+					var a=TAU*j/6
+					ms(holder,Vector3(cos(a)*0.34,sin(a)*0.24,0.18),0.09,Color(0.62,0.64,0.7),Vector3(0.7,1.35,0.7))
+				var eye=ms(holder,Vector3(0,0.12,0.3),0.11,Color(1,0.35,0.25))
+				eye.material_override=glow_mat(Color(1,0.35,0.25),1.5)
+			for sx in [-4.35,4.35]:
+				limb(node,Vector3(sx,0.25,0),Vector3(sx,1.9,0),0.08,Color(0.45,0.34,0.24))
+				ms(node,Vector3(sx,2.15,0),0.42,Color(0.96,0.72,0.25),Vector3(1.25,0.95,0.3))
+				ms(node,Vector3(sx,2.15,0.14),0.2,Color(0.85,0.22,0.18),Vector3(1,1.25,0.35))
 		"Praterie":
 			# prato fiorito: macchie di fiori, laghetto, alberi agli angoli, farfalle
 			t_scatter(node,[Color(1,0.6,0.75),Color(1,0.88,0.4),Color(0.96,0.96,1),Color(0.72,0.58,0.98)],42,0.14,0.3)
@@ -2402,7 +2736,193 @@ func modellino_3d(card,height):
 	var nm=card.name.to_lower(); var sub=str(card.get("sottotipo","")).to_lower()
 	var bw=r.randf_range(0.88,1.14) # larghezza corpo unica
 	var hr=r.randf_range(0.9,1.12) # testa unica
-	if card.name=="Plasmic":
+	if card.name in ["Serie R.Z. Modello d'assalto base","Volontario Esperimento BioLib","Serie S.Z. Modello di supporto tecnico","Prototipo Biolib Mk Ultra: Insuccesso","W.B. Monaco d'alluminio","Axis 001, Macchina di Carne","Fante luriano","Cavaliere di Dyo","Cavaliere di Kryo","Predicatore"]:
+		# Set Leonardo 15: modellini smooth unici (sfere/capsule/tori, niente box/coni)
+		var skin=Color(0.97,0.8,0.62); var steel=Color(0.62,0.68,0.76); var darkm=Color(0.3,0.33,0.4)
+		var biog=Color(0.45,0.85,0.42); var flesh=Color(0.9,0.58,0.5); var gold=Color(1,0.84,0.38)
+		match card.name:
+			"Serie R.Z. Modello d'assalto base":
+				ms(b,Vector3(0,0.78,0),0.5,steel,Vector3(1.22,1.02,0.95))
+				ms(b,Vector3(0,0.68,0.38),0.36,Color(0.78,0.34,0.26),Vector3(1.1,0.9,0.5))
+				ms(b,Vector3(0,1.42,0),0.34,darkm,Vector3(1.05,0.92,0.95))
+				var visor=ms(b,Vector3(0,1.46,0.3),0.2,Color(0.95,0.35,0.25),Vector3(1.35,0.42,0.45))
+				visor.material_override=glow_mat(Color(0.95,0.35,0.25),1.4)
+				for sx in [-1,1]:
+					ms(b,Vector3(sx*0.62,1.08,0),0.3,Color(0.78,0.34,0.26))
+					limb(b,Vector3(sx*0.62,0.95,0.05),Vector3(sx*0.78,0.45,0.22),0.15,steel.darkened(0.12))
+					ms(b,Vector3(sx*0.8,0.4,0.26),0.18,darkm)
+					mc(b,Vector3(sx*0.34,0.24,0),0.24,0.78,darkm,Vector3(PI/2,0,0))
+					for wz in [-0.3,0,0.3]: mt(b,Vector3(sx*0.34,0.24,wz),0.13,0.22,steel,Vector3(0,PI/2,0))
+				limb(b,Vector3(0.62,1.22,-0.1),Vector3(0.92,1.55,0.35),0.1,darkm)
+				ms(b,Vector3(0.96,1.6,0.42),0.15,Color(0.95,0.62,0.28))
+				mt(b,Vector3(0,1.78,-0.05),0.2,0.3,Color(0.95,0.62,0.28),Vector3(0.35,0,0))
+			"Volontario Esperimento BioLib":
+				ms(b,Vector3(0,0.72,0),0.42,Color(0.88,0.9,0.86),Vector3(1,1.12,0.9))
+				var core=ms(b,Vector3(0,0.78,0.34),0.22,biog,Vector3(1,1.2,0.6))
+				core.material_override=glow_mat(biog,1.2)
+				ms(b,Vector3(0,1.48,0),0.32,skin)
+				face(b,1.54,0.3,0.13,0.05,false)
+				ms(b,Vector3(0,1.78,-0.04),0.3,Color(0.35,0.62,0.4),Vector3(1.05,0.55,1))
+				mc(b,Vector3(0,0.95,-0.48),0.3,1.05,Color(0.55,0.78,0.6))
+				var fluid=mc(b,Vector3(0,0.88,-0.62),0.2,0.8,biog)
+				fluid.material_override=glass_mat(biog)
+				for sx in [-1,1]:
+					limb(b,Vector3(sx*0.4,0.98,0.05),Vector3(sx*0.66,0.52,0.24),0.11,skin)
+					ms(b,Vector3(sx*0.68,0.48,0.28),0.13,biog.darkened(0.15))
+					limb(b,Vector3(sx*0.18,0.34,0),Vector3(sx*0.24,0.06,0.08),0.12,Color(0.42,0.5,0.48))
+					ms(b,Vector3(sx*0.25,0.07,0.2),0.14,Color(0.3,0.36,0.34),Vector3(1,0.55,1.45))
+					limb(b,Vector3(sx*0.2,1.25,-0.3),Vector3(sx*0.42,0.92,0.2),0.045,biog.darkened(0.2))
+				for i in 5: ms(b,Vector3(-0.3+i*0.15,0.34+sin(i*1.4)*0.08,0.42),0.07,biog)
+			"Serie S.Z. Modello di supporto tecnico":
+				ms(b,Vector3(0,0.8,0),0.4,Color(0.82,0.86,0.9),Vector3(0.95,1.15,0.88))
+				ms(b,Vector3(0,0.72,0.32),0.28,Color(0.35,0.62,0.88),Vector3(1,1.05,0.5))
+				ms(b,Vector3(0,1.5,0),0.3,steel)
+				for sx in [-1,1]:
+					var eye=ms(b,Vector3(sx*0.13,1.56,0.27),0.075,Color(0.45,0.9,1))
+					eye.material_override=glow_mat(Color(0.45,0.9,1),1.5)
+					limb(b,Vector3(sx*0.38,1.0,0.05),Vector3(sx*0.72,0.66,0.3),0.09,steel.darkened(0.1))
+					limb(b,Vector3(sx*0.16,0.36,0),Vector3(sx*0.2,0.07,0.06),0.1,darkm)
+					ms(b,Vector3(sx*0.21,0.07,0.17),0.13,Color(0.35,0.62,0.88),Vector3(1,0.55,1.4))
+				mt(b,Vector3(-0.82,0.58,0.38),0.16,0.26,Color(0.95,0.72,0.3),Vector3(PI/2,0,0.4))
+				limb(b,Vector3(0.72,0.66,0.3),Vector3(0.92,0.92,0.42),0.045,Color(0.95,0.72,0.3))
+				ms(b,Vector3(0.94,0.96,0.44),0.09,Color(0.95,0.45,0.3))
+				mc(b,Vector3(0,1.0,-0.44),0.26,0.85,Color(0.45,0.52,0.62))
+				for i in 3: mt(b,Vector3(-0.22+i*0.22,1.52,-0.42),0.1,0.17,gold,Vector3(0.4,0,i*0.5))
+				limb(b,Vector3(0.18,1.74,-0.05),Vector3(0.34,2.12,0.05),0.035,darkm)
+				var dish=ms(b,Vector3(0.38,2.18,0.08),0.18,Color(0.78,0.9,1),Vector3(1.25,0.45,1))
+				dish.material_override=glow_mat(Color(0.65,0.88,1),0.8)
+			"Prototipo Biolib Mk Ultra: Insuccesso":
+				ms(b,Vector3(-0.08,0.86,0),0.56,flesh,Vector3(1.18,1.12,0.95))
+				ms(b,Vector3(0.34,1.12,0.12),0.42,biog.darkened(0.12),Vector3(1,1.15,0.9))
+				var heart=ms(b,Vector3(-0.12,0.92,0.48),0.27,Color(0.9,0.3,0.32),Vector3(1,1.25,0.65))
+				heart.material_override=glow_mat(Color(0.9,0.3,0.32),1.1)
+				ms(b,Vector3(-0.28,1.68,0.05),0.36,skin,Vector3(1.05,0.95,0.95))
+				face(b,1.74,0.38,0.15,0.06,false)
+				ms(b,Vector3(0.28,1.58,-0.12),0.24,biog,Vector3(1,1.1,0.9))
+				var eye2=ms(b,Vector3(0.28,1.64,0.12),0.09,Color(0.95,0.85,0.3))
+				eye2.material_override=glow_mat(Color(0.95,0.85,0.3),1.4)
+				limb(b,Vector3(-0.58,1.05,0.05),Vector3(-0.95,0.48,0.3),0.19,flesh.darkened(0.08))
+				ms(b,Vector3(-0.98,0.42,0.36),0.24,flesh)
+				for i in 4: ms(b,Vector3(-1.12+i*0.11,0.24,0.48),0.07,Color(0.95,0.9,0.78),Vector3(0.65,1.7,0.65))
+				limb(b,Vector3(0.62,1.18,0),Vector3(1.0,1.62,0.28),0.13,steel)
+				mt(b,Vector3(1.05,1.7,0.34),0.18,0.29,gold,Vector3(PI/2,0,0.5))
+				for sx in [-1,1]:
+					limb(b,Vector3(sx*0.3,0.42,0),Vector3(sx*0.42,0.07,0.12),0.16,flesh.darkened(0.15))
+					ms(b,Vector3(sx*0.44,0.08,0.26),0.19,Color(0.55,0.42,0.38),Vector3(1,0.55,1.5))
+					limb(b,Vector3(sx*0.18,1.35,-0.35),Vector3(sx*0.48,0.9,0.3),0.055,biog.darkened(0.25))
+				mc(b,Vector3(0.08,1.08,-0.56),0.3,1.15,Color(0.4,0.7,0.48))
+				for i in 6: ms(b,Vector3(-0.55+i*0.22,0.42+sin(i*1.2)*0.1,0.5),0.085,biog)
+			"W.B. Monaco d'alluminio":
+				ms(b,Vector3(0,0.68,0),0.46,Color(0.72,0.58,0.42),Vector3(1.08,1.3,0.92))
+				ms(b,Vector3(0,0.52,0.34),0.34,Color(0.88,0.78,0.6),Vector3(1,1.2,0.5))
+				mt(b,Vector3(0,0.92,0.28),0.3,0.4,Color(0.55,0.42,0.3),Vector3(PI/2.4,0,0))
+				var head=ms(b,Vector3(0,1.58,0),0.34,Color(0.82,0.86,0.9),Vector3(0.95,1.12,0.95))
+				head.material_override=glass_mat(Color(0.82,0.87,0.92))
+				face(b,1.64,0.32,0.13,0.05)
+				var halo=mt(b,Vector3(0,2.08,-0.05),0.34,0.46,gold,Vector3(0.28,0,0))
+				halo.material_override=glow_mat(gold,1.2)
+				for sx in [-1,1]:
+					limb(b,Vector3(sx*0.42,1.02,0.08),Vector3(sx*0.58,0.58,0.34),0.11,Color(0.72,0.58,0.42))
+					ms(b,Vector3(sx*0.6,0.54,0.38),0.13,Color(0.82,0.86,0.9))
+					ms(b,Vector3(sx*0.2,0.09,0.3),0.15,Color(0.45,0.36,0.28),Vector3(1,0.5,1.5))
+				for i in 9:
+					var a=PI*(0.15+0.7*i/8)
+					ms(b,Vector3(cos(a)*0.34,1.28-sin(a)*0.42,0.44),0.065,Color(0.5,0.36,0.24))
+				limb(b,Vector3(0.66,0.18,0.28),Vector3(0.74,1.72,0.2),0.045,Color(0.52,0.4,0.28))
+				ms(b,Vector3(0.75,1.82,0.2),0.14,gold)
+				mt(b,Vector3(0.75,1.98,0.2),0.12,0.19,gold)
+			"Axis 001, Macchina di Carne":
+				ms(b,Vector3(0,1.02,0),0.72,flesh,Vector3(1.3,1.18,1.0))
+				ms(b,Vector3(-0.45,1.35,0.15),0.5,steel.darkened(0.05),Vector3(1.1,0.95,0.9))
+				ms(b,Vector3(0.52,0.72,0.2),0.48,biog.darkened(0.18),Vector3(1,1.1,0.9))
+				var heart=ms(b,Vector3(0,1.05,0.62),0.38,Color(0.92,0.28,0.3),Vector3(1,1.3,0.65))
+				heart.material_override=glow_mat(Color(0.92,0.28,0.3),1.25)
+				ms(b,Vector3(0,2.05,0.05),0.42,Color(0.85,0.72,0.62),Vector3(1.08,0.95,0.95))
+				face(b,2.12,0.44,0.18,0.07,false)
+				mt(b,Vector3(0,2.58,-0.08),0.42,0.56,gold,Vector3(0.3,0,0))
+				for i in 4:
+					var a=TAU*i/4+0.4
+					mt(b,Vector3(cos(a)*0.95,1.25+sin(a)*0.55,-0.25),0.24,0.37,steel,Vector3(0.5,0,a))
+				for sx in [-1,1]:
+					limb(b,Vector3(sx*0.78,1.42,0.05),Vector3(sx*1.22,0.82,0.35),0.22,flesh.darkened(0.08))
+					ms(b,Vector3(sx*1.26,0.76,0.42),0.28,steel)
+					limb(b,Vector3(sx*0.7,0.82,-0.15),Vector3(sx*1.18,1.78,-0.25),0.13,steel.darkened(0.12))
+					mt(b,Vector3(sx*1.24,1.9,-0.28),0.2,0.31,gold,Vector3(PI/2,0,sx*0.5))
+					limb(b,Vector3(sx*0.42,0.48,0.05),Vector3(sx*0.58,0.08,0.2),0.24,darkm)
+					ms(b,Vector3(sx*0.6,0.1,0.38),0.27,Color(0.42,0.3,0.28),Vector3(1,0.55,1.55))
+					limb(b,Vector3(sx*0.3,1.7,-0.42),Vector3(sx*0.72,1.05,0.42),0.065,biog.darkened(0.25))
+				for i in 7: ms(b,Vector3(-0.72+i*0.24,0.52+sin(i*1.1)*0.12,0.66),0.1,biog)
+			"Fante luriano":
+				ms(b,Vector3(0,0.74,0),0.42,Color(0.88,0.78,0.52),Vector3(1,1.15,0.9))
+				ms(b,Vector3(0,0.66,0.34),0.3,Color(0.95,0.88,0.66),Vector3(1,1.05,0.5))
+				ms(b,Vector3(0,1.5,0),0.31,skin)
+				face(b,1.56,0.29,0.13,0.05)
+				ms(b,Vector3(0,1.78,-0.03),0.32,Color(0.72,0.58,0.3),Vector3(1.08,0.62,1.02))
+				ms(b,Vector3(0,2.02,-0.05),0.16,Color(0.9,0.35,0.3),Vector3(0.55,1.35,0.9))
+				var shield=ms(b,Vector3(-0.58,0.82,0.34),0.42,Color(0.85,0.66,0.3),Vector3(1,1.22,0.32))
+				mt(b,Vector3(-0.58,0.82,0.5),0.3,0.4,gold,Vector3(PI/2,0,0))
+				ms(b,Vector3(-0.58,0.82,0.56),0.14,Color(0.95,0.9,0.7))
+				limb(b,Vector3(0.62,0.16,0.22),Vector3(0.78,2.05,0.3),0.045,Color(0.55,0.42,0.28))
+				ms(b,Vector3(0.8,2.2,0.32),0.14,steel,Vector3(0.62,1.9,0.62))
+				for sx in [-1,1]:
+					limb(b,Vector3(sx*0.4,1.0,0.08),Vector3(sx*0.58,0.62,0.3),0.11,skin)
+					limb(b,Vector3(sx*0.18,0.36,0),Vector3(sx*0.22,0.07,0.06),0.12,Color(0.52,0.44,0.34))
+					ms(b,Vector3(sx*0.23,0.07,0.18),0.14,Color(0.4,0.32,0.24),Vector3(1,0.55,1.45))
+			"Cavaliere di Dyo":
+				ms(b,Vector3(0,0.78,0),0.46,Color(0.68,0.72,0.82),Vector3(1.08,1.18,0.92))
+				ms(b,Vector3(0,0.7,0.36),0.32,Color(0.85,0.88,0.95),Vector3(1,1.05,0.5))
+				ms(b,Vector3(0,1.56,0),0.33,steel,Vector3(0.98,1.12,0.95))
+				var visor=ms(b,Vector3(0,1.6,0.3),0.19,Color(0.62,0.4,0.95),Vector3(1.3,0.4,0.45))
+				visor.material_override=glow_mat(Color(0.62,0.4,0.95),1.2)
+				for i in 5: ms(b,Vector3(-0.2+i*0.1,1.92+sin(i*0.8)*0.08,-0.08),0.13,Color(0.62,0.4,0.95),Vector3(0.7,1.55,0.85))
+				var shield=ms(b,Vector3(-0.62,0.86,0.3),0.44,Color(0.45,0.42,0.68),Vector3(1,1.28,0.32))
+				var eye=ms(b,Vector3(-0.62,0.94,0.5),0.17,Color.WHITE,Vector3(1.25,0.72,0.4))
+				ms(b,Vector3(-0.62,0.94,0.58),0.085,Color(0.62,0.4,0.95))
+				limb(b,Vector3(0.58,0.78,0.3),Vector3(0.92,1.62,0.42),0.055,steel.lightened(0.12))
+				ms(b,Vector3(0.96,1.74,0.44),0.13,Color(0.9,0.94,1),Vector3(0.55,1.9,0.55))
+				mt(b,Vector3(0.62,0.9,0.34),0.14,0.22,gold,Vector3(PI/2,0,0.7))
+				for sx in [-1,1]:
+					limb(b,Vector3(sx*0.44,1.04,0.08),Vector3(sx*0.6,0.64,0.3),0.12,steel.darkened(0.1))
+					limb(b,Vector3(sx*0.2,0.38,0),Vector3(sx*0.24,0.07,0.06),0.13,darkm)
+					ms(b,Vector3(sx*0.25,0.07,0.19),0.15,Color(0.38,0.4,0.5),Vector3(1,0.55,1.45))
+			"Cavaliere di Kryo":
+				var ghost=Color(0.78,0.88,1)
+				var body=ms(b,Vector3(0,0.82,0),0.46,ghost,Vector3(1.05,1.28,0.9))
+				body.material_override=glass_mat(ghost)
+				ms(b,Vector3(0,0.72,0.36),0.31,Color(0.95,0.97,1),Vector3(1,1.1,0.5))
+				var head=ms(b,Vector3(0,1.62,0),0.33,ghost.lightened(0.1),Vector3(0.98,1.1,0.95))
+				head.material_override=glass_mat(ghost.lightened(0.1))
+				face(b,1.68,0.31,0.13,0.05)
+				var halo=mt(b,Vector3(0,2.12,-0.05),0.34,0.46,gold,Vector3(0.3,0,0))
+				halo.material_override=glow_mat(gold,1.25)
+				for sx in [-1,1]:
+					var wing=ms(b,Vector3(sx*0.72,1.28,-0.28),0.46,Color(0.9,0.94,1),Vector3(1.25,0.72,0.28))
+					wing.rotation.z=sx*-0.55; wing.material_override=glass_mat(Color(0.9,0.94,1))
+					limb(b,Vector3(sx*0.44,1.08,0.08),Vector3(sx*0.62,0.68,0.32),0.11,ghost.darkened(0.08))
+					ms(b,Vector3(sx*0.64,0.64,0.36),0.13,Color(0.95,0.97,1))
+					ms(b,Vector3(sx*0.22,0.1,0.2),0.15,ghost,Vector3(1,0.5,1.45))
+				limb(b,Vector3(0.62,0.72,0.36),Vector3(0.98,1.66,0.46),0.05,Color(0.9,0.94,1))
+				ms(b,Vector3(1.02,1.8,0.48),0.13,Color.WHITE,Vector3(0.55,1.95,0.55))
+				var mark=mt(b,Vector3(-0.62,0.9,0.42),0.2,0.3,Color(0.55,0.8,1),Vector3(PI/2,0,0))
+				mark.material_override=glow_mat(Color(0.55,0.8,1),1.0)
+			"Predicatore":
+				ms(b,Vector3(0,0.66,0),0.44,Color(0.55,0.48,0.72),Vector3(1.08,1.32,0.92))
+				ms(b,Vector3(0,0.52,0.34),0.33,Color(0.88,0.84,0.95),Vector3(1,1.2,0.5))
+				ms(b,Vector3(0,1.5,0),0.31,skin)
+				face(b,1.56,0.29,0.13,0.05)
+				ms(b,Vector3(0,1.8,-0.04),0.3,Color(0.42,0.36,0.62),Vector3(1.05,0.58,1))
+				limb(b,Vector3(0.42,1.02,0.1),Vector3(0.72,1.62,0.3),0.11,skin)
+				ms(b,Vector3(0.74,1.68,0.34),0.13,skin)
+				var flame=ms(b,Vector3(0.74,1.94,0.36),0.13,Color(1,0.78,0.35),Vector3(0.75,1.55,0.75))
+				flame.material_override=glow_mat(Color(1,0.78,0.35),1.4)
+				limb(b,Vector3(-0.42,1.0,0.1),Vector3(-0.62,0.66,0.36),0.11,skin)
+				for sx in [-1,1]:
+					var page=ms(b,Vector3(-0.62+sx*0.17,0.72,0.44),0.24,Color(0.98,0.95,0.86),Vector3(0.95,1.25,0.3))
+					page.rotation.y=sx*-0.4
+					ms(b,Vector3(sx*0.2,0.09,0.3),0.15,Color(0.4,0.34,0.52),Vector3(1,0.5,1.5))
+				var halo=mt(b,Vector3(0,1.98,-0.18),0.28,0.38,gold,Vector3(0.35,0,0))
+				halo.material_override=glow_mat(gold,0.9)
+	elif card.name=="Plasmic":
 		# Plasmic: gel mutaforme traslucido, nucleo, pseudopodi e mini-copia
 		var gel=Color(0.45,0.9,0.82)
 		var body=ms(b,Vector3(0,0.72,0),0.52,gel,Vector3(1.12,0.98,0.95))
@@ -3016,7 +3536,30 @@ func build_magic_3d(b,card,nm,r,main_c,accent,belly,dark,el):
 	ms(b,Vector3(0,0.18,0),0.44,Color(0.42,0.38,0.36),Vector3(1.15,0.42,0.95))
 	mt(b,Vector3(0,0.34,0),0.3,0.42,el)
 	var y=1.02
-	if nm.contains("impazzir"):
+	if nm.contains("kit di disassemblaggio"):
+		# Kit: cassetta morbida, chiave ad anello, ingranaggi, rottami sferici
+		ms(b,Vector3(0,y-0.28,0),0.46,Color(0.78,0.42,0.28),Vector3(1.3,0.72,0.95))
+		ms(b,Vector3(0,y+0.02,0.3),0.36,Color(0.92,0.58,0.34),Vector3(1.25,0.62,0.5))
+		mt(b,Vector3(0,y+0.34,0),0.3,0.42,Color(0.45,0.34,0.26),Vector3(0,0,0))
+		mt(b,Vector3(-0.62,y+0.42,0.28),0.2,0.31,Color(0.95,0.72,0.3),Vector3(PI/2,0,0.5))
+		limb(b,Vector3(-0.5,y+0.28,0.3),Vector3(-0.14,y-0.05,0.42),0.05,Color(0.95,0.72,0.3))
+		for i in 3: mt(b,Vector3(0.28+i*0.24,y+0.3-i*0.16,0.34),0.12,0.2,Color(0.72,0.76,0.82),Vector3(0.45,0,i*0.6))
+		for i in 6: ms(b,Vector3(-0.55+i*0.22,0.42+sin(i*1.3)*0.07,0.52),0.1,Color(0.58,0.55,0.52),Vector3(1,0.78,1))
+	elif nm.contains("mina a elettroni"):
+		# Mina Zap: sfera, punte morbide, anelli elettronici, fulmini capsule
+		ms(b,Vector3(0,y,0),0.46,Color(0.32,0.34,0.42),Vector3(1,0.92,1))
+		for i in 8:
+			var a=TAU*i/8
+			ms(b,Vector3(cos(a)*0.48,y+sin(a)*0.4,0.18),0.11,Color(0.68,0.72,0.8),Vector3(0.7,1.45,0.7))
+		var eye=ms(b,Vector3(0,y+0.08,0.44),0.15,Color(0.55,0.9,1))
+		eye.material_override=glow_mat(Color(0.55,0.9,1),1.6)
+		for i in 3:
+			var ring=mt(b,Vector3(0,y,0),0.52+i*0.13,0.62+i*0.13,Color(0.55,0.85,1),Vector3(0.45+i*0.35,0,i*0.7))
+			ring.material_override=glow_mat(Color(0.55,0.85,1),0.9)
+		for sx in [-1,1]:
+			limb(b,Vector3(sx*0.42,y+0.42,0.25),Vector3(sx*0.72,y+0.12,0.35),0.04,Color(1,0.88,0.4))
+			limb(b,Vector3(sx*0.72,y+0.12,0.35),Vector3(sx*0.52,y-0.24,0.3),0.035,Color(1,0.88,0.4))
+	elif nm.contains("impazzir"):
 		# Akranos impazzirà: aureola spezzata e fulmini dorati
 		for sx in [-1,1]:
 			var halo_half=mt(b,Vector3(sx*0.24,y+0.48,0),0.2,0.3,Color(0.99,0.85,0.4),Vector3(0.25,0,sx*0.55))
@@ -4912,8 +5455,8 @@ const STARTER_DECKS = {
 	"Botanico":{"terrain":"Campo agricolo","cards":{"Boschi di sempricerna":1,"Campi giurati":1,"Campo agricolo":1,"Mercato":1,"Praterie":1,"Serra di Yuva":1,"Falciatore per disabilitazioni":1,"Fontana della beatitudine":1,"Sede del seme":1,"Agricoltore solitario":3,"Blob di liane":1,"Fantasma silvestre":1,"Fauno performativo":1,"Maiale":2,"Malumaca":2,"Mecenate erbivoro":2,"Negania dei Fiori":2,"Piccolo uomo verdura":2,"Banca della memoria":1,"Cubo d'erba":1,"Lilla oscuro":1,"Ritorno all'humus":1,"Taglio viperico":1}},
 	"Mente":{"terrain":"Citta del risentimento","cards":{"Agorà dell'agape":1,"Cava di cristalloidi":1,"Citta del risentimento":1,"Lago di ghiacciavite":1,"Monti dei miracoli":1,"Neroinina di Gulliver":1,"Viadotto qualunque":1,"Sala studi":1,"Torre di controllo":1,"Anziano":1,"Drago volante dei novi pensieri":2,"Fantamasma":3,"Fantasma della spazzatura":3,"Soldato di pietra":1,"Stregone della solitudine":1,"Studioso generico":2,"Bomba mentale":1,"Endocanalizzatore":1,"Inciampare":1,"Manipolazione":1,"Multa mentale":1,"Pietra di Howller":1,"Pietra di Pulsar":1,"Porta sul futuro":1}},
 	"Sangue":{"terrain":"Fiume di sangue","cards":{"Campi di fango":1,"Caveau sinistro":1,"Festa delle baccanti":1,"Fiume di sangue":1,"Necropoli":1,"Pianura lancinante":1,"Castello soffrire":1,"Granaio":1,"Prigioni di Saegan":1,"Villa Morte":1,"Becchino Benson":2,"Fumatore incallito":2,"Muro di carne":2,"Ragno delle fogne":2,"Zombo":2,"Amuleto spinato":1,"Contratto vampirico":1,"Emomagia":1,"Emorragia":1,"Paura":1,"Rianimare":1,"Sacrificio del sangue":1,"Statua di sangue":1,"Valanga di sangue":1,"Vortice del terrore":1}},
-	"Luce":{"terrain":"Foresta degli spiriti animali","cards":{"Foresta degli spiriti animali":1,"Luria (Citta)":1,"Monti dei miracoli":1,"Rovine proibite":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Fontana della beatitudine":1,"Granaio":1,"Akranos sovrano dei cieli":1,"Angelus Novus":1,"Cannibale di pietra":1,"Paladino di Combrance":2,"Sismocronimetro alato":1,"Soldato di pietra":2,"Urlatore onesto":2,"Accumulatore":1,"Akranos impazzirà":1,"Architettare":1,"Confinamento":1,"Ripristino creature":2,"Riposo":1,"Rosario":2,"Sangue del martire":1,"Serenità":2}},
-	"Meccanico":{"terrain":"Yorkweather City","cards":{"Big EB 7600":1,"Centrale di produzione R-13":1,"Frutteto del tutto":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Yorkweather City":1,"Fonderia BioTech":1,"Granaio":1,"Raffinamento BioTech":1,"Cannibale di pietra":2,"G.R. Imperfect Machine":4,"Ingegnere":4,"Soldato di pietra":3,"V.C. 34 Il Vagabondo":4,"Olio per guarnizioni":4}},
+	"Luce":{"terrain":"Foresta degli spiriti animali","cards":{"Foresta degli spiriti animali":1,"Luria (Citta)":1,"Monti dei miracoli":1,"Monastero di W.B.":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Fontana della beatitudine":1,"Granaio":1,"Akranos sovrano dei cieli":1,"Angelus Novus":1,"Cannibale di pietra":1,"Paladino di Combrance":2,"Sismocronimetro alato":1,"Soldato di pietra":1,"Urlatore onesto":1,"Accumulatore":1,"Akranos impazzirà":1,"Architettare":1,"Confinamento":1,"Ripristino creature":1,"Riposo":1,"Rosario":1,"Sangue del martire":1,"Serenità":1,"Fante luriano":2,"Cavaliere di Dyo":1,"Cavaliere di Kryo":1,"Predicatore":1}},
+	"Meccanico":{"terrain":"Yorkweather City","cards":{"Big EB 7600":1,"Centrale di produzione R-13":1,"Stazione ferroviaria adiacente":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Yorkweather City":1,"Fonderia BioTech":1,"Granaio":1,"Raffinamento BioTech":1,"Cannibale di pietra":1,"G.R. Imperfect Machine":4,"Ingegnere":3,"Soldato di pietra":2,"V.C. 34 Il Vagabondo":3,"Olio per guarnizioni":2,"Serie R.Z. Modello d'assalto base":2,"Volontario Esperimento BioLib":1,"Serie S.Z. Modello di supporto tecnico":1,"Kit di disassemblaggio":1,"Mina a elettroni Zap":1}},
 	"Omini":{"terrain":"Ominopoli","cards":{"Ominopoli":1,"Monti dei miracoli":1,"Luria (Citta)":1,"Citta del risentimento":1,"Cava di cristalli":1,"Praterie":1,"Yorkweather City":1,"Casa di cura":1,"Bordello immane":1,"Omino rosso":2,"Omino verde":2,"Omino blu":2,"Omino divertente":1,"Omino nero":1,"Omino pazzo":1,"Omino del bene":1,"Re omino":1,"Omino di cristallo":1,"Omino fantasma":1,"Omino amore":1,"Omino triste":1,"Regolatore MKULTRA":1,"Macina omini":1,"Stampante di omini":1,"Duplicazione":1,"Affetto reciproco":2}},
 }
 func starter_deck_names(element):
@@ -5023,7 +5566,7 @@ func pay_life(side,amt,source=""):
 	refresh_ui(); check_game_over()
 
 func drain_gain(cr,amt):
-	if amt<=0 or not cr.get("drenaggio",false): return
+	if amt<=0 or not (cr.get("drenaggio",false) or cr.get("proto_drain",false)): return
 	heal_player(cr.side,amt,"Drenaggio di "+cr.card.name)
 
 # --- Box keyword: SOLO keyword/abilità scritte sulla carta (testo + sottotipo).
@@ -5065,13 +5608,15 @@ func card_keywords(card,ref=null):
 		["Counter Accumulo",["counter accumulo"]],
 		["Counter Memoria",["counter memoria"]],
 		["Lane legale",["lane legale"]],
-		["Costo totale",["costo totale","costo convertito"]],["Esperienza",["esperienza"]],["Indistruttibile",["indistruttibile"]],["Salute",["salute"]],["Comitato",["comitato"]],["Miracolo",["token miracolo"]],["Malessere da evocazione",["malessere da evocazione"]],
+		["Costo totale",["costo totale","costo convertito"]],["Esperienza",["esperienza"]],["Indistruttibile",["indistruttibile"]],["Salute",["salute"]],["Comitato",["comitato"]],["Fede",["fede"]],["Miracolo",["token miracolo"]],["Malessere da evocazione",["malessere da evocazione"]],
 	]
 	for p in pats:
 		for pat in p[1]:
 			if pat in hay:
 				if not out.has(p[0]): out.append(p[0])
 				break
+	if card.name=="Serie S.Z. Modello di supporto tecnico" and out.has("Upgrade"): out.erase("Upgrade") # negato nel testo, non e' un'abilita'
+	if ref!=null and ref is Dictionary and ref.get("fede_stage","")!="" and not out.has("Fede"): out.append("Fede")
 	# keyword di sottotipo/abilità speciale senza nome nel testo: solo queste
 	if card.kind=="Struttura" and card.get("defensive",false) and not out.has("Difensiva"): out.append("Difensiva")
 	if "omino" in card.get("subtype","").to_lower() and not out.has("Omino"): out.append("Omino")
@@ -5087,6 +5632,7 @@ func card_keywords(card,ref=null):
 			var v=ref.get(sk[0],false)
 			if ((v is bool and v) or (v is int and v>0)) and not out.has(sk[1]): out.append(sk[1])
 		if ref.get("suspended",0)>0 and not out.has("Sospendi X turni"): out.append("Sospendi X turni")
+		if ref.get("wb_double",false) and not out.has("Doppio colpo"): out.append("Doppio colpo")
 		if ref.get("covered_by",null)!=null and not out.has("Coperto / scoperta"): out.append("Coperto / scoperta")
 		if ref.has("hp") and is_indestructible(ref) and not out.has("Indistruttibile"): out.append("Indistruttibile")
 		if ref.get("covered_by",null)!=null and ref.covered_by.card.name=="Casa di cura" and not out.has("Salute"): out.append("Salute")
@@ -5115,6 +5661,10 @@ func refresh_keyword_box(card,ref=null):
 	if not keyword_panel: return
 	var txt=keyword_defs_text(card,ref,true) if card else ""
 	var sources=modifier_sources(ref) if ref else []
+	if ref!=null and ref is Dictionary and ref.has("fede_stage"):
+		if ref.get("fede_stage","")!="": sources.append(fede_label_text(ref)+" — distruzione in lane: reset Agnostico; senza creature la Fede cade")
+		if ref.card.name=="Sito Test Mine Radnite": sources.append("Counter Mina: %d/6 — attacco da/verso: d6 rimuove counter, 2 danni ciascuno all'attaccante + Prione a fine combattimento"%int(ref.get("mine_counters",0)))
+		if ref.card.name=="Monastero di W.B.": sources.append("Massimo una creatura scoperta; Trascendenza alle scoperte se nessuna coperta")
 	if not sources.is_empty():
 		var mod_txt="[b][color=#7a1f1f]Modificatori[/color][/b]"
 		for source in sources: mod_txt+="\n• "+source
@@ -5249,8 +5799,10 @@ func place_terrain(side,lane,card,free=false):
 	var node=Node3D.new(); node.position=lane_pos(side,lane); add_child(node)
 	decorate_terrain(node,card)
 	label3d(node,Vector3(0,0.55,3.55),card.name.to_upper(),34,Color.WHITE,5.2)
-	var st={"card":card,"node":node,"age":0 if not free else 1,"terrain_ready":free or phase_idx<4,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null,"enchantments":[],"sangue":0,"protected_turn":-1}
+	var st={"card":card,"node":node,"age":0 if not free else 1,"terrain_ready":free or phase_idx<4,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null,"enchantments":[],"sangue":0,"protected_turn":-1,"fede_stage":"","fede_turns":0,"fede_last_destruction":-99,"mine_counters":6 if card.name=="Sito Test Mine Radnite" else 0}
 	players[side].lanes[lane]=st
+	if card.name=="Sito Test Mine Radnite": log_msg("💣 Sito Test Mine Radnite entra con 6 counter Mina visibili in lane %d"%[lane+1])
+	update_lane_state_labels()
 	if card.name=="Caveau sinistro":
 		st["sangue_label"]=label3d(node,Vector3(0,2.5,0),"COUNTER SANGUE 0",52,Color(1,0.55,0.55),5.0)
 	var prod_txt="niente mana" if card.prod.is_empty() else ", ".join(card.prod.keys().map(func(k): return "%d %s"%[card.prod[k],k]))
@@ -5332,15 +5884,25 @@ func spawn_creature(side,lane,card,free=false,trigger_etb=-1,force_identity=fals
 		ok=true # Marino sta sul Terreno Marino anche senza identita' coincidente
 	if is_omino_card(card): ok=true # Omini: identita' comune, stesso Terreno anche con elementi diversi
 	if not ok: log_msg("Identita' di mana non compresa nel terreno"); return null
+	if not force_identity and monastery_blocks_spawn(side,lane):
+		log_msg("🛕 Monastero di W.B.: evocazione illegale di %s in lane %d, c'è già una creatura scoperta (massimo una scoperta)"%[card.name,lane+1]); return null
 	var node=build_creature_node(card)
 	var idx=st.creatures.size()
 	node.position=lane_pos(side,lane)+creature_slot_pos(side,idx)
 	add_child(node)
-	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name in ["Paladino di Combrance","Guerriero disonesto","Guerriero divergente"] else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"indestructible_until":-1,"akranos_turns":0,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false,"plasmic":card.name=="Plasmic","plasmic_used_global":-1,"clone_of":"","salute":false,"miracolo_until":-1,"miracolo_card":null}
+	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name in ["Paladino di Combrance","Guerriero disonesto","Guerriero divergente"] else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"indestructible_until":-1,"akranos_turns":0,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false,"plasmic":card.name=="Plasmic","plasmic_used_global":-1,"clone_of":"","salute":false,"miracolo_until":-1,"miracolo_card":null,"perm_atk":0,"perm_hp":0,"wb_double":false,"kryo_marked_by":-1,"kryo_control_used":false,"proto_drain":false,"proto_reflect":false,"mine_prione":false}
 	if card.name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]: cr.incorruptible=true
 	if card.name in ["Omino del bene","Omino per bene"]: cr.transcendence=true
 	if card.name=="Ominidi": cr.ossessione=true
 	if card.name=="Omino vampiro": cr.drenaggio=true
+	if card.name=="Cavaliere di Dyo": cr.ossessione=true
+	if card.name=="Axis 001, Macchina di Carne": cr.transcendence=true; cr.drenaggio=true
+	if card.name=="Predicatore": cr.pacified=true
+	if card.name=="W.B. Monaco d'alluminio" and st.card.name=="Monastero di W.B.":
+		cr.wb_double=true; cr.double_strike=true
+		log_msg("🛕 W.B. Monaco d'alluminio evocato in Monastero di W.B.: Doppio colpo permanente")
+	if st.card.name=="Sito Test Mine Radnite" and cr.get("prion",0)==0:
+		cr.prion=1; log_msg("🦠 Sito Test Mine Radnite: %s evocata qui contrae il Prione"%card.name)
 	play_sfx("creature",-6.0)
 	next_uid+=1
 	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
@@ -5395,6 +5957,15 @@ func spawn_creature(side,lane,card,free=false,trigger_etb=-1,force_identity=fals
 					draw_cards(side,1)
 				else:
 					log_msg("🧙 Stregone della solitudine non è solo in lane: nessuna pesca")
+			if card.name=="W.B. Monaco d'alluminio": wb_etb(cr)
+			if card.name=="Predicatore":
+				cr.pacified=true; update_stat(cr)
+				if st.get("fede_stage","")=="":
+					st.fede_stage="Agnostico"; st.fede_turns=0; st.fede_last_destruction=-99
+					fx(lane_pos(side,lane)+Vector3(0,2.2,0),Color(1,0.9,0.55),"halo","FEDE: AGNOSTICO")
+					log_msg("🕯 Predicatore entra Pacifizzata: %s ottiene Fede Agnostico (Credente dopo 2 turni puliti, Devoto dopo altri 3)"%st.card.name)
+				else: log_msg("🕯 Predicatore entra Pacifizzata: %s ha già Fede %s, stadio invariato"%[st.card.name,st.fede_stage])
+				update_lane_state_labels()
 			omino_etb(cr)
 		if not free: counter_check_spawn(side,cr,enter_fn)
 		else: enter_fn.call()
@@ -5560,6 +6131,10 @@ func playability_reason(card):
 	if card.name=="Architettare" and players[0].graveyard.filter(func(c): return c.kind=="Struttura").is_empty(): return "nessuna Struttura nel cimitero"
 	if card.name=="Sfondacatrami" and players[1].objects.is_empty(): return "nessuna reliquia avversaria"
 	if card.name in ["Emorragia","Psicoemorragia","Crescita disumana","Deformazione innaturale","Florealizzazione","Aggrovigliare","Parassita del maiale","Inciampare","Elisir abietto","Ansiolitico d'emergenza"] and all_creatures(0).is_empty() and all_creatures(1).is_empty(): return "nessuna creatura bersaglio"
+	if card.name=="Axis 001, Macchina di Carne":
+		if players[0].ingranaggi<10: return "costo aggiuntivo: servono 10 ingranaggi (hai %d)"%players[0].ingranaggi
+		if axis_sacrifice_candidates(0).is_empty(): return "costo aggiuntivo: sacrifica un Robot o Bioguerriero che controlli"
+	if card.name=="Kit di disassemblaggio" and kit_targets(0).is_empty(): return "nessun Robot/Bioguerriero scoperto con vita <2 né Struttura bersaglio"
 	if card.name=="Re omino" and all_creatures(0).any(func(cr): return cr.card.name=="Omino del male"): return "controlli Omino del male: Re non giocabile"
 	if card.name=="Coppia di omini" and omini_in_campo(0).size()<2: return "costo aggiuntivo: sacrifica 2 Omini (ne hai %d)"%omini_in_campo(0).size()
 	if card.name=="Omino di omini" and omini_in_campo(0).size()<3: return "costo aggiuntivo: sacrifica 3 Omini (ne hai %d)"%omini_in_campo(0).size()
@@ -5600,6 +6175,7 @@ func lane_legality(card,lane,target_side):
 		"Creatura":
 			if target_side!=0: return [false,"creatura solo sulle tue lane"]
 			if not st: return [false,"serve un Terreno in questa lane"]
+			if monastery_blocks_spawn(target_side,lane): return [false,"Monastero di W.B.: già una creatura scoperta, seconda scoperta illegale"]
 			var probe={"card":card,"side":0,"lane":lane}
 			if not can_stand(probe,st.card):
 				if st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"]: return [false,"Terreno Marino: solo creature Marine"]
@@ -5617,6 +6193,9 @@ func lane_legality(card,lane,target_side):
 			return [true,"incanta %s"%st.card.name]
 		_:
 			if target_side!=0: return [false,"giocala su una tua lane"]
+			if card.name=="Kit di disassemblaggio":
+				if not st: return [false,"serve un tuo Terreno: qui nascono i Rottami"]
+				return [true,"Kit resta a destra; Rottami 0/1 in questa lane"]
 			return [true,"gioca qui"]
 func hint_text_now():
 	if game_over: return "Partita finita. Rigioca o torna al menu."
@@ -5897,6 +6476,14 @@ func modifier_sources(cr):
 					out.append("Urlatore onesto: +1 attacco")
 	if cr.get("prion",0)!=0: out.append("Prione: %s attacco, %s vita massima"%[signed_stat(-cr.get("prion",0)),signed_stat(-cr.get("prion",0))])
 	if cr.get("atk_perm",0)!=0: out.append("Perdita permanente: %s attacco"%signed_stat(-cr.get("atk_perm",0)))
+	if int(cr.get("perm_atk",0))!=0 or int(cr.get("perm_hp",0))!=0: out.append("Bonus permanente: %s attacco, %s vita massima"%[signed_stat(int(cr.get("perm_atk",0))),signed_stat(int(cr.get("perm_hp",0)))])
+	if cr.get("wb_double",false): out.append("W.B. evocato in Monastero: Doppio colpo permanente")
+	if int(cr.get("kryo_marked_by",-1))>=0: out.append("Marcata da Cavaliere di Kryo: Pacifizzata; se quel Kryo la attacca di nuovo, controllo 2 turni (una volta sola)")
+	if cr.get("kryo_control_used",false): out.append("Cavaliere di Kryo: controllo da marcatura già usato")
+	if int(cr.get("control_until",-1))>=0: out.append("Controllo temporaneo: torna al controllore precedente a fine del secondo turno pieno")
+	if cr.get("proto_drain",false): out.append("Prototipo: Drenaggio per quel combattimento (dadi)")
+	if cr.get("proto_reflect",false): out.append("Prototipo: subisce il danno che causa al giocatore in quel combattimento (dadi)")
+	if cr.get("pacified",false): out.append("Pacifizzata: non può attaccare")
 	if cr.get("plasmic",false): out.append("Plasmic: copia di %s, conserva l'abilità di riclonare (1/turno)"%cr.card.name)
 	if cr.get("salute",false): out.append("Salute (Giocattolo eterno): recupera tutta la vita a fine turno")
 	if cr.get("miracolo_until",-1)>=0: out.append("Miracolo: torna nel cimitero a fine turno")
@@ -6071,6 +6658,9 @@ func refresh_relics():
 			relic_layer.add_child(tr)
 func refresh_ui():
 	update_protection_indicators()
+	for fs in 2:
+		for fl in 3: fede_check_empty(fs,fl)
+	update_lane_state_labels()
 	if not life_label: return
 	opp_label.text="Avversario   ♥ %d"%players[1].life
 	var opp_sub=ui.get_node_or_null("opp_sub")
@@ -6243,6 +6833,12 @@ func play_selected_on_lane(lane,target_side=0,actor=0,hand_idx=-1):
 		log_msg("⚠ Contratto vampirico: nessuna Magia reliquia Sangue nel mazzo (nessuna nel mazzo)"); return
 	if card.name in ["Emorragia","Psicoemorragia","Crescita disumana","Deformazione innaturale"] and all_creatures(actor).is_empty() and all_creatures(1-actor).is_empty():
 		log_msg("⚠ %s: nessuna creatura bersaglio in campo"%card.name); return
+	if card.name=="Axis 001, Macchina di Carne":
+		if players[actor].ingranaggi<10: log_msg("⚠ Axis 001, Macchina di Carne: costo aggiuntivo 10 ingranaggi (hai %d), resta in mano"%players[actor].ingranaggi); return
+		if axis_sacrifice_candidates(actor).is_empty(): log_msg("⚠ Axis 001, Macchina di Carne: costo aggiuntivo, sacrifica un Robot o Bioguerriero che controlli (nessuno in campo)"); return
+		if monastery_blocks_spawn(actor,lane): log_msg("⚠ Monastero di W.B.: evocazione illegale di Axis 001 in lane %d, già una creatura scoperta"%[lane+1]); return
+	if card.name=="Kit di disassemblaggio" and kit_targets(actor).is_empty():
+		log_msg("⚠ Kit di disassemblaggio: nessun Robot/Bioguerriero scoperto con vita attuale <2 né Struttura bersaglio, resta in mano"); return
 	if card.name=="Re omino" and all_creatures(actor).any(func(cr): return cr.card.name=="Omino del male"):
 		log_msg("⚠ Re omino non giocabile: controlli Omino del male"); return
 	if card.name=="Coppia di omini" and omini_in_campo(actor).size()<2:
@@ -6293,6 +6889,28 @@ func play_selected_on_lane(lane,target_side=0,actor=0,hand_idx=-1):
 	elif card.kind=="Struttura":
 		done=spawn_structure(actor,lane,card)!=null
 	elif card.kind=="Creatura":
+		if card.name=="Axis 001, Macchina di Carne":
+			var cands=axis_sacrifice_candidates(actor)
+			var do_axis=func(victim):
+				if victim.hp<=0 or players[actor].ingranaggi<10: log_msg("⚠ Axis 001: costo aggiuntivo non più pagabile, resta in mano"); return
+				if not spend_gears(actor,10,"Axis 001, Macchina di Carne costo aggiuntivo"): return
+				sacrifice_creature(victim,"Axis 001, Macchina di Carne costo aggiuntivo")
+				var ax=spawn_creature(actor,lane,card)
+				if ax:
+					pay(actor,eff_cost(actor,card)); players[actor].hand.erase(card)
+					if actor==0: selected_hand=-1
+					log_msg("⚙ Axis 001, Macchina di Carne entra 11/11 Trascendenza Drenaggio in lane %d"%[lane+1]); refresh_ui()
+				else: log_msg("⚠ Axis 001 non entrata in lane %d: costi aggiuntivi già pagati, carta resta in mano"%[lane+1])
+			if actor==1 and not mp_mode:
+				cands.sort_custom(func(a,b): return creature_value(a)<creature_value(b)); do_axis.call(cands[0])
+			else:
+				var opts=[]
+				for cr in cands:
+					var cc=cr
+					opts.append({"label":"Sacrifica %s %d/%d + 10 ingranaggi"%[cc.card.name,eff_atk(cc),cc.hp],"icon":"⚙","card":cc.card,"action":func(): do_axis.call(cc)})
+				opts.append({"label":"Annulla (nessun costo pagato)","icon":"✕","card":card,"action":func(): log_msg("✕ Axis 001 annullata prima dei costi")})
+				choice_for(actor,"Axis 001, Macchina di Carne: costo aggiuntivo, quale Robot/Bioguerriero sacrifichi? (+10 ingranaggi)",opts)
+			return
 		if card.name in ["Coppia di omini","Omino di omini"]:
 			var need=2 if card.name=="Coppia di omini" else 3
 			choose_omini_sacrifice(actor,need,card.name+" costo aggiuntivo",func(victims):
@@ -6404,13 +7022,14 @@ func check_deaths():
 				if cr.hp<=0 and cr.get("ossessione",false) and not cr.no_effects and not (eff_atk(cr)<=1 and eff_max_hp(cr)<=1):
 					# Ossessione: torna scoperta a meta' attacco/vita (difetto, min 1), senza counter
 					cr.atk=max(1,(cr.atk+cr.counters)/2); cr.max_hp=max(1,(cr.max_hp+cr.counters)/2)
-					cr.counters=0; cr.temp_atk=0; cr.temp_hp=0; cr.hp=cr.max_hp; cr.sick=true
+					cr.counters=0; cr.temp_atk=0; cr.temp_hp=0; cr.perm_atk=0; cr.perm_hp=0; cr.hp=cr.max_hp; cr.sick=true
 					if cr.covered_by: cr.covered_by.covered.erase(cr); cr.covered_by=null
 					cr.covered_turns=0; update_stat(cr)
 					fx(node_pos_of(cr)+Vector3(0,1.6,0),Color(0.85,0.55,0.95),"transform","OSSESSIONE RITORNA %d/%d"%[eff_atk(cr),eff_max_hp(cr)])
 					log_msg("⚙ Ossessione: %s torna in campo %d/%d invece di morire"%[cr.card.name,eff_atk(cr),eff_max_hp(cr)])
 					continue
 				if cr.hp<=0:
+					fede_destruction(side,li,"creatura "+cr.card.name)
 					fx(node_pos_of(cr)+Vector3(0,1.2,0),Color(0.85,0.8,1),"burst","☠")
 					play_sfx("damage",-7.0)
 					lane.creatures.erase(cr)
@@ -6623,10 +7242,16 @@ func creature_value(cr):
 		"Arciere di mais": v+=1.5
 		"Bonosmaitropekia": v+=4.0
 		"Ingegnere": v+=3.5 if cr.covered_by and cr.covered_by.card.name=="Fonderia BioTech" else 1.5
+		"Axis 001, Macchina di Carne": v+=9.0
+		"W.B. Monaco d'alluminio": v+=3.0+(3.0 if cr.get("wb_double",false) else 0.0)
+		"Cavaliere di Kryo": v+=3.0
+		"Prototipo Biolib Mk Ultra: Insuccesso": v-=2.5
+		"Predicatore": v+=1.5
+		"Serie S.Z. Modello di supporto tecnico": v+=2.0 if cr.covered_by and cr.covered_by.card.name=="Fonderia BioTech" else 0.5
 	if cr.card.name.begins_with("G.R."): v+=2.0+cr.exp/100.0*3.0
 	if cr.covered_by and cr.covered_by.card.name=="Raffinamento BioTech": v+=1.5
-	if cr.double_strike: v+=3.0
-	if has_transcendence(cr): v+=3.5
+	if is_double_strike(cr): v+=3.0
+	if has_transcendence(cr,cr.lane): v+=3.5
 	if is_incorruptible(cr): v+=2.0
 	if cr.sick: v-=0.4
 	if cr.suspended>0: v-=1.5
@@ -6660,11 +7285,11 @@ func eligible_defenders(attacker,def_side,lane):
 	var out=[]
 	var st=players[def_side].lanes[lane]
 	if st:
-		if has_sorpassare(attacker): return out # Sorpassare: attacca direttamente il giocatore
+		if has_sorpassare(attacker,lane): return out # Sorpassare: attacca direttamente il giocatore
 		for d in st.creatures:
 			if d.covered_by or d.hp<=0 or d.suspended>0 or d.get("fango",false) or d.get("imprigionato",false): continue
 			if is_furtivo(d) and attacker.lane!=lane: continue # Furtivo: scelta come difensore solo contro attacchi dalla lane davanti a lei
-			if has_transcendence(d) and not has_transcendence(attacker): continue
+			if has_transcendence(d,attacker.lane) and not has_transcendence(attacker,lane): continue
 			out.append(d)
 	return out
 
@@ -6674,9 +7299,13 @@ func combat_outcome_score(attacker,defender):
 	var atk=eff_atk(attacker)
 	var def_side=1-attacker.side
 	if defender==null:
-		return atk*face_weight(def_side)*(2.0 if attacker.double_strike else 1.0)
+		return atk*face_weight(def_side)*(2.0 if is_double_strike(attacker) else 1.0)
 	var def_dmg=atk
 	var atk_dmg=eff_atk(defender)
+	if defender.card.name=="Fante luriano" and players[defender.side].lanes[defender.lane] and players[defender.side].lanes[defender.lane].card.name=="Luria (Citta)":
+		atk_dmg+=1 # difende su Luria: +1/+1 permanente prima dello scambio
+	if attacker.card.name=="Cavaliere di Kryo" and defender.hp<=atk and defender.get("scudo",0)==0:
+		return 2.5 # pacifica a 1 vita e marca, non uccide
 	if has_first_strike(attacker) and not has_first_strike(defender) and defender.hp<=atk and not is_indestructible(defender):
 		atk_dmg=0 # primo colpo: il difensore muore prima di rispondere
 	if has_first_strike(defender) and not has_first_strike(attacker) and attacker.hp<=atk_dmg and not is_indestructible(attacker):
@@ -6692,7 +7321,7 @@ func combat_outcome_score(attacker,defender):
 	if atk_dies and not def_dies: score-=1.5 # attacco suicida: penalita' extra
 	if atk_dies and def_dies and abs(creature_value(attacker)-creature_value(defender))<1.5:
 		score-=1.2 # scambio pari: chi difende resta in vantaggio, non regalare il pezzo
-	if attacker.double_strike and not atk_dies: score+=atk*0.9
+	if is_double_strike(attacker) and not atk_dies: score+=atk*0.9
 	if attacker.card.name.begins_with("G.R. Evolving"): score+=0.4
 	return score
 
@@ -6713,7 +7342,7 @@ func ai_face_damage_potential(side):
 	var attackers=ai_ready_attackers(side)
 	if attackers.is_empty(): return 0
 	var atks=[]
-	for cr in attackers: atks.append(eff_atk(cr)*(2 if cr.double_strike else 1))
+	for cr in attackers: atks.append(eff_atk(cr)*(2 if is_double_strike(cr) else 1))
 	atks.sort(); atks.reverse()
 	var best=0
 	for lane in 3:
@@ -6723,7 +7352,7 @@ func ai_face_damage_potential(side):
 		if st and st.card.name=="Giardini superiori":
 			pool=[]
 			for cr in attackers:
-				if has_transcendence(cr): pool.append(eff_atk(cr)*(2 if cr.double_strike else 1))
+				if has_transcendence(cr,lane): pool.append(eff_atk(cr)*(2 if is_double_strike(cr) else 1))
 			pool.sort(); pool.reverse()
 		var defs=0
 		if st:
@@ -6753,7 +7382,7 @@ func ai_attack_lane_score(attacker,lane):
 	var st=players[def_side].lanes[lane]
 	if eff_atk(attacker)<=0 or attacker.sick or attacker.covered_by or attacker.attacked or attacker.suspended>0 or attacker.get("pacified",false):
 		return -999.0
-	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker):
+	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker,lane):
 		return -999.0
 	if is_lane_protected(def_side,lane): return -999.0
 	if globo_active(): return -999.0
@@ -6777,6 +7406,14 @@ func ai_attack_lane_score(attacker,lane):
 			if cr!=attacker: others+=eff_atk(cr)
 		score-=0.45*creature_value(attacker)+0.8
 		score+=min(3.5,others*0.35)
+	if attacker.card.name=="Prototipo Biolib Mk Ultra: Insuccesso":
+		score=score*0.5-4.0 # 50% controllo permanente avversario
+	var home_lane=players[attacker.side].lanes[attacker.lane]
+	for ml in [home_lane,st]:
+		if ml and ml.card.name=="Sito Test Mine Radnite" and int(ml.get("mine_counters",0))>0:
+			score-=min(7.0,1.4*min(3.5,float(ml.get("mine_counters",0))))
+	if attacker.card.name=="Cavaliere di Kryo" and players[def_side].life<=eff_atk(attacker):
+		score-=2.0 # non toglie l'ultimo punto vita
 	if st and not st.traps.is_empty():
 		# Cubo di pseudohumus: l'attacco verra' probabilmente annullato,
 		# ma consumare il Cubo ha valore.
@@ -6792,7 +7429,7 @@ func ai_structure_attack_score(attacker,lane,s):
 	if not arciere_can_attack(attacker,lane): return -999.0
 	var def_side=1-attacker.side
 	var st=players[def_side].lanes[lane]
-	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker):
+	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker,lane):
 		return -999.0
 	var finishing=s.hits+1>=s.max_hits
 	var score=structure_value(s)*0.85 if finishing else min(1.4,0.7+structure_value(s)*0.12)
@@ -6849,6 +7486,11 @@ func attack_trap_interrupt(attacker,def_side,lane):
 		if trap.name=="Semitrappola":
 			damage_creature(attacker,attacker.hp,"Semitrappola")
 			rinvigorisci(def_side,"Semitrappola")
+		elif trap.name=="Mina a elettroni Zap":
+			attacker.suspended=max(attacker.suspended,2)
+			fx(node_pos_of(attacker)+Vector3(0,1.5,0),Color(0.65,0.9,1),"counter","ZAP: -1, SOSPESA 2")
+			log_msg("⚡ Mina a elettroni Zap in lane %d: %s subisce 1 danno ed è Sospesa per 2 turni, attacco interrotto"%[lane+1,attacker.card.name])
+			damage_creature(attacker,1,"Mina a elettroni Zap")
 		elif trap.name=="Confinamento":
 			attacker.suspended=3
 			fx(node_pos_of(attacker)+Vector3(0,1.4,0),Color(0.85,0.85,1),"counter","SOSPESA 3")
@@ -6895,6 +7537,27 @@ func combat_exchange(attacker,defender):
 			defender.vc_buff_until=global_turn+2
 			fx(node_pos_of(defender)+Vector3(0,1.6,0),Color(0.65,0.9,1),"counter","+2/+2")
 			log_msg("🤖 V.C. 34 attaccata da unica scoperta in lane: +2/+2 fino a fine del tuo prossimo turno, poi cimitero e token Rottami")
+	if defender.card.name=="Fante luriano" and not defender.covered_by and players[defender.side].lanes[defender.lane] and players[defender.side].lanes[defender.lane].card.name=="Luria (Citta)":
+		defender.perm_atk=int(defender.get("perm_atk",0))+1; defender.perm_hp=int(defender.get("perm_hp",0))+1; defender.hp+=1
+		update_stat(defender)
+		fx(node_pos_of(defender)+Vector3(0,1.6,0),Color(1,0.9,0.55),"halo","+1/+1 PERMANENTE")
+		log_msg("🛡 Fante luriano difende su Luria (Citta): +1/+1 permanente cumulativo, ora %d/%d"%[eff_atk(defender),defender.hp])
+	if attacker.card.name=="Cavaliere di Kryo" and int(defender.get("kryo_marked_by",-1))==int(attacker.get("uid",-2)) and not attacker.get("kryo_control_used",false):
+		attacker.kryo_control_used=true; defender.kryo_marked_by=-1
+		log_msg("♞ Cavaliere di Kryo attacca di nuovo %s marcata: ne prende il controllo per 2 turni (una volta sola), niente scambio di danno"%defender.card.name)
+		fx(node_pos_of(defender)+Vector3(0,1.8,0),Color(0.65,0.85,1),"transform","CONTROLLO 2 TURNI")
+		choose_control_lane(attacker.side,defender,"Cavaliere di Kryo marcatura",global_turn+4)
+		check_deaths(); refresh_ui(); return
+	if attacker.card.name=="Cavaliere di Kryo" and defender.hp<=eff_atk(attacker) and defender.get("scudo",0)==0 and defender.get("memoria_shield",0)==0 and not is_indestructible(defender):
+		defender.hp=1; defender.kryo_marked_by=int(attacker.get("uid",-1))
+		apply_pacified(defender,"Cavaliere di Kryo")
+		fx(node_pos_of(defender)+Vector3(0,1.8,0),Color(0.65,0.85,1),"halo","PACIFIZZATA A 1 VITA, MARCATA")
+		log_msg("♞ Cavaliere di Kryo distruggerebbe %s attaccandola: invece Pacifizzata a 1 vita e marcata"%defender.card.name)
+		if eff_atk(defender)>0 and not (has_first_strike(attacker) and not has_first_strike(defender)):
+			damage_creature(attacker,eff_atk(defender),defender.card.name+" risposta",defender)
+		update_stat(defender); update_stat(attacker)
+		vortice_check(attacker,defender)
+		check_deaths(); refresh_ui(); return
 	defender.attacked_by.append(attacker.get("uid",-1))
 	attacker.attacked_by.append(defender.get("uid",-1))
 	if has_first_strike(attacker) and not has_first_strike(defender):
@@ -6953,8 +7616,15 @@ func combat_exchange(attacker,defender):
 
 func direct_damage(attacker,def_side):
 	agorrare_check(def_side,"attacco diretto")
-	damage_player(def_side,eff_atk(attacker),attacker.card.name+" diretto")
-	drain_gain(attacker,eff_atk(attacker))
+	var amt=eff_atk(attacker)
+	if attacker.card.name=="Cavaliere di Kryo" and amt>=players[def_side].life:
+		amt=max(0,players[def_side].life-1)
+		log_msg("♞ Cavaliere di Kryo: danno diretto ridotto a %d, non toglie l'ultimo punto vita a %s"%[amt,who(def_side)])
+	damage_player(def_side,amt,attacker.card.name+" diretto")
+	drain_gain(attacker,amt)
+	if attacker.get("proto_reflect",false) and amt>0:
+		log_msg("🎲 Prototipo Biolib Mk Ultra: Insuccesso: %s subisce %d danni pari al danno causato al giocatore"%[who(attacker.side),amt])
+		damage_player(attacker.side,amt,"Prototipo Biolib Mk Ultra: Insuccesso dadi dispari/dispari")
 	var home=lane_of(attacker)
 	if home and home.card.name=="Foresta degli spiriti animali" and attacker.card.subtype.contains("Animale") and attacker.card.subtype.contains("Spirito"):
 		heal_player(attacker.side,eff_atk(attacker),"Foresta degli spiriti animali")
@@ -6963,6 +7633,10 @@ func arciere_can_attack(cr,lane):
 	# Arciere: dalla laterale attacca la propria lane; dal centro una laterale; mai il centro.
 	# Un attaccante dal centro puo' deviare su un Arciere laterale scoperto.
 	if is_furtivo(cr): return true # Furtivo: attacca in qualunque lane avversaria (glossario)
+	var home=players[cr.side].lanes[cr.lane] if cr.lane>=0 and cr.lane<3 else null
+	if home and home.card.name=="Stazione ferroviaria adiacente" and abs(lane-cr.lane)<=1:
+		if cr.card.name=="Arciere di mais" and lane==1: return false
+		return true # Stazione: anche lane laterali adiacenti
 	if cr.card.name=="Arciere di mais":
 		return lane!=1 and (lane==cr.lane or cr.lane==1)
 	if cr.lane==1 and lane!=1:
@@ -7020,10 +7694,13 @@ func attack_lane(cr,lane,actor=0):
 	if is_lane_protected(1-actor,lane):
 		log_msg("🛡 Lane %d non attaccabile in questo turno (Giocattolo eterno modalità 4): dichiarazione di attacco bloccata"%[lane+1]); return
 	var target_lane=players[1-actor].lanes[lane]
-	if target_lane and target_lane.card.name=="Giardini superiori" and not has_transcendence(cr):
+	if target_lane and target_lane.card.name=="Giardini superiori" and not has_transcendence(cr,lane):
 		log_msg("⚠ Giardini superiori: solo creature con Trascendenza attaccano qui"); return
 	if not pay_attack_tax(actor): refresh_ui(); return
 	cr.attacked=true; register_attack(actor); pazzo_attack_trigger(cr); akranos_attack_buff(cr)
+	if not prototipo_pre_attack(cr,lane):
+		check_deaths(); refresh_ui(); if mp_mode: mp.send_snapshot()
+		return
 	play_sfx("attack")
 	log_msg("⚔ %s attacca lane %d avversaria"%[cr.card.name,lane+1])
 	burst(self,cr.node.position+Vector3(0,1.2,0),Color(1,0.86,0.5,0.95),30)
@@ -7039,8 +7716,11 @@ func attack_lane(cr,lane,actor=0):
 func resolve_attack(cr,lane,actor=0):
 	play_sfx("impact",-5.0)
 	burst(self,lane_pos(1-actor,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
-	if not has_sorpassare(cr) and attack_trap_interrupt(cr,1-actor,lane): return
-	var hits=2 if cr.double_strike else 1
+	if not mine_check(cr,1-actor,lane):
+		check_deaths(); refresh_ui(); return
+	if not has_sorpassare(cr,lane) and attack_trap_interrupt(cr,1-actor,lane):
+		finish_combat_flags(cr); check_deaths(); refresh_ui(); return
+	var hits=2 if is_double_strike(cr) else 1
 	for h in hits:
 		if cr.hp<=0: break
 		var defenders=eligible_defenders(cr,1-actor,lane)
@@ -7059,6 +7739,7 @@ func resolve_attack(cr,lane,actor=0):
 			if d==null: direct_damage(cr,1-actor)
 			else: combat_exchange(cr,d)
 		if h==0 and hits==2: log_msg("⚔ Doppio Colpo: %s colpisce ancora"%cr.card.name)
+	finish_combat_flags(cr)
 	fango_check(cr,1-actor,lane)
 	check_deaths(); refresh_ui()
 
@@ -7073,12 +7754,14 @@ func ai_attack_with(cr,lane):
 	if is_lane_protected(0,lane):
 		log_msg("🛡 IA: lane %d non attaccabile in questo turno (Giocattolo eterno), attacco bloccato"%[lane+1]); return
 	var st=players[0].lanes[lane]
-	if st and st.card.name=="Giardini superiori" and not has_transcendence(cr):
+	if st and st.card.name=="Giardini superiori" and not has_transcendence(cr,lane):
 		log_msg("⚠ Giardini superiori: %s non puo' attaccare qui"%cr.card.name); return
 	if not pay_attack_tax(1):
 		cr.attacked=true # non puo' dichiarare: salta questo combattimento
 		return
 	cr.attacked=true; register_attack(1); pazzo_attack_trigger(cr); akranos_attack_buff(cr)
+	if not prototipo_pre_attack(cr,lane):
+		check_deaths(); refresh_ui(); return
 	play_sfx("attack")
 	log_msg("⚔ IA dichiara attaccante: %s su lane %d"%[cr.card.name,lane+1])
 	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
@@ -7089,10 +7772,11 @@ func ai_attack_with(cr,lane):
 	play_sfx("impact",-5.0)
 	burst(self,lane_pos(0,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
 	var interrupted=false
-	if not has_sorpassare(cr) and attack_trap_interrupt(cr,0,lane):
+	if not mine_check(cr,0,lane): interrupted=true
+	elif not has_sorpassare(cr,lane) and attack_trap_interrupt(cr,0,lane):
 		interrupted=true
 	if not interrupted:
-		var hits=2 if cr.double_strike else 1
+		var hits=2 if is_double_strike(cr) else 1
 		for h in hits:
 			if cr.hp<=0 or players[0].life<=0: break
 			var defs=eligible_defenders(cr,0,lane)
@@ -7128,6 +7812,7 @@ func ai_attack_with(cr,lane):
 					fx(node_pos_of(chosen)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
 					combat_exchange(cr,chosen)
 			if h==0 and hits==2: log_msg("⚔ Doppio Colpo: %s colpisce ancora"%cr.card.name)
+	finish_combat_flags(cr)
 	fango_check(cr,0,lane)
 	if is_instance_valid(cr.node) and not cr.get("fango",false):
 		var tw2=arc_tween(cr.node,cr.node.position,start,dur)
@@ -7136,12 +7821,18 @@ func ai_attack_with(cr,lane):
 	check_deaths(); refresh_ui()
 
 func ai_hit_structure(cr,lane,s):
+	if has_sorpassare(cr,lane):
+		log_msg("🏹 Sorpassare: %s non attacca Strutture nella lane frontale"%cr.card.name); return
 	if paura_blocks(1):
 		log_msg("😱 Paura: l'IA può attaccare con una sola creatura in questo turno"); return
 	if not pay_attack_tax(1):
 		cr.attacked=true
 		return
 	cr.attacked=true; register_attack(1)
+	if not prototipo_pre_attack(cr,lane):
+		check_deaths(); refresh_ui(); return
+	if not mine_check(cr,0,lane):
+		check_deaths(); refresh_ui(); return
 	play_sfx("attack")
 	log_msg("⚔ IA: %s colpisce struttura %s in lane %d"%[cr.card.name,s.card.name,lane+1])
 	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
@@ -7150,6 +7841,7 @@ func ai_hit_structure(cr,lane,s):
 	var tw=arc_tween(cr.node,start,s.node.position+Vector3(0,0.7,0.9),dur)
 	await tw.finished
 	hit_structure(0,lane,s,cr.card.name)
+	finish_combat_flags(cr)
 	gain_exp(cr,25 if cr.card.name=="G.R. Evolving Machine 0.1" else 20)
 	fango_check(cr,0,lane)
 	if is_instance_valid(cr.node) and not cr.get("fango",false):
@@ -7613,6 +8305,7 @@ func run_phase(side):
 	refresh_ui()
 
 func finale_effects(side):
+	fede_finale(side)
 	# Salute (Casa di cura coperta, o acquisita da Giocattolo eterno anche scoperta)
 	for cr in all_creatures(side):
 		if cr.hp>0 and ((cr.covered_by and cr.covered_by.card.name=="Casa di cura") or cr.get("salute",false)):
@@ -7725,7 +8418,7 @@ func finale_effects(side):
 				cr.temp_atk=0; cr.temp_hp=0
 				if cr.hp>eff_max_hp(cr): cr.hp=eff_max_hp(cr)
 				update_stat(cr)
-			if cr.double_strike and cr.card.name!="G.R. Perfect Machine":
+			if cr.double_strike and cr.card.name!="G.R. Perfect Machine" and not cr.get("wb_double",false):
 				cr.double_strike=false; log_msg("🔧 Doppio colpo temporaneo scaduto su %s"%cr.card.name)
 	for cr in all_creatures(side):
 		if cr.card.name!="G.R. Perfect Machine" and cr.card.name!="Olio per guarnizioni":
@@ -7824,6 +8517,7 @@ func ai_wait(sec):
 func identity_lane_ok(side,card,lane):
 	var st=players[side].lanes[lane]
 	if not st: return false
+	if card.kind=="Creatura" and monastery_blocks_spawn(side,lane): return false
 	if st.card.name in ["Fiume di sangue","Laghetto celeste"] and card.subtype.contains("Marino"): return true
 	if st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"]:
 		return card.subtype.contains("Marino")
@@ -7847,6 +8541,16 @@ func ai_magic_plan(card):
 	var plan={"score":-999.0,"lane":0}
 	var target=ai_best_enemy_target()
 	match card.name:
+		"Kit di disassemblaggio":
+			var best_v=-999.0; var best_lane=0
+			for li in 3:
+				if players[1].lanes[li]: best_lane=li; break
+			for t in kit_targets(1):
+				var v=-5.0
+				if t.side==0 and t.kind=="Creatura": v=creature_value(t.ref)+4.0
+				elif t.side==0 and t.kind=="Struttura": v=structure_value(t.ref)+(6.0 if t.ref.hits+1>=t.ref.max_hits else 0.0)
+				if v>best_v: best_v=v
+			if best_v>0.0: plan={"score":best_v+2.0,"lane":best_lane}
 		"Akranos impazzirà":
 			for cr in all_creatures(1):
 				if cr.hp>0 and not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower()):
@@ -8133,6 +8837,9 @@ func ai_play_score(card,lane,target_side=1):
 			"Frutteto del tutto": sc+=2.5
 			"Grande tundra piangente": sc+=1.5
 			"Cava di cristalli": sc+=3.5
+			"Stazione ferroviaria adiacente": sc+=2.5
+			"Monastero di W.B.": sc+=1.0 # 1Mecc2Luce ma max 1 scoperta
+			"Sito Test Mine Radnite": sc+=0.5 # 0 slot, Prione e mine anche proprie
 		if st: sc-=4.0 # sostituire un terreno vuoto deve valerne la pena
 		# sblocca identita' di creature in mano?
 		for c in players[1].hand:
@@ -8151,6 +8858,7 @@ func ai_play_score(card,lane,target_side=1):
 		if card.name=="Re omino" and all_creatures(1).any(func(cr): return cr.card.name=="Omino del male"): return -999.0
 		if card.name=="Coppia di omini" and omini_in_campo(1).size()<2: return -999.0
 		if card.name=="Omino di omini" and omini_in_campo(1).size()<3: return -999.0
+		if card.name=="Axis 001, Macchina di Carne" and (players[1].ingranaggi<10 or axis_sacrifice_candidates(1).is_empty()): return -999.0
 		var sc=1.2+card.atk*1.9+card.hp*1.25-cost_total(card)*0.35
 		if card.name=="Coppia di omini":
 			var ow=omini_in_campo(1); ow.sort_custom(func(a,b): return creature_value(a)<creature_value(b))
@@ -8191,6 +8899,27 @@ func ai_play_score(card,lane,target_side=1):
 			"Cervo felice": sc+=2.0
 			"Plasmic":
 				sc+=2.0 if all_creatures(1).any(func(o): return not o.covered_by and creature_value(o)>=7.0) else 0.5
+			"Axis 001, Macchina di Carne":
+				var victims=axis_sacrifice_candidates(1)
+				victims.sort_custom(func(a,b): return creature_value(a)<creature_value(b))
+				sc+=10.0-(creature_value(victims[0]) if not victims.is_empty() else 0.0)
+			"W.B. Monaco d'alluminio":
+				sc+=4.0 if st.card.name=="Monastero di W.B." else 0.0
+				for s2 in 2:
+					for o in all_creatures(s2):
+						if o.covered_by: continue
+						if o.card.subtype.contains("Robot") or o.card.subtype.contains("Spirito"):
+							sc+=1.2 if s2==1 else -0.8
+			"Predicatore":
+				sc+=2.5 if not st.creatures.is_empty() else -1.0
+				if st.get("fede_stage","")!="": sc-=1.5
+			"Fante luriano": sc+=2.0 if st.card.name=="Luria (Citta)" else 0.0
+			"Cavaliere di Kryo": sc+=3.0
+			"Cavaliere di Dyo": sc+=2.0
+			"Prototipo Biolib Mk Ultra: Insuccesso": sc-=1.5
+			"Serie S.Z. Modello di supporto tecnico":
+				for s2 in st.structures:
+					if s2.card.name=="Fonderia BioTech": sc+=2.0
 			"Fauno performativo":
 				for li in 3:
 					var ost=players[0].lanes[li]
@@ -8272,6 +9001,15 @@ func ai_play_card(card,lane,free=false,target_side=1):
 				if cr and card.name=="Coppia di omini":
 					cr.atk=sum_atk; cr.max_hp=max(1,sum_hp); cr.hp=cr.max_hp; update_stat(cr)
 					log_msg("👥 IA Coppia di omini entra %d/%d"%[sum_atk,cr.max_hp]))
+		elif card.name=="Axis 001, Macchina di Carne":
+			var victims=axis_sacrifice_candidates(1)
+			victims.sort_custom(func(a,b): return creature_value(a)<creature_value(b))
+			if victims.is_empty() or not spend_gears(1,10,"Axis 001, Macchina di Carne costo aggiuntivo IA"):
+				log_msg("⚙ IA Axis 001: costo aggiuntivo non pagabile, non entra")
+			else:
+				sacrifice_creature(victims[0],"Axis 001, Macchina di Carne costo aggiuntivo IA")
+				cr=spawn_creature(1,lane,card)
+				if cr: log_msg("⚙ IA Axis 001, Macchina di Carne entra 11/11 Trascendenza Drenaggio")
 		else:
 			cr=spawn_creature(1,lane,card)
 		if cr and card.name=="Bonosmaitropekia":
@@ -8631,7 +9369,7 @@ func handle_click(pos):
 		if p.kind=="Struttura" and p.side==1 and selected_attacker and phase_idx==6:
 			if is_lane_protected(1,p.lane): log_msg("🛡 Lane %d non attaccabile in questo turno (Giocattolo eterno): attacco alla Struttura bloccato"%[p.lane+1]); return
 			if globo_active(): log_msg("🔮 Globo della piramide: nessuno puo attaccare"); return
-			if has_sorpassare(selected_attacker): log_msg("🦔 %s ha Sorpassare: attacca direttamente il giocatore, non le Strutture"%selected_attacker.card.name); return
+			if has_sorpassare(selected_attacker,p.lane): log_msg("🦔 %s ha Sorpassare: attacca direttamente il giocatore, non le Strutture"%selected_attacker.card.name); return
 			if not arciere_can_attack(selected_attacker,p.lane): log_msg("🏹 %s non puo' colpire strutture in lane %d (regola Arciere di mais)"%[selected_attacker.card.name,p.lane+1]); return
 			if selected_attacker.sick or selected_attacker.attacked or selected_attacker.covered_by or selected_attacker.suspended>0 or selected_attacker.get("pacified",false) or selected_attacker.get("depressed",false) or selected_attacker.get("fango",false) or selected_attacker.get("imprigionato",false) or eff_atk(selected_attacker)<=0:
 				log_msg("⚠ %s non può attaccare ora (malessere/coperta/sospesa/Pacifizzata/Depressa/Imprigionata/attacco 0 o ha già attaccato)"%selected_attacker.card.name); return
@@ -8643,11 +9381,17 @@ func handle_click(pos):
 			if paura_blocks(0): log_msg("😱 Paura: puoi attaccare con una sola creatura in questo turno"); return
 			if not pay_attack_tax(0): refresh_ui(); return
 			selected_attacker.attacked=true; register_attack(0)
-			fx(node_pos_of(selected_attacker)+Vector3(0,1.4,0),Color(1,0.72,0.45),"burst","⚔")
-			hit_structure(1,p.lane,p.ref,selected_attacker.card.name)
-			fango_check(selected_attacker,1,p.lane)
-			gain_exp(selected_attacker,25 if selected_attacker.card.name=="G.R. Evolving Machine 0.1" else 20)
-			selected_attacker=null; return
+			var atk_ref=selected_attacker; selected_attacker=null
+			if not prototipo_pre_attack(atk_ref,p.lane):
+				check_deaths(); refresh_ui(); return
+			if not mine_check(atk_ref,1,p.lane):
+				check_deaths(); refresh_ui(); return
+			fx(node_pos_of(atk_ref)+Vector3(0,1.4,0),Color(1,0.72,0.45),"burst","⚔")
+			hit_structure(1,p.lane,p.ref,atk_ref.card.name)
+			finish_combat_flags(atk_ref)
+			fango_check(atk_ref,1,p.lane)
+			gain_exp(atk_ref,25 if atk_ref.card.name=="G.R. Evolving Machine 0.1" else 20)
+			return
 	if selected_attacker and phase_idx==6:
 		var la=lane_at(pos)
 		if la<0:
@@ -8692,7 +9436,7 @@ func aura_global(side):
 	return bonus
 func eff_atk(cr):
 	if cr.card.name=="Florastasia Papvonka": return max(0,players[cr.side].vegetali+cr.counters+cr.temp_atk+cr.get("buff_atk",0)-cr.get("prion",0))
-	var a=cr.atk+cr.counters+cr.temp_atk+cr.get("buff_atk",0)
+	var a=cr.atk+cr.counters+cr.temp_atk+cr.get("buff_atk",0)+int(cr.get("perm_atk",0))
 	var l=lane_of(cr)
 	if cr.covered_by:
 		# Globali/aure solo scoperte. Eccezione esplicita: Giardini
@@ -8715,7 +9459,7 @@ func eff_atk(cr):
 
 func eff_max_hp(cr):
 	if cr.card.name=="Florastasia Papvonka": return max(1,players[cr.side].vegetali+cr.counters+cr.temp_hp+cr.get("buff_hp",0))
-	var h=cr.max_hp+cr.counters+cr.temp_hp+cr.get("buff_hp",0)
+	var h=cr.max_hp+cr.counters+cr.temp_hp+cr.get("buff_hp",0)+int(cr.get("perm_hp",0))
 	if cr.covered_by: return max(1,h-cr.get("prion",0))  # aure/Serenita'/Praterie solo scoperte
 	var l=lane_of(cr)
 	h+=aura_global(cr.side)
@@ -8731,7 +9475,16 @@ func eff_max_hp(cr):
 	h-=cr.get("prion",0)
 	return max(1,h)
 
-func has_transcendence(cr):
+func has_transcendence(cr,attack_lane=-1):
+	if cr.get("no_effects",false): return false
+	if cr.card.name=="Cavaliere di Kryo" and attack_lane==cr.lane and not cr.covered_by: return true
+	if cr.card.name=="Axis 001, Macchina di Carne" and not cr.covered_by: return true
+	var home=lane_of(cr)
+	if home and home.card.name=="Monastero di W.B." and not cr.covered_by:
+		var any_covered=false
+		for o in home.creatures:
+			if o.covered_by and o.hp>0: any_covered=true
+		if not any_covered: return true
 	if cr.transcendence or cr.card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Omino del bene","Omino per bene"]: return true
 	# Omino per bene: Omini scoperti nel suo Terreno hanno Trascendenza
 	if is_omino(cr) and not cr.covered_by:
@@ -9221,6 +9974,8 @@ func upgrade_creature(cr):
 		var ok=cr.covered_by!=null and cr.covered_by.card.cost.has("Meccanico")
 		if not ok: log_msg("⚠ Ingegnere: Upgrade solo se coperto da una Struttura Meccanico (Fonderia/Raffinamento BioTech)"); return
 		if spend_gears(cr.side,5,"Upgrade Ingegnere Mk II"): transform_creature(cr,"Ingegnere Mk II",true)
+	elif name=="Serie S.Z. Modello di supporto tecnico":
+		log_msg("⚙ Serie S.Z. Modello di supporto tecnico: Ingegnere senza Upgrade, non può effettuare Upgrade")
 
 func gain_exp(cr,pct):
 	if cr.card.name.begins_with("G.R. Evolving"):
@@ -9256,6 +10011,7 @@ func destroy_structure(side,lane_idx,s,source=""):
 	really_destroy_structure(side,lane_idx,s,source)
 
 func really_destroy_structure(side,lane_idx,s,source=""):
+	fede_destruction(side,lane_idx,"Struttura "+s.card.name)
 	if s.card.name=="Banca di mana" and not s.banca.is_empty():
 		var lost=0
 		for k in s.banca.keys(): lost+=s.banca[k]
@@ -9944,6 +10700,8 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 		fx(lane_pos(side,lane)+Vector3(0,1.8,0),EL_COLORS[identity(card)[0]],"transform",card.name)
 		play_sfx("magic",-5.0)
 		match card.name:
+			"Kit di disassemblaggio":
+				kit_resolve(side,card,lane)
 			"Akranos impazzirà":
 				var legs=[]
 				for s2 in 2:
@@ -11579,7 +12337,7 @@ func can_attack_any_lane(cr):
 		if is_lane_protected(1-cr.side,li): continue
 		if not arciere_can_attack(cr,li): continue
 		var tl=players[1-cr.side].lanes[li]
-		if tl and tl.card.name=="Giardini superiori" and not has_transcendence(cr): continue
+		if tl and tl.card.name=="Giardini superiori" and not has_transcendence(cr,li): continue
 		return true
 	return false
 
@@ -12328,8 +13086,10 @@ func register_attack(side):
 	players[side].attacks_n+=1
 func is_furtivo(cr):
 	return cr.card.name=="Fantasma silvestre" and not cr.no_effects
-func has_sorpassare(cr):
+func has_sorpassare(cr,lane=-1):
 	if cr.get("no_effects",false): return false
+	if cr.card.name=="Cavaliere di Dyo": return false
+	if cr.card.name=="Prototipo Biolib Mk Ultra: Insuccesso": return lane<0 or lane==cr.lane
 	if cr.card.name=="Spinomostro": return true
 	if cr.card.name=="Omino di omini": return true
 	if cr.card.name=="Fumatore incallito": return lost_life_this_turn(cr.side)
@@ -13059,7 +13819,7 @@ func run_mente_screenshot():
 func run_mente_test():
 	print("TEST_MENTE_START display=",DisplayServer.get_name())
 	var pool=card_pool()
-	test_assert(pool.size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%pool.size())
+	test_assert(pool.size()==255,"pool 255 carte (240+15 set Leonardo), ottenuto %d"%pool.size())
 	var names={}
 	var faces_ok=true
 	for c in pool:
@@ -13331,7 +14091,7 @@ func run_new_cards_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var new_names=["Ripristino creature","Ripristino strutture","Cannibale di pietra","Pioggia","Serenità","Naturalizzare","Necrosi","Igiene mentale","Bisturi di mana","Ansiolitico d'emergenza","Elisir abietto","Testuggine temporale","Anziano","Architettare","Stregone della solitudine","Endocanalizzatore"]
-	test_assert(card_pool().size()==240,"pool 240 carte (%d)"%card_pool().size())
+	test_assert(card_pool().size()==255,"pool 255 carte (%d)"%card_pool().size())
 	for n in new_names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool/deckbuilder: "+n)
@@ -13541,7 +14301,7 @@ func run_sangue_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var names=["Fiume di sangue","Caveau sinistro","Pianura lancinante","Festa delle baccanti","Landa Laida","Sacrificio del sangue","Muro di carne","Vortice del terrore","Rianimare","Zombo","Emomagia","Emorragia","Psicoemorragia","Pira di Zusan","Paura","Contratto vampirico","Campi di fango","Boschi di sempricerna","Clessidra vegetale","Crescita disumana","Lapide animale","Pietra di Shekara","Spinomostro","Fontana della beatitudine","Taglio viperico","Deformazione innaturale","Blob di liane","Fantasma silvestre"]
-	test_assert(card_pool().size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%card_pool().size())
+	test_assert(card_pool().size()==255,"pool 255 carte (240+15 set Leonardo), ottenuto %d"%card_pool().size())
 	for n in names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool/deckbuilder: "+n)
@@ -13560,7 +14320,7 @@ func run_sangue_test():
 	test_assert(identity(find_card("Fontana della beatitudine"))==["Generico"],"Fontana generica (fascia grigia)")
 	test_assert(identity(find_card("Fiume di sangue"))==["Sangue"] and identity(find_card("Boschi di sempricerna"))==["Botanico"],"terreni Sangue rosso / Botanico verde")
 	test_assert(card_pool().filter(func(c): return c.kind=="Magia reliquia" and identity(c).has("Sangue")).size()==2,"reliquie Sangue nel pool: Amuleto spinato e Statua di sangue (Contratto vampirico ora trova bersagli)")
-	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali con pool 240")
+	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali con pool 255")
 	# setup campo
 	players[0].hand=[]; players[1].hand=[]; players[0].life=22; players[1].life=22
 	place_terrain(0,0,find_card("Fiume di sangue"),true)
@@ -14328,7 +15088,7 @@ func db_import_text(txt):
 func db_filtered_pool():
 	var out=[]
 	for c in card_pool():
-		if c.name in NOT_IN_DECK: continue # forme/token/speciali fuori dal mazzo (pool deckbuilder 226)
+		if c.name in NOT_IN_DECK: continue # forme/token/speciali fuori dal mazzo (pool deckbuilder 241)
 		if db.search!="" and not (c.name+" "+c.kind+" "+c.subtype+" "+c.text).to_lower().contains(db.search.to_lower()): continue
 		if db.f_element!="Tutti" and not identity(c).has(db.f_element): continue
 		if db.f_type!="Tutti" and c.kind!=db.f_type: continue
@@ -14881,7 +15641,7 @@ func show_lane_glows():
 				if side==0: continue
 				legal=[arciere_can_attack(selected_attacker,lane),"lane non raggiungibile da %s"%selected_attacker.card.name]
 				var tst=players[1].lanes[lane]
-				if tst and tst.card.name=="Giardini superiori" and not has_transcendence(selected_attacker):
+				if tst and tst.card.name=="Giardini superiori" and not has_transcendence(selected_attacker,lane):
 					legal=[false,"Giardini superiori: solo Trascendenza"]
 				if is_lane_protected(1,lane):
 					legal=[false,"non attaccabile (Giocattolo eterno)"]
@@ -14939,7 +15699,7 @@ func run_playable_test():
 	assert_true(overlay!=null,"deck builder visibile")
 	db_refresh_pool(); db_refresh_pool(); await get_tree().process_frame
 	assert_true(db.ui.pool_grid.get_child_count()==db_filtered_pool().size(),"griglia deckbuilder senza celle fantasma (%d celle, %d carte)"%[db.ui.pool_grid.get_child_count(),db_filtered_pool().size()])
-	assert_true(db_pool_total()==226,"pool deckbuilder 226 giocabili su 240, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
+	assert_true(db_pool_total()==241,"pool deckbuilder 241 giocabili su 255, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
 	for el in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini","Generico"]:
 		assert_true(validate_deck(db_preset(el)).is_empty(),"predefinito legale: "+el)
 	var imp=db_import_text("2x Maiale\n1x Praterie\nCarta Inventata")
@@ -15205,7 +15965,7 @@ func run_audit_test():
 	chosen_starter=""; chosen_start_terrain=""
 	# 20 verifica finale/chiarezza: deckbuilder 186, box keyword senza falsi positivi
 	db={"search":"","f_element":"Tutti","f_type":"Tutti","f_cost":"Tutti","f_rarity":"Tutte","f_keyword":"Tutte","only_deck":false,"counts":{},"sort_by":"Nome"}
-	assert_true(db_filtered_pool().size()==226 and db_pool_total()==226,"verifica finale: deckbuilder 226 carte giocabili (forme/token/solo-Upgrade escluse)")
+	assert_true(db_filtered_pool().size()==241 and db_pool_total()==241,"verifica finale: deckbuilder 241 carte giocabili (forme/token/solo-Upgrade escluse)")
 	assert_true(KEYWORD_DEFS["Struttura"].contains("capienza 1") and KEYWORD_DEFS["Struttura"].contains("Bordello immane copre fino a 2 Omini"),"chiarezza: glossario Struttura capienza 1, eccezione Bordello")
 	assert_true(not card_keywords(find_card("Angelus Novus")).has("Letale") and card_keywords(find_card("Ragno delle fogne")).has("Letale"),"chiarezza: Letale solo keyword vera, non danno letale")
 	assert_true(card_keywords(find_card("Fantamasma")).has("Studiato") and card_keywords(find_card("Studioso generico")).has("Viaggiare"),"chiarezza: Studiato/Viaggiare nel box")
@@ -15419,7 +16179,7 @@ func run_carte1511_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
 	var names=["Lande di cemento","Cittadella d'argento","Frutteto del tutto","Piedistallo promateriale","Accumulatore","Banca della memoria","Gigante severo","Macinatore","Soldato di pietra","Porta sul futuro","Ragno delle fogne","Becchino Benson","Cubo d'erba","Grande tundra piangente","Mecenate erbivoro","Malumaca","Fauno performativo","Richiamo della natura"]
-	test_assert(card_pool().size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%card_pool().size())
+	test_assert(card_pool().size()==255,"pool 255 carte (240+15 set Leonardo), ottenuto %d"%card_pool().size())
 	for n in names:
 		var c=find_card(n)
 		test_assert(c!=null,"carta in pool: "+n)
@@ -15434,7 +16194,7 @@ func run_carte1511_test():
 	test_assert(identity(find_card("Porta sul futuro"))==["Mente"],"Porta identita Mente fascia blu")
 	test_assert(identity(find_card("Becchino Benson"))==["Sangue"],"Becchino identita Sangue fascia rossa")
 	test_assert(identity(find_card("Gigante severo"))==["Generico"] and identity(find_card("Lande di cemento"))==["Generico"],"generiche fascia grigia")
-	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali 30 pool 240: %s %s"%[str(validate_deck(DECK_LIST)),str(validate_deck(DECK_LIST_MENTE))])
+	test_assert(validate_deck(DECK_LIST).is_empty() and validate_deck(DECK_LIST_MENTE).is_empty(),"mazzi predefiniti legali 30 pool 255: %s %s"%[str(validate_deck(DECK_LIST)),str(validate_deck(DECK_LIST_MENTE))])
 	players[0].life=22; players[1].life=22; phase_idx=5; turn_owner=0
 	place_terrain(0,0,find_card("Lande di cemento"),true)
 	place_terrain(0,1,find_card("Cittadella d'argento"),true)
@@ -15635,7 +16395,7 @@ func apply_mp_snapshot(snap):
 			var sl=sp2.lanes[li]
 			if sl==null: continue
 			var st=place_terrain(local,li,find_card(sl.card),true)
-			st.age=int(sl.age); st.sangue=int(sl.get("sangue",0)); st.protected_turn=int(sl.get("protected_turn",-1))
+			st.age=int(sl.age); st.sangue=int(sl.get("sangue",0)); st.protected_turn=int(sl.get("protected_turn",-1)); st.fede_stage=sl.get("fede_stage",""); st.fede_turns=int(sl.get("fede_turns",0)); st.fede_last_destruction=int(sl.get("fede_last_destruction",-99)); st.mine_counters=int(sl.get("mine_counters",0))
 			if sl.trap!="":
 				st.trap=find_card(sl.trap) if sl.trap!="__coperta__" else find_card("Semitrappola")
 				var tn=build_magic_node(st.trap); tn.position=lane_pos(local,li)+Vector3(4.15,0.15,2.7 if local==0 else -2.7); add_child(tn)
@@ -15657,14 +16417,14 @@ func apply_mp_snapshot(snap):
 					cr.indestructible=sc.get("indestructible",false); cr.suspended=int(sc.get("suspended",0)); cr.duplicazione=sc.get("duplicazione",false); cr.akranos_turns=int(sc.get("akranos_turns",0)); cr.indestructible_until=int(sc.get("indestructible_until",-1))
 					cr.plasmic=sc.get("plasmic",false); cr.plasmic_used_global=int(sc.get("plasmic_used_global",-1)); cr.clone_of=sc.get("clone_of",""); cr.salute=sc.get("salute",false)
 					cr.miracolo_until=int(sc.get("miracolo_until",-1)); cr.miracolo_card=find_card_or_token(sc.get("miracolo_card_name","")) if sc.get("miracolo_card_name","")!="" else null
-					cr.temp_atk=int(sc.get("temp_atk",0)); cr.temp_hp=int(sc.get("temp_hp",0)); cr.buff_atk=int(sc.get("buff_atk",0)); cr.buff_hp=int(sc.get("buff_hp",0)); cr.buff_until=int(sc.get("buff_until",-1)); cr.form=sc.get("form",sc.name)
+					cr.temp_atk=int(sc.get("temp_atk",0)); cr.temp_hp=int(sc.get("temp_hp",0)); cr.buff_atk=int(sc.get("buff_atk",0)); cr.buff_hp=int(sc.get("buff_hp",0)); cr.buff_until=int(sc.get("buff_until",-1)); cr.form=sc.get("form",sc.name); cr.uid=int(sc.get("uid",cr.get("uid",-1))); cr.perm_atk=int(sc.get("perm_atk",0)); cr.perm_hp=int(sc.get("perm_hp",0)); cr.wb_double=sc.get("wb_double",false); cr.double_strike=sc.get("double_strike",false); cr.kryo_marked_by=int(sc.get("kryo_marked_by",-1)); cr.kryo_control_used=sc.get("kryo_control_used",false); cr.control_until=int(sc.get("control_until",-1)); cr.control_return_side=int(sc.get("control_return_side",-1)); cr.control_return_lane=int(sc.get("control_return_lane",-1)); cr.prion=int(sc.get("prion",0)); cr.ossessione=sc.get("ossessione",false); update_stat(cr)
 			for si in sl.structures.size():
 				if si>=st.structures.size(): break
 				for ci in sl.structures[si].covered_idx:
 					if ci>=0 and ci<st.creatures.size():
 						st.creatures[ci].covered_by=st.structures[si]
 						st.structures[si].covered.append(st.creatures[ci])
-	update_protection_indicators()
+	update_protection_indicators(); update_lane_state_labels()
 	log_queue=snap.log.duplicate()
 	if log_text:
 		log_text.clear()
@@ -15784,7 +16544,7 @@ func run_carte16_screenshot():
 func run_carte16_test():
 	# pool, definizioni, facce, illustrazioni, modelli, deckbuilder, keyword
 	var pool=card_pool()
-	test_assert(pool.size()==240,"pool 240 carte (236+4 Plasmic/Duplodiota/Cervo/Giocattolo), ottenuto %d"%pool.size())
+	test_assert(pool.size()==255,"pool 255 carte (240+15 set Leonardo), ottenuto %d"%pool.size())
 	var names16=["Severance","Amuleto spinato","Statua di sangue","Villa Morte","Castello soffrire","Prigioni di Saegan","Fumatore incallito","Necropoli","Rubino dell'immortalità","Paladino di Combrance","Urlatore onesto","Cataclisma divino","Tempesta mentale","Terremoto meccanico","Valanga di sangue","Ritorno all'humus"]
 	var expect_id={"Severance":"Generico","Amuleto spinato":"Sangue","Statua di sangue":"Sangue","Villa Morte":"Sangue","Castello soffrire":"Sangue","Prigioni di Saegan":"Sangue","Fumatore incallito":"Sangue","Necropoli":"Sangue","Rubino dell'immortalità":"Generico","Paladino di Combrance":"Luce","Urlatore onesto":"Luce","Cataclisma divino":"Luce","Tempesta mentale":"Mente","Terremoto meccanico":"Meccanico","Valanga di sangue":"Sangue","Ritorno all'humus":"Botanico","Bolla di sangue":"Sangue"}
 	for n in names16+["Bolla di sangue"]:
@@ -15995,7 +16755,7 @@ func run_omini_test():
 	players[0].mana={"Generico":9,"Sangue":9,"Botanico":9,"Mente":9,"Luce":9,"Meccanico":9}
 	turn_owner=0; phase_idx=5; turn_num=3; game_over=false
 	# dati/pool/deckbuilder/box
-	test_assert(card_pool().size()==240 and db_pool_total()==226,"pool 240 (%d), deckbuilder 226 (%d) giocabili"%[card_pool().size(),db_pool_total()])
+	test_assert(card_pool().size()==255 and db_pool_total()==241,"pool 255 (%d), deckbuilder 241 (%d) giocabili"%[card_pool().size(),db_pool_total()])
 	var cava=find_card("Cava di cristalli")
 	test_assert(cava.kind=="Terreno" and cava.cost.is_empty() and cava.prod.is_empty() and cava.slots==2 and identity(cava)==["Generico"],"Cava di cristalli: Terreno identità Generico, costo {}, prod {} (niente mana), 2 slot")
 	test_assert(cava.subtype=="Leggendaria" and db_rarity(cava)=="Leggendaria" and card_keywords(cava).has("Leggendaria"),"Cava Terreno leggendario: subtype/rarita deckbuilder/box Leggendaria")
@@ -16291,8 +17051,8 @@ func run_omini_screenshot():
 func run_carte4_test():
 	test_failures=[]
 	await get_tree().process_frame; await get_tree().process_frame
-	test_assert(card_pool().size()==240,"carte4: pool 240 (236+4), ottenuto %d"%card_pool().size())
-	test_assert(db_pool_total()==226,"carte4: deckbuilder 226 giocabili, ottenuto %d"%db_pool_total())
+	test_assert(card_pool().size()==255,"carte4: pool 255 (240+15), ottenuto %d"%card_pool().size())
+	test_assert(db_pool_total()==241,"carte4: deckbuilder 241 giocabili, ottenuto %d"%db_pool_total())
 	var plasmic_c=find_card("Plasmic"); var duplo_c=find_card("Duplodiota")
 	var cervo_c=find_card("Cervo felice"); var gioc_c=find_card("Giocattolo eterno")
 	test_assert(plasmic_c.kind=="Creatura" and plasmic_c.subtype=="Mutaforme" and plasmic_c.cost=={"Generico":1} and plasmic_c.atk==0 and plasmic_c.hp==1,"carte4: Plasmic Creatura Mutaforme 1 Generico 0/1")
@@ -16454,4 +17214,218 @@ func run_carte4_test():
 	test_assert(is_lane_protected(1,1),"carte4 MP: client vede lane protetta")
 	if test_failures.is_empty(): print("TEST_CARTE4 ALL PASS")
 	else: print("TEST_CARTE4 FAILURES: ",test_failures)
+	get_tree().quit(0 if test_failures.is_empty() else 1)
+
+# --- Set Leonardo 15 carte: test mirato + screenshot ---
+func carte15_seed_for(want):
+	# trova un seed il cui primo (o primi due) d6 soddisfa want: even|odd_even|odd_odd
+	for sd in range(1,20000):
+		var r=RandomNumberGenerator.new(); r.seed=sd
+		var a=r.randi_range(1,6); var b=r.randi_range(1,6)
+		if want=="even" and a%2==0: return sd
+		if want=="odd_even" and a%2==1 and b%2==0: return sd
+		if want=="odd_odd" and a%2==1 and b%2==1: return sd
+	return 1
+func run_carte15_screenshot():
+	new_game()
+	place_terrain(0,0,find_card("Stazione ferroviaria adiacente"),true)
+	place_terrain(0,1,find_card("Monastero di W.B."),true)
+	place_terrain(0,2,find_card("Sito Test Mine Radnite"),true)
+	place_terrain(1,0,find_card("Luria (Citta)"),true)
+	place_terrain(1,1,find_card("Monastero di W.B."),true)
+	place_terrain(1,2,find_card("Stazione ferroviaria adiacente"),true)
+	var wb=spawn_creature(0,1,find_card("W.B. Monaco d'alluminio"),true)
+	spawn_creature(0,0,find_card("Serie R.Z. Modello d'assalto base"),true)
+	spawn_creature(0,0,find_card("Prototipo Biolib Mk Ultra: Insuccesso"),true)
+	var pred=spawn_creature(1,0,find_card("Predicatore"),true,1)
+	spawn_creature(1,0,find_card("Fante luriano"),true)
+	spawn_creature(1,1,find_card("Cavaliere di Kryo"),true)
+	spawn_creature(1,2,find_card("Axis 001, Macchina di Carne"),true)
+	spawn_creature(1,2,find_card("Cavaliere di Dyo"),true)
+	kit_resolve(0,find_card("Kit di disassemblaggio"),0)
+	await get_tree().create_timer(0.3).timeout
+	test_press_choice("1 colpo a")
+	players[0].hand=[find_card("Mina a elettroni Zap"),find_card("Serie S.Z. Modello di supporto tecnico"),find_card("Volontario Esperimento BioLib")]
+	players[0].mana={"Meccanico":3,"Luce":3,"Generico":2}
+	players[0].ingranaggi=10
+	if log_panel: log_panel.visible=false
+	hint_closed=true; hint_panel.visible=false; hint_close_btn.visible=false; hint_open_btn.visible=false
+	show_card(find_card("Predicatore"),pred)
+	refresh_ui()
+	await save_shot(ProjectSettings.globalize_path("res://screenshot-carte15.png"))
+	hide_card()
+	refresh_ui()
+	await save_shot(ProjectSettings.globalize_path("res://screenshot-carte15-campo.png"))
+	print("SCREENSHOT_CARTE15_SAVED wb_double=",wb.get("wb_double",false))
+	get_tree().quit()
+func run_carte15_test():
+	test_failures=[]
+	var names15=["Serie R.Z. Modello d'assalto base","Volontario Esperimento BioLib","Kit di disassemblaggio","Mina a elettroni Zap","Serie S.Z. Modello di supporto tecnico","Prototipo Biolib Mk Ultra: Insuccesso","Stazione ferroviaria adiacente","Monastero di W.B.","W.B. Monaco d'alluminio","Sito Test Mine Radnite","Axis 001, Macchina di Carne","Fante luriano","Cavaliere di Dyo","Cavaliere di Kryo","Predicatore"]
+	test_assert(card_pool().size()==255,"carte15: pool 255 (259 totali con 4 token fuori pool), ottenuto %d"%card_pool().size())
+	test_assert(db_pool_total()==241,"carte15: deckbuilder 241, ottenuto %d"%db_pool_total())
+	for n in names15:
+		var c=find_card(n)
+		test_assert(c!=null,"carte15: presente "+n)
+		var node=null
+		if c.kind=="Terreno": node=Node3D.new(); add_child(node); decorate_terrain(node,c)
+		elif c.kind=="Creatura": node=build_creature_node(c); add_child(node)
+		else: node=build_magic_node(c); add_child(node)
+		test_assert(count_meshes(node)>=8,"carte15: modellino smooth unico %s (%d parti)"%[n,count_meshes(node)])
+		node.queue_free()
+	var rz=find_card(names15[0]); var sz=find_card(names15[4]); var axis_c=find_card(names15[10])
+	test_assert(rz.atk==2 and rz.hp==1 and rz.cost=={"Meccanico":1,"Generico":1},"carte15: R.Z. 2/1 1Mecc1Gen")
+	test_assert(sz.subtype=="Robot Ingegnere" and not card_keywords(sz).has("Upgrade"),"carte15: S.Z. Robot Ingegnere, box keyword senza Upgrade")
+	test_assert(axis_c.atk==11 and axis_c.hp==11 and axis_c.subtype.contains("Leggendaria"),"carte15: Axis 11/11 leggendaria")
+	test_assert(find_card("Monastero di W.B.").prod=={"Meccanico":1,"Luce":2} and find_card("Monastero di W.B.").slots==1,"carte15: Monastero prod 1Mecc2Luce 1 slot")
+	test_assert(find_card("Sito Test Mine Radnite").prod=={"Meccanico":1,"Sangue":1} and find_card("Sito Test Mine Radnite").slots==0,"carte15: Sito prod 1Mecc1Sangue 0 slot")
+	for starter in ["Meccanico","Luce"]:
+		var counts={}
+		for n in starter_deck_names(starter): counts[n]=counts.get(n,0)+1
+		test_assert(starter_deck_names(starter).size()==30 and validate_deck(counts).is_empty(),"carte15: starter %s legale 30 carte %s"%[starter,str(validate_deck(counts))])
+	# campo
+	new_game()
+	place_terrain(0,0,find_card("Stazione ferroviaria adiacente"),true)
+	place_terrain(0,1,find_card("Monastero di W.B."),true)
+	place_terrain(0,2,find_card("Sito Test Mine Radnite"),true)
+	place_terrain(1,0,find_card("Yorkweather City"),true)
+	place_terrain(1,1,find_card("Luria (Citta)"),true)
+	place_terrain(1,2,find_card("Yorkweather City"),true)
+	players[0].life=22; players[1].life=22; game_over=false
+	test_assert(players[0].lanes[2].mine_counters==6,"carte15: Sito entra con 6 counter Mina")
+	# Monastero: una scoperta, Trascendenza senza coperte, W.B. Doppio colpo + ETB
+	var robot_ally=spawn_creature(0,0,find_card("Serie R.Z. Modello d'assalto base"),true)
+	robot_ally.hp=1
+	var spirit_enemy=spawn_creature(1,1,find_card("Cavaliere di Kryo"),true)
+	var wb=spawn_creature(0,1,find_card("W.B. Monaco d'alluminio"),true,1)
+	test_assert(wb!=null and wb.get("wb_double",false) and is_double_strike(wb) and has_first_strike(wb),"carte15: W.B. in Monastero Primo+Doppio colpo permanente")
+	test_assert(robot_ally.hp==eff_max_hp(robot_ally) and robot_ally.counters==1,"carte15: W.B. ETB Robot alleato curato + counter")
+	test_assert(int(spirit_enemy.get("perm_atk",0))==1 and eff_atk(spirit_enemy)==4,"carte15: W.B. ETB Spirito avversario +1/+1 permanente")
+	test_assert(has_transcendence(wb,1),"carte15: Monastero senza coperte: scoperta Trascendenza")
+	var illegal=spawn_creature(0,1,find_card("Fante luriano"),true)
+	test_assert(illegal==null and not lane_legality(find_card("Fante luriano"),1,0)[0],"carte15: Monastero seconda scoperta illegale con motivo UI")
+	test_assert(lane_legality(find_card("Fante luriano"),1,0)[1].contains("Monastero"),"carte15: motivo illegale Monastero esplicito")
+	# Stazione laterale / distanza 2
+	test_assert(arciere_can_attack(robot_ally,1) and not arciere_can_attack(robot_ally,2),"carte15: Stazione attacca laterale adiacente, non lane a distanza 2")
+	# Sito Prione evocata + mine
+	var pred=spawn_creature(1,1,find_card("Predicatore"),true,1)
+	var sito_spawn=spawn_creature(0,2,find_card("Volontario Esperimento BioLib"),true)
+	test_assert(pred.get("pacified",false),"carte15: Predicatore entra Pacifizzata")
+	test_assert(sito_spawn.get("prion",0)==1,"carte15: evocata su Sito contrae Prione")
+	test_assert(players[1].lanes[1].fede_stage=="Agnostico","carte15: Predicatore ETB Fede Agnostico")
+	test_assert(card_keywords(find_card("Predicatore"),pred).has("Fede") and card_keywords(players[1].lanes[1].card,players[1].lanes[1]).has("Fede"),"carte15: box keyword Fede su Predicatore e Terreno con Fede")
+	fede_finale(1); fede_finale(1)
+	test_assert(players[1].lanes[1].fede_stage=="Credente","carte15: Fede Credente dopo 2 turni puliti")
+	fede_finale(1); fede_finale(1); fede_finale(1)
+	test_assert(players[1].lanes[1].fede_stage=="Devoto","carte15: Fede Devoto dopo altri 3 turni puliti")
+	fede_destruction(1,1,"test")
+	test_assert(players[1].lanes[1].fede_stage=="Agnostico" and players[1].lanes[1].fede_turns==0,"carte15: distruzione resetta Fede Agnostico")
+	var attacker=spawn_creature(1,2,find_card("Volontario Esperimento BioLib"),true)
+	attacker.hp=10; attacker.max_hp=10
+	rng.seed=carte15_seed_for("even")
+	var before_mines=players[0].lanes[2].mine_counters
+	var ok_mine=mine_check(attacker,0,2)
+	test_assert(ok_mine and players[0].lanes[2].mine_counters<before_mines and attacker.hp<10,"carte15: mine verso Sito rimuovono counter e danneggiano attaccante")
+	finish_combat_flags(attacker)
+	test_assert(attacker.get("prion",0)==1,"carte15: Prione a fine combattimento da mine")
+	# Mina Zap trappola
+	players[1].lanes[0].trap=find_card("Mina a elettroni Zap")
+	var zap_target=spawn_creature(0,0,find_card("Volontario Esperimento BioLib"),true)
+	var interrupted=attack_trap_interrupt(zap_target,1,0)
+	test_assert(interrupted and zap_target.hp==1 and zap_target.suspended==2,"carte15: Mina Zap 1 danno + Sospendi 2, attacco interrotto")
+	# Kit distrugge Robot a 1 vita + Rottami + resta a destra
+	robot_ally.hp=1
+	kit_resolve(0,find_card("Kit di disassemblaggio"),0)
+	await get_tree().create_timer(0.25).timeout
+	test_press_choice("Distruggi Serie R.Z.")
+	await get_tree().create_timer(0.25).timeout
+	test_assert(robot_ally.hp<=0 and players[0].objects.any(func(o): return o.card.name=="Kit di disassemblaggio"),"carte15: Kit distrugge Robot scoperto vita<2 e resta a destra")
+	test_assert(players[0].lanes[0].creatures.any(func(cr): return cr.card.name=="Rottami" and cr.hp>0),"carte15: Kit genera Rottami 0/1 nella lane scelta")
+	# Prototipo dadi
+	var proto=spawn_creature(0,0,find_card("Prototipo Biolib Mk Ultra: Insuccesso"),true)
+	test_assert(has_sorpassare(proto,0) and not has_sorpassare(proto,1),"carte15: Prototipo Sorpassare solo lane frontale")
+	rng.seed=carte15_seed_for("odd_even")
+	test_assert(prototipo_pre_attack(proto,0) and proto.get("proto_drain",false),"carte15: Prototipo dispari/pari Drenaggio combattimento")
+	finish_combat_flags(proto)
+	rng.seed=carte15_seed_for("odd_odd")
+	test_assert(prototipo_pre_attack(proto,0) and proto.get("proto_reflect",false),"carte15: Prototipo dispari/dispari riflette danno giocatore")
+	var life0=players[0].life; var life1=players[1].life
+	direct_damage(proto,1); finish_combat_flags(proto)
+	test_assert(players[1].life==life1-eff_atk(proto) and players[0].life==life0-eff_atk(proto),"carte15: Prototipo subisce danno causato al giocatore")
+	rng.seed=carte15_seed_for("even")
+	var proto_ok=prototipo_pre_attack(proto,0)
+	await get_tree().create_timer(0.25).timeout
+	test_assert(not proto_ok and proto.side==1,"carte15: Prototipo pari controllo permanente avversario, attacco annullato")
+	# Fante su Luria / Dyo
+	var fante=spawn_creature(1,1,find_card("Fante luriano"),true)
+	var dummy=spawn_creature(0,0,find_card("Serie R.Z. Modello d'assalto base"),true)
+	combat_exchange(dummy,fante)
+	test_assert(int(fante.get("perm_atk",0))==1 and eff_atk(fante)==3,"carte15: Fante difende su Luria +1/+1 permanente")
+	var dyo=spawn_creature(1,1,find_card("Cavaliere di Dyo"),true)
+	test_assert(dyo.get("ossessione",false) and not has_sorpassare(dyo,1),"carte15: Dyo Ossessione, niente Sorpassare")
+	dyo.hp=0; check_deaths()
+	test_assert(dyo.hp==1 and eff_atk(dyo)==1,"carte15: Dyo Ossessione torna dimezzato 1/1")
+	# Kryo marcatura/controllo/cap
+	var kryo=spawn_creature(0,0,find_card("Cavaliere di Kryo"),true,-1,true) # test: Terreno Meccanico, identita forzata
+	test_assert(has_transcendence(kryo,0) and not has_transcendence(kryo,1),"carte15: Kryo Trascendenza solo frontale")
+	var victim=spawn_creature(1,0,find_card("Volontario Esperimento BioLib"),true)
+	victim.hp=2
+	combat_exchange(kryo,victim)
+	test_assert(victim.hp==1 and victim.get("pacified",false) and int(victim.get("kryo_marked_by",-1))==int(kryo.uid),"carte15: Kryo pacifica a 1 vita e marca invece di distruggere")
+	combat_exchange(kryo,victim)
+	await get_tree().create_timer(0.25).timeout
+	test_press_choice("Lane 1:")
+	await get_tree().create_timer(0.25).timeout
+	test_assert(victim.side==0 and kryo.get("kryo_control_used",false) and int(victim.get("control_until",-1))>=0,"carte15: Kryo secondo attacco controllo 2 turni una volta sola")
+	players[1].life=2
+	direct_damage(kryo,1)
+	test_assert(players[1].life==1,"carte15: Kryo danno diretto non toglie ultimo punto vita")
+	# Axis costi aggiuntivi giocatore
+	players[0].hand=[find_card("Axis 001, Macchina di Carne")]
+	players[0].mana={"Meccanico":7}; players[0].ingranaggi=9; selected_hand=0; phase_idx=5; turn_owner=0
+	test_assert(playability_reason(axis_c).contains("10 ingranaggi"),"carte15: Axis non giocabile senza 10 ingranaggi")
+	players[0].ingranaggi=10
+	var sac=spawn_creature(0,0,find_card("Serie S.Z. Modello di supporto tecnico"),true)
+	upgrade_creature(sac)
+	test_assert(sac.card.name=="Serie S.Z. Modello di supporto tecnico","carte15: S.Z. non effettua Upgrade")
+	play_selected_on_lane(0,0)
+	await get_tree().create_timer(0.25).timeout
+	test_press_choice("Sacrifica Serie S.Z.")
+	await get_tree().create_timer(0.25).timeout
+	var axis_in=all_creatures(0).filter(func(cr): return cr.card.name=="Axis 001, Macchina di Carne")
+	test_assert(axis_in.size()==1 and players[0].ingranaggi==0 and sac.hp<=0,"carte15: Axis entra pagando 7Mecc+10 ingranaggi+sacrificio Robot")
+	if axis_in.size()==1:
+		test_assert(axis_in[0].get("drenaggio",false) and has_transcendence(axis_in[0],0),"carte15: Axis Trascendenza Drenaggio")
+	# AI: Kit/Axis score
+	players[1].ingranaggi=0
+	test_assert(ai_play_score(axis_c,2)<-100,"carte15: AI non gioca Axis senza ingranaggi/sacrificio")
+	test_assert(ai_magic_plan(find_card("Kit di disassemblaggio")).score>-100 or kit_targets(1).is_empty(),"carte15: AI Kit solo con bersaglio sensato")
+	# Fede cade senza creature
+	players[0].lanes[2].creatures.clear()
+	refresh_ui()
+	test_assert(players[0].lanes[2].fede_stage=="","carte15: Fede cade con zero creature")
+	# MP snapshot/apply nuovi stati
+	players[0].lanes[1].fede_stage="Credente"; players[0].lanes[1].fede_turns=1; players[0].lanes[2].mine_counters=3
+	mp_mode=true; mp_is_host=true
+	var snap=mp.snapshot_for_client()
+	test_assert(snap.players[1].lanes[1].fede_stage=="Credente" and int(snap.players[1].lanes[2].mine_counters)==3,"carte15 MP: snapshot Fede+mine")
+	var snap_wb=null; var snap_victim=null
+	for local in 2:
+		for li in 3:
+			for sc in snap.players[local].lanes[li].creatures:
+				if sc.name=="W.B. Monaco d'alluminio": snap_wb=sc
+				if int(sc.get("control_until",-1))>=0: snap_victim=sc
+	test_assert(snap_wb!=null and snap_wb.get("wb_double",false),"carte15 MP: snapshot Doppio colpo W.B.")
+	test_assert(snap_victim!=null,"carte15 MP: snapshot controllo temporaneo")
+	mp_is_host=false
+	apply_mp_snapshot(snap)
+	test_assert(players[1].lanes[1].fede_stage=="Credente" and players[1].lanes[2].mine_counters==3,"carte15 MP: client ricostruisce Fede+mine")
+	var rebuilt_wb=null
+	for local in 2:
+		for li in 3:
+			if players[local].lanes[li]:
+				for cr in players[local].lanes[li].creatures:
+					if cr.card.name=="W.B. Monaco d'alluminio": rebuilt_wb=cr
+	test_assert(rebuilt_wb!=null and rebuilt_wb.get("wb_double",false) and is_double_strike(rebuilt_wb),"carte15 MP: client ricostruisce Doppio colpo W.B.")
+	if test_failures.is_empty(): print("TEST_CARTE15 ALL PASS")
+	else: print("TEST_CARTE15 FAILURES: ",test_failures)
 	get_tree().quit(0 if test_failures.is_empty() else 1)

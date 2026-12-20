@@ -342,3 +342,32 @@ Regolatore MKULTRA mai giocato dall'IA (3 Meccanico con un solo Terreno
 Meccanico + cristalli: soglia IA o costo da rivedere con Leonardo, costi
 non cambiati). Casa di cura 42 e Bordello immane 47 quando giocati:
 strutture lente, non rotte.
+
+## Aggiornamento 2026-12-21 — set 15 carte R.Z./Luce, differenze Godot/simulatore
+
+`starter-deck-liste.txt` rigenerato dagli starter consegnati Godot
+(`STARTER_DECKS` in `godot-v2/scripts/main.gd`, 5 liste da 30 + Omini in
+nota, nomi simulatore; test `test_starter_legali` verde su queste liste).
+I `DECKS` tarati del simulatore **non coincidono** con gli starter Godot,
+tranne Omini (identico) e i terreni iniziali (stessi ovunque). Differenze principali, carta per carta in fondo
+a `starter-deck-liste.txt`:
+
+- **Luce simulatore** (con Cervo felice x2, Predicatore x2, W.B. Monaco
+  d'alluminio, Giocattolo eterno, Cataclisma divino, Rubino
+  dell'immortalità, Cittadella d'argento, Stazione ferroviaria adiacente
+  come splash Meccanico dichiarato per W.B.) è **forte, swing circa +20**
+  rispetto agli altri starter: segnalato, **non ribilanciato** in questa
+  integrazione. Lo starter Luce Godot è quello pre-set15 con solo
+  Fante luriano x2, Cavaliere di Dyo, Cavaliere di Kryo, Predicatore e
+  Monastero di W.B. aggiunti.
+- **Meccanico simulatore** (Axis 001, Prototipo Biolib, W.B., Sito Test
+  Mine Radnite, Monastero, Serie R.Z. x3, Volontario x2, Serie S.Z. x2,
+  Terremoto meccanico, Lande di cemento, Caverna) è anch'esso **forte,
+  swing circa +20**: segnalato, non ribilanciato. Lo starter Meccanico
+  Godot non ha Axis/Prototipo/W.B./Sito/Monastero (R.Z. x2, Volontario,
+  S.Z., Kit di disassemblaggio, Mina a elettroni Zap).
+- Botanico/Mente/Sangue simulatore sono le versioni tarate (Rubino/
+  Severance inclusi); gli starter Godot restano le liste precedenti.
+  Allineare Godot al simulatore o viceversa è una decisione di Leonardo:
+  qui è solo dichiarata la divergenza, nessuna lista è stata cambiata
+  in silenzio.
