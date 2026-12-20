@@ -101,7 +101,9 @@ var relic_layer: Control
 var shown_ref = null
 var shown_card = null
 var card_close_btn: Button
-var stat_badge: Label
+var preview_atk_label: Label
+var preview_hp_label: Label
+var modifier_hint: Label
 var life_label: Label
 var log_label: Label
 
@@ -1150,7 +1152,7 @@ func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot") or OS.get_cmdline_user_args().has("--screenshot-grafica")
 	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove") or OS.get_cmdline_user_args().has("--test-sangue") or OS.get_cmdline_user_args().has("--test-carte-1511") or OS.get_cmdline_user_args().has("--test-carte-16") or OS.get_cmdline_user_args().has("--test-audit") or OS.get_cmdline_user_args().has("--test-omini")
-	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-omini") or OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi") or OS.get_cmdline_user_args().has("--screenshot-ui") or OS.get_cmdline_user_args().has("--screenshot-sangue") or OS.get_cmdline_user_args().has("--screenshot-carte-1511") or OS.get_cmdline_user_args().has("--screenshot-carte-16") or OS.get_cmdline_user_args().has("--screenshot-keyword")
+	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-omini") or OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi") or OS.get_cmdline_user_args().has("--screenshot-ui") or OS.get_cmdline_user_args().has("--screenshot-sangue") or OS.get_cmdline_user_args().has("--screenshot-carte-1511") or OS.get_cmdline_user_args().has("--screenshot-carte-16") or OS.get_cmdline_user_args().has("--screenshot-keyword") or OS.get_cmdline_user_args().has("--screenshot-stats")
 	if test_mode: rng.seed=20261220
 	load_saved_deck()
 	mp=preload("res://scripts/multiplayer.gd").new(); add_child(mp); mp.setup(self)
@@ -1220,6 +1222,8 @@ func _ready():
 		await run_sangue_screenshot(); return
 	if OS.get_cmdline_user_args().has("--screenshot-incantesimi"):
 		await run_incantesimi_screenshot(); return
+	if OS.get_cmdline_user_args().has("--screenshot-stats"):
+		await run_stats_screenshot(); return
 	if OS.get_cmdline_user_args().has("--screenshot-ui"):
 		await run_ui_screenshot(); return
 	if mente_screenshot:
@@ -4862,6 +4866,11 @@ func keyword_defs_text(card,ref=null,bbcode=true):
 func refresh_keyword_box(card,ref=null):
 	if not keyword_panel: return
 	var txt=keyword_defs_text(card,ref,true) if card else ""
+	var sources=modifier_sources(ref) if ref else []
+	if not sources.is_empty():
+		var mod_txt="[b][color=#7a1f1f]Modificatori[/color][/b]"
+		for source in sources: mod_txt+="\n• "+source
+		txt=mod_txt if txt=="" else txt+"\n\n"+mod_txt
 	if txt=="":
 		keyword_panel.visible=false
 		if card_wrap: card_wrap.position=Vector2(18,188)
@@ -5459,7 +5468,7 @@ func build_ui():
 		if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_RIGHT and ev.pressed: hide_card())
 	card_wrap.add_child(card_view)
 	card_close_btn=Button.new(); card_close_btn.name="card_close_btn"; card_close_btn.text="✕"
-	card_close_btn.position=Vector2(306,-58); card_close_btn.size=Vector2(46,46)
+	card_close_btn.position=Vector2(294,8); card_close_btn.size=Vector2(46,46)
 	card_close_btn.tooltip_text="Chiudi anteprima (tasto destro sulla carta o ESC)"
 	card_close_btn.add_theme_font_size_override("font_size",26)
 	card_close_btn.add_theme_color_override("font_color",Color(1,0.95,0.88))
@@ -5472,13 +5481,39 @@ func build_ui():
 	name_banner.add_theme_font_size_override("font_size",34); name_banner.add_theme_color_override("font_color",Color(1,0.95,0.8))
 	name_banner.add_theme_color_override("font_shadow_color",Color(0,0,0,0.95)); name_banner.add_theme_constant_override("shadow_offset_x",3); name_banner.add_theme_constant_override("shadow_offset_y",3)
 	name_banner.mouse_filter=Control.MOUSE_FILTER_IGNORE; card_wrap.add_child(name_banner)
-	var badge_panel=Panel.new(); badge_panel.name="stat_badge_panel"; badge_panel.position=Vector2(24,496); badge_panel.size=Vector2(300,46)
-	badge_panel.add_theme_stylebox_override("panel",hud_style(Color(0.1,0.08,0.06,0.94)))
-	badge_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE; badge_panel.visible=false; card_wrap.add_child(badge_panel)
-	stat_badge=Label.new(); stat_badge.set_anchors_preset(Control.PRESET_FULL_RECT)
-	stat_badge.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; stat_badge.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	stat_badge.add_theme_font_size_override("font_size",25); stat_badge.add_theme_color_override("font_color",Color(1,0.95,0.78))
-	stat_badge.mouse_filter=Control.MOUSE_FILTER_IGNORE; badge_panel.add_child(stat_badge)
+	# Niente box attacco/vita: se un valore cambia, il numero modificato
+	# copre direttamente quello stampato nelle pillole della carta.
+	preview_atk_label=Label.new(); preview_atk_label.name="preview_atk_label"
+	preview_atk_label.position=Vector2(55,266); preview_atk_label.size=Vector2(58,38)
+	preview_atk_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	preview_atk_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	preview_atk_label.add_theme_font_size_override("font_size",30)
+	preview_atk_label.add_theme_color_override("font_shadow_color",Color(0,0,0,1))
+	preview_atk_label.add_theme_constant_override("shadow_offset_x",2)
+	preview_atk_label.add_theme_constant_override("shadow_offset_y",2)
+	preview_atk_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	preview_atk_label.visible=false; card_wrap.add_child(preview_atk_label)
+	preview_hp_label=Label.new(); preview_hp_label.name="preview_hp_label"
+	preview_hp_label.position=Vector2(200,266); preview_hp_label.size=Vector2(58,38)
+	preview_hp_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	preview_hp_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	preview_hp_label.add_theme_font_size_override("font_size",30)
+	preview_hp_label.add_theme_color_override("font_shadow_color",Color(0,0,0,1))
+	preview_hp_label.add_theme_constant_override("shadow_offset_x",2)
+	preview_hp_label.add_theme_constant_override("shadow_offset_y",2)
+	preview_hp_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	preview_hp_label.visible=false; card_wrap.add_child(preview_hp_label)
+	modifier_hint=Label.new(); modifier_hint.name="modifier_hint"
+	modifier_hint.position=Vector2(88,492); modifier_hint.size=Vector2(260,30)
+	modifier_hint.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	modifier_hint.text="ⓘ tasto destro: fonti modificatori"
+	modifier_hint.add_theme_font_size_override("font_size",17)
+	modifier_hint.add_theme_color_override("font_color",Color(1,0.9,0.62))
+	modifier_hint.add_theme_color_override("font_shadow_color",Color(0,0,0,0.95))
+	modifier_hint.add_theme_constant_override("shadow_offset_x",2)
+	modifier_hint.add_theme_constant_override("shadow_offset_y",2)
+	modifier_hint.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	modifier_hint.visible=false; card_wrap.add_child(modifier_hint)
 	
 	# Barra azioni: cosa puoi fare ORA, sempre visibile in partita
 	hint_panel=PanelContainer.new(); hint_panel.position=Vector2(460,158); hint_panel.size=Vector2(1000,86)
@@ -5562,15 +5597,113 @@ func cost_pips(card):
 		for i in card.cost[k]: out+="●" if k!="Generico" else "○"
 	return out if out!="" else "-"
 
+func signed_stat(n):
+	return ("+%d"%n) if n>0 else str(n)
+
+func modifier_sources(cr):
+	# Fonti leggibili degli stessi termini sommati da eff_atk/eff_max_hp.
+	if not cr or not (cr is Dictionary) or not cr.has("hp") or cr.card.kind!="Creatura": return []
+	var out=[]
+	if cr.card.name=="Florastasia Papvonka":
+		out.append("Vegetali posseduti: attacco/vita base %d"%players[cr.side].vegetali)
+	else:
+		if cr.atk!=cr.card.atk: out.append("Attacco base modificato: %s"%signed_stat(cr.atk-cr.card.atk))
+		if cr.max_hp!=cr.card.hp: out.append("Vita massima base modificata: %s"%signed_stat(cr.max_hp-cr.card.hp))
+	if cr.counters!=0: out.append("Counter +1/+1: %s attacco, %s vita massima"%[signed_stat(cr.counters),signed_stat(cr.counters)])
+	if cr.temp_atk!=0 or cr.temp_hp!=0:
+		out.append("Effetto temporaneo: %s attacco, %s vita massima"%[signed_stat(cr.temp_atk),signed_stat(cr.temp_hp)])
+	if cr.get("buff_atk",0)!=0 or cr.get("buff_hp",0)!=0:
+		out.append("Bonus fino a fine turno: %s attacco, %s vita massima"%[signed_stat(cr.get("buff_atk",0)),signed_stat(cr.get("buff_hp",0))])
+	var l=lane_of(cr)
+	if cr.covered_by:
+		if l and l.card.name=="Giardini superiori" and cr.card.subtype.contains("Guerriero"):
+			out.append("Giardini superiori: +3 attacco da coperta")
+	else:
+		for lane in players[cr.side].lanes:
+			if not lane: continue
+			if lane.card.name=="Big EB 7600": out.append("Big EB 7600: +1 attacco, +1 vita massima")
+			if lane.card.name=="Yorkweather City" and lane.card.slots>0 and lane.structures.size()>=lane.card.slots:
+				out.append("Yorkweather City: +1 attacco, +1 vita massima")
+		if l and l.card.name=="Ominopoli" and is_omino(cr): out.append("Ominopoli: +1 attacco")
+		if l and l.card.name=="Praterie" and l.card.slots>0 and l.structures.size()>=l.card.slots:
+			out.append("Praterie: +1 vita massima")
+		if l and l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale") and foresta_chosen(cr):
+			for o in l.creatures:
+				if o.covered_by and o.card.subtype.contains("Spirito"):
+					out.append("Foresta degli spiriti animali: +1 attacco, +1 vita massima")
+		if cr.vc_buff_until>global_turn: out.append("V.C. 34 Il Vagabondo: +2 attacco, +2 vita massima")
+		if l:
+			for e in l.get("enchantments",[]):
+				if e.card.name=="Serenità": out.append("Serenità: +2 vita massima")
+		var mec=mecenate_bonus(cr)
+		if mec>0: out.append("Mecenate erbivoro: %s attacco, %s vita massima"%[signed_stat(mec),signed_stat(mec)])
+		if cr.card.subtype.contains("Umano") and not cr.get("no_effects",false):
+			for o in all_creatures(cr.side):
+				if o.card.name=="Urlatore onesto" and not o.covered_by and o.hp>0 and o.suspended<=0 and not o.get("no_effects",false):
+					out.append("Urlatore onesto: +1 attacco")
+	if cr.get("prion",0)!=0: out.append("Prione: %s attacco, %s vita massima"%[signed_stat(-cr.get("prion",0)),signed_stat(-cr.get("prion",0))])
+	if cr.get("atk_perm",0)!=0: out.append("Perdita permanente: %s attacco"%signed_stat(-cr.get("atk_perm",0)))
+	if cr.hp<eff_max_hp(cr): out.append("Danni subiti: vita attuale %d/%d"%[max(0,cr.hp),eff_max_hp(cr)])
+	return out
+
+func stat_value_color(value,printed,damaged=false):
+	if damaged or value<printed: return Color(1,0.32,0.28)
+	if value>printed: return Color(0.42,1,0.48)
+	return Color(1,0.96,0.86)
+
+func refresh_preview_stats(ref):
+	if not preview_atk_label or not preview_hp_label: return
+	var is_creature=ref!=null and ref is Dictionary and ref.has("hp") and ref.card.kind=="Creatura"
+	preview_atk_label.visible=false; preview_hp_label.visible=false
+	if modifier_hint: modifier_hint.visible=false
+	if not is_creature: return
+	var atk=eff_atk(ref); var hp=max(0,ref.hp); var max_hp=eff_max_hp(ref)
+	if atk!=ref.card.atk:
+		preview_atk_label.text=str(atk)
+		preview_atk_label.add_theme_color_override("font_color",stat_value_color(atk,ref.card.atk))
+		preview_atk_label.visible=true
+	if hp!=ref.card.hp or max_hp!=ref.card.hp:
+		preview_hp_label.text=str(hp)
+		preview_hp_label.add_theme_color_override("font_color",stat_value_color(hp,ref.card.hp,hp<max_hp))
+		preview_hp_label.visible=true
+	if modifier_hint: modifier_hint.visible=not modifier_sources(ref).is_empty()
+
+func ensure_model_stat_labels(cr):
+	if not cr or not is_instance_valid(cr.get("node",null)): return null
+	var root=cr.node.get_node_or_null("stat_numbers")
+	if root: return root
+	root=Node3D.new(); root.name="stat_numbers"; root.position=Vector3(0,0.28,0.92)
+	cr.node.add_child(root)
+	var atk=label3d(root,Vector3(-0.34,0,0),"",72,Color.WHITE,0.62)
+	atk.name="atk_number"; atk.pixel_size=0.0062
+	var slash=label3d(root,Vector3(0,0,0),"/",58,Color(1,0.96,0.86),0.3)
+	slash.name="stat_slash"; slash.pixel_size=0.0062
+	var hp=label3d(root,Vector3(0.34,0,0),"",72,Color.WHITE,0.62)
+	hp.name="hp_number"; hp.pixel_size=0.0062
+	var info=label3d(root,Vector3(0.72,0.03,0),"ⓘ",54,Color(1,0.86,0.42),0.34)
+	info.name="modifier_info"; info.pixel_size=0.0062
+	cr.node.set_meta("stat_label",true)
+	return root
+
+func refresh_model_stats(cr):
+	var root=ensure_model_stat_labels(cr)
+	if not root: return
+	var atk=eff_atk(cr); var hp=max(0,cr.hp); var max_hp=eff_max_hp(cr)
+	var atk_label=root.get_node("atk_number"); var hp_label=root.get_node("hp_number")
+	atk_label.text=str(atk); atk_label.modulate=stat_value_color(atk,cr.card.atk)
+	hp_label.text=str(hp); hp_label.modulate=stat_value_color(hp,cr.card.hp,hp<max_hp)
+	root.get_node("modifier_info").visible=not modifier_sources(cr).is_empty()
+
+func refresh_all_model_stats():
+	if players.size()<2: return
+	for side in 2:
+		for cr in all_creatures(side): refresh_model_stats(cr)
+
 func show_card(card, ref=null):
 	if not card or not card_view: return
 	shown_ref=ref; shown_card=card
 	card_view.texture=card_texture(card); card_wrap.visible=true; card_wrap.modulate.a=1.0
-	var bp=card_wrap.get_node_or_null("stat_badge_panel")
-	if bp:
-		var is_creature = ref != null and ref is Dictionary and ref.has("hp") and ref.card.kind=="Creatura"
-		bp.visible=is_creature
-		if is_creature: stat_badge.text="ATTACCO %d  \u00b7  VITA %d/%d"%[eff_atk(ref),max(0,ref.hp),eff_max_hp(ref)]
+	refresh_preview_stats(ref)
 	var nb=card_wrap.get_node_or_null("card_name_banner")
 	if nb:
 		nb.text=card.name.to_upper()
@@ -5694,6 +5827,8 @@ func refresh_ui():
 	mana_label.text="Vegetali %d/%d \u00b7 Ingranaggi %d/%d\nConoscenza %d \u00b7 Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,capacity(0,"ingranaggi"),players[0].conoscenza,moves_left]
 	refresh_mana_pips()
 	refresh_relics()
+	refresh_all_model_stats()
+	if shown_ref and card_wrap.visible: refresh_preview_stats(shown_ref)
 	update_piles()
 	# mano avversaria coperta in alto al centro
 	for ch in opp_hand_layer.get_children(): ch.queue_free()
@@ -5992,9 +6127,11 @@ func resolve_magic(side,card,lane,target_side=-1):
 	resolve_magic_full(side,card,lane,target_side)
 
 func update_stat(cr):
-	# attacco/difesa non in campo: aggiorna solo il badge della carta cliccata
-	if shown_ref==cr and stat_badge and card_wrap.visible:
-		stat_badge.text="ATTACCO %d  \u00b7  VITA %d/%d"%[eff_atk(cr),max(0,cr.hp),eff_max_hp(cr)]
+	# Numeri correnti colorati sul modello; in preview coprono quelli stampati.
+	refresh_model_stats(cr)
+	if shown_ref==cr and card_wrap.visible:
+		refresh_preview_stats(cr)
+		refresh_keyword_box(cr.card,cr)
 
 func check_deaths():
 	for side in 2:
@@ -11977,6 +12114,21 @@ func spawn_object_free(side,lane,card):
 	players[side].objects.append(obj)
 	refresh_ui()
 	return obj
+func run_stats_screenshot():
+	screenshot_mode=true
+	clear_overlay()
+	place_terrain(0,1,find_card("Ominopoli"),true)
+	var cr=spawn_creature(0,1,find_card("Omino del bene"),true)
+	players[0].hand=[find_card("Omino verde"),find_card("Stampante di omini")]
+	refresh_ui(); show_card(cr.card,cr)
+	await get_tree().create_timer(1.2).timeout
+	clear_overlay()
+	var img=get_viewport().get_texture().get_image()
+	var path=ProjectSettings.globalize_path("res://screenshot-stats-modificatori.png")
+	img.save_png(path)
+	print("SCREENSHOT_STATS_SAVED ",img.get_size()," ",path)
+	get_tree().quit()
+
 func run_ui_screenshot():
 	# Verifica UI Leonardo: ventaglio colori identita', niente nomi in mano/in
 	# campo, niente attacco/difesa in campo (badge su carta cliccata), reliquie
@@ -13978,9 +14130,16 @@ func run_playable_test():
 	refresh_ui(); await get_tree().process_frame
 	assert_true(mana_pips_layer.get_child_count()==6,"mana: 6 pallini elemento (%d)"%mana_pips_layer.get_child_count())
 	assert_true(not mana_label.text.contains("MANA"),"mana non scritto in HUD: "+mana_label.text)
-	assert_true(not cr.node.has_meta("stat_label"),"creatura in campo senza attacco/difesa visibili")
+	cr.temp_atk+=1; update_stat(cr); refresh_ui(); await get_tree().process_frame
+	assert_true(cr.node.has_meta("stat_label"),"creatura in campo con numeri correnti sul modello")
+	assert_true(cr.node.get_node("stat_numbers/atk_number").text==str(eff_atk(cr)),"modello: attacco modificato sul numero")
+	assert_true(cr.node.get_node("stat_numbers/modifier_info").visible,"modello: avviso fonti modificatori visibile")
 	show_card(cr.card,cr); await get_tree().process_frame
-	assert_true(stat_badge.text.contains("ATTACCO"),"preview creatura mostra attacco/vita: "+stat_badge.text)
+	assert_true(card_wrap.get_node_or_null("stat_badge_panel")==null,"preview senza box attacco/vita")
+	assert_true(preview_atk_label.visible and preview_atk_label.text==str(eff_atk(cr)),"preview: numero attacco modificato sulla carta")
+	assert_true(modifier_hint.visible,"preview: avviso tasto destro fonti modificatori")
+	assert_true(keyword_text.text.contains("Effetto temporaneo"),"preview: fonte modificatore dichiarata")
+	cr.temp_atk-=1; update_stat(cr); hide_card()
 	# reliquia diretta a destra: nessun Terreno/lane richiesto
 	players[0].hand=[find_card("Pietra di legno")]; players[0].mana={"Generico":2}; phase_idx=5; turn_owner=0; selected_hand=0
 	assert_true(playability_reason(players[0].hand[0])=="","reliquia giocabile senza scegliere lane")
