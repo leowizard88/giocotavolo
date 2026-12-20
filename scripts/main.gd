@@ -9506,8 +9506,7 @@ func deck_terrain_names():
 	else:
 		for n in DECK_LIST_MENTE.keys():
 			var c=find_card(n)
-			if c and c.kind=="Terreno": names.append(n)
-		names.push_front("Citta del risentimento")
+			if c and c.kind=="Terreno" and not names.has(n): names.append(n)
 	return names
 
 func show_main_menu():
@@ -9562,7 +9561,6 @@ func show_deck_builder():
 		for n in custom_deck_names: counts[n]=counts.get(n,0)+1
 	else:
 		for n in DECK_LIST_MENTE.keys(): counts[n]=DECK_LIST_MENTE[n]
-		counts["Citta del risentimento"]=counts.get("Citta del risentimento",0)+1
 	var vb=make_overlay("CREA MAZZO","30 carte. Terreni e Strutture: 1 copia. Creature e Magie: massimo 4. Il terreno iniziale si sceglie a inizio partita tra i Terreni del mazzo.")
 	var status=Label.new(); status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	status.add_theme_font_size_override("font_size",30); vb.add_child(status)
@@ -9754,20 +9752,37 @@ func save_shot(path):
 	img.save_png(path); print("SHOT ",path," ",img.get_size())
 
 func run_screens_screenshot():
-	show_main_menu(); await save_shot("/tmp/shot-menu.png")
-	show_deck_builder(); await save_shot("/tmp/shot-deckbuilder.png")
+	# screenshot aggiornati con illustrazioni favola piatta su tutte le superfici
+	var root=ProjectSettings.globalize_path("res://")
+	show_main_menu(); await save_shot(root+"screenshot-menu.png")
+	show_terrain_choice(); await save_shot(root+"screenshot-scelta-terreno.png")
+	show_deck_builder(); await save_shot(root+"screenshot-deckbuilder.png")
 	clear_overlay()
+	place_terrain(0,1,find_card("Praterie"),true)
+	place_terrain(0,2,find_card("Fiume di sangue"),true)
+	place_terrain(1,1,find_card("Yorkweather City"),true)
+	place_terrain(1,2,find_card("Luria (Citta)"),true)
 	spawn_structure(0,0,find_card("Sala studi"),true)
 	spawn_creature(0,0,find_card("Studioso generico"),true)
-	spawn_creature(1,0,find_card("Maiale"),true)
-	players[0].mana={"Mente":3}
-	show_card(find_card("Studioso generico")); refresh_ui()
-	await save_shot("/tmp/shot-mano.png")
+	spawn_creature(0,1,find_card("Maiale"),true)
+	spawn_creature(1,0,find_card("Zombo"),true)
+	resolve_magic(0,find_card("Pietra di Howller"),0)
+	resolve_magic(0,find_card("Multa mentale"),0)
+	resolve_magic(1,find_card("Macinatore"),0)
+	players[0].hand=[find_card("Anziano"),find_card("Emorragia"),find_card("Gigante severo"),find_card("Crescita disumana"),find_card("Porta sul futuro")]
+	players[0].mana={"Mente":3,"Sangue":2,"Botanico":2}
+	players[0].vegetali=3
+	if log_panel: log_panel.visible=false
+	hide_card(); refresh_ui()
+	await save_shot(root+"screenshot-mano.png")
+	await save_shot(root+"screenshot-partita.png")
+	show_card(find_card("Gigante severo")); refresh_ui()
+	await save_shot(root+"screenshot-carta-grande.png")
 	phase_idx=6; selected_attacker=players[0].lanes[0].creatures[-1]
 	fx(node_pos_of(selected_attacker)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
-	await save_shot("/tmp/shot-combattimento.png")
+	await save_shot(root+"screenshot-combattimento.png")
 	players[1].life=0; check_game_over()
-	await save_shot("/tmp/shot-vittoria.png")
+	await save_shot(root+"screenshot-vittoria.png")
 	get_tree().quit()
 
 func run_carte1511_screenshot():
