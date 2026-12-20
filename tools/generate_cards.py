@@ -30,7 +30,7 @@ def parse_cards():
     return [dict(name=c["name"],kind=c["kind"],cost=dict(c["cost"]),
                  text=c["testo"],atk=c["atk"],hp=c["hp"],
                  prod=dict(c["produzione"]),slots=c["slot_struttura"],
-                 subtype=c.get("sottotipo","")) for c in data["carte"]]
+                 subtype=c.get("sottotipo",""),stato=c.get("stato","")) for c in data["carte"]]
 
 def identity(c):
     # Identita' come in gioco (main.gd): elementi del costo/produzione, Generico
@@ -1594,102 +1594,21 @@ def wrap(d,text,font,maxw):
     return lines
 
 def make_card(c):
-    ids=identity(c)
-    cols=[EL[k] for k in ids]
-    img=Image.new("RGB",(W,H),cols[0]); d=ImageDraw.Draw(img)
-    # Sfondo/cornice per identita' di mana: tinta unica per un elemento,
-    # gradiente multicolore coerente per le miste, neutro per le generiche.
-    for y in range(H):
-        t=y/(H-1)
-        if len(cols)==1:
-            col=_mix(_mix(cols[0],(255,252,240),0.20),_mix(cols[0],(20,14,8),0.16),t)
-        else:
-            pos=t*(len(cols)-1); i=min(int(pos),len(cols)-2)
-            col=_mix(cols[i],cols[i+1],pos-i)
-            col=_mix(col,(255,252,240),0.10*(1-t))
-        d.line([(0,y),(W,y)],fill=col)
-    # fascia laterale: segmenti dei colori identita'
-    seg=H//len(ids)
-    for i,k in enumerate(ids):
-        y1=(i+1)*seg if i<len(ids)-1 else H
-        d.rectangle([0,i*seg,16,y1],fill=EL[k],outline=(30,24,18),width=2)
-    d.rectangle([16,0,W-1,H-1],outline=(22,20,18),width=7)
-    avg=tuple(sum(col[i] for col in cols)//len(cols) for i in range(3))
-    banner=_mix(avg,(252,246,230),0.80)
-    box=_mix(avg,(252,248,236),0.90)
-    ink=(38,32,26)
-    assert _contrast(ink,banner)>7 and _contrast(ink,box)>7, (c["name"],banner,box)
-    d.rounded_rectangle([52,22,460,84],14,fill=banner,outline=_mix(avg,(30,24,18),0.45),width=3)
-    for x in (52,460):
-        d.ellipse([x-13,40,x+13,66],fill=_mix(avg,(255,255,255),0.35),outline=(60,50,40),width=2)
-    f=fit_font(c["name"],372,34)
-    tw=d.textlength(c["name"],font=f)
-    d.text(((W-tw)/2+8,53),c["name"],font=f,fill=ink,anchor="lm")
-    for i,k in enumerate(ids):
-        d.pieslice([462,18,502,58],-90+i*360/len(ids),-90+(i+1)*360/len(ids),fill=EL[k])
-    d.ellipse([462,18,502,58],outline=(60,50,40),width=3)
-    sf=ImageFont.truetype(SERIF,17)
-    sym_ink=(40,32,20) if ids[0]=="Luce" else (255,255,255)
-    d.text((482,38),SYM[ids[0]][0],font=sf,fill=sym_ink,anchor="mm",
-           stroke_width=2,stroke_fill=(40,32,24))
-    # illustrazione unica (invariata, ritagliata nella sua finestra:
-    # niente sbordature del motivo sulla cornice colorata)
-    illus_path=os.path.join(ROOT,"assets/illustrazioni",slug(c["name"])+".webp")
-    if os.path.exists(illus_path):
-        # illustrazione vera favola piatta (fogli 3x3 ritagliati): cover-crop
-        # nella finestra, soggetto in alto
-        src=Image.open(illus_path).convert("RGB")
-        tw,th=440,310; scale=max(tw/src.width,th/src.height)
-        src=src.resize((round(src.width*scale),round(src.height*scale)))
-        x=(src.width-tw)//2; y=max(0,(src.height-th)//3)
-        img.paste(src.crop((x,y,x+tw,y+th)),(36,120))
-    else:
-        rng=random.Random(c["name"])
-        illus=Image.new("RGB",(W,H),(255,255,255))
-        motif(ImageDraw.Draw(illus),c["name"],rng)
-        img.paste(illus.crop((36,120,476,430)),(36,120))
-    d=ImageDraw.Draw(img)
-    d.rectangle([36,120,476,430],outline=(70,58,44),width=4)
-    tf=ImageFont.truetype(SERIF_R,25)
-    type_ink=(46,34,16) if ids==["Luce"] else (255,252,244)
-    type_line=c["kind"]+((" \u00b7 "+c["subtype"]) if c.get("subtype") else "")+(" \u00b7 %d slot"%c["slots"] if c["kind"]=="Terreno" else "")
-    d.text((44,448),type_line,
-           font=tf,fill=type_ink,stroke_width=0 if ids==["Luce"] else 2,stroke_fill=(30,24,18))
-    x=468
-    pips=[]
-    src=c["prod"] if c["kind"]=="Terreno" else c["cost"]
-    for k,v in src.items(): pips += [k]*v
-    for k in reversed(pips):
-        d.ellipse([x-26,446,x,472],fill=EL[k] if k!="Generico" else (232,230,224),outline=(40,34,28),width=3)
-        x-=32
-    d.rounded_rectangle([40,486,472,676],10,fill=box,outline=(35,32,28),width=5)
-    size=23
-    while size>11:
-        bf=ImageFont.truetype(SERIF_R,size)
-        lines=wrap(d,c["text"],bf,396)
-        if len(lines)*(size+7)<=132: break  # niente overlap coi box atk/vita
-        size-=1
-    bf=ImageFont.truetype(SERIF_R,size)
-    lines=wrap(d,c["text"],bf,396)
-    assert len(lines)*(size+7)<=140, (c["name"],len(lines),size)
-    y=500
-    for ln in lines:
-        tw=d.textlength(ln,font=bf)
-        d.text(((W-tw)/2+8,y),ln,font=bf,fill=(52,46,38))
-        y+=size+7
-    if c["kind"]=="Creatura":
-        vals=["*","*"] if c["name"]=="Coppia di omini" else [c["atk"],c["hp"]]
-        for i,val in enumerate(vals):
-            x0=40+i*54
-            d.rectangle([x0,640,x0+48,688],fill=(22,20,18))
-            d.text((x0+24,664),str(val),font=ImageFont.truetype(SERIF,30),fill=(255,255,255),anchor="mm")
+    # Layout v5 approvato da Leonardo: categorie distinte, illustrazione
+    # dominante centrata senza blur, niente etichette ovvie/cerchi dorati.
+    import sys
+    sys.path.insert(0, os.path.dirname(__file__))
+    from layout_v5 import make_card_v5
+    img, cat, size, nlines = make_card_v5(c, slug)
+    if size <= 18:
+        print("testo lungo, font", size, ":", c["name"], nlines, "righe")
     return img
 
 TOKENS=[]  # token inclusi in carte-testi.json (231 voci)
 
 def main():
     cards=parse_cards()
-    assert len(cards)==231, len(cards)  # 228 pool Godot + 3 token
+    assert len(cards)>=231, len(cards)  # pool in crescita, fonte unica
     out=os.path.join(ROOT,"assets/cards"); os.makedirs(out,exist_ok=True)
     import sys
     only=set(sys.argv[1:])
@@ -1709,21 +1628,21 @@ def main():
     # audit duplicati: nomi, slug, file e illustrazioni tutti unici
     import hashlib
     names=[c["name"] for c in cards]; slugs=[slug(n) for n in names]
-    assert len(set(names))==len(names)==231 and len(set(slugs))==231
+    assert len(set(names))==len(names) and len(set(slugs))==len(names)
     if not only:
         hashes={}; illus={}
         for c in cards+TOKENS:
             path=os.path.join(out,slug(c["name"])+".png")
             hashes[c["name"]]=hashlib.sha256(open(path,"rb").read()).hexdigest()
-            im=Image.open(path).crop((37,121,476,430))
+            im=Image.open(path).crop((60,200,690,640))
             illus[c["name"]]=hashlib.sha256(im.tobytes()).hexdigest()
-        assert len(set(hashes.values()))==231, "facce duplicate (231 voci)"
-        assert len(set(illus.values()))==231, "illustrazioni duplicate (231 voci)"
+        assert len(set(hashes.values()))==len(cards), "facce duplicate"
+        assert len(set(illus.values()))==len(cards), "illustrazioni duplicate"
         extra=sorted(f for f in os.listdir(out) if f.endswith(".png") and f[:-4] not in set(slugs)|{slug(c["name"]) for c in TOKENS})
         assert not extra, ("png extra senza carta",extra)
         from collections import Counter
         print("palette audit:",dict(Counter("+".join(identity(c)) for c in cards)))
-        print("audit duplicati OK: 231 nomi/slug, facce/illustrazioni uniche, nessuna png extra")
+        print("audit duplicati OK:",len(cards),"nomi/slug, facce/illustrazioni uniche, nessuna png extra")
     print("generated",len(seen),"unique faces")
 
 
