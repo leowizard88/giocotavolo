@@ -122,3 +122,74 @@ Grafici: `grafici-combinazioni/08-matchup-carte-nuove-mente.png`,
 - Luce e Meccanico restano proxy dichiarati, non mazzi puri.
 - IA euristica, non gioco ottimale umano: scelte Osserva, Levitazione,
   Cristallo, Multa, Camera, Torre e Agorrare sono euristiche dichiarate.
+
+## Carte nuove 16 di Leonardo 2026-12-20 (pool 135)
+
+Implementate solo nel simulatore (Godot/testi/PDF non toccati, nessun nerf):
+Ripristino creature, Ripristino strutture, Cannibale di pietra, Pioggia,
+Serenità, Naturalizzare, Necrosi (Incantesimi nuovi su Terreno), Igiene
+mentale, Bisturi di mana, Ansiolitico d'emergenza, Elisir abietto,
+Testuggine temporale, Anziano, Architettare, Stregone della solitudine,
+Endocanalizzatore. Mazzi `mente`/`mente-aggro`/`mente-controllo` e
+`luce`/`luce-aggro`/`luce-controllo` (proxy) aggiornati. Test: 93 verdi.
+Matchup principali: 2000 partite ciascuno, posti scambiati, semi
+accoppiati (base 16122020), timeout 0 in tutti. Dati:
+`risultati-carte-nuove16-2000.json`. Numeri interi, vittorie su 100.
+
+| Matchup | Vittorie primo mazzo su 100 | Mediana turni |
+|---|---|---|
+| mente vs botanico | 82 | 16 |
+| mente vs luce (proxy) | 75 | 15 |
+| mente vs meccanico (proxy) | 76 | 16 |
+| mente vs mente | 50 (mirror) | 15 |
+| mente-aggro vs mente-controllo | 84 | 16 |
+| mente-aggro vs botanico-aggro | 75 | 13 |
+| mente-controllo vs botanico-controllo | 62 | 26 |
+| mente vs botanico-aggro | 64 | 15 |
+| mente vs botanico-controllo | 82 | 18 |
+| luce (proxy) vs botanico | 54 | 17 |
+| luce (proxy) vs meccanico (proxy) | 54 | 17 |
+| luce-aggro vs botanico-aggro | 62 | 13 |
+| luce-controllo vs botanico-controllo | 46 | 20 |
+
+Grafici: `grafici-combinazioni/10-matchup-carte-nuove16.png`,
+`11-giocate-carte-nuove16.png` (i grafici 1-7 sono del pool 101, 8-9 del
+pool 119).
+
+### Problemi misurati (nessun nerf applicato senza approvazione)
+
+- Mente ancora più forte: 82 su 100 contro Botanico (era 74 col pool
+  119), 75 contro Luce proxy, 76 contro Meccanico proxy. Solo Botanico
+  aggro la contiene a 64. Aggro domina controllo anche dentro Mente: 84.
+- Anziano è un motore enorme: giocato 18111 volte nei 13 matchup,
+  Osserva 1 attivato 82205 volte (ogni pesca, ogni copia). Stregone
+  della solitudine pesca da solo 6326 volte su 7820 giocate e sposta
+  creature in struttura 3614 volte.
+- Endocanalizzatore giocato 5856 volte ma il pagamento da 1 Mente
+  avviene solo 1303 volte: la pesca di turno avviene prima della
+  produzione e il mana brucia a fine turno, quindi spesso non c'è
+  Mente da pagare (stesso problema di Multa mentale). L'IA in più non
+  paga se rende ingiocabile una carta in mano, salvo letale.
+- Necrosi giocata 0 volte: costa 1 Sangue e nessun mazzo Mente/Luce
+  produce Sangue (solo Purghe di Porcupine, 1 Sangue, fuori da questi
+  mazzi). Nel pool e nei test, ingiocabile nei mazzi attuali.
+- Ripristino creature giocato 325 volte (915 vita curata in totale),
+  Ripristino strutture 397 volte (573 colpi rimossi): le creature
+  muoiono negli scambi più che restare danneggiate, la cura arriva
+  raramente a valere 3 mana.
+- Elisir abietto giocato 351 volte, quasi sempre su creatura propria
+  (281 Furiosa propria, 9 avversaria): la condizione IA per l'uso
+  avversario (bloccanti che uccidono l'attaccante forzato) è rara;
+  un umano potrebbe usarlo diversamente.
+- Cannibale di pietra distrugge una reliquia solo 43 volte (41
+  avversaria, 2 propria): nei matchup misurati le reliquie avversarie
+  sono rare; conta soprattutto il corpo 3/5 generico.
+- Testuggine temporale pesca per danno 291 volte su 1202 giocate:
+  l'avversario IA evita di danneggiarla senza ucciderla.
+- Luce resta proxy dichiarato: 54 su 100 contro Botanico e Meccanico,
+  controllo 46 contro Botanico controllo. Le nuove carte Luce si
+  giocano (Serenità 4931, Naturalizzare 3703, Architettare 1251 nei
+  13 matchup) ma non misurano un mazzo Luce puro.
+- IA euristica, non gioco ottimale umano: bersagli Incantesimi,
+  pagamento Endocanalizzatore, uso Elisir/Bisturi sono euristiche
+  dichiarate in README.

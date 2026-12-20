@@ -583,7 +583,7 @@ def motif(d,name,rng):
             a=i*math.pi/4; flower(d,cx+math.cos(a)*86,gy-118+math.sin(a)*76,(244,150,205),15)
         d.line([(cx,gy-46),(cx,gy+2)],fill=(90,160,90),width=10)
         flowers(d,rng,12,378)
-    elif "ripristino" in n:
+    elif name=="Ripristino del Paesaggio":
         for r,c in [(118,(150,205,250)),(92,(170,225,170)),(66,(255,230,160)),(42,(255,255,255))]:
             d.ellipse([cx-r,gy-118-r*0.72,cx+r,gy-118+r*0.72],outline=c,width=11)
         tree(d,cx,gy-66,0.72); flowers(d,rng,14,366)
@@ -973,6 +973,145 @@ def motif(d,name,rng):
         d.ellipse([330,352,425,412],fill=(165,162,156),outline=(115,112,106),width=4)
         d.line([(250,350),(345,385)],fill=(105,100,95),width=24)
         for i in range(5): flower(d,330+i*28,215-i*20,(150,200,255),12)
+    elif name=="Ripristino creature":
+        for i,x in enumerate([130,195,256,320,385]):
+            y=330-(i%2)*55
+            d.ellipse([x-42,y-70,x+42,y+55],fill=(255,232,160),outline=(235,190,90),width=4)
+            d.rectangle([x-8,y-118,x+8,y-66],fill=(90,220,120)); d.rectangle([x-26,y-100,x+26,y-84],fill=(90,220,120))
+            d.ellipse([x-18,y-28,x-6,y-14],fill=(80,65,40)); d.ellipse([x+8,y-28,x+20,y-14],fill=(80,65,40))
+        d.arc([90,300,422,430],0,180,fill=(255,205,80),width=10)
+    elif name=="Ripristino strutture":
+        house(d,205,398,215,155,wall=(245,228,195),roof=(190,110,75))
+        tower(d,385,398,86,205,wall=(232,222,200),roof=(150,95,70))
+        d.line([(300,360),(385,215)],fill=(150,105,65),width=18)
+        d.rectangle([352,178,438,222],fill=(165,170,180),outline=(105,110,125),width=4)
+        for i,x in enumerate([110,180,320,410]): gear(d,x,392,27)
+        sun(d,120,175,30)
+    elif name=="Cannibale di pietra":
+        d.rounded_rectangle([cx-115,225,cx+115,402],26,fill=(145,142,138),outline=(95,92,88),width=6)
+        d.rounded_rectangle([cx-82,128,cx+82,248],22,fill=(165,162,156),outline=(105,102,98),width=5)
+        d.rectangle([cx-68,205,cx+68,252],fill=(95,88,84))
+        for i in range(6):
+            x=cx-58+i*22; d.polygon([(x,208),(x+11,242),(x+22,208)],fill=(252,248,235))
+        for dx in (-38,38): d.ellipse([cx+dx-12,160,cx+dx+12,184],fill=(240,80,65))
+        for sx in (-1,1):
+            d.line([(cx+sx*110,275),(cx+sx*168,382)],fill=(135,132,128),width=42)
+            d.ellipse([cx+sx*168-34,352,cx+sx*168+34,420],fill=(155,152,148),outline=(100,98,94),width=4)
+        d.ellipse([cx+138,300,cx+198,360],fill=(255,214,90),outline=(205,165,60),width=4)
+        for i in range(5):
+            x=cx-72+i*36; d.polygon([(x-14,140),(x,92),(x+14,140)],fill=(150,148,144))
+    elif name=="Pioggia":
+        for cx2 in (150,256,362):
+            d.ellipse([cx2-88,150,cx2+88,245],fill=(150,175,220),outline=(105,135,195),width=4)
+            d.ellipse([cx2-55,125,cx2+55,205],fill=(175,200,238))
+        for i in range(16):
+            x=78+i*24; d.line([(x,268),(x-24,372)],fill=(80,150,245),width=7)
+            d.ellipse([x-34,368,x-14,396],fill=(120,190,255))
+        d.ellipse([80,388,432,428],fill=(150,205,250),outline=(95,165,235),width=4)
+        tree(d,105,398,0.72); tree(d,410,398,0.66)
+    elif name=="Serenità":
+        sun(d,cx,255,72,(255,238,175))
+        for i in range(12):
+            a=i*math.pi/6
+            d.line([(cx+math.cos(a)*88,255+math.sin(a)*88),(cx+math.cos(a)*128,255+math.sin(a)*128)],fill=(255,205,80),width=9)
+        for sx in (-1,1):
+            d.polygon([(cx+sx*70,285),(cx+sx*205,205),(cx+sx*185,330)],fill=(255,252,242),outline=(230,210,170),width=4)
+        for i,x in enumerate([120,190,256,325,395]): flower(d,x,392,[(255,170,200),(255,220,110),(190,220,255)][i%3],13)
+    elif name=="Naturalizzare":
+        tree(d,cx,402,1.55)
+        pine(d,110,402,1.05); pine(d,405,402,0.95)
+        for i,x in enumerate([95,160,225,300,365,425]): flower(d,x,398,[(245,140,190),(255,220,90),(170,220,255)][i%3],13)
+        for i in range(7):
+            x=120+i*45; d.line([(x,360),(x+18,318)],fill=(80,175,95),width=7)
+    elif name=="Necrosi":
+        d.ellipse([cx-105,175,cx+105,390],fill=(150,55,72),outline=(105,32,48),width=6)
+        for i in range(9):
+            a=i*math.pi*2/9; x=cx+math.cos(a)*112; y=282+math.sin(a)*92
+            d.polygon([(x-16,y),(x+math.cos(a)*58,y+math.sin(a)*58),(x+16,y)],fill=(115,38,55))
+        for dx in (-42,42): d.ellipse([cx+dx-14,245,cx+dx+14,273],fill=(45,18,28))
+        for i in range(6):
+            x=cx-78+i*31; d.line([(x,335),(x-10,412)],fill=(205,70,85),width=9)
+        for i,x in enumerate([100,165,350,415]): d.ellipse([x-24,372,x+24,412],fill=(180,80,95))
+    elif name=="Igiene mentale":
+        d.ellipse([cx-110,180,cx+110,385],fill=(175,205,255),outline=(110,155,235),width=6)
+        for i in range(8):
+            x=cx+math.cos(i*0.85)*68; y=282+math.sin(i*1.8)*58
+            d.ellipse([x-34,y-28,x+34,y+28],fill=(215,235,255))
+        for i in range(10):
+            x=95+i*36; y=150+(i%3)*24
+            d.ellipse([x-17,y-17,x+17,y+17],outline=(150,205,255),width=5)
+        d.rectangle([cx+88,315,cx+158,402],fill=(252,250,242),outline=(175,180,195),width=4)
+    elif name=="Bisturi di mana":
+        d.line([(120,392),(330,215)],fill=(105,118,155),width=26)
+        d.polygon([(330,215),(445,128),(398,255)],fill=(205,235,255),outline=(130,180,240),width=5)
+        d.ellipse([105,330,205,430],outline=(120,175,250),width=12)
+        for i,x in enumerate([105,185,265,345]):
+            d.rectangle([x,348,x+58,420],fill=(252,250,242),outline=(175,180,195),width=3)
+        sun(d,405,165,26,(190,225,255))
+    elif name=="Ansiolitico d'emergenza":
+        d.rounded_rectangle([cx-135,190,cx-15,402],20,fill=(245,155,85),outline=(195,110,55),width=6)
+        d.rectangle([cx-122,172,cx-28,212],fill=(250,248,240),outline=(190,180,165),width=4)
+        d.rectangle([cx-118,258,cx-32,352],fill=(255,252,245))
+        d.rectangle([cx-84,278,cx-66,332],fill=(95,170,240)); d.rectangle([cx-102,296,cx-48,314],fill=(95,170,240))
+        for i,c in enumerate([(150,205,255),(255,235,175),(185,240,205)]):
+            x=cx+62; y=235+i*68
+            d.rounded_rectangle([x-58,y-24,x+58,y+24],24,fill=c,outline=(150,160,180),width=4)
+            d.line([(x,y-24),(x,y+24)],fill=(255,255,255),width=6)
+    elif name=="Elisir abietto":
+        d.ellipse([cx-108,232,cx+108,408],fill=(165,95,195),outline=(120,62,150),width=6)
+        d.rectangle([cx-34,158,cx+34,248],fill=(145,82,175),outline=(105,55,135),width=5)
+        d.rectangle([cx-42,128,cx+42,166],fill=(185,135,90),outline=(140,100,60),width=4)
+        d.ellipse([cx-48,292,cx+48,382],fill=(235,105,125),outline=(190,70,90),width=4)
+        for dx in (-20,20): d.ellipse([cx+dx-8,322,cx+dx+8,338],fill=(70,25,45))
+        for i in range(9):
+            x=cx+math.cos(i*0.8)*78; y=300+math.sin(i*1.7)*62
+            d.ellipse([x-15,y-15,x+15,y+15],fill=(220,155,245))
+        for sx in (-1,1): d.polygon([(cx+sx*92,238),(cx+sx*150,160),(cx+sx*128,262)],fill=(125,70,155))
+    elif name=="Testuggine temporale":
+        d.ellipse([78,248,435,402],fill=(92,170,140),outline=(58,130,102),width=6)
+        d.ellipse([135,205,380,345],fill=(125,200,165),outline=(75,155,120),width=5)
+        d.ellipse([190,150,325,285],fill=(252,248,232),outline=(215,178,95),width=8)
+        for i in range(12):
+            a=i*math.pi/6; x=cx+math.cos(a)*52; y=218+math.sin(a)*52
+            d.ellipse([x-6,y-6,x+6,y+6],fill=(90,130,190))
+        d.line([(cx,218),(cx+36,192)],fill=(70,75,95),width=7); d.line([(cx,218),(cx-22,252)],fill=(220,90,80),width=7)
+        d.ellipse([398,292,468,362],fill=(140,215,175),outline=(80,160,125),width=4)
+        d.ellipse([438,314,452,328],fill=(40,70,60))
+        for x in (130,350): d.ellipse([x-34,378,x+34,424],fill=(110,190,150),outline=(70,145,110),width=4)
+        for sx in (-1,1): d.ellipse([cx+sx*150-42,168,cx+sx*150+42,252],outline=(140,200,255),width=8)
+    elif name=="Anziano":
+        humanoid(d,cx,402,1.12,cloth=(105,130,205),hat=(80,105,185))
+        d.polygon([(cx-38,300),(cx+38,300),(cx,402)],fill=(248,248,245))
+        for dx in (-24,24): d.ellipse([cx+dx-20,222,cx+dx+20,258],outline=(80,85,110),width=5)
+        d.line([(cx+105,402),(cx+128,205)],fill=(135,95,60),width=13)
+        d.ellipse([cx+112,172,cx+146,206],fill=(150,205,255))
+        d.rectangle([cx-150,300,cx-82,392],fill=(85,130,235),outline=(55,95,185),width=4)
+        d.line([(cx-116,300),(cx-116,392)],fill=(250,245,230),width=5)
+    elif name=="Architettare":
+        d.polygon([(70,402),(256,405),(442,402),(400,300),(112,300)],fill=(248,240,218),outline=(190,170,135),width=5)
+        for i,x in enumerate([130,195,256,320,385]):
+            h=105+(i%2)*45; d.line([(x,330),(x,330-h)],fill=(120,150,220),width=8)
+        d.line([(105,245),(256,150),(407,245)],fill=(245,205,95),width=12)
+        sun(d,cx,150,26,(255,232,150))
+        d.line([(390,402),(445,230)],fill=(215,180,100),width=10); d.line([(445,230),(375,190)],fill=(215,180,100),width=10)
+        house(d,140,402,105,78,wall=(245,235,210),roof=(150,175,235))
+    elif name=="Stregone della solitudine":
+        humanoid(d,225,402,1.18,cloth=(62,78,160),hat=(48,62,140))
+        d.polygon([(150,205),(300,205),(262,105)],fill=(55,70,150))
+        d.ellipse([cx+62,255,cx+112,305],fill=(255,220,120),outline=(205,165,70),width=5)
+        d.line([(cx+87,205),(cx+87,255)],fill=(120,95,60),width=8)
+        house(d,392,402,128,98,wall=(240,225,195),roof=(105,130,215))
+        for i,x in enumerate([95,150,330,430]): flower(d,x,398,(150,200,255),11)
+    elif name=="Endocanalizzatore":
+        d.ellipse([cx-88,190,cx+88,366],outline=(120,175,250),width=18)
+        d.ellipse([cx-52,228,cx+52,332],fill=(95,155,255),outline=(210,238,255),width=5)
+        for i in range(6):
+            a=i*math.pi/3; x=cx+math.cos(a)*128; y=278+math.sin(a)*128
+            d.line([(cx+math.cos(a)*88,278+math.sin(a)*88),(x,y)],fill=(140,195,255),width=9)
+            d.ellipse([x-18,y-18,x+18,y+18],fill=(190,228,255),outline=(120,175,250),width=4)
+        d.rectangle([cx-78,372,cx+78,408],fill=(105,120,170),outline=(70,85,130),width=4)
+        gear(d,118,382,30,(175,195,230))
+        d.rectangle([368,330,432,412],fill=(252,250,242),outline=(175,180,195),width=4)
     else:
         # unique seeded fairytale emblem (should not happen for known cards)
         r=random.Random(name)
@@ -1055,10 +1194,13 @@ def make_card(c):
 
 def main():
     cards=parse_cards()
-    assert len(cards)==119, len(cards)
+    assert len(cards)==135, len(cards)
     out=os.path.join(ROOT,"assets/cards"); os.makedirs(out,exist_ok=True)
+    import sys
+    only=set(sys.argv[1:])
     seen={}
     for c in cards:
+        if only and c["name"] not in only and slug(c["name"]) not in only: continue
         img=make_card(c)
         path=os.path.join(out,slug(c["name"])+".png")
         img.save(path)

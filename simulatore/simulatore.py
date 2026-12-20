@@ -177,6 +177,28 @@ CARDS = {
  "Manipolazione": C("Magia rapida",{"Mente":3},0,0,{},"",False),
  "Legge imparziale": C("Magia reliquia",{"Generico":4},0,0,{},"",False,{"reliquia":True}),
  "Sfondacatrami": C("Magia normale",{"Mente":2,"Generico":1},0,0,{},"",False),
+ # --- Carte nuove Leonardo 2026-12-20 (16 carte, pool 135) ---
+ # Incantesimo: nuovo tipo, si attacca a un Terreno (lane) per N turni del
+ # controllore del Terreno (turno di lancio incluso se e' il proprio);
+ # non e' una Magia (niente trigger "giochi una Magia", niente counter
+ # Necronegoziare/Manipolazione). Vedi README, sezione carte nuove 16.
+ "Ripristino creature": C("Magia normale",{"Luce":1,"Generico":2},0,0,{},"",False),
+ "Ripristino strutture": C("Magia normale",{"Generico":4},0,0,{},"",False),
+ "Cannibale di pietra": C("Creatura",{"Generico":4},3,5,{},"Golem",False),
+ "Pioggia": C("Incantesimo",{"Mente":1,"Generico":2},0,0,{},"",False,{"durata":3}),
+ "Serenità": C("Incantesimo",{"Luce":1,"Generico":2},0,0,{},"",False,{"durata":4}),
+ "Naturalizzare": C("Incantesimo",{"Botanico":1,"Generico":2},0,0,{},"",False,{"durata":3}),
+ "Necrosi": C("Incantesimo",{"Sangue":1,"Generico":2},0,0,{},"",False,{"durata":3}),
+ "Igiene mentale": C("Magia normale",{"Mente":2},0,0,{},"",False),
+ "Bisturi di mana": C("Magia oggetto",{"Mente":2},0,0,{},"",False),
+ "Ansiolitico d'emergenza": C("Magia rapida",{"Mente":2},0,0,{},"",False),
+ "Elisir abietto": C("Magia normale",{"Generico":3},0,0,{},"",False),
+ "Testuggine temporale": C("Creatura",{"Mente":4},2,4,{},"Bestia",False,
+   {"non_copribile":True,"incorruttibile":True}),
+ "Anziano": C("Creatura",{"Mente":1},1,1,{},"Umano",False),
+ "Architettare": C("Magia normale",{"Luce":2},0,0,{},"",False),
+ "Stregone della solitudine": C("Creatura",{"Mente":2,"Generico":1},2,2,{},"Umano Stregone",False),
+ "Endocanalizzatore": C("Magia reliquia",{"Mente":2,"Generico":1},0,0,{},"",False,{"reliquia":True}),
 }
 def ctype(n): return CARDS[n][0]
 def ccost(n): return CARDS[n][1]
@@ -214,12 +236,18 @@ DECKS = {
    +["Lillà oscuro","Semitrappola"])},
  "luce": {  # proxy Luce-Botanico: pool Luce senza creature proprie
   "elemento":"Luce","inizio":"Foresta degli spiriti animali",
+  # Aggiornato 2026-12-20 (16 carte nuove): Ripristino creature/strutture,
+  # Serenita', Naturalizzare, Architettare, Cannibale di pietra (generico,
+  # Ripristino strutture solo in luce-controllo: nel mazzo principale era lento,
+  # identita' vuota: sta anche sui Terreni Luce). Fuori: Cubo x2, Sacca,
+  # Cavalier, Florucertola, 1 Maiale.
   "carte":(["Foresta degli spiriti animali","Luria","Rovine proibite","Monti dei miracoli",
     "Campo agricolo","Praterie","Campi giurati","Serra di Yuva"]
    +["Sede del seme","Falciatore per disabilitazioni","Granaio","Caverna","Treno dei tulipani"]
-   +["Agricoltore solitario"]*3+["Piccolo uomo verdura"]*3+["Maiale"]*3
-   +["Negania dei Fiori"]*2+["Cavalier Arbusto","Florucertola"]
-   +["Lillà oscuro"]+["Cubo convertitore verde"]*2+["Sacca di Poter"])},
+   +["Agricoltore solitario"]*3+["Piccolo uomo verdura"]*3+["Maiale"]*2
+   +["Negania dei Fiori"]*2+["Cannibale di pietra","Florucertola"]
+   +["Lillà oscuro","Ripristino creature","Serenità",
+     "Naturalizzare","Architettare"])},
  "meccanico": {  # splash Botanico leggero: pool Meccanico insufficiente da solo
   "elemento":"Meccanico","inizio":"Yorkweather City",
   "carte":(["Yorkweather City","Centrale di produzione R-13","Big EB 7600",
@@ -236,17 +264,20 @@ DECKS = {
   # Cristallo, Levitazione, Agorrare, Pietra di Howller, Manipolazione,
   # Legge imparziale. Fuori dal mazzo (pool/test/combinazioni): Osservare
   # il noumeno (7 Mente), Sfondacatrami, Macchina, Biblioliblioteca,
-  # Angelus, Arciere. Identico a DECK_LIST_MENTE in Godot.
+  # Angelus, Arciere. NON piu' identico a DECK_LIST_MENTE in Godot
+  # (aggiornamento solo simulatore 2026-12-20, 16 carte nuove):
+  # Anziano x2, Stregone, Endocanalizzatore (reliquia che abilita Igiene/
+  # Ansiolitico), Igiene mentale, Ansiolitico, Pioggia. Fuori: Sentinella,
+  # Sismocronimetro, Golem, Drago marino, Cristallo, Agorrare, Inciampare.
   "carte":(["Città del risentimento","Agorà dell'agape","Cava di cristalloidi",
      "Neroinina di Gulliver","Lago di ghiacciavite","Viadotto qualunque"]
    +["Sala studi","Camera di prismi","Torre di controllo","Banca di mana"]
-   +["Studioso generico"]*2+["Sentinella metaforica"]
+   +["Studioso generico"]*2+["Anziano"]*2
    +["Fantasma della spazzatura"]*2+["Fantamasma"]*2
-   +["Drago volante dei novi pensieri","Sismocronimetro alato",
-     "Golem schizofrenico","Drago marino"]
-   +["Legge caldaica","Multa mentale","Cristallo di Botan","Levitazione",
-     "Agorrare","Pietra di Howller","Manipolazione","Legge imparziale",
-     "Inciampare"])},
+   +["Drago volante dei novi pensieri","Stregone della solitudine"]
+   +["Legge caldaica","Multa mentale","Levitazione","Pietra di Howller",
+     "Manipolazione","Legge imparziale","Endocanalizzatore","Igiene mentale",
+     "Ansiolitico d'emergenza","Pioggia"])},
 }
 # --- Varianti per audit/griglia (2026-12-20): aggro/controllo per elemento
 # (Luce/Meccanico restano proxy con splash, vedi sopra) e mazzi di controllo
@@ -272,32 +303,34 @@ DECKS.update({
      "Lago di ghiacciavite","Viadotto qualunque","Sentiero dei miracoli"]
     +["Sala studi"]
     +["Studioso generico"]*3+["Fantasma della spazzatura"]*3+["Fantamasma"]*2
-    +["Drago volante dei novi pensieri"]*2+["Sismocronimetro alato"]*2
-    +["Golem schizofrenico"]*2
-    +["Cristallo di Botan"]*2+["Periodo"]*2+["Inciampare"]*2+["Pietra di Howller"]
-    +["Agorrare"])},
+    +["Drago volante dei novi pensieri"]*2+["Anziano"]*2
+    +["Cannibale di pietra","Stregone della solitudine","Sismocronimetro alato"]
+    +["Cristallo di Botan"]*2+["Periodo"]*2+["Elisir abietto"]
+    +["Pietra di Howller","Agorrare"])},
  "mente-controllo": {"elemento":"Mente","inizio":"Città del risentimento","carte":
    (["Città del risentimento","Agorà dell'agape","Cava di cristalloidi","Neroinina di Gulliver",
      "Lago di ghiacciavite","Viadotto qualunque","Sentiero dei miracoli"]
-    +["Sala studi","Biblioliblioteca","Camera di prismi","Torre di controllo"]
-    +["Studioso generico"]*2+["Fantamasma"]*2+["Sentinella metaforica"]
-    +["Manipolazione"]*2+["Obliterare"]*2+["Necronegoziare"]*2
+    +["Sala studi","Camera di prismi","Torre di controllo"]
+    +["Studioso generico"]*2+["Fantamasma"]*2+["Testuggine temporale"]
+    +["Manipolazione"]*2+["Obliterare"]*2+["Necronegoziare"]
     +["Legge caldaica","Multa mentale","Legge imparziale","Levitazione",
-      "Sfondacatrami","Inciampare","Osservare il noumeno","Periodo"])},
+      "Endocanalizzatore","Bisturi di mana","Ansiolitico d'emergenza",
+      "Igiene mentale","Pioggia","Ripristino strutture"])},
  "luce-aggro": {"elemento":"Luce","inizio":"Foresta degli spiriti animali","carte":
    (["Foresta degli spiriti animali","Luria","Rovine proibite","Monti dei miracoli",
      "Campo agricolo","Praterie","Campi giurati","Serra di Yuva"]
     +["Sede del seme","Falciatore per disabilitazioni"]
     +["Maiale"]*4+["Negania dei Fiori"]*3+["Cavalier Arbusto"]*3+["Florucertola"]*2
     +["Piccolo uomo verdura"]*3+["Agricoltore solitario"]*2
-    +["Lillà oscuro"]+["Cubo convertitore verde"]*2)},
+    +["Cannibale di pietra"]+["Lillà oscuro","Serenità"])},
  "luce-controllo": {"elemento":"Luce","inizio":"Foresta degli spiriti animali","carte":
    (["Foresta degli spiriti animali","Luria","Rovine proibite","Monti dei miracoli",
      "Campo agricolo","Praterie","Campi giurati","Serra di Yuva"]
     +["Sede del seme","Falciatore per disabilitazioni","Granaio","Caverna","Treno dei tulipani"]
     +["Agricoltore solitario"]*3+["Piccolo uomo verdura"]*3+["Bombospino"]*2
     +["Negania dei Fiori"]*2+["Grande uomo verdura"]
-    +["Aggrovigliare"]*2+["Semitrappola","Lillà oscuro","Sacca di Poter","Cubo convertitore verde"])},
+    +["Ripristino creature","Ripristino strutture","Serenità","Architettare",
+      "Naturalizzare","Lillà oscuro"])},
  "meccanico-aggro": {"elemento":"Meccanico","inizio":"Yorkweather City","carte":
    (["Yorkweather City","Centrale di produzione R-13","Big EB 7600",
      "Praterie","Campo agricolo","Foresta degli spiriti animali","Campi giurati"]
@@ -431,7 +464,8 @@ class Creature:
      "incorruttibile","depresso","counters","aura_atk","aura_hp","token","origin","owner",
      "suspended","covered_turns","raff_turns","exp","double_temp","vc_timer","attacked_by","uid","stolen",
      "prione","ossessione","studia","studia_turns","studiato","dolore","rianimare","card_name",
-     "trascendenza_dyn","atk_perm","base_atk_override","viaggiato_turno","vege_stolen")
+     "trascendenza_dyn","atk_perm","base_atk_override","viaggiato_turno","vege_stolen",
+     "pacifizzata","furiosa")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
@@ -444,6 +478,7 @@ class Creature:
         s.prione=False; s.ossessione=False; s.studia=None; s.studia_turns=0
         s.studiato=False; s.dolore=False; s.rianimare=False; s.trascendenza_dyn=False
         s.atk_perm=0; s.base_atk_override=None; s.viaggiato_turno=-1; s.vege_stolen=False
+        s.pacifizzata=False; s.furiosa=False
     @property
     def atk(s):
         if s.base_atk_override is not None: base=s.base_atk_override
@@ -467,9 +502,10 @@ class Structure:
     def maxhits(s): return (3 if CARDS[s.name][7] else 2)+s.defense_bonus
 
 class Lane:
-    __slots__=("terrain","age","structures","creatures","trap","trap_tokens")
+    __slots__=("terrain","age","structures","creatures","trap","trap_tokens","enchantments")
     def __init__(s):
         s.terrain=None; s.age=0; s.structures=[]; s.creatures=[]; s.trap=None; s.trap_tokens=0
+        s.enchantments=[]  # Incantesimi sul Terreno: dict name/owner/turns/tipo
 
 ENGINE_VALUE={"Agricoltore solitario":3,"Ingegnere":3,"Bonosmaitropekia":6,
  "Florastasia Papvonka":6,"Sede del seme":8,"Falciatore per disabilitazioni":8,
@@ -482,7 +518,8 @@ ENGINE_VALUE={"Agricoltore solitario":3,"Ingegnere":3,"Bonosmaitropekia":6,
  "Golem schizofrenico":3,"Drago marino":4,"Torturatore di Valdiria":4,
  "Camera di prismi":6,"Torre di controllo":7,"Banca di mana":5,
  "Fantasma della spazzatura":4,"Fantamasma":4,"Drago volante dei novi pensieri":5,
- "Sismocronimetro alato":2}
+ "Sismocronimetro alato":2,"Cannibale di pietra":3,"Testuggine temporale":5,
+ "Anziano":3,"Stregone della solitudine":4}
 def creature_value(cr):
     v=2*cr.atk+cr.hp+ENGINE_VALUE.get(cr.name,0)+2*cr.counters
     if cr.name.startswith("G.R."): v+= {"G.R. Imperfect Machine":1,"G.R. Evolving Machine 0.1":3,
@@ -493,6 +530,8 @@ def creature_value(cr):
     if cr.depresso: v-=1
     if cr.trascendenza: v+=3
     if cr.dolore or cr.rianimare: v+=2
+    if cr.pacifizzata: v-=cr.atk  # blocca ancora, ma non attacca piu'
+    if cr.furiosa: v-=1  # costretta ad attaccare anche in scambio perdente
     return v
 def structure_value(st): return ENGINE_VALUE.get(st.name,3)
 
@@ -513,6 +552,7 @@ class Player:
         s.conoscenza_vista=[]  # ultime carte viste espandendo (solo registro)
         s.esilio=[]  # [(carta, turno in cui giocabile a costo zero)] Agorrare
         s.free_cast=[]  # nomi carte esiliate giocate a costo zero questo turno
+        s.bisturi_discount=0; s.bisturi_turn=-1  # Bisturi di mana: sconto fino a fine turno
     def capacity(s):
         cap=0
         for ln in s.lanes:
@@ -560,7 +600,7 @@ class Player:
     def card_count(s):
         n=len(s.deck)+len(s.hand)+len(s.grave)+len(s.reliquie)+len(s.esilio)
         for ln in s.lanes:
-            n+=(1 if ln.terrain else 0)+len(ln.structures)+(1 if ln.trap else 0)
+            n+=(1 if ln.terrain else 0)+len(ln.structures)+(1 if ln.trap else 0)+len(ln.enchantments)
             n+=sum(1 for c in ln.creatures if not c.token)
         return n
 
@@ -603,8 +643,11 @@ class Game:
                 if ln.terrain:
                     assert len(ln.structures)<=CARDS[ln.terrain][5], "slot struttura"
                 else:
-                    assert not ln.structures and not ln.creatures and not ln.trap
+                    assert not ln.structures and not ln.creatures and not ln.trap and not ln.enchantments
                 assert ln.trap is None or isinstance(ln.trap,str)
+                for ench in ln.enchantments:
+                    assert ln.terrain and ctype(ench["name"])=="Incantesimo"
+                    assert ench["turns"]>0 and ench["owner"] in (0,1)
                 for st in ln.structures:
                     assert st.controllo>=0 and sum(st.banca.values())<=3, "Controllo/Banca"
                     if st.name=="Torre di controllo":
@@ -644,6 +687,11 @@ class Game:
         marino (-1 generico a magie Mente), cumulativi, generico minimo 0."""
         if name in p.free_cast: return {}  # Agorrare: costo zero nel turno indicato
         cost=dict(ccost(name))
+        if ctype(name).startswith("Magia") and name!="Bisturi di mana" \
+           and p.bisturi_turn==s.turn and p.bisturi_discount>0 and cost.get("Generico",0)>0:
+            # Bisturi di mana: Magie in mano -2 generico fino a fine turno
+            cost["Generico"]=max(0,cost["Generico"]-p.bisturi_discount)
+            if cost["Generico"]==0: del cost["Generico"]
         if ctype(name)=="Magia reliquia" and cost.get("Generico",0)>0:
             # Fantamasma studiato: reliquie -1 generico ciascuna, cumulativo
             disc=sum(1 for c in p.all_creatures()
@@ -739,7 +787,8 @@ class Game:
                     c.covered and c.covered.name in ("Sala studi","Biblioliblioteca")
                     for c in ln.creatures):
                 s.expand_knowledge(p,"Città del risentimento")
-        if not cava:
+        if s.winner is None: s.draw_triggers(p)
+        if not cava and s.winner is None:
             opp=s.players[1-p.idx]
             # Accumulo Fossa: con Lago in campo e conoscenza<20 non si spende in Cava
             _accumula=any(ln.terrain=="Lago di ghiacciavite" for ln in opp.lanes) and opp.conoscenza<20
@@ -748,6 +797,86 @@ class Game:
                 opp.conoscenza-=2; opp.effects["cava_pesca"]+=1
                 s.draw_card(opp,"Cava di cristalloidi",cava=True)
         return card
+    def draw_triggers(s,p):
+        """Trigger 'quando peschi' delle carte nuove 2026-12-20, in ordine:
+        Anziano (Osserva 1), Stregone della solitudine (sposta una tua
+        creatura dentro una tua struttura, stessa lane, gratis, non conta
+        come spostamento del turno), Endocanalizzatore (puoi pagare
+        1 Mente: giocatore bersaglio 2 danni; IA: avversario, solo se
+        letale o se pagare non rende ingiocabile una carta in mano)."""
+        opp=s.players[1-p.idx]
+        for cr in list(p.all_creatures()):
+            if s.winner is not None: return
+            if cr.name=="Anziano" and not cr.suspended and p.deck:
+                s.osserva(p,1); p.effects["anziano_osserva"]+=1
+        for cr in list(p.all_creatures()):
+            if s.winner is not None: return
+            if cr.name=="Stregone della solitudine" and not cr.suspended:
+                s.stregone_move(p,opp)
+        for _ in range(p.reliquie.count("Endocanalizzatore")):
+            if s.winner is not None: return
+            if p.mana.get("Mente",0)<1: continue
+            if opp.life>2:
+                # non bruciare il Mente che rende giocabile una carta in mano
+                before={i for i,c in enumerate(p.hand) if ctype(c)!="Terreno"
+                        and s.can_pay(p,s.card_cost(p,c))}
+                saved=Counter(p.mana); p.mana["Mente"]-=1
+                after={i for i,c in enumerate(p.hand) if ctype(c)!="Terreno"
+                       and s.can_pay(p,s.card_cost(p,c))}
+                p.mana=saved
+                if before-after and p.mana.get("Mente",0)<3: continue
+            p.mana["Mente"]-=1; p.effects["endocanalizzatore"]+=1
+            s.damage_player(opp,2,"Endocanalizzatore")
+    def stregone_move(s,p,opp):
+        """Sposta la miglior coppia (creatura, struttura) nella stessa lane
+        dentro la struttura, se il punteggio euristico lo giustifica.
+        Stesse restrizioni della copertura normale: capienza 2, Torre non
+        copre, Casa fungo solo Bestie, Testuggine non copribile."""
+        best=None
+        for ln in p.lanes:
+            for cr in ln.creatures:
+                if cr.covered or cr.suspended or cr.name=="Rottami": continue
+                if cextra(cr.name).get("non_copribile"): continue
+                for st in ln.structures:
+                    if sum(1 for c in p.all_creatures() if c.covered is st)>=2: continue
+                    if st.name=="Torre di controllo": continue
+                    if st.name=="Casa fungo" and "Bestia" not in cr.subtype: continue
+                    sc=0
+                    if cr.name=="Agricoltore solitario": sc=10
+                    elif cr.name=="Ingegnere" and st.name=="Fonderia BioTech": sc=10
+                    elif st.name in ("Sala studi","Biblioliblioteca") and not cr.studiato: sc=8
+                    elif st.name=="Camera di prismi" and any(l2.trap for l2 in opp.lanes) \
+                         and creature_value(cr)<=6: sc=8
+                    elif st.name=="Casa fungo" and creature_value(cr)>=5: sc=7
+                    elif ln.terrain=="Giardini superiori" and "Guerriero" in cr.subtype: sc=7
+                    elif st.name in ("Tempio del sacrificio del girasole",
+                                     "Frassino dell'impiccato",
+                                     "Vegefabbrica di vegetorture") \
+                         and creature_value(cr)<=4 and opp.all_creatures(): sc=6
+                    elif st.name=="Macchina per le macchine" and creature_value(cr)>=4: sc=6
+                    elif st.name in ("Granaio","Caverna") and cr.hp<cr.maxhp: sc=5
+                    elif cr.atk==0 and st.name in ("Sede del seme",
+                                                   "Falciatore per disabilitazioni"): sc=4
+                    if sc>=5 and (best is None or sc>best[0]): best=(sc,cr,st)
+        if not best: return False
+        _,cr,st=best
+        cr.covered=st; cr.covered_turns=0
+        if st.name in ("Triste castello di Caroto","Camera di prismi"): cr.depresso=True
+        if st.name in ("Sala studi","Biblioliblioteca"):
+            cr.studia=st.name; cr.studia_turns=0
+        p.effects["stregone_copertura"]+=1
+        return True
+    def lane_production(s,ln):
+        """Produzione del Terreno con Incantesimi: Pioggia -1 del tipo
+        scelto (minimo 0), Naturalizzare +1 Botanico. L'identita' di mana
+        per le creature resta quella stampata del Terreno."""
+        prod=Counter(CARDS[ln.terrain][4]) if ln.terrain else Counter()
+        for ench in ln.enchantments:
+            if ench["name"]=="Pioggia" and ench.get("tipo"):
+                prod[ench["tipo"]]=max(0,prod.get(ench["tipo"],0)-1)
+            elif ench["name"]=="Naturalizzare":
+                prod["Botanico"]+=1
+        return {k:v for k,v in prod.items() if v>0}
     def expand_knowledge(s,p,source):
         """Espandi la conoscenza (glossario carte-testi.json): ottieni
         1+espansioni precedenti conoscenza (1,2,3...), SENZA costo in vita.
@@ -794,7 +923,7 @@ class Game:
             if st.name=="Banca di mana": pool.update(st.banca)
         for ln in p.lanes:
             if ln.terrain and ln.age>=1:
-                for k,v in CARDS[ln.terrain][4].items():
+                for k,v in s.lane_production(ln).items():
                     pool[p.element if k=="Qualunque" else k]+=v
         return pool
     def try_counter(s,caster,card):
@@ -886,6 +1015,7 @@ class Game:
             # identita' Botanico incompatibile, token non creato.
             p.effects["identita_creazione_bloccata"]+=1; return None
         cr=Creature(name,lane,token=token,origin=p.idx); cr.owner=p; cr.sick=sick
+        if cextra(name).get("incorruttibile"): cr.incorruttibile=True  # Testuggine
         p.lanes[lane].creatures.append(cr)
         if name=="Florastasia Papvonka": p._sync_florastasia()
         # Serra di Yuva: token Cubo di pseudohumus pagando 1 vegetale + 1 Botanico
@@ -940,6 +1070,17 @@ class Game:
         ln.creatures.remove(cr)
         if not cr.token: owner.grave.append(cr.card_name)
         owner.effects["creature_morte"]+=1
+        if cr.name=="Cannibale di pietra":
+            # distruggi reliquia bersaglio (obbligatorio se esiste una
+            # reliquia: IA sceglie la piu' costosa avversaria, altrimenti
+            # la propria meno costosa)
+            opp=s.players[1-owner.idx]
+            if opp.reliquie:
+                r=max(opp.reliquie,key=total_cost); opp.reliquie.remove(r); opp.grave.append(r)
+                owner.effects["cannibale_reliquia"]+=1
+            elif owner.reliquie:
+                r=min(owner.reliquie,key=total_cost); owner.reliquie.remove(r); owner.grave.append(r)
+                owner.effects["cannibale_reliquia_propria"]+=1
         if cr.name=="Grande uomo verdura": owner.gain_veg(BAL["grande_vegetali"],cr.name)
         if cr.name=="Bolle d'erba":
             owner.mana["Botanico"]=owner.mana.get("Botanico",0)+1
@@ -954,6 +1095,7 @@ class Game:
         s.congegno_trigger(owner)
     def damage_creature(s,owner,cr,n,source,source_cr=None,source_owner=None):
         if n<=0: return
+        testuggine=(cr.name=="Testuggine temporale")
         cr.hp-=n
         if cr.dolore and s.winner is None:
             cr.atk_perm-=1; owner.effects["dolore"]+=1
@@ -975,6 +1117,10 @@ class Game:
                         if done: break
                 if source_cr.name=="Golem schizofrenico":
                     s.expand_knowledge(source_owner,source_cr.name)
+        if testuggine and s.winner is None:
+            # quando subisce danno peschi (anche se muore per quel danno)
+            owner.effects["testuggine_pesca"]+=1
+            s.draw_card(owner,"Testuggine temporale")
     def hit_structure(s,owner,st,source):
         for cr in list(owner.lanes[st.lane].creatures):
             if cr.name=="Cavalier Arbusto" and st.hits+1>=st.maxhits and not cr.suspended:
@@ -997,6 +1143,10 @@ class Game:
         ln=p.lanes[lane]
         if not ln.terrain: return
         p.grave.append(ln.terrain); ln.terrain=None; ln.age=0
+        for ench in ln.enchantments:
+            s.players[ench["owner"]].grave.append(ench["name"])
+            p.effects["incantesimo_terreno_perso"]+=1
+        ln.enchantments=[]
         for st in list(ln.structures): s.destroy_structure(p,st)
         if ln.trap: p.grave.append(ln.trap); ln.trap=None
         ln.trap_tokens=0
@@ -1028,6 +1178,7 @@ class Game:
                 if cr is foresta_target: atk+=1; hp+=1
                 if ln.terrain=="Giardini superiori" and cr.covered and "Guerriero" in cr.subtype:
                     atk+=3
+                hp+=2*sum(1 for e in ln.enchantments if e["name"]=="Serenità")
                 if hp!=cr.aura_hp:
                     cr.hp+=hp-cr.aura_hp; cr.maxhp+=hp-cr.aura_hp; cr.aura_hp=hp
                 cr.aura_atk=atk
@@ -1060,6 +1211,15 @@ class Game:
             if cr.prione and not cr.suspended:
                 cr.atk_perm-=1; p.effects["prione_tick"]+=1
                 s.damage_creature(p,cr,1,"Prione")
+        # Necrosi: -1 vita a ogni creatura sul Terreno, a inizio turno del
+        # controllore del Terreno (anche coperte e Incorruttibili: area)
+        for ln in p.lanes:
+            for ench in list(ln.enchantments):
+                if ench["name"]=="Necrosi":
+                    p.effects["necrosi_tick"]+=1
+                    for cr in list(ln.creatures):
+                        s.damage_creature(p,cr,1,"Necrosi")
+        if s.winner is not None: return
         # Studia / Ossessione: turni coperti in Sala/Biblioteca/Macchina
         for cr in p.all_creatures():
             if cr.covered and cr.covered.name in ("Sala studi","Biblioliblioteca"):
@@ -1119,7 +1279,7 @@ class Game:
             p.effects["pietra_howller"]+=p.reliquie.count("Pietra di Howller")
         for ln in p.lanes:
             if ln.terrain and ln.age>=1:
-                for k,v in CARDS[ln.terrain][4].items():
+                for k,v in s.lane_production(ln).items():
                     # Sentiero: 1 mana di qualunque colore (scelta IA: elemento mazzo)
                     p.mana[p.element if k=="Qualunque" else k]+=v
                 if ln.terrain=="Campi giurati" and any("Agricoltore" in c.subtype for c in ln.creatures):
@@ -1197,6 +1357,17 @@ class Game:
                     else:
                         for c in list(big): s.kill_creature(p,c,"Big EB 7600")
                     p.effects["big_eb_malus"]+=1
+        # Incantesimi: -1 turno a fine turno del controllore del Terreno;
+        # a 0 vanno nel cimitero di chi li ha giocati (Serenita' che scade
+        # puo' uccidere creature rimaste a 1-2 vita dal bonus)
+        for ln in p.lanes:
+            for ench in list(ln.enchantments):
+                ench["turns"]-=1
+                if ench["turns"]<=0:
+                    ln.enchantments.remove(ench)
+                    s.players[ench["owner"]].grave.append(ench["name"])
+                    p.effects["incantesimo_scaduto"]+=1
+        s.refresh_auras(p)
         # Limite di mano: fine turno si scarta fino a 6 (regola generale)
         while len(p.hand)>6:
             s.discard_worst(p); p.effects["limite_mano_scarto"]+=1
@@ -1248,7 +1419,7 @@ class Game:
             total=0
             for i,ln in enumerate(p.lanes):
                 for cr in ln.creatures:
-                    if cr.covered or cr.sick or cr.suspended or cr.atk<=0: continue
+                    if cr.covered or cr.sick or cr.suspended or cr.atk<=0 or cr.pacifizzata: continue
                     j=s.attack_lane(p,opp,cr,i) if hasattr(s,"attack_lane") else i
                     if opp.lanes[j].terrain=="Giardini superiori" and not cr.trascendenza: continue
                     if not s.eligible_blockers(opp,p,cr,j): total+=cr.atk
@@ -1295,7 +1466,8 @@ class Game:
         if not secondary:
             tax=s.leggi_imparziali()
             attackers=sum(1 for c in p.all_creatures()
-                          if not c.covered and not c.sick and not c.suspended and c.atk>0)
+                          if not c.covered and not c.sick and not c.suspended and c.atk>0
+                          and not c.pacifizzata)
             need=min(sum(p.mana.values()),tax*attackers)
             for k in sorted(p.mana,key=lambda x:(x==p.element,x)):
                 take=min(need,p.mana[k])
@@ -1434,6 +1606,7 @@ class Game:
                 if card=="Studioso generico" and any(
                         st.name in ("Sala studi","Biblioliblioteca") for st in ln.structures): sc+=3
                 if ln.terrain=="Giardini superiori" and not cextra(card).get("trascendenza"): sc-=2
+                if card=="Stregone della solitudine" and not ln.creatures: sc+=4  # pesca se solo
                 if any(st.name=="Raffinamento BioTech" for st in ln.structures) \
                    and "Robot" in CARDS[card][6]: sc+=3
                 return sc
@@ -1450,6 +1623,10 @@ class Game:
             if card=="Piccolo uomo verdura" and any(
                     "Agricoltore" in c.subtype for c in p.lanes[i].creatures if c is not cr):
                 p.gain_veg(1,"Piccolo uomo verdura entra"); p.effects["piccolo_entra"]+=1
+            if card=="Stregone della solitudine" and cr is not None \
+               and len(p.lanes[i].creatures)==1:
+                p.effects["stregone_solo_pesca"]+=1
+                s.draw_card(p,card)
     def spell_target(s,opp,cond=lambda c:True):
         targets=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended and cond(c)]
         # Incorruttibile di massa da Florastasia avversaria
@@ -1465,7 +1642,9 @@ class Game:
                    and not any(c.covered is st for c in pl.all_creatures())]
             uncovered=sorted([c for c in pl.all_creatures() if not c.covered],
                              key=creature_value,reverse=True)
-            keep=uncovered[:len(empty)]
+            # Testuggine non copribile: non occupa strutture, resta scoperta
+            keep=[c for c in uncovered
+                  if not cextra(c.name).get("non_copribile")][:len(empty)]
             for cr,st in zip(keep,empty):
                 # la creatura si sposta nella lane della struttura se identita' ok
                 ids=identity(cr.name); prod=set(CARDS[pl.lanes[st.lane].terrain][4])
@@ -1531,7 +1710,8 @@ class Game:
         se non si attiva. Ordine: prima i counter, poi Levitazione."""
         targeted=("Parassita del maiale","Florealizzazione","Aggrovigliare",
                   "Inciampare","Bomba mentale","Rosario","Sacca di Poter",
-                  "Decafantasia del prodotto mentale","Sfondacatrami")
+                  "Decafantasia del prodotto mentale","Sfondacatrami",
+                  "Ansiolitico d'emergenza","Elisir abietto")
         if card not in targeted: return None
         lane_trap=None
         for ln in opp.lanes:
@@ -1554,6 +1734,10 @@ class Game:
             else:
                 cands=[c for c in p.all_creatures() if not c.incorruttibile and c.atk>c.maxhp]
                 if cands: result=("target",max(cands,key=lambda c:c.atk-c.maxhp))
+        elif card=="Elisir abietto":
+            cands=[c for c in p.all_creatures() if not c.incorruttibile
+                   and c.atk>=2 and not c.furiosa and not c.pacifizzata]
+            if cands: result=("target",max(cands,key=lambda c:c.atk))
         else:  # magie dannose su creatura: nuovo bersaglio = creatura del caster
             cands=[c for c in p.all_creatures() if not c.incorruttibile and not c.suspended]
             if cands and max(creature_value(c) for c in cands)>=4:
@@ -1565,7 +1749,8 @@ class Game:
         opp.effects["levitazione"]+=1
         return result
     def play_spells(s,p,opp,secondary=False):
-        for card in list(p.hand):
+        # Bisturi di mana prima delle altre Magie: lo sconto vale il turno
+        for card in sorted(list(p.hand),key=lambda c:c!="Bisturi di mana"):
             if card not in p.hand or s.winner is not None: continue
             kind=ctype(card)
             if kind=="Magia trappola":
@@ -1578,7 +1763,7 @@ class Game:
                     if s.try_counter(p,card): p.grave.append(card)
                     else: p.lanes[i].trap=card
                 continue
-            if not kind.startswith("Magia"): continue
+            if not kind.startswith("Magia") and kind!="Incantesimo": continue
             if card in ("Obliterare","Necronegoziare","Manipolazione"): continue  # solo in risposta
             if not s.can_pay_card(p,card): continue
             effect=None
@@ -1735,6 +1920,111 @@ class Game:
                     def effect():
                         s.draw_card(p,card); s.draw_card(p,card)
                         s.damage_player(p,2,card); p.effects["mangiapietrame"]+=1
+            elif card=="Ripristino creature":
+                hurt=[c for c in p.all_creatures() if c.hp<c.maxhp]
+                missing=sum(c.maxhp-c.hp for c in hurt)
+                if missing>=3 or any(c.maxhp-c.hp>=2 and creature_value(c)>=6 for c in hurt) \
+                   or (secondary and missing>=2):  # mana altrimenti brucia
+                    def effect():
+                        n=sum(c.maxhp-c.hp for c in p.all_creatures())
+                        for c in p.all_creatures(): c.hp=c.maxhp
+                        p.effects["ripristino_creature"]+=n
+            elif card=="Ripristino strutture":
+                damaged=[st for st in p.all_structures() if st.hits>0]
+                if sum(st.hits for st in damaged)>=2 or any(
+                        st.hits>=st.maxhits-1 and structure_value(st)>=4 for st in damaged):
+                    def effect():
+                        n=sum(st.hits for st in p.all_structures())
+                        for st in p.all_structures(): st.hits=0
+                        p.effects["ripristino_strutture"]+=n
+            elif kind=="Incantesimo":
+                # Bersaglio: un Terreno (lane). Resta attaccato per la
+                # durata in turni del controllore del Terreno.
+                target=None  # (proprietario lane, indice lane, tipo scelto)
+                if card=="Pioggia":
+                    best=None
+                    for i,ln in enumerate(opp.lanes):
+                        if not ln.terrain or ln.age<1: continue
+                        prod=s.lane_production(ln)
+                        if not prod: continue
+                        tipo=max(prod,key=lambda k:(prod[k],k==opp.element))
+                        score=(prod[tipo],sum(prod.values()))
+                        if best is None or score>best[0]: best=(score,i,tipo)
+                    if best: target=(opp,best[1],best[2])
+                elif card=="Serenità":
+                    lanes=[i for i,ln in enumerate(p.lanes) if ln.terrain and ln.creatures]
+                    if lanes:
+                        i=max(lanes,key=lambda i:(len(p.lanes[i].creatures),
+                            sum(creature_value(c) for c in p.lanes[i].creatures)))
+                        if len(p.lanes[i].creatures)>=2 or \
+                           max(creature_value(c) for c in p.lanes[i].creatures)>=7:
+                            target=(p,i,None)
+                elif card=="Naturalizzare":
+                    lanes=[i for i,ln in enumerate(p.lanes) if ln.terrain and ln.age>=1]
+                    if lanes and any(c!=card and total_cost(c)>=2 for c in p.hand):
+                        target=(p,lanes[0],None)
+                elif card=="Necrosi":
+                    lanes=[i for i,ln in enumerate(opp.lanes) if ln.terrain and ln.creatures]
+                    if lanes:
+                        i=max(lanes,key=lambda i:(len(opp.lanes[i].creatures),
+                            sum(creature_value(c) for c in opp.lanes[i].creatures)))
+                        crs=opp.lanes[i].creatures
+                        if len(crs)>=2 or max(creature_value(c) for c in crs)>=6:
+                            target=(opp,i,None)
+                if target:
+                    owner_lane,i,tipo=target
+                    def effect(owner_lane=owner_lane,i=i,tipo=tipo,card=card):
+                        owner_lane.lanes[i].enchantments.append(
+                            {"name":card,"owner":p.idx,
+                             "turns":cextra(card).get("durata",3),"tipo":tipo})
+                        p.effects[f"incantesimo_{card}"]+=1
+                        s.refresh_auras(owner_lane)
+            elif card=="Igiene mentale":
+                if p.reliquie:
+                    def effect():
+                        s.draw_card(p,card); s.gain_life(p,2,card)
+                        p.effects["igiene_mentale"]+=1
+            elif card=="Bisturi di mana":
+                saving=sum(min(2,ccost(c).get("Generico",0)) for c in p.hand
+                           if c!=card and ctype(c).startswith("Magia"))
+                if p.reliquie and not secondary and saving>=3:
+                    effect=lambda: None  # sconto in oggetto_effect (riuso Monti)
+            elif card=="Ansiolitico d'emergenza":
+                if p.reliquie:
+                    t=s.spell_target(opp,lambda c:c.atk>=2 and not c.pacifizzata
+                                     and not c.covered)
+                    if t:
+                        def effect(t=t):
+                            t.pacifizzata=True; p.effects["pacifizza"]+=1
+            elif card=="Elisir abietto":
+                # IA: Furiosa su creatura avversaria che i nostri bloccanti
+                # in quella lane uccidono (attacco forzato suicida), oppure
+                # su propria creatura grossa a vita avversaria bassa.
+                t=s.spell_target(opp,lambda c:c.atk>=2 and not c.furiosa
+                                 and not c.pacifizzata and not c.covered and any(
+                                     b.atk>=c.hp and (b.hp>c.atk
+                                     or creature_value(b)<creature_value(c))
+                                     for b in s.eligible_blockers(p,opp,c,c.lane)))
+                if t:
+                    def effect(t=t):
+                        t.furiosa=True; p.effects["furiosa_avversaria"]+=1
+                elif not secondary and opp.life<=6:
+                    mine=[c for c in p.all_creatures() if c.atk>=3 and not c.covered
+                          and not c.sick and not c.furiosa and not c.pacifizzata]
+                    if mine:
+                        t=max(mine,key=lambda c:c.atk)
+                        def effect(t=t):
+                            t.furiosa=True; p.effects["furiosa_propria"]+=1
+            elif card=="Architettare":
+                dead=[c for c in p.grave if ctype(c)=="Struttura"]
+                if dead:
+                    card_dead=max(dead,key=lambda c:structure_value(
+                        Structure(c,0))+total_cost(c))
+                    if structure_value(Structure(card_dead,0))>=4:
+                        def effect(card_dead=card_dead):
+                            if card_dead in p.grave:
+                                p.grave.remove(card_dead); p.hand.append(card_dead)
+                                p.effects["architettare"]+=1
             elif cextra(card).get("reliquia"):
                 # Reliquie restano in campo; IA le gioca se utili/abbordabili
                 useful=True
@@ -1756,7 +2046,7 @@ class Game:
                         if card=="Pietra di legno": s.activate_reliquia(p,opp,card)
             if effect is not None:
                 s.pay_card(p,card); p.hand.remove(card); p.played[card]+=1
-                s.magic_played(p,card)
+                if kind.startswith("Magia"): s.magic_played(p,card)
                 if s.try_counter(p,card):
                     p.grave.append(card); continue
                 redir=s.levitazione_redirect(p,opp,card)
@@ -1764,8 +2054,8 @@ class Game:
                     effect=s.redirected_effect(p,opp,card,redir)
                     if effect is None:
                         p.grave.append(card); continue  # nessun bersaglio legale: si risolve a vuoto
-                if cextra(card).get("reliquia"):
-                    effect()  # resta in campo, non in cimitero
+                if cextra(card).get("reliquia") or kind=="Incantesimo":
+                    effect()  # resta in campo (reliquia / sul Terreno)
                 else:
                     p.grave.append(card); effect()
                     if kind in ("Magia oggetto","Magia oggetto reliquia"):
@@ -1809,6 +2099,10 @@ class Game:
             return effect
         if card=="Sacca di Poter":
             return lambda: setattr(t,"hp",t.maxhp)
+        if card=="Ansiolitico d'emergenza":
+            return lambda: setattr(t,"pacifizzata",True)
+        if card=="Elisir abietto":
+            return lambda: setattr(t,"furiosa",True)
         return None
     def activate_reliquia(s,p,opp,card):
         if card in p.reliquie_usate: return False
@@ -1833,7 +2127,13 @@ class Game:
             p.monti_oggetti+=1
             if p.monti_oggetti>=5: p.monti_oggetti=0; p.monti_riuso+=1
         for _ in range(uses):
-            if card=="Cristallo di Botan":
+            if card=="Bisturi di mana":
+                if p.reliquie:
+                    # Magie in mano -2 generico fino a fine turno (il riuso
+                    # Monti cumula lo sconto, come ripete gli altri oggetti)
+                    p.bisturi_discount+=2; p.bisturi_turn=s.turn
+                    p.effects["bisturi_sconto"]+=1
+            elif card=="Cristallo di Botan":
                 if len(p.hand)>=2:
                     s.discard_worst(p); s.discard_worst(p)
                     p.mana["Mente"]=p.mana.get("Mente",0)+3
@@ -1898,6 +2198,7 @@ class Game:
         for ln in p.lanes:
             for cr in ln.creatures:
                 if cr.covered or cr.suspended or cr.name=="Rottami": continue
+                if cextra(cr.name).get("non_copribile"): continue  # Testuggine
                 for st in ln.structures:
                     if sum(1 for c in p.all_creatures() if c.covered is st)>=2: continue
                     if st.name=="Torre di controllo": continue  # non puo' coprire creature
@@ -2071,12 +2372,14 @@ class Game:
             if st.name!="Vegefabbrica di vegetorture": continue
             covered=[c for c in p.lanes[st.lane].creatures if c.covered is st]
             targets=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended
+                     and not cextra(c.name).get("non_copribile")
                      and puo_restare(c.name,p.lanes[st.lane].terrain)]
             if covered and targets and p.vegetali>=2 \
                and creature_value(max(targets,key=creature_value))>=creature_value(covered[0])+4:
                 def steal():
                     cov=[c for c in p.lanes[st.lane].creatures if c.covered is st]
                     tg=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended
+                        and not cextra(c.name).get("non_copribile")
                         and puo_restare(c.name,p.lanes[st.lane].terrain)]
                     if not cov or not tg: return
                     s.kill_creature(p,cov[0],"Vegefabbrica di vegetorture")
@@ -2194,6 +2497,7 @@ class Game:
             if def_pl.lanes[i].terrain=="Giardini superiori":
                 atks=sorted((c.atk for c in att_pl.lanes[i].creatures
                              if not c.covered and not c.suspended and c.atk>0
+                             and not c.pacifizzata
                              and c.trascendenza and c.uid not in exclude_att),reverse=True)
                 nblock=sum(1 for c in def_pl.lanes[i].creatures
                            if not c.covered and not c.suspended and c.trascendenza
@@ -2201,6 +2505,7 @@ class Game:
             else:
                 atks=sorted((c.atk for c in att_pl.lanes[i].creatures
                              if not c.covered and not c.suspended and c.atk>0
+                             and not c.pacifizzata
                              and c.uid not in exclude_att),reverse=True)
                 nblock=sum(1 for c in def_pl.lanes[i].creatures
                            if not c.covered and not c.suspended
@@ -2229,7 +2534,7 @@ class Game:
         attackers=[]
         for i,ln in enumerate(p.lanes):
             for cr in ln.creatures:
-                if cr.covered or cr.sick or cr.suspended or cr.atk<=0: continue
+                if cr.covered or cr.sick or cr.suspended or cr.atk<=0 or cr.pacifizzata: continue
                 if opp.lanes[i].terrain=="Giardini superiori" and not cr.trascendenza: continue
                 attackers.append((i,cr))
         attackers.sort(key=lambda x:-x[1].atk)
@@ -2257,7 +2562,10 @@ class Game:
                 net=(creature_value(b) if b_dies else 0.3*eff_atk) \
                    -(creature_value(cr) if a_dies else 0.3*b_atk)
                 exp_bonus=2 if cr.name in ("G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2") else 0
-                if s.ia[p.idx]!="debole":
+                if s.ia[p.idx]!="debole" and not cr.furiosa:
+                    # Furiosa: attacca ogni turno se puo', anche in scambio
+                    # perdente (resta bloccata da Globo/tassa non pagabile/
+                    # copertura/sospensione/mal d'evocazione)
                     # scambio + lookahead al contrattacco del prossimo turno
                     look=s.lookahead_trade(p,opp,cr,b,a_dies,b_dies)
                     if net+exp_bonus+look < -1:

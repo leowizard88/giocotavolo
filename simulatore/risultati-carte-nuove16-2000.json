@@ -1,0 +1,824 @@
+{
+  "partite_per_matchup": 2000,
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "seme_base": 16122020,
+  "matchup": {
+    "mente vs botanico": {
+      "vittorie_primo_mazzo_su_100": 82,
+      "vittorie_per_mazzo": {
+        "mente": 1637,
+        "botanico": 363
+      },
+      "primo_vince_su_100": 50,
+      "turni_mediana": 16,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 0,
+        "Pioggia": 706,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 510,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 238,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 2069,
+        "Architettare": 0,
+        "Stregone della solitudine": 941,
+        "Endocanalizzatore": 619
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 10898,
+        "stregone_solo_pesca": 770,
+        "incantesimo_Pioggia": 706,
+        "stregone_copertura": 530,
+        "igiene_mentale": 510,
+        "incantesimo_scaduto": 427,
+        "pacifizza": 238,
+        "endocanalizzatore": 136
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          516
+        ],
+        [
+          "Fantamasma",
+          332
+        ],
+        [
+          "Studioso generico",
+          242
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          209
+        ],
+        [
+          "Anziano",
+          184
+        ]
+      ]
+    },
+    "mente vs luce": {
+      "vittorie_primo_mazzo_su_100": 75,
+      "vittorie_per_mazzo": {
+        "mente": 1492,
+        "luce": 508
+      },
+      "primo_vince_su_100": 51,
+      "turni_mediana": 15,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 89,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 1004,
+        "Pioggia": 640,
+        "Serenità": 882,
+        "Naturalizzare": 774,
+        "Necrosi": 0,
+        "Igiene mentale": 448,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 333,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 1944,
+        "Architettare": 227,
+        "Stregone della solitudine": 875,
+        "Endocanalizzatore": 526
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 9186,
+        "incantesimo_scaduto": 1334,
+        "incantesimo_Serenità": 882,
+        "incantesimo_Naturalizzare": 774,
+        "stregone_solo_pesca": 765,
+        "incantesimo_Pioggia": 640,
+        "igiene_mentale": 448,
+        "stregone_copertura": 398,
+        "pacifizza": 333,
+        "architettare": 227,
+        "ripristino_creature": 223,
+        "endocanalizzatore": 116,
+        "cannibale_reliquia": 40
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          526
+        ],
+        [
+          "Fantamasma",
+          300
+        ],
+        [
+          "Studioso generico",
+          198
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          189
+        ],
+        [
+          "Negania dei Fiori",
+          178
+        ]
+      ]
+    },
+    "mente vs meccanico": {
+      "vittorie_primo_mazzo_su_100": 76,
+      "vittorie_per_mazzo": {
+        "mente": 1521,
+        "meccanico": 479
+      },
+      "primo_vince_su_100": 51,
+      "turni_mediana": 16,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 0,
+        "Pioggia": 729,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 541,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 239,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 2057,
+        "Architettare": 0,
+        "Stregone della solitudine": 917,
+        "Endocanalizzatore": 616
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 9561,
+        "stregone_solo_pesca": 780,
+        "incantesimo_Pioggia": 729,
+        "igiene_mentale": 541,
+        "incantesimo_scaduto": 434,
+        "stregone_copertura": 428,
+        "pacifizza": 239,
+        "endocanalizzatore": 162
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          548
+        ],
+        [
+          "Fantamasma",
+          277
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          246
+        ],
+        [
+          "G.R. Imperfect Machine",
+          187
+        ],
+        [
+          "Studioso generico",
+          177
+        ]
+      ]
+    },
+    "mente vs mente": {
+      "vittorie_primo_mazzo_su_100": 50,
+      "vittorie_per_mazzo": {
+        "mente": 2000
+      },
+      "primo_vince_su_100": 50,
+      "turni_mediana": 15,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 0,
+        "Pioggia": 1180,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 940,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 792,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 3896,
+        "Architettare": 0,
+        "Stregone della solitudine": 1624,
+        "Endocanalizzatore": 1054
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 16708,
+        "stregone_solo_pesca": 1284,
+        "incantesimo_Pioggia": 1180,
+        "igiene_mentale": 940,
+        "stregone_copertura": 710,
+        "incantesimo_scaduto": 708,
+        "pacifizza": 630,
+        "endocanalizzatore": 228,
+        "incantesimo_terreno_perso": 12
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          732
+        ],
+        [
+          "Fantamasma",
+          404
+        ],
+        [
+          "Studioso generico",
+          276
+        ],
+        [
+          "Anziano",
+          204
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          198
+        ]
+      ]
+    },
+    "mente-aggro vs mente-controllo": {
+      "vittorie_primo_mazzo_su_100": 84,
+      "vittorie_per_mazzo": {
+        "mente-controllo": 314,
+        "mente-aggro": 1686
+      },
+      "primo_vince_su_100": 50,
+      "turni_mediana": 16,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 35,
+        "Cannibale di pietra": 822,
+        "Pioggia": 747,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 457,
+        "Bisturi di mana": 263,
+        "Ansiolitico d'emergenza": 426,
+        "Elisir abietto": 164,
+        "Testuggine temporale": 455,
+        "Anziano": 2098,
+        "Architettare": 0,
+        "Stregone della solitudine": 849,
+        "Endocanalizzatore": 696
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 6992,
+        "incantesimo_Pioggia": 747,
+        "stregone_solo_pesca": 559,
+        "igiene_mentale": 457,
+        "incantesimo_scaduto": 445,
+        "pacifizza": 426,
+        "stregone_copertura": 357,
+        "bisturi_sconto": 263,
+        "furiosa_propria": 100,
+        "endocanalizzatore": 85,
+        "testuggine_pesca": 69,
+        "ripristino_strutture": 36,
+        "incantesimo_terreno_perso": 14,
+        "furiosa_avversaria": 3,
+        "cannibale_reliquia": 1
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          554
+        ],
+        [
+          "Fantamasma",
+          397
+        ],
+        [
+          "Studioso generico",
+          356
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          260
+        ],
+        [
+          "Anziano",
+          155
+        ]
+      ]
+    },
+    "mente-aggro vs botanico-aggro": {
+      "vittorie_primo_mazzo_su_100": 75,
+      "vittorie_per_mazzo": {
+        "mente-aggro": 1497,
+        "botanico-aggro": 503
+      },
+      "primo_vince_su_100": 54,
+      "turni_mediana": 13,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 727,
+        "Pioggia": 0,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 0,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 0,
+        "Elisir abietto": 187,
+        "Testuggine temporale": 0,
+        "Anziano": 1889,
+        "Architettare": 0,
+        "Stregone della solitudine": 746,
+        "Endocanalizzatore": 0
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 8232,
+        "stregone_solo_pesca": 620,
+        "stregone_copertura": 286,
+        "furiosa_propria": 181,
+        "furiosa_avversaria": 6,
+        "cannibale_reliquia_propria": 2
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          531
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          246
+        ],
+        [
+          "Negania dei Fiori",
+          206
+        ],
+        [
+          "Fantamasma",
+          198
+        ],
+        [
+          "Studioso generico",
+          185
+        ]
+      ]
+    },
+    "mente-controllo vs botanico-controllo": {
+      "vittorie_primo_mazzo_su_100": 62,
+      "vittorie_per_mazzo": {
+        "mente-controllo": 1229,
+        "botanico-controllo": 771
+      },
+      "primo_vince_su_100": 49,
+      "turni_mediana": 26,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 108,
+        "Cannibale di pietra": 0,
+        "Pioggia": 1232,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 1018,
+        "Bisturi di mana": 752,
+        "Ansiolitico d'emergenza": 553,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 747,
+        "Anziano": 0,
+        "Architettare": 0,
+        "Stregone della solitudine": 0,
+        "Endocanalizzatore": 1151
+      },
+      "effetti_carte_nuove": {
+        "incantesimo_Pioggia": 1232,
+        "igiene_mentale": 1018,
+        "incantesimo_scaduto": 1001,
+        "bisturi_sconto": 752,
+        "pacifizza": 553,
+        "endocanalizzatore": 267,
+        "testuggine_pesca": 222,
+        "ripristino_strutture": 110
+      },
+      "colpo_finale": [
+        [
+          "Fantamasma",
+          517
+        ],
+        [
+          "Studioso generico",
+          432
+        ],
+        [
+          "Negania dei Fiori",
+          273
+        ],
+        [
+          "Testuggine temporale",
+          186
+        ],
+        [
+          "Bombospino",
+          162
+        ]
+      ]
+    },
+    "mente vs botanico-aggro": {
+      "vittorie_primo_mazzo_su_100": 64,
+      "vittorie_per_mazzo": {
+        "mente": 1285,
+        "botanico-aggro": 715
+      },
+      "primo_vince_su_100": 52,
+      "turni_mediana": 15,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 0,
+        "Pioggia": 609,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 424,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 301,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 1895,
+        "Architettare": 0,
+        "Stregone della solitudine": 841,
+        "Endocanalizzatore": 527
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 8919,
+        "stregone_solo_pesca": 716,
+        "incantesimo_Pioggia": 609,
+        "igiene_mentale": 424,
+        "stregone_copertura": 385,
+        "incantesimo_scaduto": 340,
+        "pacifizza": 301,
+        "endocanalizzatore": 111
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          468
+        ],
+        [
+          "Negania dei Fiori",
+          295
+        ],
+        [
+          "Fantamasma",
+          272
+        ],
+        [
+          "Cavalier Arbusto",
+          172
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          149
+        ]
+      ]
+    },
+    "mente vs botanico-controllo": {
+      "vittorie_primo_mazzo_su_100": 82,
+      "vittorie_per_mazzo": {
+        "mente": 1639,
+        "botanico-controllo": 361
+      },
+      "primo_vince_su_100": 51,
+      "turni_mediana": 18,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 0,
+        "Pioggia": 760,
+        "Serenità": 0,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 598,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 318,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 2263,
+        "Architettare": 0,
+        "Stregone della solitudine": 1027,
+        "Endocanalizzatore": 667
+      },
+      "effetti_carte_nuove": {
+        "anziano_osserva": 11709,
+        "stregone_solo_pesca": 832,
+        "incantesimo_Pioggia": 760,
+        "igiene_mentale": 598,
+        "stregone_copertura": 520,
+        "incantesimo_scaduto": 476,
+        "pacifizza": 318,
+        "endocanalizzatore": 198
+      },
+      "colpo_finale": [
+        [
+          "Fantasma della spazzatura",
+          486
+        ],
+        [
+          "Fantamasma",
+          340
+        ],
+        [
+          "Studioso generico",
+          250
+        ],
+        [
+          "Anziano",
+          201
+        ],
+        [
+          "Drago volante dei novi pensieri",
+          175
+        ]
+      ]
+    },
+    "luce vs botanico": {
+      "vittorie_primo_mazzo_su_100": 54,
+      "vittorie_per_mazzo": {
+        "luce": 1091,
+        "botanico": 909
+      },
+      "primo_vince_su_100": 50,
+      "turni_mediana": 17,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 52,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 1201,
+        "Pioggia": 0,
+        "Serenità": 1050,
+        "Naturalizzare": 918,
+        "Necrosi": 0,
+        "Igiene mentale": 0,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 0,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 0,
+        "Architettare": 357,
+        "Stregone della solitudine": 0,
+        "Endocanalizzatore": 0
+      },
+      "effetti_carte_nuove": {
+        "incantesimo_scaduto": 1300,
+        "incantesimo_Serenità": 1050,
+        "incantesimo_Naturalizzare": 918,
+        "architettare": 357,
+        "ripristino_creature": 146
+      },
+      "colpo_finale": [
+        [
+          "Negania dei Fiori",
+          644
+        ],
+        [
+          "Maiale",
+          368
+        ],
+        [
+          "Florucertola",
+          298
+        ],
+        [
+          "Cannibale di pietra",
+          286
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          193
+        ]
+      ]
+    },
+    "luce vs meccanico": {
+      "vittorie_primo_mazzo_su_100": 54,
+      "vittorie_per_mazzo": {
+        "meccanico": 930,
+        "luce": 1070
+      },
+      "primo_vince_su_100": 50,
+      "turni_mediana": 17,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 108,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 1136,
+        "Pioggia": 0,
+        "Serenità": 1047,
+        "Naturalizzare": 896,
+        "Necrosi": 0,
+        "Igiene mentale": 0,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 0,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 0,
+        "Architettare": 265,
+        "Stregone della solitudine": 0,
+        "Endocanalizzatore": 0
+      },
+      "effetti_carte_nuove": {
+        "incantesimo_scaduto": 1238,
+        "incantesimo_Serenità": 1047,
+        "incantesimo_Naturalizzare": 896,
+        "architettare": 265,
+        "ripristino_creature": 258
+      },
+      "colpo_finale": [
+        [
+          "Negania dei Fiori",
+          338
+        ],
+        [
+          "Cannibale di pietra",
+          328
+        ],
+        [
+          "G.R. Imperfect Machine",
+          301
+        ],
+        [
+          "V.C. 34 Il Vagabondo",
+          254
+        ],
+        [
+          "G.R. Evolving Machine 0.1",
+          237
+        ]
+      ]
+    },
+    "luce-aggro vs botanico-aggro": {
+      "vittorie_primo_mazzo_su_100": 62,
+      "vittorie_per_mazzo": {
+        "luce-aggro": 1250,
+        "botanico-aggro": 750
+      },
+      "primo_vince_su_100": 54,
+      "turni_mediana": 13,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 0,
+        "Ripristino strutture": 0,
+        "Cannibale di pietra": 943,
+        "Pioggia": 0,
+        "Serenità": 773,
+        "Naturalizzare": 0,
+        "Necrosi": 0,
+        "Igiene mentale": 0,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 0,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 0,
+        "Architettare": 0,
+        "Stregone della solitudine": 0,
+        "Endocanalizzatore": 0
+      },
+      "effetti_carte_nuove": {
+        "incantesimo_Serenità": 773,
+        "incantesimo_scaduto": 314
+      },
+      "colpo_finale": [
+        [
+          "Negania dei Fiori",
+          692
+        ],
+        [
+          "Cavalier Arbusto",
+          538
+        ],
+        [
+          "Maiale",
+          279
+        ],
+        [
+          "Cannibale di pietra",
+          204
+        ],
+        [
+          "Florucertola",
+          179
+        ]
+      ]
+    },
+    "luce-controllo vs botanico-controllo": {
+      "vittorie_primo_mazzo_su_100": 46,
+      "vittorie_per_mazzo": {
+        "botanico-controllo": 1076,
+        "luce-controllo": 924
+      },
+      "primo_vince_su_100": 50,
+      "turni_mediana": 20,
+      "timeout": 0,
+      "giocate_carte_nuove": {
+        "Ripristino creature": 76,
+        "Ripristino strutture": 254,
+        "Cannibale di pietra": 0,
+        "Pioggia": 0,
+        "Serenità": 1179,
+        "Naturalizzare": 1115,
+        "Necrosi": 0,
+        "Igiene mentale": 0,
+        "Bisturi di mana": 0,
+        "Ansiolitico d'emergenza": 0,
+        "Elisir abietto": 0,
+        "Testuggine temporale": 0,
+        "Anziano": 0,
+        "Architettare": 402,
+        "Stregone della solitudine": 0,
+        "Endocanalizzatore": 0
+      },
+      "effetti_carte_nuove": {
+        "incantesimo_scaduto": 1692,
+        "incantesimo_Serenità": 1179,
+        "incantesimo_Naturalizzare": 1115,
+        "ripristino_strutture": 427,
+        "architettare": 402,
+        "ripristino_creature": 288
+      },
+      "colpo_finale": [
+        [
+          "Negania dei Fiori",
+          656
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          421
+        ],
+        [
+          "Bombospino",
+          397
+        ],
+        [
+          "Grande uomo verdura",
+          356
+        ],
+        [
+          "Bonosmaitropekia",
+          136
+        ]
+      ]
+    }
+  },
+  "giocate_carte_nuove_totali": {
+    "Ripristino creature": 325,
+    "Ripristino strutture": 397,
+    "Cannibale di pietra": 5833,
+    "Pioggia": 6603,
+    "Serenità": 4931,
+    "Naturalizzare": 3703,
+    "Necrosi": 0,
+    "Igiene mentale": 4936,
+    "Bisturi di mana": 1015,
+    "Ansiolitico d'emergenza": 3200,
+    "Elisir abietto": 351,
+    "Testuggine temporale": 1202,
+    "Anziano": 18111,
+    "Architettare": 1251,
+    "Stregone della solitudine": 7820,
+    "Endocanalizzatore": 5856
+  },
+  "effetti_carte_nuove_totali": {
+    "anziano_osserva": 82205,
+    "stregone_solo_pesca": 6326,
+    "incantesimo_Pioggia": 6603,
+    "stregone_copertura": 3614,
+    "igiene_mentale": 4936,
+    "incantesimo_scaduto": 9709,
+    "pacifizza": 3038,
+    "endocanalizzatore": 1303,
+    "incantesimo_Serenità": 4931,
+    "incantesimo_Naturalizzare": 3703,
+    "architettare": 1251,
+    "ripristino_creature": 915,
+    "cannibale_reliquia": 41,
+    "incantesimo_terreno_perso": 26,
+    "bisturi_sconto": 1015,
+    "furiosa_propria": 281,
+    "testuggine_pesca": 291,
+    "ripristino_strutture": 573,
+    "furiosa_avversaria": 9,
+    "cannibale_reliquia_propria": 2
+  }
+}

@@ -4,7 +4,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 ## Pool incompleti (proxy dichiarati)
 
-- **Luce**: POOL INCOMPLETO — PROXY: Luce ha solo Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) più Angelus Novus, Rosario, Confinamento, Praterie/Granaio/Caverna/Maiale secondo le vecchie liste; mancano creature/strutture/magie Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.
+- **Luce**: POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) e, tra le altre carte, Angelus Novus, Rosario, Ripristino creature, Architettare, Serenità e Confinamento; mancano creature e Strutture Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.
 - **Meccanico**: POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 1 Magia; un mazzo puro da 30 è impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata.
 
 ## Glossario (parole chiave definite una volta)
@@ -22,6 +22,8 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Infetta** — All'inizio del turno del controllore subisce 1 danno.
 - **Prione** — All'inizio del turno del controllore perde 1 attacco in modo permanente e subisce 1 danno. Quando infligge danno da combattimento a una creatura o lo subisce da una creatura, anche quella creatura contrae il Prione.
 - **Depressa** — Non può uscire dalla Struttura se non pagando il suo costo di evocazione (costo di mana della carta). Pagato il costo, esce e smette di essere Depressa. Se la Struttura viene distrutta, si scopre e smette di essere Depressa. Camera di prismi rende Depressa la creatura coperta: finché una creatura Depressa è coperta da Camera di prismi, l'avversario del suo controllore non può attivare Magie trappola (può comunque piazzarle coperte).
+- **Pacifizza / Pacifizzata** — Pacifizza una creatura: quella creatura diventa Pacifizzata. Una creatura Pacifizzata non può attaccare; può difendere e usare le sue abilità. Resta Pacifizzata finché resta in campo.
+- **Furiosa** — Una creatura Furiosa deve attaccare in ogni fase di combattimento del suo controllore, se può farlo. Resta Furiosa finché resta in campo. Furiosa non modifica attacco o vita.
 - **Studia** — Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.
 - **Dolore** — Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.
 - **Rianimare** — Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale.
@@ -32,6 +34,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Counter** — Annullare una carta mentre viene giocata, prima che entri in campo o si risolva. Vedi Pila di risposta.
 - **Pila di risposta** — Quando una carta viene giocata o un'abilità attivata/innescata viene annunciata, l'avversario può rispondere con Magie rapide e token Cubo di pseudohumus legali; poi il primo giocatore può rispondere a sua volta, e così via. Le risposte si risolvono in ordine inverso (l'ultima annunciata si risolve per prima). Una carta annullata va al cimitero senza risolversi. Le Magie trappola, una volta rivelate, non sono rispondibili con Magie rapide. I costi si pagano all'annuncio e non vengono rimborsati se la carta viene annullata.
 - **Reliquia** — Magia che resta in campo dopo essere stata giocata, finché non viene distrutta o sacrificata. Non è una creatura né una Struttura: non occupa slot e non può essere attaccata.
+- **Incantesimo** — Tipo di carta a sé, che si gioca come una Magia normale (fase principale o secondaria del proprio turno) su un Terreno bersaglio e resta attaccato a quel Terreno per la durata scritta sulla carta; poi va al cimitero. Ai fini di inneschi ed effetti che riguardano le Magie giocate, conta come una Magia; in campo non è una creatura, una Struttura né una reliquia, non occupa slot Struttura e non può essere attaccato. La durata si conta in turni del controllore del Terreno incantato: un contatore viene rimosso alla fine di ciascuno di quei turni e, rimosso l'ultimo, l'Incantesimo va al cimitero. Se il Terreno lascia il campo, l'Incantesimo va al cimitero.
 - **Leggendaria** — Massimo 1 copia nel mazzo. Se ne controlli già una con lo stesso nome, non puoi giocarne un'altra.
 - **Solace** — Abilità attivata dal cimitero, come scritto sulla carta.
 - **Sigilla** — Vedi Purghe di Porcupine: rievocazione pagando 2 mana Sangue e sacrificando una creatura.
@@ -43,6 +46,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Studiato** — Una creatura ha completato uno Studio quando è rimasta coperta da Sala studi o Biblioliblioteca per 2 turni di studio. Lo stato di studiata è permanente finché resta in campo, anche se poi viene coperta da un'altra Struttura; se lascia il campo, lo perde. Gli effetti di Fantamasma e Agorà dell'agape valgono per le creature studiate in campo.
 - **Limite di mano** — Alla fine del tuo turno, se hai più di 6 carte in mano, scarta carte a tua scelta finché ne restano 6. Vale per entrambi i giocatori, in ogni turno.
 - **Danno diretto** — Danno inflitto a un giocatore da una creatura attaccante non difesa (o difeso solo in parte secondo le regole di combattimento). Agorrare si innesca su questo danno, non su danni da effetti di carte.
+- **Cura** — Curare una creatura: rimuovere tutti i danni da essa, riportandola alla sua vita massima; non aumenta la vita massima e non rianima creature al cimitero. Curare una Struttura: rimuovere tutti i colpi subiti. Le cure a un giocatore fanno guadagnare vita come scritto sulla carta.
 
 ## Carte
 
@@ -85,6 +89,11 @@ Innesco — All'inizio della tua fase Produzioni, puoi convertire in vegetali qu
 Terreno · produce 1 Sangue, 0 slot Struttura · stato: definitiva
 
 Innesco — Ogni volta che una creatura avversaria attacca questa lane, quella creatura subisce 1 danno prima della scelta dei difensori. Innesco — Quando una tua creatura in questa lane va al cimitero, Sigilla: puoi rievocarla in questa lane pagando 2 mana Sangue e sacrificando una creatura che controlli.
+
+### Necrosi
+Incantesimo · 1 Sangue, 2 Generico · stato: definitiva
+
+Incantesimo su un Terreno bersaglio per 3 turni. Innesco — All'inizio del turno del controllore di questo Terreno, ogni creatura in questa lane, coperta o scoperta, subisce 1 danno.
 
 ### Luria (Citta)
 Terreno · produce 2 Luce, 2 slot Struttura · stato: definitiva
@@ -241,6 +250,21 @@ Magia rapida · 1 Luce · stato: definitiva
 
 Rapida — Bersaglio: una creatura. Effetto: la sua vita massima aumenta di 1 in modo permanente e recupera 1 vita.
 
+### Ripristino creature
+Magia normale · 1 Luce, 2 Generico · stato: definitiva
+
+Cura tutte le creature che controlli, coperte o scoperte.
+
+### Architettare
+Magia normale · 2 Luce · stato: definitiva
+
+Riprendi in mano una carta Struttura bersaglio dal tuo cimitero.
+
+### Serenità
+Incantesimo · 1 Luce, 2 Generico · stato: definitiva
+
+Incantesimo su un Terreno bersaglio per 4 turni. Continuo — Le creature in questa lane hanno +2 vita massima.
+
 ### Olio per guarnizioni
 Magia rapida · 3 Generico, 1 Meccanico · stato: definitiva
 
@@ -276,6 +300,16 @@ Magia normale · 4 Generico · stato: definitiva
 
 Tutte le creature scoperte in campo diventano Poltiglia di carne 2/2 e perdono tutte le abilità. Le creature coperte non vengono trasformate. I counter restano.
 
+### Ripristino strutture
+Magia normale · 4 Generico · stato: definitiva
+
+Cura tutte le Strutture che controlli.
+
+### Elisir abietto
+Magia normale · 3 Generico · stato: definitiva
+
+Una creatura bersaglio diventa Furiosa.
+
 ### Lilla oscuro
 Magia oggetto · Leggendaria · 4 Botanico · stato: definitiva
 
@@ -285,6 +319,11 @@ Leggendaria. Innesco — Quando entra in campo, Germoglia e ottieni Rinvigorisci
 Magia oggetto · 1 Botanico, 1 Generico · stato: definitiva
 
 Resta in campo fino alla fine del turno. Attivata (in qualunque momento, più volte) — Paga 4 vegetali: aggiungi 1 mana Botanico.
+
+### Naturalizzare
+Incantesimo · 1 Botanico, 2 Generico · stato: definitiva
+
+Incantesimo su un Terreno bersaglio per 3 turni. Continuo — Questo Terreno produce 1 mana Botanico aggiuntivo. La produzione aggiuntiva non cambia l'identità di mana del Terreno.
 
 ### Treno dei tulipani
 Struttura · 1 Generico · stato: definitiva
@@ -375,6 +414,11 @@ Forma assunta tramite Carnificazione. Nessuna abilità.
 Magia normale · 4 Generico · stato: definitiva
 
 Ogni giocatore, per ciascuna delle proprie Strutture vuote, sceglie una propria creatura scoperta e la mette coperta da quella Struttura (una creatura per Struttura, rispettando l'identità di mana della lane). Le altre creature scoperte di quel giocatore vanno al cimitero. Tutte le creature coperte diventano Depresse.
+
+### Cannibale di pietra
+Creatura · Golem · 4 Generico 3/5 · stato: definitiva
+
+Innesco — Quando questa creatura va al cimitero, distruggi una Magia reliquia bersaglio.
 
 ### Angelus Novus
 Creatura · Mitica Leggendaria · 4 Luce 0/1 · stato: definitiva
@@ -640,3 +684,43 @@ Reliquia. Continuo — Ogni giocatore deve pagare 1 mana generico per ogni creat
 Magia normale · 2 Mente, 1 Generico · stato: definitiva
 
 Distruggi una Magia reliquia bersaglio.
+
+### Anziano
+Creatura · Umano · 1 Mente 1/1 · stato: definitiva
+
+Innesco — Ogni volta che peschi una carta, Osserva 1.
+
+### Stregone della solitudine
+Creatura · Umano Stregone · 2 Mente, 1 Generico 2/2 · stato: definitiva
+
+Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — Ogni volta che peschi una carta, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola: non paghi il costo di spostamento e non usi lo spostamento del turno.
+
+### Testuggine temporale
+Creatura · Bestia · 4 Mente 2/4 · stato: definitiva
+
+Non può essere coperta da una Struttura. Incorruttibile. Innesco — Ogni volta che questa creatura subisce danno, pesca una carta, anche se quel danno la uccide.
+
+### Pioggia
+Incantesimo · 1 Mente, 2 Generico · stato: definitiva
+
+Incantesimo su un Terreno bersaglio per 3 turni. Quando giochi questa carta, scegli un tipo di mana prodotto da quel Terreno. Continuo — Quel Terreno produce 1 mana in meno del tipo scelto, minimo 0. La produzione ridotta non cambia l'identità di mana del Terreno.
+
+### Igiene mentale
+Magia normale · 2 Mente · stato: definitiva
+
+Se controlli una Magia reliquia, pesca una carta e guadagni 2 vita.
+
+### Bisturi di mana
+Magia oggetto · 2 Mente · stato: definitiva
+
+Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 2 mana generico in meno. Si cumula; il costo generico non scende sotto 0.
+
+### Ansiolitico d'emergenza
+Magia rapida · 2 Mente · stato: definitiva
+
+Rapida — Se controlli una Magia reliquia, Pacifizza una creatura bersaglio.
+
+### Endocanalizzatore
+Magia reliquia · 2 Mente, 1 Generico · stato: definitiva
+
+Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente. Se lo fai, infliggi 2 danni a un giocatore bersaglio.

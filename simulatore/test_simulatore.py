@@ -318,7 +318,7 @@ class TestMente(unittest.TestCase):
          "Simulatore di finzioni","Inciampare"]
         for c in attese: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
-        self.assertIn("Inciampare",DECKS["mente"]["carte"])
+        self.assertIn("Pioggia",DECKS["mente"]["carte"])  # Inciampare fuori dal mazzo 2026-12-20 (16 carte nuove)
         self.assertTrue(validate_deck(["Fossa Aberrante"]+["Maiale"]*29))
         for a,b in [("mente","botanico"),("mente","luce"),("mente","meccanico")]:
             g=play_game(11,deck_a=a,deck_b=b); g.check()
@@ -717,15 +717,15 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),119)
+        self.assertEqual(len(CARDS),135)  # 119 + 16 carte nuove 2026-12-20
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
                   "Banca di mana","Fantasma della spazzatura","Fantamasma",
-                  "Drago volante dei novi pensieri","Sismocronimetro alato",
-                  "Legge caldaica","Multa mentale","Cristallo di Botan",
-                  "Levitazione","Agorrare","Pietra di Howller","Manipolazione",
-                  "Legge imparziale"):
+                  "Drago volante dei novi pensieri",
+                  "Legge caldaica","Multa mentale",
+                  "Levitazione","Pietra di Howller","Manipolazione",
+                  "Legge imparziale"):  # Sismocronimetro/Cristallo/Agorrare fuori dal mazzo (16 nuove)
             self.assertIn(c,DECKS["mente"]["carte"],c)
     def test_camera_prismi_blocca_trappole(self):
         g=fresh("mente","botanico"); p,opp=g.players
@@ -892,6 +892,198 @@ class TestCarteNuove20261220(unittest.TestCase):
             self.assertEqual(sum(p.card_count() for p in g.players),60)
 
 if __name__=="__main__": unittest.main()
+
+class TestCarteNuove16_20261220(unittest.TestCase):
+    """16 carte Leonardo 2026-12-20, pool 135. Incantesimi su Terreno con
+    durata in turni del controllore del Terreno; Bisturi sconto fino a
+    fine turno; Pacifizza/Furiosa permanenti."""
+    NUOVE=["Ripristino creature","Ripristino strutture","Cannibale di pietra",
+     "Pioggia","Serenità","Naturalizzare","Necrosi","Igiene mentale",
+     "Bisturi di mana","Ansiolitico d'emergenza","Elisir abietto",
+     "Testuggine temporale","Anziano","Architettare",
+     "Stregone della solitudine","Endocanalizzatore"]
+    def test_pool_tipi_costi_mazzi(self):
+        self.assertEqual(len(CARDS),135)
+        for c in self.NUOVE: self.assertIn(c,CARDS)
+        from simulatore import ccost
+        self.assertEqual(ctype("Pioggia"),"Incantesimo")
+        self.assertEqual(ccost("Pioggia"),{"Mente":1,"Generico":2})
+        self.assertEqual(ccost("Necrosi"),{"Sangue":1,"Generico":2})
+        self.assertEqual(ccost("Testuggine temporale"),{"Mente":4})
+        self.assertEqual(ccost("Endocanalizzatore"),{"Mente":2,"Generico":1})
+        for c in ("Anziano","Stregone della solitudine","Endocanalizzatore",
+                  "Igiene mentale","Ansiolitico d'emergenza","Pioggia"):
+            self.assertIn(c,DECKS["mente"]["carte"],c)
+        for c in ("Ripristino creature","Serenità",
+                  "Naturalizzare","Architettare","Cannibale di pietra"):
+            self.assertIn(c,DECKS["luce"]["carte"],c)
+        self.assertIn("Ripristino strutture",DECKS["luce-controllo"]["carte"])
+        for name in ("mente","mente-aggro","mente-controllo","luce",
+                     "luce-aggro","luce-controllo"):
+            self.assertEqual(validate_deck(DECKS[name]["carte"]),[],name)
+    def test_incantesimi_durata_pioggia_naturalizzare(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        set_terrain(g,opp,"Agorà dell'agape",1)
+        opp.deck=["Maiale"]*len(opp.deck); p.deck=["Maiale"]*len(p.deck)
+        p.hand=["Pioggia"]; p.mana=Counter({"Mente":1,"Generico":2}); fix(g)
+        g.play_spells(p,opp)
+        ench=opp.lanes[1].enchantments
+        self.assertEqual(len(ench),1)
+        self.assertEqual((ench[0]["tipo"],ench[0]["turns"]),("Mente",3))
+        self.assertEqual(g.lane_production(opp.lanes[1]),{"Mente":1})  # 2-1
+        for turni_rimasti in (2,1):
+            g.play_turn(1)
+            self.assertEqual(opp.lanes[1].enchantments[0]["turns"],turni_rimasti)
+        g.play_turn(1)  # terzo turno avversario: scade
+        self.assertEqual(opp.lanes[1].enchantments,[])
+        self.assertIn("Pioggia",p.grave)
+        self.assertEqual(g.lane_production(opp.lanes[1]),{"Mente":2})
+        g.check()
+        # Naturalizzare: +1 Botanico per 3 turni propri
+        g2=fresh("botanico","botanico"); a,b=g2.players
+        a.deck=["Lillà oscuro"]*len(a.deck)
+        a.hand=["Naturalizzare","Maiale"]; a.mana=Counter({"Botanico":1,"Generico":2}); fix(g2)
+        g2.play_spells(a,b)
+        self.assertEqual(g2.lane_production(a.lanes[1]),{"Botanico":2})  # Campo 1+1
+        for _ in range(3): g2.play_turn(0)
+        self.assertEqual(a.lanes[1].enchantments,[])
+        self.assertIn("Naturalizzare",a.grave); g2.check()
+    def test_incantesimi_serenita_necrosi(self):
+        g=fresh("luce","botanico"); p,opp=g.players
+        p.deck=["Lillà oscuro"]*len(p.deck)
+        c1=add(g,p,"Agricoltore solitario"); c2=add(g,p,"Piccolo uomo verdura")
+        hp0=(c1.maxhp,c2.maxhp)
+        p.hand=["Serenità"]; p.mana=Counter({"Luce":1,"Generico":2}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual((c1.maxhp,c2.maxhp),(hp0[0]+2,hp0[1]+2))
+        self.assertEqual((c1.hp,c2.hp),(hp0[0]+2,hp0[1]+2))
+        for _ in range(4): g.play_turn(0)
+        self.assertEqual(p.lanes[1].enchantments,[])
+        self.assertEqual((c1.maxhp,c2.maxhp),hp0); g.check()
+        # Necrosi: -1 vita/turno per 3 turni del controllore del Terreno
+        g2=fresh("mente","botanico"); a,b=g2.players
+        b.deck=["Lillà oscuro"]*len(b.deck)
+        neg=add(g2,b,"Negania dei Fiori"); bom=add(g2,b,"Bombospino")
+        a.hand=["Necrosi"]; a.mana=Counter({"Sangue":1,"Generico":2}); fix(g2)
+        g2.play_spells(a,b)
+        self.assertEqual(len(b.lanes[1].enchantments),1)
+        g2.play_turn(1)
+        self.assertEqual((neg.hp,bom.hp),(1,2))
+        g2.play_turn(1)
+        self.assertNotIn(neg,b.lanes[1].creatures); self.assertEqual(bom.hp,1)
+        g2.play_turn(1)
+        self.assertNotIn(bom,b.lanes[1].creatures)
+        self.assertEqual(b.lanes[1].enchantments,[]); g2.check()
+    def test_cure_ripristino(self):
+        g=fresh("luce","botanico"); p,opp=g.players
+        c1=add(g,p,"Grande uomo verdura"); c2=add(g,p,"Negania dei Fiori")
+        c1.hp=1; c2.hp=1  # mancano 3+1=4 vita
+        st1=add_st(g,p,"Sede del seme"); st2=add_st(g,p,"Granaio")
+        st1.hits=1; st2.hits=1
+        p.hand=["Ripristino creature","Ripristino strutture"]
+        p.mana=Counter({"Luce":1,"Generico":6}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual((c1.hp,c2.hp),(c1.maxhp,c2.maxhp))
+        self.assertEqual((st1.hits,st2.hits),(0,0))
+        self.assertEqual(p.effects["ripristino_creature"],4)
+        self.assertEqual(p.effects["ripristino_strutture"],2)
+    def test_pacifizza_e_furiosa(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        atk=add(g,opp,"Negania dei Fiori"); atk.sick=False
+        p.hand=["Ansiolitico d'emergenza"]; p.mana=Counter({"Mente":2}); fix(g)
+        g.play_spells(p,opp)  # senza reliquia: non si gioca
+        self.assertIn("Ansiolitico d'emergenza",p.hand); self.assertFalse(atk.pacifizzata)
+        p.reliquie=["Endocanalizzatore"]; fix(g)
+        g.play_spells(p,opp)
+        self.assertTrue(atk.pacifizzata)
+        life=p.life; g.combat(opp,p)
+        self.assertEqual(p.life,life)  # non attacca piu'
+        # Furiosa: attacco forzato in scambio perdente
+        g2=fresh("mente","botanico"); a,b=g2.players
+        set_terrain(g2,a,"Viadotto qualunque",1)
+        blocker=add(g2,a,"Grande uomo verdura")  # 3/4
+        victim=add(g2,b,"Negania dei Fiori"); victim.sick=False  # 2/2
+        a.hand=["Elisir abietto"]; a.mana=Counter({"Generico":3}); fix(g2)
+        g2.play_spells(a,b)
+        self.assertTrue(victim.furiosa)
+        g2.combat(b,a)
+        self.assertNotIn(victim,b.lanes[1].creatures)  # muore attaccando
+        self.assertEqual(blocker.hp,2)
+    def test_testuggine(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        test=add(g,p,"Testuggine temporale")
+        self.assertTrue(test.incorruttibile)
+        self.assertIsNone(g.spell_target(p))  # non bersagliabile dall'avversario
+        st=add_st(g,p,"Sala studi"); p.mana=Counter({"Generico":1}); p.moved=False
+        g.cover_move(p,opp)
+        self.assertIsNone(test.covered)  # non copribile
+        n=len(p.hand); g.damage_creature(p,test,1,"test")
+        self.assertEqual(len(p.hand),n+1)  # subisce danno: peschi
+        g.damage_creature(p,test,99,"test")  # anche se muore
+        self.assertNotIn(test,p.lanes[1].creatures)
+        self.assertEqual(len(p.hand),n+2)
+    def test_endocanalizzatore_e_reliquie(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.reliquie=["Endocanalizzatore"]; fix(g)
+        p.mana=Counter({"Mente":2}); life=opp.life
+        g.draw_card(p,"test")
+        self.assertEqual(opp.life,life-2)  # paga 1 Mente: 2 danni
+        self.assertEqual(p.mana.get("Mente",0),1)
+        p.mana=Counter(); g.draw_card(p,"test")
+        self.assertEqual(opp.life,life-2)  # senza Mente non paga
+        # letale: paga anche con 1 solo Mente
+        opp.life=2; p.mana=Counter({"Mente":1})
+        g.draw_card(p,"test")
+        self.assertEqual(g.winner,0)
+        # Igiene mentale + Bisturi di mana con reliquia
+        g2=fresh("mente","botanico"); a,b=g2.players
+        victim=add(g2,b,"Grande uomo verdura")
+        a.reliquie=["Endocanalizzatore"]; fix(g2)
+        a.hand=["Igiene mentale"]; a.mana=Counter({"Mente":2}); life=a.life; fix(g2)
+        g2.play_spells(a,b)
+        self.assertEqual(a.life,life+2); self.assertEqual(len(a.hand),1)  # pesca
+        a.hand=["Bisturi di mana","Inciampare","Sfondacatrami"]
+        a.mana=Counter({"Mente":3,"Generico":1}); fix(g2)
+        g2.play_spells(a,b)  # Bisturi prima: Inciampare 1M+1G invece di 1M+3G
+        self.assertNotIn(victim,b.lanes[1].creatures)
+        self.assertEqual(a.bisturi_discount,2)
+        self.assertEqual(g2.card_cost(a,"Sfondacatrami"),{"Mente":2})
+    def test_anziano_stregone_cannibale_architettare(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        add(g,p,"Anziano")
+        g.draw_card(p,"test")
+        self.assertEqual(p.effects["anziano_osserva"],1)  # quando peschi Osserva 1
+        # Stregone solo nel Terreno all'evocazione: pesca
+        g2=fresh("mente","botanico"); a,b=g2.players
+        a.hand=["Stregone della solitudine"]; a.mana=Counter({"Mente":2,"Generico":1}); fix(g2)
+        g2.play_creatures(a,b)
+        self.assertEqual(a.effects["stregone_solo_pesca"],1)
+        self.assertEqual(len(a.hand),1)
+        # Stregone: quando peschi sposta una creatura dentro una struttura
+        g3=fresh("mente","botanico"); x,y=g3.players
+        set_terrain(g3,x,"Viadotto qualunque",1)
+        add(g3,x,"Stregone della solitudine")
+        agr=add(g3,x,"Agricoltore solitario")
+        sede=add_st(g3,x,"Sede del seme")
+        g3.draw_card(x,"test")
+        self.assertIs(agr.covered,sede)
+        # Cannibale di pietra: alla morte distrugge reliquia bersaglio
+        g4=fresh("mente","botanico"); m,n=g4.players
+        can=add(g4,m,"Cannibale di pietra"); n.reliquie=["Globo della piramide"]; fix(g4)
+        g4.kill_creature(m,can,"test")
+        self.assertEqual(n.reliquie,[]); self.assertIn("Globo della piramide",n.grave)
+        # Architettare: struttura dal cimitero in mano
+        g5=fresh("luce","botanico"); u,v=g5.players
+        u.grave.append("Sede del seme"); fix(g5)
+        u.hand=["Architettare"]; u.mana=Counter({"Luce":2}); fix(g5)
+        g5.play_spells(u,v)
+        self.assertIn("Sede del seme",u.hand); self.assertNotIn("Sede del seme",u.grave)
+    def test_partite_nuove16_invarianti(self):
+        for a,b in [("mente","botanico"),("mente","luce"),("luce","botanico"),
+                    ("mente-aggro","mente-controllo"),("luce-aggro","luce-controllo")]:
+            g=play_game(31,deck_a=a,deck_b=b); g.check()
+            self.assertEqual(sum(p.card_count() for p in g.players),60)
+
 
 class TestAuditControlli(unittest.TestCase):
     """Controlli obbligatori audit 2026-12-20: il simulatore deve sbilanciare

@@ -212,6 +212,23 @@ func card_pool():
 	C("Manipolazione","Magia rapida",{"Mente":3},"Rapida, Counter — Annulla una Magia o una creatura avversaria mentre viene giocata: non si risolve né entra in campo e va al cimitero del proprietario."),
 	C("Legge imparziale","Magia reliquia",{"Generico":4},"Reliquia. Continuo — Ogni giocatore deve pagare 1 mana generico per ogni creatura che dichiara attaccante. Chi non può pagare non può dichiarare quell'attaccante."),
 	C("Sfondacatrami","Magia normale",{"Mente":2,"Generico":1},"Distruggi una Magia reliquia bersaglio."),
+	# --- Carte nuove Leonardo 2026-12-20 (16 carte, pool 135) ---
+	C("Ripristino creature","Magia normale",{"Luce":1,"Generico":2},"Tutte le tue creature recuperano tutta la vita."),
+	C("Ripristino strutture","Magia normale",{"Generico":4},"Tutte le tue Strutture vengono riparate: rimuovi tutti i colpi subiti."),
+	C("Cannibale di pietra","Creatura",{"Generico":4},"Innesco — Quando questa creatura va al cimitero, distruggi una Magia reliquia bersaglio.",3,5,{},0,"Golem"),
+	C("Pioggia","Magia incantesimo",{"Mente":1,"Generico":2},"Incantesimo su un Terreno bersaglio (tuo o avversario) per 3 turni: quel Terreno produce 1 mana in meno di un tipo scelto quando lo giochi (minimo 0)."),
+	C("Serenità","Magia incantesimo",{"Luce":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 4 turni: le creature in quel Terreno hanno +2 vita massima; quelle presenti recuperano anche 2 vita quando lo giochi."),
+	C("Naturalizzare","Magia incantesimo",{"Botanico":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 3 turni: quel Terreno produce 1 mana Botanico aggiuntivo."),
+	C("Necrosi","Magia incantesimo",{"Sangue":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 3 turni: all'inizio della fase Effetti continuativi del controllore di quel Terreno, ogni creatura in quel Terreno subisce 1 danno."),
+	C("Igiene mentale","Magia normale",{"Mente":2},"Puoi giocarla solo se controlli una Magia reliquia. Pesca una carta e guadagni 2 vita."),
+	C("Bisturi di mana","Magia oggetto",{"Mente":2},"Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le Magie nella tua mano costano 2 mana generico in meno (minimo 0 generico)."),
+	C("Ansiolitico d'emergenza","Magia rapida",{"Mente":2},"Rapida. Puoi giocarla solo se controlli una Magia reliquia. Pacifizza una creatura bersaglio: non può attaccare (resta Pacifizzata finché è in campo)."),
+	C("Elisir abietto","Magia normale",{"Generico":3},"Una creatura bersaglio diventa Furiosa: +2 attacco e deve attaccare se può (resta Furiosa finché è in campo)."),
+	C("Testuggine temporale","Creatura",{"Mente":4},"Non può essere coperta da una Struttura. Incorruttibile. Innesco — Ogni volta che subisce danno, pesca una carta.",2,4,{},0,"Bestia"),
+	C("Anziano","Creatura",{"Mente":1},"Innesco — Ogni volta che peschi una carta, Osserva 1.",1,1,{},0,"Umano"),
+	C("Architettare","Magia normale",{"Luce":2},"Metti nella tua mano una carta Struttura dal tuo cimitero."),
+	C("Stregone della solitudine","Creatura",{"Mente":2,"Generico":1},"All'evocazione pesca una carta (solo allora). Ogni volta che peschi, puoi spostare una tua creatura scoperta in una tua Struttura (coperta).",2,2,{},0,"Umano Stregone"),
+	C("Endocanalizzatore","Magia reliquia",{"Mente":2,"Generico":1},"Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente: infliggi 2 danni a un giocatore bersaglio."),
 ]
 
 func identity(card):
@@ -465,8 +482,8 @@ func label3d(parent,pos,text,size=64,c=Color.WHITE):
 func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot") or OS.get_cmdline_user_args().has("--screenshot-grafica")
-	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable")
-	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-mente")
+	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable") or OS.get_cmdline_user_args().has("--test-carte-nuove")
+	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi")
 	if test_mode: rng.seed=20261220
 	load_saved_deck()
 	build_world(); build_deck(); build_ui(); new_game()
@@ -478,10 +495,14 @@ func _ready():
 		show_main_menu()
 	if OS.get_cmdline_user_args().has("--screenshot-terreni"):
 		await run_terreni_screenshot(); return
+	if OS.get_cmdline_user_args().has("--screenshot-incantesimi"):
+		await run_incantesimi_screenshot(); return
 	if mente_screenshot:
 		await run_mente_screenshot(); return
 	if test_mode:
-		if OS.get_cmdline_user_args().has("--test-mente"):
+		if OS.get_cmdline_user_args().has("--test-carte-nuove"):
+			await run_new_cards_test()
+		elif OS.get_cmdline_user_args().has("--test-mente"):
 			await run_mente_test()
 		elif OS.get_cmdline_user_args().has("--test-ai-turn"):
 			await run_ai_turn_test()
@@ -1586,6 +1607,72 @@ func unique_creature_accessory(n,card):
 				beam(n,Vector3(sx*0.3,0.55,0),Vector3(sx*0.55,0.08,0.1),0.05,Color(0.6,0.55,0.45))
 			gear(n,Vector3(0,1.78,0),0.24)
 			particles(n,Vector3(0,1.05,0.3),Color(1,0.85,0.45,0.85),16,0.9,0.6,0.04)
+		"Cannibale di pietra":
+			# golem massiccio con mascella dentata e reliquia in mano
+			rbox(n,Vector3(0,1.0,0),Vector3(1.55,1.7,1.1),Color(0.52,0.5,0.48))
+			rbox(n,Vector3(0,2.15,0.08),Vector3(1.05,0.72,0.9),Color(0.6,0.58,0.54))
+			rbox(n,Vector3(0,1.82,0.42),Vector3(0.92,0.3,0.42),Color(0.42,0.4,0.38))
+			for i in 6: cone(n,Vector3(-0.38+i*0.15,1.98,0.58),0.055,0.24,Color(0.96,0.93,0.84),Vector3(PI,0,0))
+			for sx in [-1,1]:
+				sphere(n,Vector3(sx*0.26,2.28,0.5),0.09,Color(1,0.4,0.3),Vector3.ONE,glow_mat(Color(1,0.38,0.28),1.7))
+				capsule(n,Vector3(sx*1.02,1.05,0),0.3,1.35,Color(0.48,0.46,0.44),Vector3(0,0,sx*0.28))
+				sphere(n,Vector3(sx*1.32,0.38,0.15),0.34,Color(0.56,0.54,0.5))
+				capsule(n,Vector3(sx*0.42,0.25,0),0.3,0.55,Color(0.46,0.44,0.42))
+				rock(n,Vector3(sx*0.72,1.78,-0.3),0.34,Color(0.58,0.56,0.52))
+			sphere(n,Vector3(1.32,0.72,0.35),0.24,Color(0.95,0.8,0.4),Vector3.ONE,glow_mat(Color(1,0.82,0.4),1.3))
+			for i in 5: cone(n,Vector3(-0.55+i*0.28,2.62,-0.25),0.1,0.5,Color(0.62,0.6,0.56))
+			particles(n,Vector3(0,2.4,0.3),Color(0.9,0.75,0.55,0.85),20,1.0,0.7,0.05)
+		"Testuggine temporale":
+			# tartaruga con guscio-orologio e anelli temporali
+			sphere(n,Vector3(0,0.82,-0.08),0.95,Color(0.34,0.62,0.52),Vector3(1.15,0.72,1.05))
+			sphere(n,Vector3(0,1.12,-0.08),0.72,Color(0.48,0.76,0.6),Vector3(1.05,0.55,0.95))
+			cyl(n,Vector3(0,1.52,-0.08),0.52,0.14,Color(0.96,0.93,0.84),Vector3.ZERO)
+			torus(n,Vector3(0,1.6,-0.08),0.44,0.56,Color(0.85,0.7,0.38),Vector3(PI/2,0,0))
+			beam(n,Vector3(0,1.62,-0.08),Vector3(0.3,1.62,0.14),0.035,Color(0.3,0.32,0.4))
+			beam(n,Vector3(0,1.62,-0.08),Vector3(-0.14,1.62,0.28),0.035,Color(0.85,0.35,0.32))
+			for i in 12:
+				var a=i*TAU/12
+				sphere(n,Vector3(cos(a)*0.44,1.6,-0.08+sin(a)*0.44),0.04,Color(0.35,0.5,0.72))
+			sphere(n,Vector3(0,0.92,0.98),0.4,Color(0.55,0.82,0.62))
+			eyes(n,1.05,1.3,0.16,0.06)
+			for sx in [-1,1]:
+				for zz in [0.62,-0.68]:
+					capsule(n,Vector3(sx*0.92,0.32,zz),0.2,0.55,Color(0.42,0.7,0.55),Vector3(0.5,0,sx*0.7))
+				var ring=torus(n,Vector3(sx*1.05,1.35,0),0.3,0.42,Color(0.55,0.8,1),Vector3(0,sx*0.5,0))
+				animated.append({"node":ring,"base":ring.position,"speed":2.2,"phase":sx*2.0,"sway":0.1})
+			particles(n,Vector3(0,1.8,0),Color(0.62,0.85,1,0.9),26,1.0,0.8,0.045)
+		"Anziano":
+			# vecchio curvo con bastone, barba bianca e libro
+			capsule(n,Vector3(0,0.95,0.08),0.42,1.25,Color(0.42,0.5,0.78),Vector3(0.32,0,0))
+			sphere(n,Vector3(0,1.78,0.34),0.38,Color(0.96,0.8,0.65))
+			cone(n,Vector3(0,1.28,0.52),0.3,0.85,Color(0.94,0.94,0.92),Vector3(PI+0.25,0,0))
+			eyes(n,1.86,0.68,0.14,0.05)
+			for sx in [-1,1]:
+				torus(n,Vector3(sx*0.16,1.88,0.7),0.09,0.14,Color(0.35,0.38,0.5))
+				capsule(n,Vector3(sx*0.5,0.95,0.25),0.13,0.75,Color(0.42,0.5,0.78),Vector3(0.4,0,sx*0.35))
+				capsule(n,Vector3(sx*0.24,0.32,0),0.15,0.6,Color(0.4,0.38,0.42))
+			beam(n,Vector3(0.78,0.05,0.45),Vector3(0.92,1.75,0.45),0.045,Color(0.5,0.36,0.22))
+			sphere(n,Vector3(0.94,1.86,0.45),0.13,Color(0.55,0.8,1),Vector3.ONE,glow_mat(Color(0.5,0.75,1),1.4))
+			rbox(n,Vector3(-0.68,0.92,0.42),Vector3(0.52,0.68,0.14),Color(0.35,0.5,0.9)).rotation.z=0.25
+			disc(n,Vector3(0,2.22,0.22),0.5,0.07,Color(0.3,0.42,0.72))
+			particles(n,Vector3(0,2.0,0.4),Color(0.7,0.88,1,0.85),16,0.8,0.7,0.04)
+		"Stregone della solitudine":
+			# stregone incappucciato con lanterna e casa-struttura in miniatura
+			cone(n,Vector3(0,1.05,0),0.72,2.1,Color(0.24,0.3,0.62))
+			sphere(n,Vector3(0,1.95,0.12),0.38,Color(0.3,0.38,0.72))
+			sphere(n,Vector3(0,1.9,0.36),0.3,Color(0.94,0.78,0.64),Vector3(0.9,1.05,0.75))
+			eyes(n,1.98,0.6,0.13,0.055)
+			cone(n,Vector3(0,2.55,-0.08),0.46,0.95,Color(0.2,0.26,0.55),Vector3(-0.35,0,0.18))
+			sphere(n,Vector3(0.22,2.95,-0.28),0.1,Color(0.62,0.85,1),Vector3.ONE,glow_mat(Color(0.55,0.8,1),1.6))
+			for sx in [-1,1]:
+				capsule(n,Vector3(sx*0.62,1.15,0.18),0.15,0.85,Color(0.27,0.34,0.66),Vector3(0.25,0,sx*0.45))
+			beam(n,Vector3(0.95,1.45,0.35),Vector3(0.95,1.05,0.35),0.035,Color(0.45,0.38,0.28))
+			rbox(n,Vector3(0.95,0.82,0.35),Vector3(0.42,0.52,0.42),Color(0.55,0.45,0.3))
+			sphere(n,Vector3(0.95,0.82,0.38),0.17,Color(1,0.85,0.45),Vector3.ONE,glow_mat(Color(1,0.82,0.4),1.8))
+			rbox(n,Vector3(-0.92,0.42,0.3),Vector3(0.62,0.72,0.55),Color(0.88,0.78,0.62))
+			pitched_roof(n,Vector3(-0.92,0.78,0.3),0.78,0.68,0.4,Color(0.4,0.5,0.85))
+			window_glow(n,Vector3(-0.92,0.48,0.6),Vector2(0.26,0.34))
+			particles(n,Vector3(0,2.2,0.3),Color(0.62,0.85,1,0.9),24,1.0,0.85,0.045)
 		"Maiale":
 			# fiocco rosa unico
 			for sx in [-1,1]: sphere(n,Vector3(0.32+sx*0.16,1.62,0.28),0.14,Color(0.96,0.45,0.66),Vector3(1.25,0.7,0.7))
@@ -1925,6 +2012,121 @@ func build_magic_node(card):
 			for i in 4:
 				sphere(n,Vector3(-0.72+i*0.28,0.62,0.62),0.11,Color(0.2,0.2,0.26))
 			particles(n,Vector3(0.4,1.3,0.4),Color(0.95,0.7,0.4,0.85),22,1.0,0.8,0.05)
+		"Ripristino creature":
+			for i in 5:
+				var x=-0.72+i*0.36
+				sphere(n,Vector3(x,0.85+(i%2)*0.35,0.15),0.3,Color(1,0.88,0.55),Vector3(0.85,1.15,0.85),glow_mat(Color(1,0.86,0.45),1.2))
+				box(n,Vector3(x,1.55+(i%2)*0.35,0.2),Vector3(0.12,0.44,0.12),Color(0.5,1,0.58))
+				box(n,Vector3(x,1.55+(i%2)*0.35,0.2),Vector3(0.36,0.12,0.12),Color(0.5,1,0.58))
+			torus(n,Vector3(0,0.35,0),0.75,0.92,Color(1,0.85,0.4),Vector3(PI/2,0,0))
+			particles(n,Vector3(0,1.6,0.2),Color(1,0.9,0.55,0.95),34,1.1,1.0,0.05)
+		"Ripristino strutture":
+			rbox(n,Vector3(-0.35,0.75,0),Vector3(1.15,1.3,0.95),Color(0.88,0.72,0.55))
+			pitched_roof(n,Vector3(-0.35,1.4,0),1.4,1.15,0.62,Color(0.62,0.42,0.3))
+			window_glow(n,Vector3(-0.35,0.95,0.5),Vector2(0.36,0.44))
+			beam(n,Vector3(0.55,0.35,0.35),Vector3(1.0,1.35,0.35),0.07,Color(0.55,0.4,0.26))
+			rbox(n,Vector3(1.08,1.5,0.35),Vector3(0.62,0.34,0.34),Color(0.62,0.64,0.68)).rotation.z=0.6
+			for i in 4: gear(n,Vector3(-0.85+i*0.55,0.28,0.62),0.2,Color(0.8,0.68,0.42))
+			particles(n,Vector3(0,1.7,0.3),Color(0.72,0.95,0.78,0.9),26,1.0,0.85,0.045)
+		"Pioggia":
+			for i in 3:
+				var cx2=-0.62+i*0.62
+				sphere(n,Vector3(cx2,2.05,0),0.48,Color(0.62,0.72,0.92),Vector3(1.25,0.72,0.95))
+				sphere(n,Vector3(cx2+0.32,2.22,0.08),0.36,Color(0.72,0.82,0.98),Vector3(1.15,0.75,0.9))
+			for i in 14:
+				var x=-0.95+i*0.145
+				beam(n,Vector3(x,1.72,0.25),Vector3(x-0.16,0.55,0.25),0.028,Color(0.45,0.72,1))
+				sphere(n,Vector3(x-0.18,0.45,0.25),0.07,Color(0.55,0.82,1),Vector3(0.8,1.35,0.8),glow_mat(Color(0.45,0.72,1),1.2))
+			disc(n,Vector3(0,0.18,0.1),0.95,0.07,Color(0.5,0.78,0.98))
+			falling_particles(n,Vector3(0,2.0,0.2),Color(0.55,0.82,1,0.9),40,1.0,0.05)
+		"Serenità":
+			sphere(n,Vector3(0,1.55,0),0.62,Color(1,0.92,0.68),Vector3.ONE,glow_mat(Color(1,0.88,0.5),1.5))
+			for i in 12:
+				var a=i*TAU/12
+				beam(n,Vector3(cos(a)*0.72,1.55+sin(a)*0.72,0),Vector3(cos(a)*1.05,1.55+sin(a)*1.05,0),0.045,Color(1,0.85,0.42))
+			for sx in [-1,1]:
+				var wing=sphere(n,Vector3(sx*0.85,1.35,-0.12),0.55,Color(1,0.97,0.9),Vector3(1.25,0.5,0.22))
+				wing.rotation.z=sx*0.45
+				animated.append({"node":wing,"base":wing.position,"speed":2.0,"phase":sx,"sway":0.06})
+			torus(n,Vector3(0,0.55,0),0.62,0.78,Color(1,0.88,0.5),Vector3(PI/2,0,0))
+			particles(n,Vector3(0,1.7,0.2),Color(1,0.92,0.62,0.95),32,1.1,0.9,0.05)
+		"Naturalizzare":
+			beam(n,Vector3(0,0.15,0),Vector3(0.12,1.25,0),0.13,Color(0.48,0.34,0.22))
+			for i in 9:
+				var a=i*TAU/9
+				_leaf(n,Vector3(cos(a)*0.62,1.55+sin(i*1.7)*0.3,sin(a)*0.5),0.34,Color(0.35,0.78,0.4).lightened(0.05*(i%3)),Vector3(0.3,-a,0.55))
+			for i in 6: flower(n,Vector3(-0.8+i*0.32,0.35,0.55),[Color(1,0.65,0.78),Color(1,0.88,0.42),Color(0.75,0.9,1)][i%3])
+			for sx in [-1,1]: soft_pine(n,Vector3(sx*0.95,0.05,-0.25),0.55,Color(0.3,0.68,0.38))
+			particles(n,Vector3(0,1.7,0.2),Color(0.62,1,0.62,0.9),34,1.1,0.95,0.05)
+		"Necrosi":
+			sphere(n,Vector3(0,1.15,0),0.72,Color(0.55,0.2,0.28),Vector3(1,1.1,0.92))
+			for i in 8:
+				var a=i*TAU/8
+				cone(n,Vector3(cos(a)*0.68,1.15+sin(a)*0.62,0.25),0.13,0.62,Color(0.42,0.14,0.2),Vector3(sin(a)*0.9,0,-cos(a)*0.9))
+				sphere(n,Vector3(cos(a)*0.45,0.42,sin(a)*0.45),0.16,Color(0.72,0.28,0.34))
+			eyes(n,1.35,0.62,0.24,0.09)
+			for i in 5: beam(n,Vector3(-0.6+i*0.3,0.75,0.55),Vector3(-0.72+i*0.34,0.12,0.6),0.04,Color(0.78,0.25,0.32))
+			particles(n,Vector3(0,1.5,0.3),Color(0.9,0.4,0.42,0.9),30,1.0,0.8,0.05)
+		"Igiene mentale":
+			sphere(n,Vector3(0,1.25,0),0.68,Color(0.72,0.84,1),Vector3(1.08,0.92,0.95))
+			for i in 7:
+				var a=i*0.9
+				sphere(n,Vector3(cos(a)*0.5,1.25+sin(i*2.0)*0.4,0.42),0.24,Color(0.85,0.92,1))
+			for i in 9:
+				var x=-0.8+i*0.2
+				sphere(n,Vector3(x,2.05+(i%3)*0.16,0.3),0.13,Color(0.92,0.97,1),Vector3.ONE,glass_mat(Color(0.85,0.94,1)))
+			rbox(n,Vector3(0.78,0.55,0.4),Vector3(0.5,0.68,0.06),Color(0.96,0.94,0.88)).rotation.z=-0.3
+			particles(n,Vector3(0,1.8,0.3),Color(0.75,0.9,1,0.95),32,1.1,0.9,0.045)
+		"Bisturi di mana":
+			beam(n,Vector3(-0.75,0.35,0.2),Vector3(0.35,1.45,0.2),0.09,Color(0.42,0.48,0.62))
+			var blade=cone(n,Vector3(0.72,1.78,0.2),0.2,0.85,Color(0.82,0.92,1))
+			blade.rotation.z=-0.85; blade.material_override=glow_mat(Color(0.62,0.85,1),1.5)
+			torus(n,Vector3(-0.45,0.62,0.25),0.3,0.42,Color(0.55,0.75,1))
+			for i in 4: rbox(n,Vector3(-0.72+i*0.48,0.32,0.55),Vector3(0.4,0.56,0.05),Color(0.94,0.92,0.86)).rotation.z=-0.35+i*0.22
+			sphere(n,Vector3(0.15,2.25,0.2),0.16,Color(0.55,0.8,1),Vector3.ONE,glow_mat(Color(0.5,0.75,1),1.7))
+			particles(n,Vector3(0.3,1.6,0.3),Color(0.62,0.88,1,0.95),28,0.95,0.85,0.045)
+		"Ansiolitico d'emergenza":
+			cyl(n,Vector3(-0.35,0.95,0),0.52,1.35,Color(0.94,0.6,0.32),Vector3.ZERO,0.46)
+			cyl(n,Vector3(-0.35,1.72,0),0.42,0.24,Color(0.96,0.94,0.9))
+			rbox(n,Vector3(-0.35,0.98,0.5),Vector3(0.72,0.62,0.06),Color(0.97,0.95,0.9))
+			box(n,Vector3(-0.35,0.98,0.56),Vector3(0.12,0.42,0.05),Color(0.45,0.75,0.95))
+			box(n,Vector3(-0.35,0.98,0.56),Vector3(0.36,0.12,0.05),Color(0.45,0.75,0.95))
+			for i in 3:
+				var pill=capsule(n,Vector3(0.55,0.45+i*0.42,0.35),0.2,0.55,[Color(0.62,0.85,1),Color(1,0.92,0.68),Color(0.75,0.95,0.8)][i],Vector3(0,0,1.1))
+				animated.append({"node":pill,"base":pill.position,"speed":2.4,"phase":i*1.3,"sway":0.07})
+			particles(n,Vector3(0,1.7,0.3),Color(0.72,0.9,1,0.9),24,1.0,0.8,0.045)
+		"Elisir abietto":
+			sphere(n,Vector3(0,0.78,0),0.72,Color(0.62,0.3,0.72),Vector3(1,0.95,1),glass_mat(Color(0.68,0.38,0.82)))
+			cyl(n,Vector3(0,1.58,0),0.24,0.62,Color(0.55,0.34,0.66),Vector3.ZERO,0.18)
+			cyl(n,Vector3(0,1.98,0),0.2,0.24,Color(0.72,0.52,0.34))
+			sphere(n,Vector3(0,0.72,0.55),0.34,Color(0.9,0.42,0.5),Vector3.ONE,glow_mat(Color(0.95,0.4,0.45),1.4))
+			for i in 8:
+				var a=i*TAU/8
+				sphere(n,Vector3(cos(a)*0.5,1.15+sin(i*1.9)*0.42,sin(a)*0.4),0.13,Color(0.85,0.55,0.95),Vector3.ONE,glow_mat(Color(0.8,0.5,0.95),1.2))
+			for sx in [-1,1]: cone(n,Vector3(sx*0.62,1.62,0),0.12,0.55,Color(0.45,0.25,0.55),Vector3(0,0,sx*0.7))
+			particles(n,Vector3(0,1.7,0.3),Color(0.9,0.55,0.95,0.95),34,1.05,0.95,0.05)
+		"Architettare":
+			rbox(n,Vector3(0,0.42,0),Vector3(1.7,0.14,1.25),Color(0.94,0.9,0.78)).rotation.x=-0.22
+			for i in 4:
+				var x=-0.62+i*0.42
+				beam(n,Vector3(x,0.55,0.42),Vector3(x,1.45-(i%2)*0.3,0.2),0.035,Color(0.55,0.62,0.85))
+			beam(n,Vector3(-0.75,1.5,0.2),Vector3(0,1.95,0.2),0.05,Color(0.95,0.82,0.45))
+			beam(n,Vector3(0.75,1.5,0.2),Vector3(0,1.95,0.2),0.05,Color(0.95,0.82,0.45))
+			sphere(n,Vector3(0,2.08,0.2),0.16,Color(1,0.88,0.5),Vector3.ONE,glow_mat(Color(1,0.85,0.45),1.5))
+			beam(n,Vector3(0.85,0.3,0.5),Vector3(1.15,1.25,0.5),0.04,Color(0.85,0.7,0.42))
+			beam(n,Vector3(1.15,1.25,0.5),Vector3(0.72,1.55,0.5),0.04,Color(0.85,0.7,0.42))
+			particles(n,Vector3(0,1.7,0.3),Color(1,0.9,0.58,0.9),26,1.05,0.85,0.045)
+		"Endocanalizzatore":
+			cyl(n,Vector3(0,0.35,0),0.72,0.55,Color(0.42,0.48,0.68),Vector3.ZERO,0.58)
+			torus(n,Vector3(0,1.25,0),0.52,0.68,Color(0.55,0.75,1))
+			sphere(n,Vector3(0,1.25,0),0.42,Color(0.35,0.6,1),Vector3.ONE,glow_mat(Color(0.4,0.68,1),1.7))
+			for i in 6:
+				var a=i*TAU/6
+				beam(n,Vector3(cos(a)*0.68,1.25+sin(a)*0.68,0),Vector3(cos(a)*1.02,1.25+sin(a)*1.02,0.15),0.045,Color(0.62,0.85,1))
+				sphere(n,Vector3(cos(a)*1.08,1.25+sin(a)*1.08,0.18),0.1,Color(0.75,0.92,1),Vector3.ONE,glow_mat(Color(0.6,0.85,1),1.4))
+			rbox(n,Vector3(0.82,0.55,0.45),Vector3(0.44,0.62,0.06),Color(0.94,0.92,0.86)).rotation.z=0.35
+			gear(n,Vector3(-0.78,0.62,0.4),0.28,Color(0.72,0.78,0.92))
+			particles(n,Vector3(0,1.6,0.3),Color(0.62,0.88,1,0.95),32,1.1,0.9,0.05)
 		"Semitrappola":
 			sphere(n,Vector3(0,0.62,0),0.62,Color(0.52,0.8,0.42),Vector3(1.15,0.82,1))
 			for i in 8: cone(n,Vector3(-0.52+i*0.15,1.08,0.34),0.07,0.4,Color(1,0.98,0.9))
@@ -2144,20 +2346,20 @@ const DECK_LIST = {
 	"Promontorio Fatato":1,"Foresta degli spiriti animali":1,"Purghe di Porcupine":1,
 	"Sede del seme":1,"Falciatore per disabilitazioni":1,"Casa fungo":1,"Granaio":1,
 	"Caverna":1,"Triste castello di Caroto":1,
-	"Agricoltore solitario":2,"Piccolo uomo verdura":2,"Maiale":2,"Bombospino":2,
-	"Cavalier Arbusto":1,"Negania dei Fiori":2,"Florucertola":1,"Grande uomo verdura":1,
-	"Semitrappola":1,"Parassita del maiale":1,"Sacca di Poter":1}
+	"Agricoltore solitario":2,"Piccolo uomo verdura":2,"Maiale":2,"Bombospino":1,"Cannibale di pietra":1,
+	"Cavalier Arbusto":1,"Negania dei Fiori":1,"Florucertola":1,"Grande uomo verdura":1,
+	"Semitrappola":1,"Naturalizzare":1,"Elisir abietto":1,"Ripristino strutture":1}
 
 const DECK_LIST_MENTE = {
 	"Citta del risentimento":1,"Agorà dell'agape":1,"Cava di cristalloidi":1,
 	"Neroinina di Gulliver":1,"Lago di ghiacciavite":1,"Viadotto qualunque":1,
 	"Sala studi":1,"Camera di prismi":1,"Torre di controllo":1,"Banca di mana":1,
-	"Studioso generico":2,"Sentinella metaforica":1,
-	"Fantasma della spazzatura":2,"Fantamasma":2,
-	"Drago volante dei novi pensieri":1,"Sismocronimetro alato":1,
+	"Studioso generico":1,"Sentinella metaforica":1,"Anziano":1,"Testuggine temporale":1,
+	"Fantasma della spazzatura":1,"Fantamasma":1,"Stregone della solitudine":1,"Endocanalizzatore":1,
+	"Drago volante dei novi pensieri":1,
 	"Golem schizofrenico":1,"Drago marino":1,
-	"Legge caldaica":1,"Multa mentale":1,"Cristallo di Botan":1,
-	"Levitazione":1,"Agorrare":1,"Pietra di Howller":1,"Manipolazione":1,
+	"Legge caldaica":1,"Multa mentale":1,"Igiene mentale":1,
+	"Levitazione":1,"Pioggia":1,"Pietra di Howller":1,"Manipolazione":1,
 	"Legge imparziale":1,"Inciampare":1}
 func make_deck(side=1):
 	var deck=[]
@@ -2236,6 +2438,7 @@ func draw_cards(side,n):
 							{"label":"Usa 2 conoscenze: pesca","icon":"💎","card":lane.card,"action":do_cava},
 							{"label":"No","icon":"✕","card":lane.card,"action":func(): pass}])
 					break
+	if drawn>0: draw_triggers(side,drawn)
 	refresh_ui()
 
 func multa_check(drawer):
@@ -2272,7 +2475,7 @@ func place_terrain(side,lane,card,free=false):
 	var node=Node3D.new(); node.position=lane_pos(side,lane); add_child(node)
 	decorate_terrain(node,card)
 	label3d(node,Vector3(0,3.2,0),card.name.to_upper(),58)
-	var st={"card":card,"node":node,"age":0 if not free else 1,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null}
+	var st={"card":card,"node":node,"age":0 if not free else 1,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null,"enchantments":[]}
 	players[side].lanes[lane]=st
 	var prod_txt="niente mana" if card.prod.is_empty() else ", ".join(card.prod.keys().map(func(k): return "%d %s"%[card.prod[k],k]))
 	log_msg("🌍 %s piazza terreno %s in lane %d: produce %s, %d slot struttura"%[who(side),card.name,lane+1,prod_txt,card.slots])
@@ -2314,7 +2517,7 @@ func spawn_creature(side,lane,card,free=false):
 	var idx=st.creatures.size()
 	node.position=lane_pos(side,lane)+creature_slot_pos(side,idx)
 	add_child(node)
-	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false}
+	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false}
 	play_sfx("creature",-6.0)
 	label3d(node,Vector3(0,1.85,0),card.name.to_upper(),42)
 	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
@@ -2360,6 +2563,10 @@ func spawn_creature(side,lane,card,free=false):
 			if card.name=="Sentinella metaforica": log_msg("🗿 Sentinella metaforica: le tue carte Mente costano 1 Mente in meno")
 			if card.name=="Drago marino": log_msg("🐉 Drago marino: Marino, Magie Mente costano 1 Mente in meno")
 			if card.name=="Studioso generico": log_msg("📚 Studioso generico: Viaggiare dal menu al click; studiato +1/+1")
+			if card.name=="Stregone della solitudine":
+				fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(0.55,0.8,1),"counter","SOLITUDINE: PESCA")
+				log_msg("🧙 Stregone della solitudine evocato: %s pesca una carta (solo all'evocazione)"%who(side))
+				draw_cards(side,1)
 		counter_check_spawn(side,cr,enter_fn)
 	return cr
 
@@ -2389,7 +2596,9 @@ func pay(side,cost):
 			banca.banca[k]=banca.banca.get(k,0)-need
 			log_msg("🏦 Banca di mana: spesi %d mana %s conservati"%[need,k])
 	var generic=cost.get("Generico",0)
-	for k in players[side].mana.keys():
+	var pay_keys=players[side].mana.keys()
+	pay_keys.sort_custom(func(a,b): return a=="Generico" and b!="Generico")
+	for k in pay_keys:
 		var take=min(generic,players[side].mana[k]); players[side].mana[k]-=take; generic-=take
 		if generic<=0: break
 	if generic>0 and banca:
@@ -2673,7 +2882,7 @@ func refresh_ui():
 		hand_layer.add_child(wrap)
 	check_game_over()
 
-func play_selected_on_lane(lane):
+func play_selected_on_lane(lane,target_side=0):
 	if selected_hand<0 or selected_hand>=players[0].hand.size(): return
 	var card=players[0].hand[selected_hand]
 	if not (phase_idx in [5,7]) and card.kind!="Magia rapida":
@@ -2684,6 +2893,12 @@ func play_selected_on_lane(lane):
 		log_msg("⚠ %s e un counter: si gioca solo in risposta a una carta avversaria, resta in mano"%card.name); return
 	if card.name=="Cristallo di Botan" and players[0].hand.size()<3:
 		log_msg("⚠ Cristallo di Botan: costo aggiuntivo scarta due carte (hai %d carte in mano)"%players[0].hand.size()); return
+	if card.name in ["Igiene mentale","Ansiolitico d'emergenza"] and count_relics(0)<=0:
+		log_msg("⚠ %s: puoi giocarla solo se controlli una Magia reliquia"%card.name); return
+	if card.name=="Architettare" and players[0].graveyard.filter(func(c): return c.kind=="Struttura").is_empty():
+		log_msg("⚠ Architettare: nessuna Struttura nel tuo cimitero"); return
+	if card.kind=="Magia incantesimo" and not players[target_side].lanes[lane]:
+		log_msg("⚠ %s: serve un Terreno bersaglio in quella lane"%card.name); return
 	if card.name=="Sfondacatrami" and players[1].objects.is_empty():
 		log_msg("⚠ Sfondacatrami: nessuna Magia reliquia avversaria bersaglio"); return
 	if card.name=="Angelus Novus" and players[0].life>11:
@@ -2731,6 +2946,9 @@ func play_selected_on_lane(lane):
 			pickables.append({"node":n,"kind":"Magia trappola","side":0,"lane":lane,"ref":{"card":card,"node":n,"side":0,"lane":lane}})
 			done=true; log_msg("🪤 Trappola piazzata coperta in lane %d (costo pagato ora)"%[lane+1])
 		else: log_msg("⚠ Massimo 1 trappola per terreno o lane senza terreno")
+	elif card.kind=="Magia incantesimo":
+		done=true
+		resolve_magic(0,card,lane,target_side)
 	elif card.kind.begins_with("Magia"):
 		done=true
 		var mn=build_magic_node(card); mn.position=lane_pos(0,lane)+Vector3(4.15,0.15,2.7); add_child(mn)
@@ -2764,8 +2982,8 @@ func finish_play_creature(card,lane,sacrificed):
 			log_msg("🏭 Centrale R-13: sconto %d Meccanico, %s +%d/+%d"%[sacrificed,card.name,sacrificed,sacrificed])
 		pay(0,card.cost); players[0].hand.erase(card); selected_hand=-1; refresh_ui()
 
-func resolve_magic(side,card,lane):
-	resolve_magic_full(side,card,lane)
+func resolve_magic(side,card,lane,target_side=-1):
+	resolve_magic_full(side,card,lane,target_side)
 
 func update_stat(cr):
 	var l=cr.node.get_meta("stat_label") if cr.node.has_meta("stat_label") else null
@@ -2792,6 +3010,7 @@ func check_deaths():
 					lane.creatures.erase(cr)
 					players[side].graveyard.append(cr.card)
 					log_msg("☠ %s va al cimitero"%cr.card.name)
+					if cr.card.name=="Cannibale di pietra" and not cr.no_effects: cannibale_trigger(side)
 					congegno_offer(side,cr.card.name)
 					if cr.card.name=="Grande uomo verdura" and not cr.no_effects: gain_res2(side,"vegetali",3,"Grande uomo verdura")
 					if cr.card.name=="Bolle d'erba" and not cr.no_effects:
@@ -2861,6 +3080,13 @@ func creature_value(cr):
 	if cr.get("prion",0)>0: v-=2.0+cr.prion
 	if cr.get("ossessione",false): v+=2.0
 	if cr.get("rianimazione",false): v+=2.5
+	match cr.card.name:
+		"Testuggine temporale": v+=2.5
+		"Anziano": v+=2.0
+		"Stregone della solitudine": v+=2.5
+		"Cannibale di pietra": v+=1.5 if not players[1-cr.side].objects.is_empty() else 0.5
+	if cr.get("pacified",false): v-=2.5
+	if cr.get("furiosa",false): v+=1.5
 	return max(0.6,v)
 
 func structure_value(s):
@@ -2916,7 +3142,7 @@ func ai_ready_attackers(side):
 	var out=[]
 	if globo_active(): return out
 	for cr in all_creatures(side):
-		if not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and eff_atk(cr)>0:
+		if not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and eff_atk(cr)>0 and not cr.get("pacified",false) and not cr.get("depressed",false):
 			out.append(cr)
 	return out
 
@@ -2965,7 +3191,7 @@ func ai_has_lethal(side=1):
 func ai_attack_lane_score(attacker,lane):
 	var def_side=1-attacker.side
 	var st=players[def_side].lanes[lane]
-	if eff_atk(attacker)<=0 or attacker.sick or attacker.covered_by or attacker.attacked or attacker.suspended>0:
+	if eff_atk(attacker)<=0 or attacker.sick or attacker.covered_by or attacker.attacked or attacker.suspended>0 or attacker.get("pacified",false):
 		return -999.0
 	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker):
 		return -999.0
@@ -3084,8 +3310,8 @@ func combat_exchange(attacker,defender):
 	else:
 		var da=eff_atk(defender); var ca=eff_atk(attacker)
 		defender.hp-=ca; attacker.hp-=da; update_stat(defender); update_stat(attacker)
-		if ca>0: dolore_trigger(defender)
-		if da>0: dolore_trigger(attacker)
+		if ca>0: dolore_trigger(defender); testuggine_trigger(defender,ca)
+		if da>0: dolore_trigger(attacker); testuggine_trigger(attacker,da)
 		# Prione: contagio per contatto in combattimento
 		if attacker.get("prion",0)>0 and defender.get("prion",0)==0 and defender.hp>0:
 			defender.prion=1; log_msg("🦠 Prione passa per contatto a %s"%defender.card.name)
@@ -3138,6 +3364,7 @@ func attack_lane(cr,lane):
 	if globo_active(): log_msg("🔮 Globo della piramide: nessuno puo attaccare"); return
 	if not arciere_can_attack(cr,lane): log_msg("🏹 %s non puo' attaccare la lane %d da lane %d (Arciere di mais: mai il centro; dal centro si devia solo su Arciere laterale)"%[cr.card.name,lane+1,cr.lane+1]); return
 	if cr.get("depressed",false): log_msg("😞 %s e depressa: non attacca"%cr.card.name); return
+	if cr.get("pacified",false): log_msg("💊 %s è Pacifizzata: non può attaccare"%cr.card.name); return
 	if cr.sick: log_msg("⚠ %s: malessere da evocazione, non attacca"%cr.card.name); return
 	if cr.suspended>0: log_msg("⚠ %s sospesa per %d turni"%[cr.card.name,cr.suspended]); return
 	if cr.attacked: log_msg("⚠ %s ha gia' attaccato"%cr.card.name); return
@@ -3181,7 +3408,7 @@ func resolve_attack(cr,lane):
 func ai_attack_with(cr,lane):
 	if globo_active(): log_msg("🔮 Globo della piramide: nessuno puo attaccare"); return
 	if not arciere_can_attack(cr,lane): log_msg("🏹 %s non puo' attaccare la lane %d (regola Arciere di mais)"%[cr.card.name,lane+1]); return
-	if cr.sick or cr.covered_by or cr.attacked or cr.suspended>0 or eff_atk(cr)<=0:
+	if cr.sick or cr.covered_by or cr.attacked or cr.suspended>0 or eff_atk(cr)<=0 or cr.get("pacified",false):
 		return
 	var st=players[0].lanes[lane]
 	if st and st.card.name=="Giardini superiori" and not has_transcendence(cr):
@@ -3273,6 +3500,8 @@ func ai_combat_phase():
 		var lethal=ai_has_lethal(1)
 		if lethal: log_msg("⚔ IA vede lethal: danno diretto potenziale %d contro %d vita"%[ai_face_damage_potential(1),players[0].life])
 		var threshold=0.1 if players[0].life<=8 else 0.55
+		for cr in ai_ready_attackers(1):
+			if cr.get("furiosa",false): threshold=-999.0 # Furiosa deve attaccare se può
 		var best=null; var best_score=threshold; var best_lane=-1; var best_struct=null
 		for cr in ai_ready_attackers(1):
 			for lane in 3:
@@ -3301,6 +3530,11 @@ func ai_combat_phase():
 
 func advance_phase():
 	if game_over: return
+	if turn_owner==0 and phase_idx==6 and not globo_active():
+		for cr in all_creatures(0):
+			if cr.get("furiosa",false) and not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and not cr.get("pacified",false) and not cr.get("depressed",false) and eff_atk(cr)>0:
+				log_msg("🧪 %s è Furiosa: deve attaccare prima di lasciare la fase di combattimento"%cr.card.name)
+				refresh_ui(); return
 	play_sfx("phase",-8.0)
 	if turn_owner==1: return
 	phase_idx+=1
@@ -3331,6 +3565,11 @@ func run_phase(side):
 		for li in 3:
 			var lane=players[side].lanes[li]
 			if not lane: continue
+			for e in lane.get("enchantments",[]):
+				if e.card.name=="Necrosi" and not lane.creatures.is_empty():
+					fx(lane_pos(side,li)+Vector3(0,1.8,0),Color(0.85,0.3,0.35),"spore","NECROSI -1")
+					log_msg("🩸 Necrosi in lane %d (%s): ogni creatura subisce 1 danno, restano %d turni"%[li+1,who(side),e.turns])
+					for cr in lane.creatures.duplicate(): damage_creature(cr,1,"Necrosi")
 			for cr in lane.creatures.duplicate():
 				if cr.suspended>0: cr.suspended-=1; log_msg("🌿 %s sospesa: restano %d turni"%[cr.card.name,cr.suspended])
 				if cr.infected: damage_creature(cr,1,"infezione Parassita")
@@ -3449,9 +3688,19 @@ func run_phase(side):
 					if n_stud>0:
 						prod["Mente"]=prod.get("Mente",0)+n_stud
 						log_msg("🏛 Agorà dell'agape: %d creature studiate, +%d mana Mente"%[n_stud,n_stud])
+				for e in lane.get("enchantments",[]):
+					if e.card.name=="Naturalizzare":
+						prod["Botanico"]=prod.get("Botanico",0)+1
+						log_msg("🌿 Naturalizzare in lane %d: +1 mana Botanico (restano %d turni)"%[lane.lane+1,e.turns])
+					if e.card.name=="Pioggia":
+						var t=e.get("chosen_type","Generico")
+						if prod.get(t,0)>0:
+							prod[t]-=1
+							log_msg("🌧 Pioggia in lane %d: -1 mana %s (restano %d turni)"%[lane.lane+1,t,e.turns])
+						else: log_msg("🌧 Pioggia in lane %d: nessun mana %s da ridurre"%[lane.lane+1,t])
 				if lane.card.name=="Sentiero dei miracoli":
 					choose_element_mana(side,prod.get("Generico",0),lane.card.name,lane.card)
-					prod={}
+					prod.erase("Generico")
 				for k in prod.keys():
 					players[side].mana[k]=players[side].mana.get(k,0)+prod[k]
 					log_msg("💠 Produzione %s: +%d mana %s"%[lane.card.name,prod[k],k])
@@ -3544,6 +3793,25 @@ func run_phase(side):
 	refresh_ui()
 
 func finale_effects(side):
+	# Incantesimi: il contatore scende a fine turno del controllore del Terreno
+	for li in 3:
+		var elane=players[side].lanes[li]
+		if not elane: continue
+		for e in elane.get("enchantments",[]).duplicate():
+			e.turns-=1
+			if e.turns<=0:
+				elane.enchantments.erase(e)
+				players[e.owner].graveyard.append(e.card)
+				for pk in pickables.duplicate():
+					if pk.ref==e: pickables.erase(pk)
+				if is_instance_valid(e.node): e.node.queue_free()
+				fx(lane_pos(side,li)+Vector3(0,1.8,0),EL_COLORS[identity(e.card)[0]],"transform",e.card.name+" SCade".to_upper())
+				log_msg("✨ Incantesimo scaduto: %s su %s (lane %d %s), va al cimitero di %s"%[e.card.name,elane.card.name,li+1,who(side),who(e.owner)])
+				for cr in elane.creatures:
+					if cr.hp>eff_max_hp(cr): cr.hp=eff_max_hp(cr); update_stat(cr)
+			else:
+				update_enchantment_label(e)
+				log_msg("✨ Incantesimo %s su %s: restano %d turni"%[e.card.name,elane.card.name,e.turns])
 	for li in 3:
 		var lane=players[side].lanes[li]
 		if not lane: continue
@@ -3766,9 +4034,66 @@ func ai_magic_plan(card):
 			plan={"score":6.5,"lane":0}
 		"Globo della piramide":
 			if players[1].life>10 and ai_face_damage_potential(0)>=6: plan={"score":8.0,"lane":0}
+		"Ripristino creature":
+			var missing=0
+			for cr in all_creatures(1): missing+=max(0,eff_max_hp(cr)-cr.hp)
+			if missing>=4: plan={"score":missing*1.3,"lane":0}
+		"Ripristino strutture":
+			var hits=0
+			for l in players[1].lanes:
+				if l:
+					for st in l.structures: hits+=st.hits
+			if hits>=2: plan={"score":hits*2.2,"lane":0}
+		"Pioggia":
+			for li in 3:
+				var l=players[0].lanes[li]
+				if l:
+					var tot=0
+					for v in l.card.prod.values(): tot+=v
+					if tot>=1 and 4.0+tot>plan.score: plan={"score":4.0+tot,"lane":li,"side":0}
+		"Serenità":
+			for li in 3:
+				var l=players[1].lanes[li]
+				if l and l.creatures.size()>=1 and 3.5+l.creatures.size()*1.8>plan.score:
+					plan={"score":3.5+l.creatures.size()*1.8,"lane":li,"side":1}
+		"Naturalizzare":
+			for li in 3:
+				var l=players[1].lanes[li]
+				if l:
+					var sc=4.5
+					if l.card.prod.has("Botanico"): sc+=1.5
+					for c in players[1].hand:
+						if c.cost.has("Botanico"): sc+=0.7
+					if sc>plan.score: plan={"score":sc,"lane":li,"side":1}
+		"Necrosi":
+			for li in 3:
+				var l=players[0].lanes[li]
+				if l and not l.creatures.is_empty():
+					var sc=3.0
+					for cr in l.creatures: sc+=min(3,cr.hp)*0.9
+					if sc>plan.score: plan={"score":sc,"lane":li,"side":0}
+		"Igiene mentale":
+			if count_relics(1)>0: plan={"score":6.0,"lane":0}
+		"Bisturi di mana":
+			var magic_generic=0
+			for c in players[1].hand:
+				if c.kind.begins_with("Magia") and c.cost.get("Generico",0)>0: magic_generic+=1
+			plan={"score":6.5 if count_relics(1)>0 and magic_generic>0 else 3.0,"lane":0}
+		"Ansiolitico d'emergenza":
+			if count_relics(1)>0 and target and eff_atk(target)>=2 and not target.get("pacified",false):
+				plan={"score":eff_atk(target)*2.0+2.0,"lane":target.lane}
+		"Elisir abietto":
+			for cr in all_creatures(1):
+				if not cr.covered_by and not cr.get("furiosa",false) and eff_atk(cr)>=1:
+					plan={"score":max(plan.score,4.5+eff_atk(cr)),"lane":cr.lane}
+		"Architettare":
+			for c in players[1].graveyard:
+				if c.kind=="Struttura": plan={"score":5.5,"lane":0}
+		"Endocanalizzatore":
+			plan={"score":6.5,"lane":0}
 	return plan
 
-func ai_play_score(card,lane):
+func ai_play_score(card,lane,target_side=1):
 	var st=players[1].lanes[lane]
 	if card.kind=="Terreno":
 		if st and (not st.creatures.is_empty() or not st.structures.is_empty() or st.trap!=null or not st.traps.is_empty()):
@@ -3795,6 +4120,7 @@ func ai_play_score(card,lane):
 				for id in identity(c):
 					if card.prod.has(id): sc+=1.0
 		return sc
+	if card.kind=="Magia incantesimo": st=players[target_side].lanes[lane]
 	if not st: return -999.0
 	if card.kind=="Creatura":
 		if not identity_lane_ok(1,card,lane): return -999.0
@@ -3815,6 +4141,10 @@ func ai_play_score(card,lane):
 			"Grande uomo verdura": sc+=2.0
 			"Florucertola": sc+=2.0
 			"Cavalier Arbusto": sc+=1.5
+			"Testuggine temporale": sc+=2.5
+			"Anziano": sc+=2.0
+			"Stregone della solitudine": sc+=2.5
+			"Cannibale di pietra": sc+=1.5 if count_relics(0)>0 else 0.5
 		# bisogno difensivo nella lane: minaccia avversaria scoperta
 		var threat=0
 		var pst=players[0].lanes[lane]
@@ -3862,11 +4192,11 @@ func ai_play_score(card,lane):
 		return 5.5+threat*0.5+min(3.0,mine*0.15)-cost_total(card)*0.35
 	if card.kind.begins_with("Magia"):
 		var plan=ai_magic_plan(card)
-		if plan.lane!=lane: return -999.0
+		if plan.lane!=lane or plan.get("side",1)!=target_side: return -999.0
 		return plan.score-cost_total(card)*0.3
 	return -999.0
 
-func ai_play_card(card,lane,free=false):
+func ai_play_card(card,lane,free=false,target_side=1):
 	if not free: pay(1,eff_cost(1,card))
 	players[1].hand.erase(card)
 	if card.kind.begins_with("Magia"): magic_played(1,card)
@@ -3887,6 +4217,9 @@ func ai_play_card(card,lane,free=false):
 		pickables.append({"node":n,"kind":"Magia trappola","side":1,"lane":lane,"ref":{"card":card,"node":n,"side":1,"lane":lane}})
 		play_sfx("trap")
 		log_msg("🪤 IA piazza una trappola coperta in lane %d"%[lane+1])
+	elif card.kind=="Magia incantesimo":
+		play_sfx("magic")
+		resolve_magic(1,card,lane,target_side)
 	elif card.kind.begins_with("Magia"):
 		play_sfx("magic")
 		var mn=build_magic_node(card); mn.position=lane_pos(1,lane)+Vector3(4.15,0.15,-2.7); add_child(mn)
@@ -3925,18 +4258,19 @@ func ai_play_loop():
 		var guard=0
 		while guard<20 and players[0].life>0:
 			guard+=1
-			var best=null; var best_lane=-1; var best_score=1.0
+			var best=null; var best_lane=-1; var best_score=1.0; var best_side=1
 			for card in players[1].hand:
 				if tier=="Magia":
 					if not card.kind.begins_with("Magia"): continue
 				elif card.kind!=tier: continue
 				if not can_pay(1,eff_cost(1,card)): continue
 				for lane in 3:
-					var sc=ai_play_score(card,lane)
-					if sc>best_score:
-						best_score=sc; best=card; best_lane=lane
+					for tside in ([0,1] if card.kind=="Magia incantesimo" else [1]):
+						var sc=ai_play_score(card,lane,tside)
+						if sc>best_score:
+							best_score=sc; best=card; best_lane=lane; best_side=tside
 			if best==null: break
-			ai_play_card(best,best_lane)
+			ai_play_card(best,best_lane,false,best_side)
 	for k in tax_reserve.keys(): players[1].mana[k]=players[1].mana.get(k,0)+tax_reserve[k]
 
 # Copertura: motore dentro struttura (1 spostamento per turno).
@@ -3944,7 +4278,7 @@ func ai_cover():
 	if moves_left<=0: return
 	var best=null; var best_s=null; var best_score=4.0
 	for cr in all_creatures(1):
-		if cr.covered_by: continue
+		if cr.covered_by or cr.card.name=="Testuggine temporale": continue
 		for lane in 3:
 			var st=players[1].lanes[lane]
 			if not st: continue
@@ -4046,6 +4380,11 @@ func _unhandled_input(event):
 					var hst=players[0].lanes[drag_creature.lane]
 					drag_creature.node.position=lane_pos(0,drag_creature.lane)+creature_slot_pos(0,max(hst.creatures.find(drag_creature),0))
 					drag_creature=null; dragging=false; refresh_ui(); return
+				if p and p.kind=="Struttura" and p.side==0 and drag_creature.card.name=="Testuggine temporale":
+					log_msg("🐢 Testuggine temporale non può essere coperta da una Struttura")
+					var tst=players[0].lanes[drag_creature.lane]
+					drag_creature.node.position=lane_pos(0,drag_creature.lane)+creature_slot_pos(0,max(tst.creatures.find(drag_creature),0))
+					drag_creature=null; dragging=false; refresh_ui(); return
 				if p and p.kind=="Struttura" and p.side==0 and moves_left>0 and drag_creature.card.name!="Rottami" and not (p.ref.card.name=="Casa fungo" and not drag_creature.card.subtype.contains("Bestia")) and (p.ref.covered.size()<2 or drag_creature.covered_by==p.ref):
 					if drag_creature.covered_by: drag_creature.covered_by.covered.erase(drag_creature)
 					drag_creature.covered_by=p.ref; p.ref.covered.append(drag_creature); drag_creature.lane=p.lane; drag_creature.covered_turns=0
@@ -4093,8 +4432,10 @@ func handle_click(pos):
 		return
 	if selected_hand>=0:
 		var la=lane_at(pos); var lane=la/10; var side=la%10
-		if side==0: play_selected_on_lane(lane); return
-		else: log_msg("⚠ Devi scegliere una tua lane per giocare la carta")
+		var sel_card=players[0].hand[selected_hand] if selected_hand<players[0].hand.size() else null
+		if side==0: play_selected_on_lane(lane,0); return
+		elif sel_card and sel_card.kind=="Magia incantesimo": play_selected_on_lane(lane,1); return
+		else: log_msg("⚠ Devi scegliere una tua lane per giocare la carta (gli Incantesimi possono andare anche su un Terreno avversario)")
 	if p:
 		show_card(p.ref.card)
 		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
@@ -4152,6 +4493,7 @@ func eff_atk(cr):
 		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale"):
 			for o in l.creatures: if o.covered_by and o.card.subtype.contains("Spirito"): a+=1
 	if cr.vc_buff_until>=turn_num*2+turn_owner: a+=2
+	if cr.get("furiosa",false): a+=2
 	a-=cr.get("prion",0)
 	a-=cr.get("atk_perm",0)
 	return max(0,a)
@@ -4167,11 +4509,15 @@ func eff_max_hp(cr):
 		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale"):
 			for o in l.creatures: if o.covered_by and o.card.subtype.contains("Spirito"): h+=1
 	if cr.vc_buff_until>=turn_num*2+turn_owner: h+=2
+	if l:
+		for e in l.get("enchantments",[]):
+			if e.card.name=="Serenità": h+=2
 	h-=cr.get("prion",0)
 	return max(1,h)
 
 func has_transcendence(cr): return cr.transcendence or cr.card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine"]
 func is_incorruptible(cr):
+	if cr.card.name=="Testuggine temporale": return true
 	if cr.incorruptible: return true
 	if cr.card.name=="Fantamasma" and cr.get("studiato",false): return true
 	for l in players[cr.side].lanes:
@@ -4236,6 +4582,7 @@ func damage_creature(cr,n,source=""):
 	if n<=0 or cr.hp<=0: return
 	cr.hp-=n; update_stat(cr)
 	dolore_trigger(cr)
+	testuggine_trigger(cr,n)
 	fx(node_pos_of(cr)+Vector3(0,1.25,0),Color(1,0.42,0.36),"burst","-%d"%n)
 	play_sfx("damage",-7.0)
 	log_msg("💥 %s subisce %d danni%s (vita %d/%d)"%[cr.card.name,n," da "+source if source!="" else "",max(0,cr.hp),eff_max_hp(cr)])
@@ -4684,6 +5031,14 @@ func resolve_target(p):
 					play_sfx("damage",-5.0)
 					log_msg("🦶 Inciampare: %s va al cimitero"%p.ref.card.name)
 					p.ref.hp=0; check_deaths()
+		"ansiolitico":
+			if p.kind=="Creatura":
+				if p.side==1 and is_incorruptible(p.ref): log_msg("⚠ %s è Incorruttibile: non bersagliabile dall'avversario"%p.ref.card.name)
+				else: apply_pacified(p.ref,"Ansiolitico d'emergenza")
+		"elisir":
+			if p.kind=="Creatura":
+				if p.side==1 and is_incorruptible(p.ref): log_msg("⚠ %s è Incorruttibile: non bersagliabile dall'avversario"%p.ref.card.name)
+				else: apply_furiosa(p.ref,"Elisir abietto")
 		"sfondacatrami":
 			if p.kind=="Reliquia": destroy_object(p.side,p.ref,"Sfondacatrami")
 			else: log_msg("⚠ Sfondacatrami: bersaglio deve essere una Magia reliquia")
@@ -4705,6 +5060,8 @@ func infect(cr):
 	log_msg("🦠 %s e' Infetta: perde 1 vita a turno"%cr.card.name)
 
 func steal_creature(factory,victim):
+	if victim.card.name=="Testuggine temporale":
+		log_msg("🐢 Testuggine temporale non può essere coperta: Vegefabbrica non può rubarla"); return
 	var side=factory.side
 	var from_lane=players[victim.side].lanes[victim.lane]
 	var covered=null
@@ -4800,6 +5157,8 @@ func activation_menu(p):
 		opts.append({"label":"Cura 1 (1 🌿)","icon":"✚","card":ref.card,"action":func(): start_target("mercato_cura",ref,"Mercato: scegli creatura da curare")})
 		opts.append({"label":"+1 mana Botanico (1 🌿)","icon":"🌿","card":ref.card,"action":func(): spend_veg(0,1,func(): players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🌿 Mercato: +1 mana Botanico"),"Mercato")})
 		opts.append({"label":"Rianima Agricoltore ≤4 (2 🌿)","icon":"🌱","card":ref.card,"action":func(): mercato_revive(ref)})
+	if p.kind=="Incantesimo":
+		opts.append({"label":"%s su %s: restano %d turni"%[name,players[p.side].lanes[p.lane].card.name,ref.turns],"icon":"✨","card":ref.card,"enabled":false,"action":func(): pass})
 	if p.kind=="Reliquia":
 		if name=="Pietra di legno":
 			opts.append({"label":"Attiva: +1 mana elemento, -1 vita (1/turno)","icon":"🪨","card":ref.card,"action":func():
@@ -5053,8 +5412,9 @@ func swap_atk_def(cr):
 	fx(node_pos_of(cr)+Vector3(0,1.6,0),Color(0.85,0.55,0.95),"transform","SCAMBIO %d/%d"%[eff_atk(cr),eff_max_hp(cr)])
 	play_sfx("magic",-6.0)
 	log_msg("💣 Bomba mentale: %s scambia attacco/difesa, ora %d/%d"%[cr.card.name,eff_atk(cr),eff_max_hp(cr)])
-func resolve_magic_full(side,card,lane):
+func resolve_magic_full(side,card,lane,target_side=-1):
 	var enemy=1-side
+	if target_side<0: target_side=side
 	var resolve_fn
 	resolve_fn=func():
 		fx(lane_pos(side,lane)+Vector3(0,1.8,0),EL_COLORS[identity(card)[0]],"transform",card.name)
@@ -5241,7 +5601,7 @@ func resolve_magic_full(side,card,lane):
 						if cost_total(o.card)>best_v: best_v=cost_total(o.card); best=o
 					if best: destroy_object(enemy,best,"Sfondacatrami")
 					else: log_msg("⚠ Sfondacatrami: nessuna reliquia bersaglio")
-			"Congegno per malati","Pietra di Pulsar","Pietra di legno","Trasmigratore","Globo della piramide","Multa mentale","Pietra di Howller","Legge imparziale":
+			"Congegno per malati","Pietra di Pulsar","Pietra di legno","Trasmigratore","Globo della piramide","Multa mentale","Pietra di Howller","Legge imparziale","Endocanalizzatore":
 				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
 				fx(lane_pos(side,lane)+Vector3(0,2.0,0),EL_COLORS[identity(card)[0]],"halo","RELIQUIA")
 				log_msg("🏺 Magia reliquia in campo: %s resta in campo (%s)"%[card.name,who(side)])
@@ -5264,6 +5624,86 @@ func resolve_magic_full(side,card,lane):
 					if t:
 						fx(node_pos_of(t)+Vector3(0,1.4,0),Color(0.55,0.75,1),"burst","INCIAMPA!")
 						log_msg("🦶 Inciampare: %s va al cimitero"%t.card.name); t.hp=0; check_deaths()
+			"Ripristino creature":
+				var healed=0
+				for cr in all_creatures(side):
+					if cr.hp<eff_max_hp(cr): healed+=1
+					heal_creature(cr,eff_max_hp(cr),"Ripristino creature")
+				fx(lane_pos(side,lane)+Vector3(0,2.0,0),Color(1,0.9,0.5),"heal","RIPRISTINO")
+				log_msg("✚ Ripristino creature: %d creature di %s curate del tutto"%[healed,who(side)])
+			"Ripristino strutture":
+				var repaired=0
+				for l in players[side].lanes:
+					if l:
+						for st in l.structures:
+							if st.hits>0: repaired+=1
+							st.hits=0
+							fx(node_pos_of(st)+Vector3(0,1.7,0),Color(0.65,0.95,0.75),"heal","RIPARATA")
+				play_sfx("structure",-6.0)
+				log_msg("🔧 Ripristino strutture: %d Strutture di %s riparate del tutto"%[repaired,who(side)])
+			"Pioggia":
+				var tst=players[target_side].lanes[lane]
+				if not tst or tst.card.prod.is_empty():
+					log_msg("🌧 Pioggia: il Terreno bersaglio non produce mana, incantesimo a vuoto")
+				elif side==0 and not screenshot_mode:
+					var opts=[]
+					for t in tst.card.prod.keys():
+						var tt=t
+						opts.append({"label":"-1 mana %s (produce %d)"%[tt,tst.card.prod[tt]],"icon":"🌧","card":card,"action":func(): attach_enchantment(side,card,target_side,lane,tt)})
+					show_choice("Pioggia su %s: quale tipo di mana riduci per 3 turni?"%tst.card.name,opts)
+				else:
+					var best_t=""; var best_v=-1
+					for t in tst.card.prod.keys():
+						if tst.card.prod[t]>best_v: best_v=tst.card.prod[t]; best_t=t
+					attach_enchantment(side,card,target_side,lane,best_t)
+			"Serenità","Naturalizzare","Necrosi":
+				attach_enchantment(side,card,target_side,lane)
+			"Igiene mentale":
+				if count_relics(side)<=0:
+					log_msg("⚠ Igiene mentale: nessuna Magia reliquia controllata, effetto a vuoto")
+				else:
+					draw_cards(side,1)
+					heal_player(side,2,"Igiene mentale")
+					log_msg("🧠 Igiene mentale: %s pesca una carta e guadagna 2 vita (reliquia in campo)"%who(side))
+			"Bisturi di mana":
+				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
+				fx(lane_pos(side,lane)+Vector3(0,2.0,0),Color(0.55,0.8,1),"halo","BISTURI")
+				log_msg("🔪 Bisturi di mana in campo per %s: con una reliquia, Magie in mano -2 generico"%who(side))
+			"Ansiolitico d'emergenza":
+				if count_relics(side)<=0:
+					log_msg("⚠ Ansiolitico d'emergenza: nessuna Magia reliquia controllata, effetto a vuoto")
+				elif side==0:
+					start_target("ansiolitico",card,"Ansiolitico d'emergenza: scegli la creatura da Pacifizzare")
+				else:
+					var t=ai_best_enemy_target()
+					if t: apply_pacified(t,"Ansiolitico d'emergenza IA")
+			"Elisir abietto":
+				if side==0:
+					start_target("elisir",card,"Elisir abietto: scegli la creatura che diventa Furiosa")
+				else:
+					var cands=all_creatures(side).filter(func(cr): return not cr.get("furiosa",false) and not cr.covered_by)
+					cands.sort_custom(func(a,b): return eff_atk(a)>eff_atk(b))
+					if not cands.is_empty(): apply_furiosa(cands[0],"Elisir abietto IA")
+			"Architettare":
+				var structs=players[side].graveyard.filter(func(c): return c.kind=="Struttura")
+				if structs.is_empty():
+					log_msg("🏛 Architettare: nessuna Struttura nel cimitero di %s"%who(side))
+				elif side==1:
+					structs.sort_custom(func(a,b): return cost_total(a)>cost_total(b))
+					players[side].graveyard.erase(structs[0]); players[side].hand.append(structs[0])
+					log_msg("🏛 Architettare IA: %s dal cimitero in mano"%structs[0].name)
+				elif screenshot_mode:
+					players[side].graveyard.erase(structs[0]); players[side].hand.append(structs[0])
+					log_msg("🏛 Architettare: %s dal cimitero in mano"%structs[0].name)
+				else:
+					var opts=[]
+					for c in structs:
+						var cc=c
+						opts.append({"label":"In mano: "+cc.name,"icon":"🏛","card":cc,"action":func():
+							players[side].graveyard.erase(cc); players[side].hand.append(cc)
+							fx(lane_pos(side,lane)+Vector3(0,2.0,0),Color(1,0.9,0.5),"counter","ARCHITETTATA")
+							log_msg("🏛 Architettare: %s dal cimitero in mano"%cc.name); refresh_ui()})
+					show_choice("Architettare: quale Struttura dal cimitero metti in mano?",opts)
 			_:
 				log_msg("✨ Magia risolta: "+card.name)
 		log_msg("✨ Magia risolta: "+card.name+" ("+who(side)+")")
@@ -5299,21 +5739,21 @@ func osserva_choice(side,x,after):
 		log_msg("👁 IA Osserva %d: %d carte in fondo al mazzo"%[x,bottom.size()])
 		after.call(); return
 	var remaining=top.duplicate()
-	var step
-	step=func():
+	var step_holder=[null]
+	step_holder[0]=func():
 		var opts=[]
 		for c in remaining:
 			var cc=c
 			opts.append({"label":"Metti in fondo: "+cc.name,"icon":"👁","card":cc,"action":func():
 				remaining.erase(cc); deck.insert(0,cc)
 				log_msg("👁 Osserva: %s in fondo al mazzo"%cc.name)
-				step.call()})
+				step_holder[0].call()})
 		opts.append({"label":"Fatto: lascia le altre in cima","icon":"✔","action":func():
 			for i in range(remaining.size()-1,-1,-1): deck.append(remaining[i])
 			log_msg("👁 Osserva %d completato"%x)
 			after.call()})
 		show_choice("Osserva %d: prime carte del mazzo, quali metti in fondo?"%x,opts)
-	step.call()
+	step_holder[0].call()
 func levitazione_check(side,card,lane,resolve_fn):
 	# Levitazione: avversario puo' rivelarla su Magia con bersaglio e
 	# scegliere un nuovo bersaglio legale (dopo i counter, prima della risoluzione)
@@ -5443,6 +5883,9 @@ func organigramma():
 				break
 		for cr in uncovered:
 			if not assigned.has(cr):
+				if cr.card.name=="Testuggine temporale":
+					log_msg("🐢 Organigramma: Testuggine temporale non copribile, resta scoperta")
+					continue
 				log_msg("🗂 Organigramma: %s scoperta senza Struttura, va al cimitero"%cr.card.name)
 				cr.hp=0
 		for cr in all_creatures(side):
@@ -5707,6 +6150,198 @@ func ai_activate():
 			log_msg("🌱 IA: Sede del seme livello %d, capacita' %d vegetali"%[s.level,capacity(1,"vegetali")])
 	refresh_ui()
 
+
+# ================= Carte nuove 2026-12-20: helper =================
+func count_relics(side):
+	var n=0
+	for o in players[side].objects:
+		if o.card.kind=="Magia reliquia": n+=1
+	return n
+
+func enchantment_turns(card):
+	match card.name:
+		"Pioggia","Naturalizzare","Necrosi": return 3
+		"Serenità": return 4
+	return 0
+
+func update_enchantment_label(e):
+	if e.has("counter_label") and is_instance_valid(e.counter_label):
+		e.counter_label.text="%s · %d turni"%[e.card.name.to_upper(),e.turns]
+
+func attach_enchantment(owner,card,target_side,lane,chosen_type=""):
+	var st=players[target_side].lanes[lane]
+	if not st:
+		log_msg("⚠ %s: nessun Terreno in lane %d di %s"%[card.name,lane+1,who(target_side)]); return null
+	if not st.has("enchantments"): st["enchantments"]=[]
+	var node=build_magic_node(card)
+	var idx=st.enchantments.size()
+	node.position=lane_pos(target_side,lane)+Vector3(-4.15+idx*1.7,0.15,-2.7 if target_side==0 else 2.7)
+	add_child(node)
+	var e={"card":card,"node":node,"side":target_side,"lane":lane,"owner":owner,"turns":enchantment_turns(card),"chosen_type":chosen_type}
+	var lbl=label3d(node,Vector3(0,3.0,0),"%s · %d turni"%[card.name.to_upper(),e.turns],52,EL_COLORS[identity(card)[0]].lightened(0.35))
+	e["counter_label"]=lbl
+	st.enchantments.append(e)
+	pickables.append({"node":node,"kind":"Incantesimo","side":target_side,"lane":lane,"ref":e})
+	node.scale=Vector3(0.3,0.3,0.3)
+	var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE,0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	burst(self,node.position+Vector3(0,1.3,0),EL_COLORS[identity(card)[0]],42)
+	play_sfx("magic",-5.0)
+	var extra=""
+	if card.name=="Pioggia": extra=": -1 mana %s"%chosen_type
+	elif card.name=="Serenità": extra=": creature +2 vita massima"
+	elif card.name=="Naturalizzare": extra=": +1 mana Botanico"
+	elif card.name=="Necrosi": extra=": creature -1 vita a turno"
+	log_msg("✨ Incantesimo %s su %s (lane %d di %s) per %d turni%s"%[card.name,st.card.name,lane+1,who(target_side),e.turns,extra])
+	if card.name=="Serenità":
+		for cr in st.creatures.duplicate():
+			heal_creature(cr,2,"Serenità")
+			update_stat(cr)
+	refresh_ui()
+	return e
+
+func testuggine_trigger(cr,n):
+	if n>0 and cr.card.name=="Testuggine temporale" and not cr.no_effects:
+		fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(0.55,0.85,1),"counter","TESTUGGINE: PESCA")
+		log_msg("🐢 Testuggine temporale subisce %d danni: %s pesca una carta"%[n,who(cr.side)])
+		draw_cards(cr.side,1)
+
+func cannibale_trigger(side):
+	var relics=[]
+	for s2 in 2:
+		for o in players[s2].objects:
+			if o.card.kind=="Magia reliquia": relics.append(o)
+	if relics.is_empty():
+		log_msg("🗿 Cannibale di pietra muore: nessuna Magia reliquia in campo da distruggere"); return
+	if side==1:
+		var enemy_relics=relics.filter(func(o): return o.side==0)
+		var pool=enemy_relics if not enemy_relics.is_empty() else relics
+		pool.sort_custom(func(a,b): return cost_total(a.card)>cost_total(b.card) if not enemy_relics.is_empty() else cost_total(a.card)<cost_total(b.card))
+		log_msg("🗿 Cannibale di pietra muore: IA distrugge la reliquia %s"%pool[0].card.name)
+		destroy_object(pool[0].side,pool[0],"Cannibale di pietra")
+		return
+	if screenshot_mode:
+		destroy_object(relics[0].side,relics[0],"Cannibale di pietra"); return
+	var opts=[]
+	for o in relics:
+		var oo=o
+		opts.append({"label":"Distruggi %s (%s)"%[oo.card.name,who(oo.side)],"icon":"🗿","card":oo.card,"action":func():
+			log_msg("🗿 Cannibale di pietra muore: distrutta la reliquia %s"%oo.card.name)
+			destroy_object(oo.side,oo,"Cannibale di pietra")})
+	show_choice("Cannibale di pietra muore: quale Magia reliquia distruggi?",opts)
+
+func can_cover(cr,st):
+	if cr.card.name in ["Testuggine temporale","Rottami"]: return false
+	if st.card.name=="Torre di controllo": return false
+	if st.covered.size()>=2: return false
+	if st.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): return false
+	var lane=players[cr.side].lanes[st.lane]
+	if not lane or not can_stand(cr,lane.card): return false
+	return true
+
+func do_cover(cr,st,source=""):
+	var from=players[cr.side].lanes[cr.lane]
+	if cr.covered_by: cr.covered_by.covered.erase(cr)
+	if from and cr.lane!=st.lane:
+		from.creatures.erase(cr)
+		players[cr.side].lanes[st.lane].creatures.append(cr)
+	cr.lane=st.lane; cr.covered_by=st; st.covered.append(cr); cr.covered_turns=0
+	for pk in pickables:
+		if pk.ref==cr: pk.lane=st.lane
+	if st.card.name in ["Triste castello di Caroto","Camera di prismi"]:
+		cr.depressed=true
+	var tw=create_tween(); tw.set_parallel(true)
+	tw.tween_property(cr.node,"position",st.node.position+Vector3(0,0.25,0.9 if cr.side==0 else -0.9),0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(cr.node,"scale",Vector3(1.05,1.05,1.05),0.45)
+	fx(st.node.position+Vector3(0,1.7,0),Color(0.85,0.92,1),"counter","COPERTA")
+	play_sfx("cover")
+	log_msg("🏠 %s coperta in %s%s"%[cr.card.name,st.card.name," ("+source+")" if source!="" else ""])
+	refresh_ui()
+
+func stregone_offer(side):
+	var combos=[]
+	for cr in all_creatures(side):
+		if cr.covered_by or cr.hp<=0: continue
+		for li in 3:
+			var lane=players[side].lanes[li]
+			if not lane: continue
+			for st in lane.structures:
+				if can_cover(cr,st): combos.append([cr,st])
+	if combos.is_empty():
+		log_msg("🧙 Stregone della solitudine: nessuna creatura spostabile in una Struttura"); return
+	if side==1:
+		var best=null; var best_sc=3.0
+		for combo in combos:
+			var cr=combo[0]; var st=combo[1]; var sc=0.0
+			if cr.card.name=="Agricoltore solitario": sc=10.0
+			elif cr.card.subtype.contains("Studioso") and st.card.name in ["Sala studi","Biblioliblioteca"]: sc=9.0
+			elif eff_atk(cr)==0: sc=6.0
+			elif cr.hp<=2 and creature_value(cr)>=7.0: sc=6.5
+			elif creature_value(cr)>=8.0 and st.card.defensive: sc=5.0
+			if sc>best_sc: best_sc=sc; best=combo
+		if best: do_cover(best[0],best[1],"Stregone della solitudine IA")
+		else: log_msg("🧙 IA Stregone della solitudine: nessuna copertura conveniente")
+		return
+	if screenshot_mode:
+		do_cover(combos[0][0],combos[0][1],"Stregone della solitudine"); return
+	var opts=[]
+	for combo in combos.slice(0,11):
+		var cr=combo[0]; var st=combo[1]
+		opts.append({"label":"%s → %s (lane %d)"%[cr.card.name,st.card.name,st.lane+1],"icon":"🧙","card":cr.card,"action":func(): do_cover(cr,st,"Stregone della solitudine")})
+	opts.append({"label":"Non spostare nessuna creatura","icon":"✕","action":func(): log_msg("🧙 Stregone della solitudine: nessuna creatura spostata")})
+	show_choice("Stregone della solitudine: hai pescato, sposti una creatura in una Struttura?",opts)
+
+func endocanalizzatore_offer(side,obj):
+	if players[side].mana.get("Mente",0)<1:
+		log_msg("🔌 Endocanalizzatore: hai pescato ma non hai 1 mana Mente da pagare"); return
+	var do_it=func():
+		if players[side].mana.get("Mente",0)<1:
+			log_msg("🔌 Endocanalizzatore: mana Mente non più disponibile"); return
+		pay(side,{"Mente":1})
+		fx(node_pos_of(obj)+Vector3(0,1.8,0),Color(0.55,0.8,1),"burst","2 DANNI")
+		play_sfx("magic",-5.0)
+		log_msg("🔌 Endocanalizzatore: %s paga 1 Mente, 2 danni a %s"%[who(side),who(1-side)])
+		damage_player(1-side,2,"Endocanalizzatore")
+	if side==1:
+		if players[0].life<=4 or mana_total(1)>=4:
+			do_it.call()
+		else: log_msg("🔌 IA Endocanalizzatore: tiene il mana Mente")
+		return
+	if screenshot_mode:
+		do_it.call(); return
+	show_choice("Endocanalizzatore: hai pescato. Paghi 1 mana Mente per 2 danni all'avversario?",[
+		{"label":"Paga 1 Mente: 2 danni all'avversario","icon":"🔌","card":obj.card,"action":do_it},
+		{"label":"Non pagare","icon":"✕","card":obj.card,"action":func(): log_msg("🔌 Endocanalizzatore: non paghi")}])
+
+func draw_triggers(side,drawn):
+	# Anziano / Stregone / Endocanalizzatore: una volta per carta pescata
+	for i in drawn:
+		for cr in all_creatures(side).duplicate():
+			if cr.card.name=="Anziano" and cr.hp>0 and not cr.no_effects:
+				fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(0.62,0.85,1),"counter","OSSERVA 1")
+				log_msg("👴 Anziano: %s ha pescato, Osserva 1"%who(side))
+				osserva_choice(side,1,func(): pass)
+		var has_stregone=false
+		for cr in all_creatures(side):
+			if cr.card.name=="Stregone della solitudine" and cr.hp>0 and not cr.no_effects: has_stregone=true
+		if has_stregone:
+			log_msg("🧙 Stregone della solitudine: %s ha pescato, può spostare una creatura in una Struttura"%who(side))
+			stregone_offer(side)
+		for o in players[side].objects.duplicate():
+			if o.card.name=="Endocanalizzatore":
+				endocanalizzatore_offer(side,o)
+
+func apply_pacified(cr,source=""):
+	cr.pacified=true; update_stat(cr)
+	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(0.65,0.9,1),"halo","PACIFIZZATA")
+	play_sfx("magic",-6.0)
+	log_msg("💊 %s è Pacifizzata: non può attaccare%s"%[cr.card.name," ("+source+")" if source!="" else ""])
+
+func apply_furiosa(cr,source=""):
+	cr.furiosa=true; update_stat(cr)
+	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.45,0.35),"transform","FURIOSA +2")
+	play_sfx("magic",-5.0)
+	log_msg("🧪 %s è Furiosa: +2 attacco (ora %d) e deve attaccare se può%s"%[cr.card.name,eff_atk(cr)," ("+source+")" if source!="" else ""])
+
 # ================= Meccaniche Mente (Leonardo 2026-12-20) =================
 # Interpretazioni dichiarate in README: Espandi = +1 conoscenza; Marino +1/+1
 # su terreno Marino; Ossessione +2 attacco e deve attaccare; Dolore 1 danno
@@ -5779,6 +6414,17 @@ func angelus_active(side):
 	return has_relic(side,"Angelus Novus")!=null
 func globo_active(): return has_relic(0,"Globo della piramide")!=null or has_relic(1,"Globo della piramide")!=null
 func eff_cost(side,card):
+	# Bisturi di mana: -2 generico alle Magie in mano se controlli una reliquia
+	if card.kind.begins_with("Magia") and count_relics(side)>0:
+		var bisturi=0
+		for o in players[side].objects:
+			if o.card.name=="Bisturi di mana": bisturi+=1
+		if bisturi>0 and card.cost.get("Generico",0)>0:
+			var bc=card.cost.duplicate()
+			bc["Generico"]=max(0,bc["Generico"]-2*bisturi)
+			if bc["Generico"]==0: bc.erase("Generico")
+			# poi eventuali sconti Mente sotto, partendo da bc
+			card=card.duplicate(); card.cost=bc
 	# Sconti Mente: -1 generico (testo carta), cumulativi, minimo 0 generico.
 	var cost=card.cost.duplicate()
 	if card.kind=="Magia reliquia" and cost.get("Generico",0)>0:
@@ -6503,6 +7149,198 @@ func run_mente_test():
 		print("TEST_MENTE_FAIL ",test_failures)
 		get_tree().quit(1)
 
+
+
+# ================= Test carte nuove 2026-12-20 (16) =================
+# Uso: godot --headless --path . -- --test-carte-nuove
+func run_incantesimi_screenshot():
+	screenshot_mode=true
+	place_terrain(0,1,find_card("Praterie"),true)
+	place_terrain(0,2,find_card("Agorà dell'agape"),true)
+	place_terrain(1,1,find_card("Yorkweather City"),true)
+	place_terrain(1,2,find_card("Purghe di Porcupine"),true)
+	spawn_structure(0,0,find_card("Sala studi"),true)
+	spawn_creature(0,2,find_card("Testuggine temporale"),true)
+	spawn_creature(0,2,find_card("Anziano"),true)
+	spawn_creature(0,1,find_card("Maiale"),true)
+	spawn_creature(0,2,find_card("Stregone della solitudine"),true)
+	spawn_creature(1,0,find_card("Cannibale di pietra"),true)
+	spawn_creature(1,2,find_card("Maiale"),true)
+	attach_enchantment(0,find_card("Pioggia"),1,1,"Meccanico")
+	attach_enchantment(0,find_card("Serenità"),0,1)
+	attach_enchantment(0,find_card("Naturalizzare"),0,2)
+	attach_enchantment(0,find_card("Necrosi"),1,2)
+	spawn_object_free(0,2,find_card("Endocanalizzatore"))
+	players[0].hand=[find_card("Pioggia"),find_card("Serenità"),find_card("Necrosi"),find_card("Ansiolitico d'emergenza"),find_card("Elisir abietto")]
+	players[0].mana={"Mente":3,"Luce":1,"Sangue":1}
+	show_card(find_card("Pioggia"))
+	log_msg("✨ Incantesimi su terreno: Pioggia (IA lane 2), Serenità (tua lane 2), Naturalizzare (tua lane 3), Necrosi (IA lane 3) con contatori turni")
+	refresh_ui()
+	await get_tree().create_timer(1.6).timeout
+	var img=get_viewport().get_texture().get_image()
+	var path=ProjectSettings.globalize_path("res://screenshot-incantesimi.png")
+	img.save_png(path)
+	print("SCREENSHOT_INCANTESIMI_SAVED ",img.get_size()," ",path)
+	get_tree().quit()
+
+func run_new_cards_test():
+	test_failures=[]
+	await get_tree().process_frame; await get_tree().process_frame
+	var new_names=["Ripristino creature","Ripristino strutture","Cannibale di pietra","Pioggia","Serenità","Naturalizzare","Necrosi","Igiene mentale","Bisturi di mana","Ansiolitico d'emergenza","Elisir abietto","Testuggine temporale","Anziano","Architettare","Stregone della solitudine","Endocanalizzatore"]
+	test_assert(card_pool().size()==135,"pool 135 carte (%d)"%card_pool().size())
+	for n in new_names:
+		var c=find_card(n)
+		test_assert(c!=null,"carta in pool/deckbuilder: "+n)
+		test_assert(ResourceLoader.exists("res://assets/cards/"+slugify(n)+".png"),"faccia esiste: "+n)
+		var node=build_creature_node(c) if c.kind=="Creatura" else build_magic_node(c)
+		test_assert(node.get_child_count()>=5,"modello 3D unico costruito: %s (%d parti)"%[n,node.get_child_count()])
+		node.queue_free()
+	test_assert(validate_deck(DECK_LIST).is_empty(),"mazzo IA legale 30 con carte nuove")
+	test_assert(validate_deck(DECK_LIST_MENTE).is_empty(),"mazzo giocatore legale 30 con carte nuove")
+	# setup campo deterministico
+	players[1].hand=[]; players[0].hand=[]
+	place_terrain(0,1,find_card("Praterie"),true)
+	place_terrain(0,2,find_card("Agorà dell'agape"),true)
+	place_terrain(1,1,find_card("Yorkweather City"),true)
+	place_terrain(1,2,find_card("Agorà dell'agape"),true)
+	# Ripristino creature + strutture
+	var maiale=spawn_creature(0,1,find_card("Grande uomo verdura"),true)
+	maiale.hp=1
+	resolve_magic(0,find_card("Ripristino creature"),1)
+	test_assert(maiale.hp==eff_max_hp(maiale),"Ripristino creature: cura completa (%d/%d)"%[maiale.hp,eff_max_hp(maiale)])
+	var granaio=spawn_structure(0,1,find_card("Granaio"),true)
+	granaio.hits=1
+	resolve_magic(0,find_card("Ripristino strutture"),1)
+	test_assert(granaio.hits==0,"Ripristino strutture: colpi rimossi")
+	# Cannibale: morte distrugge reliquia (scelta giocatore)
+	spawn_object_free(1,0,find_card("Pietra di Howller"))
+	var cannibale=spawn_creature(0,1,find_card("Cannibale di pietra"),true)
+	cannibale.hp=0; check_deaths()
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("Distruggi Pietra di Howller"),"Cannibale: scelta reliquia presentata")
+	await get_tree().create_timer(0.4).timeout
+	test_assert(count_relics(1)==0,"Cannibale di pietra: reliquia avversaria distrutta alla morte")
+	# Pioggia su terreno avversario: scelta tipo, produzione -1, contatore
+	resolve_magic(0,find_card("Pioggia"),0,1)
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("-1 mana Botanico"),"Pioggia: scelta tipo mana presentata")
+	await get_tree().create_timer(0.4).timeout
+	var ai_lane0=players[1].lanes[0]
+	test_assert(ai_lane0.enchantments.size()==1 and ai_lane0.enchantments[0].turns==3 and ai_lane0.enchantments[0].chosen_type=="Botanico","Pioggia attaccata a terreno IA, 3 turni, tipo Botanico")
+	test_assert(ai_lane0.enchantments[0].counter_label.text.contains("3 turni"),"Pioggia: contatore turni visibile sul terreno")
+	players[1].mana={}
+	phase_idx=3; run_phase(1)
+	test_assert(players[1].mana.get("Botanico",0)==0,"Pioggia: Campo agricolo produce 0 Botanico invece di 1")
+	# Serenità: +2 vita massima e cura, decremento finale
+	var hp_before=maiale.hp; var max_before=eff_max_hp(maiale)
+	maiale.hp=max_before-2
+	resolve_magic(0,find_card("Serenità"),1,0)
+	test_assert(eff_max_hp(maiale)==max_before+2 and maiale.hp==max_before,"Serenità: +2 vita massima e +2 vita attuale")
+	finale_effects(0)
+	test_assert(players[0].lanes[1].enchantments[0].turns==3,"Serenità: contatore 4->3 a fine turno controllore terreno")
+	# Naturalizzare: +1 Botanico in produzione
+	resolve_magic(0,find_card("Naturalizzare"),1,0)
+	players[0].mana={}
+	phase_idx=3; run_phase(0)
+	test_assert(players[0].mana.get("Botanico",0)==2,"Naturalizzare: Praterie produce 2 Botanico (1+1), ottenuto %d"%players[0].mana.get("Botanico",0))
+	# Necrosi: -1 a turno alle creature del terreno
+	var ai_maiale=spawn_creature(1,0,find_card("Maiale"),true)
+	ai_maiale.hp=1; ai_maiale.max_hp=3
+	resolve_magic(0,find_card("Necrosi"),0,1)
+	phase_idx=1; run_phase(1)
+	test_assert(ai_maiale.hp==0 or not players[1].lanes[0].creatures.has(ai_maiale),"Necrosi: 1 danno a inizio Effetti continuativi del controllore")
+	# scadenza incantesimo
+	var pioggia_e=ai_lane0.enchantments.filter(func(e): return e.card.name=="Pioggia")[0]
+	pioggia_e.turns=1
+	finale_effects(1)
+	test_assert(not ai_lane0.enchantments.has(pioggia_e),"Incantesimo scaduto rimosso dal terreno")
+	# Igiene mentale + Bisturi (con reliquia)
+	spawn_object_free(0,0,find_card("Pietra di legno"))
+	players[0].life=20; players[0].hand=[]
+	resolve_magic(0,find_card("Igiene mentale"),0)
+	test_assert(players[0].hand.size()==1 and players[0].life==22,"Igiene mentale con reliquia: pesca + 2 vita")
+	resolve_magic(0,find_card("Bisturi di mana"),0)
+	var eff=eff_cost(0,find_card("Ripristino creature"))
+	test_assert(eff.get("Generico",0)==0 and eff.get("Luce",0)==1,"Bisturi di mana con reliquia: Magia in mano -2 generico")
+	# Ansiolitico + Elisir con bersaglio cliccato
+	var ai_big=spawn_creature(1,1,find_card("Ingegnere"),true)
+	resolve_magic(0,find_card("Ansiolitico d'emergenza"),0)
+	resolve_target({"node":ai_big.node,"kind":"Creatura","side":1,"lane":1,"ref":ai_big})
+	test_assert(ai_big.pacified and not ai_ready_attackers(1).has(ai_big),"Ansiolitico: bersaglio Pacifizzato, non attacca")
+	var atk_before=eff_atk(maiale)
+	resolve_magic(0,find_card("Elisir abietto"),1)
+	resolve_target({"node":maiale.node,"kind":"Creatura","side":0,"lane":1,"ref":maiale})
+	test_assert(maiale.furiosa and eff_atk(maiale)==atk_before+2,"Elisir abietto: Furiosa +2 attacco")
+	maiale.sick=false; maiale.attacked=false; turn_owner=0; phase_idx=6
+	advance_phase()
+	test_assert(phase_idx==6,"Furiosa: non puoi lasciare il combattimento senza attaccare")
+	maiale.attacked=true
+	# Testuggine: incorruttibile, non copribile, pesca su danno
+	var testuggine=spawn_creature(0,0,find_card("Testuggine temporale"),true)
+	var sala=spawn_structure(0,0,find_card("Sala studi"),true)
+	test_assert(is_incorruptible(testuggine),"Testuggine temporale Incorruttibile")
+	test_assert(not can_cover(testuggine,sala),"Testuggine temporale non copribile")
+	players[0].hand=[]
+	damage_creature(testuggine,1,"test")
+	test_assert(players[0].hand.size()==1,"Testuggine: pesca quando subisce danno")
+	# Anziano: pesca -> Osserva 1 (scelta: metti in fondo)
+	var anziano=spawn_creature(0,0,find_card("Anziano"),true)
+	players[0].deck=[find_card("Periodo"),find_card("Rimorso")]
+	draw_cards(0,1)
+	await get_tree().create_timer(0.1).timeout
+	test_assert(last_choice_title.contains("Osserva 1"),"Anziano: Osserva 1 dopo la pesca")
+	test_assert(test_press_choice("Metti in fondo: Periodo"),"Anziano: scelta Osserva presentata")
+	await get_tree().create_timer(0.4).timeout
+	test_assert(players[0].deck[0].name=="Periodo","Anziano Osserva 1: carta messa in fondo")
+	test_press_choice("Fatto: lascia le altre in cima")
+	await get_tree().create_timer(0.4).timeout
+	anziano.hp=0; check_deaths()
+	# Architettare: struttura dal cimitero in mano
+	players[0].graveyard.append(find_card("Caverna")); players[0].hand=[]
+	resolve_magic(0,find_card("Architettare"),0)
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("In mano: Caverna"),"Architettare: scelta struttura presentata")
+	await get_tree().create_timer(0.4).timeout
+	test_assert(players[0].hand.size()==1 and players[0].hand[0].name=="Caverna","Architettare: Struttura dal cimitero in mano")
+	# Stregone: evocazione pesca -> sposta creatura in struttura
+	var studioso=spawn_creature(0,0,find_card("Studioso generico"),true)
+	players[0].hand=[]; players[0].deck=[find_card("Periodo"),find_card("Rimorso"),find_card("Periodo")]
+	var stregone=spawn_creature(0,0,find_card("Stregone della solitudine"),false)
+	await get_tree().create_timer(0.15).timeout
+	test_assert(players[0].hand.size()==1,"Stregone: pesca all'evocazione")
+	test_assert(test_press_choice("Studioso generico → Sala studi"),"Stregone: scelta spostamento in Struttura presentata")
+	await get_tree().create_timer(0.5).timeout
+	test_assert(studioso.covered_by==sala,"Stregone: creatura spostata coperta nella Struttura dopo la pesca")
+	stregone.hp=0; check_deaths()
+	# Endocanalizzatore: pesca -> paga 1 Mente, 2 danni
+	spawn_object_free(0,2,find_card("Endocanalizzatore"))
+	players[0].mana={"Mente":2}; players[1].life=20
+	draw_cards(0,1)
+	await get_tree().create_timer(0.1).timeout
+	test_assert(test_press_choice("Paga 1 Mente"),"Endocanalizzatore: scelta pagamento presentata")
+	await get_tree().create_timer(0.4).timeout
+	test_assert(players[1].life==18 and players[0].mana.get("Mente",0)==1,"Endocanalizzatore: -1 Mente, 2 danni all'avversario")
+	# IA usa le carte nuove
+	test_assert(ai_play_score(find_card("Testuggine temporale"),2)>1.0,"IA valuta Testuggine su terreno Mente")
+	test_assert(ai_play_score(find_card("Anziano"),2)>1.0,"IA valuta Anziano su terreno Mente")
+	spawn_creature(1,0,find_card("Grande uomo verdura"),true)
+	players[1].hand=[find_card("Naturalizzare"),find_card("Elisir abietto")]
+	players[1].mana={"Botanico":3,"Generico":5}
+	ai_play_loop()
+	var ai_nat=false
+	for li in 3:
+		var l=players[1].lanes[li]
+		if l:
+			for e in l.enchantments:
+				if e.card.name=="Naturalizzare": ai_nat=true
+	test_assert(ai_nat,"IA gioca Naturalizzare su un suo terreno")
+	test_assert(all_creatures(1).any(func(cr): return cr.get("furiosa",false)),"IA gioca Elisir abietto su una sua creatura")
+	if test_failures.is_empty():
+		print("TEST_CARTE_NUOVE_PASS")
+		get_tree().quit(0)
+	else:
+		print("TEST_CARTE_NUOVE_FAIL ",test_failures)
+		get_tree().quit(1)
 
 # ================= Test end-to-end scelta difensore =================
 # Uso: godot --headless --path . -- --test-defender

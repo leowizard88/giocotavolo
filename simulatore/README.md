@@ -525,3 +525,58 @@ Mazzo `mente` aggiornato (30 carte, identico a Godot), varianti
 Matchup 2000 partite e problemi: vedi ANALISI-COMBINAZIONI.md, sezione
 "Carte nuove Mente 2026-12-20". Mente vince 74 su 100 contro Botanico:
 troppo forte, nessun nerf applicato senza approvazione di Leonardo.
+
+## Carte nuove 16 di Leonardo 2026-12-20 (pool 135)
+
+16 carte implementate solo nel simulatore: Ripristino creature (1 Luce
+2 generici, cura tutte le tue creature), Ripristino strutture (4 generici,
+rimuove i colpi da tutte le tue strutture), Cannibale di pietra (Golem
+4 generici 3/5, alla morte distrugge una reliquia bersaglio), Pioggia /
+Serenità / Naturalizzare / Necrosi (Incantesimi, nuovo tipo), Igiene
+mentale (2 Mente, se controlli una reliquia pesca e +2 vita), Bisturi di
+mana (oggetto 2 Mente, se controlli una reliquia Magie in mano -2
+generico), Ansiolitico d'emergenza (rapida 2 Mente, se controlli una
+reliquia Pacifizza), Elisir abietto (3 generici, Furiosa), Testuggine
+temporale (Bestia 4 Mente 2/4, non copribile, Incorruttibile, quando
+subisce danno peschi), Anziano (Umano 1 Mente 1/1, quando peschi
+Osserva 1), Architettare (2 Luce, struttura dal cimitero in mano),
+Stregone della solitudine (Umano Stregone 2 Mente 1 generico 2/2, quando
+peschi puoi spostare una tua creatura dentro una tua struttura; se
+all'evocazione è solo nel Terreno pesca), Endocanalizzatore (reliquia
+2 Mente 1 generico, quando peschi puoi pagare 1 Mente: giocatore
+bersaglio 2 danni). Mazzi mente/luce e varianti aggiornati (il mazzo
+`mente` non è più identico a Godot). Test: 93 verdi. Matchup 2000 e
+problemi: vedi ANALISI-COMBINAZIONI.md, sezione "Carte nuove 16".
+Mente vince 82 su 100 contro Botanico: troppo forte, nessun nerf
+applicato senza approvazione di Leonardo.
+
+Ambiguità interpretate (da confermare): Incantesimo si attacca a un
+Terreno e resta in campo per la durata in turni del controllore del
+Terreno (turno di lancio incluso se è il proprio; Pioggia/Naturalizzare
+quindi coprono 3 produzioni, Serenità 4 turni, Necrosi 3 tick a inizio
+turno del controllore del Terreno, anche su coperte/Incorruttibili);
+non è una Magia (niente trigger "giochi una Magia", Necronegoziare/
+Manipolazione non lo counterano, Levitazione non lo redirige); più
+Incantesimi sullo stesso Terreno si cumulano; se il Terreno si perde
+vanno nel cimitero di chi li ha giocati; l'identità di mana delle
+creature resta quella stampata del Terreno (Naturalizzare non abilita
+creature Botanico su Terreno Mente, Pioggia non la toglie). Pioggia:
+tipo scelto dall'IA = produzione maggiore del Terreno bersaglio,
+minimo 0. Serenità: +2 vita anche a creature che entrano dopo, finché
+dura; alla scadenza chi resta a vita <=0 muore. Bisturi di mana: sconto
+fino a fine turno (come Cubo convertitore), riuso Monti cumula.
+Pacifizza/Furiosa permanenti; Pacifizzata blocca ancora ma non attacca,
+Furiosa attacca ogni turno se può (non se coperta/sospesa/mal
+d'evocazione, Globo in campo o tassa Legge imparziale non pagabile) e
+ignora il rifiuto IA degli scambi perdenti; se entrambe, vince
+Pacifizza. Testuggine non copribile anche da Organigramma/Stregone/
+Vegefabbrica; pesca anche se il danno la uccide, non per distruzione
+senza danno. Anziano/Stregone/Endocanalizzatore triggerano a ogni
+pesca e per copia, in quest'ordine; Stregone sposta solo nella stessa
+lane, gratis, rispettando capienza 2/Torre/Casa fungo, e la pesca da
+solo vale solo all'evocazione da mano. Endocanalizzatore IA paga solo
+se letale o se non rende ingiocabile una carta in mano (o Mente >=3).
+Cannibale: bersaglio obbligatorio se esiste una reliquia (IA: avversaria
+più costosa, altrimenti propria meno costosa). Igiene/Bisturi/
+Ansiolitico senza reliquia non hanno effetto (IA non li gioca).
+Necrosi è nel pool/test ma nessun mazzo Mente/Luce produce Sangue.
