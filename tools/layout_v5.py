@@ -27,8 +27,8 @@ _OMINI_ORIG = ["Ominidi", "Omino divertente", "Omino nero", "Omino del male",
                "Omino fantasma", "Coppia di omini", "Omino pazzo",
                "Omino per bene", "Omino amore", "Omino triste",
                "Omino di omini", "Omino vampiro", "Omino obeso", "Omino bianco"]
-ZOOM = {"Severance": 0.88, **{n: 0.72 for n in _OMINI_ORIG}}
-FOCUS = {"Severance": (500, 430), **{n: (500, 600) for n in _OMINI_ORIG}}
+ZOOM = {"Severance": 0.88, **{n: 0.86 for n in _OMINI_ORIG}}
+FOCUS = {"Severance": (500, 430), **{n: (500, 500) for n in _OMINI_ORIG}}
 # Override manuali audit visivo 2026-12-20: tagliati/decentrati nonostante salienza
 ZOOM.update({"Gigante severo": 0.80, "Fauno performativo": 0.82,
   "Centrale di produzione R-13": 0.85, "Bolla di sangue": 0.78,
@@ -60,6 +60,56 @@ FOCUS.update({"Gigante severo": (500, 380), "Fauno performativo": (500, 420),
   "Cristallo di mana": (500, 600), "Cava di cristalli": (400, 600),
   "Stregone della solitudine": (500, 800), "Paladino di Combrance": (380, 900),
   "Studioso generico": (500, 650)})
+
+
+# Elenco Leonardo 2026-12-20 23:25: soggetto centrato, intero, non minuscolo.
+_LEO = {
+ "Accumulatore": ((500,620),1.15), "Affetto reciproco": ((500,680),1.25),
+ "Agricoltore solitario": ((390,800),1.60), "Ansiolitico d'emergenza": ((600,600),1.20),
+ "Banca di mana": ((500,640),1.30), "Bolle d'erba": ((480,680),1.20),
+ "Campi di fango": ((540,600),1.80), "Casa di cura": ((560,520),1.60),
+ "Cavalier Arbusto": ((380,560),1.10), "Caveau sinistro": ((430,700),1.15),
+ "Cittadella d'argento": ((560,660),1.45), "Congegno per malati": ((540,500),0.92),
+ "Contratto vampirico": ((480,520),1.00), "Deformazione innaturale": ((500,700),1.15),
+ "Drago marino": ((500,680),1.15), "Drago volante dei novi pensieri": ((560,380),0.85),
+ "Emorragia": ((500,380),0.95), "Falciatore per disabilitazioni": ((400,480),1.15),
+ "Fantasma della spazzatura": ((580,480),1.15), "Festa delle baccanti": ((500,560),1.20),
+ "Florucertola": ((500,560),1.10), "Fonderia BioTech": ((500,600),1.05),
+ "Fontana della beatitudine": ((500,620),1.20), "Fumatore incallito": ((560,480),1.05),
+ "G.R. Imperfect Machine": ((380,620),1.20), "Inciampare": ((520,680),1.30),
+ "Ingegnere": ((520,640),1.00), "Lago di ghiacciavite": ((580,520),1.00),
+ "Landa Laida": ((520,640),1.30), "Legge imparziale": ((500,720),1.25),
+ "Luria (Citta)": ((500,680),1.30), "Maiale": ((540,680),1.15),
+ "Malumaca": ((420,480),1.05), "Mangiapietrame": ((480,520),1.05),
+ "Multa mentale": ((520,480),1.05), "Necronegoziare": ((520,520),1.10),
+ "Obliterare": ((380,700),1.15), "Omino fantasma": ((500,260),0.80),
+ "Omino obeso": ((500,780),1.05), "Paladino di Combrance": ((500,780),1.60),
+ "Pianura lancinante": ((500,720),1.10), "Piccolo uomo verdura": ((500,680),1.20),
+ "Pira di Zusan": ((500,720),1.25), "Pioggia": ((520,700),1.15),
+ "Praterie": ((500,680),1.15), "Prigioni di Saegan": ((500,560),1.05),
+ "Ripristino creature": ((540,780),1.25), "Ripristino del Paesaggio": ((500,560),1.05),
+ "Sala studi": ((500,700),1.15), "Sentiero dei miracoli": ((500,600),1.10),
+ "Sentinella metaforica": ((540,380),0.95), "Sfondacatrami": ((500,560),1.10),
+ "Simulatore di finzioni": ((500,600),1.20), "Spinomostro": ((500,560),1.00),
+ "Stregone della solitudine": ((480,680),1.80), "Studioso generico": ((620,700),1.35),
+ "Testuggine temporale": ((460,640),1.10), "Torre di controllo": ((500,460),1.10),
+ "V.C. 34 Il Vagabondo": ((500,680),1.30), "Vegefabbrica di vegetorture": ((500,560),1.00),
+ "Viadotto qualunque": ((480,720),1.20), "Yorkweather City": ((500,400),0.95),
+}
+FOCUS.update({k: v[0] for k, v in _LEO.items()})
+ZOOM.update({k: v[1] for k, v in _LEO.items()})
+
+
+def identity(c):
+    ids = [k for k in c["cost"] if k != "Generico"]
+    for k in c["prod"]:
+        if k not in ids:
+            ids.append(k)
+    return ids or ["Generico"]
+
+
+def id_colors(c):
+    return [EL[k] for k in identity(c)][:2]
 
 
 def F(p, s): return ImageFont.truetype(p, s)
@@ -196,7 +246,7 @@ def cat_icon(d, cat, x, y, col, s=17):
 
 
 def header(im, c, cat):
-    d = ImageDraw.Draw(im, "RGBA"); col = CATCOL[cat]
+    d = ImageDraw.Draw(im, "RGBA"); col = id_colors(c)[0]
     panel_shape(d, cat, (30, 26, W - 30, 132), DARK + (240,), col, 6)
     pips = list(c["cost"].keys())
     name_w = W - 120 - 80 * len(pips)
@@ -218,15 +268,23 @@ def header(im, c, cat):
     d.text((104, 147), label, font=F(SANSB, 28), fill="white", anchor="lm")
 
 
-def frame(im, cat):
-    d = ImageDraw.Draw(im, "RGBA"); col = CATCOL[cat]
+def frame(im, cat, c=None):
+    d = ImageDraw.Draw(im, "RGBA")
+    cols = id_colors(c) if c else [CATCOL[cat]]
     d.rounded_rectangle([8, 8, W - 8, H - 8], 48, outline=(30, 22, 20, 255), width=18)
-    d.rounded_rectangle([19, 19, W - 19, H - 19], 42, outline=col + (255,), width=10)
-    if cat == "Terreno":
-        for y in range(230, 760, 66):
-            for x, sx in [(19, 1), (W - 19, -1)]:
-                d.line([x, y, x + sx * 22, y - 10], fill=col + (255,), width=6)
-    elif cat == "Struttura":
+    if len(cols) == 1:
+        d.rounded_rectangle([19, 19, W - 19, H - 19], 42, outline=cols[0] + (255,), width=10)
+    else:
+        # doppia identita': meta' sinistra primo colore, destra secondo
+        d.rounded_rectangle([19, 19, W - 19, H - 19], 42, outline=cols[1] + (255,), width=10)
+        left = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(left)
+        ld.rounded_rectangle([19, 19, W - 19, H - 19], 42, outline=cols[0] + (255,), width=10)
+        im.paste(left.crop((0, 0, W // 2, H)), (0, 0), left.crop((0, 0, W // 2, H)))
+        d = ImageDraw.Draw(im, "RGBA")
+    col = cols[0]
+    # solo decorazioni alto/basso: bordi destro/sinistro puliti (Leonardo)
+    if cat == "Struttura":
         for x in range(90, W - 80, 64):
             d.rectangle([x, 10, x + 34, 30], fill=col + (255,))
             d.rectangle([x, H - 30, x + 34, H - 10], fill=col + (255,))
@@ -234,24 +292,10 @@ def frame(im, cat):
         for x in range(55, W - 55, 46):
             d.line([x, 34, x + 24, 34], fill=col + (230,), width=5)
             d.line([x, H - 34, x + 24, H - 34], fill=col + (230,), width=5)
-        for y in range(210, 790, 46):
-            d.line([34, y, 34, y + 24], fill=col + (230,), width=5)
-            d.line([W - 34, y, W - 34, y + 24], fill=col + (230,), width=5)
-    elif cat == "Reliquia":
-        d.rounded_rectangle([W - 38, 205, W - 14, 735], 12, fill=col + (255,), outline=CREAM + (230,), width=3)
-        for y in range(270, 710, 88):
-            d.polygon([(W - 26, y - 17), (W - 15, y), (W - 26, y + 17), (W - 37, y)], fill=CREAM + (255,))
-    elif cat == "Creatura":
-        for y in range(235, 760, 72):
-            d.polygon([(14, y), (42, y + 18), (14, y + 38)], fill=col + (255,))
-            d.polygon([(W - 14, y), (W - 42, y + 18), (W - 14, y + 38)], fill=col + (255,))
     elif cat == "Token":
         for x in range(60, W - 55, 52):
             d.line([x, 32, x + 28, 32], fill=CREAM + (235,), width=5)
             d.line([x, H - 32, x + 28, H - 32], fill=CREAM + (235,), width=5)
-        for y in range(220, 790, 52):
-            d.line([32, y, 32, y + 28], fill=CREAM + (235,), width=5)
-            d.line([W - 32, y, W - 32, y + 28], fill=CREAM + (235,), width=5)
 
 
 def indicator_icon(d, icon, x, y):
@@ -278,10 +322,14 @@ def indicator(im, cat, box, icon, value, label, col):
     d = ImageDraw.Draw(im, "RGBA")
     panel_shape(d, cat, box, (42, 33, 30, 244), col, 5)
     x0, y0, x1, y1 = box; cy = (y0 + y1) // 2
-    d.ellipse([x0 + 16, cy - 36, x0 + 88, cy + 36], fill=col + (255,), outline=CREAM + (255,), width=4)
-    indicator_icon(d, icon, x0 + 52, cy)
-    d.text((x0 + 104, cy - 17), value, font=F(SANSB, 38), fill=CREAM, anchor="lm")
-    d.text((x0 + 104, cy + 27), label.upper(), font=F(SANSB, 18), fill=(232, 214, 174), anchor="lm")
+    d.ellipse([x0 + 10, cy - 24, x0 + 58, cy + 24], fill=col + (255,), outline=CREAM + (255,), width=3)
+    ov = Image.new("RGBA", (90, 90), (0, 0, 0, 0))
+    indicator_icon(ImageDraw.Draw(ov, "RGBA"), icon, 45, 45)
+    ov = ov.resize((44, 44), Image.LANCZOS)
+    im.paste(ov, (x0 + 12, cy - 22), ov)
+    d = ImageDraw.Draw(im, "RGBA")
+    d.text((x0 + 68, cy - 12), value, font=F(SANSB, 30), fill=CREAM, anchor="lm")
+    d.text((x0 + 68, cy + 19), label.upper(), font=F(SANSB, 14), fill=(232, 214, 174), anchor="lm")
 
 
 def indicators(c, cat):
@@ -293,11 +341,11 @@ def indicators(c, cat):
             out.append(("leaf", f"+{sum(c['prod'].values())}", label, EL[first]))
         else:
             out.append(("gem", "+1", "cristallo di mana", EL["Generico"]))
-        out.append(("house", str(c["slots"]), "slot Struttura", CATCOL[cat]))
+        out.append(("house", str(c["slots"]), "slot Struttura", EL[identity(c)[0]]))
     elif cat in ("Creatura", "Token"):
         atk = "*" if c["name"] == "Coppia di omini" else str(c["atk"])
         hp = "*" if c["name"] == "Coppia di omini" else str(c["hp"])
-        out = [("sword", atk, "attacco", EL["Sangue"]), ("heart", hp, "vita", CATCOL["Creatura"])]
+        out = [("sword", atk, "attacco", EL["Sangue"]), ("heart", hp, "vita", EL[identity(c)[0]])]
     elif cat == "Reliquia":
         m = re.search(r"[Mm]antenimento[^:]*:\s*(\d+)\s*vita", c["text"])
         if m:
@@ -305,32 +353,91 @@ def indicators(c, cat):
     return out[:2]
 
 
+
+KEYWORDS = ["Mantenimento cumulativo", "Primo colpo", "Doppio colpo",
+  "Incorruttibile", "Indistruttibile", "Trascendenza", "Rinvigorisci",
+  "Germoglia", "Pacifizzata", "Pacifizza", "Imprigionata", "Sorpassare",
+  "Viaggiare", "Furtivo", "Letale", "Scudo", "Salute", "Drenaggio",
+  "Patto di sangue", "Comitato 3", "Solace", "Sigilla", "Upgrade",
+  "Mantenimento", "Ostruisci", "Ossessione", "Prione", "Depressa",
+  "Furiosa", "Studia", "Dolore", "Marino", "Aperta", "Aperto",
+  "Difensiva", "Counter", "Esilio", "Macina", "Ciclo 1", "Osserva",
+  "Innesco", "Attivata", "Continuo", "Rapida", "Trappola", "Incantesimo"]
+_KW_RE = re.compile(r"\b(" + "|".join(re.escape(k) for k in KEYWORDS) + r")\b")
+
+
+def format_text(c):
+    """Testo faccia: abilita' a capo, modalita' in lista, tagli ridondanti.
+    Solo presentazione: fonte regole intatta, nessuna regola persa."""
+    t = c["text"].strip()
+    # ridondanze con testata/tipo gia' sulla carta
+    t = re.sub(r"^Reliquia\.\s*", "", t)
+    t = re.sub(r"^Token fuori dal mazzo: non può stare nel mazzo\.\s*", "", t)
+    t = re.sub(r"^Leggendaria\.\s*", "", t)
+    t = t.replace("questa reliquia", "questa carta").replace("su questa reliquia", "su questa carta")
+    # modalita' numerate: una per riga
+    t = re.sub(r"\s+(\d+):\s+", r"\n• \1 Luce — ", t) if "modalità" in t else t
+    t = re.sub(r"\s+(\d+):\s+", r"\n• \1 — ", t)
+    # ogni abilita' etichettata a capo
+    t = re.sub(r"\s+(Innesco|Attivata|Continuo|Upgrade|Solace|Comitato 3|Mantenimento(?: cumulativo)?|Costo aggiuntivo)\b",
+               r"\n\1", t)
+    return t.strip()
+
+
+def rich_lines(d, text, size, maxw):
+    """Wrap con segmenti (parola, grassetto) per keyword/etichette."""
+    out = []
+    for para in text.split("\n"):
+        words = []
+        for tok in para.split(" "):
+            if not tok:
+                continue
+            bold = bool(_KW_RE.search(tok.strip(".,:;—()"))) or tok == "•"
+            words.append((tok, bold))
+        cur, curw = [], 0
+        for tok, bold in words:
+            f = F(SANSB, size) if bold else F(SANS, size)
+            w = d.textlength(tok, font=f) + d.textlength(" ", font=F(SANS, size))
+            if cur and curw + w > maxw:
+                out.append(cur); cur, curw = [], 0
+            cur.append((tok, bold)); curw += w
+        if cur:
+            out.append(cur)
+    return out
+
+
 def text_block(im, c, cat):
     d0 = ImageDraw.Draw(im, "RGBA")
+    text = format_text(c)
     size = 30
-    while size > 19:
-        lines = wrap(d0, c["text"], F(SANS, size), W - 144)
-        if len(lines) * (size + 9) <= 150:
+    while size > 18:
+        lines = rich_lines(d0, text, size, W - 144)
+        if len(lines) * (size + 8) <= 168:
             break
         size -= 1
-    lines = wrap(d0, c["text"], F(SANS, size), W - 144)
-    top = max(578, 1000 - (185 + len(lines) * (size + 9) + 16))
+    lines = rich_lines(d0, text, size, W - 144)
+    top = max(560, 1000 - (185 + len(lines) * (size + 8) + 16))
     box = (42, top, W - 42, 1000)
     d = ImageDraw.Draw(im, "RGBA")
-    panel_shape(d, cat, box, (248, 238, 211, 246), CATCOL[cat])
+    panel_shape(d, cat, box, (248, 238, 211, 246), id_colors(c)[0])
     x0, y0, x1, y1 = box
     dy = 20 if cat in ("Reliquia", "Terreno", "Token") else 0
     typeline = c["kind"] + ((" · " + c["subtype"]) if c.get("subtype") else "")
-    size = 24
-    while size > 15 and d.textlength(typeline.upper(), font=F(SANSB, size)) > x1 - x0 - 60:
-        size -= 1
-    d.text((x0 + 30, y0 + 34 + dy), typeline.upper(), font=F(SANSB, size), fill=(104, 72, 42))
+    tsize = 24
+    while tsize > 15 and d.textlength(typeline.upper(), font=F(SANSB, tsize)) > x1 - x0 - 60:
+        tsize -= 1
+    d.text((x0 + 30, y0 + 34 + dy), typeline.upper(), font=F(SANSB, tsize), fill=(104, 72, 42))
     d.line([x0 + 30, y0 + 72 + dy, x1 - 30, y0 + 72 + dy], fill=GOLD + (190,), width=3)
-    lines = wrap(d, c["text"], F(SANS, size), x1 - x0 - 60)
+    lines = rich_lines(d, text, size, x1 - x0 - 60)
     y = y0 + 88 + dy
+    space = d.textlength(" ", font=F(SANS, size))
     for line in lines:
-        d.text((x0 + 30, y), line, font=F(SANS, size), fill=INK)
-        y += size + 9
+        x = x0 + 30
+        for tok, bold in line:
+            f = F(SANSB, size) if bold else F(SANS, size)
+            d.text((x, y), tok, font=f, fill=INK)
+            x += d.textlength(tok, font=f) + space
+        y += size + 8
     return size, len(lines), top
 
 
@@ -342,13 +449,13 @@ def make_card_v5(c, slug):
     header(im, c, cat)
     size, nlines, top = text_block(im, c, cat)
     inds = indicators(c, cat)
-    iy1, iy0 = top - 20, top - 110
+    iy1, iy0 = top - 14, top - 74
     if len(inds) == 1:
-        indicator(im, cat, (185, iy0, W - 185, iy1), *inds[0])
+        indicator(im, cat, (225, iy0, W - 225, iy1), *inds[0])
     elif len(inds) == 2:
-        indicator(im, cat, (42, iy0, 362, iy1), *inds[0])
-        indicator(im, cat, (388, iy0, W - 42, iy1), *inds[1])
-    frame(im, cat)
+        indicator(im, cat, (96, iy0, 356, iy1), *inds[0])
+        indicator(im, cat, (394, iy0, W - 96, iy1), *inds[1])
+    frame(im, cat, c)
     # output 600x840: leggibile in carta grande, peso repo contenuto
     out = im.convert("RGB").resize((600, 840), Image.LANCZOS)
     return out.quantize(colors=256, method=Image.MEDIANCUT).convert("RGB"), cat, size, nlines
