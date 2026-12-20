@@ -1330,39 +1330,19 @@ func build_world():
 		if i%2==0: soft_pine(self,Vector3(x+0.5,0.35,-15.2),0.85,Color(0.22,0.52,0.3))
 		elif i%3==0: soft_tree(self,Vector3(x-0.6,0.3,-15.0),0.8,Color(0.5,0.74,0.34))
 	for i in 7: cloud(self,Vector3(-20+i*6.6,9.4+(i%2)*1.2,-17),1.4)
-	# tappetini disegnati: uno per lato, zone lane con cornice oro e medaglioni
-	var felt_cols=[Color(0.1,0.33,0.31),Color(0.21,0.19,0.42)]
+	# Niente pedane/tappetini: sul tavolo solo i terreni grandi; lane vuota =
+	# riquadro a scacchi bianco/nero in trasparenza.
 	for side in 2:
-		var cz=5.4 if side==0 else -5.4
-		var felt=felt_cols[side]
-		var mat_node=rbox(self,Vector3(0,-0.12,cz),Vector3(35.6,0.26,10.8),felt)
-		for ch in mat_node.get_children(): ch.material_override=mat(felt,0.96)
-		var inlay=rbox(self,Vector3(0,0.02,cz),Vector3(34.4,0.07,9.7),felt.lightened(0.08))
-		for ch in inlay.get_children(): ch.material_override=mat(felt.lightened(0.08),0.96)
-		var gold=Color(0.87,0.69,0.38)
-		box(self,Vector3(0,0.07,cz-5.28),Vector3(35.6,0.09,0.16),gold)
-		box(self,Vector3(0,0.07,cz+5.28),Vector3(35.6,0.09,0.16),gold)
-		box(self,Vector3(-17.72,0.07,cz),Vector3(0.16,0.09,10.8),gold)
-		box(self,Vector3(17.72,0.07,cz),Vector3(0.16,0.09,10.8),gold)
-		for sx in [-1,1]:
-			for sz in [-1,1]:
-				disc(self,Vector3(sx*17.45,0.1,cz+sz*5.05),0.34,0.1,gold)
+		var cz=5.55 if side==0 else -5.55
 		for lane in 3:
-			var center=Vector3(-11.4+lane*11.4,0,cz)
-			var lg=rbox(self,center+Vector3(0,0.0,0),Vector3(10.35,0.2,8.25),felt.lightened(0.16))
-			for ch in lg.get_children(): ch.material_override=mat(felt.lightened(0.16),0.96)
-			var emblem=torus(self,center+Vector3(0,0.14,0),1.0,1.22,gold.lightened(0.12),Vector3(PI/2,0,0))
-			emblem.material_override=glow_mat(gold,0.35)
-			disc(self,center+Vector3(0,0.12,0),0.34,0.06,gold.lightened(0.1))
-			box(self,Vector3(center.x,0.09,cz-4.34),Vector3(10.9,0.07,0.1),gold.lightened(0.15))
-			box(self,Vector3(center.x,0.09,cz+4.34),Vector3(10.9,0.07,0.1),gold.lightened(0.15))
-			box(self,Vector3(center.x-5.44,0.09,cz),Vector3(0.1,0.07,8.75),gold.lightened(0.15))
-			box(self,Vector3(center.x+5.44,0.09,cz),Vector3(0.1,0.07,8.75),gold.lightened(0.15))
-			for sx in [-1,1]:
-				for sz in [-1,1]:
-					disc(self,Vector3(center.x+sx*5.44,0.12,cz+sz*4.34),0.2,0.08,gold)
-			lane_boundary(center)
-			label3d(self,Vector3(center.x,0.42,cz+(4.82 if side==0 else -4.82)),str(lane+1),44,Color(1,0.9,0.62))
+			var center=Vector3(-11.7+lane*11.7,0,cz)
+			var chk=MeshInstance3D.new(); var cpm=PlaneMesh.new(); cpm.size=Vector2(11.25,9.7)
+			chk.mesh=cpm; chk.position=center+Vector3(0,-0.42,0)
+			var csh=Shader.new()
+			csh.code="shader_type spatial; render_mode diffuse_lambert, specular_disabled, depth_draw_always; void fragment(){ vec2 g=floor(UV*vec2(8.0,7.0)); float c=mod(g.x+g.y,2.0); ALBEDO=mix(vec3(0.96),vec3(0.08),c); ALPHA=0.42; ROUGHNESS=0.9; }"
+			var csm=ShaderMaterial.new(); csm.shader=csh; chk.material_override=csm
+			chk.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(chk)
+			label3d(self,Vector3(center.x,0.05,cz+(5.15 if side==0 else -5.15)),str(lane+1),44,Color(1,0.9,0.62))
 	# ruscello centrale con sponde oro e ponticello di legno
 	for i in 45:
 		var x=-22+i; var z=sin(i*0.42)*0.34
@@ -1418,7 +1398,7 @@ func build_deck():
 	make_pile(Vector3(-18.7,0,-7.5),0.3,"MAZZO","deck1",1,false)
 	make_pile(Vector3(-18.7,0,-3.55),-0.16,"CIMITERO","disc1",1,true)
 
-func lane_pos(side,lane): return Vector3(-11.4+lane*11.4, 1.36, 5.4 if side==0 else -5.4)
+func lane_pos(side,lane): return Vector3(-11.7+lane*11.7, -0.32, 5.55 if side==0 else -5.55)
 
 # ---------- Terreni: ogni carta ha suolo, pattern, bordo, props, particelle propri ----------
 # Niente base verde condivisa: il suolo domina la lane e cambia per carta.
@@ -1562,8 +1542,7 @@ func decorate_terrain(node, card):
 		"Necropoli": soil=Color(0.32,0.24,0.3); tex="ground037"; rim_c=Color(0.2,0.16,0.24); accent=Color(0.92,0.3,0.35)
 	# Lane piatta Card Wars: tappetino colorato con pattern proprio, bordo
 	# luminoso, spessore sottile sul tavolo di legno. Niente isola diorama.
-	var slab=box(node,Vector3(0,0.02,0),Vector3(10.3,0.22,8.2),rim_c.darkened(0.25))
-	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(10.15,8.05)
+	var top=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(11.25,9.7)
 	top.mesh=pm; top.position=Vector3(0,0.16,0)
 	top.material_override=flat_lane_shader(soil,accent,abs(hash(name))%6)
 	top.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1572,9 +1551,13 @@ func decorate_terrain(node, card):
 		var dx=-4.55+ (i%7)*1.52; var dz=-3.35 if i<7 else 3.35
 		t_disc(node,Vector3(dx,0.2,dz),0.17,0.05,accent.lightened(0.15))
 	particles(node,Vector3(0,0.75,0),Color(accent.r,accent.g,accent.b,0.65),22,4.4,0.7,0.045)
-	rng.state=rng_state
-	return
-	island_base(node,soil,rim_c,accent,name)
+	# Identita' del terreno: elementi 3D lisci propri (palazzi, alberi, acqua,
+	# sangue, cristalli...) semitrasparenti sopra la lane piatta, cosi' si
+	# riconosce il terreno senza coprire creature e strutture.
+	var lane_node=node
+	var props=Node3D.new(); props.name="IdentitaTerrenoTrasparente"
+	props.scale=Vector3(1.06,0.85,1.06); props.position=Vector3(0,0.04,0)
+	lane_node.add_child(props); node=props
 	match name:
 		"Praterie":
 			# prato fiorito: macchie di fiori, laghetto, alberi agli angoli, farfalle
@@ -2051,7 +2034,28 @@ func decorate_terrain(node, card):
 	elif name in ["Giardini superiori","Campi giurati","Serra di Yuva"]:
 		soft_tree(node,Vector3(-4.4,0.25,-3.35),0.72,Color(0.42,0.72,0.34))
 		soft_tree(node,Vector3(4.4,0.25,-3.35),0.72,Color(0.5,0.76,0.36))
+	make_transparent_props(props)
 	rng.state=rng_state
+
+func make_transparent_props(n):
+	for ch in n.get_children():
+		make_transparent_props(ch)
+		if ch is MeshInstance3D:
+			ch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var src=ch.material_override
+			var c=Color(0.85,0.9,1)
+			if src is ShaderMaterial:
+				var a=src.get_shader_parameter("albedo")
+				if a is Color: c=a
+			elif src is StandardMaterial3D:
+				c=src.albedo_color
+			var m=StandardMaterial3D.new()
+			m.albedo_color=Color(c.r,c.g,c.b,0.72)
+			m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.depth_draw_mode=BaseMaterial3D.DEPTH_DRAW_ALWAYS
+			m.roughness=0.42; m.metallic=0.05
+			m.emission_enabled=true; m.emission=Color(c.r,c.g,c.b); m.emission_energy_multiplier=0.08
+			ch.material_override=m
 
 func eyes(parent,y,z,spread=0.16,r=0.055):
 	for sx in [-1,1]:
@@ -12718,8 +12722,8 @@ func run_terreni_screenshot():
 	if not OS.get_cmdline_user_args().has("--terreni-finale"):
 		get_tree().quit(); return
 	# griglia finale: i piu confondibili / rappresentativi affiancati
-	var finale=["Praterie","Sentiero dei miracoli","Serra di Yuva","Neroinina di Gulliver","Lago di ghiacciavite","Big EB 7600"]
-	for slot in 6:
+	var finale=["Yorkweather City","Fiume di sangue","Cava di cristalli","Praterie","Lago di ghiacciavite","Mercato"]
+	for slot in 5:
 		place_terrain(slot/3,slot%3,find_card(finale[slot]),true)
 	await get_tree().create_timer(1.2).timeout
 	var img2=get_viewport().get_texture().get_image()
@@ -13694,7 +13698,7 @@ func run_playable_test():
 	assert_true(overlay!=null,"deck builder visibile")
 	db_refresh_pool(); db_refresh_pool(); await get_tree().process_frame
 	assert_true(db.ui.pool_grid.get_child_count()==db_filtered_pool().size(),"griglia deckbuilder senza celle fantasma (%d celle, %d carte)"%[db.ui.pool_grid.get_child_count(),db_filtered_pool().size()])
-	assert_true(db_pool_total()==214,"pool deckbuilder 214 giocabili su 229, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
+	assert_true(db_pool_total()==214,"pool deckbuilder 214 giocabili su 228, forme/token/solo-Upgrade escluse (%d)"%db_pool_total())
 	for el in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]:
 		assert_true(validate_deck(db_preset(el)).is_empty(),"predefinito legale: "+el)
 	var imp=db_import_text("2x Maiale\n1x Praterie\nCarta Inventata")
@@ -14673,7 +14677,6 @@ func omini_find(side,name):
 	return null
 func omini_press(label):
 	await get_tree().create_timer(0.35).timeout
-	print("OMINI_PRESS want=",label," title=",last_choice_title," visible=",choice_panel.visible," queue=",choice_queue.size()," labels=",choice_buttons.map(func(b): return b.text))
 	var ok=test_press_choice(label)
 	await get_tree().create_timer(0.4).timeout
 	return ok
@@ -14931,7 +14934,7 @@ func run_omini_test():
 	var snap_txt=str(snap)
 	test_assert(snap_txt.contains("indestructible") and snap_txt.contains("suspended") and snap_txt.contains("Cava di cristalli"),"snapshot mp include indestructible/suspended/Cava")
 	apply_mp_snapshot(snap)
-	print("OMINI_SNAP creatures=",all_creatures(0).map(func(cr): return cr.card.name)); test_assert(not all_creatures(0).is_empty(),"apply snapshot mp senza crash, campo ricostruito")
+	test_assert(not all_creatures(0).is_empty(),"apply snapshot mp senza crash, campo ricostruito")
 	if test_failures.is_empty(): print("TEST_OMINI ALL PASS")
 	else: print("TEST_OMINI FAILURES: ",test_failures)
 	get_tree().quit(0 if test_failures.is_empty() else 1)
@@ -14963,11 +14966,11 @@ func run_omini_screenshot():
 	players[0].mana={"Generico":3,"Mente":2,"Luce":2,"Sangue":1}
 	players[0].life=19; players[1].life=17
 	turn_owner=0; phase_idx=5
-	refresh_ui()
-	await get_tree().create_timer(1.2).timeout
+	hide_card(); refresh_ui()
+	await get_tree().create_timer(0.6).timeout
 	await save_shot(ProjectSettings.globalize_path("res://screenshot-omini-campo.png"))
 	show_card(find_card("Re degli omini"))
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.4).timeout
 	await save_shot(ProjectSettings.globalize_path("res://screenshot-omini.png"))
 	print("SCREENSHOT_OMINI_SAVED")
 	get_tree().quit()
