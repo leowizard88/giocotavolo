@@ -1,0 +1,950 @@
+{
+  "botanico-vs-luce": {
+    "partite": 2000,
+    "mazzo_primo_meta": "botanico",
+    "mazzo_secondo_meta": "luce",
+    "posti_scambiati": true,
+    "vittorie_primo": 997,
+    "vittorie_secondo": 1003,
+    "timeout": 0,
+    "vittorie_per_mazzo": {
+      "luce": 1063,
+      "botanico": 937
+    },
+    "turni_media": 18.3,
+    "turni_mediana": 17,
+    "turni_massimo": 44,
+    "primo_vince_su_100": 49.9,
+    "intervallo_confidenza_95_su_100": [
+      47.7,
+      52.0
+    ],
+    "colpo_finale": [
+      [
+        "Negania dei Fiori",
+        751
+      ],
+      [
+        "Maiale",
+        425
+      ],
+      [
+        "Grande uomo verdura",
+        224
+      ],
+      [
+        "Florucertola",
+        218
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        160
+      ],
+      [
+        "Cavalier Arbusto",
+        142
+      ],
+      [
+        "Bombospino",
+        64
+      ],
+      [
+        "mazzo finito",
+        10
+      ],
+      [
+        "Bonosmaitropekia",
+        6
+      ]
+    ],
+    "giocate_totali": [
+      [
+        "Piccolo uomo verdura",
+        5952
+      ],
+      [
+        "Agricoltore solitario",
+        5944
+      ],
+      [
+        "Maiale",
+        5893
+      ],
+      [
+        "Negania dei Fiori",
+        3381
+      ],
+      [
+        "Treno dei tulipani",
+        2091
+      ],
+      [
+        "Granaio",
+        2071
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1905
+      ],
+      [
+        "Sede del seme",
+        1804
+      ],
+      [
+        "Serra di Yuva",
+        1365
+      ],
+      [
+        "Florucertola",
+        1341
+      ],
+      [
+        "Praterie",
+        1207
+      ],
+      [
+        "Campi giurati",
+        1177
+      ],
+      [
+        "Caverna",
+        1061
+      ],
+      [
+        "Frassino dell'impiccato",
+        974
+      ],
+      [
+        "Bombospino",
+        955
+      ],
+      [
+        "Cavalier Arbusto",
+        855
+      ],
+      [
+        "Casa fungo",
+        805
+      ],
+      [
+        "Foresta degli spiriti animali",
+        747
+      ],
+      [
+        "Promontorio Fatato",
+        726
+      ],
+      [
+        "Grande uomo verdura",
+        699
+      ],
+      [
+        "Rovine proibite",
+        626
+      ],
+      [
+        "Monti dei miracoli",
+        592
+      ],
+      [
+        "Luria",
+        574
+      ],
+      [
+        "Lillà oscuro",
+        574
+      ],
+      [
+        "Semitrappola",
+        548
+      ],
+      [
+        "Campo agricolo",
+        521
+      ],
+      [
+        "Mercato",
+        277
+      ],
+      [
+        "Cubo convertitore verde",
+        123
+      ],
+      [
+        "Bonosmaitropekia",
+        49
+      ],
+      [
+        "Sacca di Poter",
+        5
+      ]
+    ],
+    "effetti": [
+      [
+        "vegetali_prodotti",
+        15218
+      ],
+      [
+        "coperture",
+        8376
+      ],
+      [
+        "attacchi_struttura",
+        5817
+      ],
+      [
+        "creature_morte",
+        3605
+      ],
+      [
+        "rovine_pesca",
+        3409
+      ],
+      [
+        "treno_scambio",
+        3191
+      ],
+      [
+        "strutture_distrutte",
+        2707
+      ],
+      [
+        "piccolo_entra",
+        2194
+      ],
+      [
+        "rovine_malus",
+        1990
+      ],
+      [
+        "falciatore",
+        1313
+      ],
+      [
+        "piccolo_sacrificato",
+        1086
+      ],
+      [
+        "lilla_germoglia",
+        574
+      ],
+      [
+        "serra_token",
+        472
+      ],
+      [
+        "semitrappola_attivata",
+        417
+      ],
+      [
+        "frassino_aberrazione",
+        192
+      ],
+      [
+        "cubo_conversione",
+        154
+      ],
+      [
+        "florucertola_pompa",
+        152
+      ],
+      [
+        "casa_fungo_clone",
+        105
+      ],
+      [
+        "solace",
+        99
+      ],
+      [
+        "mercato_resurrezione",
+        83
+      ],
+      [
+        "sede_livelli",
+        69
+      ],
+      [
+        "serra_annulla",
+        67
+      ],
+      [
+        "cubo_pseudohumus",
+        67
+      ],
+      [
+        "mercato_mana",
+        56
+      ],
+      [
+        "bonosma_copia",
+        46
+      ],
+      [
+        "mercato_cura",
+        14
+      ]
+    ],
+    "botanico_vince_su_100": 46.9,
+    "intervallo_95_botanico": [
+      44.7,
+      49.0
+    ]
+  },
+  "botanico-vs-meccanico": {
+    "partite": 2000,
+    "mazzo_primo_meta": "botanico",
+    "mazzo_secondo_meta": "meccanico",
+    "posti_scambiati": true,
+    "vittorie_primo": 996,
+    "vittorie_secondo": 1004,
+    "timeout": 0,
+    "vittorie_per_mazzo": {
+      "botanico": 940,
+      "meccanico": 1060
+    },
+    "turni_media": 18.1,
+    "turni_mediana": 17,
+    "turni_massimo": 55,
+    "primo_vince_su_100": 49.8,
+    "intervallo_confidenza_95_su_100": [
+      47.6,
+      52.0
+    ],
+    "colpo_finale": [
+      [
+        "G.R. Imperfect Machine",
+        309
+      ],
+      [
+        "V.C. 34 Il Vagabondo",
+        303
+      ],
+      [
+        "Negania dei Fiori",
+        300
+      ],
+      [
+        "G.R. Evolving Machine 0.1",
+        260
+      ],
+      [
+        "Grande uomo verdura",
+        221
+      ],
+      [
+        "Maiale",
+        210
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        128
+      ],
+      [
+        "Ingegnere",
+        96
+      ],
+      [
+        "Florucertola",
+        93
+      ],
+      [
+        "Bombospino",
+        72
+      ],
+      [
+        "Bonosmaitropekia",
+        5
+      ],
+      [
+        "mazzo finito",
+        3
+      ]
+    ],
+    "giocate_totali": [
+      [
+        "Agricoltore solitario",
+        4388
+      ],
+      [
+        "G.R. Imperfect Machine",
+        3908
+      ],
+      [
+        "Piccolo uomo verdura",
+        3706
+      ],
+      [
+        "Maiale",
+        3411
+      ],
+      [
+        "Ingegnere",
+        2979
+      ],
+      [
+        "Olio per guarnizioni meccaniche",
+        2257
+      ],
+      [
+        "Granaio",
+        1962
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1680
+      ],
+      [
+        "Negania dei Fiori",
+        1539
+      ],
+      [
+        "Foresta degli spiriti animali",
+        1425
+      ],
+      [
+        "Sede del seme",
+        1401
+      ],
+      [
+        "Praterie",
+        1309
+      ],
+      [
+        "Campi giurati",
+        1261
+      ],
+      [
+        "V.C. 34 Il Vagabondo",
+        1150
+      ],
+      [
+        "Fonderia BioTech",
+        991
+      ],
+      [
+        "Caverna",
+        965
+      ],
+      [
+        "Bombospino",
+        946
+      ],
+      [
+        "Frassino dell'impiccato",
+        940
+      ],
+      [
+        "Treno dei tulipani",
+        929
+      ],
+      [
+        "Casa fungo",
+        785
+      ],
+      [
+        "Serra di Yuva",
+        743
+      ],
+      [
+        "Promontorio Fatato",
+        731
+      ],
+      [
+        "Big EB 7600",
+        697
+      ],
+      [
+        "Grande uomo verdura",
+        686
+      ],
+      [
+        "Centrale di produzione R-13",
+        662
+      ],
+      [
+        "Campo agricolo",
+        637
+      ],
+      [
+        "Semitrappola",
+        590
+      ],
+      [
+        "Florucertola",
+        541
+      ],
+      [
+        "Lillà oscuro",
+        318
+      ],
+      [
+        "Mercato",
+        269
+      ],
+      [
+        "Raffinamento BioTech",
+        215
+      ],
+      [
+        "Bonosmaitropekia",
+        44
+      ]
+    ],
+    "effetti": [
+      [
+        "vegetali_prodotti",
+        10183
+      ],
+      [
+        "ingranaggi_prodotti",
+        7679
+      ],
+      [
+        "coperture",
+        5468
+      ],
+      [
+        "creature_morte",
+        5250
+      ],
+      [
+        "fonderia",
+        5233
+      ],
+      [
+        "attacchi_struttura",
+        3480
+      ],
+      [
+        "olio_robot",
+        2200
+      ],
+      [
+        "treno_scambio",
+        2059
+      ],
+      [
+        "strutture_distrutte",
+        1220
+      ],
+      [
+        "upgrade_G.R. Evolving Machine 0.1",
+        1206
+      ],
+      [
+        "big_eb_malus",
+        1075
+      ],
+      [
+        "falciatore",
+        1070
+      ],
+      [
+        "piccolo_sacrificato",
+        885
+      ],
+      [
+        "piccolo_entra",
+        613
+      ],
+      [
+        "semitrappola_attivata",
+        436
+      ],
+      [
+        "lilla_germoglia",
+        318
+      ],
+      [
+        "gr_esperienza_counter",
+        298
+      ],
+      [
+        "serra_token",
+        244
+      ],
+      [
+        "frassino_aberrazione",
+        187
+      ],
+      [
+        "mercato_resurrezione",
+        115
+      ],
+      [
+        "casa_fungo_clone",
+        102
+      ],
+      [
+        "florucertola_pompa",
+        90
+      ],
+      [
+        "olio_ripara",
+        57
+      ],
+      [
+        "mercato_mana",
+        53
+      ],
+      [
+        "bonosma_copia",
+        51
+      ],
+      [
+        "raffinamento_counter",
+        30
+      ],
+      [
+        "mercato_cura",
+        29
+      ],
+      [
+        "vc_solo_buff",
+        25
+      ],
+      [
+        "sede_livelli",
+        23
+      ],
+      [
+        "cubo_pseudohumus",
+        8
+      ],
+      [
+        "serra_annulla",
+        8
+      ],
+      [
+        "vc_rottami",
+        4
+      ],
+      [
+        "bonosma_piccolo",
+        2
+      ],
+      [
+        "centrale_sacrifici",
+        1
+      ]
+    ],
+    "botanico_vince_su_100": 47.0,
+    "intervallo_95_botanico": [
+      44.8,
+      49.2
+    ]
+  },
+  "luce-vs-meccanico": {
+    "partite": 2000,
+    "mazzo_primo_meta": "luce",
+    "mazzo_secondo_meta": "meccanico",
+    "posti_scambiati": true,
+    "vittorie_primo": 1016,
+    "vittorie_secondo": 984,
+    "timeout": 0,
+    "vittorie_per_mazzo": {
+      "meccanico": 1026,
+      "luce": 974
+    },
+    "turni_media": 17.5,
+    "turni_mediana": 16,
+    "turni_massimo": 72,
+    "primo_vince_su_100": 50.8,
+    "intervallo_confidenza_95_su_100": [
+      48.6,
+      53.0
+    ],
+    "colpo_finale": [
+      [
+        "Negania dei Fiori",
+        424
+      ],
+      [
+        "V.C. 34 Il Vagabondo",
+        316
+      ],
+      [
+        "Maiale",
+        274
+      ],
+      [
+        "G.R. Imperfect Machine",
+        267
+      ],
+      [
+        "G.R. Evolving Machine 0.1",
+        209
+      ],
+      [
+        "Florucertola",
+        164
+      ],
+      [
+        "Cavalier Arbusto",
+        123
+      ],
+      [
+        "Ingegnere",
+        101
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        86
+      ],
+      [
+        "mazzo finito",
+        36
+      ]
+    ],
+    "giocate_totali": [
+      [
+        "Agricoltore solitario",
+        4746
+      ],
+      [
+        "Maiale",
+        3835
+      ],
+      [
+        "G.R. Imperfect Machine",
+        3794
+      ],
+      [
+        "Piccolo uomo verdura",
+        3673
+      ],
+      [
+        "Ingegnere",
+        2892
+      ],
+      [
+        "Olio per guarnizioni meccaniche",
+        2095
+      ],
+      [
+        "Granaio",
+        2004
+      ],
+      [
+        "Caverna",
+        1964
+      ],
+      [
+        "Falciatore per disabilitazioni",
+        1874
+      ],
+      [
+        "Negania dei Fiori",
+        1625
+      ],
+      [
+        "Sede del seme",
+        1228
+      ],
+      [
+        "Campi giurati",
+        1138
+      ],
+      [
+        "Campo agricolo",
+        1137
+      ],
+      [
+        "Praterie",
+        1114
+      ],
+      [
+        "V.C. 34 Il Vagabondo",
+        1083
+      ],
+      [
+        "Treno dei tulipani",
+        1063
+      ],
+      [
+        "Fonderia BioTech",
+        963
+      ],
+      [
+        "Cavalier Arbusto",
+        821
+      ],
+      [
+        "Florucertola",
+        732
+      ],
+      [
+        "Big EB 7600",
+        694
+      ],
+      [
+        "Foresta degli spiriti animali",
+        679
+      ],
+      [
+        "Centrale di produzione R-13",
+        659
+      ],
+      [
+        "Monti dei miracoli",
+        617
+      ],
+      [
+        "Serra di Yuva",
+        603
+      ],
+      [
+        "Luria",
+        598
+      ],
+      [
+        "Rovine proibite",
+        582
+      ],
+      [
+        "Lillà oscuro",
+        291
+      ],
+      [
+        "Raffinamento BioTech",
+        167
+      ],
+      [
+        "Cubo convertitore verde",
+        129
+      ],
+      [
+        "Semitrappola",
+        32
+      ]
+    ],
+    "effetti": [
+      [
+        "ingranaggi_prodotti",
+        6426
+      ],
+      [
+        "coperture",
+        6228
+      ],
+      [
+        "vegetali_prodotti",
+        5887
+      ],
+      [
+        "fonderia",
+        4502
+      ],
+      [
+        "attacchi_struttura",
+        4316
+      ],
+      [
+        "creature_morte",
+        3763
+      ],
+      [
+        "rovine_pesca",
+        2896
+      ],
+      [
+        "strutture_distrutte",
+        2053
+      ],
+      [
+        "piccolo_entra",
+        2012
+      ],
+      [
+        "rovine_malus",
+        1988
+      ],
+      [
+        "olio_robot",
+        1942
+      ],
+      [
+        "treno_scambio",
+        1301
+      ],
+      [
+        "upgrade_G.R. Evolving Machine 0.1",
+        953
+      ],
+      [
+        "big_eb_malus",
+        940
+      ],
+      [
+        "falciatore",
+        775
+      ],
+      [
+        "piccolo_sacrificato",
+        348
+      ],
+      [
+        "lilla_germoglia",
+        291
+      ],
+      [
+        "gr_esperienza_counter",
+        226
+      ],
+      [
+        "serra_token",
+        166
+      ],
+      [
+        "cubo_conversione",
+        165
+      ],
+      [
+        "olio_ripara",
+        153
+      ],
+      [
+        "florucertola_pompa",
+        83
+      ],
+      [
+        "solace",
+        43
+      ],
+      [
+        "sede_livelli",
+        41
+      ],
+      [
+        "raffinamento_counter",
+        25
+      ],
+      [
+        "semitrappola_attivata",
+        23
+      ],
+      [
+        "vc_solo_buff",
+        14
+      ],
+      [
+        "cubo_pseudohumus",
+        6
+      ],
+      [
+        "serra_annulla",
+        6
+      ],
+      [
+        "centrale_sacrifici",
+        1
+      ]
+    ],
+    "luce_vince_su_100": 48.7,
+    "intervallo_95_luce": [
+      46.5,
+      50.9
+    ]
+  }
+}

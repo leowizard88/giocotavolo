@@ -44,6 +44,11 @@ var choice_box: VBoxContainer
 var pending_target={}
 var copying_action=false
 var monti_reusing=false
+var test_mode=false
+var choice_buttons=[]
+var last_choice_title=""
+var test_failures=[]
+signal cubo_picked(annul)
 
 func play_sfx(name,vol_db=-6.0):
 	if screenshot_mode: return
@@ -83,8 +88,8 @@ func card_pool():
 	C("Falciatore per disabilitazioni","Struttura",{"Botanico":1,"Generico":2},"Difensiva. Spendi vegetali: danni pari ai vegetali spesi (max 3).",0,0,{},0,"",true),
 	C("Casa fungo","Struttura",{"Botanico":1,"Generico":2},"Copre solo Bestie; all'uscita puo' clonarsi per 5 vegetali.",0,0,{},0),
 	C("Triste castello di Caroto","Struttura",{"Botanico":1,"Generico":3},"Creatura coperta depressa; all'uscita Incorruttibile e Rinvigorisci.",0,0,{},0),
-	C("Fonderia BioTech","Struttura",{"Meccanico":1},"Supporto. Genera 1 ingranaggio a turno, 2 con Ingegnere.",0,0,{},0),
-	C("Raffinamento BioTech","Struttura",{"Meccanico":1},"Supporto. Upgrade e counter pagando ingranaggi.",0,0,{},0),
+	C("Fonderia BioTech","Struttura",{"Meccanico":1},"Supporto. Contiene fino a 10 ingranaggi. Genera 1 ingranaggio a turno, 2 se un Ingegnere la occupa.",0,0,{},0),
+	C("Raffinamento BioTech","Struttura",{"Meccanico":1},"Supporto. Contiene fino a 20 ingranaggi. Upgrade e counter pagando ingranaggi.",0,0,{},0),
 	C("Maiale","Creatura",{"Botanico":1,"Generico":1},"Un maiale diverso dagli altri maiali.",1,2,{},0,"Bestia"),
 	C("Agricoltore solitario","Creatura",{"Botanico":1,"Generico":1},"Se coperto: +1 vegetale a turno.",0,2,{},0,"Agricoltore"),
 	C("Botanico zombie","Creatura",{"Botanico":1,"Sangue":2},"1 vegetale: pesca e scarta. 3 vita: crea un vegetale.",1,2,{},0,"Studioso"),
@@ -379,7 +384,15 @@ func label3d(parent,pos,text,size=64,c=Color.WHITE):
 func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot")
+	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn")
+	if test_mode: rng.seed=20261220
 	build_world(); build_deck(); build_ui(); new_game()
+	if test_mode:
+		if OS.get_cmdline_user_args().has("--test-ai-turn"):
+			await run_ai_turn_test()
+		else:
+			await run_defender_test()
+		return
 	if screenshot_mode:
 		# scena di verifica: terreni diversi affiancati, strutture e creature
 		place_terrain(0,1,find_card("Praterie"),true)
@@ -1269,6 +1282,10 @@ func pay(side,cost):
 		var take=min(generic,players[side].mana[k]); players[side].mana[k]-=take; generic-=take
 		if generic<=0: break
 
+# Contenimento risorse (interpretazione da confermare, vedi README):
+# capacita' base 0 per vegetali E ingranaggi senza contenitore.
+# Vegetali: Sede del seme 10/20/30 per livello, Bombospino 5.
+# Ingranaggi: Fonderia BioTech 10, Raffinamento BioTech 20, cumulativi (max 30 con entrambe).
 func capacity(side,res):
 	var cap=0
 	for lane in players[side].lanes:
@@ -1280,6 +1297,13 @@ func capacity(side,res):
 		for cr in lane.creatures:
 			if res=="vegetali" and cr.card.name=="Bombospino": cap+=5
 	return cap
+
+func trim_resources(side):
+	for res in ["vegetali","ingranaggi"]:
+		var cap=capacity(side,res)
+		if players[side][res]>cap:
+			log_msg("⚠ %s oltre capacita': persi %d (capacita' %d)"%[res,players[side][res]-cap,cap])
+			players[side][res]=cap
 
 func gain_res(side,res,n):
 	return gain_res2(side,res,n)
@@ -1368,7 +1392,7 @@ func refresh_ui():
 	phase_label.text="Fase: "+PHASES[phase_idx]
 	var m="MANA: "
 	for k in EL_COLORS.keys(): if players[0].mana.get(k,0)>0: m+="%s %d  "%[k,players[0].mana[k]]
-	m+="| Vegetali %d/%d Ingranaggi %d | Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,moves_left]
+	m+="| Vegetali %d/%d Ingranaggi %d/%d | Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,capacity(0,"ingranaggi"),moves_left]
 	mana_label.text=m
 	for ch in hand_layer.get_children(): ch.queue_free()
 	var n=players[0].hand.size()
@@ -1510,26 +1534,279 @@ func check_deaths():
 						if o.card.name=="Florastasia Papvonka" and o!=cr:
 							rinvigorisci(side,"Florastasia Papvonka")
 							break
-					# capacita' contenitore ridotta: eccedenza persa, Bombospino oltre limite
-					if players[side].vegetali>capacity(side,"vegetali"):
-						log_msg("⚠ Vegetali oltre capacita': persi %d"%(players[side].vegetali-capacity(side,"vegetali")))
-						players[side].vegetali=capacity(side,"vegetali")
+					# capacita' contenitore ridotta: eccedenza persa (vegetali e ingranaggi)
+					trim_resources(side)
 			for st in lane.structures.duplicate():
 				if st.hits>=st.max_hits:
 					destroy_structure(side,li,st)
 	refresh_ui()
 
 signal defender_picked(choice)
-func ai_choose_defender(attacker,defs):
-	# Difensore SCELTO dal difensore; euristica IA: uccide attaccante sopravvivendo, altrimenti piu' forte
-	var best=defs[0]; var best_score=-999
-	for d in defs:
-		var score=eff_atk(d)+d.hp
-		if eff_atk(d)>=attacker.hp and d.hp>eff_atk(attacker): score+=100
-		if score>best_score: best_score=score; best=d
-	log_msg("🛡 IA sceglie difensore: %s contro %s"%[best.card.name,attacker.card.name])
-	fx(node_pos_of(best)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
+
+# ================= IA forte (euristica coerente, vedi README) =================
+# Principi: valore creatura/struttura, scambi valutati contro la risposta
+# ottimale del difensore (incluso non difendere), lethal check prima di
+# tutto, niente attacchi suicidi salvo lethal o valore, trappole/Cubo/Purghe
+# prezzati come rischio, risorse spese solo se cambiano esito o vanno perse.
+
+func cost_total(card):
+	var t=0
+	for v in card.cost.values(): t+=v
+	return t
+
+func creature_value(cr):
+	if cr.hp<=0: return 0.0
+	var v=1.2+eff_atk(cr)*1.9+cr.hp*1.25+cost_total(cr.card)*0.55+cr.counters*2.6
+	match cr.card.name:
+		"Agricoltore solitario": v+=4.5 if cr.covered_by else 2.0
+		"Negania dei Fiori": v+=3.5
+		"Florucertola": v+=3.0
+		"Grande uomo verdura": v+=2.5
+		"Bombospino": v+=3.0
+		"Cavalier Arbusto": v+=2.5
+		"Draghetto del frutteto": v+=2.0
+		"Piccolo uomo verdura": v+=1.2
+		"Florastasia Papvonka": v+=5.0
+		"Bonosmaitropekia": v+=4.0
+		"Ingegnere": v+=3.5 if cr.covered_by and cr.covered_by.card.name=="Fonderia BioTech" else 1.5
+	if cr.card.name.begins_with("G.R."): v+=2.0+cr.exp/100.0*3.0
+	if cr.covered_by and cr.covered_by.card.name=="Raffinamento BioTech": v+=1.5
+	if cr.double_strike: v+=3.0
+	if has_transcendence(cr): v+=3.5
+	if is_incorruptible(cr): v+=2.0
+	if cr.sick: v-=0.4
+	if cr.suspended>0: v-=1.5
+	if cr.infected: v-=2.5
+	return max(0.6,v)
+
+func structure_value(s):
+	var base={"Falciatore per disabilitazioni":9.0,"Sede del seme":8.0,"Fonderia BioTech":8.0,"Raffinamento BioTech":7.0,"Vegefabbrica di vegetorture":7.0,"Casa fungo":5.5,"Granaio":5.0,"Caverna":5.0,"Triste castello di Caroto":5.0,"Tempio del sacrificio del girasole":5.5,"Frassino dell'impiccato":5.0,"Treno dei tulipani":4.5}.get(s.card.name,4.5)
+	if s.card.name=="Sede del seme": base+=(s.level-1)*2.5
+	if s.card.name=="Falciatore per disabilitazioni": base+=min(players[s.side].vegetali,3)*0.7
+	return base+max(0,s.max_hits-s.hits)*0.7
+
+func face_weight(def_side):
+	var life=players[def_side].life
+	var w=2.0
+	if life<=10: w+=(10-life)*0.28
+	if life<=5: w+=1.2
+	return w
+
+func eligible_defenders(attacker,def_side,lane):
+	var out=[]
+	var st=players[def_side].lanes[lane]
+	if st:
+		for d in st.creatures:
+			if d.covered_by or d.hp<=0 or d.suspended>0: continue
+			if has_transcendence(d) and not has_transcendence(attacker): continue
+			out.append(d)
+	return out
+
+# Punteggio di uno scambio dal punto di vista dell'attaccante.
+# defender==null: danno diretto al giocatore.
+func combat_outcome_score(attacker,defender):
+	var atk=eff_atk(attacker)
+	var def_side=1-attacker.side
+	if defender==null:
+		return atk*face_weight(def_side)*(2.0 if attacker.double_strike else 1.0)
+	var def_dmg=atk
+	var atk_dmg=eff_atk(defender)
+	if attacker.card.name=="Florucertola" and defender.hp<=atk:
+		atk_dmg=0 # primo colpo: il difensore muore prima di rispondere
+	var score=0.0
+	var def_dies=defender.hp<=def_dmg
+	var atk_dies=attacker.hp<=atk_dmg
+	if def_dies: score+=creature_value(defender)+eff_atk(defender)*0.35
+	else: score+=def_dmg*0.5
+	if atk_dies: score-=creature_value(attacker)
+	else: score-=atk_dmg*0.5
+	if def_dies and not atk_dies: score+=0.8
+	if atk_dies and not def_dies: score-=1.5 # attacco suicida: penalita' extra
+	if atk_dies and def_dies and abs(creature_value(attacker)-creature_value(defender))<1.5:
+		score-=1.2 # scambio pari: chi difende resta in vantaggio, non regalare il pezzo
+	if attacker.double_strike and not atk_dies: score+=atk*0.9
+	if attacker.card.name.begins_with("G.R. Evolving"): score+=0.4
+	return score
+
+func ai_ready_attackers(side):
+	var out=[]
+	for cr in all_creatures(side):
+		if not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and eff_atk(cr)>0:
+			out.append(cr)
+	return out
+
+# Danno diretto potenziale: lane piu' libera, difensori bloccano gli
+# attaccanti piu' grossi, trappola mangia l'attaccante piu' piccolo,
+# Cubo annulla l'attacco piu' grosso. + Falciatore diretto se pagabile.
+func ai_face_damage_potential(side):
+	var def_side=1-side
+	var attackers=ai_ready_attackers(side)
+	if attackers.is_empty(): return 0
+	var atks=[]
+	for cr in attackers: atks.append(eff_atk(cr)*(2 if cr.double_strike else 1))
+	atks.sort(); atks.reverse()
+	var best=0
+	for lane in 3:
+		var st=players[def_side].lanes[lane]
+		var pool=atks.duplicate()
+		if st and st.card.name=="Giardini superiori":
+			pool=[]
+			for cr in attackers:
+				if has_transcendence(cr): pool.append(eff_atk(cr)*(2 if cr.double_strike else 1))
+			pool.sort(); pool.reverse()
+		var defs=0
+		if st:
+			for d in st.creatures:
+				if not d.covered_by and d.hp>0 and d.suspended<=0: defs+=1
+		if st and st.trap and not pool.is_empty(): pool.pop_back()
+		if st and not st.traps.is_empty() and not pool.is_empty(): pool.pop_front()
+		var face=0
+		for i in range(defs,pool.size()): face+=pool[i]
+		best=max(best,face)
+	# Falciatore: 3 danni diretti per 3 vegetali (non contare due volte i vegetali)
+	for l in players[side].lanes:
+		if l:
+			for s in l.structures:
+				if s.card.name=="Falciatore per disabilitazioni" and players[side].vegetali>=3:
+					best+=3
+					return best
 	return best
+
+func ai_has_lethal(side=1):
+	return ai_face_damage_potential(side)>=players[1-side].life
+
+# Punteggio attacco in lane contro la risposta ottimale del difensore
+# (che puo' anche non difendere). Negativo = non attaccare li'.
+func ai_attack_lane_score(attacker,lane):
+	var def_side=1-attacker.side
+	var st=players[def_side].lanes[lane]
+	if eff_atk(attacker)<=0 or attacker.sick or attacker.covered_by or attacker.attacked or attacker.suspended>0:
+		return -999.0
+	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker):
+		return -999.0
+	var score=combat_outcome_score(attacker,null)
+	for d in eligible_defenders(attacker,def_side,lane):
+		score=min(score,combat_outcome_score(attacker,d))
+	if st and st.card.name=="Purghe di Porcupine":
+		if attacker.hp<=1: return -creature_value(attacker)
+		score-=1.1
+	if st and st.trap:
+		# Trappola ignota: Semitrappola uccide, Confinamento sospende.
+		# Prezzo atteso proporzionale al valore: si poppa con l'espendibile,
+		# e vale di piu' se dietro ci sono altri attaccanti pronti a passare.
+		var others=0
+		for cr in ai_ready_attackers(attacker.side):
+			if cr!=attacker: others+=eff_atk(cr)
+		score-=0.45*creature_value(attacker)+0.8
+		score+=min(3.5,others*0.35)
+	if st and not st.traps.is_empty():
+		# Cubo di pseudohumus: l'attacco verra' probabilmente annullato,
+		# ma consumare il Cubo ha valore.
+		score=score*0.3+1.2
+	# Se l'IA rischia lethal il prossimo turno, non indebolire i bloccanti.
+	if attacker.side==1 and players[1].life<=ai_face_damage_potential(0):
+		score-=1.0
+	return score
+
+func ai_structure_attack_score(attacker,lane,s):
+	var def_side=1-attacker.side
+	var st=players[def_side].lanes[lane]
+	if st and st.card.name=="Giardini superiori" and not has_transcendence(attacker):
+		return -999.0
+	var finishing=s.hits+1>=s.max_hits
+	var score=structure_value(s)*0.85 if finishing else min(1.4,0.7+structure_value(s)*0.12)
+	score-=eff_atk(attacker)*0.32 # costo opportunita': meglio il piccolo
+	return score
+
+# Difensore scelto dal difensore: minimizza il guadagno dell'attaccante,
+# inclusa l'opzione non difendere (ritorna null). Se il danno e' letale
+# blocca sempre col difensore che perde meno.
+func ai_choose_defender(attacker,defs):
+	if defs.is_empty(): return null
+	var def_side=defs[0].side
+	if eff_atk(attacker)>=players[def_side].life:
+		var best=defs[0]; var best_score=1e9
+		for d in defs:
+			var sc=combat_outcome_score(attacker,d)
+			if sc<best_score: best_score=sc; best=d
+		log_msg("🛡 IA blocca il lethal con %s contro %s"%[best.card.name,attacker.card.name])
+		fx(node_pos_of(best)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
+		return best
+	var best=null
+	var best_score=combat_outcome_score(attacker,null)
+	for d in defs:
+		var sc=combat_outcome_score(attacker,d)
+		if sc<best_score-0.01:
+			best_score=sc; best=d
+	if best:
+		log_msg("🛡 IA sceglie difensore: %s contro %s"%[best.card.name,attacker.card.name])
+		fx(node_pos_of(best)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
+	else:
+		log_msg("🛡 IA non difende: prende %d danni e tiene le creature"%eff_atk(attacker))
+	return best
+
+func cubo_in_lane(def_side,lane):
+	var st=players[def_side].lanes[lane]
+	if st:
+		for t in st.traps:
+			if t.card.name=="Cubo di pseudohumus": return t
+	return null
+
+func consume_cubo(def_side,lane,cubo,attacker):
+	var st=players[def_side].lanes[lane]
+	st.traps.erase(cubo)
+	if is_instance_valid(cubo.node): cubo.node.queue_free()
+	fx(lane_pos(def_side,lane)+Vector3(0,1.8,0),Color(0.55,0.85,1),"counter","ANNULATO!")
+	log_msg("🧊 Cubo di pseudohumus annulla l'attacco di %s"%attacker.card.name)
+	gain_res2(def_side,"vegetali",1,"Cubo di pseudohumus")
+
+# Trappola di lane + Purghe: true se l'attacco si interrompe.
+func attack_trap_interrupt(attacker,def_side,lane):
+	var st=players[def_side].lanes[lane]
+	if st and st.trap:
+		play_sfx("trap",-4.0)
+		var trap=st.trap; st.trap=null
+		fx(lane_pos(def_side,lane)+Vector3(0,1.7,0),Color(0.62,1,0.62),"transform",trap.name+"!")
+		log_msg("🪤 Trappola rivelata: %s (niente Magie rapide in risposta)"%trap.name)
+		if trap.name=="Semitrappola":
+			damage_creature(attacker,attacker.hp,"Semitrappola")
+			rinvigorisci(def_side,"Semitrappola")
+		elif trap.name=="Confinamento":
+			attacker.suspended=3
+			fx(node_pos_of(attacker)+Vector3(0,1.4,0),Color(0.85,0.85,1),"counter","SOSPESA 3")
+			log_msg("🪤 %s sospesa per 3 turni"%attacker.card.name)
+		return true
+	if st and st.card.name=="Purghe di Porcupine":
+		damage_creature(attacker,1,"Purghe di Porcupine")
+		if attacker.hp<=0: return true
+	return false
+
+func combat_exchange(attacker,defender):
+	defender.attacked_by.append(attacker.card.name)
+	if attacker.card.name=="Florucertola":
+		damage_creature(defender,eff_atk(attacker),attacker.card.name+" (primo colpo)")
+		if defender.hp>0: damage_creature(attacker,eff_atk(defender),defender.card.name+" risposta")
+	else:
+		var da=eff_atk(defender); var ca=eff_atk(attacker)
+		defender.hp-=ca; attacker.hp-=da; update_stat(defender); update_stat(attacker)
+		fx(node_pos_of(defender)+Vector3(0,1.3,0),Color(1,0.5,0.42),"burst","-%d"%ca)
+		fx(node_pos_of(attacker)+Vector3(0,1.3,0),Color(1,0.5,0.42),"burst","-%d"%da)
+		log_msg("⚔ %s (%d) contro %s (%d): danno reciproco"%[attacker.card.name,ca,defender.card.name,da])
+		check_deaths()
+	gain_exp(attacker,25 if attacker.card.name=="G.R. Evolving Machine 0.1" else 20)
+	gain_exp(defender,25 if defender.card.name=="G.R. Evolving Machine 0.1" else 20)
+	if attacker.card.name=="V.C. 34 Il Vagabondo" and attacker.hp>0:
+		var t=attacker.atk; attacker.atk=attacker.max_hp; attacker.max_hp=t
+		attacker.hp=min(attacker.hp,attacker.max_hp); update_stat(attacker)
+		fx(node_pos_of(attacker)+Vector3(0,1.6,0),Color(0.65,0.9,1),"transform","INVERSIONE %d/%d"%[attacker.atk,attacker.max_hp])
+		log_msg("🤖 V.C. 34 inverte attacco/vita: %d/%d"%[attacker.atk,attacker.max_hp])
+	check_deaths(); refresh_ui()
+
+func direct_damage(attacker,def_side):
+	damage_player(def_side,eff_atk(attacker),attacker.card.name+" diretto")
+	var home=lane_of(attacker)
+	if home and home.card.name=="Foresta degli spiriti animali" and attacker.card.subtype.contains("Animale") and attacker.card.subtype.contains("Spirito"):
+		heal_player(attacker.side,eff_atk(attacker),"Foresta degli spiriti animali")
 
 func attack_lane(cr,lane):
 	if cr.sick: log_msg("⚠ %s: malessere da evocazione, non attacca"%cr.card.name); return
@@ -1552,86 +1829,157 @@ func attack_lane(cr,lane):
 	tw.tween_callback(func(): resolve_attack(cr,lane))
 	tw.tween_property(cr.node,"position",start,0.38).set_trans(Tween.TRANS_QUAD)
 
+# Attacco del giocatore: difende l'IA (scelta ottimale, puo' non difendere).
 func resolve_attack(cr,lane):
 	play_sfx("impact",-5.0)
 	burst(self,lane_pos(1,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
-	var st=players[1].lanes[lane]
-	# Cubo counter sull'attacco (effetto attivato)
-	if st and not st.traps.is_empty():
-		var cubo=null
-		for t in st.traps: if t.card.name=="Cubo di pseudohumus": cubo=t
-		if cubo:
-			var cancelled=false
-			# IA decide subito; giocatore IA qui e' difensore IA
-			if rng.randf()<0.7:
-				st.traps.erase(cubo)
-				if is_instance_valid(cubo.node): cubo.node.queue_free()
-				fx(lane_pos(1,lane)+Vector3(0,1.8,0),Color(0.55,0.85,1),"counter","ANNULATO!")
-				log_msg("🧊 Cubo di pseudohumus annulla l'attacco di %s"%cr.card.name)
-				gain_res2(1,"vegetali",1,"Cubo di pseudohumus")
-				return
-	if st and st.trap:
-		play_sfx("trap",-4.0)
-		var trap=st.trap; st.trap=null
-		fx(lane_pos(1,lane)+Vector3(0,1.7,0),Color(0.62,1,0.62),"transform",trap.name+"!")
-		log_msg("🪤 Trappola rivelata: %s (niente Magie rapide in risposta)"%trap.name)
-		if trap.name=="Semitrappola":
-			damage_creature(cr,cr.hp,"Semitrappola")
-			rinvigorisci(1,"Semitrappola")
-		elif trap.name=="Confinamento":
-			cr.suspended=3
-			fx(node_pos_of(cr)+Vector3(0,1.4,0),Color(0.85,0.85,1),"counter","SOSPESA 3")
-			log_msg("🪤 %s sospesa per 3 turni"%cr.card.name)
+	var cubo=cubo_in_lane(1,lane)
+	if cubo and (eff_atk(cr)>=3 or creature_value(cr)>=9.0 or eff_atk(cr)>=players[1].life):
+		consume_cubo(1,lane,cubo,cr)
 		return
-	# Purghe di Porcupine punisce attaccanti
-	if st and st.card.name=="Purghe di Porcupine":
-		damage_creature(cr,1,"Purghe di Porcupine")
-		if cr.hp<=0: return
-	var defenders=[]
-	if st:
-		for d in st.creatures:
-			if not d.covered_by and d.suspended<=0:
-				if has_transcendence(d) and not has_transcendence(cr):
-					log_msg("✨ %s ha Trascendenza: %s non puo' attaccarla"%[d.card.name,cr.card.name])
-					continue
-				defenders.append(d)
+	if attack_trap_interrupt(cr,1,lane): return
 	var hits=2 if cr.double_strike else 1
 	for h in hits:
 		if cr.hp<=0: break
-		defenders=[]
-		if st:
-			for d in st.creatures:
-				if not d.covered_by and d.hp>0 and not (has_transcendence(d) and not has_transcendence(cr)):
-					defenders.append(d)
+		var defenders=eligible_defenders(cr,1,lane)
 		if defenders.is_empty():
-			damage_player(1,eff_atk(cr),cr.card.name+" diretto")
-			# Foresta: Animale+Spirito cura per danno diretto
-			var home=lane_of(cr)
-			if home and home.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale") and cr.card.subtype.contains("Spirito"):
-				heal_player(cr.side,eff_atk(cr),"Foresta degli spiriti animali")
+			direct_damage(cr,1)
 		else:
 			var d=ai_choose_defender(cr,defenders)
-			d.attacked_by.append(cr.card.name)
-			# Florucertola attacca sempre per prima: danno prima della risposta
-			if cr.card.name=="Florucertola":
-				damage_creature(d,eff_atk(cr),cr.card.name+" (primo colpo)")
-				if d.hp>0: damage_creature(cr,eff_atk(d),d.card.name+" risposta")
-			else:
-				var da=eff_atk(d); var ca=eff_atk(cr)
-				d.hp-=ca; cr.hp-=da; update_stat(d); update_stat(cr)
-				fx(node_pos_of(d)+Vector3(0,1.3,0),Color(1,0.5,0.42),"burst","-%d"%ca)
-				fx(node_pos_of(cr)+Vector3(0,1.3,0),Color(1,0.5,0.42),"burst","-%d"%da)
-				log_msg("⚔ %s (%d) contro %s (%d): danno reciproco"%[cr.card.name,ca,d.card.name,da])
-				check_deaths()
-			gain_exp(cr,25 if cr.card.name=="G.R. Evolving Machine 0.1" else 20)
-			gain_exp(d,25 if d.card.name=="G.R. Evolving Machine 0.1" else 20)
-			# V.C.34 inversione
-			if cr.card.name=="V.C. 34 Il Vagabondo" and cr.hp>0:
-				var t=cr.atk; cr.atk=cr.max_hp; cr.max_hp=t; cr.hp=min(cr.hp,cr.max_hp); update_stat(cr)
-				fx(node_pos_of(cr)+Vector3(0,1.6,0),Color(0.65,0.9,1),"transform","INVERSIONE %d/%d"%[cr.atk,cr.max_hp])
-				log_msg("🤖 V.C. 34 inverte attacco/vita: %d/%d"%[cr.atk,cr.max_hp])
+			if d==null: direct_damage(cr,1)
+			else: combat_exchange(cr,d)
 		if h==0 and hits==2: log_msg("⚔ Doppio Colpo: %s colpisce ancora"%cr.card.name)
 	check_deaths(); refresh_ui()
+
+# Attacco dell'IA: difende il giocatore, scelta con carte vere (o non difendere).
+func ai_attack_with(cr,lane):
+	if cr.sick or cr.covered_by or cr.attacked or cr.suspended>0 or eff_atk(cr)<=0:
+		return
+	var st=players[0].lanes[lane]
+	if st and st.card.name=="Giardini superiori" and not has_transcendence(cr):
+		log_msg("⚠ Giardini superiori: %s non puo' attaccare qui"%cr.card.name); return
+	cr.attacked=true
+	play_sfx("attack")
+	log_msg("⚔ IA dichiara attaccante: %s su lane %d"%[cr.card.name,lane+1])
+	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
+	var start=cr.node.position
+	var dur=0.06 if test_mode else 0.35
+	var tw=create_tween()
+	tw.tween_property(cr.node,"position",lane_pos(0,lane)+Vector3(0,0.4,0),dur)
+	await tw.finished
+	play_sfx("impact",-5.0)
+	burst(self,lane_pos(0,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
+	var interrupted=false
+	var cubo=cubo_in_lane(0,lane)
+	if cubo:
+		if screenshot_mode:
+			if eff_atk(cr)>=3:
+				consume_cubo(0,lane,cubo,cr); interrupted=true
+		else:
+			show_choice("Cubo di pseudohumus: annulli l'attacco di %s?"%cr.card.name,[
+				{"label":"Annulla attacco","icon":"🧊","card":find_card("Cubo di pseudohumus"),"action":func(): cubo_picked.emit(true)},
+				{"label":"Lascia attaccare","icon":"▶","card":cr.card,"action":func(): cubo_picked.emit(false)}])
+			var annul=await cubo_picked
+			if annul:
+				consume_cubo(0,lane,cubo,cr); interrupted=true
+	if not interrupted and attack_trap_interrupt(cr,0,lane):
+		interrupted=true
+	if not interrupted:
+		var hits=2 if cr.double_strike else 1
+		for h in hits:
+			if cr.hp<=0 or players[0].life<=0: break
+			var defs=eligible_defenders(cr,0,lane)
+			if defs.is_empty():
+				direct_damage(cr,0)
+			elif screenshot_mode:
+				combat_exchange(cr,defs[0])
+			else:
+				var scales={}
+				for d in defs:
+					fx(node_pos_of(d)+Vector3(0,1.7,0),Color(0.65,0.9,1),"halo","DIFENSORE?")
+					if is_instance_valid(d.node):
+						scales[d]=d.node.scale
+						var dtw=create_tween()
+						dtw.tween_property(d.node,"scale",d.node.scale*1.14,0.22)
+				var opts=[]
+				for d in defs:
+					var dd=d
+					opts.append({"label":"Difendi con %s (%d/%d)"%[dd.card.name,eff_atk(dd),dd.hp],"icon":"🛡","card":dd.card,"action":func(): defender_picked.emit(dd)})
+				opts.append({"label":"Non difendere: prendi %d danni"%eff_atk(cr),"icon":"♥","card":cr.card,"action":func(): defender_picked.emit(null)})
+				show_choice("%s attacca lane %d: scegli il difensore"%[cr.card.name,lane+1],opts)
+				var chosen=await defender_picked
+				for d in defs:
+					if is_instance_valid(d.node) and scales.has(d):
+						var rtw=create_tween()
+						rtw.tween_property(d.node,"scale",scales[d],0.18)
+				if chosen==null:
+					log_msg("🛡 Hai scelto di non difendere")
+					direct_damage(cr,0)
+				else:
+					log_msg("🛡 Hai scelto difensore: %s"%chosen.card.name)
+					fx(node_pos_of(chosen)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
+					combat_exchange(cr,chosen)
+			if h==0 and hits==2: log_msg("⚔ Doppio Colpo: %s colpisce ancora"%cr.card.name)
+	if is_instance_valid(cr.node):
+		var tw2=create_tween()
+		tw2.tween_property(cr.node,"position",start,dur)
+		await tw2.finished
+	await get_tree().create_timer(0.03 if test_mode else 0.18).timeout
+	check_deaths(); refresh_ui()
+
+func ai_hit_structure(cr,lane,s):
+	cr.attacked=true
+	play_sfx("attack")
+	log_msg("⚔ IA: %s colpisce struttura %s in lane %d"%[cr.card.name,s.card.name,lane+1])
+	fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
+	var start=cr.node.position
+	var dur=0.06 if test_mode else 0.35
+	var tw=create_tween()
+	tw.tween_property(cr.node,"position",s.node.position+Vector3(0,0.4,0.9),dur)
+	await tw.finished
+	hit_structure(0,lane,s,cr.card.name)
+	gain_exp(cr,25 if cr.card.name=="G.R. Evolving Machine 0.1" else 20)
+	if is_instance_valid(cr.node):
+		var tw2=create_tween()
+		tw2.tween_property(cr.node,"position",start,dur)
+		await tw2.finished
+	await get_tree().create_timer(0.03 if test_mode else 0.15).timeout
+	check_deaths(); refresh_ui()
+
+# Fase di combattimento IA: a ogni passo rivaluta tutto il campo e fa
+# l'attacco migliore; si ferma quando nessun attacco e' in vantaggio.
+func ai_combat_phase():
+	var guard=0
+	while guard<24 and players[0].life>0 and players[1].life>0:
+		guard+=1
+		var lethal=ai_has_lethal(1)
+		if lethal: log_msg("⚔ IA vede lethal: danno diretto potenziale %d contro %d vita"%[ai_face_damage_potential(1),players[0].life])
+		var threshold=0.1 if players[0].life<=8 else 0.55
+		var best=null; var best_score=threshold; var best_lane=-1; var best_struct=null
+		for cr in ai_ready_attackers(1):
+			for lane in 3:
+				var sc=ai_attack_lane_score(cr,lane)
+				if lethal:
+					var defs=eligible_defenders(cr,0,lane)
+					sc+=20.0+eff_atk(cr) if defs.is_empty() else eff_atk(cr)*1.5
+				if sc>best_score:
+					best_score=sc; best=cr; best_lane=lane; best_struct=null
+			for lane in 3:
+				var st=players[0].lanes[lane]
+				if not st: continue
+				for s in st.structures:
+					var sc=ai_structure_attack_score(cr,lane,s)
+					if lethal: sc-=15.0
+					if sc>best_score:
+						best_score=sc; best=cr; best_lane=lane; best_struct=s
+		if best==null:
+			log_msg("⚔ IA non attacca piu': nessuno scambio in vantaggio")
+			break
+		if best_struct:
+			await ai_hit_structure(best,best_lane,best_struct)
+		else:
+			await ai_attack_with(best,best_lane)
+
 
 func advance_phase():
 	if game_over: return
@@ -1746,6 +2094,14 @@ func run_phase(side):
 						show_choice("Promontorio Fatato: trasformi 1 mana prodotto in 1 vegetale?",[
 							{"label":"Converti in vegetale","icon":"✨","card":lane.card,"action":convert},
 							{"label":"Tieni il mana","icon":"💠","action":func(): pass}])
+					elif side==1:
+						var mana_needed=false
+						for card in players[1].hand:
+							if can_pay(1,card.cost): mana_needed=true
+						if players[1].vegetali<capacity(1,"vegetali") and not mana_needed:
+							convert.call()
+						else:
+							log_msg("✨ IA Promontorio Fatato: tiene il mana")
 					else: convert.call()
 	elif ph=="Mantenimenti normali":
 		log_msg("🧾 Mantenimenti normali verificati per "+who(side))
@@ -1775,6 +2131,17 @@ func finale_effects(side):
 			opts.append({"label":"Perdi 2 vita","icon":"🩸","card":lane.card,"action":func(): damage_player(side,2,"Rovine proibite")})
 			if side==0 and not screenshot_mode:
 				show_choice("Rovine proibite: scegli il prezzo di fine turno",opts)
+			elif side==1:
+				var cheapest=null; var cheapest_v=4.0
+				for cr in lane.creatures:
+					if creature_value(cr)<cheapest_v:
+						cheapest_v=creature_value(cr); cheapest=cr
+				if cheapest:
+					cheapest.hp=0
+					log_msg("🏛 IA Rovine proibite: sacrifica %s invece di 2 vita"%cheapest.card.name)
+					check_deaths()
+				else:
+					damage_player(1,2,"Rovine proibite")
 			else:
 				opts[opts.size()-1].action.call()
 		if lane.card.name=="Big EB 7600":
@@ -1789,6 +2156,13 @@ func finale_effects(side):
 						damage_player(side,3*strong.size(),"Big EB 7600")}]
 				if side==0 and not screenshot_mode:
 					show_choice("Big EB 7600: creature con potenza >3, scegli",opts)
+				elif side==1:
+					var board_v=0.0
+					for cr in strong: board_v+=creature_value(cr)
+					if board_v<3.0*strong.size()*face_weight(1)/2.0 or players[1].life<=3*strong.size():
+						opts[0].action.call()
+					else:
+						opts[1].action.call()
 				else: opts[1].action.call()
 	# V.C.34 diventa Rottami dopo buff
 	for cr in all_creatures(side).duplicate():
@@ -1823,80 +2197,275 @@ func end_turn():
 		log_msg("🌅 Inizia il tuo turno %d"%turn_num)
 		run_phase(0); refresh_ui()
 	else:
+		for lane in players[1].lanes: if lane: for cr in lane.creatures: cr.sick=false; cr.attacked=false
 		log_msg("🌙 Turno IA")
-		refresh_ui(); await get_tree().create_timer(0.7).timeout; ai_turn()
+		refresh_ui(); await get_tree().create_timer(0.02 if test_mode else 0.7).timeout; ai_turn()
+
+func ai_wait(sec):
+	await get_tree().create_timer(0.02 if test_mode else sec).timeout
+
+func identity_lane_ok(side,card,lane):
+	var st=players[side].lanes[lane]
+	if not st: return false
+	if card.name=="Bonosmaitropekia": return true
+	for id in identity(card):
+		if st.card.prod.has(id) or id=="Generico": return true
+	return false
+
+func ai_best_enemy_target():
+	var best=null; var best_v=-1.0
+	for cr in all_creatures(0):
+		if cr.hp<=0 or is_incorruptible(cr): continue
+		var v=creature_value(cr)+eff_atk(cr)*0.5
+		if v>best_v: best_v=v; best=cr
+	return best
+
+# Piano magia IA: punteggio + lane bersaglio, -999 se non vale giocarla ora.
+func ai_magic_plan(card):
+	var plan={"score":-999.0,"lane":0}
+	var target=ai_best_enemy_target()
+	match card.name:
+		"Parassita del maiale":
+			if target and creature_value(target)>=6.5:
+				plan={"score":creature_value(target)*0.75+(2.0 if target.hp<=2 else 0.0),"lane":target.lane}
+		"Aggrovigliare":
+			if target and eff_atk(target)>=2 and not target.covered_by:
+				plan={"score":eff_atk(target)*2.2+creature_value(target)*0.3,"lane":target.lane}
+		"Florealizzazione":
+			if target and creature_value(target)>=9.0:
+				plan={"score":creature_value(target)-3.0,"lane":target.lane}
+		"Sacca di Poter":
+			for cr in all_creatures(1):
+				var missing=eff_max_hp(cr)-cr.hp
+				if missing>=2 and creature_value(cr)>=6.0:
+					plan={"score":max(plan.score,missing*1.4+creature_value(cr)*0.25),"lane":cr.lane}
+		"Rosario":
+			for cr in all_creatures(1):
+				if cr.hp<eff_max_hp(cr) or creature_value(cr)>=9.0:
+					plan={"score":max(plan.score,4.5),"lane":cr.lane}
+		"Olio per guarnizioni":
+			for l in players[1].lanes:
+				if l:
+					for s in l.structures:
+						if s.card.defensive and s.hits>0:
+							plan={"score":max(plan.score,6.0),"lane":l.lane}
+			for cr in ai_ready_attackers(1):
+				if cr.card.subtype.contains("Robot"):
+					plan={"score":max(plan.score,eff_atk(cr)*1.8+3.0),"lane":cr.lane}
+		"Carnificazione":
+			var own=0.0; var enemy=0.0
+			for cr in all_creatures(1): own+=creature_value(cr)
+			for cr in all_creatures(0): enemy+=creature_value(cr)
+			if enemy-own>=10.0: plan={"score":(enemy-own)*0.6,"lane":0}
+		"Ripristino del Paesaggio":
+			for l in players[1].lanes:
+				if l and l.snapshot and l.snapshot.creatures.size()>l.creatures.size()+1:
+					plan={"score":max(plan.score,5.0),"lane":l.lane}
+		"Lilla oscuro":
+			var structs=0
+			for l in players[1].lanes:
+				if l: structs+=l.structures.size()
+			if structs>=1: plan={"score":7.0+structs*1.5,"lane":0}
+		"Cubo convertitore verde":
+			if players[1].vegetali>=4: plan={"score":6.0,"lane":0}
+	return plan
+
+func ai_play_score(card,lane):
+	var st=players[1].lanes[lane]
+	if card.kind=="Terreno":
+		if st and (not st.creatures.is_empty() or not st.structures.is_empty() or st.trap!=null or not st.traps.is_empty()):
+			return -999.0
+		var prod_total=0
+		for v in card.prod.values(): prod_total+=v
+		var sc=prod_total*3.0+card.slots*1.2
+		match card.name:
+			"Serra di Yuva": sc+=2.5
+			"Mercato": sc+=min(players[1].vegetali,6)*0.4
+			"Purghe di Porcupine": sc+=2.5
+			"Giardini superiori": sc+=2.0
+			"Foresta degli spiriti animali": sc+=2.0
+			"Promontorio Fatato": sc+=1.5
+		if st: sc-=4.0 # sostituire un terreno vuoto deve valerne la pena
+		# sblocca identita' di creature in mano?
+		for c in players[1].hand:
+			if c.kind=="Creatura":
+				for id in identity(c):
+					if card.prod.has(id): sc+=1.0
+		return sc
+	if not st: return -999.0
+	if card.kind=="Creatura":
+		if not identity_lane_ok(1,card,lane): return -999.0
+		if card.name=="Bonosmaitropekia" and players[1].vegetali<3: return -999.0
+		var sc=1.2+card.atk*1.9+card.hp*1.25-cost_total(card)*0.35
+		match card.name:
+			"Agricoltore solitario":
+				if st.card.name in ["Campo agricolo","Campi giurati"]: sc+=3.0
+				sc+=2.0
+			"Negania dei Fiori":
+				if st.card.prod.keys()==["Botanico"]: sc+=3.5
+			"Draghetto del frutteto": sc+=2.0
+			"Bombospino":
+				if capacity(1,"vegetali")-players[1].vegetali<=2: sc+=3.0
+			"Piccolo uomo verdura":
+				for o in st.creatures:
+					if o.card.subtype.contains("Agricoltore"): sc+=2.5
+			"Grande uomo verdura": sc+=2.0
+			"Florucertola": sc+=2.0
+			"Cavalier Arbusto": sc+=1.5
+		# bisogno difensivo nella lane: minaccia avversaria scoperta
+		var threat=0
+		var pst=players[0].lanes[lane]
+		if pst:
+			for cr in pst.creatures:
+				if not cr.covered_by: threat+=eff_atk(cr)
+		var my_defs=0
+		for cr in st.creatures:
+			if not cr.covered_by: my_defs+=eff_atk(cr)
+		if threat>my_defs and card.hp>=2: sc+=min(3.0,(threat-my_defs)*0.4)
+		return sc
+	if card.kind=="Struttura":
+		if st.structures.size()>=st.card.slots: return -999.0
+		var sc=4.5-cost_total(card)*0.35
+		match card.name:
+			"Sede del seme":
+				sc+=5.0 if capacity(1,"vegetali")-players[1].vegetali<=2 else 2.5
+			"Falciatore per disabilitazioni":
+				sc+=4.0 if players[1].vegetali>=2 else 1.5
+			"Fonderia BioTech":
+				sc+=3.0
+				for cr in all_creatures(1):
+					if cr.card.subtype.contains("Ingegnere") or cr.card.subtype.contains("Robot"): sc+=2.0
+			"Raffinamento BioTech":
+				sc+=2.5
+				for cr in all_creatures(1):
+					if cr.card.subtype.contains("Robot"): sc+=2.0
+			"Casa fungo":
+				for cr in all_creatures(1):
+					if cr.card.subtype.contains("Bestia"): sc+=2.0; break
+			"Granaio","Caverna","Frassino dell'impiccato":
+				for cr in all_creatures(1):
+					if cr.card.name=="Agricoltore solitario" and not cr.covered_by: sc+=2.5; break
+		return sc
+	if card.kind=="Magia trappola":
+		if st.trap!=null: return -999.0
+		var threat=0
+		var pst=players[0].lanes[lane]
+		if pst:
+			for cr in pst.creatures:
+				if not cr.covered_by: threat+=eff_atk(cr)
+		var mine=0.0
+		for cr in st.creatures: mine+=creature_value(cr)
+		for s in st.structures: mine+=structure_value(s)*0.5
+		return 5.5+threat*0.5+min(3.0,mine*0.15)-cost_total(card)*0.35
+	if card.kind.begins_with("Magia"):
+		var plan=ai_magic_plan(card)
+		if plan.lane!=lane: return -999.0
+		return plan.score-cost_total(card)*0.3
+	return -999.0
+
+func ai_play_card(card,lane):
+	pay(1,card.cost)
+	players[1].hand.erase(card)
+	log_msg("🎴 IA gioca %s in lane %d"%[card.name,lane+1])
+	if card.kind=="Terreno":
+		place_terrain(1,lane,card)
+	elif card.kind=="Struttura":
+		spawn_structure(1,lane,card)
+	elif card.kind=="Creatura":
+		var cr=spawn_creature(1,lane,card)
+		if cr and card.name=="Bonosmaitropekia":
+			players[1].vegetali-=3
+			log_msg("🌿 IA: Bonosmaitropekia, pagati 3 vegetali aggiuntivi")
+	elif card.kind=="Magia trappola":
+		var st=players[1].lanes[lane]
+		st.trap=card
+		var n=build_magic_node(card); n.position=lane_pos(1,lane)+Vector3(4.15,0.15,-2.7); add_child(n)
+		play_sfx("trap")
+		log_msg("🪤 IA piazza una trappola coperta in lane %d"%[lane+1])
+	elif card.kind.begins_with("Magia"):
+		play_sfx("magic")
+		var mn=build_magic_node(card); mn.position=lane_pos(1,lane)+Vector3(4.15,0.15,-2.7); add_child(mn)
+		burst(self,mn.position+Vector3(0,1.3,0),EL_COLORS[identity(card)[0]],40)
+		resolve_magic(1,card,lane)
+		if card.kind!="Magia oggetto":
+			var mtw=create_tween(); mtw.tween_interval(0.05 if test_mode else 1.6)
+			mtw.tween_property(mn,"scale",Vector3(0.01,0.01,0.01),0.4); mtw.tween_callback(mn.queue_free)
+		else:
+			for o in players[1].objects:
+				if o.card.name==card.name and o.node==null: o.node=mn
+	refresh_ui()
+
+# Gioca in ordine di valore finche' il mana (che brucia) lo permette.
+func ai_play_loop():
+	var guard=0
+	while guard<20 and players[0].life>0:
+		guard+=1
+		var best=null; var best_lane=-1; var best_score=1.0
+		for card in players[1].hand:
+			if not can_pay(1,card.cost): continue
+			for lane in 3:
+				var sc=ai_play_score(card,lane)
+				if sc>best_score:
+					best_score=sc; best=card; best_lane=lane
+		if best==null: break
+		ai_play_card(best,best_lane)
+
+# Copertura: motore dentro struttura (1 spostamento per turno).
+func ai_cover():
+	if moves_left<=0: return
+	var best=null; var best_s=null; var best_score=4.0
+	for cr in all_creatures(1):
+		if cr.covered_by: continue
+		for lane in 3:
+			var st=players[1].lanes[lane]
+			if not st: continue
+			for s in st.structures:
+				if s.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): continue
+				if s.card.name=="Vegefabbrica di vegetorture": continue
+				var sc=-999.0
+				if cr.card.name=="Agricoltore solitario": sc=10.0
+				elif cr.card.name=="Ingegnere" and s.card.name=="Fonderia BioTech": sc=10.0
+				elif cr.card.subtype.contains("Robot") and s.card.name=="Raffinamento BioTech": sc=7.0
+				elif cr.card.subtype.contains("Bestia") and s.card.name=="Casa fungo" and creature_value(cr)>=7.0: sc=6.0
+				elif eff_atk(cr)==0 and creature_value(cr)>=6.0: sc=5.0
+				elif cr.hp<=2 and creature_value(cr)>=9.0 and s.card.defensive: sc=5.0
+				if s.card.name=="Triste castello di Caroto": sc-=3.0
+				if s.card.name=="Tempio del sacrificio del girasole" and cr.card.name!="Agricoltore solitario": sc-=2.0
+				if sc>best_score:
+					best_score=sc; best=cr; best_s=s
+	if best==null: return
+	best.covered_by=best_s; best_s.covered.append(best)
+	best.lane=best_s.lane; best.covered_turns=0
+	best.node.position=best_s.node.position+Vector3(0,0.25,-0.9)
+	best.node.scale=Vector3(1.05,1.05,1.05)
+	moves_left-=1
+	play_sfx("cover")
+	fx(best_s.node.position+Vector3(0,1.7,0),Color(0.85,0.92,1),"counter","COPERTA")
+	log_msg("🏠 IA copre %s in %s"%[best.card.name,best_s.card.name])
+	refresh_ui()
 
 func ai_turn():
-	# simple AI through phases
+	turn_owner=1
 	for i in 5:
-		phase_idx=i; run_phase(1); refresh_ui(); await get_tree().create_timer(0.35).timeout
-	phase_idx=5; run_phase(1)
-	# play terrain if empty lane
-	for i in players[1].hand.size():
-		var c=players[1].hand[i]
-		if c.kind=="Terreno":
-			for lane in 3:
-				if players[1].lanes[lane]==null:
-					place_terrain(1,lane,c); players[1].hand.remove_at(i); break
-			break
-	# play affordable creatures/structures
-	var played=true
-	while played:
-		played=false
-		for i in players[1].hand.size():
-			var c=players[1].hand[i]
-			if can_pay(1,c.cost) and (c.kind=="Creatura" or c.kind=="Struttura"):
-				for lane in 3:
-					var ok=false
-					if c.kind=="Creatura": ok=spawn_creature(1,lane,c)!=null
-					else: ok=spawn_structure(1,lane,c)!=null
-					if ok:
-						pay(1,c.cost); players[1].hand.remove_at(i); played=true; log_msg("IA gioca "+c.name); break
-				if played: break
+		phase_idx=i; run_phase(1); refresh_ui(); await ai_wait(0.3)
+		if players[0].life<=0 or players[1].life<=0: return
+	phase_idx=5; run_phase(1); refresh_ui(); await ai_wait(0.4)
+	ai_play_loop()
+	ai_cover()
 	ai_activate()
-	refresh_ui(); await get_tree().create_timer(0.6).timeout
-	phase_idx=6; run_phase(1)
-	for lane in players[1].lanes:
-		if lane:
-			for cr in lane.creatures:
-				if not cr.sick and not cr.covered_by:
-					cr.attacked=true
-					var target_lane=cr.lane
-					var st=players[0].lanes[target_lane]
-					var defs=[]
-					if st: for d in st.creatures: if not d.covered_by: defs.append(d)
-					log_msg("⚔ IA dichiara attaccante: %s su lane %d"%[cr.card.name,target_lane+1])
-					fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
-					var chosen=null
-					if not defs.is_empty():
-						if screenshot_mode:
-							chosen=defs[0]
-						else:
-							# DIFENSORE SCELTO DAL GIOCATORE: carte/modelli evidenziati, animati
-							for d in defs: fx(node_pos_of(d)+Vector3(0,1.7,0),Color(0.65,0.9,1),"halo","DIFENSORE?")
-							var opts=[]
-							for d in defs:
-								var dd=d
-								opts.append({"label":"Difendi con %s (%d/%d)"%[dd.card.name,eff_atk(dd),dd.hp],"icon":"🛡","card":dd.card,"action":func(): defender_picked.emit(dd)})
-							opts.append({"label":"Non difendere: prendi %d danni"%eff_atk(cr),"icon":"♥","card":cr.card,"action":func(): defender_picked.emit(null)})
-							show_choice("%s attacca lane %d: scegli il difensore"%[cr.card.name,target_lane+1],opts)
-							chosen=await defender_picked
-							if chosen: log_msg("🛡 Hai scelto difensore: %s"%chosen.card.name)
-							else: log_msg("🛡 Hai scelto di non difendere")
-					var start=cr.node.position
-					var tw=create_tween(); tw.tween_property(cr.node,"position",lane_pos(0,target_lane)+Vector3(0,0.4,0),0.35)
-					tw.tween_property(cr.node,"position",start,0.35)
-					if chosen==null: damage_player(0,eff_atk(cr),cr.card.name+" diretto")
-					else:
-						fx(node_pos_of(chosen)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
-						var da=eff_atk(chosen); var ca=eff_atk(cr)
-						chosen.hp-=ca; cr.hp-=da; update_stat(chosen); update_stat(cr)
-						log_msg("⚔ %s (%d) contro difensore scelto %s (%d): danno reciproco"%[cr.card.name,ca,chosen.card.name,da])
-					await get_tree().create_timer(0.45).timeout
-					check_deaths()
-	for lane in players[1].lanes: if lane: for cr in lane.creatures: cr.sick=false; cr.attacked=false
-	phase_idx=8; refresh_ui(); await get_tree().create_timer(0.4).timeout
+	ai_play_loop()
+	refresh_ui(); await ai_wait(0.5)
+	phase_idx=6; run_phase(1); refresh_ui()
+	await ai_combat_phase()
+	if players[0].life<=0 or players[1].life<=0:
+		refresh_ui(); return
+	phase_idx=7; run_phase(1); refresh_ui(); await ai_wait(0.35)
+	ai_play_loop()
+	ai_cover()
+	ai_activate()
+	phase_idx=8; run_phase(1); refresh_ui(); await ai_wait(0.4)
 	end_turn()
+
 
 func pick_at(screen_pos):
 	var best=null; var best_d=150.0
@@ -2221,6 +2790,7 @@ func show_choice(title,options):
 		if not options.is_empty(): options[0].action.call()
 		return
 	for ch in choice_box.get_children(): ch.queue_free()
+	choice_buttons=[]; last_choice_title=title
 	var t=Label.new(); t.text=title; t.add_theme_font_size_override("font_size",30)
 	t.add_theme_color_override("font_color",Color(0.36,0.24,0.13)); t.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	choice_box.add_child(t)
@@ -2235,6 +2805,7 @@ func show_choice(title,options):
 		var bs=parchment_style(Color(0.9,0.82,0.62,1)); b.add_theme_stylebox_override("normal",bs); b.add_theme_stylebox_override("hover",parchment_style(Color(0.98,0.9,0.7,1))); b.add_theme_stylebox_override("pressed",bs)
 		b.add_theme_color_override("font_color",Color(0.34,0.22,0.12))
 		var act=opt.action
+		choice_buttons.append(b)
 		b.pressed.connect(func():
 			play_sfx("click",-8.0)
 			var tw=create_tween(); tw.tween_property(choice_panel,"scale",Vector2(0.8,0.8),0.16)
@@ -2326,6 +2897,9 @@ func destroy_structure(side,lane_idx,s,source=""):
 					{"label":"Sacrifica","icon":"🛡","card":cr.card,"action":do_save},
 					{"label":"Lascia distruggere","icon":"💥","card":s.card,"action":func(): really_destroy_structure(side,lane_idx,s,source)}])
 				return
+			elif side==1 and structure_value(s)<=creature_value(cr):
+				log_msg("🛡 IA non sacrifica Cavalier Arbusto per %s: non vale"%s.card.name)
+				break
 			else:
 				do_save.call(); return
 	really_destroy_structure(side,lane_idx,s,source)
@@ -2339,6 +2913,7 @@ func really_destroy_structure(side,lane_idx,s,source=""):
 		if cr.covered_by==s: cr.covered_by=null; cr.node.position=lane_pos(side,lane_idx)+creature_slot_pos(side,l.creatures.find(cr))
 	l.structures.erase(s)
 	if is_instance_valid(s.node): s.node.queue_free()
+	trim_resources(side)
 	log_msg("💥 Struttura distrutta: %s%s"%[s.card.name," ("+source+")" if source!="" else ""])
 	refresh_ui()
 
@@ -2407,16 +2982,17 @@ func infect(cr):
 	log_msg("🦠 %s e' Infetta: perde 1 vita a turno"%cr.card.name)
 
 func steal_creature(factory,victim):
-	var from_lane=players[1].lanes[victim.lane]
+	var side=factory.side
+	var from_lane=players[victim.side].lanes[victim.lane]
 	var covered=null
-	for cr in players[0].lanes[factory.lane].creatures:
+	for cr in players[side].lanes[factory.lane].creatures:
 		if cr.covered_by==factory: covered=cr
 	if covered:
 		covered.hp=0; log_msg("🏭 Vegefabbrica sacrifica %s"%covered.card.name); check_deaths()
 	from_lane.creatures.erase(victim)
-	victim.side=0; victim.lane=factory.lane; victim.covered_by=factory; victim.sick=true
+	victim.side=side; victim.lane=factory.lane; victim.covered_by=factory; victim.sick=true
 	factory.covered.append(victim)
-	players[0].lanes[factory.lane].creatures.append(victim)
+	players[side].lanes[factory.lane].creatures.append(victim)
 	var tw=create_tween(); tw.tween_property(victim.node,"position",factory.node.position+Vector3(0,0.3,0.95),0.7).set_trans(Tween.TRANS_QUAD)
 	fx(node_pos_of(factory)+Vector3(0,1.7,0),Color(0.72,1,0.55),"spore","RUBATA!")
 	play_sfx("trap",-5.0)
@@ -2513,12 +3089,25 @@ func activation_menu(p):
 		show_choice(name+" — azioni",opts)
 
 func mercato_revive(ref):
+	var side=ref.side
 	var cands=[]
-	for c in players[0].graveyard:
+	for c in players[side].graveyard:
 		if c.kind=="Creatura" and c.subtype.contains("Agricoltore"):
 			var cc=0; for v in c.cost.values(): cc+=v
 			if cc<=4: cands.append(c)
-	if cands.is_empty(): log_msg("⚠ Mercato: nessun Agricoltore costo ≤4 nel cimitero"); return
+	if cands.is_empty():
+		if side==0: log_msg("⚠ Mercato: nessun Agricoltore costo ≤4 nel cimitero")
+		return
+	if side==1:
+		# IA: rianima l'Agricoltore piu' costoso (migliore) senza UI
+		cands.sort_custom(func(x,y): return cost_total(x)>cost_total(y))
+		var cc=cands[0]
+		spend_veg(1,3,func():
+			players[1].graveyard.erase(cc)
+			var cr=spawn_creature(1,ref.lane,cc,true)
+			if cr: fx(node_pos_of(cr)+Vector3(0,1.5,0),Color(0.62,1,0.62),"heal","RIANIMATO!")
+			log_msg("🌱 IA Mercato rianima %s"%cc.name),"Mercato IA")
+		return
 	var opts=[]
 	for c in cands:
 		var cc=c
@@ -2579,12 +3168,25 @@ func counter_offer(side,resolve:Callable,what):
 						show_choice("Cubo di pseudohumus: annulli «%s»?"%what,[
 							{"label":"Annulla effetto","icon":"🧊","card":t.card,"action":do_counter},
 							{"label":"Lascia risolvere","icon":"▶","action":resolve}])
-					elif rng.randf()<0.75:
-						do_counter.call()
-					else:
+					elif what in ["Rosario","Olio per guarnizioni","Cubo convertitore verde"]:
+						log_msg("🧊 IA tiene il Cubo: lascia risolvere "+what)
 						resolve.call()
+					else:
+						do_counter.call()
 					return true
 	return false
+
+# Bersaglio migliore nella lane (valore + minaccia); usato dall'IA,
+# il giocatore continua a scegliere lane/bersaglio a mano.
+func best_creature_in_lane(side,lane):
+	var st=players[side].lanes[lane]
+	if not st or st.creatures.is_empty(): return null
+	var best=st.creatures[0]; var best_v=-1.0
+	for cr in st.creatures:
+		if cr.hp<=0: continue
+		var v=creature_value(cr)+eff_atk(cr)*0.5
+		if v>best_v: best_v=v; best=cr
+	return best
 
 func resolve_magic_full(side,card,lane):
 	var enemy=1-side
@@ -2599,7 +3201,9 @@ func resolve_magic_full(side,card,lane):
 					# bersaglio scelto cliccando: effetto immediato sulla prima se nessuna scelta
 					start_target("rosario",card,"Rosario: scegli creatura +2 vita")
 				elif not cands.is_empty():
+					cands.sort_custom(func(a,b): return creature_value(a)>creature_value(b))
 					cands[0].max_hp+=2; heal_creature(cands[0],2,"Rosario")
+					log_msg("✨ IA Rosario su %s"%cands[0].card.name)
 			"Olio per guarnizioni":
 				if side==0: start_target("olio",card,"Olio: struttura difensiva o Robot")
 				else:
@@ -2609,28 +3213,36 @@ func resolve_magic_full(side,card,lane):
 							for s in l.structures:
 								if s.card.defensive and s.hits>0: s.hits=0; done=true; log_msg("🔧 Olio ripara %s"%s.card.name); break
 					if not done:
+						var robots=[]
 						for cr in all_creatures(side):
-							if cr.card.subtype.contains("Robot"):
-								cr.temp_atk+=1; cr.temp_hp+=1; cr.hp+=1; cr.double_strike=true; update_stat(cr); break
+							if cr.card.subtype.contains("Robot") and not cr.covered_by: robots.append(cr)
+						robots.sort_custom(func(a,b): return eff_atk(a)>eff_atk(b))
+						if not robots.is_empty():
+							var cr=robots[0]
+							cr.temp_atk+=1; cr.temp_hp+=1; cr.hp+=1; cr.double_strike=true; update_stat(cr)
+							log_msg("🔧 IA Olio su %s: +1/+1 Doppio Colpo"%cr.card.name)
 			"Sacca di Poter":
 				var hurt=[]
 				for cr in all_creatures(side): if cr.hp<eff_max_hp(cr): hurt.append(cr)
-				hurt.sort_custom(func(a,b): return a.hp<b.hp)
+				if side==1:
+					hurt.sort_custom(func(a,b): return creature_value(a)*(eff_max_hp(a)-a.hp)>creature_value(b)*(eff_max_hp(b)-b.hp))
+				else:
+					hurt.sort_custom(func(a,b): return a.hp<b.hp)
 				if not hurt.is_empty():
 					heal_creature(hurt[0],eff_max_hp(hurt[0]),"Sacca di Poter")
-					if players[side].vegetali>=2 and hurt.size()>1:
+					if players[side].vegetali>=2 and hurt.size()>1 and (side==0 or creature_value(hurt[1])>=6.0):
 						spend_veg(side,2,func(): heal_creature(hurt[1],eff_max_hp(hurt[1]),"Sacca di Poter"),"Sacca di Poter x2")
 			"Florealizzazione":
 				var st=players[enemy].lanes[lane]
 				if st and not st.creatures.is_empty():
-					var cr=st.creatures[0]
+					var cr=best_creature_in_lane(enemy,lane) if side==1 else st.creatures[0]
 					if is_incorruptible(cr): log_msg("⚠ %s Incorruttibile"%cr.card.name)
 					else:
 						transform_creature(cr,"Fiore di pietra")
 			"Aggrovigliare":
 				var st=players[enemy].lanes[lane]
 				if st and not st.creatures.is_empty():
-					var cr=st.creatures[0]
+					var cr=best_creature_in_lane(enemy,lane) if side==1 else st.creatures[0]
 					if is_incorruptible(cr): log_msg("⚠ %s Incorruttibile"%cr.card.name)
 					else:
 						cr.suspended=2
@@ -2638,7 +3250,8 @@ func resolve_magic_full(side,card,lane):
 						log_msg("🌿 %s sospesa per due turni"%cr.card.name)
 			"Parassita del maiale":
 				var st=players[enemy].lanes[lane]
-				if st and not st.creatures.is_empty(): infect(st.creatures[0])
+				if st and not st.creatures.is_empty():
+					infect(best_creature_in_lane(enemy,lane) if side==1 else st.creatures[0])
 			"Ripristino del Paesaggio":
 				restore_lane(side,lane)
 			"Carnificazione":
@@ -2707,25 +3320,362 @@ func snapshot_lanes(side):
 			for cr in l.creatures: snap.creatures.append({"name":cr.card.name,"hp":cr.hp})
 			l.snapshot=snap
 
+func ai_falciatore():
+	var has=false
+	for l in players[1].lanes:
+		if l:
+			for s in l.structures:
+				if s.card.name=="Falciatore per disabilitazioni": has=true
+	if not has: return
+	var guard=0
+	while guard<4 and players[0].life>0:
+		guard+=1
+		var veg=players[1].vegetali
+		# 1) lethal diretto, anche combinato col danno in campo
+		if veg>=3 and (players[0].life<=3 or ai_has_lethal(1)):
+			spend_veg(1,3,func(): damage_player(0,3,"Falciatore IA"),"Falciatore IA lethal")
+			continue
+		# 2) rimozione: uccidi la creatura avversaria piu' preziosa pagabile
+		var target=null; var best_gain=0.0
+		for cr in all_creatures(0):
+			if cr.hp<=0 or is_incorruptible(cr): continue
+			var cost=cr.hp
+			if cost>3 or cost>veg: continue
+			var gain=creature_value(cr)+eff_atk(cr)*0.5-cost*1.6
+			# minaccia lethal il prossimo turno: rimuoverla vale di piu'
+			if players[1].life<=ai_face_damage_potential(0): gain+=4.0
+			if gain>best_gain:
+				best_gain=gain; target=cr
+		if target and best_gain>1.0:
+			var t=target; var cost=t.hp
+			spend_veg(1,cost,func(): damage_creature(t,cost,"Falciatore IA"),"Falciatore IA rimozione")
+			continue
+		# 3) pressione faccia solo con vegetali in eccesso o vita bassa
+		if veg>=3 and (veg>=capacity(1,"vegetali")-1 or players[0].life<=6):
+			spend_veg(1,3,func(): damage_player(0,3,"Falciatore IA"),"Falciatore IA pressione")
+			continue
+		break
+
+func ai_upgrade_ready(cr):
+	var gears=players[1].ingranaggi
+	match cr.card.name:
+		"G.R. Imperfect Machine": return gears>=3
+		"G.R. Evolving Machine 0.1": return cr.exp>=100 and gears>=10
+		"G.R. Evolving Machine 0.2": return cr.exp>=100 and gears>=30
+		"Ingegnere":
+			if gears<5: return false
+			var l=lane_of(cr)
+			if l and cr.covered_by and cr.covered_by.card.name=="Fonderia BioTech":
+				for o in l.creatures:
+					if o.card.name=="Rottami" and o.covered_by==cr.covered_by: return true
+	return false
+
 func ai_activate():
-	# IA usa attivazioni sensate: Falciatore letale, Sede livello, Germoglia, Upgrade, Mercato
+	# Ordine: lethal/rimozioni, upgrade, conversioni che sbloccano giocate,
+	# motore vegetali, spese solo se cambiano un esito.
+	ai_falciatore()
+	# Upgrade (ingranaggi): solo se davvero pronti, niente tentativi a vuoto
+	for cr in all_creatures(1).duplicate():
+		if ai_upgrade_ready(cr):
+			log_msg("⚙ IA effettua Upgrade: %s"%cr.card.name)
+			upgrade_creature(cr)
+	# Raffinamento: counter +1/+1 se ingranaggi in eccesso rispetto al prossimo Upgrade
 	for l in players[1].lanes:
 		if not l: continue
 		for s in l.structures:
-			if s.card.name=="Falciatore per disabilitazioni" and players[1].vegetali>=3 and players[0].life<=3:
-				spend_veg(1,3,func(): damage_player(0,3,"Falciatore IA"),"Falciatore IA")
-			if s.card.name=="Sede del seme" and s.level<3 and can_pay(1,{"Botanico":4 if s.level==1 else 7}):
-				pay(1,{"Botanico":4 if s.level==1 else 7}); s.level+=1
-				log_msg("🌱 IA: Sede del seme livello %d"%s.level)
+			if s.card.name!="Raffinamento BioTech": continue
+			for cr in s.covered.duplicate():
+				if not (cr.card.subtype.contains("Robot") or cr.card.subtype.contains("Bioguerriero")): continue
+				if cr.covered_turns<3 or players[1].ingranaggi<5: continue
+				var saving=false
+				for o in all_creatures(1):
+					if o.card.name.begins_with("G.R.") and o.card.name!="G.R. Perfect Machine" and players[1].ingranaggi<13:
+						saving=true
+				if saving: continue
+				if spend_gears(1,5,"Raffinamento IA"):
+					add_counter(cr,1,"Raffinamento BioTech IA")
+	# Florucertola: pompa se chiude lethal, uccide un difensore o va faccia con surplus
 	for cr in all_creatures(1):
-		if cr.card.name.begins_with("G.R.") or cr.card.name=="Ingegnere":
-			upgrade_creature(cr)
-		if cr.card.name=="Florucertola" and players[1].vegetali>=1:
-			spend_veg(1,1,func(): cr.temp_atk+=1; update_stat(cr),"Florucertola IA")
-	# IA gioca magie in mano se sensato
-	for c in players[1].hand.duplicate():
-		if c.kind.begins_with("Magia") and c.kind!="Magia trappola" and can_pay(1,c.cost):
-			pay(1,c.cost); players[1].hand.erase(c)
-			log_msg("🎴 IA gioca "+c.name)
-			resolve_magic(1,c,rng.randi_range(0,2))
+		if cr.card.name!="Florucertola" or cr.sick or cr.covered_by or cr.attacked: continue
+		var veg=players[1].vegetali
+		if veg<=0: continue
+		var need=players[0].life-ai_face_damage_potential(1)
+		var pumps=0
+		if need>0 and need<=veg and ai_face_damage_potential(1)>0:
+			pumps=need
+		else:
+			var open_lane=false
+			for lane in 3:
+				if eligible_defenders(cr,0,lane).is_empty(): open_lane=true
+			if open_lane and (veg>=capacity(1,"vegetali")-1 or veg>=4):
+				pumps=min(2,veg)
+		if pumps>0:
+			var c=cr; var n=pumps
+			spend_veg(1,n,func():
+				c.temp_atk+=n; update_stat(c)
+				fx(node_pos_of(c)+Vector3(0,1.5,0),Color(1,0.72,0.5),"burst","+%d ATTACCO"%n),"Florucertola IA")
+	# Piccolo uomo verdura: sacrificio solo se i vegetali servono davvero
+	for cr in all_creatures(1).duplicate():
+		if cr.card.name!="Piccolo uomo verdura": continue
+		if players[1].vegetali>=capacity(1,"vegetali"): break
+		var need_veg=false
+		if players[0].life<=3 and players[1].vegetali==2: need_veg=true
+		for l in players[1].lanes:
+			if l and l.card.name=="Mercato" and players[1].vegetali==2:
+				for gc in players[1].graveyard:
+					if gc.kind=="Creatura" and gc.subtype.contains("Agricoltore"): need_veg=true
+		if need_veg:
+			log_msg("🌿 IA sacrifica Piccolo uomo verdura per 1 vegetale")
+			cr.hp=0; check_deaths()
+			gain_res2(1,"vegetali",1,"sacrificio Piccolo uomo verdura IA")
+			ai_falciatore()
+		break
+	# Mercato: conversione se sblocca una giocata, rianima, cura preziosa
+	for l in players[1].lanes:
+		if not l or l.card.name!="Mercato": continue
+		if players[1].vegetali>=2:
+			var unlocks=false
+			for card in players[1].hand:
+				if not can_pay(1,card.cost):
+					players[1].mana["Botanico"]=players[1].mana.get("Botanico",0)+1
+					if can_pay(1,card.cost): unlocks=true
+					players[1].mana["Botanico"]-=1
+			if unlocks:
+				spend_veg(1,2,func():
+					players[1].mana["Botanico"]=players[1].mana.get("Botanico",0)+1
+					log_msg("🌿 IA Mercato: +1 mana Botanico"),"Mercato IA")
+				ai_play_loop()
+		if players[1].vegetali>=3:
+			mercato_revive(l)
+		if players[1].vegetali>=1:
+			var hurt=null
+			for cr in all_creatures(1):
+				if cr.hp<eff_max_hp(cr) and creature_value(cr)>=8.0:
+					hurt=cr; break
+			if hurt:
+				var h=hurt
+				spend_veg(1,1,func(): heal_creature(h,1,"Mercato IA"),"Mercato IA cura")
+	# Cubo convertitore / Bollicine: solo se il mana sblocca una giocata
+	var conversion_unlocks=false
+	for card in players[1].hand:
+		if not can_pay(1,card.cost):
+			players[1].mana["Botanico"]=players[1].mana.get("Botanico",0)+1
+			if can_pay(1,card.cost): conversion_unlocks=true
+			players[1].mana["Botanico"]-=1
+	if conversion_unlocks:
+		for o in players[1].objects:
+			if o.card.name=="Cubo convertitore verde" and players[1].convert_turn==turn_num and players[1].vegetali>=4:
+				spend_veg(1,4,func():
+					players[1].mana["Botanico"]=players[1].mana.get("Botanico",0)+1
+					log_msg("🧊 IA Cubo convertitore: +1 mana Botanico"),"Cubo convertitore IA")
+				ai_play_loop()
+				break
+		for cr in all_creatures(1).duplicate():
+			if cr.card.name=="Bollicine d'erba" and players[1].vegetali>=1:
+				spend_veg(1,1,func():
+					players[1].mana["Botanico"]=players[1].mana.get("Botanico",0)+1
+					log_msg("🫧 IA Bollicine: +1 mana Botanico"),"Bollicine IA")
+				ai_play_loop()
+				break
+	# Solace: Cavalier Arbusto dal cimitero con surplus o campo vuoto
+	if players[1].vegetali>=3:
+		for gc in players[1].graveyard.duplicate():
+			if gc.name!="Cavalier Arbusto": continue
+			if players[1].vegetali<capacity(1,"vegetali")-2 and all_creatures(1).size()>=3: break
+			for lane in 3:
+				if identity_lane_ok(1,gc,lane):
+					var glane=lane
+					spend_veg(1,3,func():
+						players[1].graveyard.erase(gc)
+						var cr=spawn_creature(1,glane,gc,true)
+						if cr: fx(node_pos_of(cr),Color(0.75,1,0.7),"transform","SOLACE")
+						log_msg("🌿 IA Solace: Cavalier Arbusto rievocato"),"Solace IA")
+					break
 			break
+	# Casa fungo: clone di una Bestia preziosa appena uscita
+	for cr in all_creatures(1).duplicate():
+		if cr.clone_until>=turn_num and players[1].vegetali>=5 and creature_value(cr)>=8.0:
+			var c=cr
+			spend_veg(1,5,func():
+				var clone=spawn_creature(1,c.lane,find_card(c.card.name),true)
+				if clone: fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
+				log_msg("🐸 IA Casa fungo: %s clonata"%c.card.name),"Casa fungo IA")
+			break
+	# Vegefabbrica: ruba solo bersagli preziosi sacrificando un espendibile
+	for l in players[1].lanes:
+		if not l: continue
+		for s in l.structures:
+			if s.card.name!="Vegefabbrica di vegetorture" or players[1].vegetali<2: continue
+			var fodder=null
+			for cr in s.covered:
+				if creature_value(cr)<6.0: fodder=cr
+			var victim=ai_best_enemy_target()
+			if fodder and victim and creature_value(victim)>=9.0:
+				var st=s; var v=victim
+				spend_veg(1,2,func(): steal_creature(st,v),"Vegefabbrica IA")
+	# Sede del seme: livello solo se i vegetali traboccano e il mana non serve in mano
+	for l in players[1].lanes:
+		if not l: continue
+		for s in l.structures:
+			if s.card.name!="Sede del seme" or s.level>=3: continue
+			var cost=4 if s.level==1 else 7
+			if not can_pay(1,{"Botanico":cost}): continue
+			if players[1].vegetali<capacity(1,"vegetali")-2: continue
+			var mana_needed=false
+			for card in players[1].hand:
+				if can_pay(1,card.cost):
+					for lane2 in 3:
+						if ai_play_score(card,lane2)>1.0: mana_needed=true
+			if mana_needed: continue
+			pay(1,{"Botanico":cost}); s.level+=1
+			if is_instance_valid(s.node): s.node.scale*=1.22
+			fx(node_pos_of(s)+Vector3(0,1.8,0),Color(0.62,1,0.62),"transform","LIVELLO %d"%s.level)
+			log_msg("🌱 IA: Sede del seme livello %d, capacita' %d vegetali"%[s.level,capacity(1,"vegetali")])
+	refresh_ui()
+
+# ================= Test end-to-end scelta difensore =================
+# Uso: godot --headless --path . -- --test-defender
+# Screenshot scelta difensore (serve rendering vero, es. Xvfb):
+#   xvfb-run -s "-screen 0 1920x1080x24" godot --path . -- --test-defender
+# Avvia una partita vera, forza un attacco IA con difensori disponibili,
+# preme i bottoni veri della UI di scelta (difensore e "Non difendere")
+# e verifica danno/vita risultanti. Exit code 0 = tutto passa.
+
+func test_assert(cond,msg):
+	if cond:
+		print("TEST PASS: ",msg)
+	else:
+		test_failures.append(msg)
+		print("TEST FAIL: ",msg)
+
+func test_wait_until(cond:Callable,timeout_sec=6.0):
+	var waited=0.0
+	while waited<timeout_sec:
+		if cond.call(): return true
+		await get_tree().create_timer(0.05).timeout
+		waited+=0.05
+	return cond.call()
+
+func test_press_choice(label_part):
+	for b in choice_buttons:
+		if is_instance_valid(b) and b.text.contains(label_part):
+			b.pressed.emit()
+			return true
+	return false
+
+func run_defender_test():
+	print("TEST_DEFENDER_START display=",DisplayServer.get_name())
+	turn_owner=1; phase_idx=6; turn_num=3
+	players[0].life=22; players[1].life=22
+	refresh_ui()
+	# --- Scenario A: IA attacca lane 0, giocatore difende con Negania ---
+	var maiale=spawn_creature(0,0,find_card("Maiale"),true)
+	var negania=spawn_creature(0,0,find_card("Negania dei Fiori"),true)
+	var grande=spawn_creature(1,0,find_card("Grande uomo verdura"),true)
+	test_assert(maiale!=null and negania!=null and grande!=null,"setup scenario A: creature in campo")
+	test_assert(eff_atk(grande)==4 and grande.hp==5,"attaccante IA Grande uomo verdura 4/5")
+	ai_attack_with(grande,0) # non atteso: si ferma sulla scelta difensore
+	var shown=await test_wait_until(func(): return choice_panel.visible and choice_buttons.size()==3)
+	test_assert(shown,"UI scelta difensore visibile con 3 opzioni (2 difensori + non difendere)")
+	test_assert(last_choice_title.contains("scegli il difensore"),"titolo scelta difensore: "+last_choice_title)
+	var labels=[]
+	for b in choice_buttons: labels.append(b.text)
+	test_assert(str(labels).contains("Non difendere"),"opzione Non difendere presente: "+str(labels))
+	# screenshot 1920x1080 della schermata di scelta (solo con rendering vero)
+	await get_tree().create_timer(0.7).timeout
+	if DisplayServer.get_name()=="headless":
+		print("TEST SKIP: screenshot non possibile con display headless (driver dummy), serve Xvfb")
+	else:
+		var img=get_viewport().get_texture().get_image()
+		test_assert(img!=null and img.get_size()==Vector2i(1920,1080),"screenshot difensore 1920x1080, ottenuto "+str(img.get_size() if img else null))
+		if img:
+			var path=ProjectSettings.globalize_path("res://screenshot-difensore.png")
+			var err=img.save_png(path)
+			test_assert(err==OK,"screenshot-difensore.png salvato in "+path)
+	test_assert(test_press_choice("Negania dei Fiori"),"premuto bottone vero: Difendi con Negania dei Fiori")
+	var resolved=await test_wait_until(func(): return not players[0].lanes[0].creatures.has(negania))
+	test_assert(resolved,"Negania (3/3) morta bloccando Grande (4): rimossa dalla lane")
+	test_assert(players[0].graveyard.has(negania.card),"Negania al cimitero")
+	test_assert(grande.hp==2,"Grande uomo verdura a 2 vita (5-3 risposta Negania), ottenuto %d"%grande.hp)
+	test_assert(players[0].life==22,"vita giocatore intatta difendendo: 22, ottenuto %d"%players[0].life)
+	test_assert(maiale.hp==2,"altro difensore Maiale intatto a 2 vita")
+	# --- Scenario B: IA attacca lane 1, giocatore sceglie Non difendere ---
+	place_terrain(0,1,find_card("Praterie"),true)
+	var maiale2=spawn_creature(0,1,find_card("Maiale"),true)
+	var cavalier=spawn_creature(1,0,find_card("Cavalier Arbusto"),true)
+	test_assert(maiale2!=null and cavalier!=null and eff_atk(cavalier)==2,"setup scenario B: Cavalier Arbusto IA 2/2, Maiale difensore lane 1")
+	ai_attack_with(cavalier,1)
+	shown=await test_wait_until(func(): return choice_panel.visible and choice_buttons.size()==2)
+	test_assert(shown,"UI scelta difensore scenario B: 2 opzioni (Maiale + non difendere)")
+	test_assert(test_press_choice("Non difendere"),"premuto bottone vero: Non difendere")
+	resolved=await test_wait_until(func(): return players[0].life==20)
+	test_assert(resolved,"danno diretto subito: vita 22-2=20, ottenuto %d"%players[0].life)
+	test_assert(maiale2.hp==2,"Maiale non usato come difensore: intatto a 2 vita")
+	test_assert(cavalier.hp==2,"Cavalier Arbusto intatto a 2 vita (nessuna risposta)")
+	# --- IA: lethal check, niente suicidi, difensore ottimale ---
+	grande.attacked=false; cavalier.attacked=false
+	players[0].life=3
+	test_assert(ai_has_lethal(1),"lethal check IA: potenziale diretto %d >= vita 3"%ai_face_damage_potential(1))
+	players[0].life=22
+	place_terrain(0,2,find_card("Praterie"),true)
+	var negania2=spawn_creature(0,2,find_card("Negania dei Fiori"),true)
+	var maiale_ia=spawn_creature(1,0,find_card("Maiale"),true)
+	test_assert(ai_attack_lane_score(maiale_ia,2)<0.0,"niente attacco suicida: Maiale IA in lane Negania punteggio %.1f < 0"%ai_attack_lane_score(maiale_ia,2))
+	place_terrain(1,2,find_card("Praterie"),true)
+	var grande2=spawn_creature(1,2,find_card("Grande uomo verdura"),true)
+	test_assert(ai_choose_defender(grande2,[negania2])==null,"difensore IA ottimale: non sacrifica Negania 3/3 contro Grande fresco 4/5 per 4 danni a vita 22")
+	players[0].life=2
+	test_assert(ai_choose_defender(grande,[maiale])==maiale,"difensore IA: blocca sempre il lethal anche col Maiale")
+	players[0].life=20
+	# --- Ingranaggi: contenimento base 0, Fonderia 10, Raffinamento 20 ---
+	players[0].ingranaggi=0
+	test_assert(capacity(0,"ingranaggi")==0,"capacita' ingranaggi base 0 senza contenitore")
+	test_assert(gain_res2(0,"ingranaggi",5,"test")==0 and players[0].ingranaggi==0,"ingranaggi guadagnati senza contenitore: persi")
+	var fonderia=spawn_structure(0,0,find_card("Fonderia BioTech"),true)
+	test_assert(fonderia!=null and capacity(0,"ingranaggi")==10,"Fonderia BioTech contiene 10 ingranaggi")
+	gain_res2(0,"ingranaggi",15,"test")
+	test_assert(players[0].ingranaggi==10,"ingranaggi cappati a 10 con sola Fonderia, ottenuto %d"%players[0].ingranaggi)
+	var raffinamento=spawn_structure(0,0,find_card("Raffinamento BioTech"),true)
+	test_assert(raffinamento!=null and capacity(0,"ingranaggi")==30,"Fonderia+Raffinamento cumulativi: capacita' 30")
+	gain_res2(0,"ingranaggi",25,"test")
+	test_assert(players[0].ingranaggi==30,"ingranaggi cappati a 30 con entrambe, ottenuto %d"%players[0].ingranaggi)
+	refresh_ui()
+	test_assert(mana_label.text.contains("Ingranaggi 30/30"),"UI mostra Ingranaggi 30/30: "+mana_label.text)
+	destroy_structure(0,0,raffinamento,"test")
+	test_assert(players[0].ingranaggi==10,"distrutto Raffinamento: eccedenza persa, restano 10, ottenuto %d"%players[0].ingranaggi)
+	destroy_structure(0,0,fonderia,"test")
+	test_assert(capacity(0,"ingranaggi")==0 and players[0].ingranaggi==0,"distrutta anche Fonderia: capacita' 0, ingranaggi 0")
+	if test_failures.is_empty():
+		print("TEST_DEFENDER_PASS")
+		get_tree().quit(0)
+	else:
+		print("TEST_DEFENDER_FAIL ",test_failures.size()," assert falliti: ",test_failures)
+		get_tree().quit(1)
+
+func run_ai_turn_test():
+	print("TEST_AI_TURN_START display=",DisplayServer.get_name())
+	players[0].life=22; players[1].life=22
+	place_terrain(1,1,find_card("Praterie"),true)
+	place_terrain(1,2,find_card("Serra di Yuva"),true)
+	var ia_maiale=spawn_creature(1,0,find_card("Maiale"),true)
+	var player_maiale=spawn_creature(0,0,find_card("Maiale"),true)
+	players[1].hand=[find_card("Negania dei Fiori"),find_card("Sede del seme"),find_card("Semitrappola")]
+	players[1].deck=[find_card("Mercato")]
+	players[1].mana={}
+	turn_owner=1; phase_idx=0
+	refresh_ui()
+	ai_turn() # non atteso: gira le fasi da solo
+	var back=await test_wait_until(func(): return turn_owner==0,25.0)
+	test_assert(back,"turno IA completo: controllo tornato al giocatore")
+	var negania_in_play=false
+	for cr in all_creatures(1):
+		if cr.card.name=="Negania dei Fiori": negania_in_play=true
+	test_assert(negania_in_play,"IA ha giocato Negania dei Fiori dalla mano")
+	test_assert(players[0].life==21,"IA ha attaccato faccia nella lane libera col Maiale (1 danno): vita giocatore 21, ottenuto %d"%players[0].life)
+	test_assert(player_maiale.hp==2 and ia_maiale.hp==2,"niente scambio pari Maiale contro Maiale: entrambi intatti")
+	if test_failures.is_empty():
+		print("TEST_AI_TURN_PASS")
+		get_tree().quit(0)
+	else:
+		print("TEST_AI_TURN_FAIL ",test_failures)
+		get_tree().quit(1)

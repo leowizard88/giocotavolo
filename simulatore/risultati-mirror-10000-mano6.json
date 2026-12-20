@@ -1,0 +1,238 @@
+{
+  "partite": 10000,
+  "mazzo_primo_meta": "botanico",
+  "mazzo_secondo_meta": "botanico",
+  "posti_scambiati": false,
+  "vittorie_primo": 5080,
+  "vittorie_secondo": 4920,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+    "botanico": 10000
+  },
+  "turni_media": 19.7,
+  "turni_mediana": 18,
+  "turni_massimo": 88,
+  "primo_vince_su_100": 50.8,
+  "intervallo_confidenza_95_su_100": [
+    49.8,
+    51.8
+  ],
+  "colpo_finale": [
+    [
+      "Negania dei Fiori",
+      2894
+    ],
+    [
+      "Grande uomo verdura",
+      2355
+    ],
+    [
+      "Maiale",
+      1689
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      1305
+    ],
+    [
+      "Florucertola",
+      1020
+    ],
+    [
+      "Bombospino",
+      628
+    ],
+    [
+      "Bonosmaitropekia",
+      71
+    ],
+    [
+      "mazzo finito",
+      38
+    ]
+  ],
+  "giocate_totali": [
+    [
+      "Piccolo uomo verdura",
+      32419
+    ],
+    [
+      "Agricoltore solitario",
+      31465
+    ],
+    [
+      "Maiale",
+      29998
+    ],
+    [
+      "Negania dei Fiori",
+      18598
+    ],
+    [
+      "Granaio",
+      10923
+    ],
+    [
+      "Bombospino",
+      10747
+    ],
+    [
+      "Sede del seme",
+      10735
+    ],
+    [
+      "Treno dei tulipani",
+      10547
+    ],
+    [
+      "Frassino dell'impiccato",
+      10489
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      9351
+    ],
+    [
+      "Casa fungo",
+      8976
+    ],
+    [
+      "Grande uomo verdura",
+      8423
+    ],
+    [
+      "Foresta degli spiriti animali",
+      7708
+    ],
+    [
+      "Serra di Yuva",
+      7644
+    ],
+    [
+      "Praterie",
+      6998
+    ],
+    [
+      "Campi giurati",
+      6939
+    ],
+    [
+      "Promontorio Fatato",
+      6935
+    ],
+    [
+      "Florucertola",
+      6138
+    ],
+    [
+      "Semitrappola",
+      6088
+    ],
+    [
+      "Lillà oscuro",
+      3491
+    ],
+    [
+      "Mercato",
+      2884
+    ],
+    [
+      "Bonosmaitropekia",
+      703
+    ]
+  ],
+  "effetti": [
+    [
+      "vegetali_prodotti",
+      128054
+    ],
+    [
+      "coperture",
+      45293
+    ],
+    [
+      "attacchi_struttura",
+      33372
+    ],
+    [
+      "creature_morte",
+      31774
+    ],
+    [
+      "treno_scambio",
+      25385
+    ],
+    [
+      "strutture_distrutte",
+      11998
+    ],
+    [
+      "piccolo_sacrificato",
+      10103
+    ],
+    [
+      "falciatore",
+      9252
+    ],
+    [
+      "semitrappola_attivata",
+      4249
+    ],
+    [
+      "piccolo_entra",
+      3820
+    ],
+    [
+      "lilla_germoglia",
+      3491
+    ],
+    [
+      "serra_token",
+      3478
+    ],
+    [
+      "frassino_aberrazione",
+      2520
+    ],
+    [
+      "casa_fungo_clone",
+      1482
+    ],
+    [
+      "florucertola_pompa",
+      1153
+    ],
+    [
+      "mercato_mana",
+      943
+    ],
+    [
+      "mercato_resurrezione",
+      680
+    ],
+    [
+      "bonosma_copia",
+      642
+    ],
+    [
+      "serra_annulla",
+      598
+    ],
+    [
+      "cubo_pseudohumus",
+      598
+    ],
+    [
+      "sede_livelli",
+      447
+    ],
+    [
+      "mercato_cura",
+      146
+    ],
+    [
+      "bonosma_piccolo",
+      38
+    ]
+  ]
+}

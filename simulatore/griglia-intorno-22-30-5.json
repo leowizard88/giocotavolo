@@ -1,0 +1,356 @@
+{
+  "partite_per_combinazione": 1000,
+  "combinazioni": [
+    {
+      "vita": 20,
+      "mazzo": 28,
+      "mano": 4,
+      "primo_su_100": 47.0,
+      "ic95": [
+        43.9,
+        50.1
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.7,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 28,
+      "mano": 5,
+      "primo_su_100": 46.8,
+      "ic95": [
+        43.7,
+        49.9
+      ],
+      "turni_mediana": 18,
+      "turni_media": 19.9,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 28,
+      "mano": 6,
+      "primo_su_100": 46.8,
+      "ic95": [
+        43.7,
+        49.9
+      ],
+      "turni_mediana": 18,
+      "turni_media": 19.4,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 30,
+      "mano": 4,
+      "primo_su_100": 47.4,
+      "ic95": [
+        44.3,
+        50.5
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.7,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 30,
+      "mano": 5,
+      "primo_su_100": 49.2,
+      "ic95": [
+        46.1,
+        52.3
+      ],
+      "turni_mediana": 18,
+      "turni_media": 19.7,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 30,
+      "mano": 6,
+      "primo_su_100": 50.1,
+      "ic95": [
+        47.0,
+        53.2
+      ],
+      "turni_mediana": 18,
+      "turni_media": 18.9,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 32,
+      "mano": 4,
+      "primo_su_100": 47.2,
+      "ic95": [
+        44.1,
+        50.3
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.7,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 32,
+      "mano": 5,
+      "primo_su_100": 47.9,
+      "ic95": [
+        44.8,
+        51.0
+      ],
+      "turni_mediana": 18,
+      "turni_media": 19.7,
+      "timeout": 0
+    },
+    {
+      "vita": 20,
+      "mazzo": 32,
+      "mano": 6,
+      "primo_su_100": 48.0,
+      "ic95": [
+        44.9,
+        51.1
+      ],
+      "turni_mediana": 18,
+      "turni_media": 19.1,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 28,
+      "mano": 4,
+      "primo_su_100": 45.8,
+      "ic95": [
+        42.7,
+        48.9
+      ],
+      "turni_mediana": 20,
+      "turni_media": 21.5,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 28,
+      "mano": 5,
+      "primo_su_100": 46.8,
+      "ic95": [
+        43.7,
+        49.9
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.7,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 28,
+      "mano": 6,
+      "primo_su_100": 46.0,
+      "ic95": [
+        42.9,
+        49.1
+      ],
+      "turni_mediana": 18,
+      "turni_media": 20.2,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 30,
+      "mano": 4,
+      "primo_su_100": 47.0,
+      "ic95": [
+        43.9,
+        50.1
+      ],
+      "turni_mediana": 20,
+      "turni_media": 21.5,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 30,
+      "mano": 5,
+      "primo_su_100": 49.1,
+      "ic95": [
+        46.0,
+        52.2
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.4,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 30,
+      "mano": 6,
+      "primo_su_100": 50.1,
+      "ic95": [
+        47.0,
+        53.2
+      ],
+      "turni_mediana": 18,
+      "turni_media": 19.7,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 32,
+      "mano": 4,
+      "primo_su_100": 47.3,
+      "ic95": [
+        44.2,
+        50.4
+      ],
+      "turni_mediana": 20,
+      "turni_media": 21.5,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 32,
+      "mano": 5,
+      "primo_su_100": 48.1,
+      "ic95": [
+        45.0,
+        51.2
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.5,
+      "timeout": 0
+    },
+    {
+      "vita": 22,
+      "mazzo": 32,
+      "mano": 6,
+      "primo_su_100": 48.1,
+      "ic95": [
+        45.0,
+        51.2
+      ],
+      "turni_mediana": 18,
+      "turni_media": 19.8,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 28,
+      "mano": 4,
+      "primo_su_100": 45.1,
+      "ic95": [
+        42.0,
+        48.2
+      ],
+      "turni_mediana": 21,
+      "turni_media": 22.3,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 28,
+      "mano": 5,
+      "primo_su_100": 45.6,
+      "ic95": [
+        42.5,
+        48.7
+      ],
+      "turni_mediana": 20,
+      "turni_media": 21.4,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 28,
+      "mano": 6,
+      "primo_su_100": 46.6,
+      "ic95": [
+        43.5,
+        49.7
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.9,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 30,
+      "mano": 4,
+      "primo_su_100": 47.4,
+      "ic95": [
+        44.3,
+        50.5
+      ],
+      "turni_mediana": 21,
+      "turni_media": 22.3,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 30,
+      "mano": 5,
+      "primo_su_100": 48.7,
+      "ic95": [
+        45.6,
+        51.8
+      ],
+      "turni_mediana": 20,
+      "turni_media": 21.2,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 30,
+      "mano": 6,
+      "primo_su_100": 50.3,
+      "ic95": [
+        47.2,
+        53.4
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.5,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 32,
+      "mano": 4,
+      "primo_su_100": 47.1,
+      "ic95": [
+        44.0,
+        50.2
+      ],
+      "turni_mediana": 21,
+      "turni_media": 22.2,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 32,
+      "mano": 5,
+      "primo_su_100": 47.5,
+      "ic95": [
+        44.4,
+        50.6
+      ],
+      "turni_mediana": 20,
+      "turni_media": 21.3,
+      "timeout": 0
+    },
+    {
+      "vita": 24,
+      "mazzo": 32,
+      "mano": 6,
+      "primo_su_100": 46.5,
+      "ic95": [
+        43.4,
+        49.6
+      ],
+      "turni_mediana": 19,
+      "turni_media": 20.6,
+      "timeout": 0
+    }
+  ]
+}
