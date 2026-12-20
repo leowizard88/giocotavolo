@@ -390,3 +390,15 @@ nascoste oltre le trappole), proxy Luce/Meccanico, win% quando giocata è
 correlazione con selezione, climb su screening rumoroso (validazione fresca
 per i top), Espandi divergente tra simulatore e Godot, umani non modellati.
 Test: 59 verdi, inclusi controlli sbilanciamento e lookahead.
+
+## Analisi combinazioni mazzi (2026-12-20)
+
+`python3 combinazioni.py` — campione stratificato 326 mazzi + 160 evolutivi,
+Swiss, evoluzione contro meta, round-robin finale 32 mazzi, 140240 partite,
+posti scambiati, semi freschi. Report: `ANALISI-COMBINAZIONI.md`, grafici in
+`grafici-combinazioni/`, dati in `combinazioni-dati.json`. NON tutte le
+combinazioni possibili: spazio liste ~10^27 (tetto limiti di copia), campione
+486 mazzi dichiarato. Vincitore finale evoluto-067 (Botanico aggro) 64 su 100;
+aggro domina, controllo debole, Botanico elemento più solido. Trovati 1293
+crash simulatore per token non-Marino sul Lago di ghiacciavite: bug da
+correggere.
