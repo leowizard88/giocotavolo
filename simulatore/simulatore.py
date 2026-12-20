@@ -34,6 +34,7 @@ CARDS = {
  "Semitrappola": ("Magia trappola",{"Botanico":3},0,0,{},"",False),
  "Parassita del maiale": ("Magia normale",{"Botanico":1},0,0,{},"",False),
  "Sacca di Poter": ("Magia rapida",{"Botanico":3},0,0,{},"",False),
+ "Cubo convertitore verde": ("Magia oggetto",{"Botanico":1,"Generico":1},0,0,{},"",False),
 }
 # normalizza tuple creature (slot assente)
 for _k,_v in list(CARDS.items()):
@@ -47,6 +48,20 @@ DECK = (["Campo agricolo","Praterie","Campi giurati","Serra di Yuva","Mercato",
  + ["Florucertola"]*2 + ["Grande uomo verdura"] + ["Semitrappola"]*2
  + ["Parassita del maiale","Sacca di Poter"])
 assert len(DECK)==40
+SINGLETONS=DECK[:14]
+FILLER=(["Agricoltore solitario"]*4+["Piccolo uomo verdura"]*4+["Maiale"]*4
+ +["Negania dei Fiori"]*3+["Bombospino"]*2+["Cavalier Arbusto"]*2+["Florucertola"]*2
+ +["Grande uomo verdura"]+["Semitrappola"]*2+["Parassita del maiale","Sacca di Poter"])
+def build_deck(size=40):
+    """Mazzo di size carte: singleton fissi, resto scalato dal filler (max 4 copie)."""
+    # round-robin sulle carte distinte: composizione proporzionata a ogni taglia
+    distinct=list(dict.fromkeys(FILLER)); deck=list(SINGLETONS); counts=Counter(); i=0
+    while len(deck)<size:
+        c=distinct[i%len(distinct)]; i+=1
+        if counts[c]>=4: continue
+        deck.append(c); counts[c]+=1
+        if i>10000: break
+    return deck
 
 def identity(name):
     return {k for k in CARDS[name][1] if k!="Generico"}
@@ -75,13 +90,13 @@ class Lane:
     def __init__(s): s.terrain=None; s.age=0; s.structures=[]; s.creatures=[]; s.trap=None
 
 class Player:
-    def __init__(s,idx,rng):
-        s.idx=idx; s.life=25; s.rng=rng
-        s.deck=DECK.copy(); s.deck.remove("Campo agricolo")
+    def __init__(s,idx,rng,life=22,deck_size=30):
+        s.idx=idx; s.life=life; s.rng=rng; s.deck_size=deck_size
+        s.deck=build_deck(deck_size).copy(); s.deck.remove("Campo agricolo")
         rng.shuffle(s.deck)
         s.hand=[]; s.grave=[]; s.lanes=[Lane() for _ in range(3)]
         s.lanes[1].terrain="Campo agricolo"; s.lanes[1].age=1
-        s.mana=Counter(); s.vegetali=0; s.rinvigorisci=0
+        s.mana=Counter(); s.vegetali=0; s.rinvigorisci=0; s.cubo_until=-1
         s.played=Counter(); s.effects=Counter()
     def capacity(s):
         cap=0
@@ -90,7 +105,6 @@ class Player:
                 if st.name=="Sede del seme": cap+={1:10,2:20,3:30}[st.level]
             for cr in ln.creatures:
                 if cr.name=="Bombospino": cap+=5
-                if cr.name=="Piccolo uomo verdura": cap+=1
         return cap
     def gain_veg(s,n,source):
         # ogni produzione aumenta di rinvigorisci (interpretazione letterale)
@@ -107,12 +121,12 @@ class Player:
         return n
 
 class Game:
-    def __init__(s,seed,first_draws=False):
-        s.first_draws=first_draws
+    def __init__(s,seed,first_draws=True,life=22,deck_size=30,hand_size=5):
+        s.first_draws=first_draws; s.deck_size=deck_size
         s.rng=random.Random(seed); s.seed=seed
-        s.players=[Player(0,s.rng),Player(1,s.rng)]
+        s.players=[Player(0,s.rng,life,deck_size),Player(1,s.rng,life,deck_size)]
         for i,p in enumerate(s.players):
-            for _ in range(5+(1 if i==1 else 0)): p.hand.append(p.deck.pop())
+            for _ in range(hand_size+(1 if i==1 else 0)): p.hand.append(p.deck.pop())
             if not any(CARDS[c][0]=="Terreno" for c in p.hand):
                 for j,c in enumerate(p.deck):
                     if CARDS[c][0]=="Terreno":
@@ -122,7 +136,7 @@ class Game:
         for p in s.players:
             assert all(v>=0 for v in p.mana.values()), "mana negativo"
             assert p.vegetali<=p.capacity(), f"vegetali {p.vegetali}>{p.capacity()}"
-            assert p.card_count()==40, f"carte {p.card_count()}!=40"
+            assert p.card_count()==s.deck_size, f"carte {p.card_count()}!={s.deck_size}"
             for ln in p.lanes:
                 if ln.terrain:
                     assert len(ln.structures)<=CARDS[ln.terrain][5], "slot struttura"
@@ -196,8 +210,6 @@ class Game:
                 p.gain_veg(1,"Campo agricolo")
             for cr in ln.creatures:
                 if cr.name=="Agricoltore solitario" and cr.covered: p.gain_veg(1,cr.name)
-                if cr.name=="Piccolo uomo verdura" and any("Agricoltore" in c.subtype for c in ln.creatures):
-                    p.gain_veg(1,cr.name)
                 if cr.covered and cr.covered.name=="Granaio": cr.hp=min(cr.maxhp,cr.hp+1)
                 if cr.covered and cr.covered.name=="Caverna": cr.maxhp+=1; cr.hp+=1
         # Mantenimenti speciali: nessuna carta del mazzo li richiede
@@ -261,6 +273,8 @@ class Game:
             i=max(lanes,key=lane_score)
             s.pay(p,CARDS[card][1]); p.hand.remove(card)
             p.lanes[i].creatures.append(Creature(card,i)); p.played[card]+=1
+            if card=="Piccolo uomo verdura" and any("Agricoltore" in c.subtype for c in p.lanes[i].creatures):
+                p.gain_veg(1,"Piccolo uomo verdura entra"); p.effects["piccolo_entra"]+=1
             s.check()
         # Magie trappola: piazzale dove l'avversario puo' attaccare
         for card in list(p.hand):
@@ -303,6 +317,13 @@ class Game:
                                 done=True; break
                     if done: break
                 if done: break
+        # Piccolo uomo verdura: sacrificabile in qualunque momento per 1 vegetale.
+        # Euristica IA: sacrifica se serve un vegetale per Falciatore e c'e' capacita'.
+        for ln in p.lanes:
+            for cr in list(ln.creatures):
+                if cr.name=="Piccolo uomo verdura" and p.vegetali<p.capacity() and any(st.name=="Falciatore per disabilitazioni" for st in p.all_structures()):
+                    s.kill_creature(p,cr,"sacrificio Piccolo uomo verdura")
+                    p.gain_veg(1,"sacrificio Piccolo uomo verdura"); p.effects["piccolo_sacrificato"]+=1
         # Attivazioni: Falciatore, Mercato, Serra, Sede livelli, Florucertola
         for ln in p.lanes:
             for st in ln.structures:
@@ -358,7 +379,7 @@ class Game:
                     if cr not in ln.creatures: continue
                 blockers=[c for c in oln.creatures if not c.covered]
                 if blockers:
-                    # difensore: quello che uccide l'attaccante sopravvivendo, altrimenti il piu' forte
+                    # DIFENSORE SCELTO dal giocatore; euristica IA documentata: uccide l'attaccante sopravvivendo, altrimenti il piu' forte
                     def bscore(c):
                         return (c.atk>=cr.hp and c.hp>cr.atk, c.atk+c.hp)
                     b=max(blockers,key=bscore)
@@ -375,17 +396,17 @@ class Game:
                     s.damage_player(opp,cr.atk,cr.name)
                 s.check()
 
-def play_game(seed,max_turns=200,first_draws=False):
-    g=Game(seed,first_draws); idx=0
+def play_game(seed,max_turns=200,first_draws=True,life=22,deck_size=30,hand_size=5):
+    g=Game(seed,first_draws,life,deck_size,hand_size); idx=0
     while g.winner is None and g.turn<max_turns:
         g.play_turn(idx); idx=1-idx
     return g
 
-def run(n=10000,seed0=1,first_draws=False):
+def run(n=10000,seed0=1,first_draws=True,life=22,deck_size=30,hand_size=5):
     wins=Counter(); turns=[]; lethal=Counter(); played=Counter(); played_wins=Counter()
     effects=Counter(); timeouts=0
     for i in range(n):
-        g=play_game(seed0+i,first_draws=first_draws)
+        g=play_game(seed0+i,first_draws=first_draws,life=life,deck_size=deck_size,hand_size=hand_size)
         if g.winner is None: timeouts+=1
         else:
             wins[g.winner]+=1; lethal[g.lethal_source]+=1
@@ -402,15 +423,16 @@ def run(n=10000,seed0=1,first_draws=False):
       "intervallo_confidenza_95_su_100":[round((p1-1.96*se)*100),round((p1+1.96*se)*100)],
       "colpo_finale":lethal.most_common(),
       "giocate_totali":played.most_common(),
-      "mai_giocate":[c for c in sorted(set(DECK)) if played[c]==0],
+      "mai_giocate":[c for c in sorted(set(build_deck(deck_size))) if played[c]==0],
       "effetti":effects.most_common(),
     }
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser(); ap.add_argument("--partite",type=int,default=10000)
-    ap.add_argument("--seme",type=int,default=1); ap.add_argument("--out",default=""); ap.add_argument("--primo-pesca",action="store_true")
+    ap.add_argument("--seme",type=int,default=1); ap.add_argument("--out",default=""); ap.add_argument("--primo-pesca",action="store_true",default=True)
+    ap.add_argument("--vita",type=int,default=22); ap.add_argument("--mazzo",type=int,default=30); ap.add_argument("--mano",type=int,default=5)
     a=ap.parse_args()
-    r=run(a.partite,a.seme,a.primo_pesca)
+    r=run(a.partite,a.seme,True,a.vita,a.mazzo,a.mano)
     print(json.dumps(r,indent=2,ensure_ascii=False))
     if a.out:
         open(a.out,"w").write(json.dumps(r,indent=2,ensure_ascii=False))

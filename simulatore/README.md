@@ -82,3 +82,12 @@ perché è il terreno iniziale scelto e non si gioca dalla mano. Sacca di Poter
   compensazioni, non è una verità assoluta sul design.
 - Non verificato: equivalenza azione per azione col Godot, bilanciamento di
   altri mazzi/elementi, partite con scelte umane.
+
+## Decisioni Leonardo 2026-12-20
+- Primo giocatore pesca al primo turno. Secondo +1 carta iniziale.
+- Piccolo uomo verdura: +1 vegetale quando ENTRA se c'è un Agricoltore nello stesso terreno; sacrificabile in qualunque momento per 1 vegetale (euristica IA: sacrifica se serve a Falciatore e c'è capacità). Non dà più capacità.
+- Cubo convertitore verde dura un turno.
+- Difensori scelti dal giocatore; in simulatore euristica IA documentata (uccide attaccante sopravvivendo, altrimenti più forte).
+- Treno dei tulipani: sostituzione/scambio con struttura già nel terreno (in campo). Lillà oscuro leggendaria 4 Botanico: all'entrata subito Germoglia (+1/+2/+4...) e Rinvigorisci. Monti dei miracoli: riuso solo Magie oggetto. (Queste tre carte non sono nel mazzo simulato: applicate in gioco, non simulate qui.)
+- Ingranaggi: per ora lasciati perdere, provvisori, non modellati qui.
+- Valori da testing (griglia vita 20-30, mazzo 30-50, mano 4-7, 2000 partite/combinazione, finalisti 10000): scelti vita 22, mazzo 30, mano 5. A 10000 partite: primo 5028 vittorie (50 su 100, intervallo 49-51), media 21 turni, mediana 19, massimo 87, timeout 0. Alternative: 22/30/4 primo 4975 media 21; 25/40/6 primo 5152 (52 su 100) media 21 massimo 105.

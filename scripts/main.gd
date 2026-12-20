@@ -1,5 +1,5 @@
 extends Node3D
-# Paesaggio v2 - solo carte di Leonardo. Valori TEST: vita 25, mazzo ~40, mano 5.
+# Paesaggio v2 - solo carte di Leonardo. Valori da testing simulatore: vita 22, mazzo 30, mano 5 (secondo +1). Primo pesca al primo turno.
 const EL_COLORS = {"Sangue": Color(0.85,0.15,0.2), "Luce": Color(1,0.85,0.2), "Meccanico": Color(0.55,0.55,0.6), "Mente": Color(0.25,0.45,0.95), "Botanico": Color(0.2,0.75,0.3), "Generico": Color(0.6,0.6,0.6)}
 const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzioni","Mantenimenti normali","Principale","Combattimento","Secondaria","Finale"]
 var rng = RandomNumberGenerator.new()
@@ -73,7 +73,7 @@ func card_pool():
 	C("Luria (Citta)","Terreno",{},"Terreno ricco. +1 vita a inizio turno per ogni tre creature in struttura.",0,0,{"Luce":2},2),
 	C("Rovine proibite","Terreno",{},"Terreno maledetto. Fine turno: distruggi creatura/struttura o perdi 2 vita.",0,0,{"Luce":3},1),
 	C("Foresta degli spiriti animali","Terreno",{},"Terreno speciale Luce/Botanico.",0,0,{"Luce":1,"Botanico":1},1),
-	C("Monti dei miracoli","Terreno",{},"Terreno speciale Luce/Mente.",0,0,{"Luce":1,"Mente":1},1),
+	C("Monti dei miracoli","Terreno",{},"Speciale Luce/Mente. Con struttura: ogni 5 Magie oggetto usate, la successiva si usa una seconda volta; se Luce/Mente anche una terza. Solo Magie oggetto.",0,0,{"Luce":1,"Mente":1},1),
 	C("Yorkweather City","Terreno",{},"Se strutture in ogni slot: tue creature +1/+1.",0,0,{"Meccanico":1},3),
 	C("Centrale di produzione R-13","Terreno",{},"Terreno ricco Meccanico.",0,0,{"Meccanico":2},2),
 	C("Big EB 7600","Terreno",{},"Terreno maledetto. Tue creature +2/+2, con prezzo a fine turno.",0,0,{"Meccanico":3},1),
@@ -88,7 +88,7 @@ func card_pool():
 	C("Maiale","Creatura",{"Botanico":1,"Generico":1},"Un maiale diverso dagli altri maiali.",1,2,{},0,"Bestia"),
 	C("Agricoltore solitario","Creatura",{"Botanico":1,"Generico":1},"Se coperto: +1 vegetale a turno.",0,2,{},0,"Agricoltore"),
 	C("Botanico zombie","Creatura",{"Botanico":1,"Sangue":2},"1 vegetale: pesca e scarta. 3 vita: crea un vegetale.",1,2,{},0,"Studioso"),
-	C("Piccolo uomo verdura","Creatura",{"Botanico":1},"Conta come vegetale. Con Agricoltore: +1 vegetale.",0,1,{},0,"Bestia Vegetale"),
+	C("Piccolo uomo verdura","Creatura",{"Botanico":1},"Quando entra, se qui c'è un Agricoltore: +1 vegetale. Sacrificabile in qualunque momento per 1 vegetale.",0,1,{},0,"Bestia Vegetale"),
 	C("Florucertola","Creatura",{"Botanico":2,"Generico":2},"Attacca sempre per prima. 1 vegetale: +1 attacco.",2,1,{},0,"Bestia"),
 	C("Negania dei Fiori","Creatura",{"Botanico":2,"Generico":1},"Se su terreno SOLO botanico, quel terreno produce 1 Botanico in piu'.",3,3,{},0,"Bestia"),
 	C("Grande uomo verdura","Creatura",{"Botanico":1,"Generico":3},"Quando muore ottieni 5 vegetali.",4,5,{},0,"Bestia Vegetale"),
@@ -108,9 +108,9 @@ func card_pool():
 	C("Parassita del maiale","Magia normale",{"Botanico":1},"Creatura infetta: -1 vita a turno; espandi per 3 vegetali.",0,0),
 	C("Ripristino del Paesaggio","Magia normale",{"Generico":3},"Uno slot terreno torna allo stato del turno precedente.",0,0),
 	C("Carnificazione","Magia normale",{"Generico":4},"Tutte le creature diventano Poltiglia di carne 2/1 senza effetti.",0,0),
-	C("Lilla oscuro","Magia oggetto",{"Botanico":4},"Germoglia: strutture +1 difesa, poi 2, poi 4. Rinvigorisci.",0,0),
-	C("Cubo convertitore verde","Magia oggetto",{"Botanico":1,"Generico":1},"Converti 4 vegetali in 1 mana Botanico.",0,0),
-	C("Treno dei tulipani","Struttura",{"Botanico":1,"Generico":1},"1/turno: sostituisci questa struttura con altra struttura legale che controlli: +1 vegetale.",0,0,{},0),
+	C("Lilla oscuro","Magia oggetto",{"Botanico":4},"Leggendaria. All'entrata subito Germoglia: strutture +1 difesa la prima volta, +2 la seconda, +4 la terza. E Rinvigorisci.",0,0,{},0,"Leggendaria"),
+	C("Cubo convertitore verde","Magia oggetto",{"Botanico":1,"Generico":1},"Dura un turno. In questo turno converti 4 vegetali in 1 mana Botanico.",0,0),
+	C("Treno dei tulipani","Struttura",{"Botanico":1,"Generico":1},"1/turno: si sostituisce/scambia con una struttura già nel terreno (in campo) che controlli: +1 vegetale.",0,0,{},0),
 	C("Frassino dell'impiccato","Struttura",{"Botanico":2},"Mantenimento creatura pagabile 1 vegetale. Coperta: +1 vegetale/turno; dopo 3 turni d6 5-6 diventa Aberrazione filiforme 0/1.",0,0,{},0),
 	C("Tempio del sacrificio del girasole","Struttura",{"Botanico":2,"Generico":2},"Copre una creatura: produzioni vegetali +1; coperta subisce 1 danno/turno.",0,0,{},0),
 	C("Vegefabbrica di vegetorture","Struttura",{"Botanico":3,"Generico":1},"Paga 2 vegetali e sacrifica la coperta: ruba una creatura avversaria, 1 danno/turno.",0,0,{},0),
@@ -1120,7 +1120,7 @@ func _process(delta):
 			a.node.rotation.z = sin(t*a.speed+a.phase)*0.04
 		if a.has("spin"): a.node.rotation.y += a.spin*0.016
 
-# Mazzo sensato Botanico vegetali/agricoltori (40 carte, legale):
+# Mazzo sensato Botanico vegetali/agricoltori (30 carte, legale, da testing):
 # Terreni/Strutture singleton, Creature/Magie max 4 copie, identita' Botanico
 # (Purghe di Porcupine Sangue e' l'unico splash: punisce chi attacca quella lane).
 const DECK_LIST = {
@@ -1128,9 +1128,9 @@ const DECK_LIST = {
 	"Promontorio Fatato":1,"Foresta degli spiriti animali":1,"Purghe di Porcupine":1,
 	"Sede del seme":1,"Falciatore per disabilitazioni":1,"Casa fungo":1,"Granaio":1,
 	"Caverna":1,"Triste castello di Caroto":1,
-	"Agricoltore solitario":4,"Piccolo uomo verdura":4,"Maiale":4,"Bombospino":2,
-	"Cavalier Arbusto":2,"Negania dei Fiori":3,"Florucertola":2,"Grande uomo verdura":1,
-	"Semitrappola":2,"Parassita del maiale":1,"Sacca di Poter":1}
+	"Agricoltore solitario":2,"Piccolo uomo verdura":2,"Maiale":2,"Bombospino":2,
+	"Cavalier Arbusto":1,"Negania dei Fiori":2,"Florucertola":1,"Grande uomo verdura":1,
+	"Semitrappola":1,"Parassita del maiale":1,"Sacca di Poter":1}
 
 func make_deck():
 	var deck=[]
@@ -1140,7 +1140,7 @@ func make_deck():
 	deck.shuffle(); return deck
 
 func new_player():
-	return {"life":25,"deck":make_deck(),"hand":[],"mana":{},"vegetali":0,"ingranaggi":0,"lanes":[null,null,null],"graveyard":[],"objects":[],"germoglia":0,"rinvigorisci":0,"objects_used":0,"monti_bonus":0,"convert_turn":-1}
+	return {"life":22,"deck":make_deck(),"hand":[],"mana":{},"vegetali":0,"ingranaggi":0,"lanes":[null,null,null],"graveyard":[],"objects":[],"germoglia":0,"rinvigorisci":0,"objects_used":0,"monti_bonus":0,"convert_turn":-1}
 
 func new_game():
 	players=[new_player(),new_player()]
@@ -1149,7 +1149,7 @@ func new_game():
 		var start_name = "Campo agricolo"
 		for c in card_pool():
 			if c.name==start_name: place_terrain(side,0,c,true)
-		draw_cards(side,5)
+		draw_cards(side,5 if side==0 else 6) # secondo giocatore +1 carta
 		ensure_terrain_in_hand(side)
 	log_msg("Terreno iniziale scelto: Campo agricolo. Clicca una carta in mano, poi una lane.")
 	refresh_ui()
@@ -1219,6 +1219,12 @@ func spawn_creature(side,lane,card,free=false):
 	play_sfx("creature",-6.0)
 	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
 	log_msg("🐾 %s evoca %s in lane %d (%d/%d)"%[who(side),card.name,lane+1,eff_atk(cr),eff_max_hp(cr)])
+	if card.name=="Piccolo uomo verdura":
+		for o in st.creatures:
+			if o!=cr and o.card.subtype.contains("Agricoltore"):
+				gain_res2(side,"vegetali",1,"Piccolo uomo verdura entra con Agricoltore")
+				fx(node_pos_of(cr)+Vector3(0,1.4,0),Color(0.62,1,0.62),"sprout","+1 🌿")
+				break
 	if st.card.name=="Serra di Yuva" and not free:
 		var make_token=func():
 			if players[side].vegetali>=1 and players[side].mana.get("Botanico",0)>=1:
@@ -1273,7 +1279,6 @@ func capacity(side,res):
 			if res=="ingranaggi" and st.card.name=="Raffinamento BioTech": cap+=20
 		for cr in lane.creatures:
 			if res=="vegetali" and cr.card.name=="Bombospino": cap+=5
-			if res=="vegetali" and cr.card.name=="Piccolo uomo verdura": cap+=1
 	return cap
 
 func gain_res(side,res,n):
@@ -1514,6 +1519,18 @@ func check_deaths():
 					destroy_structure(side,li,st)
 	refresh_ui()
 
+signal defender_picked(choice)
+func ai_choose_defender(attacker,defs):
+	# Difensore SCELTO dal difensore; euristica IA: uccide attaccante sopravvivendo, altrimenti piu' forte
+	var best=defs[0]; var best_score=-999
+	for d in defs:
+		var score=eff_atk(d)+d.hp
+		if eff_atk(d)>=attacker.hp and d.hp>eff_atk(attacker): score+=100
+		if score>best_score: best_score=score; best=d
+	log_msg("🛡 IA sceglie difensore: %s contro %s"%[best.card.name,attacker.card.name])
+	fx(node_pos_of(best)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
+	return best
+
 func attack_lane(cr,lane):
 	if cr.sick: log_msg("⚠ %s: malessere da evocazione, non attacca"%cr.card.name); return
 	if cr.suspended>0: log_msg("⚠ %s sospesa per %d turni"%[cr.card.name,cr.suspended]); return
@@ -1593,7 +1610,7 @@ func resolve_attack(cr,lane):
 			if home and home.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale") and cr.card.subtype.contains("Spirito"):
 				heal_player(cr.side,eff_atk(cr),"Foresta degli spiriti animali")
 		else:
-			var d=defenders[0]
+			var d=ai_choose_defender(cr,defenders)
 			d.attacked_by.append(cr.card.name)
 			# Florucertola attacca sempre per prima: danno prima della risposta
 			if cr.card.name=="Florucertola":
@@ -1662,10 +1679,6 @@ func run_phase(side):
 						damage_creature(cr,1,"Vegefabbrica")
 				if cr.card.name=="Agricoltore solitario" and cr.covered_by:
 					gain_res2(side,"vegetali",1,"Agricoltore solitario coperto")
-				if cr.card.name=="Piccolo uomo verdura":
-					for o in lane.creatures:
-						if o.card.subtype.contains("Agricoltore"):
-							gain_res2(side,"vegetali",1,"Piccolo uomo verdura con Agricoltore"); break
 			for st in lane.structures:
 				if st.card.name=="Fonderia BioTech":
 					var n=1
@@ -1790,6 +1803,13 @@ func finale_effects(side):
 	snapshot_lanes(side)
 
 func end_turn():
+	# Cubo convertitore verde dura un turno: scade a fine turno
+	for o in players[turn_owner].objects.duplicate():
+		if o.card.name=="Cubo convertitore verde":
+			players[turn_owner].objects.erase(o)
+			if o.node and is_instance_valid(o.node): o.node.queue_free()
+			players[turn_owner].graveyard.append(o.card)
+			log_msg("🧊 Cubo convertitore verde scade (dura un turno)")
 	var burned=0
 	for k in players[turn_owner].mana.keys(): burned+=players[turn_owner].mana[k]
 	if burned>0: log_msg("🔥 Mana non speso brucia: %d (%s)"%[burned,who(turn_owner)])
@@ -1845,11 +1865,33 @@ func ai_turn():
 					var st=players[0].lanes[target_lane]
 					var defs=[]
 					if st: for d in st.creatures: if not d.covered_by: defs.append(d)
+					log_msg("⚔ IA dichiara attaccante: %s su lane %d"%[cr.card.name,target_lane+1])
+					fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
+					var chosen=null
+					if not defs.is_empty():
+						if screenshot_mode:
+							chosen=defs[0]
+						else:
+							# DIFENSORE SCELTO DAL GIOCATORE: carte/modelli evidenziati, animati
+							for d in defs: fx(node_pos_of(d)+Vector3(0,1.7,0),Color(0.65,0.9,1),"halo","DIFENSORE?")
+							var opts=[]
+							for d in defs:
+								var dd=d
+								opts.append({"label":"Difendi con %s (%d/%d)"%[dd.card.name,eff_atk(dd),dd.hp],"icon":"🛡","card":dd.card,"action":func(): defender_picked.emit(dd)})
+							opts.append({"label":"Non difendere: prendi %d danni"%eff_atk(cr),"icon":"♥","card":cr.card,"action":func(): defender_picked.emit(null)})
+							show_choice("%s attacca lane %d: scegli il difensore"%[cr.card.name,target_lane+1],opts)
+							chosen=await defender_picked
+							if chosen: log_msg("🛡 Hai scelto difensore: %s"%chosen.card.name)
+							else: log_msg("🛡 Hai scelto di non difendere")
 					var start=cr.node.position
 					var tw=create_tween(); tw.tween_property(cr.node,"position",lane_pos(0,target_lane)+Vector3(0,0.4,0),0.35)
 					tw.tween_property(cr.node,"position",start,0.35)
-					if defs.is_empty(): players[0].life-=cr.atk
-					else: defs[0].hp-=cr.atk; cr.hp-=defs[0].atk; update_stat(defs[0]); update_stat(cr)
+					if chosen==null: damage_player(0,eff_atk(cr),cr.card.name+" diretto")
+					else:
+						fx(node_pos_of(chosen)+Vector3(0,1.6,0),Color(0.65,0.9,1),"halo","DIFENSORE")
+						var da=eff_atk(chosen); var ca=eff_atk(cr)
+						chosen.hp-=ca; cr.hp-=da; update_stat(chosen); update_stat(cr)
+						log_msg("⚔ %s (%d) contro difensore scelto %s (%d): danno reciproco"%[cr.card.name,ca,chosen.card.name,da])
 					await get_tree().create_timer(0.45).timeout
 					check_deaths()
 	for lane in players[1].lanes: if lane: for cr in lane.creatures: cr.sick=false; cr.attacked=false
@@ -1922,7 +1964,7 @@ func handle_click(pos):
 	if p:
 		show_card(p.ref.card)
 		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
-		if p.side==0 and phase_idx in [5,6,7]:
+		if p.side==0 and (phase_idx in [5,6,7] or p.ref.card.name=="Piccolo uomo verdura"):
 			activation_menu(p)
 			if p.kind=="Terreno" and players[0].vegetali>=3:
 				for gc in players[0].graveyard:
@@ -2439,6 +2481,11 @@ func activation_menu(p):
 				refresh_ui(),"Botanico zombie")})
 			opts.append({"label":"+1 vegetale (3 ♥)","icon":"🩸","card":ref.card,"action":func():
 				damage_player(0,3,"Botanico zombie"); gain_res2(0,"vegetali",1,"Botanico zombie")})
+		if name=="Piccolo uomo verdura":
+			opts.append({"label":"Sacrifica: +1 vegetale","icon":"🌿","card":ref.card,"action":func():
+				fx(node_pos_of(ref)+Vector3(0,1.4,0),Color(0.62,1,0.62),"sprout","+1 🌿")
+				log_msg("🌿 Piccolo uomo verdura sacrificato per 1 vegetale")
+				ref.hp=0; check_deaths(); gain_res2(0,"vegetali",1,"sacrificio Piccolo uomo verdura")})
 		if name=="Florucertola":
 			opts.append({"label":"+1 attacco (1 🌿)","icon":"⚔","card":ref.card,"action":func(): spend_veg(0,1,func():
 				ref.temp_atk+=1; update_stat(ref); fx(node_pos_of(ref)+Vector3(0,1.5,0),Color(1,0.72,0.5),"burst","+1 ATTACCO"),"Florucertola")})
@@ -2458,10 +2505,8 @@ func activation_menu(p):
 			opts.append({"label":"Esci dalla struttura","icon":"🚪","card":ref.card,"action":func(): exit_structure(ref)})
 	# oggetti in campo
 	for o in players[0].objects:
-		if o.card.name=="Lilla oscuro":
-			opts.append({"label":"Germoglia","icon":"🌸","card":o.card,"action":func(): germoglia(0)})
-		if o.card.name=="Cubo convertitore verde":
-			opts.append({"label":"4 🌿 → 1 mana Botanico","icon":"🧊","card":o.card,"action":func(): spend_veg(0,4,func():
+		if o.card.name=="Cubo convertitore verde" and players[0].convert_turn==turn_num:
+			opts.append({"label":"4 🌿 → 1 mana Botanico (questo turno)","icon":"🧊","card":o.card,"action":func(): spend_veg(0,4,func():
 				players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🧊 Cubo convertitore: +1 mana Botanico"),"Cubo convertitore")})
 	if not opts.is_empty():
 		opts.append({"label":"Chiudi","icon":"✕","action":func(): pass})
@@ -2620,6 +2665,7 @@ func resolve_magic_full(side,card,lane):
 
 func monti_check(side,card,resolve_fn):
 	if monti_reusing: return
+	if card.kind!="Magia oggetto": return # Monti: riuso SOLO Magie oggetto (decisione Leonardo)
 	var has=false
 	for l in players[side].lanes:
 		if l and l.card.name=="Monti dei miracoli" and not l.structures.is_empty(): has=true
@@ -2671,8 +2717,6 @@ func ai_activate():
 			if s.card.name=="Sede del seme" and s.level<3 and can_pay(1,{"Botanico":4 if s.level==1 else 7}):
 				pay(1,{"Botanico":4 if s.level==1 else 7}); s.level+=1
 				log_msg("🌱 IA: Sede del seme livello %d"%s.level)
-	for o in players[1].objects:
-		if o.card.name=="Lilla oscuro": germoglia(1)
 	for cr in all_creatures(1):
 		if cr.card.name.begins_with("G.R.") or cr.card.name=="Ingegnere":
 			upgrade_creature(cr)

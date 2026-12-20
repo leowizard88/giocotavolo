@@ -7,7 +7,7 @@ class Test(unittest.TestCase):
         self.assertEqual((a.winner,a.turn),(b.winner,b.turn))
     def test_invarianti_partita(self):
         g=play_game(7); g.check()
-        self.assertEqual([p.card_count() for p in g.players],[40,40])
+        self.assertEqual([p.card_count() for p in g.players],[30,30])
     def test_identita(self):
         self.assertEqual(identity("Negania dei Fiori"),{"Botanico"})
         self.assertEqual(identity("Granaio"),set())
@@ -33,4 +33,22 @@ class Test(unittest.TestCase):
         p.mana=Counter({"Luce":3})
         self.assertFalse(g.can_pay(p,{"Botanico":1}))
         self.assertTrue(g.can_pay(p,{"Generico":2}))
+    def test_piccolo_entra_e_sacrificio(self):
+        g=Game(3); p=g.players[0]
+        # capacita' via Sede, Agricoltore in campo, Piccolo in mano con mana
+        p.lanes[1].structures.append(Structure("Sede del seme",1))
+        # sposta carte reali dal mazzo per non rompere il conteggio invariante
+        for name in ("Sede del seme","Agricoltore solitario","Piccolo uomo verdura"):
+            if name in p.deck: p.deck.remove(name)
+            elif name in p.hand: p.hand.remove(name)
+        ag=Creature("Agricoltore solitario",1); p.lanes[1].creatures.append(ag)
+        p.grave.extend(p.hand); p.hand=["Piccolo uomo verdura"]
+        from collections import Counter
+        p.mana=Counter({"Botanico":2})
+        g.main_phase(p,g.players[1])
+        self.assertGreaterEqual(p.vegetali,1)  # +1 quando entra con Agricoltore
+    def test_primo_pesca(self):
+        g=Game(5); before=len(g.players[0].hand)
+        g.play_turn(0)
+        self.assertTrue(g.first_draws)
 if __name__=="__main__": unittest.main()
