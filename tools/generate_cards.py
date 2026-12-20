@@ -27,7 +27,7 @@ def parse_cards():
         # production for terrains: look ahead in same line
         line=src[m.start():src.find("\n",m.start())]
         prod={}; slots=0
-        pm=re.search(r'\{((?:"\w+":\d+,?)*)\},(\d+)\)',line)
+        pm=re.search(r'\{((?:"\w+":\d+,?)*)\},(\d+)(?:,|\))',line)
         if kind=="Terreno" and pm:
             for k,v in re.findall(r'"(\w+)":(\d+)',pm.group(1)): prod[k]=int(v)
             slots=int(pm.group(2))
@@ -1691,11 +1691,14 @@ TOKENS=[
     dict(name="Cristallo di mana",kind="Magia reliquia",cost={"Botanico":0},
          text="Token reliquia. Attivata — Sacrifica questo token: aggiungi 1 mana di un elemento a tua scelta.",
          atk=0,hp=0,prod={},slots=0),
+    dict(name="Bolla di sangue",kind="Magia oggetto",cost={"Sangue":0},
+         text="Token oggetto. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non occupa slot Struttura e non può essere attaccato.",
+         atk=0,hp=0,prod={},slots=0),
 ]
 
 def main():
     cards=parse_cards()
-    assert len(cards)==181, len(cards)
+    assert len(cards)==197, len(cards)
     out=os.path.join(ROOT,"assets/cards"); os.makedirs(out,exist_ok=True)
     import sys
     only=set(sys.argv[1:])
@@ -1715,7 +1718,7 @@ def main():
     # audit duplicati: nomi, slug, file e illustrazioni tutti unici
     import hashlib
     names=[c["name"] for c in cards]; slugs=[slug(n) for n in names]
-    assert len(set(names))==len(names)==181 and len(set(slugs))==181
+    assert len(set(names))==len(names)==197 and len(set(slugs))==197
     if not only:
         hashes={}; illus={}
         for c in cards+TOKENS:
@@ -1723,13 +1726,13 @@ def main():
             hashes[c["name"]]=hashlib.sha256(open(path,"rb").read()).hexdigest()
             im=Image.open(path).crop((37,121,476,430))
             illus[c["name"]]=hashlib.sha256(im.tobytes()).hexdigest()
-        assert len(set(hashes.values()))==183, "facce duplicate (181 pool + 2 token)"
-        assert len(set(illus.values()))==183, "illustrazioni duplicate (181 pool + 2 token)"
+        assert len(set(hashes.values()))==200, "facce duplicate (197 pool + 3 token)"
+        assert len(set(illus.values()))==200, "illustrazioni duplicate (197 pool + 3 token)"
         extra=sorted(f for f in os.listdir(out) if f.endswith(".png") and f[:-4] not in set(slugs)|{slug(c["name"]) for c in TOKENS})
         assert not extra, ("png extra senza carta",extra)
         from collections import Counter
         print("palette audit:",dict(Counter("+".join(identity(c)) for c in cards)))
-        print("audit duplicati OK: 181 nomi/slug pool + 2 token, 183 facce/illustrazioni uniche, nessuna png extra")
+        print("audit duplicati OK: 197 nomi/slug pool + 3 token, 200 facce/illustrazioni uniche, nessuna png extra")
     print("generated",len(seen),"unique faces")
 
 

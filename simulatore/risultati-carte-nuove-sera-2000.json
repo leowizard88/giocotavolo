@@ -1,0 +1,3834 @@
+{
+ "sangue vs riferimento": {
+  "partite": 2000,
+  "mazzo_primo_meta": "sangue",
+  "mazzo_secondo_meta": "botanico-bis",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 970,
+  "vittorie_secondo": 1030,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "botanico-bis": 790,
+   "sangue": 1210
+  },
+  "vittorie_mazzo_da_primo": {
+   "sangue": 590,
+   "botanico-bis": 380
+  },
+  "vittorie_mazzo_da_secondo": {
+   "botanico-bis": 410,
+   "sangue": 620
+  },
+  "partite_per_mazzo": {
+   "sangue": 2000,
+   "botanico-bis": 2000
+  },
+  "turni_media": 14.8,
+  "turni_mediana": 14,
+  "turni_massimo": 36,
+  "primo_vince_su_100": 48.5,
+  "intervallo_confidenza_95_su_100": [
+   46.3,
+   50.7
+  ],
+  "colpo_finale": [
+   [
+    "Fumatore incallito",
+    370
+   ],
+   [
+    "Becchino Benson",
+    298
+   ],
+   [
+    "Mecenate erbivoro",
+    209
+   ],
+   [
+    "Zombo",
+    191
+   ],
+   [
+    "Ragno delle fogne",
+    157
+   ],
+   [
+    "Bolla di sangue",
+    124
+   ],
+   [
+    "Negania dei Fiori",
+    88
+   ],
+   [
+    "Fantasma silvestre",
+    84
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    83
+   ],
+   [
+    "Maiale",
+    68
+   ],
+   [
+    "Malumaca",
+    57
+   ],
+   [
+    "Bonosmaitropekia",
+    54
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Ragno delle fogne",
+    2630
+   ],
+   [
+    "Fumatore incallito",
+    2627
+   ],
+   [
+    "Agricoltore solitario",
+    2578
+   ],
+   [
+    "Zombo",
+    2575
+   ],
+   [
+    "Becchino Benson",
+    1766
+   ],
+   [
+    "Piccolo uomo verdura",
+    1726
+   ],
+   [
+    "Mecenate erbivoro",
+    1630
+   ],
+   [
+    "Rubino dell'immortalità",
+    1083
+   ],
+   [
+    "Taglio viperico",
+    957
+   ],
+   [
+    "Severance",
+    921
+   ],
+   [
+    "Blob di liane",
+    872
+   ],
+   [
+    "Fauno performativo",
+    861
+   ],
+   [
+    "Muro di carne",
+    859
+   ],
+   [
+    "Prigioni di Saegan",
+    855
+   ],
+   [
+    "Maiale",
+    845
+   ],
+   [
+    "Granaio",
+    837
+   ],
+   [
+    "Sede del seme",
+    834
+   ],
+   [
+    "Cubo d'erba",
+    828
+   ],
+   [
+    "Malumaca",
+    818
+   ],
+   [
+    "Fantasma silvestre",
+    813
+   ],
+   [
+    "Lande di cemento",
+    803
+   ],
+   [
+    "Landa Laida",
+    799
+   ],
+   [
+    "Negania dei Fiori",
+    783
+   ],
+   [
+    "Festa delle baccanti",
+    778
+   ],
+   [
+    "Villa Morte",
+    769
+   ],
+   [
+    "Pianura lancinante",
+    763
+   ],
+   [
+    "Emorragia",
+    758
+   ],
+   [
+    "Amuleto spinato",
+    749
+   ],
+   [
+    "Fontana della beatitudine",
+    729
+   ],
+   [
+    "Necropoli",
+    725
+   ],
+   [
+    "Grande tundra piangente",
+    710
+   ],
+   [
+    "Boschi di sempricerna",
+    695
+   ],
+   [
+    "Serra di Yuva",
+    691
+   ],
+   [
+    "Castello soffrire",
+    678
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    664
+   ],
+   [
+    "Mercato",
+    657
+   ],
+   [
+    "Praterie",
+    637
+   ],
+   [
+    "Statua di sangue",
+    619
+   ],
+   [
+    "Campi giurati",
+    616
+   ],
+   [
+    "Lillà oscuro",
+    489
+   ],
+   [
+    "Spinomostro",
+    476
+   ],
+   [
+    "Valanga di sangue",
+    276
+   ],
+   [
+    "Bonosmaitropekia",
+    239
+   ],
+   [
+    "Emomagia",
+    175
+   ],
+   [
+    "Ritorno all'humus",
+    53
+   ]
+  ],
+  "effetti": [
+   [
+    "attacchi_dichiarati",
+    36674
+   ],
+   [
+    "pescate",
+    29605
+   ],
+   [
+    "creature_morte",
+    9187
+   ],
+   [
+    "macina",
+    7174
+   ],
+   [
+    "vegetali_prodotti",
+    5971
+   ],
+   [
+    "drenaggio",
+    3245
+   ],
+   [
+    "coperture",
+    3085
+   ],
+   [
+    "boschi_vegetale_perso",
+    2598
+   ],
+   [
+    "amuleto_mantenimento",
+    2440
+   ],
+   [
+    "reliquie_giocate",
+    2139
+   ],
+   [
+    "sorpassare",
+    1465
+   ],
+   [
+    "zombo_token",
+    1328
+   ],
+   [
+    "pianura_tick",
+    1293
+   ],
+   [
+    "boschi_vegetale",
+    1241
+   ],
+   [
+    "castello_soffrire",
+    1235
+   ],
+   [
+    "attacchi_struttura",
+    1218
+   ],
+   [
+    "severance",
+    921
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    894
+   ],
+   [
+    "falciatore",
+    866
+   ],
+   [
+    "cristallo_mana",
+    811
+   ],
+   [
+    "statua_drenaggio",
+    806
+   ],
+   [
+    "amuleto_bolla",
+    805
+   ],
+   [
+    "muro_carne_vita",
+    792
+   ],
+   [
+    "emorragia",
+    730
+   ],
+   [
+    "bolla_danno",
+    671
+   ],
+   [
+    "emomagia",
+    632
+   ],
+   [
+    "fontana_entrata",
+    617
+   ],
+   [
+    "ciclo_fauno",
+    536
+   ],
+   [
+    "becchino_rianima",
+    500
+   ],
+   [
+    "lilla_germoglia",
+    489
+   ],
+   [
+    "piccolo_sacrificato",
+    411
+   ],
+   [
+    "strutture_distrutte",
+    394
+   ],
+   [
+    "bonosma_copia",
+    322
+   ],
+   [
+    "fiume_tick",
+    321
+   ],
+   [
+    "piccolo_entra",
+    290
+   ],
+   [
+    "malumaca_cristallo",
+    289
+   ],
+   [
+    "massa_Valanga di sangue",
+    263
+   ],
+   [
+    "necropoli_zombie",
+    239
+   ],
+   [
+    "prigioni_imprigiona",
+    214
+   ],
+   [
+    "mercato_resurrezione",
+    197
+   ],
+   [
+    "taglio_vegetali",
+    174
+   ],
+   [
+    "castello_uscita",
+    161
+   ],
+   [
+    "blob_cristallo",
+    157
+   ],
+   [
+    "amuleto_distrutto_mantenimento",
+    147
+   ],
+   [
+    "taglio_viperico",
+    141
+   ],
+   [
+    "counter",
+    141
+   ],
+   [
+    "prigioni_uscita",
+    133
+   ],
+   [
+    "letale_uccide",
+    126
+   ],
+   [
+    "rubino_raddoppia",
+    123
+   ],
+   [
+    "fauno_trappola",
+    109
+   ],
+   [
+    "serra_token",
+    81
+   ],
+   [
+    "malumaca_vegetale",
+    78
+   ],
+   [
+    "sede_livelli",
+    64
+   ],
+   [
+    "massa_Ritorno all'humus",
+    53
+   ],
+   [
+    "mercato_cura",
+    48
+   ],
+   [
+    "bonosma_piccolo",
+    41
+   ],
+   [
+    "landa_zombie",
+    37
+   ],
+   [
+    "limite_mano_scarto",
+    37
+   ],
+   [
+    "fontana_distrutta",
+    37
+   ],
+   [
+    "taglio_pesca",
+    33
+   ],
+   [
+    "mazzo_finito_sconfitta",
+    31
+   ],
+   [
+    "mercato_mana",
+    16
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    13
+   ],
+   [
+    "villa_morte_patto",
+    12
+   ],
+   [
+    "prigioni_liberata_struttura",
+    1
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "sangue",
+    "carta": "Severance",
+    "partite_giocata": 716,
+    "vittorie_su_100": 69.6
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emorragia",
+    "partite_giocata": 758,
+    "vittorie_su_100": 68.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Amuleto spinato",
+    "partite_giocata": 749,
+    "vittorie_su_100": 67.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Becchino Benson",
+    "partite_giocata": 1398,
+    "vittorie_su_100": 66.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 239,
+    "vittorie_su_100": 65.3
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Festa delle baccanti",
+    "partite_giocata": 778,
+    "vittorie_su_100": 64.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Zombo",
+    "partite_giocata": 1630,
+    "vittorie_su_100": 64.2
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Statua di sangue",
+    "partite_giocata": 619,
+    "vittorie_su_100": 64.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Fumatore incallito",
+    "partite_giocata": 1673,
+    "vittorie_su_100": 63.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emomagia",
+    "partite_giocata": 175,
+    "vittorie_su_100": 63.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Landa Laida",
+    "partite_giocata": 799,
+    "vittorie_su_100": 62.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Necropoli",
+    "partite_giocata": 725,
+    "vittorie_su_100": 62.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Muro di carne",
+    "partite_giocata": 859,
+    "vittorie_su_100": 62.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Ragno delle fogne",
+    "partite_giocata": 1675,
+    "vittorie_su_100": 61.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Lande di cemento",
+    "partite_giocata": 803,
+    "vittorie_su_100": 60.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Prigioni di Saegan",
+    "partite_giocata": 855,
+    "vittorie_su_100": 60.7
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 540,
+    "vittorie_su_100": 59.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Granaio",
+    "partite_giocata": 837,
+    "vittorie_su_100": 59.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Valanga di sangue",
+    "partite_giocata": 276,
+    "vittorie_su_100": 59.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Villa Morte",
+    "partite_giocata": 769,
+    "vittorie_su_100": 58.9
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pianura lancinante",
+    "partite_giocata": 763,
+    "vittorie_su_100": 52.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mecenate erbivoro",
+    "partite_giocata": 1320,
+    "vittorie_su_100": 50.9
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Castello soffrire",
+    "partite_giocata": 678,
+    "vittorie_su_100": 50.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 695,
+    "vittorie_su_100": 49.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 664,
+    "vittorie_su_100": 49.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 420,
+    "vittorie_su_100": 46.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 489,
+    "vittorie_su_100": 45.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 813,
+    "vittorie_su_100": 45.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Grande tundra piangente",
+    "partite_giocata": 710,
+    "vittorie_su_100": 44.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 783,
+    "vittorie_su_100": 43.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Malumaca",
+    "partite_giocata": 818,
+    "vittorie_su_100": 42.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 691,
+    "vittorie_su_100": 42.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Sede del seme",
+    "partite_giocata": 834,
+    "vittorie_su_100": 41.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Cubo d'erba",
+    "partite_giocata": 828,
+    "vittorie_su_100": 40.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Spinomostro",
+    "partite_giocata": 476,
+    "vittorie_su_100": 40.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1644,
+    "vittorie_su_100": 39.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fauno performativo",
+    "partite_giocata": 861,
+    "vittorie_su_100": 39.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Maiale",
+    "partite_giocata": 845,
+    "vittorie_su_100": 38.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1358,
+    "vittorie_su_100": 38.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Blob di liane",
+    "partite_giocata": 872,
+    "vittorie_su_100": 38.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 729,
+    "vittorie_su_100": 37.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Taglio viperico",
+    "partite_giocata": 816,
+    "vittorie_su_100": 36.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Praterie",
+    "partite_giocata": 637,
+    "vittorie_su_100": 35.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mercato",
+    "partite_giocata": 657,
+    "vittorie_su_100": 33.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Campi giurati",
+    "partite_giocata": 616,
+    "vittorie_su_100": 32.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Ritorno all'humus",
+    "partite_giocata": 53,
+    "vittorie_su_100": 32.1
+   }
+  ],
+  "sangue_vince_su_100": 60.5,
+  "intervallo_95_sangue": [
+   58.4,
+   62.6
+  ]
+ },
+ "luce vs riferimento": {
+  "partite": 2000,
+  "mazzo_primo_meta": "luce",
+  "mazzo_secondo_meta": "botanico-bis",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1026,
+  "vittorie_secondo": 974,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "luce": 826,
+   "botanico-bis": 1174
+  },
+  "vittorie_mazzo_da_primo": {
+   "luce": 426,
+   "botanico-bis": 600
+  },
+  "vittorie_mazzo_da_secondo": {
+   "botanico-bis": 574,
+   "luce": 400
+  },
+  "partite_per_mazzo": {
+   "luce": 2000,
+   "botanico-bis": 2000
+  },
+  "turni_media": 14.1,
+  "turni_mediana": 13,
+  "turni_massimo": 48,
+  "primo_vince_su_100": 51.3,
+  "intervallo_confidenza_95_su_100": [
+   49.1,
+   53.5
+  ],
+  "colpo_finale": [
+   [
+    "Paladino di Combrance",
+    451
+   ],
+   [
+    "Mecenate erbivoro",
+    353
+   ],
+   [
+    "Urlatore onesto",
+    244
+   ],
+   [
+    "Negania dei Fiori",
+    155
+   ],
+   [
+    "Fantasma silvestre",
+    148
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    135
+   ],
+   [
+    "Fauno performativo",
+    89
+   ],
+   [
+    "Malumaca",
+    83
+   ],
+   [
+    "Maiale",
+    74
+   ],
+   [
+    "Soldato di pietra",
+    68
+   ],
+   [
+    "Bonosmaitropekia",
+    58
+   ],
+   [
+    "Piccolo uomo verdura",
+    46
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Agricoltore solitario",
+    5068
+   ],
+   [
+    "Piccolo uomo verdura",
+    3416
+   ],
+   [
+    "Sede del seme",
+    1669
+   ],
+   [
+    "Mecenate erbivoro",
+    1655
+   ],
+   [
+    "Paladino di Combrance",
+    1611
+   ],
+   [
+    "Negania dei Fiori",
+    1249
+   ],
+   [
+    "Urlatore onesto",
+    1051
+   ],
+   [
+    "Soldato di pietra",
+    907
+   ],
+   [
+    "Granaio",
+    901
+   ],
+   [
+    "Taglio viperico",
+    864
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    840
+   ],
+   [
+    "Blob di liane",
+    837
+   ],
+   [
+    "Fauno performativo",
+    834
+   ],
+   [
+    "Malumaca",
+    832
+   ],
+   [
+    "Maiale",
+    832
+   ],
+   [
+    "Fantasma silvestre",
+    807
+   ],
+   [
+    "Cubo d'erba",
+    785
+   ],
+   [
+    "Serenità",
+    732
+   ],
+   [
+    "Piedistallo promateriale",
+    721
+   ],
+   [
+    "Fontana della beatitudine",
+    688
+   ],
+   [
+    "Grande tundra piangente",
+    688
+   ],
+   [
+    "Cittadella d'argento",
+    688
+   ],
+   [
+    "Lande di cemento",
+    668
+   ],
+   [
+    "Boschi di sempricerna",
+    664
+   ],
+   [
+    "Serra di Yuva",
+    663
+   ],
+   [
+    "Monti dei miracoli",
+    643
+   ],
+   [
+    "Luria",
+    643
+   ],
+   [
+    "Mercato",
+    622
+   ],
+   [
+    "Rovine proibite",
+    620
+   ],
+   [
+    "Praterie",
+    602
+   ],
+   [
+    "Rubino dell'immortalità",
+    602
+   ],
+   [
+    "Campi giurati",
+    594
+   ],
+   [
+    "Campo agricolo",
+    584
+   ],
+   [
+    "Spinomostro",
+    465
+   ],
+   [
+    "Lillà oscuro",
+    459
+   ],
+   [
+    "Bonosmaitropekia",
+    282
+   ],
+   [
+    "Ripristino creature",
+    229
+   ],
+   [
+    "Ritorno all'humus",
+    129
+   ],
+   [
+    "Architettare",
+    66
+   ],
+   [
+    "Cataclisma divino",
+    11
+   ]
+  ],
+  "effetti": [
+   [
+    "pescate",
+    30078
+   ],
+   [
+    "attacchi_dichiarati",
+    25041
+   ],
+   [
+    "vegetali_prodotti",
+    8462
+   ],
+   [
+    "coperture",
+    2905
+   ],
+   [
+    "creature_morte",
+    2627
+   ],
+   [
+    "boschi_vegetale_perso",
+    2475
+   ],
+   [
+    "rovine_pesca",
+    1927
+   ],
+   [
+    "reliquie_giocate",
+    1458
+   ],
+   [
+    "limite_mano_scarto",
+    1164
+   ],
+   [
+    "attacchi_struttura",
+    1164
+   ],
+   [
+    "piccolo_entra",
+    1136
+   ],
+   [
+    "ripristino_creature",
+    1113
+   ],
+   [
+    "rovine_malus",
+    1061
+   ],
+   [
+    "boschi_vegetale",
+    1036
+   ],
+   [
+    "falciatore",
+    713
+   ],
+   [
+    "incantesimo_Serenità",
+    685
+   ],
+   [
+    "piedistallo",
+    673
+   ],
+   [
+    "cristallo_mana",
+    621
+   ],
+   [
+    "fontana_entrata",
+    601
+   ],
+   [
+    "piccolo_sacrificato",
+    544
+   ],
+   [
+    "ciclo_fauno",
+    540
+   ],
+   [
+    "strutture_distrutte",
+    523
+   ],
+   [
+    "lilla_germoglia",
+    459
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    335
+   ],
+   [
+    "incantesimo_scaduto",
+    310
+   ],
+   [
+    "bonosma_copia",
+    170
+   ],
+   [
+    "taglio_vegetali",
+    167
+   ],
+   [
+    "massa_Ritorno all'humus",
+    129
+   ],
+   [
+    "scudo_previene",
+    123
+   ],
+   [
+    "taglio_viperico",
+    120
+   ],
+   [
+    "counter",
+    120
+   ],
+   [
+    "sorpassare",
+    110
+   ],
+   [
+    "sede_livelli",
+    107
+   ],
+   [
+    "serra_token",
+    104
+   ],
+   [
+    "fauno_trappola",
+    80
+   ],
+   [
+    "architettare",
+    63
+   ],
+   [
+    "rubino_raddoppia",
+    54
+   ],
+   [
+    "blob_cristallo",
+    53
+   ],
+   [
+    "soldato_cristallo",
+    52
+   ],
+   [
+    "taglio_pesca",
+    47
+   ],
+   [
+    "malumaca_cristallo",
+    46
+   ],
+   [
+    "mercato_mana",
+    28
+   ],
+   [
+    "malumaca_vegetale",
+    24
+   ],
+   [
+    "bonosma_piccolo",
+    22
+   ],
+   [
+    "mercato_resurrezione",
+    22
+   ],
+   [
+    "massa_Cataclisma divino",
+    11
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    8
+   ],
+   [
+    "mercato_cura",
+    7
+   ],
+   [
+    "fontana_distrutta",
+    6
+   ],
+   [
+    "serra_annulla",
+    5
+   ],
+   [
+    "cubo_pseudohumus",
+    5
+   ],
+   [
+    "scudo_impedisce_distruzione",
+    2
+   ],
+   [
+    "mazzo_finito_sconfitta",
+    1
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "luce",
+    "carta": "Urlatore onesto",
+    "partite_giocata": 825,
+    "vittorie_su_100": 76.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 282,
+    "vittorie_su_100": 75.2
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Paladino di Combrance",
+    "partite_giocata": 1007,
+    "vittorie_su_100": 71.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mecenate erbivoro",
+    "partite_giocata": 1356,
+    "vittorie_su_100": 71.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Ritorno all'humus",
+    "partite_giocata": 129,
+    "vittorie_su_100": 71.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 757,
+    "vittorie_su_100": 68.0
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Rovine proibite",
+    "partite_giocata": 620,
+    "vittorie_su_100": 67.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 807,
+    "vittorie_su_100": 67.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 632,
+    "vittorie_su_100": 66.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 378,
+    "vittorie_su_100": 66.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 459,
+    "vittorie_su_100": 65.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Malumaca",
+    "partite_giocata": 832,
+    "vittorie_su_100": 65.3
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Luria",
+    "partite_giocata": 643,
+    "vittorie_su_100": 64.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Maiale",
+    "partite_giocata": 832,
+    "vittorie_su_100": 63.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Spinomostro",
+    "partite_giocata": 465,
+    "vittorie_su_100": 63.4
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 664,
+    "vittorie_su_100": 63.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fauno performativo",
+    "partite_giocata": 834,
+    "vittorie_su_100": 63.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Grande tundra piangente",
+    "partite_giocata": 688,
+    "vittorie_su_100": 62.2
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Sede del seme",
+    "partite_giocata": 809,
+    "vittorie_su_100": 61.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 663,
+    "vittorie_su_100": 61.4
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Blob di liane",
+    "partite_giocata": 837,
+    "vittorie_su_100": 61.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Cubo d'erba",
+    "partite_giocata": 785,
+    "vittorie_su_100": 60.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 688,
+    "vittorie_su_100": 60.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1588,
+    "vittorie_su_100": 60.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Taglio viperico",
+    "partite_giocata": 744,
+    "vittorie_su_100": 60.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1315,
+    "vittorie_su_100": 59.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mercato",
+    "partite_giocata": 622,
+    "vittorie_su_100": 59.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Campi giurati",
+    "partite_giocata": 594,
+    "vittorie_su_100": 55.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Praterie",
+    "partite_giocata": 602,
+    "vittorie_su_100": 54.8
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Ripristino creature",
+    "partite_giocata": 229,
+    "vittorie_su_100": 45.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Soldato di pietra",
+    "partite_giocata": 907,
+    "vittorie_su_100": 44.2
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Sede del seme",
+    "partite_giocata": 815,
+    "vittorie_su_100": 41.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1657,
+    "vittorie_su_100": 41.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1362,
+    "vittorie_su_100": 40.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Serenità",
+    "partite_giocata": 732,
+    "vittorie_su_100": 39.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Granaio",
+    "partite_giocata": 901,
+    "vittorie_su_100": 38.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Piedistallo promateriale",
+    "partite_giocata": 721,
+    "vittorie_su_100": 38.0
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Architettare",
+    "partite_giocata": 66,
+    "vittorie_su_100": 37.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 391,
+    "vittorie_su_100": 37.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 205,
+    "vittorie_su_100": 36.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Campo agricolo",
+    "partite_giocata": 584,
+    "vittorie_su_100": 36.5
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 170,
+    "vittorie_su_100": 36.5
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Monti dei miracoli",
+    "partite_giocata": 643,
+    "vittorie_su_100": 30.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Cittadella d'argento",
+    "partite_giocata": 688,
+    "vittorie_su_100": 29.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Lande di cemento",
+    "partite_giocata": 668,
+    "vittorie_su_100": 24.7
+   }
+  ],
+  "luce_vince_su_100": 41.3,
+  "intervallo_95_luce": [
+   39.1,
+   43.5
+  ]
+ },
+ "mente vs riferimento": {
+  "partite": 2000,
+  "mazzo_primo_meta": "mente",
+  "mazzo_secondo_meta": "botanico-bis",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1004,
+  "vittorie_secondo": 996,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "botanico-bis": 1292,
+   "mente": 708
+  },
+  "vittorie_mazzo_da_primo": {
+   "mente": 356,
+   "botanico-bis": 648
+  },
+  "vittorie_mazzo_da_secondo": {
+   "botanico-bis": 644,
+   "mente": 352
+  },
+  "partite_per_mazzo": {
+   "mente": 2000,
+   "botanico-bis": 2000
+  },
+  "turni_media": 15.1,
+  "turni_mediana": 15,
+  "turni_massimo": 38,
+  "primo_vince_su_100": 50.2,
+  "intervallo_confidenza_95_su_100": [
+   48.0,
+   52.4
+  ],
+  "colpo_finale": [
+   [
+    "Mecenate erbivoro",
+    422
+   ],
+   [
+    "Fantasma della spazzatura",
+    204
+   ],
+   [
+    "Fantasma silvestre",
+    170
+   ],
+   [
+    "Fantamasma",
+    141
+   ],
+   [
+    "Negania dei Fiori",
+    114
+   ],
+   [
+    "Drago volante dei novi pensieri",
+    103
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    102
+   ],
+   [
+    "Malumaca",
+    101
+   ],
+   [
+    "Maiale",
+    92
+   ],
+   [
+    "Fauno performativo",
+    79
+   ],
+   [
+    "Stregone della solitudine",
+    76
+   ],
+   [
+    "Endocanalizzatore",
+    67
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Agricoltore solitario",
+    2637
+   ],
+   [
+    "Piccolo uomo verdura",
+    1785
+   ],
+   [
+    "Mecenate erbivoro",
+    1738
+   ],
+   [
+    "Fantasma della spazzatura",
+    1670
+   ],
+   [
+    "Fantamasma",
+    1589
+   ],
+   [
+    "Taglio viperico",
+    972
+   ],
+   [
+    "Maiale",
+    902
+   ],
+   [
+    "Blob di liane",
+    894
+   ],
+   [
+    "Fauno performativo",
+    889
+   ],
+   [
+    "Studioso generico",
+    878
+   ],
+   [
+    "Malumaca",
+    877
+   ],
+   [
+    "Fantasma silvestre",
+    867
+   ],
+   [
+    "Sede del seme",
+    848
+   ],
+   [
+    "Cubo d'erba",
+    834
+   ],
+   [
+    "Negania dei Fiori",
+    817
+   ],
+   [
+    "Sala studi",
+    816
+   ],
+   [
+    "Soldato di pietra",
+    814
+   ],
+   [
+    "Stregone della solitudine",
+    769
+   ],
+   [
+    "Lago di ghiacciavite",
+    765
+   ],
+   [
+    "Viadotto qualunque",
+    752
+   ],
+   [
+    "Fontana della beatitudine",
+    747
+   ],
+   [
+    "Agorà dell'agape",
+    745
+   ],
+   [
+    "Frutteto del tutto",
+    720
+   ],
+   [
+    "Grande tundra piangente",
+    689
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    685
+   ],
+   [
+    "Pietra di Howller",
+    675
+   ],
+   [
+    "Serra di Yuva",
+    668
+   ],
+   [
+    "Neroinina di Gulliver",
+    667
+   ],
+   [
+    "Boschi di sempricerna",
+    667
+   ],
+   [
+    "Cava di cristalloidi",
+    662
+   ],
+   [
+    "Levitazione",
+    650
+   ],
+   [
+    "Mercato",
+    629
+   ],
+   [
+    "Drago volante dei novi pensieri",
+    613
+   ],
+   [
+    "Praterie",
+    609
+   ],
+   [
+    "Campi giurati",
+    595
+   ],
+   [
+    "Banca di mana",
+    571
+   ],
+   [
+    "Endocanalizzatore",
+    541
+   ],
+   [
+    "Rubino dell'immortalità",
+    531
+   ],
+   [
+    "Lillà oscuro",
+    516
+   ],
+   [
+    "Spinomostro",
+    509
+   ],
+   [
+    "Torre di controllo",
+    506
+   ],
+   [
+    "Manipolazione",
+    461
+   ],
+   [
+    "Multa mentale",
+    394
+   ],
+   [
+    "Severance",
+    337
+   ],
+   [
+    "Camera di prismi",
+    319
+   ],
+   [
+    "Bonosmaitropekia",
+    271
+   ],
+   [
+    "Legge imparziale",
+    241
+   ],
+   [
+    "Ritorno all'humus",
+    81
+   ],
+   [
+    "Tempesta mentale",
+    51
+   ],
+   [
+    "Legge caldaica",
+    40
+   ],
+   [
+    "Porta sul futuro",
+    3
+   ]
+  ],
+  "effetti": [
+   [
+    "attacchi_dichiarati",
+    31966
+   ],
+   [
+    "pescate",
+    31293
+   ],
+   [
+    "vegetali_prodotti",
+    6357
+   ],
+   [
+    "creature_morte",
+    3307
+   ],
+   [
+    "macina",
+    2958
+   ],
+   [
+    "boschi_vegetale_perso",
+    2707
+   ],
+   [
+    "reliquie_giocate",
+    2563
+   ],
+   [
+    "coperture",
+    2534
+   ],
+   [
+    "pietra_howller",
+    1811
+   ],
+   [
+    "fantasma_spazzatura",
+    1695
+   ],
+   [
+    "banca_deposito",
+    1622
+   ],
+   [
+    "legge_imparziale_tassa",
+    1500
+   ],
+   [
+    "attacchi_struttura",
+    1454
+   ],
+   [
+    "limite_mano_scarto",
+    1292
+   ],
+   [
+    "boschi_vegetale",
+    1283
+   ],
+   [
+    "banca_rientro",
+    1253
+   ],
+   [
+    "endocanalizzatore",
+    1088
+   ],
+   [
+    "endocanalizzatore_debito",
+    1077
+   ],
+   [
+    "multa_vita",
+    842
+   ],
+   [
+    "falciatore",
+    750
+   ],
+   [
+    "espandi_conoscenza",
+    741
+   ],
+   [
+    "stregone_solo_pesca",
+    704
+   ],
+   [
+    "neroinina_persa",
+    651
+   ],
+   [
+    "studia_completata",
+    641
+   ],
+   [
+    "cristallo_mana",
+    628
+   ],
+   [
+    "counter",
+    616
+   ],
+   [
+    "fontana_entrata",
+    609
+   ],
+   [
+    "multa_mantenimento",
+    609
+   ],
+   [
+    "torre_controllo_counter",
+    579
+   ],
+   [
+    "piccolo_sacrificato",
+    554
+   ],
+   [
+    "ciclo_fauno",
+    546
+   ],
+   [
+    "drago_novi_pensieri",
+    536
+   ],
+   [
+    "lilla_germoglia",
+    516
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    503
+   ],
+   [
+    "strutture_distrutte",
+    488
+   ],
+   [
+    "legge_imparziale_blocca",
+    358
+   ],
+   [
+    "severance",
+    337
+   ],
+   [
+    "taglio_vegetali",
+    235
+   ],
+   [
+    "stregone_copertura",
+    232
+   ],
+   [
+    "bonosma_copia",
+    229
+   ],
+   [
+    "agora_produzione",
+    227
+   ],
+   [
+    "piccolo_entra",
+    222
+   ],
+   [
+    "taglio_viperico",
+    175
+   ],
+   [
+    "viaggiare",
+    124
+   ],
+   [
+    "fauno_trappola",
+    120
+   ],
+   [
+    "multa_distrutta_mantenimento",
+    107
+   ],
+   [
+    "sorpassare",
+    103
+   ],
+   [
+    "mercato_resurrezione",
+    93
+   ],
+   [
+    "dolore",
+    92
+   ],
+   [
+    "serra_token",
+    89
+   ],
+   [
+    "sede_livelli",
+    82
+   ],
+   [
+    "massa_Ritorno all'humus",
+    72
+   ],
+   [
+    "cava_pesca",
+    66
+   ],
+   [
+    "malumaca_cristallo",
+    61
+   ],
+   [
+    "fontana_distrutta",
+    60
+   ],
+   [
+    "rubino_raddoppia",
+    56
+   ],
+   [
+    "banca_mana_perso",
+    56
+   ],
+   [
+    "taglio_pesca",
+    55
+   ],
+   [
+    "soldato_cristallo",
+    52
+   ],
+   [
+    "massa_Tempesta mentale",
+    47
+   ],
+   [
+    "osserva",
+    39
+   ],
+   [
+    "legge_caldaica",
+    39
+   ],
+   [
+    "mercato_mana",
+    30
+   ],
+   [
+    "blob_cristallo",
+    30
+   ],
+   [
+    "mercato_cura",
+    28
+   ],
+   [
+    "neroinina_mantenimento",
+    24
+   ],
+   [
+    "bonosma_piccolo",
+    20
+   ],
+   [
+    "malumaca_vegetale",
+    17
+   ],
+   [
+    "counter_su_counter",
+    10
+   ],
+   [
+    "torre_ruba",
+    8
+   ],
+   [
+    "fossa_aberrante",
+    6
+   ]
+  ],
+  "max_conoscenza_media": 0.37,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 28,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 267,
+    "vittorie_su_100": 80.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mecenate erbivoro",
+    "partite_giocata": 1387,
+    "vittorie_su_100": 77.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 674,
+    "vittorie_su_100": 74.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 667,
+    "vittorie_su_100": 73.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 668,
+    "vittorie_su_100": 70.2
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 852,
+    "vittorie_su_100": 70.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 411,
+    "vittorie_su_100": 69.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 806,
+    "vittorie_su_100": 69.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Grande tundra piangente",
+    "partite_giocata": 689,
+    "vittorie_su_100": 68.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Malumaca",
+    "partite_giocata": 866,
+    "vittorie_su_100": 67.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 516,
+    "vittorie_su_100": 66.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Spinomostro",
+    "partite_giocata": 502,
+    "vittorie_su_100": 65.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Sede del seme",
+    "partite_giocata": 834,
+    "vittorie_su_100": 64.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Maiale",
+    "partite_giocata": 895,
+    "vittorie_su_100": 64.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fauno performativo",
+    "partite_giocata": 886,
+    "vittorie_su_100": 64.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1644,
+    "vittorie_su_100": 63.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Cubo d'erba",
+    "partite_giocata": 834,
+    "vittorie_su_100": 63.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 740,
+    "vittorie_su_100": 63.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1376,
+    "vittorie_su_100": 62.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Blob di liane",
+    "partite_giocata": 879,
+    "vittorie_su_100": 61.8
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Legge caldaica",
+    "partite_giocata": 40,
+    "vittorie_su_100": 60.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mercato",
+    "partite_giocata": 629,
+    "vittorie_su_100": 59.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Campi giurati",
+    "partite_giocata": 595,
+    "vittorie_su_100": 58.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Praterie",
+    "partite_giocata": 609,
+    "vittorie_su_100": 58.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Severance",
+    "partite_giocata": 337,
+    "vittorie_su_100": 58.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Taglio viperico",
+    "partite_giocata": 797,
+    "vittorie_su_100": 58.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 64,
+    "vittorie_su_100": 57.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Ritorno all'humus",
+    "partite_giocata": 81,
+    "vittorie_su_100": 56.8
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Drago volante dei novi pensieri",
+    "partite_giocata": 611,
+    "vittorie_su_100": 56.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Manipolazione",
+    "partite_giocata": 461,
+    "vittorie_su_100": 51.4
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Endocanalizzatore",
+    "partite_giocata": 541,
+    "vittorie_su_100": 50.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Camera di prismi",
+    "partite_giocata": 317,
+    "vittorie_su_100": 48.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Multa mentale",
+    "partite_giocata": 394,
+    "vittorie_su_100": 48.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Torre di controllo",
+    "partite_giocata": 502,
+    "vittorie_su_100": 46.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Stregone della solitudine",
+    "partite_giocata": 767,
+    "vittorie_su_100": 45.4
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Pietra di Howller",
+    "partite_giocata": 675,
+    "vittorie_su_100": 44.9
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Legge imparziale",
+    "partite_giocata": 241,
+    "vittorie_su_100": 44.8
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Agorà dell'agape",
+    "partite_giocata": 745,
+    "vittorie_su_100": 44.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Soldato di pietra",
+    "partite_giocata": 803,
+    "vittorie_su_100": 44.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Levitazione",
+    "partite_giocata": 650,
+    "vittorie_su_100": 42.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Banca di mana",
+    "partite_giocata": 552,
+    "vittorie_su_100": 42.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Fantasma della spazzatura",
+    "partite_giocata": 1309,
+    "vittorie_su_100": 42.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Lago di ghiacciavite",
+    "partite_giocata": 765,
+    "vittorie_su_100": 42.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Fantamasma",
+    "partite_giocata": 1267,
+    "vittorie_su_100": 41.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Studioso generico",
+    "partite_giocata": 870,
+    "vittorie_su_100": 39.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Frutteto del tutto",
+    "partite_giocata": 720,
+    "vittorie_su_100": 35.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Cava di cristalloidi",
+    "partite_giocata": 662,
+    "vittorie_su_100": 33.4
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Viadotto qualunque",
+    "partite_giocata": 752,
+    "vittorie_su_100": 33.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Neroinina di Gulliver",
+    "partite_giocata": 667,
+    "vittorie_su_100": 33.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Sala studi",
+    "partite_giocata": 804,
+    "vittorie_su_100": 31.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Tempesta mentale",
+    "partite_giocata": 51,
+    "vittorie_su_100": 19.6
+   }
+  ],
+  "mente_vince_su_100": 35.4,
+  "intervallo_95_mente": [
+   33.3,
+   37.5
+  ]
+ },
+ "meccanico vs riferimento": {
+  "partite": 2000,
+  "mazzo_primo_meta": "meccanico",
+  "mazzo_secondo_meta": "botanico-bis",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1033,
+  "vittorie_secondo": 967,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "botanico-bis": 1271,
+   "meccanico": 729
+  },
+  "vittorie_mazzo_da_primo": {
+   "meccanico": 381,
+   "botanico-bis": 652
+  },
+  "vittorie_mazzo_da_secondo": {
+   "botanico-bis": 619,
+   "meccanico": 348
+  },
+  "partite_per_mazzo": {
+   "meccanico": 2000,
+   "botanico-bis": 2000
+  },
+  "turni_media": 15.0,
+  "turni_mediana": 15,
+  "turni_massimo": 46,
+  "primo_vince_su_100": 51.6,
+  "intervallo_confidenza_95_su_100": [
+   49.5,
+   53.8
+  ],
+  "colpo_finale": [
+   [
+    "Mecenate erbivoro",
+    422
+   ],
+   [
+    "Fantasma silvestre",
+    172
+   ],
+   [
+    "G.R. Imperfect Machine",
+    172
+   ],
+   [
+    "G.R. Evolving Machine 0.1",
+    155
+   ],
+   [
+    "Negania dei Fiori",
+    143
+   ],
+   [
+    "V.C. 34 Il Vagabondo",
+    121
+   ],
+   [
+    "mazzo finito (non può pescare)",
+    114
+   ],
+   [
+    "Soldato di pietra",
+    109
+   ],
+   [
+    "Maiale",
+    106
+   ],
+   [
+    "Malumaca",
+    105
+   ],
+   [
+    "Fauno performativo",
+    92
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    79
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Agricoltore solitario",
+    3833
+   ],
+   [
+    "G.R. Imperfect Machine",
+    3457
+   ],
+   [
+    "Ingegnere",
+    2578
+   ],
+   [
+    "Piccolo uomo verdura",
+    1780
+   ],
+   [
+    "Mecenate erbivoro",
+    1710
+   ],
+   [
+    "Maiale",
+    1509
+   ],
+   [
+    "Sede del seme",
+    1422
+   ],
+   [
+    "Praterie",
+    1218
+   ],
+   [
+    "V.C. 34 Il Vagabondo",
+    977
+   ],
+   [
+    "Taglio viperico",
+    911
+   ],
+   [
+    "Granaio",
+    883
+   ],
+   [
+    "Blob di liane",
+    882
+   ],
+   [
+    "Malumaca",
+    872
+   ],
+   [
+    "Fauno performativo",
+    869
+   ],
+   [
+    "Fonderia BioTech",
+    859
+   ],
+   [
+    "Caverna",
+    850
+   ],
+   [
+    "Fantasma silvestre",
+    848
+   ],
+   [
+    "Raffinamento BioTech",
+    843
+   ],
+   [
+    "Cubo d'erba",
+    833
+   ],
+   [
+    "Soldato di pietra",
+    824
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    807
+   ],
+   [
+    "Negania dei Fiori",
+    795
+   ],
+   [
+    "Rubino dell'immortalità",
+    762
+   ],
+   [
+    "Fontana della beatitudine",
+    758
+   ],
+   [
+    "Grande tundra piangente",
+    688
+   ],
+   [
+    "Lande di cemento",
+    680
+   ],
+   [
+    "Serra di Yuva",
+    674
+   ],
+   [
+    "Big EB 7600",
+    666
+   ],
+   [
+    "Boschi di sempricerna",
+    666
+   ],
+   [
+    "Centrale di produzione R-13",
+    651
+   ],
+   [
+    "Foresta degli spiriti animali",
+    637
+   ],
+   [
+    "Mercato",
+    624
+   ],
+   [
+    "Campo agricolo",
+    594
+   ],
+   [
+    "Campi giurati",
+    593
+   ],
+   [
+    "Olio per guarnizioni meccaniche",
+    546
+   ],
+   [
+    "Lillà oscuro",
+    514
+   ],
+   [
+    "Spinomostro",
+    506
+   ],
+   [
+    "Macinatore",
+    496
+   ],
+   [
+    "Bonosmaitropekia",
+    233
+   ],
+   [
+    "Terremoto meccanico",
+    3
+   ]
+  ],
+  "effetti": [
+   [
+    "attacchi_dichiarati",
+    36534
+   ],
+   [
+    "pescate",
+    29954
+   ],
+   [
+    "vegetali_prodotti",
+    5876
+   ],
+   [
+    "ingranaggi_prodotti",
+    4801
+   ],
+   [
+    "creature_morte",
+    4271
+   ],
+   [
+    "macinatore",
+    3606
+   ],
+   [
+    "macina",
+    3606
+   ],
+   [
+    "fonderia",
+    3254
+   ],
+   [
+    "boschi_vegetale_perso",
+    2750
+   ],
+   [
+    "coperture",
+    2655
+   ],
+   [
+    "attacchi_struttura",
+    2069
+   ],
+   [
+    "boschi_vegetale",
+    1294
+   ],
+   [
+    "reliquie_giocate",
+    1274
+   ],
+   [
+    "upgrade_G.R. Evolving Machine 0.1",
+    798
+   ],
+   [
+    "strutture_distrutte",
+    663
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    655
+   ],
+   [
+    "cristallo_mana",
+    647
+   ],
+   [
+    "fontana_entrata",
+    560
+   ],
+   [
+    "piccolo_sacrificato",
+    553
+   ],
+   [
+    "falciatore",
+    552
+   ],
+   [
+    "ciclo_fauno",
+    544
+   ],
+   [
+    "lilla_germoglia",
+    514
+   ],
+   [
+    "olio_robot",
+    502
+   ],
+   [
+    "bonosma_copia",
+    262
+   ],
+   [
+    "gr_esperienza_counter",
+    173
+   ],
+   [
+    "piccolo_entra",
+    164
+   ],
+   [
+    "taglio_vegetali",
+    143
+   ],
+   [
+    "fontana_distrutta",
+    129
+   ],
+   [
+    "sorpassare",
+    117
+   ],
+   [
+    "mazzo_finito_sconfitta",
+    114
+   ],
+   [
+    "serra_token",
+    112
+   ],
+   [
+    "mercato_resurrezione",
+    110
+   ],
+   [
+    "taglio_viperico",
+    109
+   ],
+   [
+    "counter",
+    109
+   ],
+   [
+    "raffinamento_counter",
+    106
+   ],
+   [
+    "fauno_trappola",
+    99
+   ],
+   [
+    "limite_mano_scarto",
+    96
+   ],
+   [
+    "soldato_cristallo",
+    71
+   ],
+   [
+    "rubino_raddoppia",
+    64
+   ],
+   [
+    "malumaca_cristallo",
+    63
+   ],
+   [
+    "sede_livelli",
+    61
+   ],
+   [
+    "big_eb_malus",
+    54
+   ],
+   [
+    "mercato_cura",
+    46
+   ],
+   [
+    "bonosma_piccolo",
+    44
+   ],
+   [
+    "blob_cristallo",
+    43
+   ],
+   [
+    "taglio_pesca",
+    34
+   ],
+   [
+    "malumaca_vegetale",
+    31
+   ],
+   [
+    "vc_solo_buff",
+    27
+   ],
+   [
+    "mercato_mana",
+    23
+   ],
+   [
+    "olio_ripara",
+    6
+   ],
+   [
+    "massa_Terremoto meccanico",
+    3
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    1
+   ],
+   [
+    "cubo_pseudohumus",
+    1
+   ],
+   [
+    "serra_annulla",
+    1
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 233,
+    "vittorie_su_100": 79.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mecenate erbivoro",
+    "partite_giocata": 1388,
+    "vittorie_su_100": 77.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 666,
+    "vittorie_su_100": 71.2
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 848,
+    "vittorie_su_100": 70.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 795,
+    "vittorie_su_100": 70.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Grande tundra piangente",
+    "partite_giocata": 688,
+    "vittorie_su_100": 68.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 674,
+    "vittorie_su_100": 68.2
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 426,
+    "vittorie_su_100": 67.4
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Malumaca",
+    "partite_giocata": 872,
+    "vittorie_su_100": 66.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 697,
+    "vittorie_su_100": 65.4
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Maiale",
+    "partite_giocata": 879,
+    "vittorie_su_100": 64.2
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fauno performativo",
+    "partite_giocata": 869,
+    "vittorie_su_100": 62.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1648,
+    "vittorie_su_100": 62.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 514,
+    "vittorie_su_100": 62.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Sede del seme",
+    "partite_giocata": 837,
+    "vittorie_su_100": 62.4
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 758,
+    "vittorie_su_100": 62.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Spinomostro",
+    "partite_giocata": 506,
+    "vittorie_su_100": 62.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1378,
+    "vittorie_su_100": 61.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Blob di liane",
+    "partite_giocata": 882,
+    "vittorie_su_100": 61.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Cubo d'erba",
+    "partite_giocata": 833,
+    "vittorie_su_100": 61.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mercato",
+    "partite_giocata": 624,
+    "vittorie_su_100": 59.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Taglio viperico",
+    "partite_giocata": 802,
+    "vittorie_su_100": 58.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Praterie",
+    "partite_giocata": 617,
+    "vittorie_su_100": 58.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Campi giurati",
+    "partite_giocata": 593,
+    "vittorie_su_100": 56.5
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Macinatore",
+    "partite_giocata": 496,
+    "vittorie_su_100": 55.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Big EB 7600",
+    "partite_giocata": 666,
+    "vittorie_su_100": 52.3
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "V.C. 34 Il Vagabondo",
+    "partite_giocata": 775,
+    "vittorie_su_100": 48.5
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Olio per guarnizioni meccaniche",
+    "partite_giocata": 546,
+    "vittorie_su_100": 48.2
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Soldato di pietra",
+    "partite_giocata": 824,
+    "vittorie_su_100": 46.4
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 272,
+    "vittorie_su_100": 43.4
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Fonderia BioTech",
+    "partite_giocata": 859,
+    "vittorie_su_100": 43.3
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Caverna",
+    "partite_giocata": 850,
+    "vittorie_su_100": 39.2
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Raffinamento BioTech",
+    "partite_giocata": 843,
+    "vittorie_su_100": 38.9
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Granaio",
+    "partite_giocata": 883,
+    "vittorie_su_100": 38.3
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "G.R. Imperfect Machine",
+    "partite_giocata": 1809,
+    "vittorie_su_100": 38.2
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 585,
+    "vittorie_su_100": 37.4
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Lande di cemento",
+    "partite_giocata": 680,
+    "vittorie_su_100": 36.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Centrale di produzione R-13",
+    "partite_giocata": 651,
+    "vittorie_su_100": 36.7
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Ingegnere",
+    "partite_giocata": 1648,
+    "vittorie_su_100": 36.5
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Maiale",
+    "partite_giocata": 630,
+    "vittorie_su_100": 36.0
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 976,
+    "vittorie_su_100": 34.3
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Foresta degli spiriti animali",
+    "partite_giocata": 637,
+    "vittorie_su_100": 33.0
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 110,
+    "vittorie_su_100": 31.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Campo agricolo",
+    "partite_giocata": 594,
+    "vittorie_su_100": 31.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Praterie",
+    "partite_giocata": 601,
+    "vittorie_su_100": 31.6
+   }
+  ],
+  "meccanico_vince_su_100": 36.4,
+  "intervallo_95_meccanico": [
+   34.3,
+   38.6
+  ]
+ },
+ "botanico vs riferimento": {
+  "partite": 2000,
+  "mazzo_primo_meta": "botanico",
+  "mazzo_secondo_meta": "botanico-bis",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 976,
+  "vittorie_secondo": 1024,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "botanico": 1000,
+   "botanico-bis": 1000
+  },
+  "vittorie_mazzo_da_primo": {
+   "botanico": 488,
+   "botanico-bis": 488
+  },
+  "vittorie_mazzo_da_secondo": {
+   "botanico-bis": 512,
+   "botanico": 512
+  },
+  "partite_per_mazzo": {
+   "botanico": 2000,
+   "botanico-bis": 2000
+  },
+  "turni_media": 14.1,
+  "turni_mediana": 13,
+  "turni_massimo": 33,
+  "primo_vince_su_100": 48.8,
+  "intervallo_confidenza_95_su_100": [
+   46.6,
+   51.0
+  ],
+  "colpo_finale": [
+   [
+    "Mecenate erbivoro",
+    642
+   ],
+   [
+    "Fantasma silvestre",
+    248
+   ],
+   [
+    "Negania dei Fiori",
+    206
+   ],
+   [
+    "Maiale",
+    160
+   ],
+   [
+    "Malumaca",
+    156
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    136
+   ],
+   [
+    "Fauno performativo",
+    124
+   ],
+   [
+    "Bonosmaitropekia",
+    82
+   ],
+   [
+    "Blob di liane",
+    70
+   ],
+   [
+    "Spinomostro",
+    60
+   ],
+   [
+    "Piccolo uomo verdura",
+    58
+   ],
+   [
+    "Agricoltore solitario",
+    50
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Agricoltore solitario",
+    4964
+   ],
+   [
+    "Piccolo uomo verdura",
+    3386
+   ],
+   [
+    "Mecenate erbivoro",
+    3208
+   ],
+   [
+    "Taglio viperico",
+    1806
+   ],
+   [
+    "Fauno performativo",
+    1718
+   ],
+   [
+    "Blob di liane",
+    1694
+   ],
+   [
+    "Maiale",
+    1666
+   ],
+   [
+    "Malumaca",
+    1650
+   ],
+   [
+    "Cubo d'erba",
+    1608
+   ],
+   [
+    "Sede del seme",
+    1596
+   ],
+   [
+    "Fantasma silvestre",
+    1594
+   ],
+   [
+    "Negania dei Fiori",
+    1544
+   ],
+   [
+    "Fontana della beatitudine",
+    1398
+   ],
+   [
+    "Grande tundra piangente",
+    1362
+   ],
+   [
+    "Boschi di sempricerna",
+    1332
+   ],
+   [
+    "Serra di Yuva",
+    1330
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    1286
+   ],
+   [
+    "Mercato",
+    1244
+   ],
+   [
+    "Praterie",
+    1212
+   ],
+   [
+    "Campi giurati",
+    1182
+   ],
+   [
+    "Spinomostro",
+    950
+   ],
+   [
+    "Lillà oscuro",
+    936
+   ],
+   [
+    "Rubino dell'immortalità",
+    874
+   ],
+   [
+    "Bonosmaitropekia",
+    520
+   ]
+  ],
+  "effetti": [
+   [
+    "attacchi_dichiarati",
+    32142
+   ],
+   [
+    "pescate",
+    28308
+   ],
+   [
+    "vegetali_prodotti",
+    12686
+   ],
+   [
+    "boschi_vegetale_perso",
+    4992
+   ],
+   [
+    "creature_morte",
+    4334
+   ],
+   [
+    "coperture",
+    3268
+   ],
+   [
+    "boschi_vegetale",
+    2302
+   ],
+   [
+    "reliquie_giocate",
+    1520
+   ],
+   [
+    "falciatore",
+    1298
+   ],
+   [
+    "attacchi_struttura",
+    1188
+   ],
+   [
+    "fontana_entrata",
+    1178
+   ],
+   [
+    "cristallo_mana",
+    1176
+   ],
+   [
+    "ciclo_fauno",
+    1056
+   ],
+   [
+    "piccolo_sacrificato",
+    952
+   ],
+   [
+    "lilla_germoglia",
+    870
+   ],
+   [
+    "piccolo_entra",
+    508
+   ],
+   [
+    "bonosma_copia",
+    394
+   ],
+   [
+    "taglio_vegetali",
+    350
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    332
+   ],
+   [
+    "strutture_distrutte",
+    314
+   ],
+   [
+    "fauno_trappola",
+    274
+   ],
+   [
+    "taglio_viperico",
+    266
+   ],
+   [
+    "counter",
+    266
+   ],
+   [
+    "sorpassare",
+    262
+   ],
+   [
+    "serra_token",
+    238
+   ],
+   [
+    "sede_livelli",
+    156
+   ],
+   [
+    "malumaca_cristallo",
+    106
+   ],
+   [
+    "blob_cristallo",
+    102
+   ],
+   [
+    "fontana_distrutta",
+    100
+   ],
+   [
+    "taglio_pesca",
+    84
+   ],
+   [
+    "rubino_raddoppia",
+    82
+   ],
+   [
+    "mercato_resurrezione",
+    68
+   ],
+   [
+    "bonosma_piccolo",
+    64
+   ],
+   [
+    "limite_mano_scarto",
+    54
+   ],
+   [
+    "cubo_pseudohumus",
+    44
+   ],
+   [
+    "serra_annulla",
+    44
+   ],
+   [
+    "mercato_mana",
+    42
+   ],
+   [
+    "malumaca_vegetale",
+    42
+   ],
+   [
+    "mercato_cura",
+    34
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    24
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "botanico",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 260,
+    "vittorie_su_100": 67.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 260,
+    "vittorie_su_100": 67.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Mecenate erbivoro",
+    "partite_giocata": 1312,
+    "vittorie_su_100": 65.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mecenate erbivoro",
+    "partite_giocata": 1312,
+    "vittorie_su_100": 65.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 797,
+    "vittorie_su_100": 58.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 772,
+    "vittorie_su_100": 58.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 797,
+    "vittorie_su_100": 58.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 772,
+    "vittorie_su_100": 58.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 643,
+    "vittorie_su_100": 56.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 396,
+    "vittorie_su_100": 56.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 643,
+    "vittorie_su_100": 56.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Rubino dell'immortalità",
+    "partite_giocata": 396,
+    "vittorie_su_100": 56.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Grande tundra piangente",
+    "partite_giocata": 681,
+    "vittorie_su_100": 55.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Grande tundra piangente",
+    "partite_giocata": 681,
+    "vittorie_su_100": 55.7
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Malumaca",
+    "partite_giocata": 825,
+    "vittorie_su_100": 54.7
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 665,
+    "vittorie_su_100": 54.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Malumaca",
+    "partite_giocata": 825,
+    "vittorie_su_100": 54.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 665,
+    "vittorie_su_100": 54.7
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 666,
+    "vittorie_su_100": 53.3
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 666,
+    "vittorie_su_100": 53.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 468,
+    "vittorie_su_100": 53.0
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 468,
+    "vittorie_su_100": 53.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 699,
+    "vittorie_su_100": 52.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Maiale",
+    "partite_giocata": 833,
+    "vittorie_su_100": 52.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 699,
+    "vittorie_su_100": 52.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Maiale",
+    "partite_giocata": 833,
+    "vittorie_su_100": 52.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Cubo d'erba",
+    "partite_giocata": 804,
+    "vittorie_su_100": 52.6
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Cubo d'erba",
+    "partite_giocata": 804,
+    "vittorie_su_100": 52.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fauno performativo",
+    "partite_giocata": 859,
+    "vittorie_su_100": 51.1
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Fauno performativo",
+    "partite_giocata": 859,
+    "vittorie_su_100": 51.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 798,
+    "vittorie_su_100": 50.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Sede del seme",
+    "partite_giocata": 798,
+    "vittorie_su_100": 50.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Spinomostro",
+    "partite_giocata": 475,
+    "vittorie_su_100": 50.7
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Spinomostro",
+    "partite_giocata": 475,
+    "vittorie_su_100": 50.7
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1606,
+    "vittorie_su_100": 50.4
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1606,
+    "vittorie_su_100": 50.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Blob di liane",
+    "partite_giocata": 847,
+    "vittorie_su_100": 49.9
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Blob di liane",
+    "partite_giocata": 847,
+    "vittorie_su_100": 49.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1331,
+    "vittorie_su_100": 48.8
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1331,
+    "vittorie_su_100": 48.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Praterie",
+    "partite_giocata": 606,
+    "vittorie_su_100": 48.2
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Praterie",
+    "partite_giocata": 606,
+    "vittorie_su_100": 48.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Campi giurati",
+    "partite_giocata": 591,
+    "vittorie_su_100": 46.4
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Campi giurati",
+    "partite_giocata": 591,
+    "vittorie_su_100": 46.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Mercato",
+    "partite_giocata": 622,
+    "vittorie_su_100": 45.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Taglio viperico",
+    "partite_giocata": 770,
+    "vittorie_su_100": 45.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Mercato",
+    "partite_giocata": 622,
+    "vittorie_su_100": 45.5
+   },
+   {
+    "mazzo": "botanico-bis",
+    "carta": "Taglio viperico",
+    "partite_giocata": 770,
+    "vittorie_su_100": 45.5
+   }
+  ],
+  "botanico_vince_su_100": 50.0,
+  "intervallo_95_botanico": [
+   47.8,
+   52.2
+  ]
+ }
+}

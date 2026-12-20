@@ -4,9 +4,9 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 ## Pool incompleti (proxy dichiarati)
 
-- **Luce**: POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) e, tra le altre carte, Angelus Novus, Rosario, Ripristino creature, Architettare, Serenità e Confinamento; mancano creature e Strutture Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.
-- **Meccanico**: POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 1 Magia; un mazzo puro da 30 è impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata.
-- **Sangue**: POOL PARZIALE: Sangue ha 7 Terreni propri (con Purghe di Porcupine e Necrosi già nel pool) e 4 tipi di creatura Sangue (Zombo, Muro di carne, Ragno delle fogne, Becchino Benson), ma nessuna Magia reliquia con Sangue nel costo: Contratto vampirico non ha bersagli nel pool attuale e Psicoemorragia richiede mana Mente che i Terreni Sangue non producono. Il mazzo Sangue del simulatore è Sangue + generiche dichiarate; nessuna carta Sangue è stata inventata.
+- **Luce**: POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli), 3 creature proprie (Angelus Novus, Paladino di Combrance, Urlatore onesto) e nessuna Struttura Luce propria. I mazzi 'Luce' di gioco e simulatore restano proxy con splash Botanico, marcati come tali, finché Godot e simulatore non vengono aggiornati. Nessuna carta Luce è stata inventata.
+- **Meccanico**: POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata.
+- **Sangue**: POOL AGGIORNATO: Sangue ha ora anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue: Contratto vampirico ha ora bersagli nel pool. Il mazzo Sangue del simulatore resta quello precedente finché il simulatore non viene aggiornato; nessuna carta Sangue è stata inventata.
 
 ## Glossario (parole chiave definite una volta)
 
@@ -50,13 +50,18 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Cura** — Curare una creatura: rimuovere tutti i danni da essa, riportandola alla sua vita massima; non aumenta la vita massima e non rianima creature al cimitero. Curare una Struttura: rimuovere tutti i colpi subiti. Le cure a un giocatore fanno guadagnare vita come scritto sulla carta.
 - **Sorpassare** — Questa creatura attacca direttamente il giocatore avversario: non può essere difesa da creature e non attacca Strutture. Le Magie trappola della lane attaccata non si innescano per il suo attacco.
 - **Furtivo** — Questa creatura può attaccare in qualunque lane avversaria, non solo in quella davanti a lei. Può ricevere attacchi (essere scelta come difensore) solo da creature nella lane davanti a lei.
-- **Macina X** — Metti le prime X carte del mazzo di quel giocatore nel suo cimitero. Se il mazzo ha meno di X carte, Macina quelle che restano: Macinare non fa perdere vita per mazzo finito.
-- **Imprigionata** — Una creatura Imprigionata resta in campo nella lane in cui è imprigionata, ma non può attaccare, difendere, spostarsi né entrare o uscire da una Struttura, e le sue abilità attivate non possono essere usate. Può essere bersaglio di Magie e subire danni ed effetti.
+- **Macina X** — Metti le prime X carte del mazzo di quel giocatore nel suo cimitero. Se il mazzo ha meno di X carte, Macina quelle che restano: Macinare fino a svuotare il mazzo non fa perdere da solo, ma chi deve pescare da un mazzo vuoto perde (vedi Mazzo vuoto / pescare).
+- **Imprigionata** — Una creatura Imprigionata resta in campo nella lane in cui è imprigionata, ma non può attaccare, difendere, spostarsi né entrare o uscire da una Struttura, e le sue abilità attivate non possono essere usate. Può essere bersaglio di Magie e subire danni ed effetti. Si libera solo come scritto sulla carta che l'ha imprigionata (per Prigioni di Saegan: pagando vita pari al suo costo totale, minimo 1, oppure se quella Struttura lascia il campo).
 - **Contatore Sangue** — Contatore che si accumula su Caveau sinistro: 1 per ogni creatura che va al cimitero in quella lane. Rimuovendone 1, infliggi 1 danno a una creatura bersaglio. Se il Terreno lascia il campo, i Contatori Sangue su di esso vanno persi.
 - **Cristallo di mana** — Token oggetto creato da effetti che creano un token Cristallo di mana. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
 - **Aperta** — Un Terreno Aperto non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.
 - **Letale** — Una creatura con Letale uccide ogni creatura a cui infligge danno, indipendentemente dalla vita che le resterebbe. Se tutto il danno viene prevenuto, Letale non uccide.
 - **Ciclo 1** — Invece di giocare questa carta, in fase principale o secondaria puoi scartarla dalla mano: crea 1 token Cristallo di mana. La carta scartata va al cimitero.
+- **Drenaggio** — Ogni volta che una creatura con Drenaggio infligge danno, il suo controllore guadagna vita pari a quel danno. Vale per il danno da combattimento e per il danno inflitto dalle abilità di quella creatura; il danno prevenuto non fa guadagnare vita. Più Drenaggio sulla stessa creatura non si cumula.
+- **Patto di sangue** — Patto di Villa Morte: una creatura coperta da Villa Morte non può uscire finché non ha completato 3 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1 in modo permanente, minimo 1, e la sua vita attuale non supera la nuova vita massima. Se Villa Morte viene distrutta prima, la creatura si scopre nella stessa lane senza completare il patto e senza la riduzione di vita massima.
+- **Scudo** — Counter Scudo: se una creatura con un counter Scudo sta per subire danno o essere distrutta, rimuovi un counter Scudo da essa: previeni tutto quel danno oppure impedisci quella distruzione. Non impedisce sacrificio, esilio, riduzione della vita massima né effetti che mandano la creatura al cimitero senza distruggerla. Paladino di Combrance entra in campo con un counter Scudo.
+- **Bolla di sangue** — Token oggetto creato da Amuleto spinato ogni volta che una creatura del suo controllore va al cimitero. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
+- **Mazzo vuoto / pescare** — Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.
 
 ## Carte
 
@@ -965,6 +970,86 @@ Magia rapida · 4 Botanico · stato: definitiva
 
 Rapida — Puoi pagare 4 vegetali invece del costo di mana di questa carta. Le creature che controlli hanno +3 vita massima fino alla fine del turno.
 
+### Severance
+Magia normale · — · stato: definitiva
+
+Perdi metà della tua vita attuale, arrotondata per eccesso. Un giocatore bersaglio Macina un numero di carte pari a metà del suo mazzo, arrotondato per eccesso.
+
+### Rubino dell'immortalità
+Magia trappola · 5 Generico · stato: definitiva
+
+Trappola — All'inizio del tuo turno, se non hai carte in mano, rivela questa carta: guadagni vita pari alla tua vita attuale, raddoppiandola. Poi questa carta va al cimitero.
+
+### Amuleto spinato
+Magia reliquia · 2 Sangue · stato: definitiva
+
+Reliquia. Mantenimento normale: 1 vita; se non paghi, distruggi questa carta. Innesco — Ogni volta che una creatura che controlli va al cimitero, crea un token Bolla di sangue.
+
+### Statua di sangue
+Magia reliquia · 3 Sangue, 1 Generico · stato: definitiva
+
+Reliquia. Attivata — Sacrifica una creatura che controlli: una creatura bersaglio acquisisce Drenaggio in modo permanente.
+
+### Villa Morte
+Struttura · 2 Sangue, 2 Generico · stato: definitiva
+
+Patto di sangue — Una creatura coperta da questa Struttura non può uscire finché non ha completato 3 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1 in modo permanente, minimo 1, e la sua vita attuale non supera la nuova vita massima.
+
+### Castello soffrire
+Struttura · 4 Sangue · stato: definitiva
+
+Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura subisce 1 danno, ottiene +1 attacco in modo permanente e acquisisce Incorruttibile in modo permanente.
+
+### Prigioni di Saegan
+Struttura · 2 Sangue, 1 Generico · stato: definitiva
+
+Attivata (fase principale o secondaria) — Se hai perso vita in questo turno, paga 3 mana Sangue: una creatura bersaglio scoperta diventa Imprigionata finché questa Struttura resta in campo. Il controllore di una creatura Imprigionata da questa Struttura può liberarla in fase principale o secondaria del suo turno pagando vita pari al costo totale di quella creatura, minimo 1.
+
+### Fumatore incallito
+Creatura · Non-morto · 2 Sangue 2/1 · stato: definitiva
+
+Continuo — Finché hai perso vita in questo turno, questa creatura ha Sorpassare.
+
+### Necropoli
+Terreno · produce 1 Sangue, 1 slot Struttura · stato: definitiva
+
+Innesco — Ogni volta che una creatura in questa lane va al cimitero, puoi pagare 2 vita. Se lo fai, crea in questa lane un token creatura Zombie 1/1.
+
+### Valanga di sangue
+Magia normale · 6 Sangue · stato: definitiva
+
+Ciascun giocatore sceglie un Terreno che controlla. Distruggi quei Terreni e tutto ciò che si trova nelle loro lane: Strutture, creature coperte o scoperte, Magie trappola piazzate e Incantesimi su quei Terreni.
+
+### Paladino di Combrance
+Creatura · Umano Guerriero · 3 Luce, 1 Generico 4/4 · stato: definitiva
+
+Entra in campo con un counter Scudo.
+
+### Urlatore onesto
+Creatura · Umano Guerriero · 3 Luce 3/2 · stato: definitiva
+
+Continuo — Le creature Umano che controlli hanno +1 attacco.
+
+### Cataclisma divino
+Magia normale · 6 Luce · stato: definitiva
+
+Distruggi tutte le Strutture e tutte le creature in campo, coperte o scoperte.
+
+### Tempesta mentale
+Magia normale · 6 Mente · stato: definitiva
+
+Fai tornare in mano dei rispettivi proprietari tutte le creature e tutte le Strutture in campo, coperte o scoperte. I token che tornerebbero in mano scompaiono invece.
+
+### Terremoto meccanico
+Magia normale · 6 Meccanico · stato: definitiva
+
+Nelle prossime 3 fasi Produzioni di ciascun giocatore, a partire dalla prossima, i Terreni non producono mana. Le altre fonti di mana funzionano normalmente.
+
+### Ritorno all'humus
+Magia normale · 6 Botanico · stato: definitiva
+
+Distruggi tutte le Magie reliquia in campo.
+
 ### Zombie
 Creatura · Token Zombie · — 1/1 · stato: token/forma
 
@@ -974,3 +1059,8 @@ Token creatura Zombie 1/1. Nessuna abilità.
 Magia oggetto · — · stato: token/forma
 
 Token oggetto. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non occupa slot e non può essere attaccato.
+
+### Bolla di sangue
+Magia oggetto · — · stato: token/forma
+
+Token oggetto. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non occupa slot Struttura e non può essere attaccato.

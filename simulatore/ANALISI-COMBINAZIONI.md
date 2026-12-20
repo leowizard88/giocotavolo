@@ -1,5 +1,100 @@
 # Analisi combinazioni mazzi — statistiche e problemi
 
+## Carte nuove 2026-12-20 sera (16 carte + token Bolla, pool 200)
+
+Implementate nel simulatore dai testi definitivi in `../carte-testi.json`
+(letto, non toccato) e dal glossario: Severance (meta' vita per eccesso,
+Macina meta' mazzo per eccesso), regola generale chi non puo' pescare
+perde con precedenza di Porta sul futuro (mazzo finito con Porta = vittoria),
+Amuleto spinato (mantenimento 1 vita, Bolla di sangue a creatura che va al
+cimitero), Statua di sangue (Drenaggio permanente), Villa Morte (Patto:
+coperta 3 turni, uscita con -1 vita massima), Castello soffrire (coperta:
+1 danno, +1 attacco, Incorruttibile), Prigioni di Saegan, Fumatore
+incallito (Sorpassare se vita persa questo turno), Necropoli, Rubino
+dell'immortalita', Paladino di Combrance (Scudo: previene un danno intero
+o una distruzione), Urlatore onesto, e le 5 magie di massa da 6
+(Cataclisma divino, Tempesta mentale, Terremoto meccanico, Valanga di
+sangue, Ritorno all'humus). Incorruttibile non protegge dagli effetti di
+massa (non bersagliano). Mazzi Sangue/Luce/Mente/Meccanico/Botanico
+aggiornati con le nuove; matchup 2000 partite ciascuno contro il
+riferimento (mazzo Botanico aggiornato, `botanico-bis`), posti scambiati,
+semi accoppiati base 20261221, timeout 0. Codice
+`matchup_carte_nuove_sera.py`, dati `risultati-carte-nuove-sera-2000.json`,
+grafici 28-30 in `grafici-combinazioni/`. Test: 120 verdi (7 nuovi).
+
+| Mazzo aggiornato | Vittorie su 2000 | Su 100 | Durata mediana (turni) |
+|---|---|---|---|
+| Sangue | 1210 | 60 | 14 |
+| Luce (proxy) | 826 | 41 | 13 |
+| Mente | 708 | 35 | 15 |
+| Meccanico (proxy) | 729 | 36 | 15 |
+| Botanico (mirror) | 1000 | 50 | 13 |
+
+Carte nuove quando giocate (partite in cui giocata, vittorie su 100,
+aggregato 5 matchup; correlazione con selezione, non causa): Urlatore
+onesto 825/77, Paladino di Combrance 1007/72, Amuleto spinato 749/67,
+Severance 1053/66, Fumatore incallito 1673/64, Statua di sangue 619/64,
+Necropoli 725/62, Prigioni di Saegan 855/61, Ritorno all'humus 263/59,
+Valanga di sangue 276/59, Villa Morte 769/59, Rubino dell'immortalita'
+3473/58, Castello soffrire 678/50, Tempesta mentale 51/20, Cataclisma
+divino 11 giocate totali, Terremoto meccanico 3 giocate totali.
+Effetti registrati su 10000 partite: Drenaggio 3245 vita guadagnata,
+Severance lanciata 1258 volte, Bolle create 805 e usate 671, Statua
+attivata 806, tick Castello soffrire 1235, Prigioni imprigiona 214 e
+uscita pagata 133, Zombie da Necropoli 239, Rubino innescato 379,
+sconfitte per mazzo finito 146, Patto di Villa Morte completato 12.
+
+### Problemi, carte rotte o inutili
+
+- **Cataclisma divino quasi ingiocabile**: costa 6 Luce, ma con 3 lane la
+  produzione Luce massima dai Terreni Luce e' 5 (Luria 2 + Rovine 2 +
+  Monti 1); lanciato 11 volte in 10000 partite, solo con Piedistallo
+  promateriale. Senza un Terreno Luce piu' grosso o un costo diverso e'
+  una carta morta in mazzo.
+- **Terremoto meccanico quasi ingiocabile**: 6 Meccanico richiede Yorkweather
+  1 + Centrale 2 + Big EB 3 nelle 3 lane insieme; lanciato 3 volte.
+- **Tempesta mentale debole**: 51 lanci, 20 vittorie su 100 quando giocata.
+  Rimbalza anche le proprie e il Botanico rigioca tutto a poco; l'IA la
+  lancia solo da dietro, ma il campione dice che non ribalta.
+- **Sangue sopra il riferimento (60 su 100)** con il pacchetto nuovo:
+  Severance a costo 0 lanciata 1258 volte (66 su 100 quando giocata, 70 nel
+  solo mazzo Sangue) piu' Amuleto che col mantenimento abilita ogni turno
+  Fumatore incallito e Prigioni, e Statua/Drenaggio che ha reso 3245 vita.
+  Severance e' la candidata principale a essere rotta: gratis, dimezza il
+  mazzo avversario e la perdita di vita e' spesso un vantaggio nel mazzo
+  Sangue (innesca Sorpassare/Prigioni).
+- **Urlatore onesto e Paladino di Combrance fortissimi quando giocati**
+  (77 e 72 su 100) ma il mazzo Luce resta a 41: il resto del mazzo proxy
+  non regge, le due creature da sole non bastano.
+- **Villa Morte quasi mai completata**: giocata in 769 partite, Patto
+  completato 12 volte. Coprire 3 turni per uscire con -1 vita massima e'
+  quasi sempre un malus; l'IA la usa solo come rifugio per creature di
+  valore minacciate. Come scritta e' la struttura piu' debole del pacchetto.
+- **Rubino dell'immortalita' innesco raro**: piazzato 3852 volte (entrambi
+  i lati, il riferimento lo gioca in ogni matchup), innescato 379 (10 su
+  100 piazzamenti). Mano vuota a inizio turno succede poco; 5 generici per
+  questo sono tanti, anche se quando parte raddoppia la vita.
+- Mente 35 e Meccanico 36 su 100 contro il riferimento: le nuove non li
+  risollevano (Tempesta/Terremoto quasi mai lanciate, Severance in Mente
+  58 su 100 quando giocata ma il mazzo resta indietro).
+
+### Ambiguita' e limiti dichiarati
+
+- Riferimento = mazzo Botanico aggiornato (`botanico-bis`, copia identica:
+  il mirror Botanico fa 1000-1000 per costruzione con semi accoppiati).
+  Luce e Meccanico restano proxy con splash, non mazzi puri.
+- IA euristica: magie di massa solo se il campo avversario vale almeno
+  6-8 piu' del proprio (reliquie/produzione per Ritorno/Terremoto);
+  Severance solo con mazzo avversario corto o vita alta, mai se farebbe
+  vincere la Porta avversaria; Bolla usata nelle proprie fasi (il testo
+  dice in qualunque momento: niente uso in risposta nel turno avversario);
+  Statua/Prigioni 1 attivazione per turno per copia (il testo non lo
+  limita, ma il sacrificio/il mana limitano gia'); Villa Morte coperta
+  solo come rifugio. Numeri = forza contro questa IA, non gioco umano.
+- Token creati dai trigger durante una magia di massa sopravvivono
+  (snapshot simultaneo); Scudo impedisce la distruzione da Cataclisma/
+  Valanga ma non il rimbalzo di Tempesta ne' il sacrificio.
+
 ## Dopo nerf Sangue e 18 carte nuove 15:11 (pool 181 + 2 token, semi freschi)
 
 Partite giocate: **142880**, timeout 0, crash simulatore **74**, primo vince 50 su 100, durata mediana 16 turni, media 19. Mazzo piu' forte nel round-robin finale: evoluto-064 70 su 100 (Sangue, midrange).

@@ -225,7 +225,7 @@ class TestLuceMeccanico(unittest.TestCase):
         g.refresh_auras(p); self.assertEqual((cr.atk,cr.hp),(2,2))
         set_terrain(g,p,"Big EB 7600",0)
         cr2=add(g,p,"G.R. Imperfect Machine",lane=0)
-        self.assertEqual((cr2.atk,cr2.hp),(2,2))  # BAL Big EB aura +1/+1
+        self.assertEqual((cr2.atk,cr2.hp),(3,3))  # aure globali testo: York +1/+1 e Big EB +1/+1
     def test_centrale_sconto_sacrificio(self):
         g=fresh("meccanico","meccanico"); p,opp=g.players
         set_terrain(g,p,"Centrale di produzione R-13",0)
@@ -273,7 +273,9 @@ class TestLuceMeccanico(unittest.TestCase):
         self.assertEqual(robot.name,"G.R. Evolving Machine 0.2"); self.assertTrue(robot.trascendenza)
         robot.exp=5; p.ingranaggi=30; g.activations(p,opp)
         self.assertEqual(robot.name,"G.R. Perfect Machine"); self.assertTrue(robot.doppio_colpo)
-        ing=add(g,p,"Ingegnere"); add(g,p,"Rottami")
+        ing=add(g,p,"Ingegnere"); rot=add(g,p,"Rottami")
+        fond=[st for st in p.all_structures() if st.name=="Fonderia BioTech"][0]
+        ing.covered=fond; rot.covered=fond  # testo: coperti dalla stessa Fonderia
         p.ingranaggi=5; g.activations(p,opp)
         self.assertEqual(ing.name,"Ingegnere Mk II")
 
@@ -438,7 +440,7 @@ class TestMente(unittest.TestCase):
         g.play_spells(p,opp)
         self.assertIn("Pietra di legno",p.reliquie); self.assertEqual(p.life,19)
         self.assertEqual(p.mana.get("Mente",0),1)
-        p.reliquie.append("Pietra di Pulsar"); fix(g); p.reliquie_usate=set()
+        p.reliquie.append("Pietra di Pulsar"); fix(g); p.reliquie_usate=Counter()
         g.activations(p,opp); self.assertGreaterEqual(p.mana.get("Generico",0),2)
         # Congegno: creatura in cimitero, paga 3 vita pesca
         p.reliquie.append("Congegno per malati"); fix(g)
@@ -717,7 +719,7 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),183)  # 181 pool + 2 token (18 carte 15:11)
+        self.assertEqual(len(CARDS),200)  # 181 pool + 2 token (18 carte 15:11)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
@@ -891,7 +893,6 @@ class TestCarteNuove20261220(unittest.TestCase):
             g=play_game(23,deck_a=a,deck_b=b); g.check()
             self.assertEqual(sum(p.card_count() for p in g.players),60)
 
-if __name__=="__main__": unittest.main()
 
 class TestCarteNuove16_20261220(unittest.TestCase):
     """16 carte Leonardo 2026-12-20, pool 135. Incantesimi su Terreno con
@@ -903,7 +904,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
      "Testuggine temporale","Anziano","Architettare",
      "Stregone della solitudine","Endocanalizzatore"]
     def test_pool_tipi_costi_mazzi(self):
-        self.assertEqual(len(CARDS),183)
+        self.assertEqual(len(CARDS),200)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         from simulatore import ccost
         self.assertEqual(ctype("Pioggia"),"Incantesimo")
@@ -911,8 +912,8 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         self.assertEqual(ccost("Necrosi"),{"Sangue":1,"Generico":2})
         self.assertEqual(ccost("Testuggine temporale"),{"Mente":4})
         self.assertEqual(ccost("Endocanalizzatore"),{"Mente":2,"Generico":1})
-        for c in ("Anziano","Stregone della solitudine","Endocanalizzatore",
-                  "Igiene mentale","Porta sul futuro","Banca della memoria"):
+        for c in ("Stregone della solitudine","Endocanalizzatore",
+                  "Porta sul futuro"):  # Anziano/Igiene/Banca memoria fuori (16 nuove sera)
             self.assertIn(c,DECKS["mente"]["carte"],c)
         for c in ("Ripristino creature","Serenità",
                   "Piedistallo promateriale","Architettare","Soldato di pietra"):
@@ -1115,6 +1116,9 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         add(g3,x,"Stregone della solitudine")
         agr=add(g3,x,"Agricoltore solitario")
         sede=add_st(g3,x,"Sede del seme")
+        # setup manuale: l'entrata da solo ha gia' pescato e consumato il
+        # trigger "prima pesca del turno"; qui si testa la pesca successiva
+        for c in x.all_creatures(): c.stregone_turno=-1
         g3.draw_card(x,"test")
         self.assertIs(agr.covered,sede)
         # Cannibale di pietra: alla morte distrugge reliquia bersaglio
@@ -1191,7 +1195,7 @@ class TestSangueBotanico28(unittest.TestCase):
      "Taglio viperico","Deformazione innaturale","Blob di liane",
      "Fantasma silvestre"]
     def test_pool_mazzi_costi(self):
-        self.assertEqual(len(CARDS),183)
+        self.assertEqual(len(CARDS),200)
         for c in self.NUOVE+["Zombie","Cristallo di mana"]:
             self.assertIn(c,CARDS,c)
         from simulatore import ccost
@@ -1201,11 +1205,11 @@ class TestSangueBotanico28(unittest.TestCase):
         for name in ("sangue","botanico"):
             self.assertEqual(validate_deck(DECKS[name]["carte"]),[],name)
             self.assertEqual(len(DECKS[name]["carte"]),30)
-        # Contratto/Psicoemorragia fuori dal mazzo Sangue: nessun bersaglio
-        # reliquia Sangue nel pool, nessuna produzione Mente Sangue.
+        # Contratto fuori dal mazzo Sangue (ora le reliquie Sangue esistono:
+        # Amuleto/Statua, 2026-12-20 sera)
         self.assertNotIn("Contratto vampirico",DECKS["sangue"]["carte"])
-        self.assertFalse(any(ctype(c)=="Magia reliquia" and "Sangue" in ccost(c)
-                             for c in CARDS))
+        self.assertTrue(any(ctype(c)=="Magia reliquia" and "Sangue" in ccost(c)
+                            for c in CARDS))
     def test_terreni_tick_e_fiume_marino(self):
         g=fresh("sangue","botanico"); p,opp=g.players
         zombo=add(g,p,"Zombo",1); muro=add(g,p,"Muro di carne",1)
@@ -1255,7 +1259,7 @@ class TestSangueBotanico28(unittest.TestCase):
         p.grave.append("Zombo"); fix(g)
         p.hand=["Rianimare"]; p.mana=Counter({"Sangue":2,"Generico":1}); fix(g)
         g.play_spells(p,opp)
-        self.assertTrue(any(c.name in ("Zombo","Soldato di pietra") for c in p.lanes[1].creatures))  # IA sceglie la migliore costo<=3
+        self.assertTrue(any(c.name in ("Zombo","Soldato di pietra","Fumatore incallito") for c in p.lanes[1].creatures))  # IA sceglie la migliore costo<=3
         # Emomagia: sacrifica Muro 0/4, +4 vita (e +2 alla morte del Muro)
         muro=add(g,p,"Muro di carne",1); p.life=10
         p.hand=["Emomagia"]; p.mana=Counter({"Sangue":3}); fix(g)
@@ -1274,9 +1278,13 @@ class TestSangueBotanico28(unittest.TestCase):
         p.mana=Counter({"Sangue":2}); life=p.life; fix(g)
         g.play_spells(p,opp)  # -2 vita, +2 Sangue: sblocca Cannibale
         self.assertEqual(p.life,life-2); self.assertEqual(p.mana["Sangue"],3)
-        # Contratto senza reliquia Sangue nel mazzo: IA non lo gioca
+        # Contratto: ora nel mazzo Sangue ci sono reliquie Sangue
+        # (Amuleto/Statua): IA lo gioca e tutora la piu' costosa rimasta
         p.hand=["Contratto vampirico"]; p.mana=Counter({"Sangue":2}); fix(g)
-        g.play_spells(p,opp); self.assertIn("Contratto vampirico",p.hand)
+        g.play_spells(p,opp)
+        self.assertNotIn("Contratto vampirico",p.hand)
+        self.assertTrue(any(c in ("Amuleto spinato","Statua di sangue")
+                            for c in p.hand))
     def test_vortice_fango_paura(self):
         g=fresh("botanico","sangue"); p,opp=g.players
         set_terrain(g,opp,"Campi di fango",1)
@@ -1394,7 +1402,7 @@ class TestCarte1511(unittest.TestCase):
      "Grande tundra piangente","Mecenate erbivoro","Malumaca",
      "Fauno performativo","Richiamo della natura"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),183)
+        self.assertEqual(len(CARDS),200)
         for c in self.NUOVE: self.assertIn(c,CARDS,c)
         from simulatore import ccost, CARDS as C2
         self.assertEqual(C2["Lande di cemento"][4],{"Generico":4})
@@ -1503,7 +1511,8 @@ class TestCarte1511(unittest.TestCase):
         a=add(g3,r,"Maiale",1); b=add(g3,r,"Negania dei Fiori",1)
         a.sick=False; b.sick=False
         # contrattacco stimato alto: avversario grosso in lane libera
-        set_terrain(g3,o3,"Praterie",0); set_terrain(g3,o3,"Campi giurati",2)
+        set_terrain(g3,o3,"Boschi di sempricerna",0)
+        set_terrain(g3,o3,"Grande tundra piangente",2)
         add(g3,o3,"Grande uomo verdura",0); add(g3,o3,"Grande uomo verdura",2)
         r.life=8  # contrattacco stimato 6 >= vita-3: Richiamo utile
         r.hand=["Richiamo della natura"]; r.mana=Counter(); fix(g3)
@@ -1515,3 +1524,329 @@ class TestCarte1511(unittest.TestCase):
                     ("botanico","mente"),("luce","meccanico")]:
             g=play_game(97,deck_a=a,deck_b=b); g.check()
             self.assertEqual(sum(p.card_count() for p in g.players),60,(a,b))
+
+
+class TestCarteNuoveSera20261220(unittest.TestCase):
+    """16 carte Leonardo 2026-12-20 sera + token Bolla, pool 200.
+    Testi/glossario definitivi in carte-testi.json (non toccato)."""
+    NUOVE=["Severance","Amuleto spinato","Statua di sangue","Villa Morte",
+     "Castello soffrire","Prigioni di Saegan","Fumatore incallito","Necropoli",
+     "Rubino dell'immortalità","Paladino di Combrance","Urlatore onesto",
+     "Cataclisma divino","Tempesta mentale","Terremoto meccanico",
+     "Valanga di sangue","Ritorno all'humus"]
+    def test_pool_costi_mazzi(self):
+        self.assertEqual(len(CARDS),200)
+        for c in self.NUOVE+["Bolla di sangue"]: self.assertIn(c,CARDS,c)
+        from simulatore import ccost
+        self.assertEqual(ccost("Severance"),{})
+        self.assertEqual(ccost("Statua di sangue"),{"Sangue":3,"Generico":1})
+        self.assertEqual(ccost("Rubino dell'immortalità"),{"Generico":5})
+        self.assertEqual(ccost("Cataclisma divino"),{"Luce":6})
+        self.assertEqual(CARDS["Necropoli"][4],{"Sangue":1})
+        self.assertEqual(CARDS["Necropoli"][5],1)
+        in_decks=set()
+        for d in DECKS.values(): in_decks.update(d["carte"])
+        for c in self.NUOVE: self.assertIn(c,in_decks,c)
+        for name in ("sangue","luce","mente","meccanico","botanico"):
+            self.assertEqual(validate_deck(DECKS[name]["carte"]),[],name)
+    def test_severance_e_mazzo_vuoto_porta(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        p.life=21; opp.grave.extend(opp.deck[15:]); opp.deck=opp.deck[:15]
+        p.hand=["Severance"]; fix(g); g.turn=5
+        g.play_spells(p,opp)
+        self.assertEqual(p.life,10)          # perde 11 (meta' per eccesso)
+        self.assertEqual(len(opp.deck),7)    # macina 8 (meta' per eccesso)
+        self.assertTrue(g.lost_life_this_turn(p))
+        # chi non puo' pescare perde; Porta ha precedenza e vince
+        g2=fresh("mente","botanico"); q,o2=g2.players
+        q.grave.extend(q.deck); q.deck=[]; fix(g2)
+        self.assertIsNone(g2.draw_card(q)); self.assertEqual(g2.winner,1)
+        g3=fresh("mente","botanico"); r,o3=g3.players
+        r.reliquie.append("Porta sul futuro")
+        r.grave.extend(r.deck); r.deck=[]; fix(g3)
+        self.assertIsNone(g3.draw_card(r)); self.assertEqual(g3.winner,0)
+    def test_amuleto_bolla_statua_drenaggio(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        p.reliquie.append("Amuleto spinato"); fix(g)
+        z=add(g,p,"Zombo",1); g.kill_creature(p,z,"test")
+        self.assertEqual(p.bolle,1)          # creatura al cimitero -> Bolla
+        tok=[c for c in p.lanes[1].creatures if c.name=="Zombie"][0]
+        g.kill_creature(p,tok,"test")
+        self.assertEqual(p.bolle,1)          # token non va al cimitero
+        opp.life=3; g.activations(p,opp)     # Bolla letale in faccia
+        self.assertEqual(g.winner,0); self.assertEqual(p.bolle,0)
+        # Statua: sacrifica fodder, bersaglio acquisisce Drenaggio
+        g2=fresh("sangue","botanico"); q,o2=g2.players
+        q.reliquie.append("Statua di sangue"); fix(g2)
+        big=add(g2,q,"Becchino Benson",1); fod=add(g2,q,"Zombo",1)
+        g2.activations(q,o2)
+        self.assertTrue(big.drenaggio); self.assertNotIn(fod,q.lanes[1].creatures)
+        life=q.life; g2.face_damage(q,o2,big,1)
+        self.assertEqual(q.life,life+big.atk)  # Drenaggio in faccia
+    def test_villa_castello_prigioni_fumatore(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        villa=add_st(g,p,"Villa Morte",1)
+        cr=add(g,p,"Becchino Benson",1); cr.covered=villa; cr.covered_turns=2
+        p.mana=Counter({"Generico":1}); fix(g)
+        g.cover_move(p,opp)
+        self.assertIs(cr.covered,villa)      # prima di 3 turni non esce
+        cr.covered_turns=3; p.moved=False
+        g.cover_move(p,opp)
+        self.assertIsNone(cr.covered); self.assertEqual(cr.maxhp,2)  # -1 max
+        # Castello: tick inizio turno, 1 danno alla coperta, +1 atk, Incorr.
+        cast=add_st(g,p,"Castello soffrire",1)
+        cr2=add(g,p,"Zombo",1); cr2.covered=cast
+        g.turn=10; g.play_turn(0)
+        self.assertTrue(cr2.incorruttibile); self.assertGreaterEqual(cr2.atk,3)
+        # Fumatore: Sorpassare solo se vita persa questo turno
+        g2=fresh("sangue","botanico"); q,o2=g2.players
+        fum=add(g2,q,"Fumatore incallito",1); fum.sick=False
+        blocker=add(g2,o2,"Grande uomo verdura",1)
+        g2.turn=7; self.assertFalse(g2.has_sorpassare(fum))
+        g2.lose_life(q,1,"test"); self.assertTrue(g2.has_sorpassare(fum))
+        life=o2.life; g2.combat(q,o2)
+        self.assertEqual(o2.life,life-2)     # diretto, niente difensore
+        # Prigioni: paga 3 Sangue dopo vita persa; uscita pagando costo
+        g3=fresh("sangue","botanico"); r,o3=g3.players
+        prig=add_st(g3,r,"Prigioni di Saegan",1)
+        preda=add(g3,o3,"Grande uomo verdura",1)
+        g3.turn=3; r.mana=Counter({"Sangue":3}); fix(g3)
+        g3.activations(r,o3)
+        self.assertFalse(preda.imprigionata)  # niente vita persa: no
+        g3.lose_life(r,1,"test"); g3.activations(r,o3)
+        self.assertTrue(preda.imprigionata)
+        life3=o3.life; g3.activations(o3,r)    # uscita: costo totale 5
+        self.assertFalse(preda.imprigionata); self.assertEqual(o3.life,life3-5)
+    def test_necropoli_rubino_paladino_urlatore(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        set_terrain(g,p,"Necropoli",1)
+        z=add(g,p,"Zombo",1); life=p.life
+        g.kill_creature(p,z,"test")
+        self.assertEqual(p.life,life-2)
+        self.assertTrue(any(c.name=="Zombie" for c in p.lanes[1].creatures))
+        # Rubino: inizio turno, mano vuota, raddoppia
+        g2=fresh("botanico","sangue"); q,o2=g2.players
+        q.lanes[1].trap="Rubino dell'immortalità"; q.hand=[]; q.life=9; fix(g2)
+        self.assertTrue(g2.check_rubino(q)); self.assertEqual(q.life,18)
+        # Paladino Scudo: previene primo danno e una distruzione
+        g3=fresh("luce","botanico"); r,o3=g3.players
+        set_terrain(g3,r,"Luria",1)
+        pal=add(g3,r,"Paladino di Combrance",1)
+        self.assertEqual(pal.scudo,1)
+        g3.damage_creature(r,pal,3,"test"); self.assertEqual(pal.hp,4)
+        pal.scudo=1; g3.kill_creature(r,pal,"test",destroy=True)
+        self.assertIn(pal,r.lanes[1].creatures); self.assertEqual(pal.scudo,0)
+        g3.kill_creature(r,pal,"sacrificio")  # sacrificio: Scudo non salva
+        self.assertNotIn(pal,r.lanes[1].creatures)
+        # Urlatore: umani tuoi +1 attacco, se stesso incluso
+        url=add(g3,r,"Urlatore onesto",1)
+        pal2=add(g3,r,"Paladino di Combrance",1); g3.refresh_auras(r)
+        self.assertEqual((url.atk,pal2.atk),(4,5))
+    def test_magie_di_massa(self):
+        # Cataclisma: tutto distrutto, Incorruttibile non protegge, Scudo si'
+        g=fresh("luce","sangue"); p,opp=g.players
+        set_terrain(g,p,"Luria",1)
+        pal=add(g,p,"Paladino di Combrance",1)
+        sold=add(g,opp,"Soldato di pietra",1)  # Incorruttibile
+        add_st(g,opp,"Granaio",1)
+        p.hand=["Cataclisma divino"]; p.mana=Counter({"Luce":6}); fix(g)
+        # IA lo lancia solo se conviene: campo avversario piu' prezioso
+        add(g,opp,"Grande uomo verdura",1); add(g,opp,"Negania dei Fiori",1)
+        g.play_spells(p,opp)
+        self.assertIn(pal,p.lanes[1].creatures)       # Scudo impedisce
+        self.assertNotIn(sold,opp.lanes[1].creatures) # Incorruttibile no
+        self.assertEqual(opp.lanes[1].structures,[])
+        # Tempesta: rimbalza creature/strutture, token scompaiono
+        g2=fresh("mente","botanico"); q,o2=g2.players
+        add(g2,o2,"Grande uomo verdura",1); add(g2,o2,"Negania dei Fiori",1)
+        add_st(g2,o2,"Granaio",1); add(g2,o2,"Zombie",1)
+        q.hand=["Tempesta mentale"]; q.mana=Counter({"Mente":6}); fix(g2)
+        g2.play_spells(q,o2)
+        self.assertIn("Grande uomo verdura",o2.hand)
+        self.assertIn("Granaio",o2.hand); self.assertNotIn("Zombie",o2.hand)
+        self.assertEqual(o2.all_creatures(),[])
+        # Terremoto: 3 fasi Produzioni a testa = 6 turni di giocatore
+        g3=fresh("meccanico","botanico"); r,o3=g3.players
+        add(g3,o3,"Grande uomo verdura",1)
+        set_terrain(g3,o3,"Boschi di sempricerna",0)
+        set_terrain(g3,o3,"Grande tundra piangente",2)
+        r.hand=["Terremoto meccanico"]; r.mana=Counter({"Meccanico":6})
+        g3.turn=9; fix(g3); g3.play_spells(r,o3)
+        self.assertEqual((g3.terremoto_da,g3.terremoto_a),(10,15))
+        g3.turn=12; self.assertEqual(g3.lane_production(o3.lanes[1]),{})
+        g3.turn=16; self.assertNotEqual(g3.lane_production(o3.lanes[1]),{})
+        # Valanga: lane scelta da ciascuno, Terreno incluso
+        g4=fresh("sangue","botanico"); a,b=g4.players
+        add(g4,b,"Grande uomo verdura",1); add(g4,b,"Negania dei Fiori",1)
+        add_st(g4,b,"Granaio",1)
+        a.hand=["Valanga di sangue"]; a.mana=Counter({"Sangue":6}); fix(g4)
+        g4.play_spells(a,b)
+        self.assertTrue(any(ln.terrain is None for ln in b.lanes))
+        # Ritorno all'humus: reliquie distrutte
+        g5=fresh("botanico","mente"); c,d=g5.players
+        d.reliquie.extend(["Porta sul futuro","Macinatore"]); fix(g5)
+        c.hand=["Ritorno all'humus"]; c.mana=Counter({"Botanico":6}); fix(g5)
+        g5.play_spells(c,d)
+        self.assertEqual(d.reliquie,[]); g5.check()
+    def test_partite_nuove_invarianti(self):
+        for a,b in [("sangue","botanico"),("luce","botanico"),("mente","botanico"),
+                    ("meccanico","botanico"),("botanico","sangue")]:
+            g=play_game(123,deck_a=a,deck_b=b); g.check()
+            self.assertEqual(sum(p.card_count() for p in g.players),60,(a,b))
+
+
+class TestAuditQualita20261220(unittest.TestCase):
+    """Audit carta-per-carta vs carte-testi.json: regressioni sui bug corretti."""
+    def test_praterie_slot_pieni_vita_massima(self):
+        g=fresh(); p=g.players[0]
+        set_terrain(g,p,"Praterie",0)
+        cr=add(g,p,"Maiale",lane=0)
+        self.assertEqual(cr.maxhp,1)
+        for st in ("Granaio","Caverna","Casa fungo"): add_st(g,p,st,0)
+        g.refresh_auras(p)
+        self.assertEqual(cr.maxhp,2); self.assertEqual(cr.hp,1)  # massima, non cura
+    def test_luria_coperte_in_altre_lane_e_rovine_lane_vuota(self):
+        g=fresh("luce","luce"); p=g.players[0]
+        set_terrain(g,p,"Luria",0); set_terrain(g,p,"Praterie",1); st=add_st(g,p,"Granaio",1)
+        for _ in range(3):
+            cr=add(g,p,"Fiore di pietra",lane=1); cr.covered=st
+        p.life=10; g.play_turn(0); self.assertGreaterEqual(p.life,11)
+        g2=fresh("luce","luce"); p2=g2.players[0]
+        set_terrain(g2,p2,"Rovine proibite",0); p2.life=10
+        g2.play_turn(0)
+        self.assertEqual(p2.effects["rovine_malus"],1)  # anche a lane vuota
+        self.assertLess(p2.life,10)  # nessuna vittima: perde 2 vita
+    def test_aure_globali_york_bigeb_foresta_cumulativa(self):
+        g=fresh("meccanico","meccanico"); p=g.players[0]
+        cr=add(g,p,"G.R. Imperfect Machine",lane=0)  # lane diversa da Yorkweather
+        set_terrain(g,p,"Praterie",0)
+        for st in ("Fonderia BioTech","Granaio","Caverna"): add_st(g,p,st,1)
+        g.refresh_auras(p); self.assertEqual((cr.atk,cr.hp),(2,2))
+        g2=fresh("luce","luce"); q=g2.players[0]
+        set_terrain(g2,q,"Foresta degli spiriti animali",0)
+        st=add_st(g2,q,"Granaio",0)
+        # nessun Animale/Spirito reale nel pool: sottotipo forzato per il test
+        from simulatore import CARDS as _C
+        animale=add(g2,q,"Maiale",lane=0)
+        orig=_C["Maiale"]; _C["Maiale"]=orig[:6]+("Animale Spirito",)+orig[7:]
+        try:
+            for _ in range(2):
+                sp=add(g2,q,"Maiale",lane=0); sp.covered=st
+            g2.refresh_auras(q)
+            self.assertEqual(animale.aura_atk,2)  # +1 per Spirito coperto, cumulativo
+        finally:
+            _C["Maiale"]=orig
+    def test_torturatore_niente_reliquia_e_florealizzazione_counter(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        opp.reliquie.append("Macinatore"); opp.hand=["Periodo"]; fix(g)
+        add(g,p,"Torturatore di Valdiria")
+        self.assertIn("Macinatore",opp.reliquie)  # testo: trappola o scarto, non reliquia
+        g2=fresh(); a,b=g2.players
+        cr=add(g2,b,"Negania dei Fiori"); cr.counters=1; cr.maxhp+=1; cr.hp+=1
+        cr.dolore=True; cr.scudo=1
+        a.hand=["Florealizzazione"]; a.mana=Counter({"Botanico":3,"Generico":1}); fix(g2)
+        g2.play_spells(a,b)
+        self.assertEqual(cr.name,"Fiore di pietra")
+        self.assertEqual(cr.counters,1)  # counter restano
+        self.assertEqual((cr.atk,cr.maxhp),(2,2))
+        self.assertFalse(cr.dolore); self.assertEqual(cr.scudo,0)
+    def test_magia_non_bersaglia_coperta(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        st=add_st(g,opp,"Granaio",1); cr=add(g,opp,"Negania dei Fiori"); cr.covered=st
+        self.assertIsNone(g.spell_target(opp))
+    def test_upgrade_gr_dopo_esperienza_completa(self):
+        g=fresh("meccanico","meccanico"); p,opp=g.players
+        add_st(g,p,"Fonderia BioTech"); add_st(g,p,"Raffinamento BioTech")
+        robot=add(g,p,"G.R. Imperfect Machine")
+        p.ingranaggi=3; g.activations(p,opp)
+        self.assertEqual(robot.name,"G.R. Evolving Machine 0.1")
+        for _ in range(4): g.gain_exp(p,robot)
+        self.assertEqual(robot.counters,1); self.assertTrue(robot.upgrade_ready)
+        p.ingranaggi=10; g.activations(p,opp)
+        self.assertEqual(robot.name,"G.R. Evolving Machine 0.2")
+    def test_triste_castello_uscita_bonus_e_studioso_sottotipo(self):
+        g=fresh(); p,opp=g.players
+        st=add_st(g,p,"Triste castello di Caroto")
+        cr=add(g,p,"Negania dei Fiori"); cr.covered=st; cr.depresso=True
+        p.mana=Counter({"Botanico":2,"Generico":1}); fix(g)
+        g.cover_move(p,opp)
+        self.assertIsNone(cr.covered); self.assertTrue(cr.incorruttibile)
+        self.assertEqual(p.rinvigorisci,1)
+        g2=fresh("mente","mente"); q,o2=g2.players
+        st2=add_st(g2,q,"Sala studi"); c2=add(g2,q,"Botanico zombie")
+        c2.covered=st2; c2.studia_turns=2; g2.cover_move(q,o2)
+        self.assertEqual(c2.counters,1)  # qualsiasi Studioso, non solo generico
+    def test_purghe_sigilla_e_mangiapietrame_monti(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        set_terrain(g,p,"Purghe di Porcupine",0)
+        morto=add(g,p,"Gigante severo",lane=0); fodder=add(g,p,"Ragno delle fogne",lane=0)
+        p.mana=Counter({"Sangue":2}); fix(g)
+        g.kill_creature(p,morto,"test")
+        self.assertIn(morto.card_name,[c.name for c in p.all_creatures()])
+        self.assertNotIn(fodder,p.all_creatures())
+        self.assertEqual(p.effects["purghe_sigilla"],1)
+        g2=fresh("luce","luce"); a,b=g2.players
+        set_terrain(g2,a,"Monti dei miracoli",0); add_st(g2,a,"Granaio",0)
+        a.monti_riuso=1; a.life=20; mano=len(a.hand)
+        a.hand=["Mangiapietrame"]; a.mana=Counter({"Generico":3}); fix(g2)
+        g2.play_spells(a,b)
+        self.assertEqual(a.life,16)  # due risoluzioni: -2 vita ciascuna
+        self.assertEqual(len(a.hand),4)  # pesca 2+2
+    def test_mercato_lane_e_malessere_clessidra_bonosma(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Mercato",0); add_st(g,p,"Sede del seme",1)
+        p.grave.append("Agricoltore solitario"); p.vegetali=5; fix(g)
+        g.activations(p,opp)
+        agr=[c for c in p.all_creatures() if c.name=="Agricoltore solitario"]
+        self.assertEqual(len(agr),1); self.assertEqual(agr[0].lane,0)
+        self.assertTrue(agr[0].sick)
+        g2=fresh(); a,b=g2.players
+        add_st(g2,a,"Sede del seme"); a.vegetali=6; a.life=10
+        add(g2,a,"Bonosmaitropekia"); a.reliquie.append("Clessidra vegetale"); fix(g2)
+        g2.activations(a,b)
+        self.assertGreaterEqual(a.life,14)  # 2 vegetali: +2 vita copiata da Bonosma
+    def test_doppio_colpo_secondo_in_faccia_e_raffinamento_coperta(self):
+        g=fresh("meccanico","botanico"); p,opp=g.players
+        robot=add(g,p,"G.R. Imperfect Machine"); robot.double_temp=True
+        robot.temp_atk+=2  # 3 attacco: uccide il difensore al primo colpo
+        add(g,opp,"Maiale"); vita=opp.life
+        g.combat(p,opp)
+        self.assertEqual(opp.life,vita-3)  # secondo attacco al giocatore
+        g2=fresh("meccanico","meccanico"); q=g2.players[0]
+        add_st(g2,q,"Raffinamento BioTech")
+        r2=add(g2,q,"G.R. Imperfect Machine")  # scoperta in lane col Raffinamento
+        g2.play_turn(0)
+        self.assertEqual(r2.raff_turns,0)  # deve essere coperta DA Raffinamento
+    def test_richiamo_non_cura_e_florastasia_morte_rinvigorisci(self):
+        g=fresh(); p,opp=g.players
+        cr=add(g,p,"Negania dei Fiori"); cr.hp=1
+        p.hand=["Richiamo della natura"]; p.mana=Counter({"Botanico":4})
+        add(g,p,"Maiale"); opp.life=3; fix(g)  # IA: contrattacco/doomed non garantiti
+        # effetto diretto tramite play_spells solo se IA lo gioca; altrimenti
+        # verifica la regola sul ramo effetto con mano forzata in secondaria
+        g.play_spells(p,opp,secondary=True)
+        if p.effects["richiamo_natura"]:
+            self.assertEqual(cr.hp,1); self.assertEqual(cr.maxhp,5)
+        g2=fresh(); a=g2.players[0]
+        add_st(g2,a,"Sede del seme"); a.vegetali=5
+        flora=add(g2,a,"Florastasia Papvonka")
+        g2.kill_creature(a,flora,"test")
+        self.assertEqual(a.rinvigorisci,1)  # anche se muore lei stessa
+    def test_pietre_reliquia_una_per_copia(self):
+        g=fresh(); p,opp=g.players
+        p.reliquie.extend(["Pietra di Pulsar","Pietra di Pulsar"]); fix(g)
+        g.activations(p,opp)
+        self.assertEqual(p.mana.get("Generico",0),4)  # 2 copie, 2 mana ciascuna
+    def test_stregone_sposta_in_altra_lane_e_sospesa_tick(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        set_terrain(g,p,"Cava di cristalloidi",0)
+        st=add_st(g,p,"Sala studi",0)
+        cr=add(g,p,"Studioso generico",lane=1)
+        self.assertTrue(g.stregone_move(p,opp))
+        self.assertEqual(cr.lane,0); self.assertIs(cr.covered,st)
+        g2=fresh(); a=g2.players[0]
+        cr2=add(g2,a,"Negania dei Fiori"); cr2.infected=True; cr2.suspended=2
+        hp=cr2.hp; g2.play_turn(0)
+        self.assertLess(cr2.hp,hp)  # Infetta tick anche da sospesa
+
+if __name__=="__main__": unittest.main()

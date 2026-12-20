@@ -256,18 +256,18 @@ func snapshot_for_client():
 				structs.append({"name":s.card.name,"hits":s.hits,"max_hits":s.max_hits,"level":s.get("level",1),"controllo":s.get("controllo",0),"covered_idx":covered_idx})
 			var cres=[]
 			for cr in st.creatures:
-				cres.append({"name":cr.card.name,"hp":cr.hp,"atk":cr.atk,"max_hp":cr.max_hp,"counters":cr.counters,"sick":cr.sick,"attacked":cr.attacked,"covered":cr.covered_by!=null,"depressed":cr.get("depressed",false),"pacified":cr.get("pacified",false),"furiosa":cr.get("furiosa",false),"studiato":cr.get("studiato",false),"transcendence":cr.get("transcendence",false),"token":cr.get("token",false)})
+				cres.append({"name":cr.card.name,"hp":cr.hp,"atk":cr.atk,"max_hp":cr.max_hp,"counters":cr.counters,"sick":cr.sick,"attacked":cr.attacked,"covered":cr.covered_by!=null,"depressed":cr.get("depressed",false),"pacified":cr.get("pacified",false),"furiosa":cr.get("furiosa",false),"studiato":cr.get("studiato",false),"transcendence":cr.get("transcendence",false),"token":cr.get("token",false),"scudo":cr.get("scudo",0),"drenaggio":cr.get("drenaggio",false),"patto_sangue":cr.get("patto_sangue",false),"imprigionato":cr.get("imprigionato",false),"covered_turns":cr.get("covered_turns",0),"incorruptible":cr.get("incorruptible",false)})
 			var ench=[]
 			for e in st.get("enchantments",[]): ench.append({"name":e.card.name,"turns":e.get("turns",0)})
 			lanes.append({"card":st.card.name,"age":st.age,"sangue":st.get("sangue",0),
 				"trap":(st.trap.name if (st.trap and local==0) else ("__coperta__" if st.trap else "")),
 				"traps_n":st.traps.size(),"structures":structs,"creatures":cres,"enchantments":ench})
 		var objs=[]
-		for o in p.objects: objs.append({"name":o.card.name,"accumulo":o.get("accumulo",0),"memoria":o.get("memoria",0)})
+		for o in p.objects: objs.append({"name":o.card.name,"accumulo":o.get("accumulo",0),"memoria":o.get("memoria",0),"token":o.get("token",false)})
 		ps.append({"life":p.life,"mana":p.mana,"vegetali":p.vegetali,"ingranaggi":p.ingranaggi,"conoscenza":p.conoscenza,
 			"hand":(p.hand.map(func(c): return c.name) if local==0 else []),"hand_n":p.hand.size(),"deck_n":p.deck.size(),
 			"graveyard":p.graveyard.map(func(c): return c.name),"esilio":p.esilio.map(func(c): return c.name if c is Dictionary else str(c)),
-			"objects":objs,"lanes":lanes})
+			"objects":objs,"lanes":lanes,"lost_life_this_turn":game.lost_life_this_turn(side),"terremoto":game.terremoto_prod[side]})
 	return {"players":ps,"turn_owner":1-game.turn_owner,"phase_idx":game.phase_idx,"turn_num":game.turn_num,
 		"moves_left":game.moves_left,"game_over":game.game_over,"pending_target":not game.pending_target.is_empty(),"log":game.log_queue.slice(max(0,game.log_queue.size()-14))}
 
