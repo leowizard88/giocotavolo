@@ -4,8 +4,9 @@ import math, os, re, random
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-EL = {"Sangue":(217,38,51),"Luce":(255,217,51),"Meccanico":(140,140,153),
-      "Mente":(64,115,242),"Botanico":(51,191,77),"Generico":(153,153,153)}
+# Palette identita' di mana (Leonardo): Meccanico MARRONE, generiche neutre/grigie.
+EL = {"Sangue":(196,32,44),"Luce":(222,168,32),"Meccanico":(141,88,42),
+      "Mente":(45,95,205),"Botanico":(43,145,74),"Generico":(138,135,128)}
 SYM = {"Sangue":"S","Luce":"L","Meccanico":"M","Mente":"Me","Botanico":"B","Generico":"G"}
 SERIF="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SERIF_R="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
@@ -35,11 +36,25 @@ def parse_cards():
     return cards
 
 def identity(c):
-    # fascia: elemento blu/verde/... + segmento grigio se costo generico (miste corrette)
-    ids=list(c["cost"].keys())
+    # Identita' come in gioco (main.gd): elementi del costo/produzione, Generico
+    # escluso se c'e' un elemento; generica pura = ["Generico"] (neutra).
+    ids=[k for k in c["cost"] if k!="Generico"]
     for k in c["prod"]:
         if k not in ids: ids.append(k)
     return ids or ["Generico"]
+
+def _mix(a,b,t):
+    return tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3))
+
+def _lum(c):
+    def f(v):
+        v=v/255.0
+        return v/12.92 if v<=0.03928 else ((v+0.055)/1.055)**2.4
+    return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2])
+
+def _contrast(a,b):
+    la,lb=_lum(a),_lum(b)
+    return (max(la,lb)+0.05)/(min(la,lb)+0.05)
 
 # ---------- drawing helpers (illustration window 36,120 .. 476,430) ----------
 W,H=512,720
@@ -1136,41 +1151,64 @@ def wrap(d,text,font,maxw):
     return lines
 
 def make_card(c):
-    img=Image.new("RGB",(W,H),(246,238,218)); d=ImageDraw.Draw(img)
     ids=identity(c)
-    # fascia laterale: split by identity colors
+    cols=[EL[k] for k in ids]
+    img=Image.new("RGB",(W,H),cols[0]); d=ImageDraw.Draw(img)
+    # Sfondo/cornice per identita' di mana: tinta unica per un elemento,
+    # gradiente multicolore coerente per le miste, neutro per le generiche.
+    for y in range(H):
+        t=y/(H-1)
+        if len(cols)==1:
+            col=_mix(_mix(cols[0],(255,252,240),0.20),_mix(cols[0],(20,14,8),0.16),t)
+        else:
+            pos=t*(len(cols)-1); i=min(int(pos),len(cols)-2)
+            col=_mix(cols[i],cols[i+1],pos-i)
+            col=_mix(col,(255,252,240),0.10*(1-t))
+        d.line([(0,y),(W,y)],fill=col)
+    # fascia laterale: segmenti dei colori identita'
     seg=H//len(ids)
     for i,k in enumerate(ids):
-        d.rectangle([0,i*seg,16,(i+1)*seg if i<len(ids)-1 else H],fill=EL[k])
+        y1=(i+1)*seg if i<len(ids)-1 else H
+        d.rectangle([0,i*seg,16,y1],fill=EL[k],outline=(30,24,18),width=2)
     d.rectangle([16,0,W-1,H-1],outline=(22,20,18),width=7)
-    # banner
-    d.rounded_rectangle([52,22,460,84],14,fill=(238,228,204),outline=(90,78,58),width=3)
+    avg=tuple(sum(col[i] for col in cols)//len(cols) for i in range(3))
+    banner=_mix(avg,(252,246,230),0.80)
+    box=_mix(avg,(252,248,236),0.90)
+    ink=(38,32,26)
+    assert _contrast(ink,banner)>7 and _contrast(ink,box)>7, (c["name"],banner,box)
+    d.rounded_rectangle([52,22,460,84],14,fill=banner,outline=_mix(avg,(30,24,18),0.45),width=3)
     for x in (52,460):
-        d.ellipse([x-13,40,x+13,66],fill=(150,140,125),outline=(90,78,58),width=2)
+        d.ellipse([x-13,40,x+13,66],fill=_mix(avg,(255,255,255),0.35),outline=(60,50,40),width=2)
     f=fit_font(c["name"],372,34)
     tw=d.textlength(c["name"],font=f)
-    d.text(((W-tw)/2+8,53),c["name"],font=f,fill=(40,34,28),anchor="lm")
-    # element symbol
-    d.ellipse([462,18,502,58],fill=EL[ids[0]],outline=(60,50,40),width=3)
+    d.text(((W-tw)/2+8,53),c["name"],font=f,fill=ink,anchor="lm")
+    for i,k in enumerate(ids):
+        d.pieslice([462,18,502,58],-90+i*360/len(ids),-90+(i+1)*360/len(ids),fill=EL[k])
+    d.ellipse([462,18,502,58],outline=(60,50,40),width=3)
     sf=ImageFont.truetype(SERIF,17)
-    d.text((482,38),SYM[ids[0]][0],font=sf,fill=(255,255,255),anchor="mm")
-    # illustration
+    sym_ink=(40,32,20) if ids[0]=="Luce" else (255,255,255)
+    d.text((482,38),SYM[ids[0]][0],font=sf,fill=sym_ink,anchor="mm",
+           stroke_width=2,stroke_fill=(40,32,24))
+    # illustrazione unica (invariata, ritagliata nella sua finestra:
+    # niente sbordature del motivo sulla cornice colorata)
     rng=random.Random(c["name"])
-    motif(d,c["name"],rng)
+    illus=Image.new("RGB",(W,H),(255,255,255))
+    motif(ImageDraw.Draw(illus),c["name"],rng)
+    img.paste(illus.crop((36,120,476,430)),(36,120))
+    d=ImageDraw.Draw(img)
     d.rectangle([36,120,476,430],outline=(70,58,44),width=4)
-    # type + pips
     tf=ImageFont.truetype(SERIF_R,25)
-    d.text((44,448),c["kind"]+(f" \u00b7 {c['slots']} slot Struttura" if c["kind"]=="Terreno" else ""),font=tf,fill=(50,44,36))
+    type_ink=(46,34,16) if ids==["Luce"] else (255,252,244)
+    d.text((44,448),c["kind"]+(" \u00b7 %d slot Struttura"%c["slots"] if c["kind"]=="Terreno" else ""),
+           font=tf,fill=type_ink,stroke_width=0 if ids==["Luce"] else 2,stroke_fill=(30,24,18))
     x=468
     pips=[]
     src=c["prod"] if c["kind"]=="Terreno" else c["cost"]
     for k,v in src.items(): pips += [k]*v
     for k in reversed(pips):
-        d.ellipse([x-26,446,x,472],fill=EL[k] if k!="Generico" else (238,238,238),outline=(70,64,56),width=3)
+        d.ellipse([x-26,446,x,472],fill=EL[k] if k!="Generico" else (232,230,224),outline=(40,34,28),width=3)
         x-=32
-    # description box
-    d.rounded_rectangle([40,486,472,676],10,fill=(250,246,232),outline=(35,32,28),width=5)
-    # testo completo dalla fonte unica: font ridotto finche' entra nel box, mai troncato
+    d.rounded_rectangle([40,486,472,676],10,fill=box,outline=(35,32,28),width=5)
     size=23
     while size>11:
         bf=ImageFont.truetype(SERIF_R,size)
@@ -1205,7 +1243,26 @@ def main():
         path=os.path.join(out,slug(c["name"])+".png")
         img.save(path)
         seen[c["name"]]=path
+    # audit duplicati: nomi, slug, file e illustrazioni tutti unici
+    import hashlib
+    names=[c["name"] for c in cards]; slugs=[slug(n) for n in names]
+    assert len(set(names))==len(names)==135 and len(set(slugs))==135
+    if not only:
+        hashes={}; illus={}
+        for c in cards:
+            path=os.path.join(out,slug(c["name"])+".png")
+            hashes[c["name"]]=hashlib.sha256(open(path,"rb").read()).hexdigest()
+            im=Image.open(path).crop((37,121,476,430))
+            illus[c["name"]]=hashlib.sha256(im.tobytes()).hexdigest()
+        assert len(set(hashes.values()))==135, "facce duplicate"
+        assert len(set(illus.values()))==135, "illustrazioni duplicate"
+        extra=sorted(f for f in os.listdir(out) if f.endswith(".png") and f[:-4] not in set(slugs))
+        assert not extra, ("png extra senza carta",extra)
+        from collections import Counter
+        print("palette audit:",dict(Counter("+".join(identity(c)) for c in cards)))
+        print("audit duplicati OK: 135 nomi/slug/facce/illustrazioni unici, nessuna png extra")
     print("generated",len(seen),"unique faces")
+
 
 if __name__=="__main__":
     main()

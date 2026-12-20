@@ -179,9 +179,11 @@ CARDS = {
  "Sfondacatrami": C("Magia normale",{"Mente":2,"Generico":1},0,0,{},"",False),
  # --- Carte nuove Leonardo 2026-12-20 (16 carte, pool 135) ---
  # Incantesimo: nuovo tipo, si attacca a un Terreno (lane) per N turni del
- # controllore del Terreno (turno di lancio incluso se e' il proprio);
- # non e' una Magia (niente trigger "giochi una Magia", niente counter
- # Necronegoziare/Manipolazione). Vedi README, sezione carte nuove 16.
+ # controllore del Terreno (turno di lancio incluso se e' il proprio).
+ # Glossario carte-testi.json: ai fini di inneschi ed effetti che riguardano
+ # le Magie giocate conta come una Magia (trigger "giochi una Magia", counter
+ # Necronegoziare/Manipolazione, Levitazione, Agorrare, sconti Magie, tutor
+ # Magia); in campo non e' creatura/Struttura/reliquia, non occupa slot.
  "Ripristino creature": C("Magia normale",{"Luce":1,"Generico":2},0,0,{},"",False),
  "Ripristino strutture": C("Magia normale",{"Generico":4},0,0,{},"",False),
  "Cannibale di pietra": C("Creatura",{"Generico":4},3,5,{},"Golem",False),
@@ -201,6 +203,10 @@ CARDS = {
  "Endocanalizzatore": C("Magia reliquia",{"Mente":2,"Generico":1},0,0,{},"",False,{"reliquia":True}),
 }
 def ctype(n): return CARDS[n][0]
+def is_magia(n):
+    """Carta Magia ai fini di inneschi/effetti sulle Magie giocate:
+    include Incantesimo (glossario carte-testi.json)."""
+    return ctype(n).startswith("Magia") or ctype(n)=="Incantesimo"
 def ccost(n): return CARDS[n][1]
 def cextra(n): return CARDS[n][8]
 def identity(name): return {k for k in ccost(name) if k!="Generico"}
@@ -465,7 +471,7 @@ class Creature:
      "suspended","covered_turns","raff_turns","exp","double_temp","vc_timer","attacked_by","uid","stolen",
      "prione","ossessione","studia","studia_turns","studiato","dolore","rianimare","card_name",
      "trascendenza_dyn","atk_perm","base_atk_override","viaggiato_turno","vege_stolen",
-     "pacifizzata","furiosa")
+     "pacifizzata","furiosa","aura_hp_serenita")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
@@ -478,7 +484,7 @@ class Creature:
         s.prione=False; s.ossessione=False; s.studia=None; s.studia_turns=0
         s.studiato=False; s.dolore=False; s.rianimare=False; s.trascendenza_dyn=False
         s.atk_perm=0; s.base_atk_override=None; s.viaggiato_turno=-1; s.vege_stolen=False
-        s.pacifizzata=False; s.furiosa=False
+        s.pacifizzata=False; s.furiosa=False; s.aura_hp_serenita=0
     @property
     def atk(s):
         if s.base_atk_override is not None: base=s.base_atk_override
@@ -519,7 +525,8 @@ ENGINE_VALUE={"Agricoltore solitario":3,"Ingegnere":3,"Bonosmaitropekia":6,
  "Camera di prismi":6,"Torre di controllo":7,"Banca di mana":5,
  "Fantasma della spazzatura":4,"Fantamasma":4,"Drago volante dei novi pensieri":5,
  "Sismocronimetro alato":2,"Cannibale di pietra":3,"Testuggine temporale":5,
- "Anziano":3,"Stregone della solitudine":4}
+ "Anziano":3,"Stregone della solitudine":4,
+ "Pioggia":2,"Serenità":2,"Naturalizzare":2,"Necrosi":2}
 def creature_value(cr):
     v=2*cr.atk+cr.hp+ENGINE_VALUE.get(cr.name,0)+2*cr.counters
     if cr.name.startswith("G.R."): v+= {"G.R. Imperfect Machine":1,"G.R. Evolving Machine 0.1":3,
@@ -687,7 +694,7 @@ class Game:
         marino (-1 generico a magie Mente), cumulativi, generico minimo 0."""
         if name in p.free_cast: return {}  # Agorrare: costo zero nel turno indicato
         cost=dict(ccost(name))
-        if ctype(name).startswith("Magia") and name!="Bisturi di mana" \
+        if is_magia(name) and name!="Bisturi di mana" \
            and p.bisturi_turn==s.turn and p.bisturi_discount>0 and cost.get("Generico",0)>0:
             # Bisturi di mana: Magie in mano -2 generico fino a fine turno
             cost["Generico"]=max(0,cost["Generico"]-p.bisturi_discount)
@@ -700,7 +707,7 @@ class Game:
             if cost["Generico"]==0: del cost["Generico"]
         if "Mente" in cost and cost.get("Generico",0)>0:
             disc=sum(1 for c in p.all_creatures() if c.name=="Sentinella metaforica")
-            if ctype(name).startswith("Magia"):
+            if is_magia(name):
                 disc+=sum(1 for c in p.all_creatures() if c.name=="Drago marino")
             cost["Generico"]=max(0,cost["Generico"]-disc)
             if cost["Generico"]==0: del cost["Generico"]
@@ -938,8 +945,8 @@ class Game:
             in_exile=any(c==name and t==s.turn for c,t in opp.esilio)
             if not in_hand and not in_exile: continue
             if name=="Obliterare" and kind not in ("Creatura","Struttura"): continue
-            if name=="Necronegoziare" and not kind.startswith("Magia"): continue
-            if name=="Manipolazione" and kind!="Creatura" and not kind.startswith("Magia"): continue
+            if name=="Necronegoziare" and not is_magia(card): continue
+            if name=="Manipolazione" and kind!="Creatura" and not is_magia(card): continue
             cost={} if in_exile else s.card_cost(opp,name); pool=s.counter_pool(opp)
             saved=opp.mana; opp.mana=pool; ok=s.can_pay(opp,cost); opp.mana=saved
             if not ok: continue
@@ -1178,9 +1185,15 @@ class Game:
                 if cr is foresta_target: atk+=1; hp+=1
                 if ln.terrain=="Giardini superiori" and cr.covered and "Guerriero" in cr.subtype:
                     atk+=3
-                hp+=2*sum(1 for e in ln.enchantments if e["name"]=="Serenità")
                 if hp!=cr.aura_hp:
                     cr.hp+=hp-cr.aura_hp; cr.maxhp+=hp-cr.aura_hp; cr.aura_hp=hp
+                # Serenita' (testo/PDF): solo +2 vita massima, NON cura.
+                # La vita attuale non sale all'attacco; alla scadenza viene
+                # solo limitata alla nuova vita massima (come in Godot).
+                ser=2*sum(1 for e in ln.enchantments if e["name"]=="Serenità")
+                if ser!=cr.aura_hp_serenita:
+                    cr.maxhp+=ser-cr.aura_hp_serenita; cr.aura_hp_serenita=ser
+                    if cr.hp>cr.maxhp: cr.hp=cr.maxhp
                 cr.aura_atk=atk
         for cr in list(p.all_creatures()):
             if cr.hp<=0: s.kill_creature(p,cr,"aura persa")
@@ -1681,7 +1694,7 @@ class Game:
         return pick
     def tutor(s,p,kinds):
         cands=[c for c in p.deck if ctype(c) in kinds or
-               (kinds=={"Magia"} and ctype(c).startswith("Magia"))]
+               (kinds=={"Magia"} and is_magia(c))]
         if not cands: return None
         card=max(cands,key=lambda c:total_cost(c))
         p.deck.remove(card); p.hand.append(card)
@@ -1708,10 +1721,13 @@ class Game:
         con bersaglio e scegliere un nuovo bersaglio legale. Ritorna
         ('fizzle',None), ('target',creatura), ('relic',nome,owner) o None
         se non si attiva. Ordine: prima i counter, poi Levitazione."""
+        # Incantesimo conta come Magia (glossario): ha un Terreno bersaglio,
+        # quindi Levitazione puo' spostarlo su un altro Terreno legale.
         targeted=("Parassita del maiale","Florealizzazione","Aggrovigliare",
                   "Inciampare","Bomba mentale","Rosario","Sacca di Poter",
                   "Decafantasia del prodotto mentale","Sfondacatrami",
-                  "Ansiolitico d'emergenza","Elisir abietto")
+                  "Ansiolitico d'emergenza","Elisir abietto",
+                  "Pioggia","Serenità","Naturalizzare","Necrosi")
         if card not in targeted: return None
         lane_trap=None
         for ln in opp.lanes:
@@ -1734,6 +1750,24 @@ class Game:
             else:
                 cands=[c for c in p.all_creatures() if not c.incorruttibile and c.atk>c.maxhp]
                 if cands: result=("target",max(cands,key=lambda c:c.atk-c.maxhp))
+        elif ctype(card)=="Incantesimo":
+            # Benefici (Serenita'/Naturalizzare): nuovo bersaglio = Terreno
+            # di chi rivela; dannosi (Pioggia/Necrosi): Terreno del caster.
+            if card in ("Serenità","Naturalizzare"):
+                lanes=[i for i,ln in enumerate(opp.lanes) if ln.terrain]
+                if lanes:
+                    i=max(lanes,key=lambda i:len(opp.lanes[i].creatures))
+                    result=("lane",opp,i)
+            else:
+                lanes=[i for i,ln in enumerate(p.lanes)
+                       if ln.terrain and (p.lanes[i].creatures
+                                          or s.lane_production(p.lanes[i]))]
+                if lanes:
+                    i=max(lanes,key=lambda i:(len(p.lanes[i].creatures),
+                                              sum(s.lane_production(p.lanes[i]).values())))
+                    result=("lane",p,i)
+                elif not any(ln.terrain for ln in p.lanes):
+                    result=("fizzle",None)
         elif card=="Elisir abietto":
             cands=[c for c in p.all_creatures() if not c.incorruttibile
                    and c.atk>=2 and not c.furiosa and not c.pacifizzata]
@@ -1842,7 +1876,7 @@ class Game:
             elif card=="Microrivelazione":
                 if len(p.deck)>=2: effect=lambda: s.microrivelazione(p)
             elif card=="Ricerca del povero":
-                if any(ctype(c).startswith("Magia") for c in p.deck):
+                if any(is_magia(c) for c in p.deck):
                     def effect():
                         s.tutor(p,{"Magia"}); p.effects["ricerca_povero"]+=1
             elif card=="Simulatore di finzioni":
@@ -1986,7 +2020,7 @@ class Game:
                         p.effects["igiene_mentale"]+=1
             elif card=="Bisturi di mana":
                 saving=sum(min(2,ccost(c).get("Generico",0)) for c in p.hand
-                           if c!=card and ctype(c).startswith("Magia"))
+                           if c!=card and is_magia(c))
                 if p.reliquie and not secondary and saving>=3:
                     effect=lambda: None  # sconto in oggetto_effect (riuso Monti)
             elif card=="Ansiolitico d'emergenza":
@@ -2046,7 +2080,7 @@ class Game:
                         if card=="Pietra di legno": s.activate_reliquia(p,opp,card)
             if effect is not None:
                 s.pay_card(p,card); p.hand.remove(card); p.played[card]+=1
-                if kind.startswith("Magia"): s.magic_played(p,card)
+                if is_magia(card): s.magic_played(p,card)
                 if s.try_counter(p,card):
                     p.grave.append(card); continue
                 redir=s.levitazione_redirect(p,opp,card)
@@ -2073,6 +2107,20 @@ class Game:
             return effect
         if kind=="ostruisci_self":
             return lambda: s.discard_best(p)
+        if kind=="lane":
+            _,owner_lane,i=redir
+            def effect(owner_lane=owner_lane,i=i,card=card):
+                tipo=None
+                if card=="Pioggia":
+                    prod=s.lane_production(owner_lane.lanes[i])
+                    if prod: tipo=max(prod,key=lambda k:prod[k])
+                owner_lane.lanes[i].enchantments.append(
+                    {"name":card,"owner":p.idx,
+                     "turns":cextra(card).get("durata",3),"tipo":tipo})
+                p.effects[f"incantesimo_{card}"]+=1
+                p.effects["levitazione_incantesimo"]+=1
+                s.refresh_auras(owner_lane)
+            return effect
         t=redir[1]; owner=p if t in p.all_creatures() else opp
         if card=="Parassita del maiale":
             return lambda: setattr(t,"infected",True)
@@ -2640,7 +2688,7 @@ class Game:
             for ln in opp.lanes:
                 if ln.trap=="Agorrare":
                     ln.trap=None; opp.grave.append("Agorrare")
-                    magics=[c for c in opp.hand if ctype(c).startswith("Magia")]
+                    magics=[c for c in opp.hand if is_magia(c)]
                     if magics:
                         card=max(magics,key=total_cost)
                         opp.hand.remove(card)

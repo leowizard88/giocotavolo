@@ -1,7 +1,7 @@
 import random, unittest
 from collections import Counter
 from simulatore import (Game, play_game, CARDS, DECKS, identity, Creature, Structure,
-                        validate_deck, build_deck, ctype)
+                        validate_deck, build_deck, ctype, is_magia)
 
 def fix(g):
     """Riequilibra il conteggio totale carte dopo setup manuali."""
@@ -954,12 +954,15 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         c1=add(g,p,"Agricoltore solitario"); c2=add(g,p,"Piccolo uomo verdura")
         hp0=(c1.maxhp,c2.maxhp)
         p.hand=["Serenità"]; p.mana=Counter({"Luce":1,"Generico":2}); fix(g)
+        c1.hp-=1  # danneggiata: Serenita' non deve curarla
         g.play_spells(p,opp)
         self.assertEqual((c1.maxhp,c2.maxhp),(hp0[0]+2,hp0[1]+2))
-        self.assertEqual((c1.hp,c2.hp),(hp0[0]+2,hp0[1]+2))
+        self.assertEqual((c1.hp,c2.hp),(hp0[0]-1,hp0[1]))  # nessuna cura
         for _ in range(4): g.play_turn(0)
         self.assertEqual(p.lanes[1].enchantments,[])
-        self.assertEqual((c1.maxhp,c2.maxhp),hp0); g.check()
+        self.assertEqual((c1.maxhp,c2.maxhp),hp0)
+        self.assertEqual((c1.hp,c2.hp),(hp0[0]-1,hp0[1]))  # scadenza: clamp, no danno
+        g.check()
         # Necrosi: -1 vita/turno per 3 turni del controllore del Terreno
         g2=fresh("mente","botanico"); a,b=g2.players
         b.deck=["Lillà oscuro"]*len(b.deck)
@@ -1004,11 +1007,56 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         blocker=add(g2,a,"Grande uomo verdura")  # 3/4
         victim=add(g2,b,"Negania dei Fiori"); victim.sick=False  # 2/2
         a.hand=["Elisir abietto"]; a.mana=Counter({"Generico":3}); fix(g2)
+        atk0=victim.atk
         g2.play_spells(a,b)
         self.assertTrue(victim.furiosa)
+        self.assertEqual(victim.atk,atk0)  # Furiosa non modifica attacco/vita
         g2.combat(b,a)
         self.assertNotIn(victim,b.lanes[1].creatures)  # muore attaccando
         self.assertEqual(blocker.hp,2)
+    def test_incantesimo_conta_come_magia(self):
+        # Glossario: inneschi/effetti sulle Magie giocate includono Incantesimo
+        for n in ("Pioggia","Serenità","Naturalizzare","Necrosi"):
+            self.assertTrue(is_magia(n),n)
+        self.assertFalse(is_magia("Maiale")); self.assertFalse(is_magia("Praterie"))
+        # Trigger giochi-una-Magia: Fantasma +1 permanente, Torre +1 Controllo
+        g=fresh("mente","botanico"); p,opp=g.players
+        set_terrain(g,p,"Agorà dell'agape",1)
+        fant=add(g,p,"Fantasma della spazzatura"); torre=add_st(g,p,"Torre di controllo")
+        add(g,p,"Agricoltore solitario"); add(g,p,"Piccolo uomo verdura")
+        p.deck=["Lillà oscuro"]*len(p.deck)
+        p.hand=["Serenità"]; p.mana=Counter({"Luce":1,"Generico":2}); fix(g)
+        atk0=fant.atk; g.play_spells(p,opp)
+        self.assertEqual(len(p.lanes[1].enchantments),1)
+        self.assertEqual(fant.atk,atk0+1)
+        self.assertEqual(torre.controllo,1)
+        # Counter: Necronegoziare annulla un Incantesimo avversario
+        g2=fresh("luce","mente"); a,b=g2.players
+        add(g2,a,"Agricoltore solitario"); add(g2,a,"Piccolo uomo verdura")
+        a.deck=["Lillà oscuro"]*len(a.deck)
+        a.hand=["Serenità"]; a.mana=Counter({"Luce":1,"Generico":2})
+        b.hand=["Necronegoziare"]; fix(g2)
+        # pool istantaneo difensore: produzione terreni Mente di b
+        set_terrain(g2,b,"Città del risentimento",1)
+        life0=a.life; g2.play_spells(a,b)
+        self.assertEqual(a.lanes[1].enchantments,[])
+        self.assertIn("Serenità",a.grave); self.assertIn("Necronegoziare",b.grave)
+        self.assertEqual(a.life,life0+3)  # vita pari al costo della Magia annullata
+        # Levitazione: Serenita' spostata sul Terreno di chi rivela
+        g3=fresh("luce","mente"); a,b=g3.players
+        add(g3,a,"Agricoltore solitario"); add(g3,a,"Piccolo uomo verdura")
+        add(g3,b,"Studioso generico")
+        a.deck=["Lillà oscuro"]*len(a.deck)
+        a.hand=["Serenità"]; a.mana=Counter({"Luce":1,"Generico":2})
+        b.lanes[1].trap="Levitazione"; fix(g3)
+        g3.play_spells(a,b)
+        self.assertEqual(a.lanes[1].enchantments,[])
+        self.assertEqual([e["name"] for e in b.lanes[1].enchantments],["Serenità"])
+        self.assertIn("Levitazione",b.grave)
+        # Agorrare/tutor/sconti: is_magia copre selezione e costi
+        g4=fresh("mente","botanico"); p,opp=g4.players
+        p.deck=["Serenità","Praterie","Campo agricolo"]; fix(g4)
+        self.assertEqual(g4.tutor(p,{"Magia"}),"Serenità")
     def test_testuggine(self):
         g=fresh("mente","botanico"); p,opp=g.players
         test=add(g,p,"Testuggine temporale")

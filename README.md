@@ -7,7 +7,7 @@ Godot 4.7: Importa / Apri la cartella del progetto (quella con `project.godot`),
 
 ## Controlli
 - All'apertura: MENU con NUOVA PARTITA CONTRO IA oppure CREA / MODIFICA MAZZO (30 carte, Terreni/Strutture singleton, altre max 4 copie, salvataggio e uso in partita). Nuova partita: scegli il terreno iniziale tra i Terreni del mazzo, mano di 5 carte, mana iniziale gia' prodotto.
-- Trascina una carta dalla mano (in basso al centro, nomi grandi sulle targhette, hover ingrandisce) su una tua lane evidenziata in oro, oppure cliccala e poi clicca la lane. Mosse illegali spiegate nel Registro.
+- Trascina una carta dalla mano (in basso al centro, niente nomi sotto le carte, hover ingrandisce e mostra la carta vera) su una tua lane evidenziata in oro, oppure cliccala e poi clicca la lane. Mosse illegali spiegate nel Registro.
 - Clicca qualunque cosa piazzata o in mano, anche nel turno IA: carta vera grande a sinistra col nome in alto.
 - Vittoria/sconfitta: schermata dedicata con RIGIOCA e MENU PRINCIPALE.
 - Test giocabilita': `godot --headless --path . -- --test-playable` (menu, deck builder, mano, click, gioca magia/struttura/creatura, attacco, turno IA, vittoria, sconfitta, sfx). Screenshot schermate: `--screenshot-screens`.
@@ -388,3 +388,35 @@ modelli sovrapposte in lane affollate: limite noto).
 Non verificato: Godot 4.7/GPU/audio/partita manuale di Leonardo.
 Bilanciamento: Mente 74 su 100 contro Botanico nel simulatore, troppo
 forte; nessun nerf senza approvazione.
+
+## Allineamento testi/PDF 2026-12-20 (Furiosa/Serenità/Incantesimo)
+- Furiosa: nessun +2 attacco (glossario carte-testi.json/PDF); solo attacco
+  forzato. Rimossi bonus in eff_atk, testo Elisir abietto, FX/log e valore IA.
+- Serenità: solo +2 vita massima continuo, nessuna cura immediata all'attacco
+  (come simulatore); alla scadenza clamp alla vita massima.
+- Incantesimo conta come Magia per inneschi/effetti sulle Magie giocate
+  (helper is_magia, come simulatore): trigger giochi-Magia, counter
+  Necronegoziare/Manipolazione, Levitazione (nuovo Terreno bersaglio;
+  aggiunti anche Ansiolitico/Elisir ai bersagli Levitazione), Agorrare,
+  sconti Bisturi/Drago marino, tutor Ricerca del povero.
+- Etichette 3D: larghezza cappata in label3d (nomi lunghi rimpiccioliti/a
+  capo, max ~3,1 unità, Terreno 6,5) e rimossa etichetta nome duplicata
+  delle Strutture; niente sovrapposizione sugli slot vicini in lane affollate.
+- Segfault intermittente --test-mente headless (dummy rendering Godot 4.3,
+  riprodotto 1 run su 3 prima del fix): in test_mode niente particelle GPU,
+  audio, animazioni GLB e pop-in tween; guard mesh null nei modelli.
+  Dopo il fix: mente PASS 116 assert in run ripetute, carte-nuove PASS.
+  Restano migliaia di ERROR dummy "mesh null" in headless (rumore del
+  rendering dummy, nessun FAIL): da riverificare su Godot 4.7/GPU vera.
+- Copia PDF your_files allineata byte a byte a godot-v2 (44 pagine).
+  Nota: nel PDF resta la frase stantia "16 carte nuove non ancora
+  implementate" (appendice): da correggere alla prossima rigenerazione.
+
+
+## Aggiornamento UI e colori identita' (Leonardo, 2026-12-20)
+- Mano: tolte le targhette col nome sotto le carte in mano (nome sulla faccia e nell'anteprima hover/click).
+- Campo: tolti nomi creature e attacco/difesa in campo; cliccando una creatura si vedono carta vera e badge ATTACCO/VITA correnti. Nomi Terreno/Struttura restano.
+- Reliquie (e Magie oggetto persistenti): non piu' modelli nei terreni, ma carte consultabili cliccabili sul tavolo a destra (riga IA sopra, riga giocatore sotto; hover ingrandisce, click mostra carta, attiva le proprie e risolve i bersagli tipo Sfondacatrami).
+- Mana: non scritto in HUD; pallini colorati per elemento con numero dentro (Botanico verde, Mente blu, Luce giallo/oro, Sangue rosso, Meccanico marrone, Generico grigio), spenti a 0.
+- Facce carta rigenerate (135, `tools/generate_cards.py`): sfondo/cornice per identita' di mana con la stessa palette (Meccanico marrone, generiche neutre/grigie, miste con gradiente multicolore), banner e box testo in tinta chiara leggibile, illustrazione unica invariata e ritagliata nella sua finestra. Audit nel generatore: 135 nomi/slug/facce/illustrazioni unici, nessuna png extra; distribuzione Botanico 35, Mente 49, Luce 7, Sangue 2, Meccanico 9, Generico 30, miste 3.
+- Verifica: screenshot `screenshot-ui-colori.png` 1920x1080 (`--screenshot-ui`, ventaglio verde/blu/oro/rosso/marrone/mista, reliquie a destra, pallini mana) verificato a vista; playable ALL PASS (con assert UI nuovi), carte-nuove/mente/defender/ai-turn PASS su Godot 4.3 headless/Xvfb. Non verificato: Godot 4.7/GPU/audio/partita manuale di Leonardo.

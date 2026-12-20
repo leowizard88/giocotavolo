@@ -545,7 +545,7 @@ peschi puoi spostare una tua creatura dentro una tua struttura; se
 all'evocazione è solo nel Terreno pesca), Endocanalizzatore (reliquia
 2 Mente 1 generico, quando peschi puoi pagare 1 Mente: giocatore
 bersaglio 2 danni). Mazzi mente/luce e varianti aggiornati (il mazzo
-`mente` non è più identico a Godot). Test: 93 verdi. Matchup 2000 e
+`mente` non è più identico a Godot). Test: 94 verdi. Matchup 2000 e
 problemi: vedi ANALISI-COMBINAZIONI.md, sezione "Carte nuove 16".
 Mente vince 82 su 100 contro Botanico: troppo forte, nessun nerf
 applicato senza approvazione di Leonardo.
@@ -555,15 +555,20 @@ Terreno e resta in campo per la durata in turni del controllore del
 Terreno (turno di lancio incluso se è il proprio; Pioggia/Naturalizzare
 quindi coprono 3 produzioni, Serenità 4 turni, Necrosi 3 tick a inizio
 turno del controllore del Terreno, anche su coperte/Incorruttibili);
-non è una Magia (niente trigger "giochi una Magia", Necronegoziare/
-Manipolazione non lo counterano, Levitazione non lo redirige); più
+ai fini di inneschi/effetti sulle Magie giocate conta come una Magia
+(glossario carte-testi.json, allineato 2026-12-20: trigger "giochi una
+Magia", counter Necronegoziare/Manipolazione, Levitazione lo sposta su
+un altro Terreno, Agorrare lo esilia dalla mano, sconti Bisturi/Drago
+marino e tutor Magia lo includono; in campo non è creatura/Struttura/
+reliquia e non occupa slot); più
 Incantesimi sullo stesso Terreno si cumulano; se il Terreno si perde
 vanno nel cimitero di chi li ha giocati; l'identità di mana delle
 creature resta quella stampata del Terreno (Naturalizzare non abilita
 creature Botanico su Terreno Mente, Pioggia non la toglie). Pioggia:
 tipo scelto dall'IA = produzione maggiore del Terreno bersaglio,
-minimo 0. Serenità: +2 vita anche a creature che entrano dopo, finché
-dura; alla scadenza chi resta a vita <=0 muore. Bisturi di mana: sconto
+minimo 0. Serenità: solo +2 vita massima (testo/PDF), nessuna cura
+immediata, anche per creature che entrano dopo finché dura; alla
+scadenza la vita attuale viene solo limitata alla nuova vita massima. Bisturi di mana: sconto
 fino a fine turno (come Cubo convertitore), riuso Monti cumula.
 Pacifizza/Furiosa permanenti; Pacifizzata blocca ancora ma non attacca,
 Furiosa attacca ogni turno se può (non se coperta/sospesa/mal
