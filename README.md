@@ -505,3 +505,16 @@ illustrazioni uniche. Screenshot ventaglio/carta grande verificato a vista:
 `screenshot-carte-1511.png`. Limite onesto: controllo visivo completo cella per
 cella non fatto su tutte le 183; verificati foglio campione, ventaglio e carta
 grande, audit unicità automatico.
+
+## Multiplayer 1v1 (stanze a codice, P2P diretto, niente server, niente costi)
+
+Menu → **MULTIPLAYER 1v1** → scegli mazzo (salvato dal deckbuilder o predefinito) e terreno iniziale → **CREA STANZA** oppure **ENTRA CON CODICE** → entrambi **PRONTO** → partita.
+
+- Architettura: host autoritativo ENet (UDP 24567). L'host simula la partita completa con tutte le meccaniche; il client invia intenti (gioca carta, avanza fase, attacca, copri in struttura, attivazioni, bersagli, scelte difensore/scarti) e riceve snapshot sincronizzati (mano avversaria coperta, trappole avversarie coperte).
+- Codice stanza = indirizzo IP e porta dell'host codificati. In LAN funziona subito.
+- Via internet, senza servizi esterni: il gioco prova **UPnP automatico** per aprire la porta UDP 24567 sul router dell'host e genera il codice internet. Se UPnP non passa: **port forwarding manuale** UDP 24567 verso il PC dell'host, oppure **codice IPv6** mostrato in lobby (serve IPv6 da entrambe le parti).
+- Limite onesto: con **CGNAT** dell'operatore (IP pubblico condiviso) e senza IPv6 la connessione diretta non passa: in quel caso serve che ospiti l'altro giocatore se la sua linea lo permette. Niente matchmaking globale, niente Tailscale/Hamachi, niente server pubblici.
+- Test automatizzato due istanze: `-- --mp-test-host` e `-- --mp-test-client=127.0.0.1:24567`.
+
+## Atelier del mazzo (deckbuilder professionale, 2026-12-20)
+Creazione mazzo super elaborata: ricerca testo, filtri elemento/tipo/costo/parola chiave/rarità (rarità derivata da costo/testo, non ufficiale), ordinamenti nome/costo/tipo/elemento/attacco/rarità, vista griglia/lista, carta grande illustrata a hover/click, curva mana a barre, statistiche (identità, tipi, produzione terreni, costo medio, attacco/vita totali), validazione in diretta con motivi, mazzi salvati multipli con nome (salva/carica/duplica/elimina, file user://mazzi_leonardo.json), importa/esporta lista testo "2x Nome" con copia appunti, predefiniti legali per elemento (Botanico/Mente/Sangue/Luce/Meccanico/Generico, testati), suggerimenti sinergie, confronto con predefinito o salvato, animazioni favola e suoni. Screenshot: `--screenshot-deckbuilder`. Limiti onesti: rarità e sinergie sono euristiche di Kill, predefiniti Luce/Meccanico/Sangue/Generico generati da pool con filler Generico (Luce puro non esiste nel pool), fluidità e audio non verificati su Godot 4.7/GPU di Leonardo (qui 4.3 headless/Xvfb).

@@ -77,6 +77,13 @@ var frame_count=0
 var global_turn=0 # contatore turni globali (finestra Agorrare)
 var levitazione_target=null # nuovo bersaglio scelto con Levitazione
 var perf_t0=0
+var mp_mode=false
+var mp_is_host=false
+var mp=null
+var mp_decks=[[],[]]
+var mp_terrains=["",""]
+var mp_next_choice_remote=false
+var mp_pending_target=false
 
 func play_sfx(name,vol_db=-2.0):
 	if screenshot_mode or test_mode: return
@@ -551,9 +558,27 @@ func _ready():
 	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-mente") or OS.get_cmdline_user_args().has("--screenshot-incantesimi") or OS.get_cmdline_user_args().has("--screenshot-ui") or OS.get_cmdline_user_args().has("--screenshot-sangue") or OS.get_cmdline_user_args().has("--screenshot-carte-1511")
 	if test_mode: rng.seed=20261220
 	load_saved_deck()
+	mp=preload("res://scripts/multiplayer.gd").new(); add_child(mp); mp.setup(self)
 	build_world(); build_deck(); build_ui(); new_game()
+	for a in OS.get_cmdline_user_args():
+		if a=="--screenshot-multiplayer":
+			mp.show_lobby()
+			var tw2=create_tween(); tw2.tween_interval(1.0); tw2.tween_callback(func():
+				get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("res://screenshot-multiplayer.png"))
+				print("SCREENSHOT_MP_SAVED"); get_tree().quit())
+		if a.begins_with("--mp-test-host"):
+			mp.test_role="host"; mp.show_lobby(); mp.capture_selection(); mp.create_room(); mp.my_ready=true
+			if a.contains("="): mp.port=int(a.split("=")[1])
+		if a.begins_with("--mp-test-client"):
+			mp.test_role="client"; mp.show_lobby(); mp.capture_selection()
+			var code=a.split("=",1)[1] if a.contains("=") else "127.0.0.1:24567"
+			mp.join_room(code)
+			# pronto appena connesso
+			var tw=create_tween(); tw.tween_interval(1.2); tw.tween_callback(func(): mp.set_ready())
 	if OS.get_cmdline_user_args().has("--test-playable"):
 		await run_playable_test(); return
+	if OS.get_cmdline_user_args().has("--screenshot-deckbuilder"):
+		show_deck_builder(); await save_shot(ProjectSettings.globalize_path("res://screenshot-deckbuilder.png")); get_tree().quit(); return
 	if OS.get_cmdline_user_args().has("--screenshot-screens"):
 		await run_screens_screenshot(); return
 	if not test_mode and not screenshot_mode and not mente_screenshot and boot_mode!="game" and not OS.get_cmdline_user_args().has("--screenshot-terreni"):
@@ -2980,6 +3005,12 @@ const DECK_LIST_MENTE = {
 	"Legge imparziale":1,"Porta sul futuro":1}
 func make_deck(side=1):
 	var deck=[]
+	if mp_mode and mp_decks[side].size()>=29:
+		var skipped=false
+		for name in mp_decks[side]:
+			if name==mp_terrains[side] and not skipped: skipped=true; continue
+			deck.append(find_card(name))
+		deck.shuffle(); return deck
 	if side==0 and custom_deck_names.size()==30:
 		var skipped=false
 		for name in custom_deck_names:
@@ -3008,6 +3039,22 @@ func new_game():
 	phase_idx=5; turn_owner=0; turn_num=1; moves_left=1
 	for k in players[0].lanes[0].card.prod.keys(): players[0].mana[k]=players[0].mana.get(k,0)+players[0].lanes[0].card.prod[k]
 	log_msg("🏁 Partita iniziata! Terreno iniziale: %s. Mano di 5 carte in basso: trascina una carta su una tua lane, o cliccala e poi clicca la lane. Mana iniziale gia' prodotto."%players[0].lanes[0].card.name)
+	refresh_ui()
+
+func new_game_mp():
+	# host autoritativo: side 0 host, side 1 client; mazzi/terreni scelti in lobby
+	for pk in pickables:
+		if is_instance_valid(pk.node): pk.node.queue_free()
+	pickables=[]; game_over=false
+	players=[new_player(0),new_player(1)]
+	for side in 2:
+		for c in card_pool():
+			if c.name==mp_terrains[side]: place_terrain(side,0,c,true)
+		draw_cards(side,5 if side==0 else 6)
+		ensure_terrain_in_hand(side)
+	phase_idx=5; turn_owner=0; turn_num=1; moves_left=1
+	for k in players[0].lanes[0].card.prod.keys(): players[0].mana[k]=players[0].mana.get(k,0)+players[0].lanes[0].card.prod[k]
+	log_msg("🌐 Multiplayer: terreno iniziale %s contro %s."%[mp_terrains[0],mp_terrains[1]])
 	refresh_ui()
 
 func find_card(n):
@@ -3584,7 +3631,7 @@ func refresh_ui():
 	var opp_sub=ui.get_node_or_null("opp_sub")
 	if opp_sub: opp_sub.text="Mano %d · Mazzo %d · Cimitero %d"%[players[1].hand.size(),players[1].deck.size(),players[1].graveyard.size()]
 	player_label.text="Tu   ♥ %d"%players[0].life
-	turn_label.text="TURNO DI: %s (turno %d)"%["TE" if turn_owner==0 else "IA",turn_num]
+	turn_label.text="TURNO DI: %s (turno %d)"%["TE" if turn_owner==0 else ("AVVERSARIO" if mp_mode else "IA"),turn_num]
 	phase_label.text="Fase: "+PHASES[phase_idx]
 	mana_label.text="Vegetali %d/%d \u00b7 Ingranaggi %d/%d\nConoscenza %d \u00b7 Spostamenti %d"%[players[0].vegetali,capacity(0,"vegetali"),players[0].ingranaggi,capacity(0,"ingranaggi"),players[0].conoscenza,moves_left]
 	refresh_mana_pips()
@@ -3673,132 +3720,135 @@ func refresh_ui():
 		hand_layer.add_child(wrap)
 	check_game_over()
 
-func play_selected_on_lane(lane,target_side=0):
-	if selected_hand<0 or selected_hand>=players[0].hand.size(): return
-	var card=players[0].hand[selected_hand]
+func play_selected_on_lane(lane,target_side=0,actor=0,hand_idx=-1):
+	if mp_mode and not mp_is_host:
+		mp.client_intent({"type":"play","hand_idx":selected_hand,"lane":lane,"target_side":target_side}); selected_hand=-1; return
+	var idx=hand_idx if hand_idx>=0 else selected_hand
+	if idx<0 or idx>=players[actor].hand.size(): return
+	var card=players[actor].hand[idx]
 	if not (phase_idx in [5,7]) and card.kind!="Magia rapida":
 		log_msg("⚠ Mossa illegale: %s si gioca in Fase principale/secondaria (ora %s)"%[card.name,PHASES[phase_idx]]); return
-	if card.kind=="Creatura" and card.name=="Bonosmaitropekia" and players[0].vegetali<3:
-		log_msg("⚠ Bonosmaitropekia richiede anche 3 vegetali (hai %d)"%players[0].vegetali); return
+	if card.kind=="Creatura" and card.name=="Bonosmaitropekia" and players[actor].vegetali<3:
+		log_msg("⚠ Bonosmaitropekia richiede anche 3 vegetali (hai %d)"%players[actor].vegetali); return
 	if card.name in ["Obliterare","Necronegoziare","Manipolazione"]:
 		log_msg("⚠ %s e un counter: si gioca solo in risposta a una carta avversaria, resta in mano"%card.name); return
-	if card.name=="Cristallo di Botan" and players[0].hand.size()<3:
-		log_msg("⚠ Cristallo di Botan: costo aggiuntivo scarta due carte (hai %d carte in mano)"%players[0].hand.size()); return
-	if card.name in ["Igiene mentale","Ansiolitico d'emergenza"] and count_relics(0)<=0:
+	if card.name=="Cristallo di Botan" and players[actor].hand.size()<3:
+		log_msg("⚠ Cristallo di Botan: costo aggiuntivo scarta due carte (hai %d carte in mano)"%players[actor].hand.size()); return
+	if card.name in ["Igiene mentale","Ansiolitico d'emergenza"] and count_relics(actor)<=0:
 		log_msg("⚠ %s: puoi giocarla solo se controlli una Magia reliquia"%card.name); return
-	if card.name in ["Emomagia","Pira di Zusan"] and all_creatures(0).is_empty():
+	if card.name in ["Emomagia","Pira di Zusan"] and all_creatures(actor).is_empty():
 		log_msg("⚠ %s: serve una tua creatura da sacrificare"%card.name); return
-	if card.name=="Pira di Zusan" and players[1].graveyard.is_empty():
+	if card.name=="Pira di Zusan" and players[1-actor].graveyard.is_empty():
 		log_msg("⚠ Pira di Zusan: cimitero avversario vuoto, nessuna carta da esiliare"); return
-	if card.name=="Rianimare" and players[0].graveyard.filter(func(c): return c.kind=="Creatura" and cost_total(c)<=3).is_empty():
+	if card.name=="Rianimare" and players[actor].graveyard.filter(func(c): return c.kind=="Creatura" and cost_total(c)<=3).is_empty():
 		log_msg("⚠ Rianimare: nessuna creatura costo totale 3 o inferiore nel tuo cimitero"); return
-	if card.name=="Contratto vampirico" and players[0].deck.filter(func(c): return c.kind=="Magia reliquia" and identity(c).has("Sangue")).is_empty():
+	if card.name=="Contratto vampirico" and players[actor].deck.filter(func(c): return c.kind=="Magia reliquia" and identity(c).has("Sangue")).is_empty():
 		log_msg("⚠ Contratto vampirico: nessuna Magia reliquia Sangue nel mazzo (nel pool non esiste ancora una reliquia Sangue)"); return
-	if card.name in ["Emorragia","Psicoemorragia","Crescita disumana","Deformazione innaturale"] and all_creatures(0).is_empty() and all_creatures(1).is_empty():
+	if card.name in ["Emorragia","Psicoemorragia","Crescita disumana","Deformazione innaturale"] and all_creatures(actor).is_empty() and all_creatures(1-actor).is_empty():
 		log_msg("⚠ %s: nessuna creatura bersaglio in campo"%card.name); return
-	if card.name=="Architettare" and players[0].graveyard.filter(func(c): return c.kind=="Struttura").is_empty():
+	if card.name=="Architettare" and players[actor].graveyard.filter(func(c): return c.kind=="Struttura").is_empty():
 		log_msg("⚠ Architettare: nessuna Struttura nel tuo cimitero"); return
 	if card.kind=="Magia incantesimo" and not players[target_side].lanes[lane]:
 		log_msg("⚠ %s: serve un Terreno bersaglio in quella lane"%card.name); return
-	if card.name=="Sfondacatrami" and players[1].objects.is_empty():
+	if card.name=="Sfondacatrami" and players[1-actor].objects.is_empty():
 		log_msg("⚠ Sfondacatrami: nessuna Magia reliquia avversaria bersaglio"); return
-	if card.name=="Angelus Novus" and players[0].life>11:
-		show_choice("Angelus Novus: la tua vita e %d (>11), giocarlo ti farebbe perdere subito. Sicuro?"%players[0].life,[
+	if card.name=="Angelus Novus" and players[actor].life>11:
+		show_choice("Angelus Novus: la tua vita e %d (>11), giocarlo ti farebbe perdere subito. Sicuro?"%players[actor].life,[
 			{"label":"Giocalo comunque (perdi subito)","icon":"👼","card":card,"action":func():
-				log_msg("👼 Angelus Novus giocato a vita >11: sconfitta immediata"); selected_hand=-1; players[0].hand.erase(card); spawn_creature(0,lane,card,true); check_game_over()},
+				log_msg("👼 Angelus Novus giocato a vita >11: sconfitta immediata"); players[actor].hand.erase(card); spawn_creature(actor,lane,card,true); check_game_over()},
 			{"label":"Annulla","icon":"✕","card":card,"action":func(): pass}])
 		return
 	if card.kind=="Magia trappola":
-		var tst=players[0].lanes[lane]
+		var tst=players[actor].lanes[lane]
 		if tst and is_aperta_terrain(tst.card):
 			log_msg("⚠ %s è un Terreno Aperto: non può avere una carta Magia trappola"%tst.card.name); return
 	var richiamo_veg=false
-	if card.name=="Richiamo della natura" and players[0].vegetali>=4:
+	if card.name=="Richiamo della natura" and players[actor].vegetali>=4:
 		if richiamo_payment=="veg":
 			richiamo_veg=true; richiamo_payment=""
 		elif richiamo_payment=="mana":
 			richiamo_payment=""
-		elif can_pay(0,eff_cost(0,card)) and not screenshot_mode and not test_mode:
+		elif can_pay(actor,eff_cost(actor,card)) and not screenshot_mode and not test_mode:
 			var rlane=lane
 			show_choice("Richiamo della natura: come paghi il costo?",[
-				{"label":"Paga 4 mana Botanico","icon":"💠","card":card,"action":func(): richiamo_payment="mana"; play_selected_on_lane(rlane)},
-				{"label":"Paga 4 vegetali invece del mana","icon":"🌿","card":card,"action":func(): richiamo_payment="veg"; play_selected_on_lane(rlane)}])
+				{"label":"Paga 4 mana Botanico","icon":"💠","card":card,"action":func(): richiamo_payment="mana"; play_selected_on_lane(rlane,target_side,actor,idx)},
+				{"label":"Paga 4 vegetali invece del mana","icon":"🌿","card":card,"action":func(): richiamo_payment="veg"; play_selected_on_lane(rlane,target_side,actor,idx)}])
 			return
 		else:
 			richiamo_veg=true
-	if not richiamo_veg and not can_pay(0,eff_cost(0,card)):
-		log_msg("⚠ Mana insufficiente per %s: costo %s, mana %s"%[card.name,str(eff_cost(0,card)),str(players[0].mana)]); return
+	if not richiamo_veg and not can_pay(actor,eff_cost(actor,card)):
+		log_msg("⚠ Mana insufficiente per %s: costo %s, mana %s"%[card.name,str(eff_cost(actor,card)),str(players[actor].mana)]); return
 	var done=false
 	if card.kind=="Terreno":
-		var st=players[0].lanes[lane]
+		var st=players[actor].lanes[lane]
 		if st and (not st.creatures.is_empty() or not st.structures.is_empty() or st.trap!=null or not st.traps.is_empty()):
 			log_msg("⚠ Lane occupata: terreno sostituibile solo se lane vuota"); return
-		place_terrain(0,lane,card); done=true
+		place_terrain(actor,lane,card); done=true
 	elif card.kind=="Struttura":
-		done=spawn_structure(0,lane,card)!=null
+		done=spawn_structure(actor,lane,card)!=null
 	elif card.kind=="Creatura":
 		# Centrale R-13: sconto Robot sacrificando creature in struttura
 		var centrale=null
-		for l in players[0].lanes:
+		for l in players[actor].lanes:
 			if l and l.card.name=="Centrale di produzione R-13": centrale=l
 		if centrale and card.subtype.contains("Robot"):
 			var victims=[]
-			for l in players[0].lanes:
+			for l in players[actor].lanes:
 				if l: for cr in l.creatures: if cr.covered_by: victims.append(cr)
 			if not victims.is_empty():
-				var opts=[{"label":"Nessun sacrificio","icon":"🤖","card":card,"action":func(): finish_play_creature(card,lane,0)}]
+				var opts=[{"label":"Nessun sacrificio","icon":"🤖","card":card,"action":func(): finish_play_creature(card,lane,0,actor)}]
 				for i in range(1,min(victims.size(),3)+1):
 					var n=i
 					opts.append({"label":"Sacrifica %d: -%d Meccanico, +%d/+%d"%[n,n,n,n],"icon":"🏭","card":card,"action":func():
 						for j in n: victims[j].hp=0
-						check_deaths(); finish_play_creature(card,lane,n)})
+						check_deaths(); finish_play_creature(card,lane,n,actor)})
 				show_choice("Centrale R-13: sacrifici per evocare %s?"%card.name,opts)
 				return
-		done=spawn_creature(0,lane,card)!=null
+		done=spawn_creature(actor,lane,card)!=null
 		if done and card.name=="Bonosmaitropekia":
-			players[0].vegetali-=3; log_msg("🌿 Bonosmaitropekia: pagati 3 vegetali aggiuntivi")
+			players[actor].vegetali-=3; log_msg("🌿 Bonosmaitropekia: pagati 3 vegetali aggiuntivi")
 	elif card.kind=="Magia trappola":
-		var st=players[0].lanes[lane]
+		var st=players[actor].lanes[lane]
 		if st and st.trap==null:
 			st.trap=card
-			var n=build_magic_node(card); n.position=lane_pos(0,lane)+Vector3(4.15,0.15,2.7); add_child(n)
-			pickables.append({"node":n,"kind":"Magia trappola","side":0,"lane":lane,"ref":{"card":card,"node":n,"side":0,"lane":lane}})
+			var n=build_magic_node(card); n.position=lane_pos(actor,lane)+Vector3(4.15,0.15,2.7 if actor==0 else -2.7); add_child(n)
+			pickables.append({"node":n,"kind":"Magia trappola","side":actor,"lane":lane,"ref":{"card":card,"node":n,"side":actor,"lane":lane}})
 			done=true; log_msg("🪤 Trappola piazzata coperta in lane %d (costo pagato ora)"%[lane+1])
 		else: log_msg("⚠ Massimo 1 trappola per terreno o lane senza terreno")
 	elif card.kind=="Magia incantesimo":
 		done=true
-		resolve_magic(0,card,lane,target_side)
+		resolve_magic(actor,card,lane,target_side)
 	elif card.kind.begins_with("Magia"):
 		done=true
 		if card.kind in ["Magia oggetto","Magia reliquia"]:
 			# resta come carta a destra sul tavolo, non nel terreno
-			burst(self,Vector3(18.7,1.6,2.5),EL_COLORS[identity(card)[0]],40)
-			resolve_magic(0,card,lane)
+			burst(self,Vector3(18.7,1.6,2.5 if actor==0 else -2.5),EL_COLORS[identity(card)[0]],40)
+			resolve_magic(actor,card,lane)
 		else:
-			var mn=build_magic_node(card); mn.position=lane_pos(0,lane)+Vector3(4.15,0.15,2.7); add_child(mn)
+			var mn=build_magic_node(card); mn.position=lane_pos(actor,lane)+Vector3(4.15,0.15,2.7 if actor==0 else -2.7); add_child(mn)
 			burst(self,mn.position+Vector3(0,1.3,0),EL_COLORS[identity(card)[0]],40)
-			resolve_magic(0,card,lane)
+			resolve_magic(actor,card,lane)
 			var mtw=create_tween(); mtw.tween_interval(1.6); mtw.tween_property(mn,"scale",Vector3(0.01,0.01,0.01),0.4); mtw.tween_callback(mn.queue_free)
 	if done:
-		if is_magia(card): magic_played(0,card)
+		if is_magia(card): magic_played(actor,card)
 		if card.kind.begins_with("Magia trappola"): play_sfx("trap")
 		elif card.kind.begins_with("Magia"): play_sfx("magic")
 		if richiamo_veg:
-			players[0].vegetali-=4; log_msg("🌿 Richiamo della natura: pagati 4 vegetali invece del costo di mana (restano %d)"%players[0].vegetali)
-		else: pay(0,eff_cost(0,card))
-		players[0].hand.remove_at(selected_hand); selected_hand=-1
+			players[actor].vegetali-=4; log_msg("🌿 Richiamo della natura: pagati 4 vegetali invece del costo di mana (restano %d)"%players[actor].vegetali)
+		else: pay(actor,eff_cost(actor,card))
+		players[actor].hand.remove_at(idx); if actor==0: selected_hand=-1
 		log_msg("🎴 Giocata "+card.name); refresh_ui()
 	else:
 		log_msg("⚠ %s non giocata: controlla lane, slot, identita' di mana"%card.name)
 
-func finish_play_creature(card,lane,sacrificed):
-	var cr=spawn_creature(0,lane,card)
+func finish_play_creature(card,lane,sacrificed,actor=0):
+	var cr=spawn_creature(actor,lane,card)
 	if cr:
 		if sacrificed>0:
 			cr.counters+=sacrificed; cr.hp+=sacrificed; update_stat(cr)
-			players[0].mana["Meccanico"]=players[0].mana.get("Meccanico",0)+sacrificed
+			players[actor].mana["Meccanico"]=players[actor].mana.get("Meccanico",0)+sacrificed
 			log_msg("🏭 Centrale R-13: sconto %d Meccanico, %s +%d/+%d"%[sacrificed,card.name,sacrificed,sacrificed])
-		pay(0,card.cost); players[0].hand.erase(card); selected_hand=-1; refresh_ui()
+		pay(actor,card.cost); players[actor].hand.erase(card); if actor==0: selected_hand=-1; refresh_ui()
 
 func resolve_magic(side,card,lane,target_side=-1):
 	resolve_magic_full(side,card,lane,target_side)
@@ -4270,7 +4320,7 @@ func arc_tween(node,start,target,dur):
 	tw.tween_property(node,"position",target,dur*0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	return tw
 
-func attack_lane(cr,lane):
+func attack_lane(cr,lane,actor=0):
 	if globo_active(): log_msg("🔮 Globo della piramide: nessuno puo attaccare"); return
 	if not arciere_can_attack(cr,lane): log_msg("🏹 %s non puo' attaccare la lane %d da lane %d (Arciere di mais: mai il centro; dal centro si devia solo su Arciere laterale)"%[cr.card.name,lane+1,cr.lane+1]); return
 	if cr.get("depressed",false): log_msg("😞 %s e depressa: non attacca"%cr.card.name); return
@@ -4280,41 +4330,49 @@ func attack_lane(cr,lane):
 	if cr.attacked: log_msg("⚠ %s ha gia' attaccato"%cr.card.name); return
 	if cr.covered_by: log_msg("⚠ %s coperta: non attacca"%cr.card.name); return
 	if cr.get("fango",false): log_msg("🟤 %s imprigionata nel fango: non attacca"%cr.card.name); return
-	if paura_blocks(0): log_msg("😱 Paura: puoi attaccare con una sola creatura in questo turno"); return
+	if paura_blocks(actor): log_msg("😱 Paura: puoi attaccare con una sola creatura in questo turno"); return
 	if eff_atk(cr)<=0: log_msg("⚠ %s ha attacco 0 (Muro: può solo difendere)"%cr.card.name); return
-	var target_lane=players[1].lanes[lane]
+	var target_lane=players[1-actor].lanes[lane]
 	if target_lane and target_lane.card.name=="Giardini superiori" and not has_transcendence(cr):
 		log_msg("⚠ Giardini superiori: solo creature con Trascendenza attaccano qui"); return
-	if not pay_attack_tax(0): refresh_ui(); return
-	cr.attacked=true; register_attack(0)
+	if not pay_attack_tax(actor): refresh_ui(); return
+	cr.attacked=true; register_attack(actor)
 	play_sfx("attack")
 	log_msg("⚔ %s attacca lane %d avversaria"%[cr.card.name,lane+1])
 	burst(self,cr.node.position+Vector3(0,1.2,0),Color(1,0.86,0.5,0.95),30)
 	particles(cr.node,Vector3(0,1.0,0),Color(1,0.8,0.45,0.9),26,0.5,0.5,0.06)
 	var start=cr.node.position
-	var target=lane_pos(1,lane)+Vector3(0,0.9,0)
+	var target=lane_pos(1-actor,lane)+Vector3(0,0.9,0)
 	var tw=arc_tween(cr.node,start,target,0.42)
 	tw.tween_callback(func():
-		resolve_attack(cr,lane)
+		resolve_attack(cr,lane,actor)
 		if is_instance_valid(cr.node) and not cr.get("fango",false): arc_tween(cr.node,target,start,0.42))
 
 # Attacco del giocatore: difende l'IA (scelta ottimale, puo' non difendere).
-func resolve_attack(cr,lane):
+func resolve_attack(cr,lane,actor=0):
 	play_sfx("impact",-5.0)
-	burst(self,lane_pos(1,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
-	if attack_trap_interrupt(cr,1,lane): return
+	burst(self,lane_pos(1-actor,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
+	if attack_trap_interrupt(cr,1-actor,lane): return
 	var hits=2 if cr.double_strike else 1
 	for h in hits:
 		if cr.hp<=0: break
-		var defenders=eligible_defenders(cr,1,lane)
+		var defenders=eligible_defenders(cr,1-actor,lane)
 		if defenders.is_empty():
-			direct_damage(cr,1)
+			direct_damage(cr,1-actor)
+		elif mp_mode:
+			var opts=[{"label":"Non difendere","icon":"✕","action":func(): direct_damage(cr,1-actor); check_deaths(); refresh_ui(); mp.send_snapshot()}]
+			for d in defenders:
+				var dd=d
+				opts.append({"label":"Difendi con %s (%d/%d)"%[dd.card.name,eff_atk(dd),dd.hp],"icon":"🛡","card":dd.card,"action":func(): combat_exchange(cr,dd); check_deaths(); refresh_ui(); mp.send_snapshot()})
+			if 1-actor==1: mp_next_choice_remote=true
+			show_choice("Difensore: %s attacca lane %d. Chi difende?"%[cr.card.name,lane+1],opts)
+			return
 		else:
 			var d=ai_choose_defender(cr,defenders)
-			if d==null: direct_damage(cr,1)
+			if d==null: direct_damage(cr,1-actor)
 			else: combat_exchange(cr,d)
 		if h==0 and hits==2: log_msg("⚔ Doppio Colpo: %s colpisce ancora"%cr.card.name)
-	fango_check(cr,1,lane)
+	fango_check(cr,1-actor,lane)
 	check_deaths(); refresh_ui()
 
 # Attacco dell'IA: difende il giocatore, scelta con carte vere (o non difendere).
@@ -4449,18 +4507,21 @@ func ai_combat_phase():
 
 func advance_phase():
 	if game_over: return
-	if turn_owner==0 and phase_idx==6 and not globo_active():
-		for cr in all_creatures(0):
+	if mp_mode and not mp_is_host:
+		mp.client_intent({"type":"advance"}); return
+	if phase_idx==6 and not globo_active():
+		for cr in all_creatures(turn_owner):
 			if cr.get("furiosa",false) and not cr.sick and not cr.covered_by and not cr.attacked and cr.suspended<=0 and not cr.get("pacified",false) and not cr.get("depressed",false) and eff_atk(cr)>0:
 				log_msg("🧪 %s è Furiosa: deve attaccare prima di lasciare la fase di combattimento"%cr.card.name)
 				refresh_ui(); return
 	play_sfx("phase",-8.0)
-	if turn_owner==1: return
+	if turn_owner==1 and not mp_mode: return
 	phase_idx+=1
 	if phase_idx>=PHASES.size():
 		end_turn(); return
-	run_phase(0)
+	run_phase(turn_owner)
 	refresh_ui()
+	if mp_mode and mp_is_host: mp.send_snapshot()
 
 func run_phase(side):
 	var ph=PHASES[phase_idx]
@@ -4863,8 +4924,9 @@ func banca_deposit(side):
 func end_turn():
 	# Limite di mano: fine turno si scarta fino a 6 (regola generale)
 	if players[turn_owner].hand.size()>6:
-		if turn_owner==0 and not screenshot_mode and not test_mode:
-			discard_choice(0,"limite di mano 6",func(): end_turn())
+		if (turn_owner==0 or mp_mode) and not screenshot_mode and not test_mode:
+			if mp_mode and turn_owner==1: mp_next_choice_remote=true
+			discard_choice(turn_owner,"limite di mano 6",func(): end_turn())
 			return
 		while players[turn_owner].hand.size()>6:
 			var worst=players[turn_owner].hand[0]
@@ -4894,10 +4956,15 @@ func end_turn():
 		for lane in players[0].lanes: if lane: for cr in lane.creatures: cr.sick=false; cr.attacked=false
 		log_msg("🌅 Inizia il tuo turno %d"%turn_num)
 		run_phase(0); refresh_ui()
+		if mp_mode and mp_is_host: mp.send_snapshot()
 	else:
 		for lane in players[1].lanes: if lane: for cr in lane.creatures: cr.sick=false; cr.attacked=false
-		log_msg("🌙 Turno IA")
-		refresh_ui(); await get_tree().create_timer(0.02 if test_mode else 0.7).timeout; ai_turn()
+		if mp_mode:
+			log_msg("🌙 Turno avversario (multiplayer)")
+			phase_idx=0; run_phase(1); refresh_ui(); mp.send_snapshot()
+		else:
+			log_msg("🌙 Turno IA")
+			refresh_ui(); await get_tree().create_timer(0.02 if test_mode else 0.7).timeout; ai_turn()
 
 func ai_wait(sec):
 	await get_tree().create_timer(0.02 if test_mode else sec).timeout
@@ -5442,6 +5509,10 @@ func _unhandled_input(event):
 					var tst=players[0].lanes[drag_creature.lane]
 					drag_creature.node.position=lane_pos(0,drag_creature.lane)+creature_slot_pos(0,max(tst.creatures.find(drag_creature),0))
 					drag_creature=null; dragging=false; refresh_ui(); return
+				if mp_mode and not mp_is_host and p and p.kind=="Struttura" and p.side==0:
+					var hst2=players[0].lanes[drag_creature.lane]
+					mp.client_intent({"type":"cover","from_lane":drag_creature.lane,"idx":hst2.creatures.find(drag_creature),"lane":p.lane,"struct_idx":players[0].lanes[p.lane].structures.find(p.ref)})
+					drag_creature=null; dragging=false; return
 				if p and p.kind=="Struttura" and p.side==0 and moves_left>0 and drag_creature.card.name!="Rottami" and not (p.ref.card.name=="Casa fungo" and not drag_creature.card.subtype.contains("Bestia")) and (p.ref.covered.size()<2 or drag_creature.covered_by==p.ref):
 					if drag_creature.covered_by: drag_creature.covered_by.covered.erase(drag_creature)
 					drag_creature.covered_by=p.ref; p.ref.covered.append(drag_creature); drag_creature.lane=p.lane; drag_creature.covered_turns=0
@@ -5479,6 +5550,26 @@ func handle_click(pos):
 	if game_over: return
 	play_sfx("click",-6.0)
 	var p=pick_at(pos)
+	if mp_mode and not mp_is_host:
+		if p: show_card(p.ref.card,p.ref)
+		if mp_pending_target and p:
+			mp.client_intent({"type":"target","pick":mp_pick_desc(p)}); mp_pending_target=false; return
+		if selected_hand>=0:
+			var la=lane_at(pos); var lane=la/10; var side=la%10
+			var sel_card=players[0].hand[selected_hand] if selected_hand<players[0].hand.size() else null
+			if side==0: play_selected_on_lane(lane,0); return
+			elif sel_card and sel_card.kind=="Magia incantesimo": play_selected_on_lane(lane,1); return
+		if p and p.kind=="Creatura" and p.side==0 and phase_idx==6:
+			selected_attacker=p.ref; log_msg("⚔ Attaccante dichiarato: %s. Clicca una lane avversaria"%p.ref.card.name); return
+		if selected_attacker and phase_idx==6:
+			var la2=lane_at(pos); var lane2=la2/10; var side2=la2%10
+			if side2==1:
+				var st=players[0].lanes[selected_attacker.lane]
+				mp.client_intent({"type":"attack","lane":lane2,"from_lane":selected_attacker.lane,"idx":st.creatures.find(selected_attacker)})
+				selected_attacker=null; return
+		if p and p.side==0 and turn_owner==0:
+			mp.client_intent({"type":"activation","pick":mp_pick_desc(p)})
+		return
 	if p:
 		show_card(p.ref.card,p.ref)
 		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
@@ -5538,7 +5629,7 @@ func creature_slot_pos(side,idx):
 	var col=idx%4; var row=idx/4
 	return Vector3(-3.05+col*2.05,0.15,(1.35-row*1.55) if side==0 else (-1.35+row*1.55))
 
-func who(side): return "Tu" if side==0 else "IA"
+func who(side): return "Tu" if side==0 else ("Avversario" if mp_mode else "IA")
 func lane_of(cr): return players[cr.side].lanes[cr.lane]
 
 func eff_atk(cr):
@@ -5898,6 +5989,14 @@ func toggle_log(open):
 
 func show_choice(title,options):
 	# options: [{label, card(optional dict), icon, action:Callable}]
+	if mp_mode and mp_is_host and (mp_next_choice_remote or turn_owner==1):
+		mp_next_choice_remote=false
+		mp.ask_remote_choice(title,options)
+		log_msg("❓ Scelta richiesta all'avversario: "+title)
+		return
+	show_choice_local(title,options)
+
+func show_choice_local(title,options):
 	if screenshot_mode:
 		if not options.is_empty(): options[0].action.call()
 		return
@@ -5932,6 +6031,7 @@ func show_choice(title,options):
 			var tw=create_tween(); tw.tween_property(choice_panel,"scale",Vector2(0.8,0.8),0.16)
 			tw.tween_callback(func():
 				choice_panel.visible=false; act.call()
+				if mp_mode and mp_is_host: mp.send_snapshot()
 				if not choice_queue.is_empty():
 					var nxt=choice_queue.pop_front(); show_choice(nxt[0],nxt[1])))
 		vb.add_child(b)
@@ -6266,14 +6366,15 @@ func torre_targets(side,st):
 		out.append(cr)
 	return out
 func activation_menu(p):
-	if p.side!=0: return
+	var actor=p.side
+	if actor!=0 and not mp_mode: return
 	var opts=[]
 	var ref=p.ref; var name=ref.card.name
 	if p.kind=="Terreno" and name=="Caveau sinistro":
 		opts.append({"label":"Counter Sangue: %d. Spendine uno: 1 danno a una creatura"%ref.get("sangue",0),"icon":"🩸","card":ref.card,"enabled":ref.get("sangue",0)>0,"action":func(): start_target("caveau",ref,"Caveau sinistro: scegli la creatura che subisce 1 danno")})
 	if p.kind=="Terreno" and name=="Mercato":
 		opts.append({"label":"Cura 1 (1 🌿)","icon":"✚","card":ref.card,"action":func(): start_target("mercato_cura",ref,"Mercato: scegli creatura da curare")})
-		opts.append({"label":"+1 mana Botanico (1 🌿)","icon":"🌿","card":ref.card,"action":func(): spend_veg(0,1,func(): players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🌿 Mercato: +1 mana Botanico"),"Mercato")})
+		opts.append({"label":"+1 mana Botanico (1 🌿)","icon":"🌿","card":ref.card,"action":func(): spend_veg(actor,1,func(): players[actor].mana["Botanico"]=players[actor].mana.get("Botanico",0)+1; log_msg("🌿 Mercato: +1 mana Botanico"),"Mercato")})
 		opts.append({"label":"Rianima Agricoltore ≤4 (2 🌿)","icon":"🌱","card":ref.card,"action":func(): mercato_revive(ref)})
 	if p.kind=="Incantesimo":
 		opts.append({"label":"%s su %s: restano %d turni"%[name,players[p.side].lanes[p.lane].card.name,ref.turns],"icon":"✨","card":ref.card,"enabled":false,"action":func(): pass})
@@ -6281,34 +6382,34 @@ func activation_menu(p):
 		if name=="Pietra di legno":
 			opts.append({"label":"Attiva: +1 mana elemento, -1 vita (1/turno)","icon":"🪨","card":ref.card,"action":func():
 				if ref.get("used_turn",-1)==turn_num: log_msg("🪨 Pietra di legno gia' attivata questo turno"); return
-				ref["used_turn"]=turn_num; damage_player(0,1,"Pietra di legno"); choose_element_mana(0,1,"Pietra di legno",ref.card)})
+				ref["used_turn"]=turn_num; damage_player(actor,1,"Pietra di legno"); choose_element_mana(actor,1,"Pietra di legno",ref.card)})
 		if name=="Pietra di Pulsar":
 			opts.append({"label":"Attiva: +2 mana Generico (1/turno)","icon":"✨","card":ref.card,"action":func():
 				if ref.get("used_turn",-1)==turn_num: log_msg("✨ Pietra di Pulsar gia' attivata questo turno"); return
-				ref["used_turn"]=turn_num; players[0].mana["Generico"]=players[0].mana.get("Generico",0)+2; log_msg("✨ Pietra di Pulsar: +2 mana Generico"); refresh_ui()})
+				ref["used_turn"]=turn_num; players[actor].mana["Generico"]=players[actor].mana.get("Generico",0)+2; log_msg("✨ Pietra di Pulsar: +2 mana Generico"); refresh_ui()})
 		if name=="Trasmigratore":
 			opts.append({"label":"Sacrifica: sposta una creatura","icon":"🧭","card":ref.card,"action":func(): trasmigratore_use(ref)})
 		elif name=="Clessidra vegetale":
-			opts.append({"label":"Paga 2 vegetali: guadagni 2 vita (hai %d vegetali)"%players[0].vegetali,"icon":"⏳","card":ref.card,"enabled":players[0].vegetali>=2,"action":func(): spend_veg(0,2,func(): heal_player(0,2,"Clessidra vegetale"),"Clessidra vegetale")})
+			opts.append({"label":"Paga 2 vegetali: guadagni 2 vita (hai %d vegetali)"%players[actor].vegetali,"icon":"⏳","card":ref.card,"enabled":players[actor].vegetali>=2,"action":func(): spend_veg(actor,2,func(): heal_player(actor,2,"Clessidra vegetale"),"Clessidra vegetale")})
 		elif name=="Cristallo di mana":
 			opts.append({"label":"Sacrifica token: +1 mana elemento a scelta","icon":"💎","card":ref.card,"action":func():
-				destroy_object(0,ref,"sacrificato")
-				choose_element_mana(0,1,"Cristallo di mana",ref.card)})
+				destroy_object(actor,ref,"sacrificato")
+				choose_element_mana(actor,1,"Cristallo di mana",ref.card)})
 		elif name=="Accumulatore":
 			opts.append({"label":"Counter Accumulo: %d. Rimuovine 3: Cristallo e -1 vita"%ref.get("accumulo",0),"icon":"🔋","card":ref.card,"enabled":ref.get("accumulo",0)>=3,"action":func():
 				if ref.get("accumulo",0)<3: log_msg("⚠ Accumulatore: servono 3 counter Accumulo (hai %d)"%ref.get("accumulo",0)); return
 				ref.accumulo-=3; log_msg("🔋 Accumulatore: rimossi 3 counter Accumulo (restano %d), creato token Cristallo di mana, perdi 1 vita"%ref.accumulo)
-				spawn_token_cristallo(0,"Accumulatore"); damage_player(0,1,"Accumulatore"); refresh_ui()})
+				spawn_token_cristallo(actor,"Accumulatore"); damage_player(actor,1,"Accumulatore"); refresh_ui()})
 		elif name=="Macinatore":
-			opts.append({"label":"Paga 1 mana generico: avversario macina 1","icon":"⚙","card":ref.card,"enabled":can_pay(0,{"Generico":1}),"action":func():
-				if not can_pay(0,{"Generico":1}): log_msg("⚠ Macinatore: serve 1 mana generico"); return
-				pay(0,{"Generico":1}); log_msg("⚙ Macinatore: pagato 1 mana generico, l'avversario macina 1 carta")
-				mill_cards(1,1,"Macinatore"); refresh_ui()})
+			opts.append({"label":"Paga 1 mana generico: avversario macina 1","icon":"⚙","card":ref.card,"enabled":can_pay(actor,{"Generico":1}),"action":func():
+				if not can_pay(actor,{"Generico":1}): log_msg("⚠ Macinatore: serve 1 mana generico"); return
+				pay(actor,{"Generico":1}); log_msg("⚙ Macinatore: pagato 1 mana generico, l'avversario macina 1 carta")
+				mill_cards(1-actor,1,"Macinatore"); refresh_ui()})
 		elif name=="Banca della memoria":
 			opts.append({"label":"Counter Memoria: %d, mana conservato: %d. Rimuovi 1 counter: previeni 1 danno"%[ref.get("memoria",0),ref.get("stored",0)],"icon":"🧠","card":ref.card,"enabled":ref.get("memoria",0)>0,"action":func():
 				if ref.get("memoria",0)<=0: log_msg("⚠ Banca della memoria: nessun counter Memoria"); return
 				var copts=[]
-				for cr in all_creatures(0)+all_creatures(1):
+				for cr in all_creatures(actor)+all_creatures(1-actor):
 					var cc=cr
 					copts.append({"label":"Previeni 1 danno a %s"%cc.card.name,"icon":"🧠","card":cc.card,"action":func():
 						ref.memoria-=1
@@ -6322,9 +6423,9 @@ func activation_menu(p):
 		elif name=="Piedistallo promateriale":
 			opts.append({"label":"Bersaglio: %s lane %d, +2 mana %s"%[ref.get("pied_terrain","nessuno"),ref.get("pied_lane",-1)+1,ref.get("pied_tipo","")],"icon":"🏛","card":ref.card,"enabled":false,"action":func(): pass})
 		elif name=="Porta sul futuro":
-			opts.append({"label":"Carte nel tuo mazzo: %d. A mazzo finito vinci"%players[0].deck.size(),"icon":"🚪","card":ref.card,"enabled":false,"action":func(): pass})
+			opts.append({"label":"Carte nel tuo mazzo: %d. A mazzo finito vinci"%players[actor].deck.size(),"icon":"🚪","card":ref.card,"enabled":false,"action":func(): pass})
 		elif name=="Cubo d'erba":
-			opts.append({"label":"Capacità vegetali +4 (totale %d)"%capacity(0,"vegetali"),"icon":"🧊","card":ref.card,"enabled":false,"action":func(): pass})
+			opts.append({"label":"Capacità vegetali +4 (totale %d)"%capacity(actor,"vegetali"),"icon":"🧊","card":ref.card,"enabled":false,"action":func(): pass})
 		else:
 			opts.append({"label":"Reliquia in campo (info nel registro)","icon":"🏺","card":ref.card,"action":func(): log_msg("🏺 %s: %s"%[ref.card.name,ref.card.text])})
 	if p.kind=="Struttura":
@@ -6379,31 +6480,31 @@ func activation_menu(p):
 						opts.append({"label":"Upgrade %s"%c.card.name,"icon":"⬆","card":c.card,"action":func(): upgrade_creature(c)})
 	if p.kind=="Creatura":
 		if name=="Botanico zombie":
-			opts.append({"label":"Pesca e scarta (1 🌿)","icon":"🃏","card":ref.card,"action":func(): spend_veg(0,1,func():
+			opts.append({"label":"Pesca e scarta (1 🌿)","icon":"🃏","card":ref.card,"action":func(): spend_veg(actor,1,func():
 				draw_cards(0,1)
-				if not players[0].hand.is_empty():
-					var d=players[0].hand.pop_back(); players[0].graveyard.append(d)
+				if not players[actor].hand.is_empty():
+					var d=players[actor].hand.pop_back(); players[actor].graveyard.append(d)
 					log_msg("🃏 Botanico zombie: pesca e scarta %s"%d.name)
 				refresh_ui(),"Botanico zombie")})
 			opts.append({"label":"+1 vegetale (3 ♥)","icon":"🩸","card":ref.card,"action":func():
-				damage_player(0,3,"Botanico zombie"); gain_res2(0,"vegetali",1,"Botanico zombie")})
+				damage_player(actor,3,"Botanico zombie"); gain_res2(0,"vegetali",1,"Botanico zombie")})
 		if name=="Piccolo uomo verdura":
 			opts.append({"label":"Sacrifica: +1 vegetale","icon":"🌿","card":ref.card,"action":func():
 				fx(node_pos_of(ref)+Vector3(0,1.4,0),Color(0.62,1,0.62),"sprout","+1 🌿")
 				log_msg("🌿 Piccolo uomo verdura sacrificato per 1 vegetale")
 				ref.hp=0; check_deaths(); gain_res2(0,"vegetali",1,"sacrificio Piccolo uomo verdura")})
 		if name=="Florucertola":
-			opts.append({"label":"+1 attacco (2 🌿)","icon":"⚔","card":ref.card,"action":func(): spend_veg(0,2,func():
+			opts.append({"label":"+1 attacco (2 🌿)","icon":"⚔","card":ref.card,"action":func(): spend_veg(actor,2,func():
 				ref.temp_atk+=1; update_stat(ref); fx(node_pos_of(ref)+Vector3(0,1.5,0),Color(1,0.72,0.5),"burst","+1 ATTACCO"),"Florucertola")})
 		if name.begins_with("G.R.") or name=="Ingegnere":
 			opts.append({"label":"Upgrade","icon":"⬆","card":ref.card,"action":func(): upgrade_creature(ref)})
 		if name=="Bollicine d'erba":
-			opts.append({"label":"+1 mana Botanico (1 🌿)","icon":"🫧","card":ref.card,"action":func(): spend_veg(0,1,func():
-				players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🫧 Bollicine: +1 mana Botanico"),"Bollicine")})
+			opts.append({"label":"+1 mana Botanico (1 🌿)","icon":"🫧","card":ref.card,"action":func(): spend_veg(actor,1,func():
+				players[actor].mana["Botanico"]=players[actor].mana.get("Botanico",0)+1; log_msg("🫧 Bollicine: +1 mana Botanico"),"Bollicine")})
 		if ref.infected:
 			opts.append({"label":"Espandi infezione (3 🌿)","icon":"🦠","card":ref.card,"action":func(): start_target("parassita_spread",ref,"Parassita: scegli altra creatura nella lane")})
-		if ref.clone_until>=turn_num and players[0].vegetali>=3:
-			opts.append({"label":"Clona (3 🌿)","icon":"🐸","card":ref.card,"action":func(): spend_veg(0,3,func():
+		if ref.clone_until>=turn_num and players[actor].vegetali>=3:
+			opts.append({"label":"Clona (3 🌿)","icon":"🐸","card":ref.card,"action":func(): spend_veg(actor,3,func():
 				var clone=spawn_creature(0,ref.lane,find_card(ref.card.name),true)
 				if clone: fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
 				log_msg("🐸 Casa fungo: %s clonata"%ref.card.name),"Casa fungo clone")})
@@ -6411,10 +6512,10 @@ func activation_menu(p):
 			opts.append({"label":"Viaggiare: altra lane","icon":"🧭","card":ref.card,"action":func():
 				var lopts=[]
 				for li in 3:
-					if li==ref.lane or not players[0].lanes[li]: continue
-					if not can_stand(ref,players[0].lanes[li].card): continue
+					if li==ref.lane or not players[actor].lanes[li]: continue
+					if not can_stand(ref,players[actor].lanes[li].card): continue
 					var lidx=li
-					lopts.append({"label":"Lane %d: %s"%[lidx+1,players[0].lanes[lidx].card.name],"icon":"🧭","card":players[0].lanes[lidx].card,"action":func():
+					lopts.append({"label":"Lane %d: %s"%[lidx+1,players[actor].lanes[lidx].card.name],"icon":"🧭","card":players[actor].lanes[lidx].card,"action":func():
 						ref.traveled_turn=turn_num; move_creature_to_lane(ref,lidx,"Viaggiare")})
 				if lopts.is_empty(): log_msg("⚠ Viaggiare: nessun altro tuo terreno")
 				else: show_choice("Viaggiare: dove va Studioso generico?",lopts)})
@@ -6423,13 +6524,13 @@ func activation_menu(p):
 		if ref.covered_by:
 			opts.append({"label":"Esci dalla struttura","icon":"🚪","card":ref.card,"action":func(): exit_structure(ref)})
 	# oggetti in campo
-	for o in players[0].objects:
+	for o in players[actor].objects:
 		if o.card.name=="Trasmigratore" and p.kind!="Reliquia":
 			var oo=o
 			opts.append({"label":"Trasmigratore: sacrifica e sposta","icon":"🧭","card":oo.card,"action":func(): trasmigratore_use(oo)})
-		if o.card.name=="Cubo convertitore verde" and players[0].convert_turn==turn_num:
-			opts.append({"label":"4 🌿 → 1 mana Botanico (questo turno)","icon":"🧊","card":o.card,"action":func(): spend_veg(0,4,func():
-				players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🧊 Cubo convertitore: +1 mana Botanico"),"Cubo convertitore")})
+		if o.card.name=="Cubo convertitore verde" and players[actor].convert_turn==turn_num:
+			opts.append({"label":"4 🌿 → 1 mana Botanico (questo turno)","icon":"🧊","card":o.card,"action":func(): spend_veg(actor,4,func():
+				players[actor].mana["Botanico"]=players[actor].mana.get("Botanico",0)+1; log_msg("🧊 Cubo convertitore: +1 mana Botanico"),"Cubo convertitore")})
 	if not opts.is_empty():
 		opts.append({"label":"Chiudi","icon":"✕","action":func(): pass})
 		show_choice(name+" — azioni",opts)
@@ -8155,7 +8256,7 @@ func discard_choice(side,source="",after=null):
 		log_msg("🃏 %s non ha carte da scartare (%s)"%[who(side),source])
 		if after: after.call()
 		return
-	if side==1:
+	if side==1 and not mp_mode:
 		# IA scarta la carta piu costosa che non puo giocare, altrimenti la piu costosa
 		var best=players[1].hand[0]
 		for c in players[1].hand:
@@ -9514,6 +9615,7 @@ func show_main_menu():
 	var vb=make_overlay("PAESAGGIO","Gioco di carte di Leonardo e del suo amico.\n%s · Vita 22 · Mano 5 · 3 lane per giocatore."%deck_info)
 	big_button(vb,"▶  NUOVA PARTITA CONTRO IA",func(): show_terrain_choice())
 	big_button(vb,"CREA / MODIFICA MAZZO",func(): show_deck_builder(),Color(0.24,0.2,0.42,0.97))
+	big_button(vb,"🌐  MULTIPLAYER 1v1 (stanze a codice)",func(): mp.show_lobby(),Color(0.16,0.38,0.34,0.97))
 	var help=Label.new()
 	help.text="Come si gioca: scegli il terreno iniziale, poi trascina le carte dalla mano (in basso, nomi grandi) su una tua lane evidenziata.\nClicca qualunque cosa in campo o in mano per vedere la carta vera grande a sinistra. AVANTI FASE in basso a destra fa avanzare il turno."
 	help.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -9555,73 +9657,575 @@ func validate_deck(counts):
 	if terrains==0: errors.append("Serve almeno 1 Terreno (iniziale)")
 	return errors
 
-func show_deck_builder():
-	var counts={}
-	if custom_deck_names.size()==30:
-		for n in custom_deck_names: counts[n]=counts.get(n,0)+1
-	else:
-		for n in DECK_LIST_MENTE.keys(): counts[n]=DECK_LIST_MENTE[n]
-	var vb=make_overlay("CREA MAZZO","30 carte. Terreni e Strutture: 1 copia. Creature e Magie: massimo 4. Il terreno iniziale si sceglie a inizio partita tra i Terreni del mazzo.")
-	var status=Label.new(); status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	status.add_theme_font_size_override("font_size",30); vb.add_child(status)
-	var scroll=ScrollContainer.new(); scroll.custom_minimum_size=Vector2(1420,560); vb.add_child(scroll)
-	var grid=GridContainer.new(); grid.columns=3; grid.add_theme_constant_override("h_separation",18); grid.add_theme_constant_override("v_separation",8)
-	scroll.add_child(grid)
-	var row_labels={}
-	var pool=card_pool()
-	pool.sort_custom(func(a,b): return a.kind+a.name < b.kind+b.name)
-	var refresh_status=func():
-		var errs=validate_deck(counts)
-		var total=0
-		for n in counts.keys(): total+=counts[n]
-		status.text=("Mazzo legale: %d/30"%total) if errs.is_empty() else ("⚠ "+" · ".join(errs.slice(0,3)))
-		status.add_theme_color_override("font_color",Color(0.65,1,0.65) if errs.is_empty() else Color(1,0.72,0.6))
+# ---------- Deck builder professionale ----------
+var db = {}
+
+func db_cost(c):
+	var t=0
+	for k in c.cost.keys(): t+=c.cost[k]
+	return t
+
+func db_rarity(c):
+	var tx=c.text.to_lower()
+	if tx.contains("leggendari") or c.name in ["Angelus Novus","Florastasia Papvonka","Lillà oscuro","Bonosmaitropekia"]: return "Leggendaria"
+	if c.kind=="Terreno":
+		var p=0
+		for k in c.prod.keys(): p+=c.prod[k]
+		return "Epica" if p>=4 else ("Rara" if p>=2 else "Comune")
+	var t=db_cost(c)
+	return "Epica" if t>=7 else ("Rara" if t>=4 else "Comune")
+
+func db_keywords(c):
+	var known=["Trascendenza","Incorruttibile","Rinvigorisci","Germoglia","Marino","Studia","Ossessione","Dolore","Viaggiare","Ostruisci","Depressa","Prione","Aperta","Letale","Ciclo","Sorpassare","Furtivo","Pacifizzata","Furiosa","Solace","Upgrade","Reliquia","Trappola","Rapida","Incantesimo","Osserva","Macina","Esilio","Counter","Pesca","Vegetali","Ingranaggi","Conoscenza","Zombie","Token","Difensiva"]
+	var out=[]
+	var hay=(c.name+" "+c.kind+" "+c.subtype+" "+c.text).to_lower()
+	for k in known:
+		if hay.contains(k.to_lower()): out.append(k)
+	return out
+
+func db_label(parent,text,size=20,color=Color(0.96,0.92,0.82),pos=Vector2.ZERO,sz=Vector2.ZERO):
+	var l=Label.new(); l.text=text; l.position=pos
+	if sz!=Vector2.ZERO: l.size=sz
+	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size",size)
+	l.add_theme_color_override("font_color",color)
+	l.add_theme_color_override("font_shadow_color",Color(0,0,0,0.75))
+	l.add_theme_constant_override("shadow_offset_x",2); l.add_theme_constant_override("shadow_offset_y",2)
+	parent.add_child(l); return l
+
+func db_btn(parent,text,pos,sz,action,color=Color(0.2,0.34,0.22,0.97),fsize=20):
+	var b=Button.new(); b.text=text; b.position=pos; b.size=sz
+	b.add_theme_font_size_override("font_size",fsize)
+	b.add_theme_color_override("font_color",Color(1,0.97,0.88))
+	b.add_theme_color_override("font_hover_color",Color(1,1,0.94))
+	b.add_theme_stylebox_override("normal",hud_style(color,Color(0.87,0.69,0.38)))
+	b.add_theme_stylebox_override("hover",hud_style(color.lightened(0.2),Color(1,0.85,0.45)))
+	b.add_theme_stylebox_override("pressed",hud_style(color.darkened(0.15),Color(1,0.85,0.45)))
+	b.pivot_offset=sz*0.5
+	b.mouse_entered.connect(func():
+		play_sfx("hover",-14.0)
+		var tw=create_tween(); tw.tween_property(b,"scale",Vector2(1.04,1.04),0.12))
+	b.mouse_exited.connect(func():
+		var tw=create_tween(); tw.tween_property(b,"scale",Vector2.ONE,0.12))
+	b.pressed.connect(func(): play_sfx("click",-7.0); action.call())
+	parent.add_child(b); return b
+
+func db_panel(parent,pos,sz,bg=Color(0.15,0.11,0.09,0.94)):
+	var p=Panel.new(); p.position=pos; p.size=sz
+	p.add_theme_stylebox_override("panel",hud_style(bg,Color(0.95,0.8,0.45)))
+	parent.add_child(p); return p
+
+func db_option(parent,items,pos,sz,on_pick):
+	var o=OptionButton.new(); o.position=pos; o.size=sz
+	for it in items: o.add_item(it)
+	o.add_theme_font_size_override("font_size",19)
+	o.add_theme_color_override("font_color",Color(1,0.96,0.86))
+	o.add_theme_stylebox_override("normal",hud_style(Color(0.24,0.18,0.14,0.97)))
+	o.add_theme_stylebox_override("hover",hud_style(Color(0.34,0.25,0.18,0.97),Color(1,0.85,0.45)))
+	o.item_selected.connect(func(i): play_sfx("click",-9.0); on_pick.call(items[i]))
+	parent.add_child(o); return o
+
+func db_stats(counts):
+	var s={"total":0,"elements":{},"types":{},"curve":{},"prod":{},"identity":{},"cost_sum":0,"creatures":0,"atk":0,"hp":0}
+	for n in counts.keys():
+		var c=find_card(n); var k=counts[n]
+		if c==null or k<=0: continue
+		s.total+=k; s.types[c.kind]=s.types.get(c.kind,0)+k
+		var tc=db_cost(c); s.cost_sum+=tc*k
+		var bucket=mini(tc,8); s.curve[bucket]=s.curve.get(bucket,0)+k
+		for e in identity(c): s.identity[e]=s.identity.get(e,0)+k
+		for e in c.cost.keys(): s.elements[e]=s.elements.get(e,0)+c.cost[e]*k
+		for e in c.prod.keys(): s.prod[e]=s.prod.get(e,0)+c.prod[e]*k
+		if c.kind=="Creatura": s.creatures+=k; s.atk+=c.atk*k; s.hp+=c.hp*k
+	return s
+
+func db_synergy(counts):
+	var tips=[]
+	var has=func(words):
+		var t=0
+		for n in counts.keys():
+			var c=find_card(n)
+			if c:
+				var hay=(c.name+" "+c.text).to_lower()
+				for w in words:
+					if hay.contains(w): t+=counts[n]; break
+		return t
+	var veg=has.call(["vegetal"]); var rel=has.call(["reliquia"]); var draw=has.call(["pesca"])
+	var zom=has.call(["zombie"]); var stu=has.call(["studia","studiato"]); var agr=has.call(["agricoltore"])
+	var s=db_stats(counts)
+	if veg>=6 and agr==0: tips.append("Vegetali senza Agricoltori: aggiungi produttori.")
+	if veg>=6: tips.append("Motore vegetali presente (%d carte): cerca contenitori e spese."%veg)
+	if rel>=4: tips.append("Sinergia reliquie (%d): Bisturi, Igiene e Ansiolitico rendono di più."%rel)
+	if draw>=6: tips.append("Pesca abbondante (%d): Anziano, Stregone ed Endocanalizzatore si accendono."%draw)
+	if zom>=4: tips.append("Pacchetto Zombie (%d): Fiume di sangue e Rianimare chiudono il cerchio."%zom)
+	if stu>=3: tips.append("Studio presente (%d): Agorà e Fantamasma premiano chi ha studiato."%stu)
+	if s.types.get("Terreno",0)<5: tips.append("Pochi Terreni (%d): rischio lane vuote e mana scarso."%s.types.get("Terreno",0))
+	if s.types.get("Terreno",0)>9: tips.append("Molti Terreni (%d): pescate morte a lane piene."%s.types.get("Terreno",0))
+	if s.creatures<8: tips.append("Poche creature (%d): lane scoperte, danni diretti."%s.creatures)
+	var cheap=0
+	for b in [0,1,2]: cheap+=s.curve.get(b,0)
+	if s.total>=20 and cheap<6: tips.append("Curva pesante: solo %d carte costo 0-2."%cheap)
+	if tips.is_empty(): tips.append("Nessuna sinergia evidente: prova un elemento guida e 2-3 motori.")
+	return tips
+
+func db_preset(element):
+	if element=="Botanico":
+		var d={}
+		for n in DECK_LIST.keys(): d[n]=DECK_LIST[n]
+		return d
+	if element=="Mente":
+		var d={}
+		for n in DECK_LIST_MENTE.keys(): d[n]=DECK_LIST_MENTE[n]
+		return d
+	var counts={}; var pool=card_pool()
+	var mine=[]; var filler=[]
 	for c in pool:
 		if c.name in ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante"]: continue
-		var row=HBoxContainer.new(); row.add_theme_constant_override("separation",8); grid.add_child(row)
-		var tr=TextureRect.new(); tr.texture=card_texture(c)
-		tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
-		tr.custom_minimum_size=Vector2(64,90); tr.mouse_filter=Control.MOUSE_FILTER_IGNORE; row.add_child(tr)
-		var nm=Label.new(); nm.text="%s\n%s"%[c.name,c.kind]; nm.custom_minimum_size=Vector2(240,90)
-		nm.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		nm.add_theme_font_size_override("font_size",21); nm.add_theme_color_override("font_color",Color(0.96,0.92,0.82))
-		row.add_child(nm)
-		var minus=Button.new(); minus.text="−"; minus.custom_minimum_size=Vector2(52,64); minus.add_theme_font_size_override("font_size",32); row.add_child(minus)
-		var cnt=Label.new(); cnt.text=str(counts.get(c.name,0)); cnt.custom_minimum_size=Vector2(40,64)
-		cnt.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; cnt.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-		cnt.add_theme_font_size_override("font_size",30); cnt.add_theme_color_override("font_color",Color(1,0.93,0.75)); row.add_child(cnt)
-		var plus=Button.new(); plus.text="+"; plus.custom_minimum_size=Vector2(52,64); plus.add_theme_font_size_override("font_size",32); row.add_child(plus)
-		row_labels[c.name]=cnt
-		var cname=c.name; var ckind=c.kind
-		minus.pressed.connect(func():
-			if counts.get(cname,0)>0:
-				counts[cname]-=1; if counts[cname]==0: counts.erase(cname)
-				row_labels[cname].text=str(counts.get(cname,0)); play_sfx("click",-6.0); refresh_status.call())
-		plus.pressed.connect(func():
-			var maxc=1 if ckind in ["Terreno","Struttura"] else 4
-			if counts.get(cname,0)>=maxc:
-				status.text="⚠ %s: massimo %d copie"%[cname,maxc]; play_sfx("damage",-8.0); return
-			counts[cname]=counts.get(cname,0)+1
-			row_labels[cname].text=str(counts[cname]); play_sfx("click",-6.0); refresh_status.call())
-	refresh_status.call()
-	var hb=HBoxContainer.new(); hb.alignment=BoxContainer.ALIGNMENT_CENTER; hb.add_theme_constant_override("separation",24); vb.add_child(hb)
-	var save_btn=Button.new(); save_btn.text="SALVA E USA QUESTO MAZZO"; save_btn.custom_minimum_size=Vector2(560,84)
-	save_btn.add_theme_font_size_override("font_size",30); save_btn.add_theme_color_override("font_color",Color(1,0.97,0.88))
-	save_btn.add_theme_stylebox_override("normal",hud_style(Color(0.13,0.4,0.2,0.97)))
-	save_btn.pressed.connect(func():
-		var errs=validate_deck(counts)
+		if identity(c).has(element): mine.append(c)
+		elif identity(c)==["Generico"]: filler.append(c)
+	mine.sort_custom(func(a,b): return db_cost(a)<db_cost(b) if db_cost(a)!=db_cost(b) else a.name<b.name)
+	filler.sort_custom(func(a,b): return db_cost(a)<db_cost(b) if db_cost(a)!=db_cost(b) else a.name<b.name)
+	var total=0
+	# terreni prima (singleton), poi strutture, poi resto in copie
+	for kind in ["Terreno","Struttura"]:
+		for c in mine+filler:
+			if total>=30: break
+			if c.kind!=kind or counts.has(c.name): continue
+			if kind=="Terreno" and db_stats(counts).types.get("Terreno",0)>=7: continue
+			if kind=="Struttura" and db_stats(counts).types.get("Struttura",0)>=6: continue
+			counts[c.name]=1; total+=1
+	for c in mine+filler:
+		if total>=30: break
+		if c.kind in ["Terreno","Struttura"]: continue
+		var add=mini(4-counts.get(c.name,0),30-total)
+		if add>0: counts[c.name]=counts.get(c.name,0)+add; total+=add
+	return counts
+
+func db_saved_load():
+	if FileAccess.file_exists("user://mazzi_leonardo.json"):
+		var f=FileAccess.open("user://mazzi_leonardo.json",FileAccess.READ)
+		if f:
+			var data=JSON.parse_string(f.get_as_text()); f.close()
+			if data is Dictionary: return data
+	return {}
+
+func db_saved_write(all):
+	var f=FileAccess.open("user://mazzi_leonardo.json",FileAccess.WRITE)
+	if f: f.store_string(JSON.stringify(all)); f.close()
+
+func db_export_text(counts):
+	var names=counts.keys(); names.sort()
+	var lines=["# Mazzo Paesaggio — %s"%db.get("name","Senza nome")]
+	for n in names: lines.append("%dx %s"%[counts[n],n])
+	return "\n".join(lines)
+
+func db_import_text(txt):
+	var counts={}; var unknown=[]
+	for raw in txt.split("\n"):
+		var line=raw.strip_edges()
+		if line=="" or line.begins_with("#"): continue
+		var qty=1; var nm=line
+		var parts=line.split(" ",false,1)
+		if parts.size()==2 and parts[0].ends_with("x") and parts[0].trim_suffix("x").is_valid_int():
+			qty=int(parts[0].trim_suffix("x")); nm=parts[1].strip_edges()
+		elif parts.size()==2 and parts[0].is_valid_int():
+			qty=int(parts[0]); nm=parts[1].strip_edges()
+		var c=find_card(nm)
+		if c==null: unknown.append(nm)
+		else: counts[nm]=counts.get(nm,0)+qty
+	return {"counts":counts,"unknown":unknown}
+
+func db_filtered_pool():
+	var out=[]
+	for c in card_pool():
+		if c.name in ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante"]: continue
+		if db.search!="" and not (c.name+" "+c.kind+" "+c.subtype+" "+c.text).to_lower().contains(db.search.to_lower()): continue
+		if db.f_element!="Tutti" and not identity(c).has(db.f_element): continue
+		if db.f_type!="Tutti" and c.kind!=db.f_type: continue
+		if db.f_cost!="Tutti":
+			var tc=db_cost(c)
+			if db.f_cost=="7+" and tc<7: continue
+			if db.f_cost!="7+" and tc!=int(db.f_cost): continue
+		if db.f_rarity!="Tutte" and db_rarity(c)!=db.f_rarity: continue
+		if db.f_keyword!="Tutte" and not db_keywords(c).has(db.f_keyword): continue
+		if db.only_deck and db.counts.get(c.name,0)<=0: continue
+		out.append(c)
+	match db.sort_by:
+		"Costo": out.sort_custom(func(a,b): return db_cost(a)<db_cost(b) if db_cost(a)!=db_cost(b) else a.name<b.name)
+		"Tipo": out.sort_custom(func(a,b): return a.kind+a.name<b.kind+b.name)
+		"Elemento": out.sort_custom(func(a,b): return str(identity(a))+a.name<str(identity(b))+b.name)
+		"Attacco": out.sort_custom(func(a,b): return a.atk>b.atk if a.atk!=b.atk else a.name<b.name)
+		"Rarità": out.sort_custom(func(a,b): return db_rarity(a)+a.name<db_rarity(b)+b.name)
+		_: out.sort_custom(func(a,b): return a.name<b.name)
+	return out
+
+func db_set_preview(c):
+	if c==null: return
+	db.preview=c
+	var img=db.ui.preview_img; img.texture=card_texture(c)
+	var ids=", ".join(identity(c))
+	var cost_txt="—"
+	if not c.cost.is_empty(): cost_txt=", ".join(c.cost.keys().map(func(k): return "%d %s"%[c.cost[k],k]))
+	var prod_txt=""
+	if c.kind=="Terreno":
+		prod_txt="\nProduce: "+", ".join(c.prod.keys().map(func(k): return "%d %s"%[c.prod[k],k]))+" · Slot Struttura: %d"%c.slots
+	var stats_txt=""
+	if c.kind=="Creatura": stats_txt="\nAttacco %d · Vita %d"%( [c.atk,c.hp])
+	db.ui.preview_info.text="%s\n%s%s · %s\nCosto: %s%s%s\nNel mazzo: %d\n\n%s"%[c.name,c.kind,(" — "+c.subtype) if c.subtype!="" else "",db_rarity(c),cost_txt,prod_txt,stats_txt,db.counts.get(c.name,0),c.text]
+	db.ui.preview_info.add_theme_color_override("font_color",Color(0.97,0.93,0.83))
+	var tw=create_tween()
+	img.scale=Vector2(0.94,0.94); img.pivot_offset=img.size*0.5
+	tw.tween_property(img,"scale",Vector2.ONE,0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func db_change(c,delta):
+	var cur=db.counts.get(c.name,0)
+	var maxc=1 if c.kind in ["Terreno","Struttura"] else 4
+	if delta>0 and cur>=maxc:
+		db.ui.status.text="⚠ %s: massimo %d copie"%[c.name,maxc]
+		db.ui.status.add_theme_color_override("font_color",Color(1,0.72,0.6))
+		play_sfx("damage",-9.0); return
+	if delta<0 and cur<=0: return
+	var nv=cur+delta
+	if nv<=0: db.counts.erase(c.name)
+	else: db.counts[c.name]=nv
+	play_sfx("draw" if delta>0 else "click",-8.0)
+	if db.badges.has(c.name) and is_instance_valid(db.badges[c.name]):
+		db.badges[c.name].text="×%d"%nv if nv>0 else ""
+	db_refresh_side()
+	db_set_preview(c)
+
+func db_refresh_pool():
+	var grid=db.ui.pool_grid
+	for ch in grid.get_children(): ch.queue_free()
+	db.badges={}
+	var cards=db_filtered_pool()
+	db.ui.pool_count.text="%d carte"%cards.size()
+	grid.columns=7 if db.view=="Griglia" else 1
+	var idx=0
+	for c in cards:
+		idx+=1
+		if db.view=="Griglia":
+			var cell=Control.new(); cell.custom_minimum_size=Vector2(138,238); grid.add_child(cell)
+			var tr=TextureRect.new(); tr.texture=card_texture(c)
+			tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			tr.position=Vector2(9,0); tr.size=Vector2(120,168); tr.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			cell.add_child(tr)
+			var hit=Button.new(); hit.flat=true; hit.position=Vector2(0,0); hit.size=Vector2(138,196)
+			hit.tooltip_text=c.name
+			cell.add_child(hit)
+			var nm=db_label(cell,c.name,15,Color(0.97,0.93,0.83),Vector2(2,170),Vector2(134,34))
+			nm.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			var badge=db_label(cell,"×%d"%db.counts.get(c.name,0) if db.counts.get(c.name,0)>0 else "",22,Color(1,0.88,0.45),Vector2(96,2),Vector2(42,30))
+			badge.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+			db.badges[c.name]=badge
+			var cc=c
+			hit.mouse_entered.connect(func(): db_set_preview(cc))
+			hit.pressed.connect(func(): play_sfx("click",-9.0); db_set_preview(cc))
+			db_btn(cell,"−",Vector2(18,204),Vector2(44,32),func(): db_change(cc,-1),Color(0.42,0.2,0.16,0.97),22)
+			db_btn(cell,"+",Vector2(76,204),Vector2(44,32),func(): db_change(cc,1),Color(0.16,0.42,0.24,0.97),22)
+			cell.modulate=Color(1,1,1,0)
+			var tw=create_tween(); tw.tween_interval(mini(idx,28)*0.012)
+			tw.tween_property(cell,"modulate:a",1.0,0.22)
+		else:
+			var row=Control.new(); row.custom_minimum_size=Vector2(1000,56); grid.add_child(row)
+			var tr=TextureRect.new(); tr.texture=card_texture(c)
+			tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			tr.position=Vector2(4,2); tr.size=Vector2(38,52); tr.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			row.add_child(tr)
+			var ids=", ".join(identity(c))
+			db_label(row,"%s   ·   %s   ·   %s   ·   costo %d   ·   %s"%[c.name,c.kind,ids,db_cost(c),db_rarity(c)],19,Color(0.97,0.93,0.83),Vector2(54,12),Vector2(760,34))
+			var badge=db_label(row,"×%d"%db.counts.get(c.name,0) if db.counts.get(c.name,0)>0 else "",21,Color(1,0.88,0.45),Vector2(824,10),Vector2(52,34))
+			db.badges[c.name]=badge
+			var cc=c
+			var hit=Button.new(); hit.flat=true; hit.position=Vector2(0,0); hit.size=Vector2(820,56); row.add_child(hit)
+			hit.mouse_entered.connect(func(): db_set_preview(cc))
+			hit.pressed.connect(func(): db_set_preview(cc))
+			db_btn(row,"−",Vector2(884,8),Vector2(44,40),func(): db_change(cc,-1),Color(0.42,0.2,0.16,0.97),22)
+			db_btn(row,"+",Vector2(936,8),Vector2(44,40),func(): db_change(cc,1),Color(0.16,0.42,0.24,0.97),22)
+
+func db_refresh_side():
+	var counts=db.counts
+	var s=db_stats(counts)
+	var errs=validate_deck(counts)
+	db.ui.status.text=("✦ Mazzo legale: %d/30 — pronto da giocare"%s.total) if errs.is_empty() else ("⚠ "+(" · ".join(errs)))
+	db.ui.status.add_theme_color_override("font_color",Color(0.68,1,0.68) if errs.is_empty() else Color(1,0.76,0.62))
+	# lista mazzo
+	var list=db.ui.deck_list
+	for ch in list.get_children(): ch.queue_free()
+	var names=counts.keys()
+	names.sort_custom(func(a,b):
+		var ca=find_card(a); var cb=find_card(b)
+		return ca.kind+a<cb.kind+b)
+	if names.is_empty():
+		db_label(list,"Mazzo vuoto.\nAggiungi carte con + o carica un predefinito.",19,Color(0.92,0.86,0.72),Vector2(8,8),Vector2(380,70))
+	for n in names:
+		var c=find_card(n)
+		var row=Control.new(); row.custom_minimum_size=Vector2(396,40); list.add_child(row)
+		var dot=Panel.new(); dot.position=Vector2(4,12); dot.size=Vector2(16,16)
+		var dsb=StyleBoxFlat.new(); dsb.bg_color=EL_COLORS.get(identity(c)[0],Color.GRAY)
+		dsb.set_corner_radius_all(8); dsb.border_color=Color(1,0.9,0.6); dsb.set_border_width_all(1)
+		dot.add_theme_stylebox_override("panel",dsb); row.add_child(dot)
+		var rnm=db_label(row,"%d× %s"%[counts[n],n],18,Color(0.97,0.93,0.83),Vector2(28,6),Vector2(262,30)); rnm.autowrap_mode=TextServer.AUTOWRAP_OFF; rnm.clip_text=true
+		db_label(row,str(db_cost(c)),18,Color(1,0.88,0.45),Vector2(292,6),Vector2(28,30))
+		var cc=c
+		var hit=Button.new(); hit.flat=true; hit.size=Vector2(320,40); row.add_child(hit)
+		hit.mouse_entered.connect(func(): db_set_preview(cc))
+		hit.pressed.connect(func(): db_set_preview(cc))
+		db_btn(row,"−",Vector2(326,3),Vector2(32,34),func(): db_change(cc,-1),Color(0.42,0.2,0.16,0.97),20)
+		db_btn(row,"+",Vector2(362,3),Vector2(32,34),func(): db_change(cc,1),Color(0.16,0.42,0.24,0.97),20)
+	# statistiche
+	var avg="0"
+	if s.total>0: avg=str(snappedf(float(s.cost_sum)/float(maxi(1,s.total-s.types.get("Terreno",0))),0.1))
+	var el_txt=[]
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]:
+		if s.identity.get(e,0)>0: el_txt.append("%s %d"%[e,s.identity[e]])
+	var ty_txt=[]
+	for t in s.types.keys(): ty_txt.append("%s %d"%[t.replace("Magia ","M."),s.types[t]])
+	var prod_txt=[]
+	for e in s.prod.keys(): prod_txt.append("%d %s"%[s.prod[e],e])
+	var magie_n=0
+	for t in s.types.keys():
+		if t.begins_with("Magia") or t=="Incantesimo": magie_n+=s.types[t]
+	db.ui.stats.text="Carte %d/30 · costo medio %s\nIdentità: %s\nTerreni %d · Strutture %d · Creature %d · Magie %d\nProduzione: %s · atk %d · vita %d"%[
+		s.total,avg,", ".join(el_txt) if not el_txt.is_empty() else "—",
+		s.types.get("Terreno",0),s.types.get("Struttura",0),s.creatures,magie_n,
+		", ".join(prod_txt) if not prod_txt.is_empty() else "—",s.atk,s.hp]
+	# curva mana
+	var curve_box=db.ui.curve
+	for ch in curve_box.get_children(): ch.queue_free()
+	var mx=1
+	for b in range(9): mx=maxi(mx,s.curve.get(b,0))
+	for b in range(9):
+		var col=VBoxContainer.new(); col.custom_minimum_size=Vector2(40,96); curve_box.add_child(col)
+		var n=s.curve.get(b,0)
+		var spacer=Control.new(); spacer.custom_minimum_size=Vector2(40,64-int(56.0*float(n)/float(mx))); col.add_child(spacer)
+		var bar=Panel.new(); bar.custom_minimum_size=Vector2(30,maxi(4,int(56.0*float(n)/float(mx))))
+		var bsb=StyleBoxFlat.new(); bsb.bg_color=Color(0.95,0.72,0.3); bsb.set_corner_radius_all(6)
+		bsb.border_color=Color(1,0.92,0.65); bsb.set_border_width_all(1)
+		bar.add_theme_stylebox_override("panel",bsb); col.add_child(bar)
+		var bl=db_label(col,("7+" if b==8 else str(b))+"\n"+str(n),15,Color(0.97,0.93,0.83))
+		bl.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	db.ui.synergy.text="✦ Sinergie: "+" · ".join(db_synergy(counts).slice(0,1))
+	db_refresh_compare()
+
+func db_refresh_compare():
+	if not db.ui.has("compare_label"): return
+	var target=db.ui.compare_opt.get_item_text(db.ui.compare_opt.selected)
+	var other={}
+	if target.begins_with("Predefinito "): other=db_preset(target.trim_prefix("Predefinito "))
+	elif db.saved.has(target): other=db.saved[target]
+	else:
+		db.ui.compare_label.text="Confronto: scegli un mazzo."
+		return
+	var a=db_stats(db.counts); var b=db_stats(other)
+	var shared=0
+	for n in db.counts.keys(): shared+=mini(db.counts[n],int(other.get(n,0)))
+	db.ui.compare_label.text="Confronto con %s: carte in comune %d · costo medio tuo %s / suo %s · creature %d / %d · produzione totale %d / %d"%[
+		target,shared,
+		str(snappedf(float(a.cost_sum)/float(maxi(1,a.total)),0.1)),
+		str(snappedf(float(b.cost_sum)/float(maxi(1,b.total)),0.1)),
+		a.creatures,b.creatures,
+		a.prod.values().reduce(func(x,y): return x+y,0),
+		b.prod.values().reduce(func(x,y): return x+y,0)]
+
+func db_refresh_saved_opt():
+	var o=db.ui.saved_opt
+	o.clear()
+	var names=db.saved.keys(); names.sort()
+	if names.is_empty(): o.add_item("(nessun mazzo salvato)")
+	for n in names: o.add_item(n)
+	var co=db.ui.compare_opt
+	var prev=co.get_item_text(co.selected) if co.item_count>0 else ""
+	co.clear()
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]: co.add_item("Predefinito "+e)
+	for n in names: co.add_item(n)
+	for i in co.item_count:
+		if co.get_item_text(i)==prev: co.select(i)
+
+func show_deck_builder():
+	clear_overlay()
+	db={"counts":{},"name":"Mazzo di Leonardo","search":"","f_element":"Tutti","f_type":"Tutti",
+		"f_cost":"Tutti","f_rarity":"Tutte","f_keyword":"Tutte","sort_by":"Nome","view":"Griglia",
+		"only_deck":false,"preview":null,"badges":{},"ui":{},"saved":db_saved_load()}
+	if custom_deck_names.size()==30:
+		for n in custom_deck_names: db.counts[n]=db.counts.get(n,0)+1
+	else:
+		for n in DECK_LIST_MENTE.keys(): db.counts[n]=DECK_LIST_MENTE[n]
+	overlay=Control.new(); overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter=Control.MOUSE_FILTER_STOP; ui.add_child(overlay)
+	var dim=ColorRect.new(); dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var dsh=Shader.new()
+	dsh.code="shader_type canvas_item; void fragment(){ vec3 top=vec3(0.10,0.08,0.16); vec3 mid=vec3(0.16,0.12,0.09); vec3 bot=vec3(0.08,0.14,0.10); vec3 c=mix(top,mid,smoothstep(0.0,0.55,UV.y)); c=mix(c,bot,smoothstep(0.55,1.0,UV.y)); float glow=pow(max(0.0,1.0-length(UV-vec2(0.5,0.18))*1.7),2.0); COLOR=vec4(c+vec3(0.20,0.14,0.04)*glow,0.97); }"
+	var dm=ShaderMaterial.new(); dm.shader=dsh; dim.material=dm; overlay.add_child(dim)
+	# testata
+	var head=db_panel(overlay,Vector2(24,14),Vector2(1872,92),Color(0.18,0.13,0.1,0.96))
+	db_label(head,"✦  ATELIER DEL MAZZO",40,Color(1,0.9,0.62),Vector2(28,8),Vector2(560,54))
+	db_label(head,"177 carte giocabili · illustrazioni favola · validazione in diretta",19,Color(0.93,0.87,0.73),Vector2(30,58),Vector2(560,28))
+	var name_edit=LineEdit.new(); name_edit.text=db.name; name_edit.position=Vector2(620,18); name_edit.size=Vector2(420,56)
+	name_edit.add_theme_font_size_override("font_size",26)
+	name_edit.add_theme_color_override("font_color",Color(1,0.96,0.86))
+	name_edit.add_theme_stylebox_override("normal",hud_style(Color(0.24,0.18,0.14,0.97)))
+	name_edit.text_changed.connect(func(t): db.name=t)
+	head.add_child(name_edit); db.ui.name_edit=name_edit
+	var status=db_label(head,"",23,Color(0.68,1,0.68),Vector2(1070,16),Vector2(770,64))
+	status.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	db.ui.status=status
+	# colonna pool
+	var left=db_panel(overlay,Vector2(24,118),Vector2(1052,812))
+	var search=LineEdit.new(); search.placeholder_text="🔎 Cerca nome, tipo, testo…"
+	search.position=Vector2(18,14); search.size=Vector2(380,52)
+	search.add_theme_font_size_override("font_size",22)
+	search.add_theme_color_override("font_color",Color(1,0.96,0.86))
+	search.add_theme_stylebox_override("normal",hud_style(Color(0.24,0.18,0.14,0.97)))
+	search.text_changed.connect(func(t): db.search=t; db_refresh_pool())
+	left.add_child(search)
+	db_option(left,["Tutti","Botanico","Mente","Sangue","Luce","Meccanico","Generico"],Vector2(410,14),Vector2(170,52),func(v): db.f_element=v; db_refresh_pool())
+	db_option(left,["Tutti","Terreno","Struttura","Creatura","Magia normale","Magia rapida","Magia trappola","Magia oggetto","Magia reliquia","Incantesimo"],Vector2(592,14),Vector2(210,52),func(v): db.f_type=v; db_refresh_pool())
+	db_option(left,["Tutti","0","1","2","3","4","5","6","7+"],Vector2(814,14),Vector2(100,52),func(v): db.f_cost=v; db_refresh_pool())
+	var view_btn=db_btn(left,"☰ Lista",Vector2(926,14),Vector2(108,52),func():
+		db.view="Lista" if db.view=="Griglia" else "Griglia"
+		db.ui.view_btn.text="▦ Griglia" if db.view=="Lista" else "☰ Lista"
+		db_refresh_pool(),Color(0.24,0.2,0.42,0.97),20)
+	db.ui.view_btn=view_btn
+	var kw=["Tutte","Trascendenza","Incorruttibile","Rinvigorisci","Marino","Studia","Reliquia","Trappola","Rapida","Pesca","Vegetali","Zombie","Token","Aperta","Letale","Ciclo","Sorpassare","Furtivo","Upgrade","Difensiva"]
+	db_option(left,kw,Vector2(18,76),Vector2(220,48),func(v): db.f_keyword=v; db_refresh_pool())
+	db_option(left,["Tutte","Comune","Rara","Epica","Leggendaria"],Vector2(250,76),Vector2(190,48),func(v): db.f_rarity=v; db_refresh_pool())
+	db_label(left,"Ordina:",19,Color(0.93,0.87,0.73),Vector2(456,86),Vector2(80,30))
+	db_option(left,["Nome","Costo","Tipo","Elemento","Attacco","Rarità"],Vector2(538,76),Vector2(170,48),func(v): db.sort_by=v; db_refresh_pool())
+	var only_btn=db_btn(left,"Solo nel mazzo",Vector2(720,76),Vector2(190,48),func():
+		db.only_deck=not db.only_deck
+		db.ui.only_btn.text="✓ Solo nel mazzo" if db.only_deck else "Solo nel mazzo"
+		db_refresh_pool(),Color(0.2,0.34,0.3,0.97),19)
+	db.ui.only_btn=only_btn
+	db.ui.pool_count=db_label(left,"",20,Color(1,0.88,0.45),Vector2(922,84),Vector2(112,32))
+	var scroll=ScrollContainer.new(); scroll.position=Vector2(14,134); scroll.size=Vector2(1024,662)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	left.add_child(scroll)
+	var grid=GridContainer.new(); grid.columns=7
+	grid.add_theme_constant_override("h_separation",8); grid.add_theme_constant_override("v_separation",10)
+	scroll.add_child(grid); db.ui.pool_grid=grid
+	# anteprima carta grande
+	var mid=db_panel(overlay,Vector2(1090,118),Vector2(372,812),Color(0.17,0.13,0.16,0.96))
+	var pimg=TextureRect.new(); pimg.position=Vector2(26,18); pimg.size=Vector2(320,448)
+	pimg.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; pimg.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pimg.mouse_filter=Control.MOUSE_FILTER_IGNORE; mid.add_child(pimg); db.ui.preview_img=pimg
+	card_shine(mid,Rect2(26,18,320,448))
+	db.ui.preview_info=db_label(mid,"Passa su una carta per vederla grande.",19,Color(0.97,0.93,0.83),Vector2(24,476),Vector2(324,322))
+	db_btn(mid,"− Togli",Vector2(24,742),Vector2(150,52),func(): if db.preview: db_change(db.preview,-1),Color(0.42,0.2,0.16,0.97),21)
+	db_btn(mid,"+ Aggiungi",Vector2(190,742),Vector2(158,52),func(): if db.preview: db_change(db.preview,1),Color(0.16,0.42,0.24,0.97),21)
+	# colonna mazzo
+	var right=db_panel(overlay,Vector2(1476,118),Vector2(420,812))
+	db_label(right,"IL TUO MAZZO",26,Color(1,0.9,0.62),Vector2(20,10),Vector2(380,36))
+	var dscroll=ScrollContainer.new(); dscroll.position=Vector2(10,50); dscroll.size=Vector2(400,252)
+	dscroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	right.add_child(dscroll)
+	var dlist=VBoxContainer.new(); dlist.add_theme_constant_override("separation",2)
+	dscroll.add_child(dlist); db.ui.deck_list=dlist
+	db_label(right,"Curva mana",19,Color(1,0.88,0.45),Vector2(20,306),Vector2(200,28))
+	var curve=HBoxContainer.new(); curve.position=Vector2(16,334); curve.size=Vector2(388,104)
+	curve.add_theme_constant_override("separation",2); right.add_child(curve); db.ui.curve=curve
+	db.ui.stats=db_label(right,"",16,Color(0.95,0.91,0.8),Vector2(20,452),Vector2(380,104))
+	db.ui.synergy=db_label(right,"",15,Color(0.82,0.95,0.82),Vector2(20,576),Vector2(380,60))
+	db_label(right,"Confronta con:",18,Color(0.93,0.87,0.73),Vector2(20,642),Vector2(140,30))
+	db.ui.compare_opt=db_option(right,["Predefinito Botanico"],Vector2(164,638),Vector2(236,44),func(v): db_refresh_compare())
+	db.ui.compare_label=db_label(right,"",16,Color(0.9,0.88,0.78),Vector2(20,690),Vector2(380,110))
+	# barra inferiore
+	var bottom=db_panel(overlay,Vector2(24,942),Vector2(1872,124),Color(0.16,0.12,0.1,0.96))
+	db_label(bottom,"Predefiniti:",19,Color(0.93,0.87,0.73),Vector2(20,12),Vector2(120,30))
+	var px=142
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]:
+		var ee=e
+		db_btn(bottom,e,Vector2(px,8),Vector2(118,44),func():
+			db.counts=db_preset(ee); db.name="Predefinito "+ee; db.ui.name_edit.text=db.name
+			play_sfx("magic",-8.0); db_refresh_pool(); db_refresh_side(),
+			Color(EL_COLORS[e].darkened(0.35),0.97),19)
+		px+=128
+	db_btn(bottom,"Vuoto",Vector2(px,8),Vector2(100,44),func():
+		db.counts={}; db_refresh_pool(); db_refresh_side(),Color(0.35,0.22,0.14,0.97),19)
+	db_btn(bottom,"Casuale",Vector2(px+110,8),Vector2(116,44),func():
+		var els=["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]
+		db.counts=db_preset(els[randi()%els.size()]); db_refresh_pool(); db_refresh_side(),
+		Color(0.24,0.2,0.42,0.97),19)
+	db_label(bottom,"Salvati:",19,Color(0.93,0.87,0.73),Vector2(20,68),Vector2(90,30))
+	db.ui.saved_opt=db_option(bottom,["(nessun mazzo salvato)"],Vector2(112,62),Vector2(300,48),func(v): pass)
+	db_btn(bottom,"💾 Salva nome",Vector2(424,62),Vector2(170,48),func():
+		var nm=db.name.strip_edges()
+		if nm=="": nm="Mazzo senza nome"
+		db.saved[nm]=db.counts.duplicate(true); db_saved_write(db.saved); db_refresh_saved_opt()
+		db.ui.status.text="✦ Salvato «%s» (%d carte)"%[nm,db_stats(db.counts).total]
+		play_sfx("victory",-10.0),Color(0.16,0.42,0.24,0.97),19)
+	db_btn(bottom,"Carica",Vector2(604,62),Vector2(110,48),func():
+		var nm=db.ui.saved_opt.get_item_text(db.ui.saved_opt.selected)
+		if db.saved.has(nm):
+			db.counts={}
+			for n in db.saved[nm].keys(): db.counts[n]=int(db.saved[nm][n])
+			db.name=nm; db.ui.name_edit.text=nm; db_refresh_pool(); db_refresh_side()
+			play_sfx("draw",-8.0),Color(0.2,0.34,0.3,0.97),19)
+	db_btn(bottom,"Duplica",Vector2(724,62),Vector2(120,48),func():
+		var nm=db.ui.saved_opt.get_item_text(db.ui.saved_opt.selected)
+		if db.saved.has(nm):
+			var nn=nm+" copia"; var i=2
+			while db.saved.has(nn): nn=nm+" copia %d"%i; i+=1
+			db.saved[nn]=db.saved[nm].duplicate(true); db_saved_write(db.saved); db_refresh_saved_opt()
+			db.ui.status.text="✦ Duplicato in «%s»"%nn,Color(0.24,0.2,0.42,0.97),19)
+	db_btn(bottom,"Elimina",Vector2(854,62),Vector2(110,48),func():
+		var nm=db.ui.saved_opt.get_item_text(db.ui.saved_opt.selected)
+		if db.saved.has(nm):
+			db.saved.erase(nm); db_saved_write(db.saved); db_refresh_saved_opt(); db_refresh_compare()
+			db.ui.status.text="Eliminato «%s»"%nm
+			play_sfx("destroy",-10.0),Color(0.42,0.2,0.16,0.97),19)
+	db_btn(bottom,"Importa / Esporta",Vector2(1148,34),Vector2(230,56),func(): db_show_import_export(),Color(0.24,0.2,0.42,0.97),20)
+	db_btn(bottom,"▶ SALVA E GIOCA",Vector2(1390,22),Vector2(250,80),func():
+		var errs=validate_deck(db.counts)
 		if not errs.is_empty():
-			status.text="⚠ Non salvato: "+" · ".join(errs.slice(0,3)); play_sfx("damage",-6.0); return
+			db.ui.status.text="⚠ Non salvato: "+(" · ".join(errs))
+			db.ui.status.add_theme_color_override("font_color",Color(1,0.72,0.6))
+			play_sfx("damage",-7.0); return
 		custom_deck_names=[]
-		for n in counts.keys():
-			for i in counts[n]: custom_deck_names.append(n)
-		save_deck_file(); play_sfx("victory",-8.0); show_main_menu())
-	hb.add_child(save_btn)
-	var back_btn=Button.new(); back_btn.text="← MENU"; back_btn.custom_minimum_size=Vector2(300,84)
-	back_btn.add_theme_font_size_override("font_size",30); back_btn.add_theme_color_override("font_color",Color(1,0.97,0.88))
-	back_btn.add_theme_stylebox_override("normal",hud_style(Color(0.35,0.22,0.14,0.97)))
-	back_btn.pressed.connect(func(): show_main_menu())
-	hb.add_child(back_btn)
+		for n in db.counts.keys():
+			for i in db.counts[n]: custom_deck_names.append(n)
+		save_deck_file(); play_sfx("victory",-8.0); show_main_menu(),Color(0.13,0.46,0.24,0.97),26)
+	db_btn(bottom,"← MENU",Vector2(1652,34),Vector2(200,56),func(): show_main_menu(),Color(0.35,0.22,0.14,0.97),22)
+	db_refresh_saved_opt()
+	db_refresh_pool()
+	db_refresh_side()
+	var first=find_card("Anziano")
+	if first: db_set_preview(first)
+	overlay.modulate=Color(1,1,1,0)
+	var tw=create_tween(); tw.tween_property(overlay,"modulate:a",1.0,0.35)
+	play_sfx("phase",-9.0)
+
+func db_show_import_export():
+	var pop=db_panel(overlay,Vector2(460,190),Vector2(1000,700),Color(0.17,0.13,0.16,0.99))
+	pop.name="import_export"
+	db_label(pop,"Importa / Esporta lista",32,Color(1,0.9,0.62),Vector2(32,20),Vector2(700,46))
+	db_label(pop,"Formato: una riga per carta, es. «2x Maiale». Incolla una lista e premi Importa, oppure copia questa.",19,Color(0.93,0.87,0.73),Vector2(32,72),Vector2(930,34))
+	var te=TextEdit.new(); te.position=Vector2(32,116); te.size=Vector2(936,440)
+	te.text=db_export_text(db.counts)
+	te.add_theme_font_size_override("font_size",21)
+	te.add_theme_color_override("font_color",Color(1,0.96,0.86))
+	te.add_theme_stylebox_override("normal",hud_style(Color(0.1,0.09,0.12,0.98)))
+	pop.add_child(te)
+	db_btn(pop,"📋 Copia",Vector2(32,580),Vector2(180,56),func():
+		DisplayServer.clipboard_set(te.text)
+		db.ui.status.text="✦ Lista copiata negli appunti",Color(0.2,0.34,0.3,0.97),21)
+	db_btn(pop,"Importa questa lista",Vector2(232,580),Vector2(300,56),func():
+		var res=db_import_text(te.text)
+		db.counts=res.counts
+		pop.queue_free(); db_refresh_pool(); db_refresh_side()
+		if res.unknown.is_empty():
+			db.ui.status.text="✦ Importate %d carte"%db_stats(db.counts).total
+			play_sfx("magic",-8.0)
+		else:
+			db.ui.status.text="⚠ Carte sconosciute ignorate: "+", ".join(res.unknown)
+			db.ui.status.add_theme_color_override("font_color",Color(1,0.76,0.62))
+			play_sfx("damage",-8.0),Color(0.16,0.42,0.24,0.97),21)
+	db_btn(pop,"Chiudi",Vector2(788,580),Vector2(180,56),func(): pop.queue_free(),Color(0.35,0.22,0.14,0.97),21)
+	pop.modulate=Color(1,1,1,0); pop.scale=Vector2(0.96,0.96); pop.pivot_offset=pop.size*0.5
+	var tw=create_tween(); tw.set_parallel(true)
+	tw.tween_property(pop,"modulate:a",1.0,0.25)
+	tw.tween_property(pop,"scale",Vector2.ONE,0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
 
 func save_deck_file():
 	var f=FileAccess.open("user://mazzo_leonardo.json",FileAccess.WRITE)
@@ -9685,6 +10289,13 @@ func run_playable_test():
 	assert_true(not validate_deck(counts).is_empty(),"max 4 copie rilevato")
 	show_deck_builder(); await get_tree().process_frame
 	assert_true(overlay!=null,"deck builder visibile")
+	for el in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]:
+		assert_true(validate_deck(db_preset(el)).is_empty(),"predefinito legale: "+el)
+	var imp=db_import_text("2x Maiale\n1x Praterie\nCarta Inventata")
+	assert_true(imp.counts.get("Maiale",0)==2 and imp.unknown.size()==1,"import lista con sconosciuta segnalata")
+	assert_true(db_export_text({"Maiale":2}).contains("2x Maiale"),"export lista testo")
+	db.f_element="Sangue"; assert_true(db_filtered_pool().size()>5,"filtro elemento Sangue")
+	db.f_element="Tutti"; db.search="zombo"; assert_true(db_filtered_pool().size()>=1,"ricerca testo")
 	clear_overlay()
 	# partita: mano 5, terreno, mana
 	assert_true(players[0].hand.size()==5,"mano giocatore 5 carte (%d)"%players[0].hand.size())
@@ -9943,3 +10554,129 @@ func run_carte1511_test():
 	if test_failures.is_empty(): print("CARTE1511_TEST ALL PASS")
 	else: print("CARTE1511_TEST FAILURES: ",test_failures)
 	get_tree().quit(0 if test_failures.is_empty() else 1)
+
+# ---------- MULTIPLAYER (host autoritativo, vedi scripts/multiplayer.gd) ----------
+func mp_pick_desc(p):
+	var idx=0
+	var st=players[p.side].lanes[p.lane] if p.lane>=0 and p.lane<3 else null
+	if st:
+		if p.kind=="Creatura": idx=st.creatures.find(p.ref)
+		elif p.kind=="Struttura": idx=st.structures.find(p.ref)
+	return {"kind":p.kind,"side":p.side,"lane":p.lane,"idx":idx,"name":p.ref.card.name}
+
+func mp_resolve_pick(desc):
+	# desc in prospettiva client: side 0 client = host side 1
+	var side=1-int(desc.get("side",0)); var lane=int(desc.get("lane",0)); var idx=int(desc.get("idx",0))
+	for pk in pickables:
+		if pk.kind==desc.get("kind","") and pk.side==side and pk.lane==lane:
+			if pk.kind=="Creatura":
+				var st=players[side].lanes[lane]
+				if st and idx>=0 and idx<st.creatures.size(): return {"node":pk.node,"kind":pk.kind,"side":side,"lane":lane,"ref":st.creatures[idx]}
+			elif pk.kind=="Struttura":
+				var st2=players[side].lanes[lane]
+				if st2 and idx>=0 and idx<st2.structures.size(): return {"node":pk.node,"kind":pk.kind,"side":side,"lane":lane,"ref":st2.structures[idx]}
+			else:
+				return pk
+	return null
+
+func mp_execute_intent(action):
+	# eseguito SOLO sull'host, attore = client = side 1
+	if game_over: return
+	match action.get("type",""):
+		"advance":
+			if turn_owner==1: advance_phase()
+		"play":
+			if turn_owner==1 or players[1].hand[int(action.hand_idx)].kind=="Magia rapida":
+				play_selected_on_lane(int(action.lane),1-int(action.get("target_side",0)),1,int(action.hand_idx))
+		"attack":
+			if turn_owner!=1: return
+			var st=players[1].lanes[int(action.from_lane)]
+			if st and int(action.idx)>=0 and int(action.idx)<st.creatures.size():
+				attack_lane(st.creatures[int(action.idx)],int(action.lane),1)
+		"cover":
+			if turn_owner!=1 or moves_left<=0: return
+			var st2=players[1].lanes[int(action.from_lane)]
+			var dst=players[1].lanes[int(action.lane)]
+			if st2 and dst and int(action.idx)<st2.creatures.size() and int(action.struct_idx)<dst.structures.size():
+				var cr=st2.creatures[int(action.idx)]; var stru=dst.structures[int(action.struct_idx)]
+				if cr.card.name=="Testuggine temporale" or stru.card.name=="Torre di controllo": return
+				if cr.covered_by: cr.covered_by.covered.erase(cr)
+				cr.covered_by=stru; stru.covered.append(cr); cr.lane=int(action.lane); cr.covered_turns=0
+				if stru.card.name in ["Triste castello di Caroto","Camera di prismi"]: cr.depressed=true
+				moves_left-=1
+				log_msg("🏠 %s coperta in %s (avversario)"%[cr.card.name,stru.card.name])
+				refresh_ui()
+		"activation":
+			var pk=mp_resolve_pick(action.pick)
+			if pk: activation_menu(pk)
+		"target":
+			var pk2=mp_resolve_pick(action.pick)
+			if pk2: resolve_target(pk2)
+	refresh_ui()
+
+func apply_mp_snapshot(snap):
+	# client: ricostruisce la vista dallo snapshot host (prospettiva: io side 0)
+	mp_pending_target=snap.get("pending_target",false)
+	for pk in pickables:
+		if is_instance_valid(pk.node): pk.node.queue_free()
+	pickables=[]
+	players=[]
+	for local in 2:
+		var sp=snap.players[local]
+		var pl={"life":sp.life,"conoscenza":sp.conoscenza,"deck":[],"hand":[],"mana":sp.mana.duplicate(),"vegetali":sp.vegetali,"ingranaggi":sp.ingranaggi,"lanes":[null,null,null],"graveyard":[],"objects":[],"germoglia":0,"rinvigorisci":0,"objects_used":0,"monti_bonus":0,"convert_turn":-1,"endo_debt":0,"conoscenza_look_turn":-1,"espansioni":0,"esilio":[],"paura_until":-1,"attacks_turn":-1,"attacks_n":0}
+		for i in int(sp.deck_n): pl.deck.append(find_card("Periodo"))
+		if local==0:
+			for n in sp.hand: pl.hand.append(find_card(n))
+		else:
+			for i in int(sp.hand_n): pl.hand.append(find_card("Periodo"))
+		for n in sp.graveyard: pl.graveyard.append(find_card(n))
+		for o in sp.objects: pl.objects.append({"card":find_card(o.name),"node":null,"accumulo":o.get("accumulo",0),"memoria":o.get("memoria",0)})
+		players.append(pl)
+	turn_owner=int(snap.turn_owner); phase_idx=int(snap.phase_idx); turn_num=int(snap.turn_num); moves_left=int(snap.moves_left)
+	for local in 2:
+		var sp2=snap.players[local]
+		for li in 3:
+			var sl=sp2.lanes[li]
+			if sl==null: continue
+			var st=place_terrain(local,li,find_card(sl.card),true)
+			st.age=int(sl.age); st.sangue=int(sl.get("sangue",0))
+			if sl.trap!="":
+				st.trap=find_card(sl.trap) if sl.trap!="__coperta__" else find_card("Semitrappola")
+				var tn=build_magic_node(st.trap); tn.position=lane_pos(local,li)+Vector3(4.15,0.15,2.7 if local==0 else -2.7); add_child(tn)
+				pickables.append({"node":tn,"kind":"Magia trappola","side":local,"lane":li,"ref":{"card":st.trap,"node":tn,"side":local,"lane":li}})
+			for e in sl.enchantments:
+				st.enchantments.append({"card":find_card(e.name),"turns":int(e.turns),"node":null})
+			for ss in sl.structures:
+				var sref=spawn_structure(local,li,find_card(ss.name),true)
+				if sref: sref.hits=int(ss.hits); sref.max_hits=int(ss.max_hits); sref.level=int(ss.get("level",1)); sref.controllo=int(ss.get("controllo",0))
+			for sc in sl.creatures:
+				var cr=spawn_creature(local,li,find_card(sc.name),true)
+				if cr:
+					cr.hp=int(sc.hp); cr.atk=int(sc.atk); cr.max_hp=int(sc.max_hp); cr.counters=int(sc.counters)
+					cr.sick=sc.sick; cr.attacked=sc.attacked; cr.depressed=sc.get("depressed",false)
+					cr.pacified=sc.get("pacified",false); cr.furiosa=sc.get("furiosa",false); cr.studiato=sc.get("studiato",false)
+					cr.transcendence=sc.get("transcendence",false); cr.token=sc.get("token",false)
+			for si in sl.structures.size():
+				if si>=st.structures.size(): break
+				for ci in sl.structures[si].covered_idx:
+					if ci>=0 and ci<st.creatures.size():
+						st.creatures[ci].covered_by=st.structures[si]
+						st.structures[si].covered.append(st.creatures[ci])
+	log_queue=snap.log.duplicate()
+	if log_text:
+		log_text.clear()
+		for line in log_queue: log_text.append_text("• "+str(line)+"\n")
+	if snap.game_over and not game_over:
+		game_over=true
+		show_end_overlay(players[1].life<=0)
+	refresh_ui()
+
+func mp_test_host_act():
+	# test: host avanza fino a passare il turno al client, poi continua ad avanzare
+	for i in 40:
+		if game_over: return
+		if turn_owner==0:
+			advance_phase(); mp.send_snapshot()
+			await get_tree().create_timer(0.15).timeout
+		else:
+			await get_tree().create_timer(0.4).timeout
