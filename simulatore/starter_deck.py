@@ -100,7 +100,7 @@ def candidate_pool(el):
     out = []
     for n in CARDS:
         if cextra(n).get("token") or cextra(n).get("solo_upgrade") \
-           or cextra(n).get("solo_trasformazione"):
+           or cextra(n).get("solo_trasformazione") or cextra(n).get("solo_speciale"):
             continue
         if n in ("Ripristino del Paesaggio",  # effetto assente nel simulatore
                  "Lande di cemento", "Cittadella d'argento",  # prod. generica 4-5: fuori dagli starter

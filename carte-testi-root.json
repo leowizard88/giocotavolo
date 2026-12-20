@@ -1742,7 +1742,7 @@
    "difensiva": false,
    "testo": "Terreno Marino speciale. Può entrare in campo solo tramite la trasformazione del Lago di ghiacciavite. Innesco — Ogni volta che peschi una carta, l'avversario subisce 1 danno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "solo trasformazione"
   },
   {
    "name": "Bomba mentale",

@@ -133,7 +133,7 @@ def climb():
     for top in tops:
         base = top["mazzo"]; el = DECKS[base]["elemento"]; start = DECKS[base]["inizio"]
         cards = list(DECKS[base]["carte"])
-        pool = [c for c in CARDS if ctype(c) != "Terreno" and not cextra(c).get("token") and not cextra(c).get("solo_upgrade")
+        pool = [c for c in CARDS if ctype(c) != "Terreno" and not cextra(c).get("token") and not cextra(c).get("solo_upgrade") and not cextra(c).get("solo_speciale") and not cextra(c).get("solo_trasformazione")
                 and not identity(c) - {el, "Sangue"}
                 and c not in ("G.R. Evolving Machine 0.1", "G.R. Evolving Machine 0.2",
                               "G.R. Perfect Machine", "Ingegnere Mk II", "Rottami",

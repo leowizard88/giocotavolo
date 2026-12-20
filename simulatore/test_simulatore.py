@@ -2020,7 +2020,9 @@ class TestVerificaFinale20261220(unittest.TestCase):
         for forma in ("Aberrazione filiforme","Fiore di pietra","Rottami",
                       "Bollicine d'erba","Poltiglia di carne","Cubo di pseudohumus",
                       "Zombie","Cristallo di mana","Bolla di sangue",
-                      "G.R. Perfect Machine","Ingegnere Mk II","Fossa Aberrante"):
+                      "G.R. Perfect Machine","Ingegnere Mk II","Fossa Aberrante",
+                      "G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2",
+                      "Ominidi","Omino bianco","Cubo di carne"):
             self.assertTrue(validate_deck([forma]+["Maiale"]*29),forma)
     def test_starter_legali(self):
         import starter_deck as SD

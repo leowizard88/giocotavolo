@@ -25,7 +25,8 @@ OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "grafici-combi
 # da mazzo (nel simulatore manca il flag token): esclusi dalla generazione.
 NON_DA_MAZZO = {"Fiore di pietra", "Aberrazione filiforme"}
 LEGAL = [c for c in CARDS if c not in NON_DA_MAZZO and not cextra(c).get("token")
-         and not cextra(c).get("solo_upgrade") and not cextra(c).get("solo_trasformazione")]
+         and not cextra(c).get("solo_upgrade") and not cextra(c).get("solo_trasformazione")
+         and not cextra(c).get("solo_speciale")]
 TERRAINS = [c for c in LEGAL if ctype(c) == "Terreno"]
 STRUCTURES = [c for c in LEGAL if ctype(c) == "Struttura"]
 OTHERS = [c for c in LEGAL if ctype(c) not in ("Terreno", "Struttura")]

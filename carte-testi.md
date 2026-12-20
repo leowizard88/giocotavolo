@@ -584,7 +584,7 @@ Terreno · produce 2 Mente, 1 slot Struttura · stato: definitiva
 Terreno Marino. Innesco — Quando la tua conoscenza raggiunge 20 o più e questo Terreno è in campo, trasformalo in Fossa Aberrante, conservando Strutture, creature, trappola e token in questa lane.
 
 ### Fossa Aberrante
-Terreno · produce 5 Mente, 2 slot Struttura · stato: definitiva
+Terreno · produce 5 Mente, 2 slot Struttura · stato: solo trasformazione
 
 Terreno Marino speciale. Può entrare in campo solo tramite la trasformazione del Lago di ghiacciavite. Innesco — Ogni volta che peschi una carta, l'avversario subisce 1 danno.
 
