@@ -40,50 +40,50 @@ CARDS = {
  "Campo agricolo": C("Terreno",{},0,0,{"Botanico":1},2,"",False),
  "Praterie": C("Terreno",{},0,0,{"Botanico":1},3,"",False),
  "Campi giurati": C("Terreno",{},0,0,{"Botanico":1},3,"",False),
- "Serra di Yuva": C("Terreno",{},0,0,{"Botanico":2},1,"",False),
- "Mercato": C("Terreno",{},0,0,{},0,"",False),
+ "Serra di Yuva": C("Terreno",{},0,0,{"Botanico":2},0,"",False),  # BAL slot1->0
+ "Mercato": C("Terreno",{},0,0,{"Botanico":1},1,"",False),  # BAL: 0/0 -> prod1B slot1
  "Promontorio Fatato": C("Terreno",{},0,0,{"Botanico":1},2,"",False),
  "Purghe di Porcupine": C("Terreno",{},0,0,{"Sangue":1},0,"",False),
  "Giardini superiori": C("Terreno",{},0,0,{"Botanico":2},2,"",False),
  # --- Terreni Luce ---
  "Luria": C("Terreno",{},0,0,{"Luce":2},2,"",False),
- "Rovine proibite": C("Terreno",{},0,0,{"Luce":3},1,"",False),
- "Foresta degli spiriti animali": C("Terreno",{},0,0,{"Luce":1,"Botanico":1},1,"",False),
+ "Rovine proibite": C("Terreno",{},0,0,{"Luce":2},1,"",False),  # BAL: prod3L->2L
+ "Foresta degli spiriti animali": C("Terreno",{},0,0,{"Luce":1,"Botanico":1},0,"",False),  # BAL slot1->0
  "Monti dei miracoli": C("Terreno",{},0,0,{"Luce":1,"Mente":1},1,"",False),
  # --- Terreni Meccanico ---
  "Yorkweather City": C("Terreno",{},0,0,{"Meccanico":1},3,"",False),
  "Centrale di produzione R-13": C("Terreno",{},0,0,{"Meccanico":2},2,"",False),
  "Big EB 7600": C("Terreno",{},0,0,{"Meccanico":3},1,"",False),
  # --- Strutture Botanico / generiche ---
- "Sede del seme": C("Struttura",{"Botanico":2},0,0,{},0,"",True),
- "Falciatore per disabilitazioni": C("Struttura",{"Botanico":1,"Generico":2},0,0,{},0,"",True),
- "Casa fungo": C("Struttura",{"Botanico":1,"Generico":2},0,0,{},0,"",False),
+ "Sede del seme": C("Struttura",{"Botanico":1,"Generico":1},0,0,{},0,"",True),  # BAL: 2B->1B1G
+ "Falciatore per disabilitazioni": C("Struttura",{"Botanico":2,"Generico":2},0,0,{},0,"",True),  # BAL costo3->4
+ "Casa fungo": C("Struttura",{"Botanico":1,"Generico":1},0,0,{},0,"",False),  # BAL: costo3->2
  "Granaio": C("Struttura",{"Generico":1},0,0,{},0,"",False),
  "Caverna": C("Struttura",{"Generico":1},0,0,{},0,"",False),
  "Triste castello di Caroto": C("Struttura",{"Botanico":1,"Generico":3},0,0,{},0,"",False),
- "Treno dei tulipani": C("Struttura",{"Botanico":1,"Generico":1},0,0,{},0,"",False),
+ "Treno dei tulipani": C("Struttura",{"Generico":1},0,0,{},0,"",False),  # BAL: 1B1G->1G
  "Frassino dell'impiccato": C("Struttura",{"Botanico":2},0,0,{},0,"",False),
  "Tempio del sacrificio del girasole": C("Struttura",{"Botanico":2,"Generico":2},0,0,{},0,"",False),
  "Vegefabbrica di vegetorture": C("Struttura",{"Botanico":3,"Generico":1},0,0,{},0,"",False),
  # --- Strutture Meccanico ---
  "Fonderia BioTech": C("Struttura",{"Meccanico":1},0,0,{},0,"",False),
- "Raffinamento BioTech": C("Struttura",{"Meccanico":1},0,0,{},0,"",False,{"ingranaggi":5}),
+ "Raffinamento BioTech": C("Struttura",{"Meccanico":1},0,0,{},0,"",False,{"ingranaggi":0}),  # BAL: costo agg 5ingr->0
  # --- Creature Botanico ---
  "Agricoltore solitario": C("Creatura",{"Botanico":1,"Generico":1},0,2,{},"Agricoltore",False),
  "Piccolo uomo verdura": C("Creatura",{"Botanico":1},0,1,{},"Bestia Vegetale",False),
- "Maiale": C("Creatura",{"Botanico":1,"Generico":1},1,2,{},"Bestia",False),
- "Negania dei Fiori": C("Creatura",{"Botanico":2,"Generico":1},3,3,{},"Bestia",False),
- "Bombospino": C("Creatura",{"Botanico":1,"Generico":1},1,4,{},"Bestia Arbusto",False),
- "Cavalier Arbusto": C("Creatura",{"Botanico":2,"Generico":1},2,2,{},"Arbusto Guerriero",False),
- "Florucertola": C("Creatura",{"Botanico":2,"Generico":2},2,1,{},"Bestia",False),
- "Grande uomo verdura": C("Creatura",{"Botanico":1,"Generico":3},4,5,{},"Bestia Vegetale",False),
+ "Maiale": C("Creatura",{"Botanico":1,"Generico":1},1,1,{},"Bestia",False),  # BAL vita2->1
+ "Negania dei Fiori": C("Creatura",{"Botanico":2,"Generico":1},2,2,{},"Bestia",False),  # BAL: 3/3->2/2
+ "Bombospino": C("Creatura",{"Botanico":1,"Generico":1},1,3,{},"Bestia Arbusto",False),  # BAL vita4->3
+ "Cavalier Arbusto": C("Creatura",{"Botanico":2,"Generico":2},2,2,{},"Arbusto Guerriero",False),  # BAL: costo3->4
+ "Florucertola": C("Creatura",{"Botanico":2,"Generico":3},2,1,{},"Bestia",False),  # BAL: costo4->5
+ "Grande uomo verdura": C("Creatura",{"Botanico":1,"Generico":4},3,4,{},"Bestia Vegetale",False),  # BAL 4/5 c4->3/4 c5
  "Botanico zombie": C("Creatura",{"Botanico":1,"Sangue":2},1,2,{},"Studioso",False),
- "Bonosmaitropekia": C("Creatura",{"Botanico":2,"Generico":4},4,4,{},"Bestia Agricoltore",False,{"vegetali":3,"qualsiasi_terreno":True}),
+ "Bonosmaitropekia": C("Creatura",{"Botanico":2,"Generico":2},4,4,{},"Bestia Agricoltore",False,{"vegetali":3,"qualsiasi_terreno":True}),  # BAL: 6mana+3veg->4mana+3veg
  "Draghetto del frutteto": C("Creatura",{"Botanico":2,"Generico":2},2,2,{},"Bestia",False,{"mantenimento_vegetali":1}),
  "Florastasia Papvonka": C("Creatura",{"Botanico":5},0,0,{},"Umano",False,{"leggendaria":True,"mantenimento_vegetali":2}),
  "Bolle d'erba": C("Creatura",{"Botanico":2},0,1,{},"Mistica",False),
  # --- Creature Meccanico ---
- "V.C. 34 Il Vagabondo": C("Creatura",{"Meccanico":3},3,1,{},"Robot",False),
+ "V.C. 34 Il Vagabondo": C("Creatura",{"Meccanico":3,"Generico":1},2,1,{},"Robot",False),  # BAL 3/1 c3->2/1 c4
  "G.R. Imperfect Machine": C("Creatura",{"Generico":1,"Meccanico":1},1,1,{},"Robot",False),
  "G.R. Evolving Machine 0.1": C("Creatura",{},2,2,{},"Robot",False,{"solo_upgrade":True}),
  "G.R. Evolving Machine 0.2": C("Creatura",{},4,4,{},"Robot",False,{"solo_upgrade":True,"trascendenza":True}),
@@ -98,53 +98,53 @@ CARDS = {
  # --- Magie ---
  "Semitrappola": C("Magia trappola",{"Botanico":3},0,0,{},"",False),
  "Parassita del maiale": C("Magia normale",{"Botanico":1},0,0,{},"",False),
- "Florealizzazione": C("Magia normale",{"Botanico":3},0,0,{},"",False),
- "Aggrovigliare": C("Magia normale",{"Botanico":2},0,0,{},"",False),
- "Sacca di Poter": C("Magia rapida",{"Botanico":3},0,0,{},"",False),
- "Olio per guarnizioni meccaniche": C("Magia rapida",{"Generico":2,"Meccanico":1},0,0,{},"",False),
+ "Florealizzazione": C("Magia normale",{"Botanico":3,"Generico":1},0,0,{},"",False),  # BAL: costo3->4
+ "Aggrovigliare": C("Magia normale",{"Botanico":1,"Generico":1},0,0,{},"",False),  # BAL 2B/2turni->1B1G/3turni
+ "Sacca di Poter": C("Magia rapida",{"Botanico":1,"Generico":1},0,0,{},"",False),  # BAL: 3B->1B1G
+ "Olio per guarnizioni meccaniche": C("Magia rapida",{"Generico":3,"Meccanico":1},0,0,{},"",False),  # BAL costo3->4
  "Cubo convertitore verde": C("Magia oggetto",{"Botanico":1,"Generico":1},0,0,{},"",False),
  "Lillà oscuro": C("Magia oggetto",{"Botanico":4},0,0,{},"",False,{"leggendaria":True}),
  # --- Terreni Mente / generici nuovi (Leonardo 2026-12-20) ---
- # PROPOSTE BILANCIAMENTO 2026-12-20 (da approvare, vedi README audit):
+ # BILANCIAMENTO 2026-12-20 approvato da Leonardo (vedi README):
  # Viadotto slot 4->2, Sentiero slot 3->2, Citta' 2->1 Mente, Cava 2->1,
  # Neroinina 3->2, Lago 4->3; Golem 3/5->3/4, Drago 4/2->3/2,
  # Torturatore 5/3->4/3. Dati: mente-aggro 87-93% pre-pacchetto.
- "Viadotto qualunque": C("Terreno",{},0,0,{"Generico":2},2,"",False),
- "Sentiero dei miracoli": C("Terreno",{},0,0,{"Qualunque":1},2,"",False),
+ "Viadotto qualunque": C("Terreno",{},0,0,{"Generico":2},1,"",False),  # BAL: slot2->1
+ "Sentiero dei miracoli": C("Terreno",{},0,0,{"Qualunque":1},1,"",False),  # BAL: slot2->1
  "Città del risentimento": C("Terreno",{},0,0,{"Mente":1},2,"",False),
  "Cava di cristalloidi": C("Terreno",{},0,0,{"Mente":1},1,"",False),
  "Neroinina di Gulliver": C("Terreno",{},0,0,{"Mente":2},2,"",False),
- "Lago di ghiacciavite": C("Terreno",{},0,0,{"Mente":3},1,"",False,{"marino_solo":True}),
+ "Lago di ghiacciavite": C("Terreno",{},0,0,{"Mente":2},1,"",False,{"marino_solo":True}),  # BAL: prod3M->2M
  "Fossa Aberrante": C("Terreno",{},0,0,{"Mente":5},2,"",False,{"solo_trasformazione":True,"marino_solo":True}),
  # --- Strutture Mente ---
  "Macchina per le macchine": C("Struttura",{"Mente":3,"Generico":1},0,0,{},0,"",False),
- "Sala studi": C("Struttura",{"Mente":2},0,0,{},0,"",False),
- "Biblioliblioteca": C("Struttura",{"Mente":2},0,0,{},0,"",False),
+ "Sala studi": C("Struttura",{"Mente":1,"Generico":1},0,0,{},0,"",False),  # BAL: 2M->1M1G
+ "Biblioliblioteca": C("Struttura",{"Mente":1,"Generico":1},0,0,{},0,"",False),  # BAL: 2M->1M1G
  # --- Creature Mente / nuove ---
  # Angelus: "no attacco/difesa ma creatura" -> 0/1 (interpretazione README)
- "Angelus Novus": C("Creatura",{"Luce":6},0,1,{},"Mitica",False,{"leggendaria":True}),
+ "Angelus Novus": C("Creatura",{"Luce":4},0,1,{},"Mitica",False,{"leggendaria":True}),  # BAL: 6L->4L
  "Sentinella metaforica": C("Creatura",{"Mente":1},0,1,{},"Astrazione",False),
- "Arciere di mais": C("Creatura",{"Botanico":2},3,1,{},"Bestia Guerriero",False),
- "Studioso generico": C("Creatura",{"Mente":1},1,1,{},"Umano",False),
- "Golem schizofrenico": C("Creatura",{"Mente":2,"Generico":2},3,4,{},"Golem",False,
+ "Arciere di mais": C("Creatura",{"Botanico":2,"Generico":1},2,1,{},"Bestia Guerriero",False),  # BAL 3/1 c2->2/1 c3
+ "Studioso generico": C("Creatura",{"Mente":1,"Generico":1},1,1,{},"Umano",False),  # BAL costo1->2
+ "Golem schizofrenico": C("Creatura",{"Mente":2,"Generico":2},2,4,{},"Golem",False,  # BAL: atk3->2
    {"mantenimento_generico":1}),
- "Drago marino": C("Creatura",{"Mente":2,"Generico":3},3,2,{},"Bestia Marina",False,{"marino":True}),
- "Torturatore di Valdiria": C("Creatura",{"Mente":4},4,3,{},"Bestia Marina",False,{"marino":True}),
+ "Drago marino": C("Creatura",{"Mente":2,"Generico":4},2,2,{},"Bestia Marina",False,{"marino":True}),  # BAL 3/2 c5->2/2 c6
+ "Torturatore di Valdiria": C("Creatura",{"Mente":4,"Generico":1},3,3,{},"Bestia Marina",False,{"marino":True}),  # BAL: 4/3 c4->3/3 c5
  # --- Magie Mente / nuove ---
- "Organigramma della disperazione": C("Magia normale",{"Generico":6},0,0,{},"",False),
+ "Organigramma della disperazione": C("Magia normale",{"Generico":4},0,0,{},"",False),  # BAL: 6G->4G
  "Decafantasia del prodotto mentale": C("Magia normale",{"Mente":3},0,0,{},"",False),
  "Malattia del prione": C("Magia trappola",{"Mente":2,"Generico":2},0,0,{},"",False),
- "Obliterare": C("Magia rapida",{"Mente":1,"Generico":1},0,0,{},"",False),
+ "Obliterare": C("Magia rapida",{"Mente":1},0,0,{},"",False),  # BAL: 1M1G->1M
  "Necronegoziare": C("Magia rapida",{"Mente":1},0,0,{},"",False),
  "Nanoparticella involontaria": C("Magia trappola",{"Mente":1,"Generico":2},0,0,{},"",False),
  "Periodo": C("Magia normale",{"Mente":1,"Generico":1},0,0,{},"",False),
  "Rimorso": C("Magia normale",{"Mente":1},0,0,{},"",False),
  "Microrivelazione": C("Magia normale",{"Mente":2,"Generico":1},0,0,{},"",False),
  "Ricerca del povero": C("Magia normale",{"Mente":3},0,0,{},"",False),
- "Bomba mentale": C("Magia normale",{"Mente":2},0,0,{},"",False),
+ "Bomba mentale": C("Magia normale",{"Mente":2,"Generico":2},0,0,{},"",False),  # BAL costo2->4
  "Simulatore di finzioni": C("Magia normale",{"Mente":3},0,0,{},"",False),
- "Inciampare": C("Magia normale",{"Mente":1,"Generico":2},0,0,{},"",False),
- "Mangiapietrame": C("Magia oggetto",{"Generico":2},0,0,{},"",False),
+ "Inciampare": C("Magia normale",{"Mente":1,"Generico":3},0,0,{},"",False),  # BAL: costo3->4
+ "Mangiapietrame": C("Magia oggetto",{"Generico":3},0,0,{},"",False),  # BAL: costo2->3
  # --- Carte Luce/generiche presenti in Godot, aggiunte al pool (testi: carte-testi.json) ---
  "Confinamento": C("Magia trappola",{"Generico":2},0,0,{},"",False),
  "Rosario": C("Magia rapida",{"Luce":1},0,0,{},"",False),
@@ -164,6 +164,17 @@ def ccost(n): return CARDS[n][1]
 def cextra(n): return CARDS[n][8]
 def identity(name): return {k for k in ccost(name) if k!="Generico"}
 def total_cost(name): return sum(ccost(name).values())
+def marino_solo(terrain):
+    """Terreno Marino (Lago/Fossa): ospita SOLO creature Marine (glossario)."""
+    return bool(terrain and cextra(terrain).get("marino_solo"))
+def puo_restare(name,terrain):
+    """Regola Marino (fix crash 1293 partite, 2026-12-20): una creatura
+    non-Marino non puo' entrare ne' restare su un Terreno Marino, token e
+    trasformazioni inclusi. Creazione token/clone li': non viene creata.
+    Trasformazione di una creatura gia' li' in forma non-Marino
+    (Carnificazione, Florealizzazione, Aberrazione, upgrade): muore e va
+    al cimitero (il token sparisce). Vedi enforce_marino/add_creature."""
+    return not marino_solo(terrain) or bool(cextra(name).get("marino"))
 
 # Mazzi 30. Legali: terreni/strutture singleton, creature/magie max 4,
 # leggendarie max 1 (assunzione), niente solo-upgrade/token.
@@ -294,34 +305,46 @@ DECKS.update({
 })
 DECKS["botanico-bis"]={"elemento":"Botanico","inizio":"Campo agricolo",
   "carte":list(DECKS["botanico"]["carte"])}  # copia identica per controlli asimmetrici
-# Soglia conoscenza Lago->Fossa Aberrante (proposta bilanciamento: vedi README)
+# Soglia conoscenza Lago->Fossa Aberrante (bilanciamento approvato: vedi README)
 FOSSA_SOGLIA=20
 
 # Numeri effetto bilanciamento iterativo 2026-12-20 (approvato Leonardo).
 # Valori finali in README sezione bilanciamento; ablazioni patchano BAL.
 BAL={
- "grande_vegetali":5,          # Grande uomo verdura: vegetali alla morte
+ "grande_vegetali":3,  # BAL 5->3          # Grande uomo verdura: vegetali alla morte
  "semitrappola_rinvigorisci":1,
  "lilla_rinvigorisci":1,
  "lilla_germoglia_crescita":1, # 1: +1/+2/+4... 0: sempre +1
- "florucertola_pompa_vegetali":1,
- "aggrovigliare_turni":2,
- "sacca_seconda_vegetali":2,
- "sacca_counter":0,            # counter +1/+1 alla creatura curata
+ "florucertola_pompa_vegetali":2,  # BAL 1->2
+ "aggrovigliare_turni":3,  # BAL 2->3
+ "sacca_seconda_vegetali":1,  # BAL 2->1
+ "sacca_counter":0,  # Sacca costo2 senza counter: col counter vinceva 73/100            # counter +1/+1 alla creatura curata
  "mercato_cura_vegetali":1,
- "mercato_mana_vegetali":2,
- "mercato_resurrezione_vegetali":3,
- "raffinamento_turni":3,
- "raffinamento_counter_ingranaggi":5,
- "bomba_espandi":1,
- "casa_fungo_clone_vegetali":5,
- "studia_turni":3,
+ "mercato_mana_vegetali":1,  # BAL 2->1
+ "mercato_resurrezione_vegetali":2,  # BAL 3->2
+ "raffinamento_turni":2,  # BAL 3->2
+ "raffinamento_counter_ingranaggi":3,  # BAL 5->3
+ "bomba_espandi":0,  # BAL: Bomba non espande
+ "casa_fungo_clone_vegetali":3,  # BAL 5->3
+ "studia_turni":2,  # BAL 3->2
  "macchina_ossessione_turni":2,
- "solace_vegetali":3,
+ "solace_vegetali":4,  # BAL 3->4
  "granaio_cura":1,
  "caverna_counter":0,  # 1: +1/+1 counter invece di solo +1 vita max
- "ia_strutture_dopo_creature":0,
+ "ia_strutture_dopo_creature":1,  # IA creature prima strutture
+ "globo_mantenimento_vita":1,  # BAL Globo mantenimento 3vita->1
+ "carnificazione_poltiglia_vita":2,  # BAL Poltiglia 2/1->2/2
+ "carnificazione_solo_scoperte":1,  # BAL solo scoperte, coperte salve
+ "necronegoziare_pesca":1,  # BAL chi annulla pesca 1
+ "big_eb_aura":1,  # BAL Big EB aura +2/+2 -> +1/+1
+ "rosario_bonus":1,  # BAL Rosario +2/+2 -> +1/+1
+ "bolle_token":1,  # BAL Bolle morte: 2 token Bollicine -> 1
+ "negania_mana_per_lane":1,  # BAL Negania: max +1 mana per lane (non si cumula)
 }
+# Costi divergenti da ../carte-testi.json (bilanciamento approvato):
+# il test di coerenza li ammette solo se elencati qui. Da portare in
+# testi/Godot/PDF fuori dal simulatore.
+BILANCIAMENTO_COSTI={}  # costi bilanciamento portati in carte-testi.json/Godot/PDF: nessuna divergenza
 for _d in DECKS.values(): assert len(_d["carte"])==30, _d
 DECK = DECKS["botanico"]["carte"]
 SINGLETONS = [c for c in DECK if ctype(c) in ("Terreno","Struttura")]
@@ -381,11 +404,12 @@ class Creature:
     __slots__=("name","hp","maxhp","lane","covered","sick","infected","temp_atk","temp_hp",
      "incorruttibile","depresso","counters","aura_atk","aura_hp","token","origin","owner",
      "suspended","covered_turns","raff_turns","exp","double_temp","vc_timer","attacked_by","uid","stolen",
-     "prione","ossessione","studia","studia_turns","studiato","dolore","rianimare",
+     "prione","ossessione","studia","studia_turns","studiato","dolore","rianimare","card_name",
      "trascendenza_dyn","atk_perm","base_atk_override","viaggiato_turno")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
-        s.name=name; s.maxhp=CARDS[name][3]; s.hp=s.maxhp; s.lane=lane
+        s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
+        s.maxhp=CARDS[name][3]; s.hp=s.maxhp; s.lane=lane
         s.covered=None; s.sick=True; s.infected=False; s.temp_atk=0; s.temp_hp=0
         s.incorruttibile=False; s.depresso=False; s.counters=0; s.aura_atk=0; s.aura_hp=0
         s.token=token or bool(cextra(name).get("token")); s.origin=origin; s.owner=None
@@ -553,8 +577,9 @@ class Game:
                 for cr in ln.creatures:
                     assert cr.hp>0, f"{cr.name} hp {cr.hp}"
                     assert cr.suspended>=0 and cr.exp>=0
-                    if ln.terrain=="Lago di ghiacciavite":
-                        assert cr.marino, f"Lago: solo Marino, non {cr.name}"
+                    if marino_solo(ln.terrain):
+                        assert cr.marino, f"{ln.terrain}: solo Marino, non {cr.name}"
+                        continue  # Marino: identita' ignorata sul Terreno Marino
                     if cr.name=="Bonosmaitropekia" or cr.stolen: continue
                     ids=identity(cr.name); prod=set(CARDS[ln.terrain][4])
                     assert not ids or ids & prod or prod & {"Generico","Qualunque"}, \
@@ -649,6 +674,7 @@ class Game:
             for ln in p.lanes:
                 if ln.terrain=="Lago di ghiacciavite":
                     ln.terrain="Fossa Aberrante"; p.effects["fossa_aberrante"]+=1
+            s.enforce_marino(p)
     def discard_worst(s,p):
         if not p.hand: return None
         card=min(p.hand,key=lambda c:(total_cost(c),c))
@@ -706,6 +732,7 @@ class Game:
             if name=="Necronegoziare":
                 # vita al proprietario della Magia annullata (il caster)
                 s.gain_life(caster,total_cost(card),name)
+                if BAL["necronegoziare_pesca"]: s.draw_card(opp,name)
             return True
         return False
     def veg_action(s,p,n,fn,label):
@@ -734,6 +761,18 @@ class Game:
                 p.life=1; p.effects["angelus_salva"]+=1; return
             s.winner=1-p.idx; s.lethal_source=source
     def add_creature(s,p,name,lane,token=False,sick=True):
+        if not puo_restare(name,p.lanes[lane].terrain):
+            # Token/clone/resurrezione non-Marino su Lago/Fossa: non creata
+            # (regola Marino, vedi puo_restare). Chi chiama deve gestire None.
+            p.effects["marino_creazione_bloccata"]+=1; return None
+        _terr=p.lanes[lane].terrain; _ids=identity(name)
+        if token and _terr and _ids and name!="Bonosmaitropekia" \
+           and not marino_solo(_terr) \
+           and not (_ids & set(CARDS[_terr][4])) \
+           and not (set(CARDS[_terr][4]) & {"Generico","Qualunque"}):
+            # Es. Piccolo uomo verdura da Bonosma morta su terreno Meccanico:
+            # identita' Botanico incompatibile, token non creato.
+            p.effects["identita_creazione_bloccata"]+=1; return None
         cr=Creature(name,lane,token=token,origin=p.idx); cr.owner=p; cr.sick=sick
         p.lanes[lane].creatures.append(cr)
         if name=="Florastasia Papvonka": p._sync_florastasia()
@@ -760,6 +799,15 @@ class Game:
                 p.effects["torturatore_scarto"]+=1
             s.expand_knowledge(p,name)
         return cr
+    def enforce_marino(s,p):
+        """Trasformazioni/movimenti: chi non e' Marino e si ritrova su un
+        Terreno Marino (Lago/Fossa) muore subito (regola Marino)."""
+        for ln in p.lanes:
+            if marino_solo(ln.terrain):
+                for cr in list(ln.creatures):
+                    if not cr.marino:
+                        p.effects["marino_trasformazione_morta"]+=1
+                        s.kill_creature(p,cr,f"non-Marino su {ln.terrain}")
     def congegno_trigger(s,owner):
         if "Congegno per malati" in owner.reliquie and owner.life>8 \
            and len(owner.hand)<=5 and owner.deck and s.winner is None:
@@ -770,19 +818,20 @@ class Game:
         if cr not in ln.creatures: return
         # Ossessione: muore e torna con meta' vita/attacco (difetto, interi)
         # finche' non e' 1/1; a 1/1 muore definitivamente.
-        if cr.ossessione and not (cr.atk<=1 and cr.maxhp<=1):
+        if cr.ossessione and not (cr.atk<=1 and cr.maxhp<=1) \
+           and puo_restare(cr.name,ln.terrain):
             cr.base_atk_override=max(1,cr.atk//2)
             cr.maxhp=max(1,cr.maxhp//2); cr.hp=cr.maxhp
             cr.counters=0; cr.temp_atk=0; cr.temp_hp=0; cr.atk_perm=0
             cr.covered=None; cr.covered_turns=0; cr.sick=True
             owner.effects["ossessione_rinasce"]+=1; s.refresh_auras(owner); return
         ln.creatures.remove(cr)
-        if not cr.token: owner.grave.append(cr.name)
+        if not cr.token: owner.grave.append(cr.card_name)
         owner.effects["creature_morte"]+=1
         if cr.name=="Grande uomo verdura": owner.gain_veg(BAL["grande_vegetali"],cr.name)
         if cr.name=="Bolle d'erba":
             owner.mana["Botanico"]=owner.mana.get("Botanico",0)+1
-            for _ in range(2): s.add_creature(owner,"Bollicine d'erba",cr.lane,token=True)
+            for _ in range(BAL["bolle_token"]): s.add_creature(owner,"Bollicine d'erba",cr.lane,token=True)
             owner.effects["bolle_token"]+=1
         if cr.name=="Bonosmaitropekia":
             s.add_creature(owner,"Piccolo uomo verdura",cr.lane,token=True)
@@ -839,13 +888,13 @@ class Game:
             ln.creatures.remove(cr)
             ids=identity(cr.name)
             dest=[i for i,l in enumerate(p.lanes) if l.terrain
-                  and (l.terrain!="Lago di ghiacciavite" or cr.marino)
+                  and puo_restare(cr.name,l.terrain)
                   and (not ids or ids & set(CARDS[l.terrain][4])
                        or set(CARDS[l.terrain][4]) & {"Generico","Qualunque"}
                        or cr.name=="Bonosmaitropekia" or cr.stolen)]
             if dest:
                 cr.lane=dest[0]; cr.covered=None; p.lanes[dest[0]].creatures.append(cr)
-            elif not cr.token: p.grave.append(cr.name)
+            elif not cr.token: p.grave.append(cr.card_name)
         p.clamp_resources(); s.refresh_auras(p)
     def refresh_auras(s,p):
         for i,ln in enumerate(p.lanes):
@@ -859,7 +908,7 @@ class Game:
             for cr in ln.creatures:
                 atk=hp=0
                 if york: atk+=1; hp+=1
-                if ln.terrain=="Big EB 7600": atk+=2; hp+=2
+                if ln.terrain=="Big EB 7600": atk+=BAL["big_eb_aura"]; hp+=BAL["big_eb_aura"]
                 if cr is foresta_target: atk+=1; hp+=1
                 if ln.terrain=="Giardini superiori" and cr.covered and "Guerriero" in cr.subtype:
                     atk+=3
@@ -929,6 +978,7 @@ class Game:
                     if cr.covered_turns>3 and s.rng.randint(1,6)>=5:
                         cr.name="Aberrazione filiforme"; cr.maxhp=1; cr.hp=1; cr.counters=0
                         cr.covered=None; cr.covered_turns=0; p.effects["frassino_aberrazione"]+=1; p.clamp_resources()
+                        s.enforce_marino(p)
                     else: p.gain_veg(1,"Frassino dell'impiccato")
                 if any(st.name=="Raffinamento BioTech" for st in ln.structures) \
                    and ("Robot" in cr.subtype or "Bioguerriero" in cr.subtype):
@@ -949,8 +999,9 @@ class Game:
                 if ln.terrain=="Campi giurati" and any("Agricoltore" in c.subtype for c in ln.creatures):
                     p.mana["Botanico"]+=1
                 if set(CARDS[ln.terrain][4])=={"Botanico"}:
-                    for cr in ln.creatures:
-                        if cr.name=="Negania dei Fiori" and not cr.suspended: p.mana["Botanico"]+=1
+                    n_neg=sum(1 for cr in ln.creatures
+                              if cr.name=="Negania dei Fiori" and not cr.suspended)
+                    p.mana["Botanico"]+=min(n_neg,BAL["negania_mana_per_lane"])
                 for cr in ln.creatures:
                     if cr.name=="Draghetto del frutteto" and not cr.suspended: p.mana["Botanico"]+=1
                 if ln.terrain=="Promontorio Fatato" and p.mana.get("Botanico",0)>0 and p.vegetali<p.capacity():
@@ -979,8 +1030,8 @@ class Game:
                 # IA: paga solo se il blocco attacchi la favorisce
                 my_atk=sum(c.atk for c in p.all_creatures() if not c.covered)
                 opp_atk=sum(c.atk for c in opp.all_creatures() if not c.covered)
-                if p.life>6 and opp_atk>=my_atk:
-                    p.life-=3; p.effects["globo_mantenimento"]+=1
+                if p.life>BAL["globo_mantenimento_vita"]+2 and opp_atk>=my_atk:
+                    p.life-=BAL["globo_mantenimento_vita"]; p.effects["globo_mantenimento"]+=1
                 else:
                     p.reliquie.remove(r); p.grave.append(r)
                     p.effects["globo_distrutto"]+=1
@@ -1041,7 +1092,7 @@ class Game:
     # sbloccare una giocata; bersagli per valore (motore > statistiche).
     def reserve_veg(s,p):
         r=0
-        if "Bonosmaitropekia" in p.hand: r=max(r,3)
+        if "Bonosmaitropekia" in p.hand: r=max(r,cextra("Bonosmaitropekia").get("vegetali",0))
         for cr in p.all_creatures():
             r=max(r,cextra(cr.name).get("mantenimento_vegetali",0))
         if any(ln.terrain=="Giardini superiori" for ln in p.lanes): r=max(r,2)
@@ -1326,8 +1377,9 @@ class Game:
                     def effect(t=t):
                         t.name="Fiore di pietra"; t.counters=0; t.maxhp=1; t.hp=1
                         t.infected=False; p.effects["florealizzazione"]+=1; opp.clamp_resources()
+                        s.enforce_marino(opp)
             elif card=="Aggrovigliare":
-                t=s.spell_target(opp,lambda c:c.atk>=3)
+                t=s.spell_target(opp,lambda c:c.atk>=2)
                 if t:
                     def effect(t=t):
                         t.suspended=BAL["aggrovigliare_turni"]; t.covered=None; p.effects["aggrovigliare"]+=1
@@ -1418,7 +1470,8 @@ class Game:
                 if hurt:
                     t=max(hurt,key=creature_value)
                     def effect(t=t):
-                        t.maxhp+=2; t.hp+=2; p.effects["rosario"]+=1
+                        t.maxhp+=BAL["rosario_bonus"]; t.hp+=BAL["rosario_bonus"]
+                        p.effects["rosario"]+=1
             elif card=="Carnificazione":
                 mine=sum(creature_value(c) for c in p.all_creatures() if not c.covered)
                 theirs=sum(creature_value(c) for c in opp.all_creatures() if not c.covered)
@@ -1426,11 +1479,15 @@ class Game:
                     def effect():
                         for pl in s.players:
                             for c in pl.all_creatures():
+                                if BAL["carnificazione_solo_scoperte"] and c.covered: continue
                                 c.name="Poltiglia di carne"; c.base_atk_override=2
-                                c.maxhp=1+c.counters; c.hp=min(c.hp,c.maxhp)
+                                c.maxhp=BAL["carnificazione_poltiglia_vita"]+c.counters
+                                c.hp=min(c.hp,c.maxhp)
                                 c.infected=False; c.prione=False; c.ossessione=False
                                 c.dolore=False; c.rianimare=False  # marino: dal nome (Poltiglia non Marino)
                         p.effects["carnificazione"]+=1
+                        for pl in s.players:
+                            pl.clamp_resources(); s.enforce_marino(pl)
             elif card=="Ripristino del Paesaggio":
                 # Simulatore: nessuno snapshot di lane; IA non lo gioca (README).
                 effect=None
@@ -1445,7 +1502,7 @@ class Game:
                 if card=="Globo della piramide":
                     my_atk=sum(c.atk for c in p.all_creatures() if not c.covered)
                     opp_atk=sum(c.atk for c in opp.all_creatures() if not c.covered)
-                    useful=p.life>9 and opp_atk>my_atk+2
+                    useful=p.life>6 and opp_atk>my_atk+1
                 if card=="Congegno per malati": useful=p.life>9
                 if useful:
                     def effect(card=card):
@@ -1527,7 +1584,8 @@ class Game:
                     cr.covered=None; p.moved=True
                     def clone():
                         c=s.add_creature(p,cr.name,cr.lane,token=True)
-                        c.counters=cr.counters; c.hp=cr.maxhp+cr.counters; c.maxhp=c.hp
+                        if c is not None:  # None: clone non-Marino su Lago/Fossa
+                            c.counters=cr.counters; c.hp=cr.maxhp+cr.counters; c.maxhp=c.hp
                     s.veg_action(p,BAL["casa_fungo_clone_vegetali"],clone,"casa_fungo_clone")
                     p.effects["casa_fungo_clone"]+=1; return
                 if cr.covered.name=="Triste castello di Caroto" and cr.atk>=2 \
@@ -1588,7 +1646,7 @@ class Game:
                 dead=[c for c in p.grave if ctype(c)=="Creatura"]
                 if dead:
                     card=max(dead,key=lambda c:2*CARDS[c][2]+CARDS[c][3]+ENGINE_VALUE.get(c,0))
-                    if 2*CARDS[card][2]+CARDS[card][3]>=9:
+                    if 2*CARDS[card][2]+CARDS[card][3]>=8:
                         lane=cr.lane
                         s.kill_creature(p,cr,"Rianimare")
                         if card in p.grave and lane in s.creature_lanes(p,card):
@@ -1696,12 +1754,14 @@ class Game:
         for st in list(p.all_structures()):
             if st.name!="Vegefabbrica di vegetorture": continue
             covered=[c for c in p.lanes[st.lane].creatures if c.covered is st]
-            targets=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended]
+            targets=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended
+                     and puo_restare(c.name,p.lanes[st.lane].terrain)]
             if covered and targets and p.vegetali>=2 \
                and creature_value(max(targets,key=creature_value))>=creature_value(covered[0])+4:
                 def steal():
                     cov=[c for c in p.lanes[st.lane].creatures if c.covered is st]
-                    tg=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended]
+                    tg=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended
+                        and puo_restare(c.name,p.lanes[st.lane].terrain)]
                     if not cov or not tg: return
                     s.kill_creature(p,cov[0],"Vegefabbrica di vegetorture")
                     t=max(tg,key=creature_value)
@@ -1788,7 +1848,7 @@ class Game:
         p.spend_gear(gear_cost)
         delta_hp=CARDS[new_name][3]-CARDS[cr.name][3]
         cr.name=new_name; cr.maxhp+=delta_hp; cr.hp+=delta_hp; cr.exp=0
-        p.effects[f"upgrade_{new_name}"]+=1; s.refresh_auras(p)
+        p.effects[f"upgrade_{new_name}"]+=1; s.refresh_auras(p); s.enforce_marino(p)
     def gain_exp(s,p,cr):
         need={"G.R. Evolving Machine 0.1":4,"G.R. Evolving Machine 0.2":5}.get(cr.name)
         if not need: return

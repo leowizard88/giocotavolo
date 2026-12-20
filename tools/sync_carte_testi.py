@@ -3,7 +3,9 @@
 
 Fonte: ../../carte-testi.json (workspace/gioco) se esiste, altrimenti
 ../carte-testi.json (copia nel repo). Aggiorna:
-- scripts/main.gd: testi/tipo/atk/vita/sottotipo in card_pool()
+- scripts/main.gd: testi/tipo/costo/atk/vita/produzione/slot in card_pool()
+  (sottotipo/difensiva esistenti in main.gd preservati: contengono
+  parole chiave di gioco, es. Marino/Studioso/Bestia)
 - carte-testi.md (accanto al JSON usato e nel repo)
 - copia carte-testi.json nel repo
 Verifica (senza modificare) che costi/tipi del simulatore coincidano,
@@ -46,31 +48,42 @@ def render_md(data):
                   f"{cost_str(c)}{stats} · stato: {c['stato']}\n\n{c['testo']}\n")
     return "\n".join(md)
 
+def _gd_dict(d):
+    return "{" + ",".join(f'"{k}":{v}' for k, v in d.items()) + "}"
+
 def sync_main_gd(data):
+    """Riscrive ogni riga C(...) di card_pool() dai valori del JSON:
+    tipo, costo, testo, atk/vita, produzione, slot Struttura.
+    Preserva la forma della riga (campi opzionali presenti) e il
+    sottotipo/difensiva gia' in main.gd."""
     path = os.path.join(ROOT, "scripts", "main.gd")
     src = open(path).read()
     by = {c["name"]: c for c in data["carte"]}
     seen = set()
+    pat = re.compile(
+        r'\tC\("(?P<name>[^"]+)","[^"]+",\{[^}]*\},"[^"]*"'
+        r'(?P<rest>,\d+,\d+'
+        r'(?P<prodpart>,\{[^}]*\},\d+'
+        r'(?:,"(?P<sub>[^"]*)"(?P<dif>,true)?)?)?)?\),?')
     def repl(m):
-        name = m.group(1)
+        name = m.group("name")
         if name not in by:
             return m.group(0)
         seen.add(name)
         c = by[name]
-        line = m.group(0)
-        # tipo e testo: primi due campi stringa dopo il nome
-        line = re.sub(r'(C\("' + re.escape(name) + r'",")[^"]+(")',
-                      lambda mm: mm.group(1) + c["kind"] + mm.group(2), line, count=1)
-        # testo: stringa dopo la graffa del costo
-        line = re.sub(r'(\}\s*,\s*")[^"]*(")',
-                      lambda mm: mm.group(1) + c["testo"].replace('"', "'") + mm.group(2),
-                      line, count=1)
-        # atk/vita per le creature (primi due interi dopo il testo)
-        if c["kind"] == "Creatura":
-            line = re.sub(r'(",)\d+,\d+',
-                          lambda mm: mm.group(1) + f"{c['atk']},{c['hp']}", line, count=1)
-        return line
-    src2 = re.sub(r'\tC\("([^"]+)",[^\n]*', repl, src)
+        line = (f'\tC("{name}","{c["kind"]}",{_gd_dict(c["cost"])},'
+                f'"{c["testo"].replace(chr(34), chr(39))}"')
+        if m.group("rest") is not None:
+            line += f',{c["atk"]},{c["hp"]}'
+            if m.group("prodpart") is not None:
+                line += (f',{_gd_dict(c["produzione"])}'
+                         f',{c["slot_struttura"]}')
+            if m.group("sub") is not None:
+                line += f',"{m.group("sub")}"'
+                if m.group("dif"):
+                    line += ",true"
+        return line + "),"
+    src2 = pat.sub(repl, src)
     missing = set(by) - seen
     if missing:
         sys.exit(f"carte nel JSON assenti in main.gd: {sorted(missing)}")

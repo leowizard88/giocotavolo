@@ -287,7 +287,7 @@ caricati a runtime, test di coerenza tipo/costo per ogni carta).
 
 - **Conoscenza**: Espandi = 1+espansioni precedenti, **senza costo in vita** (prima: triangolare in vita, uccideva l'accumulo). Guardare le carte: azione separata `look_knowledge` (1/turno, paghi X vita, conoscenza non spesa); l'IA non la usa (informazione senza valore euristico). IA Cava accumula con Lago in campo e conoscenza <20.
 - **Fossa Aberrante**: prima 3–17 volte su 2000 partite; ora **141 vs Botanico, 127 vs Luce proxy, 101 vs Meccanico** su 2000 (posti scambiati, file `risultati-mente-*-2000-compitoC.json`). Accumulo sensato senza abbassare la soglia 20.
-- **Bilanciamento (proposta DA APPROVARE, non in vigore)**: Mente ora vince 63,7% / 60,2% / 59,9% (prima ~50–54%). Misurato: Espandi a 1 vita/espansione → 62,4%/55,6% (1000 partite), Fossa ~dimezzata; vecchio costo triangolare → 58,2%/53,5%, Fossa 1–8/1000. Decisione a Leonardo.
+- **Bilanciamento**: vedi sezione finale «Bilanciamento approvato 2026-12-20» (pacchetto applicato nel simulatore, numeri prima/dopo e limiti).
 - **Angelus Novus** 0/1: <10 prima del danno letale resti a 1; esattamente 10/11 regole normali; >11 perdi; cure Luce invertite. **Marino**: Lago/Fossa solo Marine, Marino non-Mente legale sul Lago, nessun bonus. **Capienza** 2/Struttura imposta. **Macchina** 1/turno per Macchina. **Nanoparticella**: dado inizio turno controllore, sacrificio qualsiasi creatura (IA: la più debole).
 - **Pila di risposta**: Necronegoziare può annullare il counter avversario (vita al proprietario del counter annullato); vita di Necronegoziare al proprietario della Magia annullata; Obliterare prima degli effetti di entrata; Cubo solo abilità attivate. Limite dichiarato: il mana del difensore in risposta resta il pool istantaneo da produzione terreni, non tracciato.
 - **Pool Luce/Meccanico PROXY**: mancano creature/strutture/magie proprie per mazzi puri da 30; splash dichiarati, nessuna carta inventata in silenzio.
@@ -368,7 +368,7 @@ Novus (6 Luce irraggiungibile nei mazzi Mente), Organigramma (6 generici),
 strutture in generale fuori da Sede/Falciatore/Fonderia, Necronegoziare in
 singola (delta −15: si tiene in mano e non si gioca), Aggrovigliare.
 
-### Proposte di bilanciamento APPLICATE per test (da approvare Leonardo)
+### Bilanciamento Mente applicato (approvato Leonardo)
 
 Solo Mente, dove i dati mostrano squilibrio; applicate in simulatore e gioco
 Godot (`scripts/main.gd`), mai silenziose:
@@ -400,5 +400,112 @@ posti scambiati, semi freschi. Report: `ANALISI-COMBINAZIONI.md`, grafici in
 combinazioni possibili: spazio liste ~10^27 (tetto limiti di copia), campione
 486 mazzi dichiarato. Vincitore finale evoluto-067 (Botanico aggro) 64 su 100;
 aggro domina, controllo debole, Botanico elemento più solido. Trovati 1293
-crash simulatore per token non-Marino sul Lago di ghiacciavite: bug da
-correggere.
+crash simulatore per token non-Marino sul Lago di ghiacciavite: bug poi
+corretto (vedi sezione bilanciamento).
+
+## Bilanciamento approvato 2026-12-20 (Leonardo: «Vai bilancia», «Correggi», «se reputi che sia necessario fallo»)
+
+Applicato **solo nel simulatore** (Godot/testi/PDF non toccati: allineamento
+da fare fuori da qui; i costi divergenti dai testi sono elencati in
+`BILANCIAMENTO_COSTI` in `simulatore.py` e il test di coerenza li ammette
+solo se dichiarati). Solo cambi con evidenza da `bilanciamento-tuning.json`
+(ablazioni una alla volta, 400/matchup, seme 810000), griglie
+`bilanciamento-baseline.json` → `bilanciamento-dopo-v4.json` (400/cella,
+seme 800000) e tre analisi combinazioni complete. Cambi provati e
+**scartati** perché senza effetto o con overshoot: Falciatore niente faccia
+(controllo Botanico crollava), Fonderia +2 ingranaggi e upgrade G.R. più
+economici (Meccanico rush 65-66), Lillà 5 Botanico e Semitrappola costo 4
+(colpivano il controllo), Macchina/Triste/Tempio/Vegefabbrica/Decafantasia
+costo -1 (delta circa 0), Sacca con counter +1/+1 (vinceva 73 su 100 quando
+giocata), Ingegnere attacco 1.
+
+### Fix crash Lago/Fossa (regola Marino)
+
+Un non-Marino non può restare su un Terreno Marino: token/clone non vengono
+creati lì (`add_creature` ritorna None), le trasformazioni in forma
+non-Marino (Poltiglia da Carnificazione, Fiore da Florealizzazione,
+Aberrazione da Frassino, upgrade G.R./Ingegnere) muoiono e la carta
+originale va al cimitero (`card_name`). Stessa regola per i token con
+identità incompatibile col terreno (Piccolo uomo verdura da Bonosma morta
+su terreno Meccanico) e clamp vegetali dopo Carnificazione su Bombospino
+(capacità che cala). Invariante estesa a Fossa Aberrante. Test di
+regressione `TestMarinoLagoFossa` (7 test). **Crash: 1293 prima, 0 dopo**
+su 140240 partite.
+
+### Cambi carta per carta (prima -> dopo, motivo dati)
+
+Chiusori/aggro ridimensionati:
+Negania dei Fiori 3/3 -> 2/2 e mana bonus max +1 per lane (colpo finale
+più frequente, ramp che si cumulava x4); Arciere di mais 3/1 costo 2 ->
+2/1 costo 3 (64 su 100 quando giocata, mazzo vincitore -8 con attacco 2);
+Grande uomo verdura 4/5 costo 4, 5 vegetali alla morte -> 3/4 costo 5,
+3 vegetali (63-70 quando giocata); Golem schizofrenico attacco 3 -> 2
+(costo 5 lo affossava -6/-8, attacco 2 -2/-3); Drago marino 3/2 costo 5 ->
+2/2 costo 6; Torturatore di Valdiria 4/3 costo 4 -> 3/3 costo 5 (70 quando
+giocata); Cavalier Arbusto costo 3 -> 4 e Solace 3 -> 4 vegetali;
+Florucertola costo 4 -> 5 e pompa 1 -> 2 vegetali (65-74 quando giocata);
+Maiale vita 2 -> 1; Bombospino vita 4 -> 3; V.C. 34 3/1 costo 3 -> 2/1
+costo 4; Bolle d'erba 2 token alla morte -> 1; Rosario +2/+2 -> +1/+1;
+Big EB 7600 aura +2/+2 -> +1/+1; Serra di Yuva slot 1 -> 0; Foresta degli
+spiriti animali slot 1 -> 0; Rovine proibite produzione 3 -> 2 Luce;
+Viadotto qualunque slot 2 -> 1; Sentiero dei miracoli slot 2 -> 1 (splash
+87-68 prima); Lago di ghiacciavite produzione 3 -> 2 Mente; Falciatore
+costo 3 -> 4; Florealizzazione costo 3 -> 4; Inciampare costo 3 -> 4
+(ablazione -3/-4 a Mente aggro); Bomba mentale costo 2 -> 4 e non espande
+più la conoscenza; Mangiapietrame costo 2 -> 3; Olio per guarnizioni
+costo 3 -> 4.
+
+Controllo/strutture/deboli rafforzati:
+Mercato 0 mana 0 slot -> produce 1 Botanico slot 1, mana 2 -> 1 vegetale,
+resurrezione 3 -> 2 vegetali (28 -> 54 su 100 quando giocata);
+Globo della piramide mantenimento 3 -> 1 vita (7 -> 15, resta debole:
+si gioca da dietro e blocca anche i propri attacchi);
+Carnificazione solo creature scoperte e Poltiglia 2/1 -> 2/2 (18 -> 22);
+Organigramma della disperazione costo 6 -> 4 generici (27 -> 31);
+Sacca di Poter 3 Botanico -> 1 Botanico 1 generico, seconda cura 2 -> 1
+vegetale (57 quando giocata, ma si gioca rarissimo: 304 partite);
+Bonosmaitropekia 6 mana + 3 vegetali -> 4 mana + 3 vegetali (75 quando
+giocata: selezione, entra da avanti); Raffinamento BioTech costo
+aggiuntivo 5 -> 0 ingranaggi, counter dopo 3 -> 2 turni, 5 -> 3
+ingranaggi (48 quando giocata); Angelus Novus 6 -> 4 Luce (46 quando
+giocata, prima quasi ingiocabile); Aggrovigliare 2 Botanico sospendi 2 ->
+1 Botanico 1 generico sospendi 3 (51 quando giocata);
+Sede del seme 2 Botanico -> 1 Botanico 1 generico; Casa fungo costo 3 ->
+2 e clone 5 -> 3 vegetali; Treno dei tulipani 1 Botanico 1 generico ->
+1 generico; Sala studi e Biblioliblioteca 2 Mente -> 1 Mente 1 generico
+e Studia 3 -> 2 turni; Obliterare 1 Mente 1 generico -> 1 Mente;
+Necronegoziare chi annulla pesca 1 carta; Studioso generico costo 1 -> 2
+(curva Mente aggro). IA: creature giocate prima delle strutture
+(+8 ai mazzi strutture in ablazione: è correzione IA, non carta).
+
+### Validazione semi freschi (numeri interi)
+
+Analisi combinazioni completa (`python3 combinazioni.py`, campione 486
+mazzi, 140240 partite, posti scambiati, semi nuovi 71000000/81000000/
+91000000, grafici aggiornati in `grafici-combinazioni/`, report in
+`ANALISI-COMBINAZIONI.md`): crash **0** (prima 1293), timeout 5, primo
+vince 52 su 100 (prima 51), durata mediana 16 turni (prima 14).
+**Obiettivo non raggiunto, dichiarato**: vincitore round-robin
+evoluto-019 Botanico aggro **67 su 100** (prima 64, obiettivo circa 58 o
+meno); aggro contro controllo **65 su 100**, controllo contro aggro 35
+(prima 58/41): il controllo etichettato tale nel campione resta debole,
+anche se midrange-pesante batte aggro 51 e controllo 60. Tre iterazioni
+complete hanno spostato il vincitore (Botanico -> Meccanico -> Botanico)
+senza abbassarlo: il motore Botanico mana/vegetali con corpi economici in
+4 copie resta il tetto, e le liste controllo del campione sono liste
+casuali ricche di magie, non controllo ottimizzato. Controlli
+(`bilanciamento-validazione-controlli.json`, semi freschi 120000000+):
+controllo-forte contro controllo-debole **1799-201 (90 su 100)** su 2000,
+il simulatore sbilancia quando gli input sono sbilanciati; mirror
+Botanico-aggro 4000 partite primo 54 su 100; aggro contro controllo nelle
+liste di riferimento: Botanico 72, Mente 60, Meccanico 70, Luce 64 su 100
+(2000 ciascuna, posti scambiati). Test: **66 verdi**
+(`python3 -m unittest test_simulatore`).
+
+Limiti onesti: IA euristica identica ai due lati (niente bluff, timing
+magie di controllo debole: Globo/Organigramma/Carnificazione restano sotto
+il pareggio quando giocati anche per selezione); pool Luce/Meccanico proxy
+con splash; win% quando giocata è correlazione con selezione; campione
+486 mazzi su spazio astronomico; equivalenza Godot non verificata e valori
+non ancora portati in testi/Godot/PDF.
+

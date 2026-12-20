@@ -1,5 +1,5 @@
 {
- "versione": "2026-12-20 compito C — fonte unica testi",
+ "versione": "2026-12-20 bilanciamento approvato — fonte unica testi allineata al simulatore (CARDS/BAL)",
  "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi.",
  "proxy_pool": {
   "Luce": "POOL INCOMPLETO — PROXY: Luce ha solo Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) più Angelus Novus, Rosario, Confinamento, Praterie/Granaio/Caverna/Maiale secondo le vecchie liste; mancano creature/strutture/magie Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.",
@@ -19,7 +19,7 @@
   "Infetta": "All'inizio del turno del controllore subisce 1 danno.",
   "Prione": "All'inizio del turno del controllore perde 1 attacco in modo permanente e subisce 1 danno. Quando infligge danno da combattimento a una creatura o lo subisce da una creatura, anche quella creatura contrae il Prione.",
   "Depressa": "Non può uscire dalla Struttura se non pagando il suo costo di evocazione (costo di mana della carta). Pagato il costo, esce e smette di essere Depressa. Se la Struttura viene distrutta, si scopre e smette di essere Depressa.",
-  "Studia": "Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 3 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.",
+  "Studia": "Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.",
   "Dolore": "Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.",
   "Rianimare": "Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale.",
   "Ossessione": "Quando questa creatura va al cimitero, torna invece in campo scoperta nella stessa lane con attacco e vita massima dimezzati, arrotondati per difetto, minimo 1, senza counter e con malessere da evocazione. Se muore mentre è 1/1, va al cimitero definitivamente.",
@@ -93,7 +93,7 @@
    "produzione": {
     "Botanico": 2
    },
-   "slot_struttura": 1,
+   "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura entra in questa lane, puoi pagare 1 vegetale e 1 mana Botanico. Se lo fai, crea in questa lane un token Magia trappola Cubo di pseudohumus. Nessun limite al numero di token.",
@@ -106,11 +106,13 @@
    "cost": {},
    "atk": 0,
    "hp": 0,
-   "produzione": {},
-   "slot_struttura": 0,
+   "produzione": {
+    "Botanico": 1
+   },
+   "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Attivata (fase principale o secondaria, più volte) — Paga 1 vegetale: una creatura bersaglio recupera 1 vita. Paga 2 vegetali: aggiungi 1 mana Botanico. Paga 3 vegetali: rimetti in campo in questa lane un Agricoltore dal tuo cimitero con costo totale 4 o inferiore.",
+   "testo": "Attivata (fase principale o secondaria, più volte) — Paga 1 vegetale: una creatura bersaglio recupera 1 vita. Paga 1 vegetale: aggiungi 1 mana Botanico. Paga 2 vegetali: rimetti in campo in questa lane un Agricoltore dal tuo cimitero con costo totale 4 o inferiore.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -187,7 +189,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Luce": 3
+    "Luce": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -206,7 +208,7 @@
     "Luce": 1,
     "Botanico": 1
    },
-   "slot_struttura": 1,
+   "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
    "testo": "Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno.",
@@ -274,7 +276,7 @@
    "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Continuo — Le creature che controlli hanno +2/+2. Innesco — Alla fine del tuo turno, se controlli creature con attacco superiore a 3, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.",
+   "testo": "Continuo — Le creature che controlli hanno +1/+1. Innesco — Alla fine del tuo turno, se controlli creature con attacco superiore a 3, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -314,7 +316,8 @@
    "name": "Sede del seme",
    "kind": "Struttura",
    "cost": {
-    "Botanico": 2
+    "Botanico": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -330,7 +333,7 @@
    "name": "Falciatore per disabilitazioni",
    "kind": "Struttura",
    "cost": {
-    "Botanico": 1,
+    "Botanico": 2,
     "Generico": 2
    },
    "atk": 0,
@@ -348,7 +351,7 @@
    "kind": "Struttura",
    "cost": {
     "Botanico": 1,
-    "Generico": 2
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -356,7 +359,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 5 vegetali: crea una copia token di questa creatura nella stessa lane».",
+   "testo": "Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 3 vegetali: crea una copia token di questa creatura nella stessa lane».",
    "alias": [],
    "stato": "definitiva"
   },
@@ -405,7 +408,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Costo aggiuntivo: 5 ingranaggi. Contiene fino a 20 ingranaggi. Continuo — Le creature Robot e Bioguerriero coperte da questa Struttura da 3 turni possono ottenere un counter +1/+1 pagando 5 ingranaggi ciascuna. Le creature con Upgrade possono effettuare Upgrade pagando il costo in ingranaggi indicato sulla carta.",
+   "testo": "Contiene fino a 20 ingranaggi. Continuo — Le creature Robot e Bioguerriero coperte da questa Struttura da 2 turni possono ottenere un counter +1/+1 pagando 3 ingranaggi ciascuna. Le creature con Upgrade possono effettuare Upgrade pagando il costo in ingranaggi indicato sulla carta.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -417,7 +420,7 @@
     "Generico": 1
    },
    "atk": 1,
-   "hp": 2,
+   "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Bestia",
@@ -481,7 +484,7 @@
    "kind": "Creatura",
    "cost": {
     "Botanico": 2,
-    "Generico": 2
+    "Generico": 3
    },
    "atk": 2,
    "hp": 1,
@@ -489,7 +492,7 @@
    "slot_struttura": 0,
    "sottotipo": "Bestia",
    "difensiva": false,
-   "testo": "Primo colpo. Deve attaccare prima delle altre tue creature. Attivata (in qualunque momento, più volte) — Paga 1 vegetale: questa creatura ha +1 attacco fino alla fine del turno.",
+   "testo": "Primo colpo. Deve attaccare prima delle altre tue creature. Attivata (in qualunque momento, più volte) — Paga 2 vegetali: questa creatura ha +1 attacco fino alla fine del turno.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -500,13 +503,13 @@
     "Botanico": 2,
     "Generico": 1
    },
-   "atk": 3,
-   "hp": 3,
+   "atk": 2,
+   "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Bestia",
    "difensiva": false,
-   "testo": "Continuo — Finché questa creatura è su un Terreno che produce solo mana Botanico, quel Terreno produce 1 mana Botanico aggiuntivo.",
+   "testo": "Continuo — Finché questa creatura è su un Terreno che produce solo mana Botanico, quel Terreno produce 1 mana Botanico aggiuntivo. Massimo +1 mana per lane: non si cumula.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -515,15 +518,15 @@
    "kind": "Creatura",
    "cost": {
     "Botanico": 1,
-    "Generico": 3
+    "Generico": 4
    },
-   "atk": 4,
-   "hp": 5,
+   "atk": 3,
+   "hp": 4,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Bestia Vegetale",
    "difensiva": false,
-   "testo": "Innesco — Quando questa creatura va al cimitero, ottieni 5 vegetali.",
+   "testo": "Innesco — Quando questa creatura va al cimitero, ottieni 3 vegetali.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -532,7 +535,7 @@
    "kind": "Creatura",
    "cost": {
     "Botanico": 2,
-    "Generico": 1
+    "Generico": 2
    },
    "atk": 2,
    "hp": 2,
@@ -540,7 +543,7 @@
    "slot_struttura": 0,
    "sottotipo": "Arbusto Guerriero",
    "difensiva": false,
-   "testo": "Innesco — Se una Struttura nella stessa lane sta per essere distrutta, puoi sacrificare questa creatura: previeni quella distruzione. Solace — Attivata (fase principale o secondaria) — Paga 3 vegetali: rimetti in campo questa carta dal tuo cimitero in una lane legale.",
+   "testo": "Innesco — Se una Struttura nella stessa lane sta per essere distrutta, puoi sacrificare questa creatura: previeni quella distruzione. Solace — Attivata (fase principale o secondaria) — Paga 4 vegetali: rimetti in campo questa carta dal tuo cimitero in una lane legale.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -552,7 +555,7 @@
     "Generico": 1
    },
    "atk": 1,
-   "hp": 4,
+   "hp": 3,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Bestia Arbusto",
@@ -582,9 +585,10 @@
    "name": "V.C. 34 Il Vagabondo",
    "kind": "Creatura",
    "cost": {
-    "Meccanico": 3
+    "Meccanico": 3,
+    "Generico": 1
    },
-   "atk": 3,
+   "atk": 2,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -671,7 +675,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Rapida — Bersaglio: una creatura. Effetto: la sua vita massima aumenta di 2 in modo permanente e recupera 2 vita.",
+   "testo": "Rapida — Bersaglio: una creatura. Effetto: la sua vita massima aumenta di 1 in modo permanente e recupera 1 vita.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -679,8 +683,8 @@
    "name": "Olio per guarnizioni",
    "kind": "Magia rapida",
    "cost": {
-    "Meccanico": 1,
-    "Generico": 2
+    "Generico": 3,
+    "Meccanico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -698,7 +702,8 @@
    "name": "Sacca di Poter",
    "kind": "Magia rapida",
    "cost": {
-    "Botanico": 3
+    "Botanico": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -706,7 +711,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Rapida — Una creatura bersaglio recupera tutta la vita. Se paghi 2 vegetali in aggiunta, scegli una seconda creatura bersaglio: recupera tutta la vita.",
+   "testo": "Rapida — Una creatura bersaglio recupera tutta la vita. Se paghi 1 vegetale in aggiunta, scegli una seconda creatura bersaglio: recupera tutta la vita.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -714,7 +719,8 @@
    "name": "Florealizzazione",
    "kind": "Magia normale",
    "cost": {
-    "Botanico": 3
+    "Botanico": 3,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -730,7 +736,8 @@
    "name": "Aggrovigliare",
    "kind": "Magia normale",
    "cost": {
-    "Botanico": 2
+    "Botanico": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -738,7 +745,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Sospendi una creatura bersaglio per 2 turni.",
+   "testo": "Sospendi una creatura bersaglio per 3 turni.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -786,7 +793,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Tutte le creature in campo diventano Poltiglia di carne 2/1 e perdono tutte le abilità. I counter restano.",
+   "testo": "Tutte le creature scoperte in campo diventano Poltiglia di carne 2/2 e perdono tutte le abilità. Le creature coperte non vengono trasformate. I counter restano.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -829,7 +836,6 @@
    "name": "Treno dei tulipani",
    "kind": "Struttura",
    "cost": {
-    "Botanico": 1,
     "Generico": 1
    },
    "atk": 0,
@@ -897,7 +903,7 @@
    "kind": "Creatura",
    "cost": {
     "Botanico": 2,
-    "Generico": 4
+    "Generico": 2
    },
    "atk": 4,
    "hp": 4,
@@ -937,7 +943,7 @@
    "slot_struttura": 0,
    "sottotipo": "Mistica",
    "difensiva": false,
-   "testo": "Innesco — Quando va al cimitero, aggiungi 1 mana Botanico e crea due token Bollicine d'erba 0/1 nella stessa lane.",
+   "testo": "Innesco — Quando va al cimitero, aggiungi 1 mana Botanico e crea un token Bollicine d'erba 0/1 nella stessa lane.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1072,7 +1078,7 @@
    "kind": "Creatura",
    "cost": {},
    "atk": 2,
-   "hp": 1,
+   "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Carne",
@@ -1085,7 +1091,7 @@
    "name": "Organigramma della disperazione",
    "kind": "Magia normale",
    "cost": {
-    "Generico": 6
+    "Generico": 4
    },
    "atk": 0,
    "hp": 0,
@@ -1101,7 +1107,7 @@
    "name": "Angelus Novus",
    "kind": "Creatura",
    "cost": {
-    "Luce": 6
+    "Luce": 4
    },
    "atk": 0,
    "hp": 1,
@@ -1150,8 +1156,7 @@
    "name": "Obliterare",
    "kind": "Magia rapida",
    "cost": {
-    "Mente": 1,
-    "Generico": 1
+    "Mente": 1
    },
    "atk": 0,
    "hp": 0,
@@ -1175,7 +1180,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Rapida, Counter — Annulla una Magia avversaria mentre viene giocata: non si risolve e va al cimitero del proprietario. Il proprietario della Magia annullata guadagna vita pari al costo totale di quella Magia.",
+   "testo": "Rapida, Counter — Annulla una Magia avversaria mentre viene giocata: non si risolve e va al cimitero del proprietario. Il proprietario della Magia annullata guadagna vita pari al costo totale di quella Magia. Chi annulla pesca una carta.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1315,7 +1320,7 @@
    "name": "Mangiapietrame",
    "kind": "Magia oggetto",
    "cost": {
-    "Generico": 2
+    "Generico": 3
    },
    "atk": 0,
    "hp": 0,
@@ -1336,7 +1341,7 @@
    "produzione": {
     "Generico": 2
    },
-   "slot_struttura": 4,
+   "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
    "testo": "Produce 2 mana generico. Ospita creature di qualsiasi identità di mana.",
@@ -1384,7 +1389,7 @@
    "produzione": {
     "Generico": 1
    },
-   "slot_struttura": 3,
+   "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
    "testo": "Produce 1 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.",
@@ -1398,7 +1403,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 2
+    "Mente": 1
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -1413,7 +1418,8 @@
    "name": "Sala studi",
    "kind": "Struttura",
    "cost": {
-    "Mente": 2
+    "Mente": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -1421,7 +1427,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Studia Trascendenza e Dolore — Una creatura coperta da questa Struttura non può uscire finché non ha completato 3 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Dolore in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1.",
+   "testo": "Studia Trascendenza e Dolore — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Dolore in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1429,7 +1435,8 @@
    "name": "Biblioliblioteca",
    "kind": "Struttura",
    "cost": {
-    "Mente": 2
+    "Mente": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -1437,7 +1444,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Studia Trascendenza e Rianimare — Una creatura coperta da questa Struttura non può uscire finché non ha completato 3 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Rianimare in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1.",
+   "testo": "Studia Trascendenza e Rianimare — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Rianimare in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1461,9 +1468,10 @@
    "name": "Arciere di mais",
    "kind": "Creatura",
    "cost": {
-    "Botanico": 2
+    "Botanico": 2,
+    "Generico": 1
    },
-   "atk": 3,
+   "atk": 2,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -1477,7 +1485,8 @@
    "name": "Studioso generico",
    "kind": "Creatura",
    "cost": {
-    "Mente": 1
+    "Mente": 1,
+    "Generico": 1
    },
    "atk": 1,
    "hp": 1,
@@ -1502,7 +1511,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Reliquia. Mantenimento normale: 3 vita; se non paghi, distruggi questa carta. Continuo — Nessuna creatura può attaccare.",
+   "testo": "Reliquia. Mantenimento normale: 1 vita; se non paghi, distruggi questa carta. Continuo — Nessuna creatura può attaccare.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1513,7 +1522,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 2
+    "Mente": 1
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -1529,7 +1538,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 3
+    "Mente": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -1545,7 +1554,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 4
+    "Mente": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -1574,7 +1583,8 @@
    "name": "Bomba mentale",
    "kind": "Magia normale",
    "cost": {
-    "Mente": 2
+    "Mente": 2,
+    "Generico": 2
    },
    "atk": 0,
    "hp": 0,
@@ -1582,7 +1592,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Una creatura bersaglio che controlli scambia attacco e vita massima in modo permanente; la sua vita attuale non supera la nuova vita massima. Espandi la conoscenza.",
+   "testo": "Una creatura bersaglio che controlli scambia attacco e vita massima in modo permanente; la sua vita attuale non supera la nuova vita massima.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1593,8 +1603,8 @@
     "Mente": 2,
     "Generico": 2
    },
-   "atk": 3,
-   "hp": 5,
+   "atk": 2,
+   "hp": 4,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Golem",
@@ -1608,9 +1618,9 @@
    "kind": "Creatura",
    "cost": {
     "Mente": 2,
-    "Generico": 3
+    "Generico": 4
    },
-   "atk": 4,
+   "atk": 2,
    "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
@@ -1624,9 +1634,10 @@
    "name": "Torturatore di Valdiria",
    "kind": "Creatura",
    "cost": {
-    "Mente": 4
+    "Mente": 4,
+    "Generico": 1
    },
-   "atk": 5,
+   "atk": 3,
    "hp": 3,
    "produzione": {},
    "slot_struttura": 0,
@@ -1657,7 +1668,7 @@
    "kind": "Magia normale",
    "cost": {
     "Mente": 1,
-    "Generico": 2
+    "Generico": 3
    },
    "atk": 0,
    "hp": 0,

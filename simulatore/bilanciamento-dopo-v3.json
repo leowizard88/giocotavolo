@@ -1,0 +1,5544 @@
+{
+  "seme_base": 800000,
+  "partite_per_cella": 400,
+  "mazzi": [
+    "botanico-aggro",
+    "botanico-controllo",
+    "opt-botanico-clone",
+    "opt-botanico-bonosma",
+    "bil-botanico-strutture",
+    "bil-botanico-deboli",
+    "mente-aggro",
+    "mente-controllo",
+    "opt-mente-counter",
+    "opt-mente-golem-bomba",
+    "bil-mente-strutture",
+    "bil-mente-luce",
+    "luce-aggro",
+    "luce-controllo",
+    "meccanico-aggro",
+    "meccanico-controllo",
+    "opt-meccanico-rush",
+    "bil-meccanico-raffinamento",
+    "opt-splash-viadotto",
+    "opt-splash-botanico-mente"
+  ],
+  "classifica": [
+    {
+      "mazzo": "opt-meccanico-rush",
+      "vittorie": 5016,
+      "partite": 7600,
+      "su_100": 66.0
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "vittorie": 4955,
+      "partite": 7600,
+      "su_100": 65.2
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "vittorie": 4775,
+      "partite": 7600,
+      "su_100": 62.8
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "vittorie": 4675,
+      "partite": 7600,
+      "su_100": 61.5
+    },
+    {
+      "mazzo": "luce-aggro",
+      "vittorie": 4506,
+      "partite": 7600,
+      "su_100": 59.3
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "vittorie": 4384,
+      "partite": 7600,
+      "su_100": 57.7
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "vittorie": 4369,
+      "partite": 7600,
+      "su_100": 57.5
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "vittorie": 4186,
+      "partite": 7600,
+      "su_100": 55.1
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "vittorie": 3912,
+      "partite": 7600,
+      "su_100": 51.5
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "vittorie": 3822,
+      "partite": 7600,
+      "su_100": 50.3
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "vittorie": 3803,
+      "partite": 7600,
+      "su_100": 50.0
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "vittorie": 3723,
+      "partite": 7600,
+      "su_100": 49.0
+    },
+    {
+      "mazzo": "luce-controllo",
+      "vittorie": 3713,
+      "partite": 7600,
+      "su_100": 48.9
+    },
+    {
+      "mazzo": "mente-aggro",
+      "vittorie": 3658,
+      "partite": 7600,
+      "su_100": 48.1
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "vittorie": 3632,
+      "partite": 7600,
+      "su_100": 47.8
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "vittorie": 3155,
+      "partite": 7600,
+      "su_100": 41.5
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "vittorie": 2747,
+      "partite": 7600,
+      "su_100": 36.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "vittorie": 2539,
+      "partite": 7600,
+      "su_100": 33.4
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "vittorie": 2216,
+      "partite": 7600,
+      "su_100": 29.2
+    },
+    {
+      "mazzo": "mente-controllo",
+      "vittorie": 2214,
+      "partite": 7600,
+      "su_100": 29.1
+    }
+  ],
+  "matchup": {
+    "botanico-aggro_vs_botanico-controllo": {
+      "vittorie": {
+        "botanico-aggro": 307,
+        "botanico-controllo": 93
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 76.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "botanico-aggro_vs_opt-botanico-clone": {
+      "vittorie": {
+        "botanico-aggro": 219,
+        "opt-botanico-clone": 181
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 54.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 55.2
+    },
+    "botanico-aggro_vs_opt-botanico-bonosma": {
+      "vittorie": {
+        "botanico-aggro": 309,
+        "opt-botanico-bonosma": 91
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 77.2,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 52.2
+    },
+    "botanico-aggro_vs_bil-botanico-strutture": {
+      "vittorie": {
+        "botanico-aggro": 280,
+        "bil-botanico-strutture": 120
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 70.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 54.5
+    },
+    "botanico-aggro_vs_bil-botanico-deboli": {
+      "vittorie": {
+        "botanico-aggro": 290,
+        "bil-botanico-deboli": 110
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 72.5,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "botanico-aggro_vs_mente-aggro": {
+      "vittorie": {
+        "botanico-aggro": 264,
+        "mente-aggro": 136
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 66.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 53.5
+    },
+    "botanico-aggro_vs_mente-controllo": {
+      "vittorie": {
+        "botanico-aggro": 319,
+        "mente-controllo": 81
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 79.8,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "botanico-aggro_vs_opt-mente-counter": {
+      "vittorie": {
+        "botanico-aggro": 264,
+        "opt-mente-counter": 136
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 66.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 51.5
+    },
+    "botanico-aggro_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "botanico-aggro": 236,
+        "opt-mente-golem-bomba": 164
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 59.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 56.0
+    },
+    "botanico-aggro_vs_bil-mente-strutture": {
+      "vittorie": {
+        "botanico-aggro": 252,
+        "bil-mente-strutture": 148
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 63.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 53.5
+    },
+    "botanico-aggro_vs_bil-mente-luce": {
+      "vittorie": {
+        "botanico-aggro": 172,
+        "bil-mente-luce": 228
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 43.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "botanico-aggro_vs_luce-aggro": {
+      "vittorie": {
+        "botanico-aggro": 212,
+        "luce-aggro": 188
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 53.0,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 55.5
+    },
+    "botanico-aggro_vs_luce-controllo": {
+      "vittorie": {
+        "botanico-aggro": 238,
+        "luce-controllo": 162
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 59.5,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 54.5
+    },
+    "botanico-aggro_vs_meccanico-aggro": {
+      "vittorie": {
+        "botanico-aggro": 214,
+        "meccanico-aggro": 186
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 53.5,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 52.5
+    },
+    "botanico-aggro_vs_meccanico-controllo": {
+      "vittorie": {
+        "botanico-aggro": 238,
+        "meccanico-controllo": 162
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 59.5,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 49.5
+    },
+    "botanico-aggro_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "botanico-aggro": 197,
+        "opt-meccanico-rush": 203
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 49.2,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 53.2
+    },
+    "botanico-aggro_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "botanico-aggro": 221,
+        "bil-meccanico-raffinamento": 179
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 55.2,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "botanico-aggro_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "botanico-aggro": 231,
+        "opt-splash-viadotto": 169
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 57.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 52.8
+    },
+    "botanico-aggro_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "botanico-aggro": 212,
+        "opt-splash-botanico-mente": 188
+      },
+      "partite": 400,
+      "botanico-aggro_su_100": 53.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 55.0
+    },
+    "botanico-controllo_vs_opt-botanico-clone": {
+      "vittorie": {
+        "botanico-controllo": 136,
+        "opt-botanico-clone": 264
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 34.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 51.0
+    },
+    "botanico-controllo_vs_opt-botanico-bonosma": {
+      "vittorie": {
+        "botanico-controllo": 220,
+        "opt-botanico-bonosma": 180
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 55.0,
+      "mediana_turni": 22,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "botanico-controllo_vs_bil-botanico-strutture": {
+      "vittorie": {
+        "botanico-controllo": 186,
+        "bil-botanico-strutture": 214
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 46.5,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "botanico-controllo_vs_bil-botanico-deboli": {
+      "vittorie": {
+        "botanico-controllo": 210,
+        "bil-botanico-deboli": 190
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 52.5,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 51.5
+    },
+    "botanico-controllo_vs_mente-aggro": {
+      "vittorie": {
+        "botanico-controllo": 134,
+        "mente-aggro": 266
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 33.5,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "botanico-controllo_vs_mente-controllo": {
+      "vittorie": {
+        "botanico-controllo": 220,
+        "mente-controllo": 180
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 55.0,
+      "mediana_turni": 28,
+      "timeout": 0,
+      "primo_su_100": 48.0
+    },
+    "botanico-controllo_vs_opt-mente-counter": {
+      "vittorie": {
+        "botanico-controllo": 127,
+        "opt-mente-counter": 273
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 31.8,
+      "mediana_turni": 24,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "botanico-controllo_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "botanico-controllo": 140,
+        "opt-mente-golem-bomba": 260
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 35.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "botanico-controllo_vs_bil-mente-strutture": {
+      "vittorie": {
+        "botanico-controllo": 144,
+        "bil-mente-strutture": 256
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 36.0,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "botanico-controllo_vs_bil-mente-luce": {
+      "vittorie": {
+        "botanico-controllo": 88,
+        "bil-mente-luce": 312
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 22.0,
+      "mediana_turni": 22,
+      "timeout": 0,
+      "primo_su_100": 48.5
+    },
+    "botanico-controllo_vs_luce-aggro": {
+      "vittorie": {
+        "botanico-controllo": 111,
+        "luce-aggro": 289
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 27.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "botanico-controllo_vs_luce-controllo": {
+      "vittorie": {
+        "botanico-controllo": 167,
+        "luce-controllo": 233
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 41.8,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 51.7
+    },
+    "botanico-controllo_vs_meccanico-aggro": {
+      "vittorie": {
+        "botanico-controllo": 117,
+        "meccanico-aggro": 283
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 29.2,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "botanico-controllo_vs_meccanico-controllo": {
+      "vittorie": {
+        "botanico-controllo": 154,
+        "meccanico-controllo": 246
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 38.5,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 47.5
+    },
+    "botanico-controllo_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "botanico-controllo": 110,
+        "opt-meccanico-rush": 290
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 27.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "botanico-controllo_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "botanico-controllo": 126,
+        "bil-meccanico-raffinamento": 274
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 31.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "botanico-controllo_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "botanico-controllo": 138,
+        "opt-splash-viadotto": 262
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 34.5,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "botanico-controllo_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "botanico-controllo": 126,
+        "opt-splash-botanico-mente": 274
+      },
+      "partite": 400,
+      "botanico-controllo_su_100": 31.5,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "opt-botanico-clone_vs_opt-botanico-bonosma": {
+      "vittorie": {
+        "opt-botanico-clone": 280,
+        "opt-botanico-bonosma": 120
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 70.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 46.5
+    },
+    "opt-botanico-clone_vs_bil-botanico-strutture": {
+      "vittorie": {
+        "opt-botanico-clone": 256,
+        "bil-botanico-strutture": 144
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 64.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 48.5
+    },
+    "opt-botanico-clone_vs_bil-botanico-deboli": {
+      "vittorie": {
+        "opt-botanico-clone": 280,
+        "bil-botanico-deboli": 120
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 70.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 51.5
+    },
+    "opt-botanico-clone_vs_mente-aggro": {
+      "vittorie": {
+        "opt-botanico-clone": 221,
+        "mente-aggro": 179
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 55.2,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "opt-botanico-clone_vs_mente-controllo": {
+      "vittorie": {
+        "opt-botanico-clone": 304,
+        "mente-controllo": 96
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 76.0,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 49.0
+    },
+    "opt-botanico-clone_vs_opt-mente-counter": {
+      "vittorie": {
+        "opt-botanico-clone": 241,
+        "opt-mente-counter": 159
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 60.2,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 46.8
+    },
+    "opt-botanico-clone_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "opt-botanico-clone": 204,
+        "opt-mente-golem-bomba": 196
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 51.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 49.0
+    },
+    "opt-botanico-clone_vs_bil-mente-strutture": {
+      "vittorie": {
+        "opt-botanico-clone": 214,
+        "bil-mente-strutture": 186
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 53.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 52.5
+    },
+    "opt-botanico-clone_vs_bil-mente-luce": {
+      "vittorie": {
+        "opt-botanico-clone": 164,
+        "bil-mente-luce": 236
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 41.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 46.5
+    },
+    "opt-botanico-clone_vs_luce-aggro": {
+      "vittorie": {
+        "opt-botanico-clone": 186,
+        "luce-aggro": 214
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 46.5,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 53.0
+    },
+    "opt-botanico-clone_vs_luce-controllo": {
+      "vittorie": {
+        "opt-botanico-clone": 211,
+        "luce-controllo": 189
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 52.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 50.7
+    },
+    "opt-botanico-clone_vs_meccanico-aggro": {
+      "vittorie": {
+        "opt-botanico-clone": 179,
+        "meccanico-aggro": 221
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 44.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "opt-botanico-clone_vs_meccanico-controllo": {
+      "vittorie": {
+        "opt-botanico-clone": 223,
+        "meccanico-controllo": 177
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 55.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 46.2
+    },
+    "opt-botanico-clone_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "opt-botanico-clone": 161,
+        "opt-meccanico-rush": 239
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 40.2,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "opt-botanico-clone_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "opt-botanico-clone": 200,
+        "bil-meccanico-raffinamento": 200
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 50.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 48.0
+    },
+    "opt-botanico-clone_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "opt-botanico-clone": 215,
+        "opt-splash-viadotto": 185
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 53.8,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "opt-botanico-clone_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "opt-botanico-clone": 202,
+        "opt-splash-botanico-mente": 198
+      },
+      "partite": 400,
+      "opt-botanico-clone_su_100": 50.5,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "opt-botanico-bonosma_vs_bil-botanico-strutture": {
+      "vittorie": {
+        "opt-botanico-bonosma": 162,
+        "bil-botanico-strutture": 238
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 40.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 52.5
+    },
+    "opt-botanico-bonosma_vs_bil-botanico-deboli": {
+      "vittorie": {
+        "opt-botanico-bonosma": 192,
+        "bil-botanico-deboli": 208
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 48.0,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 53.5
+    },
+    "opt-botanico-bonosma_vs_mente-aggro": {
+      "vittorie": {
+        "opt-botanico-bonosma": 109,
+        "mente-aggro": 291
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 27.2,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.7
+    },
+    "opt-botanico-bonosma_vs_mente-controllo": {
+      "vittorie": {
+        "opt-botanico-bonosma": 193,
+        "mente-controllo": 207
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 48.2,
+      "mediana_turni": 24,
+      "timeout": 0,
+      "primo_su_100": 44.8
+    },
+    "opt-botanico-bonosma_vs_opt-mente-counter": {
+      "vittorie": {
+        "opt-botanico-bonosma": 112,
+        "opt-mente-counter": 288
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 28.0,
+      "mediana_turni": 22,
+      "timeout": 0,
+      "primo_su_100": 49.0
+    },
+    "opt-botanico-bonosma_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "opt-botanico-bonosma": 102,
+        "opt-mente-golem-bomba": 298
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 25.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 53.5
+    },
+    "opt-botanico-bonosma_vs_bil-mente-strutture": {
+      "vittorie": {
+        "opt-botanico-bonosma": 102,
+        "bil-mente-strutture": 298
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 25.5,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "opt-botanico-bonosma_vs_bil-mente-luce": {
+      "vittorie": {
+        "opt-botanico-bonosma": 66,
+        "bil-mente-luce": 334
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 16.5,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 46.0
+    },
+    "opt-botanico-bonosma_vs_luce-aggro": {
+      "vittorie": {
+        "opt-botanico-bonosma": 96,
+        "luce-aggro": 304
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 24.0,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "opt-botanico-bonosma_vs_luce-controllo": {
+      "vittorie": {
+        "opt-botanico-bonosma": 130,
+        "luce-controllo": 270
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 32.5,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 52.5
+    },
+    "opt-botanico-bonosma_vs_meccanico-aggro": {
+      "vittorie": {
+        "opt-botanico-bonosma": 80,
+        "meccanico-aggro": 320
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 20.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 51.0
+    },
+    "opt-botanico-bonosma_vs_meccanico-controllo": {
+      "vittorie": {
+        "opt-botanico-bonosma": 117,
+        "meccanico-controllo": 283
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 29.2,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "opt-botanico-bonosma_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "opt-botanico-bonosma": 69,
+        "opt-meccanico-rush": 331
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 17.2,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "opt-botanico-bonosma_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "opt-botanico-bonosma": 94,
+        "bil-meccanico-raffinamento": 306
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 23.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 49.0
+    },
+    "opt-botanico-bonosma_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "opt-botanico-bonosma": 112,
+        "opt-splash-viadotto": 288
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 28.0,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 49.0
+    },
+    "opt-botanico-bonosma_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "opt-botanico-bonosma": 89,
+        "opt-splash-botanico-mente": 311
+      },
+      "partite": 400,
+      "opt-botanico-bonosma_su_100": 22.2,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "bil-botanico-strutture_vs_bil-botanico-deboli": {
+      "vittorie": {
+        "bil-botanico-strutture": 233,
+        "bil-botanico-deboli": 167
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 58.2,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "bil-botanico-strutture_vs_mente-aggro": {
+      "vittorie": {
+        "bil-botanico-strutture": 163,
+        "mente-aggro": 237
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 40.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "bil-botanico-strutture_vs_mente-controllo": {
+      "vittorie": {
+        "bil-botanico-strutture": 262,
+        "mente-controllo": 138
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 65.5,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 47.0
+    },
+    "bil-botanico-strutture_vs_opt-mente-counter": {
+      "vittorie": {
+        "bil-botanico-strutture": 182,
+        "opt-mente-counter": 218
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 45.5,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 47.0
+    },
+    "bil-botanico-strutture_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "bil-botanico-strutture": 156,
+        "opt-mente-golem-bomba": 244
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 39.0,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "bil-botanico-strutture_vs_bil-mente-strutture": {
+      "vittorie": {
+        "bil-botanico-strutture": 186,
+        "bil-mente-strutture": 214
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 46.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "bil-botanico-strutture_vs_bil-mente-luce": {
+      "vittorie": {
+        "bil-botanico-strutture": 112,
+        "bil-mente-luce": 288
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 28.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 47.0
+    },
+    "bil-botanico-strutture_vs_luce-aggro": {
+      "vittorie": {
+        "bil-botanico-strutture": 133,
+        "luce-aggro": 267
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 33.2,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 53.8
+    },
+    "bil-botanico-strutture_vs_luce-controllo": {
+      "vittorie": {
+        "bil-botanico-strutture": 157,
+        "luce-controllo": 243
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 39.2,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "bil-botanico-strutture_vs_meccanico-aggro": {
+      "vittorie": {
+        "bil-botanico-strutture": 137,
+        "meccanico-aggro": 263
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 34.2,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 53.2
+    },
+    "bil-botanico-strutture_vs_meccanico-controllo": {
+      "vittorie": {
+        "bil-botanico-strutture": 174,
+        "meccanico-controllo": 226
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 43.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "bil-botanico-strutture_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "bil-botanico-strutture": 119,
+        "opt-meccanico-rush": 281
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 29.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 52.2
+    },
+    "bil-botanico-strutture_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "bil-botanico-strutture": 136,
+        "bil-meccanico-raffinamento": 264
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 34.0,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 48.5
+    },
+    "bil-botanico-strutture_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "bil-botanico-strutture": 160,
+        "opt-splash-viadotto": 240
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 40.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "bil-botanico-strutture_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "bil-botanico-strutture": 129,
+        "opt-splash-botanico-mente": 271
+      },
+      "partite": 400,
+      "bil-botanico-strutture_su_100": 32.2,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "bil-botanico-deboli_vs_mente-aggro": {
+      "vittorie": {
+        "bil-botanico-deboli": 142,
+        "mente-aggro": 258
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 35.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 51.0
+    },
+    "bil-botanico-deboli_vs_mente-controllo": {
+      "vittorie": {
+        "bil-botanico-deboli": 211,
+        "mente-controllo": 189
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 52.8,
+      "mediana_turni": 24,
+      "timeout": 0,
+      "primo_su_100": 51.7
+    },
+    "bil-botanico-deboli_vs_opt-mente-counter": {
+      "vittorie": {
+        "bil-botanico-deboli": 119,
+        "opt-mente-counter": 281
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 29.8,
+      "mediana_turni": 22,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "bil-botanico-deboli_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "bil-botanico-deboli": 138,
+        "opt-mente-golem-bomba": 262
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 34.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "bil-botanico-deboli_vs_bil-mente-strutture": {
+      "vittorie": {
+        "bil-botanico-deboli": 136,
+        "bil-mente-strutture": 264
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 34.0,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 53.0
+    },
+    "bil-botanico-deboli_vs_bil-mente-luce": {
+      "vittorie": {
+        "bil-botanico-deboli": 76,
+        "bil-mente-luce": 324
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 19.0,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 48.0
+    },
+    "bil-botanico-deboli_vs_luce-aggro": {
+      "vittorie": {
+        "bil-botanico-deboli": 111,
+        "luce-aggro": 289
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 27.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 51.7
+    },
+    "bil-botanico-deboli_vs_luce-controllo": {
+      "vittorie": {
+        "bil-botanico-deboli": 139,
+        "luce-controllo": 261
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 34.8,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 50.7
+    },
+    "bil-botanico-deboli_vs_meccanico-aggro": {
+      "vittorie": {
+        "bil-botanico-deboli": 109,
+        "meccanico-aggro": 291
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 27.2,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 50.7
+    },
+    "bil-botanico-deboli_vs_meccanico-controllo": {
+      "vittorie": {
+        "bil-botanico-deboli": 127,
+        "meccanico-controllo": 273
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 31.8,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 47.8
+    },
+    "bil-botanico-deboli_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "bil-botanico-deboli": 87,
+        "opt-meccanico-rush": 313
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 21.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "bil-botanico-deboli_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "bil-botanico-deboli": 107,
+        "bil-meccanico-raffinamento": 293
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 26.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "bil-botanico-deboli_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "bil-botanico-deboli": 130,
+        "opt-splash-viadotto": 270
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 32.5,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 49.5
+    },
+    "bil-botanico-deboli_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "bil-botanico-deboli": 112,
+        "opt-splash-botanico-mente": 288
+      },
+      "partite": 400,
+      "bil-botanico-deboli_su_100": 28.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 51.0
+    },
+    "mente-aggro_vs_mente-controllo": {
+      "vittorie": {
+        "mente-aggro": 280,
+        "mente-controllo": 120
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 70.0,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 46.0
+    },
+    "mente-aggro_vs_opt-mente-counter": {
+      "vittorie": {
+        "mente-aggro": 192,
+        "opt-mente-counter": 208
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 48.0,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 45.5
+    },
+    "mente-aggro_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "mente-aggro": 192,
+        "opt-mente-golem-bomba": 208
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 48.0,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 51.0
+    },
+    "mente-aggro_vs_bil-mente-strutture": {
+      "vittorie": {
+        "mente-aggro": 202,
+        "bil-mente-strutture": 198
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 50.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 45.0
+    },
+    "mente-aggro_vs_bil-mente-luce": {
+      "vittorie": {
+        "mente-aggro": 139,
+        "bil-mente-luce": 261
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 34.8,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 47.2
+    },
+    "mente-aggro_vs_luce-aggro": {
+      "vittorie": {
+        "mente-aggro": 147,
+        "luce-aggro": 253
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 36.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "mente-aggro_vs_luce-controllo": {
+      "vittorie": {
+        "mente-aggro": 208,
+        "luce-controllo": 192
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 52.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "mente-aggro_vs_meccanico-aggro": {
+      "vittorie": {
+        "mente-aggro": 133,
+        "meccanico-aggro": 267
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 33.2,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 49.8
+    },
+    "mente-aggro_vs_meccanico-controllo": {
+      "vittorie": {
+        "mente-aggro": 187,
+        "meccanico-controllo": 213
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 46.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 48.2
+    },
+    "mente-aggro_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "mente-aggro": 119,
+        "opt-meccanico-rush": 281
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 29.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "mente-aggro_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "mente-aggro": 136,
+        "bil-meccanico-raffinamento": 264
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 34.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 49.5
+    },
+    "mente-aggro_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "mente-aggro": 195,
+        "opt-splash-viadotto": 205
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 48.8,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "mente-aggro_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "mente-aggro": 161,
+        "opt-splash-botanico-mente": 239
+      },
+      "partite": 400,
+      "mente-aggro_su_100": 40.2,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 52.8
+    },
+    "mente-controllo_vs_opt-mente-counter": {
+      "vittorie": {
+        "mente-controllo": 96,
+        "opt-mente-counter": 304
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 24.0,
+      "mediana_turni": 27,
+      "timeout": 0,
+      "primo_su_100": 47.5
+    },
+    "mente-controllo_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "mente-controllo": 119,
+        "opt-mente-golem-bomba": 281
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 29.8,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 46.8
+    },
+    "mente-controllo_vs_bil-mente-strutture": {
+      "vittorie": {
+        "mente-controllo": 143,
+        "bil-mente-strutture": 257
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 35.8,
+      "mediana_turni": 23,
+      "timeout": 0,
+      "primo_su_100": 48.2
+    },
+    "mente-controllo_vs_bil-mente-luce": {
+      "vittorie": {
+        "mente-controllo": 75,
+        "bil-mente-luce": 325
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 18.8,
+      "mediana_turni": 23,
+      "timeout": 0,
+      "primo_su_100": 47.8
+    },
+    "mente-controllo_vs_luce-aggro": {
+      "vittorie": {
+        "mente-controllo": 78,
+        "luce-aggro": 322
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 19.5,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 48.5
+    },
+    "mente-controllo_vs_luce-controllo": {
+      "vittorie": {
+        "mente-controllo": 164,
+        "luce-controllo": 236
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 41.0,
+      "mediana_turni": 24,
+      "timeout": 0,
+      "primo_su_100": 49.0
+    },
+    "mente-controllo_vs_meccanico-aggro": {
+      "vittorie": {
+        "mente-controllo": 64,
+        "meccanico-aggro": 336
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 16.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "mente-controllo_vs_meccanico-controllo": {
+      "vittorie": {
+        "mente-controllo": 98,
+        "meccanico-controllo": 302
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 24.5,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "mente-controllo_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "mente-controllo": 58,
+        "opt-meccanico-rush": 342
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 14.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "mente-controllo_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "mente-controllo": 78,
+        "bil-meccanico-raffinamento": 322
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 19.5,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 49.5
+    },
+    "mente-controllo_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "mente-controllo": 135,
+        "opt-splash-viadotto": 265
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 33.8,
+      "mediana_turni": 24,
+      "timeout": 0,
+      "primo_su_100": 44.8
+    },
+    "mente-controllo_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "mente-controllo": 95,
+        "opt-splash-botanico-mente": 305
+      },
+      "partite": 400,
+      "mente-controllo_su_100": 23.8,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 47.2
+    },
+    "opt-mente-counter_vs_opt-mente-golem-bomba": {
+      "vittorie": {
+        "opt-mente-counter": 196,
+        "opt-mente-golem-bomba": 204
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 49.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 47.0
+    },
+    "opt-mente-counter_vs_bil-mente-strutture": {
+      "vittorie": {
+        "opt-mente-counter": 239,
+        "bil-mente-strutture": 161
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 59.8,
+      "mediana_turni": 21,
+      "timeout": 0,
+      "primo_su_100": 44.2
+    },
+    "opt-mente-counter_vs_bil-mente-luce": {
+      "vittorie": {
+        "opt-mente-counter": 173,
+        "bil-mente-luce": 227
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 43.2,
+      "mediana_turni": 22,
+      "timeout": 0,
+      "primo_su_100": 43.2
+    },
+    "opt-mente-counter_vs_luce-aggro": {
+      "vittorie": {
+        "opt-mente-counter": 147,
+        "luce-aggro": 253
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 36.8,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "opt-mente-counter_vs_luce-controllo": {
+      "vittorie": {
+        "opt-mente-counter": 229,
+        "luce-controllo": 171
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 57.2,
+      "mediana_turni": 22,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "opt-mente-counter_vs_meccanico-aggro": {
+      "vittorie": {
+        "opt-mente-counter": 136,
+        "meccanico-aggro": 264
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 34.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 46.5
+    },
+    "opt-mente-counter_vs_meccanico-controllo": {
+      "vittorie": {
+        "opt-mente-counter": 184,
+        "meccanico-controllo": 216
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 46.0,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 47.5
+    },
+    "opt-mente-counter_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "opt-mente-counter": 122,
+        "opt-meccanico-rush": 278
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 30.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 46.5
+    },
+    "opt-mente-counter_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "opt-mente-counter": 136,
+        "bil-meccanico-raffinamento": 264
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 34.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 48.0
+    },
+    "opt-mente-counter_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "opt-mente-counter": 222,
+        "opt-splash-viadotto": 178
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 55.5,
+      "mediana_turni": 22,
+      "timeout": 0,
+      "primo_su_100": 46.5
+    },
+    "opt-mente-counter_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "opt-mente-counter": 171,
+        "opt-splash-botanico-mente": 229
+      },
+      "partite": 400,
+      "opt-mente-counter_su_100": 42.8,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 46.2
+    },
+    "opt-mente-golem-bomba_vs_bil-mente-strutture": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 207,
+        "bil-mente-strutture": 193
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 51.8,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "opt-mente-golem-bomba_vs_bil-mente-luce": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 127,
+        "bil-mente-luce": 273
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 31.8,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "opt-mente-golem-bomba_vs_luce-aggro": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 167,
+        "luce-aggro": 233
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 41.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 52.2
+    },
+    "opt-mente-golem-bomba_vs_luce-controllo": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 201,
+        "luce-controllo": 199
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 50.2,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "opt-mente-golem-bomba_vs_meccanico-aggro": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 135,
+        "meccanico-aggro": 265
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 33.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 50.7
+    },
+    "opt-mente-golem-bomba_vs_meccanico-controllo": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 204,
+        "meccanico-controllo": 196
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 51.0,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "opt-mente-golem-bomba_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 125,
+        "opt-meccanico-rush": 275
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 31.2,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "opt-mente-golem-bomba_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 161,
+        "bil-meccanico-raffinamento": 239
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 40.2,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 50.7
+    },
+    "opt-mente-golem-bomba_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 184,
+        "opt-splash-viadotto": 216
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 46.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 47.0
+    },
+    "opt-mente-golem-bomba_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "opt-mente-golem-bomba": 175,
+        "opt-splash-botanico-mente": 225
+      },
+      "partite": 400,
+      "opt-mente-golem-bomba_su_100": 43.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "bil-mente-strutture_vs_bil-mente-luce": {
+      "vittorie": {
+        "bil-mente-strutture": 117,
+        "bil-mente-luce": 283
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 29.2,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "bil-mente-strutture_vs_luce-aggro": {
+      "vittorie": {
+        "bil-mente-strutture": 144,
+        "luce-aggro": 256
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 36.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "bil-mente-strutture_vs_luce-controllo": {
+      "vittorie": {
+        "bil-mente-strutture": 211,
+        "luce-controllo": 189
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 52.8,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "bil-mente-strutture_vs_meccanico-aggro": {
+      "vittorie": {
+        "bil-mente-strutture": 127,
+        "meccanico-aggro": 273
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 31.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "bil-mente-strutture_vs_meccanico-controllo": {
+      "vittorie": {
+        "bil-mente-strutture": 199,
+        "meccanico-controllo": 201
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 49.8,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "bil-mente-strutture_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "bil-mente-strutture": 125,
+        "opt-meccanico-rush": 275
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 31.2,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 53.8
+    },
+    "bil-mente-strutture_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "bil-mente-strutture": 148,
+        "bil-meccanico-raffinamento": 252
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 37.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "bil-mente-strutture_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "bil-mente-strutture": 210,
+        "opt-splash-viadotto": 190
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 52.5,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 51.5
+    },
+    "bil-mente-strutture_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "bil-mente-strutture": 176,
+        "opt-splash-botanico-mente": 224
+      },
+      "partite": 400,
+      "bil-mente-strutture_su_100": 44.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "bil-mente-luce_vs_luce-aggro": {
+      "vittorie": {
+        "bil-mente-luce": 216,
+        "luce-aggro": 184
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 54.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "bil-mente-luce_vs_luce-controllo": {
+      "vittorie": {
+        "bil-mente-luce": 278,
+        "luce-controllo": 122
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 69.5,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 51.0
+    },
+    "bil-mente-luce_vs_meccanico-aggro": {
+      "vittorie": {
+        "bil-mente-luce": 189,
+        "meccanico-aggro": 211
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 47.2,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 51.2
+    },
+    "bil-mente-luce_vs_meccanico-controllo": {
+      "vittorie": {
+        "bil-mente-luce": 257,
+        "meccanico-controllo": 143
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 64.2,
+      "mediana_turni": 19,
+      "timeout": 0,
+      "primo_su_100": 46.8
+    },
+    "bil-mente-luce_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "bil-mente-luce": 182,
+        "opt-meccanico-rush": 218
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 45.5,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "bil-mente-luce_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "bil-mente-luce": 219,
+        "bil-meccanico-raffinamento": 181
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 54.8,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "bil-mente-luce_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "bil-mente-luce": 272,
+        "opt-splash-viadotto": 128
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 68.0,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 48.0
+    },
+    "bil-mente-luce_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "bil-mente-luce": 251,
+        "opt-splash-botanico-mente": 149
+      },
+      "partite": 400,
+      "bil-mente-luce_su_100": 62.8,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 49.8
+    },
+    "luce-aggro_vs_luce-controllo": {
+      "vittorie": {
+        "luce-aggro": 243,
+        "luce-controllo": 157
+      },
+      "partite": 400,
+      "luce-aggro_su_100": 60.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 53.2
+    },
+    "luce-aggro_vs_meccanico-aggro": {
+      "vittorie": {
+        "luce-aggro": 185,
+        "meccanico-aggro": 215
+      },
+      "partite": 400,
+      "luce-aggro_su_100": 46.2,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 51.7
+    },
+    "luce-aggro_vs_meccanico-controllo": {
+      "vittorie": {
+        "luce-aggro": 239,
+        "meccanico-controllo": 161
+      },
+      "partite": 400,
+      "luce-aggro_su_100": 59.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 52.2
+    },
+    "luce-aggro_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "luce-aggro": 168,
+        "opt-meccanico-rush": 232
+      },
+      "partite": 400,
+      "luce-aggro_su_100": 42.0,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 51.0
+    },
+    "luce-aggro_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "luce-aggro": 197,
+        "bil-meccanico-raffinamento": 203
+      },
+      "partite": 400,
+      "luce-aggro_su_100": 49.2,
+      "mediana_turni": 13,
+      "timeout": 0,
+      "primo_su_100": 53.2
+    },
+    "luce-aggro_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "luce-aggro": 226,
+        "opt-splash-viadotto": 174
+      },
+      "partite": 400,
+      "luce-aggro_su_100": 56.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    },
+    "luce-aggro_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "luce-aggro": 196,
+        "opt-splash-botanico-mente": 204
+      },
+      "partite": 400,
+      "luce-aggro_su_100": 49.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 52.5
+    },
+    "luce-controllo_vs_meccanico-aggro": {
+      "vittorie": {
+        "luce-controllo": 167,
+        "meccanico-aggro": 233
+      },
+      "partite": 400,
+      "luce-controllo_su_100": 41.8,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 49.8
+    },
+    "luce-controllo_vs_meccanico-controllo": {
+      "vittorie": {
+        "luce-controllo": 228,
+        "meccanico-controllo": 172
+      },
+      "partite": 400,
+      "luce-controllo_su_100": 57.0,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 46.0
+    },
+    "luce-controllo_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "luce-controllo": 165,
+        "opt-meccanico-rush": 235
+      },
+      "partite": 400,
+      "luce-controllo_su_100": 41.2,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "luce-controllo_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "luce-controllo": 198,
+        "bil-meccanico-raffinamento": 202
+      },
+      "partite": 400,
+      "luce-controllo_su_100": 49.5,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 47.5
+    },
+    "luce-controllo_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "luce-controllo": 159,
+        "opt-splash-viadotto": 241
+      },
+      "partite": 400,
+      "luce-controllo_su_100": 39.8,
+      "mediana_turni": 20,
+      "timeout": 0,
+      "primo_su_100": 48.8
+    },
+    "luce-controllo_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "luce-controllo": 172,
+        "opt-splash-botanico-mente": 228
+      },
+      "partite": 400,
+      "luce-controllo_su_100": 43.0,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 52.0
+    },
+    "meccanico-aggro_vs_meccanico-controllo": {
+      "vittorie": {
+        "meccanico-aggro": 275,
+        "meccanico-controllo": 125
+      },
+      "partite": 400,
+      "meccanico-aggro_su_100": 68.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 46.8
+    },
+    "meccanico-aggro_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "meccanico-aggro": 184,
+        "opt-meccanico-rush": 216
+      },
+      "partite": 400,
+      "meccanico-aggro_su_100": 46.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "meccanico-aggro_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "meccanico-aggro": 250,
+        "bil-meccanico-raffinamento": 150
+      },
+      "partite": 400,
+      "meccanico-aggro_su_100": 62.5,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 46.5
+    },
+    "meccanico-aggro_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "meccanico-aggro": 231,
+        "opt-splash-viadotto": 169
+      },
+      "partite": 400,
+      "meccanico-aggro_su_100": 57.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 49.8
+    },
+    "meccanico-aggro_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "meccanico-aggro": 207,
+        "opt-splash-botanico-mente": 193
+      },
+      "partite": 400,
+      "meccanico-aggro_su_100": 51.8,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 50.2
+    },
+    "meccanico-controllo_vs_opt-meccanico-rush": {
+      "vittorie": {
+        "meccanico-controllo": 115,
+        "opt-meccanico-rush": 285
+      },
+      "partite": 400,
+      "meccanico-controllo_su_100": 28.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 46.2
+    },
+    "meccanico-controllo_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "meccanico-controllo": 169,
+        "bil-meccanico-raffinamento": 231
+      },
+      "partite": 400,
+      "meccanico-controllo_su_100": 42.2,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 46.2
+    },
+    "meccanico-controllo_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "meccanico-controllo": 192,
+        "opt-splash-viadotto": 208
+      },
+      "partite": 400,
+      "meccanico-controllo_su_100": 48.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 47.5
+    },
+    "meccanico-controllo_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "meccanico-controllo": 151,
+        "opt-splash-botanico-mente": 249
+      },
+      "partite": 400,
+      "meccanico-controllo_su_100": 37.8,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 47.8
+    },
+    "opt-meccanico-rush_vs_bil-meccanico-raffinamento": {
+      "vittorie": {
+        "opt-meccanico-rush": 264,
+        "bil-meccanico-raffinamento": 136
+      },
+      "partite": 400,
+      "opt-meccanico-rush_su_100": 66.0,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 46.5
+    },
+    "opt-meccanico-rush_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "opt-meccanico-rush": 241,
+        "opt-splash-viadotto": 159
+      },
+      "partite": 400,
+      "opt-meccanico-rush_su_100": 60.2,
+      "mediana_turni": 16,
+      "timeout": 0,
+      "primo_su_100": 49.8
+    },
+    "opt-meccanico-rush_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "opt-meccanico-rush": 217,
+        "opt-splash-botanico-mente": 183
+      },
+      "partite": 400,
+      "opt-meccanico-rush_su_100": 54.2,
+      "mediana_turni": 14,
+      "timeout": 0,
+      "primo_su_100": 49.8
+    },
+    "bil-meccanico-raffinamento_vs_opt-splash-viadotto": {
+      "vittorie": {
+        "bil-meccanico-raffinamento": 219,
+        "opt-splash-viadotto": 181
+      },
+      "partite": 400,
+      "bil-meccanico-raffinamento_su_100": 54.8,
+      "mediana_turni": 17,
+      "timeout": 0,
+      "primo_su_100": 49.2
+    },
+    "bil-meccanico-raffinamento_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "bil-meccanico-raffinamento": 190,
+        "opt-splash-botanico-mente": 210
+      },
+      "partite": 400,
+      "bil-meccanico-raffinamento_su_100": 47.5,
+      "mediana_turni": 15,
+      "timeout": 0,
+      "primo_su_100": 50.5
+    },
+    "opt-splash-viadotto_vs_opt-splash-botanico-mente": {
+      "vittorie": {
+        "opt-splash-viadotto": 184,
+        "opt-splash-botanico-mente": 216
+      },
+      "partite": 400,
+      "opt-splash-viadotto_su_100": 46.0,
+      "mediana_turni": 18,
+      "timeout": 0,
+      "primo_su_100": 50.0
+    }
+  },
+  "carta_quando_giocata": [
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Florastasia Papvonka",
+      "partite_giocata": 171,
+      "inclusione_su_100": 2.2,
+      "vittorie_su_100": 80.7,
+      "delta_vs_mazzo": 51.5
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Bonosmaitropekia",
+      "partite_giocata": 614,
+      "inclusione_su_100": 8.1,
+      "vittorie_su_100": 67.9,
+      "delta_vs_mazzo": 34.5
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Bonosmaitropekia",
+      "partite_giocata": 1884,
+      "inclusione_su_100": 24.8,
+      "vittorie_su_100": 61.5,
+      "delta_vs_mazzo": 32.3
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Bonosmaitropekia",
+      "partite_giocata": 1860,
+      "inclusione_su_100": 24.5,
+      "vittorie_su_100": 65.8,
+      "delta_vs_mazzo": 29.6
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 2168,
+      "inclusione_su_100": 28.5,
+      "vittorie_su_100": 77.8,
+      "delta_vs_mazzo": 26.3
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 1325,
+      "inclusione_su_100": 17.4,
+      "vittorie_su_100": 73.4,
+      "delta_vs_mazzo": 25.2
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Florucertola",
+      "partite_giocata": 1338,
+      "inclusione_su_100": 17.6,
+      "vittorie_su_100": 86.1,
+      "delta_vs_mazzo": 24.6
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Florucertola",
+      "partite_giocata": 1273,
+      "inclusione_su_100": 16.8,
+      "vittorie_su_100": 57.0,
+      "delta_vs_mazzo": 23.6
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 1109,
+      "inclusione_su_100": 14.6,
+      "vittorie_su_100": 73.1,
+      "delta_vs_mazzo": 22.8
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 478,
+      "inclusione_su_100": 6.3,
+      "vittorie_su_100": 81.0,
+      "delta_vs_mazzo": 21.7
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Semitrappola",
+      "partite_giocata": 1745,
+      "inclusione_su_100": 23.0,
+      "vittorie_su_100": 78.2,
+      "delta_vs_mazzo": 20.5
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2862,
+      "inclusione_su_100": 37.7,
+      "vittorie_su_100": 71.7,
+      "delta_vs_mazzo": 20.3
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Sacca di Poter",
+      "partite_giocata": 3173,
+      "inclusione_su_100": 41.8,
+      "vittorie_su_100": 53.4,
+      "delta_vs_mazzo": 19.9
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 3285,
+      "inclusione_su_100": 43.2,
+      "vittorie_su_100": 71.2,
+      "delta_vs_mazzo": 19.7
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 885,
+      "inclusione_su_100": 11.6,
+      "vittorie_su_100": 77.3,
+      "delta_vs_mazzo": 19.6
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 3336,
+      "inclusione_su_100": 43.9,
+      "vittorie_su_100": 54.8,
+      "delta_vs_mazzo": 18.6
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 1229,
+      "inclusione_su_100": 16.2,
+      "vittorie_su_100": 65.7,
+      "delta_vs_mazzo": 18.0
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 3071,
+      "inclusione_su_100": 40.4,
+      "vittorie_su_100": 46.9,
+      "delta_vs_mazzo": 17.7
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Sacca di Poter",
+      "partite_giocata": 3055,
+      "inclusione_su_100": 40.2,
+      "vittorie_su_100": 66.5,
+      "delta_vs_mazzo": 17.7
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 1122,
+      "inclusione_su_100": 14.8,
+      "vittorie_su_100": 67.6,
+      "delta_vs_mazzo": 17.6
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 3080,
+      "inclusione_su_100": 40.5,
+      "vittorie_su_100": 50.9,
+      "delta_vs_mazzo": 17.5
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Florucertola",
+      "partite_giocata": 3679,
+      "inclusione_su_100": 48.4,
+      "vittorie_su_100": 76.1,
+      "delta_vs_mazzo": 16.8
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "V.C. 34 Il Vagabondo",
+      "partite_giocata": 3086,
+      "inclusione_su_100": 40.6,
+      "vittorie_su_100": 74.3,
+      "delta_vs_mazzo": 16.8
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Big EB 7600",
+      "partite_giocata": 2449,
+      "inclusione_su_100": 32.2,
+      "vittorie_su_100": 79.4,
+      "delta_vs_mazzo": 16.6
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Big EB 7600",
+      "partite_giocata": 2456,
+      "inclusione_su_100": 32.3,
+      "vittorie_su_100": 74.0,
+      "delta_vs_mazzo": 16.5
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 1126,
+      "inclusione_su_100": 14.8,
+      "vittorie_su_100": 45.6,
+      "delta_vs_mazzo": 16.4
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 1116,
+      "inclusione_su_100": 14.7,
+      "vittorie_su_100": 57.4,
+      "delta_vs_mazzo": 15.9
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Drago marino",
+      "partite_giocata": 1315,
+      "inclusione_su_100": 17.3,
+      "vittorie_su_100": 67.1,
+      "delta_vs_mazzo": 15.7
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Big EB 7600",
+      "partite_giocata": 2445,
+      "inclusione_su_100": 32.2,
+      "vittorie_su_100": 81.2,
+      "delta_vs_mazzo": 15.2
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Drago marino",
+      "partite_giocata": 2230,
+      "inclusione_su_100": 29.3,
+      "vittorie_su_100": 65.3,
+      "delta_vs_mazzo": 15.0
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Cavalier Arbusto",
+      "partite_giocata": 3059,
+      "inclusione_su_100": 40.2,
+      "vittorie_su_100": 70.0,
+      "delta_vs_mazzo": 14.9
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Cavalier Arbusto",
+      "partite_giocata": 4183,
+      "inclusione_su_100": 55.0,
+      "vittorie_su_100": 56.0,
+      "delta_vs_mazzo": 14.5
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Cavalier Arbusto",
+      "partite_giocata": 4858,
+      "inclusione_su_100": 63.9,
+      "vittorie_su_100": 75.8,
+      "delta_vs_mazzo": 14.2
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Semitrappola",
+      "partite_giocata": 2938,
+      "inclusione_su_100": 38.7,
+      "vittorie_su_100": 50.3,
+      "delta_vs_mazzo": 14.2
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 3112,
+      "inclusione_su_100": 40.9,
+      "vittorie_su_100": 43.3,
+      "delta_vs_mazzo": 14.1
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Big EB 7600",
+      "partite_giocata": 2462,
+      "inclusione_su_100": 32.4,
+      "vittorie_su_100": 63.1,
+      "delta_vs_mazzo": 14.1
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Drago marino",
+      "partite_giocata": 2325,
+      "inclusione_su_100": 30.6,
+      "vittorie_su_100": 62.1,
+      "delta_vs_mazzo": 14.0
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 1931,
+      "inclusione_su_100": 25.4,
+      "vittorie_su_100": 69.0,
+      "delta_vs_mazzo": 13.9
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "V.C. 34 Il Vagabondo",
+      "partite_giocata": 2182,
+      "inclusione_su_100": 28.7,
+      "vittorie_su_100": 62.9,
+      "delta_vs_mazzo": 13.9
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "V.C. 34 Il Vagabondo",
+      "partite_giocata": 4124,
+      "inclusione_su_100": 54.3,
+      "vittorie_su_100": 76.5,
+      "delta_vs_mazzo": 13.7
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Vegefabbrica di vegetorture",
+      "partite_giocata": 2088,
+      "inclusione_su_100": 27.5,
+      "vittorie_su_100": 42.7,
+      "delta_vs_mazzo": 13.6
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Semitrappola",
+      "partite_giocata": 2177,
+      "inclusione_su_100": 28.6,
+      "vittorie_su_100": 62.4,
+      "delta_vs_mazzo": 13.6
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Drago marino",
+      "partite_giocata": 2205,
+      "inclusione_su_100": 29.0,
+      "vittorie_su_100": 61.3,
+      "delta_vs_mazzo": 13.5
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2461,
+      "inclusione_su_100": 32.4,
+      "vittorie_su_100": 72.8,
+      "delta_vs_mazzo": 13.5
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Drago marino",
+      "partite_giocata": 1743,
+      "inclusione_su_100": 22.9,
+      "vittorie_su_100": 63.2,
+      "delta_vs_mazzo": 13.2
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 1636,
+      "inclusione_su_100": 21.5,
+      "vittorie_su_100": 49.2,
+      "delta_vs_mazzo": 13.1
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 1901,
+      "inclusione_su_100": 25.0,
+      "vittorie_su_100": 74.5,
+      "delta_vs_mazzo": 13.0
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Inciampare",
+      "partite_giocata": 3213,
+      "inclusione_su_100": 42.3,
+      "vittorie_su_100": 61.1,
+      "delta_vs_mazzo": 13.0
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Bomba mentale",
+      "partite_giocata": 3497,
+      "inclusione_su_100": 46.0,
+      "vittorie_su_100": 60.6,
+      "delta_vs_mazzo": 12.8
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Cavalier Arbusto",
+      "partite_giocata": 5460,
+      "inclusione_su_100": 71.8,
+      "vittorie_su_100": 72.1,
+      "delta_vs_mazzo": 12.8
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Cavalier Arbusto",
+      "partite_giocata": 4542,
+      "inclusione_su_100": 59.8,
+      "vittorie_su_100": 70.5,
+      "delta_vs_mazzo": 12.8
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 4757,
+      "inclusione_su_100": 62.6,
+      "vittorie_su_100": 74.2,
+      "delta_vs_mazzo": 12.7
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 1224,
+      "inclusione_su_100": 16.1,
+      "vittorie_su_100": 61.6,
+      "delta_vs_mazzo": 12.7
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 4529,
+      "inclusione_su_100": 59.6,
+      "vittorie_su_100": 54.2,
+      "delta_vs_mazzo": 12.6
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2606,
+      "inclusione_su_100": 34.3,
+      "vittorie_su_100": 74.1,
+      "delta_vs_mazzo": 12.5
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2433,
+      "inclusione_su_100": 32.0,
+      "vittorie_su_100": 67.5,
+      "delta_vs_mazzo": 12.5
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Bomba mentale",
+      "partite_giocata": 2207,
+      "inclusione_su_100": 29.0,
+      "vittorie_su_100": 63.9,
+      "delta_vs_mazzo": 12.5
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 568,
+      "inclusione_su_100": 7.5,
+      "vittorie_su_100": 67.6,
+      "delta_vs_mazzo": 12.5
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Maiale",
+      "partite_giocata": 3302,
+      "inclusione_su_100": 43.4,
+      "vittorie_su_100": 63.7,
+      "delta_vs_mazzo": 12.3
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Inciampare",
+      "partite_giocata": 4607,
+      "inclusione_su_100": 60.6,
+      "vittorie_su_100": 62.4,
+      "delta_vs_mazzo": 12.1
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Inciampare",
+      "partite_giocata": 2870,
+      "inclusione_su_100": 37.8,
+      "vittorie_su_100": 62.1,
+      "delta_vs_mazzo": 12.1
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 5685,
+      "inclusione_su_100": 74.8,
+      "vittorie_su_100": 71.3,
+      "delta_vs_mazzo": 12.0
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "V.C. 34 Il Vagabondo",
+      "partite_giocata": 4115,
+      "inclusione_su_100": 54.1,
+      "vittorie_su_100": 78.0,
+      "delta_vs_mazzo": 12.0
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 3213,
+      "inclusione_su_100": 42.3,
+      "vittorie_su_100": 59.9,
+      "delta_vs_mazzo": 11.8
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 3535,
+      "inclusione_su_100": 46.5,
+      "vittorie_su_100": 47.7,
+      "delta_vs_mazzo": 11.5
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 4607,
+      "inclusione_su_100": 60.6,
+      "vittorie_su_100": 60.4,
+      "delta_vs_mazzo": 11.5
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Bomba mentale",
+      "partite_giocata": 4718,
+      "inclusione_su_100": 62.1,
+      "vittorie_su_100": 59.5,
+      "delta_vs_mazzo": 11.4
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Lillà oscuro",
+      "partite_giocata": 1474,
+      "inclusione_su_100": 19.4,
+      "vittorie_su_100": 44.6,
+      "delta_vs_mazzo": 11.2
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Malattia del prione",
+      "partite_giocata": 2019,
+      "inclusione_su_100": 26.6,
+      "vittorie_su_100": 59.2,
+      "delta_vs_mazzo": 11.1
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Torturatore di Valdiria",
+      "partite_giocata": 868,
+      "inclusione_su_100": 11.4,
+      "vittorie_su_100": 76.3,
+      "delta_vs_mazzo": 11.1
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 2818,
+      "inclusione_su_100": 37.1,
+      "vittorie_su_100": 52.4,
+      "delta_vs_mazzo": 10.9
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 5200,
+      "inclusione_su_100": 68.4,
+      "vittorie_su_100": 68.4,
+      "delta_vs_mazzo": 10.8
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Bomba mentale",
+      "partite_giocata": 3684,
+      "inclusione_su_100": 48.5,
+      "vittorie_su_100": 75.7,
+      "delta_vs_mazzo": 10.5
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 3189,
+      "inclusione_su_100": 42.0,
+      "vittorie_su_100": 60.5,
+      "delta_vs_mazzo": 10.4
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 3226,
+      "inclusione_su_100": 42.4,
+      "vittorie_su_100": 60.6,
+      "delta_vs_mazzo": 10.3
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Tempio del sacrificio del girasole",
+      "partite_giocata": 1969,
+      "inclusione_su_100": 25.9,
+      "vittorie_su_100": 39.2,
+      "delta_vs_mazzo": 10.0
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2809,
+      "inclusione_su_100": 37.0,
+      "vittorie_su_100": 71.3,
+      "delta_vs_mazzo": 9.8
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Grande uomo verdura",
+      "partite_giocata": 6017,
+      "inclusione_su_100": 79.2,
+      "vittorie_su_100": 64.9,
+      "delta_vs_mazzo": 9.8
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Olio per guarnizioni meccaniche",
+      "partite_giocata": 4575,
+      "inclusione_su_100": 60.2,
+      "vittorie_su_100": 72.7,
+      "delta_vs_mazzo": 9.8
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 4884,
+      "inclusione_su_100": 64.3,
+      "vittorie_su_100": 38.9,
+      "delta_vs_mazzo": 9.7
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 5153,
+      "inclusione_su_100": 67.8,
+      "vittorie_su_100": 58.5,
+      "delta_vs_mazzo": 9.6
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Olio per guarnizioni meccaniche",
+      "partite_giocata": 4873,
+      "inclusione_su_100": 64.1,
+      "vittorie_su_100": 67.0,
+      "delta_vs_mazzo": 9.5
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2827,
+      "inclusione_su_100": 37.2,
+      "vittorie_su_100": 45.4,
+      "delta_vs_mazzo": 9.3
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 5489,
+      "inclusione_su_100": 72.2,
+      "vittorie_su_100": 45.4,
+      "delta_vs_mazzo": 9.2
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Florealizzazione",
+      "partite_giocata": 1951,
+      "inclusione_su_100": 25.7,
+      "vittorie_su_100": 45.4,
+      "delta_vs_mazzo": 9.2
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2433,
+      "inclusione_su_100": 32.0,
+      "vittorie_su_100": 66.7,
+      "delta_vs_mazzo": 9.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 5355,
+      "inclusione_su_100": 70.5,
+      "vittorie_su_100": 42.4,
+      "delta_vs_mazzo": 9.0
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2457,
+      "inclusione_su_100": 32.3,
+      "vittorie_su_100": 57.8,
+      "delta_vs_mazzo": 8.9
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Praterie",
+      "partite_giocata": 1658,
+      "inclusione_su_100": 21.8,
+      "vittorie_su_100": 68.1,
+      "delta_vs_mazzo": 8.8
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Inciampare",
+      "partite_giocata": 1255,
+      "inclusione_su_100": 16.5,
+      "vittorie_su_100": 66.5,
+      "delta_vs_mazzo": 8.8
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Bomba mentale",
+      "partite_giocata": 5861,
+      "inclusione_su_100": 77.1,
+      "vittorie_su_100": 58.8,
+      "delta_vs_mazzo": 8.7
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Inciampare",
+      "partite_giocata": 4284,
+      "inclusione_su_100": 56.4,
+      "vittorie_su_100": 56.4,
+      "delta_vs_mazzo": 8.6
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 5640,
+      "inclusione_su_100": 74.2,
+      "vittorie_su_100": 66.3,
+      "delta_vs_mazzo": 8.6
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Olio per guarnizioni meccaniche",
+      "partite_giocata": 4635,
+      "inclusione_su_100": 61.0,
+      "vittorie_su_100": 74.5,
+      "delta_vs_mazzo": 8.5
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Decafantasia del prodotto mentale",
+      "partite_giocata": 3475,
+      "inclusione_su_100": 45.7,
+      "vittorie_su_100": 58.6,
+      "delta_vs_mazzo": 8.3
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Drago marino",
+      "partite_giocata": 3566,
+      "inclusione_su_100": 46.9,
+      "vittorie_su_100": 73.3,
+      "delta_vs_mazzo": 8.1
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 2953,
+      "inclusione_su_100": 38.9,
+      "vittorie_su_100": 58.0,
+      "delta_vs_mazzo": 8.0
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Centrale di produzione R-13",
+      "partite_giocata": 2566,
+      "inclusione_su_100": 33.8,
+      "vittorie_su_100": 70.8,
+      "delta_vs_mazzo": 8.0
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Olio per guarnizioni meccaniche",
+      "partite_giocata": 5129,
+      "inclusione_su_100": 67.5,
+      "vittorie_su_100": 56.9,
+      "delta_vs_mazzo": 7.9
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Mangiapietrame",
+      "partite_giocata": 3224,
+      "inclusione_su_100": 42.4,
+      "vittorie_su_100": 55.5,
+      "delta_vs_mazzo": 7.7
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Centrale di produzione R-13",
+      "partite_giocata": 2561,
+      "inclusione_su_100": 33.7,
+      "vittorie_su_100": 65.2,
+      "delta_vs_mazzo": 7.7
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 2918,
+      "inclusione_su_100": 38.4,
+      "vittorie_su_100": 72.7,
+      "delta_vs_mazzo": 7.5
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 6516,
+      "inclusione_su_100": 85.7,
+      "vittorie_su_100": 68.9,
+      "delta_vs_mazzo": 7.4
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2806,
+      "inclusione_su_100": 36.9,
+      "vittorie_su_100": 62.5,
+      "delta_vs_mazzo": 7.4
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Inciampare",
+      "partite_giocata": 4813,
+      "inclusione_su_100": 63.3,
+      "vittorie_su_100": 36.5,
+      "delta_vs_mazzo": 7.4
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Cubo convertitore verde",
+      "partite_giocata": 829,
+      "inclusione_su_100": 10.9,
+      "vittorie_su_100": 56.2,
+      "delta_vs_mazzo": 7.4
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 3470,
+      "inclusione_su_100": 45.7,
+      "vittorie_su_100": 40.7,
+      "delta_vs_mazzo": 7.3
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 3216,
+      "inclusione_su_100": 42.3,
+      "vittorie_su_100": 55.1,
+      "delta_vs_mazzo": 7.3
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Inciampare",
+      "partite_giocata": 4349,
+      "inclusione_su_100": 57.2,
+      "vittorie_su_100": 58.4,
+      "delta_vs_mazzo": 6.9
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2440,
+      "inclusione_su_100": 32.1,
+      "vittorie_su_100": 48.2,
+      "delta_vs_mazzo": 6.7
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2826,
+      "inclusione_su_100": 37.2,
+      "vittorie_su_100": 40.0,
+      "delta_vs_mazzo": 6.6
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 6091,
+      "inclusione_su_100": 80.1,
+      "vittorie_su_100": 48.0,
+      "delta_vs_mazzo": 6.5
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 4951,
+      "inclusione_su_100": 65.1,
+      "vittorie_su_100": 35.6,
+      "delta_vs_mazzo": 6.5
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Malattia del prione",
+      "partite_giocata": 3908,
+      "inclusione_su_100": 51.4,
+      "vittorie_su_100": 35.6,
+      "delta_vs_mazzo": 6.5
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Campi giurati",
+      "partite_giocata": 1973,
+      "inclusione_su_100": 26.0,
+      "vittorie_su_100": 65.8,
+      "delta_vs_mazzo": 6.5
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Centrale di produzione R-13",
+      "partite_giocata": 2555,
+      "inclusione_su_100": 33.6,
+      "vittorie_su_100": 72.5,
+      "delta_vs_mazzo": 6.5
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Sede del seme",
+      "partite_giocata": 3579,
+      "inclusione_su_100": 47.1,
+      "vittorie_su_100": 35.5,
+      "delta_vs_mazzo": 6.3
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Rovine proibite",
+      "partite_giocata": 2986,
+      "inclusione_su_100": 39.3,
+      "vittorie_su_100": 71.5,
+      "delta_vs_mazzo": 6.3
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2752,
+      "inclusione_su_100": 36.2,
+      "vittorie_su_100": 64.0,
+      "delta_vs_mazzo": 6.3
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Periodo",
+      "partite_giocata": 4496,
+      "inclusione_su_100": 59.2,
+      "vittorie_su_100": 35.3,
+      "delta_vs_mazzo": 6.2
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Campo agricolo",
+      "partite_giocata": 1876,
+      "inclusione_su_100": 24.7,
+      "vittorie_su_100": 65.5,
+      "delta_vs_mazzo": 6.2
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 4289,
+      "inclusione_su_100": 56.4,
+      "vittorie_su_100": 55.0,
+      "delta_vs_mazzo": 6.2
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 6538,
+      "inclusione_su_100": 86.0,
+      "vittorie_su_100": 61.2,
+      "delta_vs_mazzo": 6.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2433,
+      "inclusione_su_100": 32.0,
+      "vittorie_su_100": 39.5,
+      "delta_vs_mazzo": 6.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Sede del seme",
+      "partite_giocata": 3780,
+      "inclusione_su_100": 49.7,
+      "vittorie_su_100": 39.3,
+      "delta_vs_mazzo": 5.9
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 2948,
+      "inclusione_su_100": 38.8,
+      "vittorie_su_100": 54.0,
+      "delta_vs_mazzo": 5.9
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Rovine proibite",
+      "partite_giocata": 2236,
+      "inclusione_su_100": 29.4,
+      "vittorie_su_100": 54.6,
+      "delta_vs_mazzo": 5.8
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Mangiapietrame",
+      "partite_giocata": 2558,
+      "inclusione_su_100": 33.7,
+      "vittorie_su_100": 53.9,
+      "delta_vs_mazzo": 5.7
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Sala studi",
+      "partite_giocata": 1310,
+      "inclusione_su_100": 17.2,
+      "vittorie_su_100": 63.3,
+      "delta_vs_mazzo": 5.6
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2787,
+      "inclusione_su_100": 36.7,
+      "vittorie_su_100": 34.7,
+      "delta_vs_mazzo": 5.5
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 2813,
+      "inclusione_su_100": 37.0,
+      "vittorie_su_100": 47.0,
+      "delta_vs_mazzo": 5.5
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Campi giurati",
+      "partite_giocata": 1991,
+      "inclusione_su_100": 26.2,
+      "vittorie_su_100": 54.3,
+      "delta_vs_mazzo": 5.5
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Sede del seme",
+      "partite_giocata": 3362,
+      "inclusione_su_100": 44.2,
+      "vittorie_su_100": 46.9,
+      "delta_vs_mazzo": 5.4
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Periodo",
+      "partite_giocata": 4086,
+      "inclusione_su_100": 53.8,
+      "vittorie_su_100": 55.5,
+      "delta_vs_mazzo": 5.2
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Inciampare",
+      "partite_giocata": 5641,
+      "inclusione_su_100": 74.2,
+      "vittorie_su_100": 70.4,
+      "delta_vs_mazzo": 5.2
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Serra di Yuva",
+      "partite_giocata": 3014,
+      "inclusione_su_100": 39.7,
+      "vittorie_su_100": 34.2,
+      "delta_vs_mazzo": 5.1
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 6802,
+      "inclusione_su_100": 89.5,
+      "vittorie_su_100": 55.1,
+      "delta_vs_mazzo": 5.1
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 2957,
+      "inclusione_su_100": 38.9,
+      "vittorie_su_100": 52.9,
+      "delta_vs_mazzo": 5.1
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 5891,
+      "inclusione_su_100": 77.5,
+      "vittorie_su_100": 55.3,
+      "delta_vs_mazzo": 5.0
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 3266,
+      "inclusione_su_100": 43.0,
+      "vittorie_su_100": 62.7,
+      "delta_vs_mazzo": 5.0
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2444,
+      "inclusione_su_100": 32.2,
+      "vittorie_su_100": 41.0,
+      "delta_vs_mazzo": 4.9
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Bombospino",
+      "partite_giocata": 5765,
+      "inclusione_su_100": 75.9,
+      "vittorie_su_100": 53.7,
+      "delta_vs_mazzo": 4.8
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Bombospino",
+      "partite_giocata": 5571,
+      "inclusione_su_100": 73.3,
+      "vittorie_su_100": 40.8,
+      "delta_vs_mazzo": 4.7
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 2997,
+      "inclusione_su_100": 39.4,
+      "vittorie_su_100": 54.8,
+      "delta_vs_mazzo": 4.5
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 6161,
+      "inclusione_su_100": 81.1,
+      "vittorie_su_100": 52.3,
+      "delta_vs_mazzo": 4.5
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Bombospino",
+      "partite_giocata": 5712,
+      "inclusione_su_100": 75.2,
+      "vittorie_su_100": 33.6,
+      "delta_vs_mazzo": 4.4
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Necronegoziare",
+      "partite_giocata": 2068,
+      "inclusione_su_100": 27.2,
+      "vittorie_su_100": 54.7,
+      "delta_vs_mazzo": 4.4
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Frassino dell'impiccato",
+      "partite_giocata": 3428,
+      "inclusione_su_100": 45.1,
+      "vittorie_su_100": 33.3,
+      "delta_vs_mazzo": 4.2
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Mangiapietrame",
+      "partite_giocata": 4183,
+      "inclusione_su_100": 55.0,
+      "vittorie_su_100": 69.2,
+      "delta_vs_mazzo": 4.0
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 5837,
+      "inclusione_su_100": 76.8,
+      "vittorie_su_100": 53.9,
+      "delta_vs_mazzo": 3.9
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 6541,
+      "inclusione_su_100": 86.1,
+      "vittorie_su_100": 51.9,
+      "delta_vs_mazzo": 3.7
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Obliterare",
+      "partite_giocata": 5539,
+      "inclusione_su_100": 72.9,
+      "vittorie_su_100": 51.3,
+      "delta_vs_mazzo": 3.5
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Microrivelazione",
+      "partite_giocata": 4339,
+      "inclusione_su_100": 57.1,
+      "vittorie_su_100": 32.5,
+      "delta_vs_mazzo": 3.4
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 6253,
+      "inclusione_su_100": 82.3,
+      "vittorie_su_100": 53.7,
+      "delta_vs_mazzo": 3.4
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 6098,
+      "inclusione_su_100": 80.2,
+      "vittorie_su_100": 51.1,
+      "delta_vs_mazzo": 3.4
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 6315,
+      "inclusione_su_100": 83.1,
+      "vittorie_su_100": 68.5,
+      "delta_vs_mazzo": 3.3
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Obliterare",
+      "partite_giocata": 6201,
+      "inclusione_su_100": 81.6,
+      "vittorie_su_100": 68.4,
+      "delta_vs_mazzo": 3.2
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Maiale",
+      "partite_giocata": 5292,
+      "inclusione_su_100": 69.6,
+      "vittorie_su_100": 44.6,
+      "delta_vs_mazzo": 3.1
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Decafantasia del prodotto mentale",
+      "partite_giocata": 3961,
+      "inclusione_su_100": 52.1,
+      "vittorie_su_100": 32.2,
+      "delta_vs_mazzo": 3.1
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Macchina per le macchine",
+      "partite_giocata": 2739,
+      "inclusione_su_100": 36.0,
+      "vittorie_su_100": 50.9,
+      "delta_vs_mazzo": 3.1
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Sala studi",
+      "partite_giocata": 4868,
+      "inclusione_su_100": 64.1,
+      "vittorie_su_100": 32.1,
+      "delta_vs_mazzo": 3.0
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 5914,
+      "inclusione_su_100": 77.8,
+      "vittorie_su_100": 50.9,
+      "delta_vs_mazzo": 2.8
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Sede del seme",
+      "partite_giocata": 3885,
+      "inclusione_su_100": 51.1,
+      "vittorie_su_100": 38.8,
+      "delta_vs_mazzo": 2.7
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Treno dei tulipani",
+      "partite_giocata": 3713,
+      "inclusione_su_100": 48.9,
+      "vittorie_su_100": 31.9,
+      "delta_vs_mazzo": 2.7
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 3210,
+      "inclusione_su_100": 42.2,
+      "vittorie_su_100": 54.1,
+      "delta_vs_mazzo": 2.6
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Treno dei tulipani",
+      "partite_giocata": 3637,
+      "inclusione_su_100": 47.9,
+      "vittorie_su_100": 44.0,
+      "delta_vs_mazzo": 2.5
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Studioso generico",
+      "partite_giocata": 7077,
+      "inclusione_su_100": 93.1,
+      "vittorie_su_100": 52.7,
+      "delta_vs_mazzo": 2.5
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Periodo",
+      "partite_giocata": 6070,
+      "inclusione_su_100": 79.9,
+      "vittorie_su_100": 67.7,
+      "delta_vs_mazzo": 2.5
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Obliterare",
+      "partite_giocata": 6766,
+      "inclusione_su_100": 89.0,
+      "vittorie_su_100": 31.4,
+      "delta_vs_mazzo": 2.3
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Biblioliblioteca",
+      "partite_giocata": 4885,
+      "inclusione_su_100": 64.3,
+      "vittorie_su_100": 31.5,
+      "delta_vs_mazzo": 2.3
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Microrivelazione",
+      "partite_giocata": 3747,
+      "inclusione_su_100": 49.3,
+      "vittorie_su_100": 67.4,
+      "delta_vs_mazzo": 2.2
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 2864,
+      "inclusione_su_100": 37.7,
+      "vittorie_su_100": 53.6,
+      "delta_vs_mazzo": 2.2
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Studioso generico",
+      "partite_giocata": 7132,
+      "inclusione_su_100": 93.8,
+      "vittorie_su_100": 31.0,
+      "delta_vs_mazzo": 1.9
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 6214,
+      "inclusione_su_100": 81.8,
+      "vittorie_su_100": 31.0,
+      "delta_vs_mazzo": 1.9
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Studioso generico",
+      "partite_giocata": 6216,
+      "inclusione_su_100": 81.8,
+      "vittorie_su_100": 53.4,
+      "delta_vs_mazzo": 1.9
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Necronegoziare",
+      "partite_giocata": 1251,
+      "inclusione_su_100": 16.5,
+      "vittorie_su_100": 67.1,
+      "delta_vs_mazzo": 1.9
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 2956,
+      "inclusione_su_100": 38.9,
+      "vittorie_su_100": 51.8,
+      "delta_vs_mazzo": 1.8
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Frassino dell'impiccato",
+      "partite_giocata": 3953,
+      "inclusione_su_100": 52.0,
+      "vittorie_su_100": 37.8,
+      "delta_vs_mazzo": 1.7
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 4027,
+      "inclusione_su_100": 53.0,
+      "vittorie_su_100": 53.2,
+      "delta_vs_mazzo": 1.7
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 2559,
+      "inclusione_su_100": 33.7,
+      "vittorie_su_100": 59.4,
+      "delta_vs_mazzo": 1.7
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 3075,
+      "inclusione_su_100": 40.5,
+      "vittorie_su_100": 30.8,
+      "delta_vs_mazzo": 1.6
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Centrale di produzione R-13",
+      "partite_giocata": 2564,
+      "inclusione_su_100": 33.7,
+      "vittorie_su_100": 50.6,
+      "delta_vs_mazzo": 1.6
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Maiale",
+      "partite_giocata": 4969,
+      "inclusione_su_100": 65.4,
+      "vittorie_su_100": 56.6,
+      "delta_vs_mazzo": 1.5
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2675,
+      "inclusione_su_100": 35.2,
+      "vittorie_su_100": 30.6,
+      "delta_vs_mazzo": 1.5
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Rimorso",
+      "partite_giocata": 4724,
+      "inclusione_su_100": 62.2,
+      "vittorie_su_100": 30.6,
+      "delta_vs_mazzo": 1.5
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Lago di ghiacciavite",
+      "partite_giocata": 3133,
+      "inclusione_su_100": 41.2,
+      "vittorie_su_100": 30.7,
+      "delta_vs_mazzo": 1.5
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Obliterare",
+      "partite_giocata": 6423,
+      "inclusione_su_100": 84.5,
+      "vittorie_su_100": 51.8,
+      "delta_vs_mazzo": 1.5
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Biblioliblioteca",
+      "partite_giocata": 4511,
+      "inclusione_su_100": 59.4,
+      "vittorie_su_100": 51.8,
+      "delta_vs_mazzo": 1.5
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Studioso generico",
+      "partite_giocata": 7257,
+      "inclusione_su_100": 95.5,
+      "vittorie_su_100": 49.5,
+      "delta_vs_mazzo": 1.4
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Sala studi",
+      "partite_giocata": 4412,
+      "inclusione_su_100": 58.1,
+      "vittorie_su_100": 51.7,
+      "delta_vs_mazzo": 1.4
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Sentinella metaforica",
+      "partite_giocata": 6670,
+      "inclusione_su_100": 87.8,
+      "vittorie_su_100": 66.6,
+      "delta_vs_mazzo": 1.4
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Maiale",
+      "partite_giocata": 7039,
+      "inclusione_su_100": 92.6,
+      "vittorie_su_100": 60.7,
+      "delta_vs_mazzo": 1.4
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 7106,
+      "inclusione_su_100": 93.5,
+      "vittorie_su_100": 30.4,
+      "delta_vs_mazzo": 1.3
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Granaio",
+      "partite_giocata": 3669,
+      "inclusione_su_100": 48.3,
+      "vittorie_su_100": 42.8,
+      "delta_vs_mazzo": 1.3
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Sede del seme",
+      "partite_giocata": 4295,
+      "inclusione_su_100": 56.5,
+      "vittorie_su_100": 50.2,
+      "delta_vs_mazzo": 1.3
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Sede del seme",
+      "partite_giocata": 3576,
+      "inclusione_su_100": 47.1,
+      "vittorie_su_100": 59.0,
+      "delta_vs_mazzo": 1.3
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 3010,
+      "inclusione_su_100": 39.6,
+      "vittorie_su_100": 51.5,
+      "delta_vs_mazzo": 1.2
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Ingegnere",
+      "partite_giocata": 6326,
+      "inclusione_su_100": 83.2,
+      "vittorie_su_100": 64.0,
+      "delta_vs_mazzo": 1.2
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "G.R. Imperfect Machine",
+      "partite_giocata": 7185,
+      "inclusione_su_100": 94.5,
+      "vittorie_su_100": 50.2,
+      "delta_vs_mazzo": 1.2
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Pietra di legno",
+      "partite_giocata": 3491,
+      "inclusione_su_100": 45.9,
+      "vittorie_su_100": 51.1,
+      "delta_vs_mazzo": 1.1
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Studioso generico",
+      "partite_giocata": 7372,
+      "inclusione_su_100": 97.0,
+      "vittorie_su_100": 48.9,
+      "delta_vs_mazzo": 1.1
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "G.R. Imperfect Machine",
+      "partite_giocata": 7086,
+      "inclusione_su_100": 93.2,
+      "vittorie_su_100": 58.6,
+      "delta_vs_mazzo": 1.1
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Maiale",
+      "partite_giocata": 6614,
+      "inclusione_su_100": 87.0,
+      "vittorie_su_100": 58.8,
+      "delta_vs_mazzo": 1.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Maiale",
+      "partite_giocata": 6719,
+      "inclusione_su_100": 88.4,
+      "vittorie_su_100": 34.4,
+      "delta_vs_mazzo": 1.0
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Biblioliblioteca",
+      "partite_giocata": 4442,
+      "inclusione_su_100": 58.4,
+      "vittorie_su_100": 48.8,
+      "delta_vs_mazzo": 1.0
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Studioso generico",
+      "partite_giocata": 7372,
+      "inclusione_su_100": 97.0,
+      "vittorie_su_100": 66.2,
+      "delta_vs_mazzo": 1.0
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Ingegnere",
+      "partite_giocata": 6639,
+      "inclusione_su_100": 87.4,
+      "vittorie_su_100": 50.0,
+      "delta_vs_mazzo": 1.0
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Maiale",
+      "partite_giocata": 6712,
+      "inclusione_su_100": 88.3,
+      "vittorie_su_100": 62.4,
+      "delta_vs_mazzo": 0.9
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Caverna",
+      "partite_giocata": 3387,
+      "inclusione_su_100": 44.6,
+      "vittorie_su_100": 42.4,
+      "delta_vs_mazzo": 0.9
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Periodo",
+      "partite_giocata": 5320,
+      "inclusione_su_100": 70.0,
+      "vittorie_su_100": 49.0,
+      "delta_vs_mazzo": 0.9
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Studioso generico",
+      "partite_giocata": 6617,
+      "inclusione_su_100": 87.1,
+      "vittorie_su_100": 50.9,
+      "delta_vs_mazzo": 0.9
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Obliterare",
+      "partite_giocata": 5397,
+      "inclusione_su_100": 71.0,
+      "vittorie_su_100": 52.4,
+      "delta_vs_mazzo": 0.9
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Granaio",
+      "partite_giocata": 3406,
+      "inclusione_su_100": 44.8,
+      "vittorie_su_100": 55.9,
+      "delta_vs_mazzo": 0.8
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Treno dei tulipani",
+      "partite_giocata": 3698,
+      "inclusione_su_100": 48.7,
+      "vittorie_su_100": 36.9,
+      "delta_vs_mazzo": 0.7
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 7034,
+      "inclusione_su_100": 92.6,
+      "vittorie_su_100": 29.8,
+      "delta_vs_mazzo": 0.7
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Biblioliblioteca",
+      "partite_giocata": 5421,
+      "inclusione_su_100": 71.3,
+      "vittorie_su_100": 65.9,
+      "delta_vs_mazzo": 0.7
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Sala studi",
+      "partite_giocata": 5282,
+      "inclusione_su_100": 69.5,
+      "vittorie_su_100": 65.9,
+      "delta_vs_mazzo": 0.7
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Studioso generico",
+      "partite_giocata": 1085,
+      "inclusione_su_100": 14.3,
+      "vittorie_su_100": 58.3,
+      "delta_vs_mazzo": 0.7
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "G.R. Imperfect Machine",
+      "partite_giocata": 6930,
+      "inclusione_su_100": 91.2,
+      "vittorie_su_100": 63.4,
+      "delta_vs_mazzo": 0.6
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Ingegnere",
+      "partite_giocata": 6922,
+      "inclusione_su_100": 91.1,
+      "vittorie_su_100": 58.1,
+      "delta_vs_mazzo": 0.6
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 3046,
+      "inclusione_su_100": 40.1,
+      "vittorie_su_100": 29.6,
+      "delta_vs_mazzo": 0.5
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Periodo",
+      "partite_giocata": 5809,
+      "inclusione_su_100": 76.4,
+      "vittorie_su_100": 48.2,
+      "delta_vs_mazzo": 0.4
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 6643,
+      "inclusione_su_100": 87.4,
+      "vittorie_su_100": 36.5,
+      "delta_vs_mazzo": 0.3
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Sala studi",
+      "partite_giocata": 4463,
+      "inclusione_su_100": 58.7,
+      "vittorie_su_100": 48.1,
+      "delta_vs_mazzo": 0.3
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Caverna",
+      "partite_giocata": 3790,
+      "inclusione_su_100": 49.9,
+      "vittorie_su_100": 49.3,
+      "delta_vs_mazzo": 0.3
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "G.R. Imperfect Machine",
+      "partite_giocata": 6928,
+      "inclusione_su_100": 91.2,
+      "vittorie_su_100": 66.3,
+      "delta_vs_mazzo": 0.3
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Ingegnere",
+      "partite_giocata": 6934,
+      "inclusione_su_100": 91.2,
+      "vittorie_su_100": 66.3,
+      "delta_vs_mazzo": 0.3
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Sede del seme",
+      "partite_giocata": 3015,
+      "inclusione_su_100": 39.7,
+      "vittorie_su_100": 55.3,
+      "delta_vs_mazzo": 0.2
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 6806,
+      "inclusione_su_100": 89.6,
+      "vittorie_su_100": 49.1,
+      "delta_vs_mazzo": 0.2
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Casa fungo",
+      "partite_giocata": 3986,
+      "inclusione_su_100": 52.4,
+      "vittorie_su_100": 36.2,
+      "delta_vs_mazzo": 0.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 6774,
+      "inclusione_su_100": 89.1,
+      "vittorie_su_100": 33.5,
+      "delta_vs_mazzo": 0.1
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Obliterare",
+      "partite_giocata": 997,
+      "inclusione_su_100": 13.1,
+      "vittorie_su_100": 57.8,
+      "delta_vs_mazzo": 0.1
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Treno dei tulipani",
+      "partite_giocata": 4481,
+      "inclusione_su_100": 59.0,
+      "vittorie_su_100": 48.8,
+      "delta_vs_mazzo": -0.0
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Periodo",
+      "partite_giocata": 5521,
+      "inclusione_su_100": 72.6,
+      "vittorie_su_100": 51.4,
+      "delta_vs_mazzo": -0.0
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Sede del seme",
+      "partite_giocata": 2915,
+      "inclusione_su_100": 38.4,
+      "vittorie_su_100": 61.4,
+      "delta_vs_mazzo": -0.1
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 6731,
+      "inclusione_su_100": 88.6,
+      "vittorie_su_100": 36.1,
+      "delta_vs_mazzo": -0.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Aggrovigliare",
+      "partite_giocata": 5024,
+      "inclusione_su_100": 66.1,
+      "vittorie_su_100": 33.3,
+      "delta_vs_mazzo": -0.1
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 2994,
+      "inclusione_su_100": 39.4,
+      "vittorie_su_100": 47.7,
+      "delta_vs_mazzo": -0.1
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Praterie",
+      "partite_giocata": 2296,
+      "inclusione_su_100": 30.2,
+      "vittorie_su_100": 33.2,
+      "delta_vs_mazzo": -0.2
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Periodo",
+      "partite_giocata": 5155,
+      "inclusione_su_100": 67.8,
+      "vittorie_su_100": 49.8,
+      "delta_vs_mazzo": -0.2
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Sede del seme",
+      "partite_giocata": 3005,
+      "inclusione_su_100": 39.5,
+      "vittorie_su_100": 48.8,
+      "delta_vs_mazzo": -0.2
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 6648,
+      "inclusione_su_100": 87.5,
+      "vittorie_su_100": 41.2,
+      "delta_vs_mazzo": -0.3
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Granaio",
+      "partite_giocata": 3944,
+      "inclusione_su_100": 51.9,
+      "vittorie_su_100": 33.1,
+      "delta_vs_mazzo": -0.3
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 6516,
+      "inclusione_su_100": 85.7,
+      "vittorie_su_100": 41.1,
+      "delta_vs_mazzo": -0.4
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 2985,
+      "inclusione_su_100": 39.3,
+      "vittorie_su_100": 47.8,
+      "delta_vs_mazzo": -0.4
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 5966,
+      "inclusione_su_100": 78.5,
+      "vittorie_su_100": 58.9,
+      "delta_vs_mazzo": -0.4
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Praterie",
+      "partite_giocata": 2293,
+      "inclusione_su_100": 30.2,
+      "vittorie_su_100": 41.0,
+      "delta_vs_mazzo": -0.5
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 2606,
+      "inclusione_su_100": 34.3,
+      "vittorie_su_100": 64.7,
+      "delta_vs_mazzo": -0.5
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 6724,
+      "inclusione_su_100": 88.5,
+      "vittorie_su_100": 48.3,
+      "delta_vs_mazzo": -0.5
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2426,
+      "inclusione_su_100": 31.9,
+      "vittorie_su_100": 65.5,
+      "delta_vs_mazzo": -0.5
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Granaio",
+      "partite_giocata": 4123,
+      "inclusione_su_100": 54.2,
+      "vittorie_su_100": 35.6,
+      "delta_vs_mazzo": -0.6
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Casa fungo",
+      "partite_giocata": 3555,
+      "inclusione_su_100": 46.8,
+      "vittorie_su_100": 28.5,
+      "delta_vs_mazzo": -0.6
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 3063,
+      "inclusione_su_100": 40.3,
+      "vittorie_su_100": 58.7,
+      "delta_vs_mazzo": -0.6
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 3208,
+      "inclusione_su_100": 42.2,
+      "vittorie_su_100": 48.4,
+      "delta_vs_mazzo": -0.6
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Granaio",
+      "partite_giocata": 3818,
+      "inclusione_su_100": 50.2,
+      "vittorie_su_100": 56.9,
+      "delta_vs_mazzo": -0.6
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 5371,
+      "inclusione_su_100": 70.7,
+      "vittorie_su_100": 57.1,
+      "delta_vs_mazzo": -0.6
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Campi giurati",
+      "partite_giocata": 2296,
+      "inclusione_su_100": 30.2,
+      "vittorie_su_100": 40.8,
+      "delta_vs_mazzo": -0.7
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Sede del seme",
+      "partite_giocata": 3213,
+      "inclusione_su_100": 42.3,
+      "vittorie_su_100": 58.5,
+      "delta_vs_mazzo": -0.7
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Mercato",
+      "partite_giocata": 2799,
+      "inclusione_su_100": 36.8,
+      "vittorie_su_100": 28.3,
+      "delta_vs_mazzo": -0.8
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Granaio",
+      "partite_giocata": 3970,
+      "inclusione_su_100": 52.2,
+      "vittorie_su_100": 48.1,
+      "delta_vs_mazzo": -0.9
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 6107,
+      "inclusione_su_100": 80.4,
+      "vittorie_su_100": 60.5,
+      "delta_vs_mazzo": -1.0
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Campi giurati",
+      "partite_giocata": 2308,
+      "inclusione_su_100": 30.4,
+      "vittorie_su_100": 32.5,
+      "delta_vs_mazzo": -1.0
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 6527,
+      "inclusione_su_100": 85.9,
+      "vittorie_su_100": 32.3,
+      "delta_vs_mazzo": -1.1
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Pietra di legno",
+      "partite_giocata": 4518,
+      "inclusione_su_100": 59.4,
+      "vittorie_su_100": 46.7,
+      "delta_vs_mazzo": -1.1
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Praterie",
+      "partite_giocata": 2302,
+      "inclusione_su_100": 30.3,
+      "vittorie_su_100": 34.9,
+      "delta_vs_mazzo": -1.2
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 6176,
+      "inclusione_su_100": 81.3,
+      "vittorie_su_100": 53.9,
+      "delta_vs_mazzo": -1.2
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2432,
+      "inclusione_su_100": 32.0,
+      "vittorie_su_100": 61.7,
+      "delta_vs_mazzo": -1.2
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Golem schizofrenico",
+      "partite_giocata": 4104,
+      "inclusione_su_100": 54.0,
+      "vittorie_su_100": 50.2,
+      "delta_vs_mazzo": -1.3
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Pietra di legno",
+      "partite_giocata": 4016,
+      "inclusione_su_100": 52.8,
+      "vittorie_su_100": 46.7,
+      "delta_vs_mazzo": -1.4
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Campo agricolo",
+      "partite_giocata": 1888,
+      "inclusione_su_100": 24.8,
+      "vittorie_su_100": 47.5,
+      "delta_vs_mazzo": -1.4
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Bombospino",
+      "partite_giocata": 3250,
+      "inclusione_su_100": 42.8,
+      "vittorie_su_100": 47.6,
+      "delta_vs_mazzo": -1.4
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2443,
+      "inclusione_su_100": 32.1,
+      "vittorie_su_100": 47.5,
+      "delta_vs_mazzo": -1.5
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 6321,
+      "inclusione_su_100": 83.2,
+      "vittorie_su_100": 53.5,
+      "delta_vs_mazzo": -1.6
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Campi giurati",
+      "partite_giocata": 2311,
+      "inclusione_su_100": 30.4,
+      "vittorie_su_100": 34.4,
+      "delta_vs_mazzo": -1.7
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Caverna",
+      "partite_giocata": 4043,
+      "inclusione_su_100": 53.2,
+      "vittorie_su_100": 47.1,
+      "delta_vs_mazzo": -1.7
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Maiale",
+      "partite_giocata": 4814,
+      "inclusione_su_100": 63.3,
+      "vittorie_su_100": 55.8,
+      "delta_vs_mazzo": -1.7
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Campi giurati",
+      "partite_giocata": 2841,
+      "inclusione_su_100": 37.4,
+      "vittorie_su_100": 27.3,
+      "delta_vs_mazzo": -1.8
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Frassino dell'impiccato",
+      "partite_giocata": 3038,
+      "inclusione_su_100": 40.0,
+      "vittorie_su_100": 39.8,
+      "delta_vs_mazzo": -1.8
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Macchina per le macchine",
+      "partite_giocata": 2892,
+      "inclusione_su_100": 38.1,
+      "vittorie_su_100": 27.4,
+      "delta_vs_mazzo": -1.8
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 2747,
+      "inclusione_su_100": 36.1,
+      "vittorie_su_100": 27.2,
+      "delta_vs_mazzo": -1.9
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2858,
+      "inclusione_su_100": 37.6,
+      "vittorie_su_100": 63.3,
+      "delta_vs_mazzo": -1.9
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Fonderia BioTech",
+      "partite_giocata": 3715,
+      "inclusione_su_100": 48.9,
+      "vittorie_su_100": 47.1,
+      "delta_vs_mazzo": -1.9
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Raffinamento BioTech",
+      "partite_giocata": 3730,
+      "inclusione_su_100": 49.1,
+      "vittorie_su_100": 47.1,
+      "delta_vs_mazzo": -1.9
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Aggrovigliare",
+      "partite_giocata": 4973,
+      "inclusione_su_100": 65.4,
+      "vittorie_su_100": 34.1,
+      "delta_vs_mazzo": -2.0
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Mercato",
+      "partite_giocata": 2516,
+      "inclusione_su_100": 33.1,
+      "vittorie_su_100": 53.1,
+      "delta_vs_mazzo": -2.0
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 5591,
+      "inclusione_su_100": 73.6,
+      "vittorie_su_100": 57.2,
+      "delta_vs_mazzo": -2.1
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Praterie",
+      "partite_giocata": 1671,
+      "inclusione_su_100": 22.0,
+      "vittorie_su_100": 46.8,
+      "delta_vs_mazzo": -2.1
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Caverna",
+      "partite_giocata": 3623,
+      "inclusione_su_100": 47.7,
+      "vittorie_su_100": 55.4,
+      "delta_vs_mazzo": -2.1
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 5319,
+      "inclusione_su_100": 70.0,
+      "vittorie_su_100": 59.3,
+      "delta_vs_mazzo": -2.2
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Mercato",
+      "partite_giocata": 2518,
+      "inclusione_su_100": 33.1,
+      "vittorie_su_100": 39.2,
+      "delta_vs_mazzo": -2.3
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Rovine proibite",
+      "partite_giocata": 2223,
+      "inclusione_su_100": 29.2,
+      "vittorie_su_100": 57.0,
+      "delta_vs_mazzo": -2.3
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Granaio",
+      "partite_giocata": 4374,
+      "inclusione_su_100": 57.6,
+      "vittorie_su_100": 46.5,
+      "delta_vs_mazzo": -2.3
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Maiale",
+      "partite_giocata": 5604,
+      "inclusione_su_100": 73.7,
+      "vittorie_su_100": 63.7,
+      "delta_vs_mazzo": -2.3
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Sala studi",
+      "partite_giocata": 4149,
+      "inclusione_su_100": 54.6,
+      "vittorie_su_100": 49.2,
+      "delta_vs_mazzo": -2.3
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 5453,
+      "inclusione_su_100": 71.8,
+      "vittorie_su_100": 55.4,
+      "delta_vs_mazzo": -2.3
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Falciatore per disabilitazioni",
+      "partite_giocata": 3054,
+      "inclusione_su_100": 40.2,
+      "vittorie_su_100": 55.0,
+      "delta_vs_mazzo": -2.4
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Necronegoziare",
+      "partite_giocata": 1986,
+      "inclusione_su_100": 26.1,
+      "vittorie_su_100": 26.6,
+      "delta_vs_mazzo": -2.5
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Maiale",
+      "partite_giocata": 5657,
+      "inclusione_su_100": 74.4,
+      "vittorie_su_100": 60.2,
+      "delta_vs_mazzo": -2.6
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Raffinamento BioTech",
+      "partite_giocata": 3510,
+      "inclusione_su_100": 46.2,
+      "vittorie_su_100": 54.9,
+      "delta_vs_mazzo": -2.6
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Sede del seme",
+      "partite_giocata": 2768,
+      "inclusione_su_100": 36.4,
+      "vittorie_su_100": 54.8,
+      "delta_vs_mazzo": -2.6
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Luria",
+      "partite_giocata": 3034,
+      "inclusione_su_100": 39.9,
+      "vittorie_su_100": 62.5,
+      "delta_vs_mazzo": -2.7
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Aggrovigliare",
+      "partite_giocata": 4296,
+      "inclusione_su_100": 56.5,
+      "vittorie_su_100": 46.0,
+      "delta_vs_mazzo": -2.9
+    },
+    {
+      "mazzo": "opt-botanico-bonosma",
+      "carta": "Praterie",
+      "partite_giocata": 2721,
+      "inclusione_su_100": 35.8,
+      "vittorie_su_100": 26.2,
+      "delta_vs_mazzo": -3.0
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 2412,
+      "inclusione_su_100": 31.7,
+      "vittorie_su_100": 44.8,
+      "delta_vs_mazzo": -3.0
+    },
+    {
+      "mazzo": "mente-controllo",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 2419,
+      "inclusione_su_100": 31.8,
+      "vittorie_su_100": 26.0,
+      "delta_vs_mazzo": -3.1
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Angelus Novus",
+      "partite_giocata": 354,
+      "inclusione_su_100": 4.7,
+      "vittorie_su_100": 62.1,
+      "delta_vs_mazzo": -3.1
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Agricoltore solitario",
+      "partite_giocata": 5041,
+      "inclusione_su_100": 66.3,
+      "vittorie_su_100": 45.7,
+      "delta_vs_mazzo": -3.2
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Praterie",
+      "partite_giocata": 2237,
+      "inclusione_su_100": 29.4,
+      "vittorie_su_100": 54.5,
+      "delta_vs_mazzo": -3.2
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Mercato",
+      "partite_giocata": 2531,
+      "inclusione_su_100": 33.3,
+      "vittorie_su_100": 32.8,
+      "delta_vs_mazzo": -3.4
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Praterie",
+      "partite_giocata": 2527,
+      "inclusione_su_100": 33.2,
+      "vittorie_su_100": 45.6,
+      "delta_vs_mazzo": -3.4
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Praterie",
+      "partite_giocata": 2295,
+      "inclusione_su_100": 30.2,
+      "vittorie_su_100": 51.6,
+      "delta_vs_mazzo": -3.5
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 3356,
+      "inclusione_su_100": 44.2,
+      "vittorie_su_100": 45.4,
+      "delta_vs_mazzo": -3.6
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Fonderia BioTech",
+      "partite_giocata": 3501,
+      "inclusione_su_100": 46.1,
+      "vittorie_su_100": 53.8,
+      "delta_vs_mazzo": -3.6
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Mercato",
+      "partite_giocata": 2529,
+      "inclusione_su_100": 33.3,
+      "vittorie_su_100": 29.7,
+      "delta_vs_mazzo": -3.7
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2634,
+      "inclusione_su_100": 34.7,
+      "vittorie_su_100": 44.1,
+      "delta_vs_mazzo": -3.7
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 4615,
+      "inclusione_su_100": 60.7,
+      "vittorie_su_100": 59.1,
+      "delta_vs_mazzo": -3.7
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Foresta degli spiriti animali",
+      "partite_giocata": 2421,
+      "inclusione_su_100": 31.9,
+      "vittorie_su_100": 53.8,
+      "delta_vs_mazzo": -3.7
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2399,
+      "inclusione_su_100": 31.6,
+      "vittorie_su_100": 54.0,
+      "delta_vs_mazzo": -3.7
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Mercato",
+      "partite_giocata": 2522,
+      "inclusione_su_100": 33.2,
+      "vittorie_su_100": 57.7,
+      "delta_vs_mazzo": -3.8
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Campi giurati",
+      "partite_giocata": 2282,
+      "inclusione_su_100": 30.0,
+      "vittorie_su_100": 51.3,
+      "delta_vs_mazzo": -3.8
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Sala studi",
+      "partite_giocata": 3938,
+      "inclusione_su_100": 51.8,
+      "vittorie_su_100": 44.3,
+      "delta_vs_mazzo": -3.8
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Casa fungo",
+      "partite_giocata": 3377,
+      "inclusione_su_100": 44.4,
+      "vittorie_su_100": 37.6,
+      "delta_vs_mazzo": -3.9
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 2790,
+      "inclusione_su_100": 36.7,
+      "vittorie_su_100": 43.8,
+      "delta_vs_mazzo": -4.0
+    },
+    {
+      "mazzo": "bil-mente-strutture",
+      "carta": "Organigramma della disperazione",
+      "partite_giocata": 858,
+      "inclusione_su_100": 11.3,
+      "vittorie_su_100": 43.5,
+      "delta_vs_mazzo": -4.3
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Città del risentimento",
+      "partite_giocata": 2967,
+      "inclusione_su_100": 39.0,
+      "vittorie_su_100": 60.9,
+      "delta_vs_mazzo": -4.3
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 2873,
+      "inclusione_su_100": 37.8,
+      "vittorie_su_100": 53.2,
+      "delta_vs_mazzo": -4.3
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Sala studi",
+      "partite_giocata": 3684,
+      "inclusione_su_100": 48.5,
+      "vittorie_su_100": 45.7,
+      "delta_vs_mazzo": -4.4
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Piccolo uomo verdura",
+      "partite_giocata": 4495,
+      "inclusione_su_100": 59.1,
+      "vittorie_su_100": 61.6,
+      "delta_vs_mazzo": -4.4
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Promontorio Fatato",
+      "partite_giocata": 2239,
+      "inclusione_su_100": 29.5,
+      "vittorie_su_100": 57.0,
+      "delta_vs_mazzo": -4.5
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2592,
+      "inclusione_su_100": 34.1,
+      "vittorie_su_100": 43.4,
+      "delta_vs_mazzo": -4.7
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Praterie",
+      "partite_giocata": 2329,
+      "inclusione_su_100": 30.6,
+      "vittorie_su_100": 56.5,
+      "delta_vs_mazzo": -5.0
+    },
+    {
+      "mazzo": "bil-botanico-strutture",
+      "carta": "Promontorio Fatato",
+      "partite_giocata": 2469,
+      "inclusione_su_100": 32.5,
+      "vittorie_su_100": 36.5,
+      "delta_vs_mazzo": -5.0
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Casa fungo",
+      "partite_giocata": 3908,
+      "inclusione_su_100": 51.4,
+      "vittorie_su_100": 28.3,
+      "delta_vs_mazzo": -5.1
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Praterie",
+      "partite_giocata": 2516,
+      "inclusione_su_100": 33.1,
+      "vittorie_su_100": 52.3,
+      "delta_vs_mazzo": -5.1
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Fonderia BioTech",
+      "partite_giocata": 3381,
+      "inclusione_su_100": 44.5,
+      "vittorie_su_100": 57.6,
+      "delta_vs_mazzo": -5.2
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 2777,
+      "inclusione_su_100": 36.5,
+      "vittorie_su_100": 44.8,
+      "delta_vs_mazzo": -5.5
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Granaio",
+      "partite_giocata": 3505,
+      "inclusione_su_100": 46.1,
+      "vittorie_su_100": 57.3,
+      "delta_vs_mazzo": -5.5
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Campi giurati",
+      "partite_giocata": 2413,
+      "inclusione_su_100": 31.8,
+      "vittorie_su_100": 43.5,
+      "delta_vs_mazzo": -5.5
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 2418,
+      "inclusione_su_100": 31.8,
+      "vittorie_su_100": 44.6,
+      "delta_vs_mazzo": -5.7
+    },
+    {
+      "mazzo": "opt-splash-botanico-mente",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 2421,
+      "inclusione_su_100": 31.9,
+      "vittorie_su_100": 51.8,
+      "delta_vs_mazzo": -5.8
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 2761,
+      "inclusione_su_100": 36.3,
+      "vittorie_su_100": 44.1,
+      "delta_vs_mazzo": -5.9
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 2410,
+      "inclusione_su_100": 31.7,
+      "vittorie_su_100": 45.6,
+      "delta_vs_mazzo": -5.9
+    },
+    {
+      "mazzo": "opt-mente-counter",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2646,
+      "inclusione_su_100": 34.8,
+      "vittorie_su_100": 44.3,
+      "delta_vs_mazzo": -6.0
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Aggrovigliare",
+      "partite_giocata": 2455,
+      "inclusione_su_100": 32.3,
+      "vittorie_su_100": 42.9,
+      "delta_vs_mazzo": -6.1
+    },
+    {
+      "mazzo": "meccanico-controllo",
+      "carta": "Campo agricolo",
+      "partite_giocata": 2379,
+      "inclusione_su_100": 31.3,
+      "vittorie_su_100": 42.7,
+      "delta_vs_mazzo": -6.3
+    },
+    {
+      "mazzo": "botanico-controllo",
+      "carta": "Promontorio Fatato",
+      "partite_giocata": 2507,
+      "inclusione_su_100": 33.0,
+      "vittorie_su_100": 29.6,
+      "delta_vs_mazzo": -6.5
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Promontorio Fatato",
+      "partite_giocata": 2473,
+      "inclusione_su_100": 32.5,
+      "vittorie_su_100": 48.6,
+      "delta_vs_mazzo": -6.5
+    },
+    {
+      "mazzo": "botanico-aggro",
+      "carta": "Campi giurati",
+      "partite_giocata": 2291,
+      "inclusione_su_100": 30.1,
+      "vittorie_su_100": 54.8,
+      "delta_vs_mazzo": -6.7
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Cava di cristalloidi",
+      "partite_giocata": 2752,
+      "inclusione_su_100": 36.2,
+      "vittorie_su_100": 41.3,
+      "delta_vs_mazzo": -6.8
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Fonderia BioTech",
+      "partite_giocata": 3315,
+      "inclusione_su_100": 43.6,
+      "vittorie_su_100": 59.2,
+      "delta_vs_mazzo": -6.8
+    },
+    {
+      "mazzo": "bil-botanico-deboli",
+      "carta": "Promontorio Fatato",
+      "partite_giocata": 2483,
+      "inclusione_su_100": 32.7,
+      "vittorie_su_100": 26.4,
+      "delta_vs_mazzo": -7.0
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Luria",
+      "partite_giocata": 2304,
+      "inclusione_su_100": 30.3,
+      "vittorie_su_100": 41.8,
+      "delta_vs_mazzo": -7.0
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Campi giurati",
+      "partite_giocata": 2392,
+      "inclusione_su_100": 31.5,
+      "vittorie_su_100": 59.0,
+      "delta_vs_mazzo": -7.0
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Praterie",
+      "partite_giocata": 2513,
+      "inclusione_su_100": 33.1,
+      "vittorie_su_100": 59.0,
+      "delta_vs_mazzo": -7.0
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Praterie",
+      "partite_giocata": 2518,
+      "inclusione_su_100": 33.1,
+      "vittorie_su_100": 55.7,
+      "delta_vs_mazzo": -7.1
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Campi giurati",
+      "partite_giocata": 2403,
+      "inclusione_su_100": 31.6,
+      "vittorie_su_100": 50.3,
+      "delta_vs_mazzo": -7.2
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Campo agricolo",
+      "partite_giocata": 2377,
+      "inclusione_su_100": 31.3,
+      "vittorie_su_100": 55.5,
+      "delta_vs_mazzo": -7.3
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Campo agricolo",
+      "partite_giocata": 2375,
+      "inclusione_su_100": 31.2,
+      "vittorie_su_100": 58.6,
+      "delta_vs_mazzo": -7.4
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Viadotto qualunque",
+      "partite_giocata": 2856,
+      "inclusione_su_100": 37.6,
+      "vittorie_su_100": 43.9,
+      "delta_vs_mazzo": -7.6
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 2412,
+      "inclusione_su_100": 31.7,
+      "vittorie_su_100": 42.1,
+      "delta_vs_mazzo": -8.0
+    },
+    {
+      "mazzo": "mente-aggro",
+      "carta": "Neroinina di Gulliver",
+      "partite_giocata": 2411,
+      "inclusione_su_100": 31.7,
+      "vittorie_su_100": 40.0,
+      "delta_vs_mazzo": -8.1
+    },
+    {
+      "mazzo": "opt-mente-golem-bomba",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2581,
+      "inclusione_su_100": 34.0,
+      "vittorie_su_100": 42.0,
+      "delta_vs_mazzo": -8.1
+    },
+    {
+      "mazzo": "opt-botanico-clone",
+      "carta": "Casa fungo",
+      "partite_giocata": 2828,
+      "inclusione_su_100": 37.2,
+      "vittorie_su_100": 46.6,
+      "delta_vs_mazzo": -8.5
+    },
+    {
+      "mazzo": "opt-meccanico-rush",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 2042,
+      "inclusione_su_100": 26.9,
+      "vittorie_su_100": 57.5,
+      "delta_vs_mazzo": -8.5
+    },
+    {
+      "mazzo": "bil-mente-luce",
+      "carta": "Organigramma della disperazione",
+      "partite_giocata": 1297,
+      "inclusione_su_100": 17.1,
+      "vittorie_su_100": 56.5,
+      "delta_vs_mazzo": -8.7
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Campi giurati",
+      "partite_giocata": 2401,
+      "inclusione_su_100": 31.6,
+      "vittorie_su_100": 53.7,
+      "delta_vs_mazzo": -9.1
+    },
+    {
+      "mazzo": "bil-meccanico-raffinamento",
+      "carta": "Campo agricolo",
+      "partite_giocata": 2372,
+      "inclusione_su_100": 31.2,
+      "vittorie_su_100": 47.8,
+      "delta_vs_mazzo": -9.6
+    },
+    {
+      "mazzo": "luce-controllo",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 2462,
+      "inclusione_su_100": 32.4,
+      "vittorie_su_100": 39.2,
+      "delta_vs_mazzo": -9.7
+    },
+    {
+      "mazzo": "meccanico-aggro",
+      "carta": "Negania dei Fiori",
+      "partite_giocata": 2063,
+      "inclusione_su_100": 27.1,
+      "vittorie_su_100": 53.0,
+      "delta_vs_mazzo": -9.8
+    },
+    {
+      "mazzo": "opt-splash-viadotto",
+      "carta": "Sentiero dei miracoli",
+      "partite_giocata": 2733,
+      "inclusione_su_100": 36.0,
+      "vittorie_su_100": 39.8,
+      "delta_vs_mazzo": -11.7
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Monti dei miracoli",
+      "partite_giocata": 2458,
+      "inclusione_su_100": 32.3,
+      "vittorie_su_100": 46.9,
+      "delta_vs_mazzo": -12.4
+    },
+    {
+      "mazzo": "luce-aggro",
+      "carta": "Luria",
+      "partite_giocata": 2293,
+      "inclusione_su_100": 30.2,
+      "vittorie_su_100": 44.6,
+      "delta_vs_mazzo": -14.7
+    }
+  ],
+  "effetti_totali": [
+    [
+      "attacchi_dichiarati",
+      1546073
+    ],
+    [
+      "pescate",
+      1493518
+    ],
+    [
+      "vegetali_prodotti",
+      221751
+    ],
+    [
+      "coperture",
+      201997
+    ],
+    [
+      "golem_mantenimento",
+      191905
+    ],
+    [
+      "creature_morte",
+      187148
+    ],
+    [
+      "attacchi_struttura",
+      87571
+    ],
+    [
+      "ingranaggi_prodotti",
+      75799
+    ],
+    [
+      "espandi_conoscenza",
+      66798
+    ],
+    [
+      "studia_completata",
+      61026
+    ],
+    [
+      "attiva_Pietra di legno",
+      58348
+    ],
+    [
+      "counter",
+      54654
+    ],
+    [
+      "fonderia",
+      53832
+    ],
+    [
+      "rovine_pesca",
+      46976
+    ],
+    [
+      "inciampare",
+      40731
+    ],
+    [
+      "strutture_distrutte",
+      35408
+    ],
+    [
+      "treno_scambio",
+      33675
+    ],
+    [
+      "attacchi_rifiutati_scambio",
+      29597
+    ],
+    [
+      "olio_robot",
+      26286
+    ],
+    [
+      "falciatore",
+      25971
+    ],
+    [
+      "bomba_mentale",
+      23563
+    ],
+    [
+      "aggrovigliare",
+      20898
+    ],
+    [
+      "piccolo_entra",
+      20484
+    ],
+    [
+      "piccolo_sacrificato",
+      17007
+    ],
+    [
+      "neroinina_persa",
+      16780
+    ],
+    [
+      "big_eb_malus",
+      12672
+    ],
+    [
+      "reliquie_giocate",
+      12025
+    ],
+    [
+      "upgrade_G.R. Evolving Machine 0.1",
+      11717
+    ],
+    [
+      "ostruisci",
+      10405
+    ],
+    [
+      "mangiapietrame",
+      9965
+    ],
+    [
+      "viaggiare",
+      9701
+    ],
+    [
+      "rovine_malus",
+      8475
+    ],
+    [
+      "lilla_germoglia",
+      8348
+    ],
+    [
+      "angelus_salva",
+      6430
+    ],
+    [
+      "torturatore_scarto",
+      6121
+    ],
+    [
+      "dolore",
+      5871
+    ],
+    [
+      "semitrappola_attivata",
+      5508
+    ],
+    [
+      "cava_pesca",
+      5263
+    ],
+    [
+      "bonosma_copia",
+      5190
+    ],
+    [
+      "serra_token",
+      4763
+    ],
+    [
+      "rimorso",
+      4724
+    ],
+    [
+      "microrivelazione_A",
+      4720
+    ],
+    [
+      "organigramma",
+      4108
+    ],
+    [
+      "mercato_resurrezione",
+      3688
+    ],
+    [
+      "ossessione",
+      3397
+    ],
+    [
+      "microrivelazione_B",
+      3366
+    ],
+    [
+      "casa_fungo_clone",
+      2749
+    ],
+    [
+      "rianimare",
+      2448
+    ],
+    [
+      "gr_esperienza_counter",
+      1970
+    ],
+    [
+      "fossa_aberrante",
+      1957
+    ],
+    [
+      "macchina_guarda_mano",
+      1762
+    ],
+    [
+      "florealizzazione",
+      1672
+    ],
+    [
+      "frassino_aberrazione",
+      1493
+    ],
+    [
+      "prione_tick",
+      1381
+    ],
+    [
+      "cubo_conversione",
+      1344
+    ],
+    [
+      "counter_su_counter",
+      1204
+    ],
+    [
+      "solace",
+      1143
+    ],
+    [
+      "bonosma_piccolo",
+      1047
+    ],
+    [
+      "olio_ripara",
+      1023
+    ],
+    [
+      "neroinina_mantenimento",
+      1022
+    ],
+    [
+      "prione_trappola",
+      994
+    ],
+    [
+      "giardini_mantenimento",
+      842
+    ],
+    [
+      "sede_livelli",
+      822
+    ],
+    [
+      "raffinamento_counter",
+      818
+    ],
+    [
+      "mercato_cura",
+      559
+    ],
+    [
+      "mercato_mana",
+      479
+    ],
+    [
+      "torturatore_trappola",
+      470
+    ],
+    [
+      "vc_solo_buff",
+      424
+    ],
+    [
+      "cubo_pseudohumus",
+      421
+    ],
+    [
+      "serra_annulla",
+      421
+    ],
+    [
+      "vegefabbrica_ruba",
+      339
+    ],
+    [
+      "florastasia_rinvigorisci",
+      263
+    ],
+    [
+      "depressa_uscita",
+      225
+    ],
+    [
+      "florucertola_pompa",
+      211
+    ],
+    [
+      "prione_contatto",
+      141
+    ],
+    [
+      "ossessione_rinasce",
+      90
+    ],
+    [
+      "cavalier_salva",
+      43
+    ],
+    [
+      "giardini_persi",
+      36
+    ],
+    [
+      "marino_trasformazione_morta",
+      32
+    ],
+    [
+      "vc_rottami",
+      19
+    ],
+    [
+      "upgrade_Ingegnere Mk II",
+      2
+    ]
+  ]
+}

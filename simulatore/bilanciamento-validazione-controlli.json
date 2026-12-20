@@ -1,0 +1,41 @@
+{
+  "forte_vs_debole": {
+    "vittorie": {
+      "controllo-forte": 1799,
+      "controllo-debole": 201
+    },
+    "partite": 2000,
+    "forte_su_100": 90,
+    "mediana": 15,
+    "timeout": 0
+  },
+  "mirror_botanico_aggro": {
+    "primo_su_100": 54,
+    "ic95": [
+      52.9,
+      56.0
+    ],
+    "mediana": 14,
+    "timeout": 0
+  },
+  "botanico-aggro_vs_botanico-controllo": {
+    "aggro_su_100": 72,
+    "mediana": 17,
+    "timeout": 0
+  },
+  "mente-aggro_vs_mente-controllo": {
+    "aggro_su_100": 60,
+    "mediana": 22,
+    "timeout": 0
+  },
+  "meccanico-aggro_vs_meccanico-controllo": {
+    "aggro_su_100": 70,
+    "mediana": 18,
+    "timeout": 0
+  },
+  "luce-aggro_vs_luce-controllo": {
+    "aggro_su_100": 64,
+    "mediana": 16,
+    "timeout": 0
+  }
+}

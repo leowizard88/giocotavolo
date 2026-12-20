@@ -23,12 +23,13 @@ def parse_cards():
         for k,v in re.findall(r'"(\w+)":(\d+)',cost_s): cost[k]=int(v)
         # production for terrains: look ahead in same line
         line=src[m.start():src.find("\n",m.start())]
-        prod={}
-        pm=re.search(r'\{((?:"\w+":\d+,?)+)\},\d+\)',line)
+        prod={}; slots=0
+        pm=re.search(r'\{((?:"\w+":\d+,?)*)\},(\d+)\)',line)
         if kind=="Terreno" and pm:
             for k,v in re.findall(r'"(\w+)":(\d+)',pm.group(1)): prod[k]=int(v)
+            slots=int(pm.group(2))
         cards.append(dict(name=name,kind=kind,cost=cost,text=text,
-                          atk=int(atk or 0),hp=int(hp or 0),prod=prod))
+                          atk=int(atk or 0),hp=int(hp or 0),prod=prod,slots=slots))
     return cards
 
 def identity(c):
@@ -839,7 +840,7 @@ def make_card(c):
     d.rectangle([36,120,476,430],outline=(70,58,44),width=4)
     # type + pips
     tf=ImageFont.truetype(SERIF_R,25)
-    d.text((44,448),c["kind"],font=tf,fill=(50,44,36))
+    d.text((44,448),c["kind"]+(f" \u00b7 {c['slots']} slot Struttura" if c["kind"]=="Terreno" else ""),font=tf,fill=(50,44,36))
     x=468
     pips=[]
     src=c["prod"] if c["kind"]=="Terreno" else c["cost"]

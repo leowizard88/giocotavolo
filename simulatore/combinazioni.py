@@ -18,7 +18,7 @@ try:
 except Exception as e:
     print("ottimizza non importato:", e)
 
-RNG = random.Random(20261220)
+RNG = random.Random(20261223)  # semi freschi post-bilanciamento
 OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "grafici-combinazioni")
 
 # Fiore di pietra e Aberrazione filiforme sono trasformazioni/token, non carte
@@ -338,7 +338,7 @@ def main():
                     pairings.append((a, partner, 40))
                     used.add(a); used.add(partner)
                     played_pairs.add(frozenset((a, partner)))
-            results = run_pairings(pairings, 900000 + rnd * 1000000, pool)
+            results = run_pairings(pairings, 71000000 + rnd * 1000000, pool)
             stats.add(results)
             for r in results:
                 for d in (r["a"], r["b"]):
@@ -393,7 +393,7 @@ def main():
     evo_stats = Stats()
     with Pool(4, initializer=_init, initargs=(all_specs,)) as pool:
         pairings = [(child, opp, 24) for child in offspring for opp in panel if opp != child]
-        results = run_pairings(pairings, 2000000, pool)
+        results = run_pairings(pairings, 81000000, pool)
         evo_stats.add(results)
         stats.add(results)
         print(f"evoluzione: partite totali {stats.total}", flush=True)
@@ -410,7 +410,7 @@ def main():
         pairings = [(finalists[i], finalists[j], 80)
                     for i in range(len(finalists)) for j in range(i + 1, len(finalists))]
         fin_stats = Stats()
-        results = run_pairings(pairings, 5000000, pool)
+        results = run_pairings(pairings, 91000000, pool)
         fin_stats.add(results)
         stats.add(results)
         print(f"round-robin finale: partite totali {stats.total}", flush=True)
@@ -567,17 +567,52 @@ def make_graphs(data, ranking1, winrate, stats, decks, fin_rank, fin_stats):
     ax.set_title("I 32 mazzi finalisti, tutti contro tutti")
     fig.tight_layout(); fig.savefig(f"{OUTDIR}/7-round-robin-finale.png"); plt.close(fig)
 
+# Numeri PRIMA del bilanciamento approvato (analisi 140240 partite,
+# semi vecchi): confronto prima/dopo nel report. Non ricalcolati qui.
+PRIMA = {"partite": 140240, "crash": 1293, "vincitore_su_100": 64,
+         "aggro_vs_controllo": 58, "controllo_vs_aggro": 41,
+         "primo_su_100": 51, "mediana": 14,
+         "deboli_quando_giocate": {"Globo della piramide": 7,
+           "Carnificazione": 18, "Organigramma della disperazione": 27,
+           "Mercato": 28}}
+
 def make_report(data):
     rr = data["round_robin_finale"]
     cp = sorted(data["carte_quando_giocate"].items(),
                 key=lambda kv: -kv[1]["vittorie_quando_giocata_su_100"])
     pres = sorted(data["presenza_carte_vincenti_vs_perdenti"].items(),
                   key=lambda kv: -kv[1]["differenza"])
+    arch = data["matrice_archetipi"]
+    def avc(a, b):
+        v = arch.get(f"{a}|{b}")
+        return v["su_100"] if v else None
     lines = []
     lines.append("# Analisi combinazioni mazzi — statistiche e problemi\n")
+    lines.append("## Dopo il bilanciamento approvato (semi freschi)\n")
     lines.append(f"Partite giocate: **{data['partite_totali']}**, timeout {data['timeout']}, "
+                 f"crash simulatore **{data.get('crash_simulatore', 0)}**, "
                  f"primo vince {data['primo_vince_su_100']} su 100, durata mediana "
-                 f"{data['turni_mediana']} turni, media {data['turni_media']}.\n")
+                 f"{data['turni_mediana']} turni, media {data['turni_media']}. "
+                 f"Mazzo piu' forte nel round-robin finale: {rr[0]['mazzo']} "
+                 f"{rr[0]['su_100']} su 100 ({rr[0]['elemento']}, {rr[0]['archetipo']}).\n")
+    lines.append("### Prima / dopo (numeri interi)\n")
+    lines.append("| Misura | Prima | Dopo |")
+    lines.append("|---|---|---|")
+    lines.append(f"| Partite | {PRIMA['partite']} | {data['partite_totali']} |")
+    lines.append(f"| Crash token non-Marino su Lago | {PRIMA['crash']} | {data.get('crash_simulatore', 0)} |")
+    lines.append(f"| Vincitore round-robin (su 100) | {PRIMA['vincitore_su_100']} | {rr[0]['su_100']} |")
+    lines.append(f"| Aggro contro controllo (su 100) | {PRIMA['aggro_vs_controllo']} | {avc('aggro','controllo')} |")
+    lines.append(f"| Controllo contro aggro (su 100) | {PRIMA['controllo_vs_aggro']} | {avc('controllo','aggro')} |")
+    lines.append(f"| Primo vince (su 100) | {PRIMA['primo_su_100']} | {data['primo_vince_su_100']} |")
+    lines.append(f"| Durata mediana (turni) | {PRIMA['mediana']} | {data['turni_mediana']} |")
+    for carta, prima in PRIMA["deboli_quando_giocate"].items():
+        dopo = data["carte_quando_giocate"].get(carta, {}).get(
+            "vittorie_quando_giocata_su_100", "non giocata abbastanza")
+        lines.append(f"| {carta} quando giocata (su 100) | {prima} | {dopo} |")
+    lines.append("")
+    lines.append("Regola Marino applicata (fix crash): un non-Marino non puo' restare su "
+                 "Lago/Fossa; token/clone non vengono creati li', le trasformazioni in "
+                 "forma non-Marino (Poltiglia, Fiore, Aberrazione, upgrade) muoiono.\n")
     lines.append("## Onestà sulla copertura\n")
     lines.append(f"NON sono tutte le combinazioni possibili. Solo contando i limiti di copia, "
                  f"le liste da 30 carte sono al massimo un numero di **{data['spazio_cifre']} cifre** "
@@ -609,28 +644,25 @@ def make_report(data):
                  ", ".join(f"{c} {v['vittorie_quando_giocata_su_100']} su 100 "
                            f"({v['partite_giocata']} partite)" for c, v in cp[-10:]) + ".")
     lines.append("Attenzione: vincere quando una carta è giocata è correlazione con selezione "
-                 "(le carte costose si giocano da avanti), non prova che la carta causi la vittoria.\n")
+                 "(le carte costose si giocano da avanti, quelle di rimonta da dietro), "
+                 "non prova che la carta causi la vittoria.\n")
     lines.append("Colpo finale più frequente: " +
                  ", ".join(f"{c} {n}" for c, n in data["colpo_finale"][:10]) + ".\n")
-    lines.append("## Problemi trovati nei numeri\n")
-    lines.append("- **Aggro domina, controllo è morto**: aggro contro controllo vince circa 58 su 100, "
-                 "controllo contro aggro 41; i mazzi controllo del campione stanno in media sotto il pareggio. "
-                 "Strutture e magie lente pagano troppo contro curve di creature efficienti.")
-    lines.append("- **Botanico è l'elemento più solido** (i primi mazzi finali sono quasi tutti Botanico "
-                 "aggro o Botanico+Mente); Mente puro sta sotto Botanico, Luce puro non esiste nel pool.")
-    lines.append("- **Carte rotte/deboli**: Globo della piramide, Carnificazione, Mercato e Organigramma "
-                 "perdono quasi sempre quando giocati; Torturatore, Semitrappola, Grande uomo verdura e "
-                 "Arciere di mais sono i chiusori dominanti. Sacca di Poter vince tanto ma si gioca rarissimo "
-                 "(selezione: entra solo da avanti).")
-    lines.append(f"- **Crash del simulatore: {data.get('crash_simulatore', 0)} partite** su "
-                 f"{data['partite_totali']} per token/trasformazioni non-Marino finiti sul Lago di "
-                 f"ghiacciavite (invariante Marino violata dai token, es. Poltiglia di carne). "
-                 f"Quelle partite non hanno un vincitore e abbassano leggermente i totali: bug da correggere "
-                 f"nel simulatore (e da verificare nel Godot).")
-    lines.append("- **Primo giocatore**: vince 51 su 100 su tutto il campione, più del mirror Botanico "
-                 "(50): con mazzi aggro il vantaggio del primo cresce.")
-    lines.append("- **Durata**: mediana 14 turni, più corta dei mazzi base (17-19): il meta ottimizzato "
-                 "chiude prima; mazzo finito è una causa di morte frequente nei mazzi di pesca.")
+    lines.append("## Lettura dei numeri\n")
+    lines.append(f"- **Archetipi**: aggro contro controllo {avc('aggro','controllo')} su 100, "
+                 f"controllo contro aggro {avc('controllo','aggro')}, "
+                 f"aggro contro midrange {avc('aggro','midrange')}, "
+                 f"controllo contro midrange {avc('controllo','midrange')} "
+                 f"(prima del bilanciamento: aggro-controllo 58/41).")
+    top_el = sorted({k.split('|')[0] for k in data['matrice_elementi']})
+    lines.append("- **Elementi** (vittorie su 100 contro tutti gli altri, matrice completa "
+                 "nel grafico 2): " + ", ".join(
+                     f"{e} {round(sum(v['vittorie'] for k, v in data['matrice_elementi'].items() if k.split('|')[0] == e) / max(1, sum(v['partite'] for k, v in data['matrice_elementi'].items() if k.split('|')[0] == e)) * 100)}"
+                     for e in top_el) + ". Luce puro non esiste nel pool.")
+    lines.append(f"- **Crash simulatore: {data.get('crash_simulatore', 0)} partite** su "
+                 f"{data['partite_totali']} (prima: {PRIMA['crash']} per token non-Marino sul Lago).")
+    lines.append(f"- **Primo giocatore**: vince {data['primo_vince_su_100']} su 100 su tutto il campione.")
+    lines.append(f"- **Durata**: mediana {data['turni_mediana']} turni (prima {PRIMA['mediana']}).")
     lines.append("\n## Problemi e limiti\n")
     lines.append("- Luce non ha creature/strutture/magie proprie e Meccanico ha pochi terreni/creature: "
                  "i loro mazzi sono proxy con splash, i numeri Luce/Meccanico non misurano mazzi puri.")

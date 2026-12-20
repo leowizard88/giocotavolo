@@ -91,58 +91,58 @@ func card_pool():
 	C("Praterie","Terreno",{},"Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature in questa lane hanno +1 vita massima.",0,0,{"Botanico":1},3),
 	C("Campo agricolo","Terreno",{},"Innesco — All'inizio della tua fase Produzioni, se controlli un Agricoltore in questa lane, ottieni 1 vegetale.",0,0,{"Botanico":1},2),
 	C("Campi giurati","Terreno",{},"Continuo — Finché controlli un Agricoltore in questa lane, questo Terreno produce 1 mana Botanico aggiuntivo.",0,0,{"Botanico":1},3),
-	C("Serra di Yuva","Terreno",{},"Innesco — Ogni volta che una creatura entra in questa lane, puoi pagare 1 vegetale e 1 mana Botanico. Se lo fai, crea in questa lane un token Magia trappola Cubo di pseudohumus. Nessun limite al numero di token.",0,0,{"Botanico":2},1),
-	C("Mercato","Terreno",{},"Attivata (fase principale o secondaria, più volte) — Paga 1 vegetale: una creatura bersaglio recupera 1 vita. Paga 2 vegetali: aggiungi 1 mana Botanico. Paga 3 vegetali: rimetti in campo in questa lane un Agricoltore dal tuo cimitero con costo totale 4 o inferiore.",0,0,{},0),
+	C("Serra di Yuva","Terreno",{},"Innesco — Ogni volta che una creatura entra in questa lane, puoi pagare 1 vegetale e 1 mana Botanico. Se lo fai, crea in questa lane un token Magia trappola Cubo di pseudohumus. Nessun limite al numero di token.",0,0,{"Botanico":2},0),
+	C("Mercato","Terreno",{},"Attivata (fase principale o secondaria, più volte) — Paga 1 vegetale: una creatura bersaglio recupera 1 vita. Paga 1 vegetale: aggiungi 1 mana Botanico. Paga 2 vegetali: rimetti in campo in questa lane un Agricoltore dal tuo cimitero con costo totale 4 o inferiore.",0,0,{"Botanico":1},1),
 	C("Giardini superiori","Terreno",{},"Mantenimento speciale: 2 vegetali, più 1 vegetale per ogni Struttura in questa lane; se non paghi tutto, distruggi questo Terreno. Continuo — Solo creature con Trascendenza possono attaccare questa lane. Le creature Guerriero coperte in questa lane hanno +3 attacco.",0,0,{"Botanico":2},2),
 	C("Promontorio Fatato","Terreno",{},"Innesco — All'inizio della tua fase Produzioni, puoi convertire in vegetali qualsiasi quantità del mana prodotto da questo Terreno (1 mana = 1 vegetale).",0,0,{"Botanico":1},2),
 	C("Purghe di Porcupine","Terreno",{},"Innesco — Ogni volta che una creatura avversaria attacca questa lane, quella creatura subisce 1 danno prima della scelta dei difensori. Innesco — Quando una tua creatura in questa lane va al cimitero, Sigilla: puoi rievocarla in questa lane pagando 2 mana Sangue e sacrificando una creatura che controlli.",0,0,{"Sangue":1},0),
 	C("Luria (Citta)","Terreno",{},"Innesco — All'inizio del tuo turno, guadagni 1 vita per ogni gruppo completo di tre creature coperte che controlli.",0,0,{"Luce":2},2),
-	C("Rovine proibite","Terreno",{},"Innesco — All'inizio del tuo turno, se non controlli creature né Strutture in questa lane, pesca una carta. Innesco — Alla fine del tuo turno, scegli uno: distruggi una tua creatura, distruggi una tua Struttura, oppure perdi 2 vita.",0,0,{"Luce":3},1),
-	C("Foresta degli spiriti animali","Terreno",{},"Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno.",0,0,{"Luce":1,"Botanico":1},1),
+	C("Rovine proibite","Terreno",{},"Innesco — All'inizio del tuo turno, se non controlli creature né Strutture in questa lane, pesca una carta. Innesco — Alla fine del tuo turno, scegli uno: distruggi una tua creatura, distruggi una tua Struttura, oppure perdi 2 vita.",0,0,{"Luce":2},1),
+	C("Foresta degli spiriti animali","Terreno",{},"Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni vita pari a quel danno.",0,0,{"Luce":1,"Botanico":1},0),
 	C("Monti dei miracoli","Terreno",{},"Continuo — Se controlli una Struttura in questa lane, conta le Magie oggetto che giochi: dopo ogni quinta, la prossima Magia oggetto che giochi si risolve una seconda volta; se è Luce o Mente, si risolve una terza volta.",0,0,{"Luce":1,"Mente":1},1),
 	C("Yorkweather City","Terreno",{},"Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature che controlli hanno +1/+1.",0,0,{"Meccanico":1},3),
 	C("Centrale di produzione R-13","Terreno",{},"Attivata — Mentre giochi una creatura Robot, puoi sacrificare creature coperte che controlli: costa 1 mana Meccanico in meno per ciascuna sacrificata e entra con un counter +1/+1 per ciascuna sacrificata.",0,0,{"Meccanico":2},2),
-	C("Big EB 7600","Terreno",{},"Continuo — Le creature che controlli hanno +2/+2. Innesco — Alla fine del tuo turno, se controlli creature con attacco superiore a 3, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.",0,0,{"Meccanico":3},1),
+	C("Big EB 7600","Terreno",{},"Continuo — Le creature che controlli hanno +1/+1. Innesco — Alla fine del tuo turno, se controlli creature con attacco superiore a 3, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.",0,0,{"Meccanico":3},1),
 	C("Granaio","Struttura",{"Generico":1},"Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura recupera 1 vita.",0,0,{},0),
 	C("Caverna","Struttura",{"Generico":1},"Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura ottiene +1 vita massima permanente e recupera 1 vita.",0,0,{},0),
-	C("Sede del seme","Struttura",{"Botanico":2},"Difensiva. Contiene fino a 10 vegetali. Attivata (fase principale o secondaria) — Paga 4 mana Botanico: livello 2, contiene fino a 20 vegetali. Paga 7 mana Botanico: livello 3, contiene fino a 30 vegetali.",0,0,{},0,"",true),
-	C("Falciatore per disabilitazioni","Struttura",{"Botanico":1,"Generico":2},"Difensiva. Attivata (in qualunque momento, più volte) — Paga 1 vegetale: infliggi 1 danno a una creatura bersaglio. Paga 2 vegetali: infliggi 2 danni a una creatura bersaglio. Paga 3 vegetali: infliggi 3 danni a una creatura o a un giocatore bersaglio.",0,0,{},0,"",true),
-	C("Casa fungo","Struttura",{"Botanico":1,"Generico":2},"Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 5 vegetali: crea una copia token di questa creatura nella stessa lane».",0,0,{},0),
+	C("Sede del seme","Struttura",{"Botanico":1,"Generico":1},"Difensiva. Contiene fino a 10 vegetali. Attivata (fase principale o secondaria) — Paga 4 mana Botanico: livello 2, contiene fino a 20 vegetali. Paga 7 mana Botanico: livello 3, contiene fino a 30 vegetali.",0,0,{},0,"",true),
+	C("Falciatore per disabilitazioni","Struttura",{"Botanico":2,"Generico":2},"Difensiva. Attivata (in qualunque momento, più volte) — Paga 1 vegetale: infliggi 1 danno a una creatura bersaglio. Paga 2 vegetali: infliggi 2 danni a una creatura bersaglio. Paga 3 vegetali: infliggi 3 danni a una creatura o a un giocatore bersaglio.",0,0,{},0,"",true),
+	C("Casa fungo","Struttura",{"Botanico":1,"Generico":1},"Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 3 vegetali: crea una copia token di questa creatura nella stessa lane».",0,0,{},0),
 	C("Triste castello di Caroto","Struttura",{"Botanico":1,"Generico":3},"Innesco — Quando una creatura viene coperta da questa Struttura, diventa Depressa. Innesco — Quando una creatura coperta da questa Struttura esce, guadagna Incorruttibile e tu ottieni Rinvigorisci.",0,0,{},0),
 	C("Fonderia BioTech","Struttura",{"Meccanico":1},"Contiene fino a 10 ingranaggi. Innesco — All'inizio del tuo turno, ottieni 1 ingranaggio; se un Ingegnere è coperto da questa Struttura, ne ottieni 2 invece.",0,0,{},0),
-	C("Raffinamento BioTech","Struttura",{"Meccanico":1},"Costo aggiuntivo: 5 ingranaggi. Contiene fino a 20 ingranaggi. Continuo — Le creature Robot e Bioguerriero coperte da questa Struttura da 3 turni possono ottenere un counter +1/+1 pagando 5 ingranaggi ciascuna. Le creature con Upgrade possono effettuare Upgrade pagando il costo in ingranaggi indicato sulla carta.",0,0,{},0),
-	C("Maiale","Creatura",{"Botanico":1,"Generico":1},"Nessuna abilità. «Un maiale diverso dagli altri maiali, un maiale vero e onesto.»",1,2,{},0,"Bestia"),
+	C("Raffinamento BioTech","Struttura",{"Meccanico":1},"Contiene fino a 20 ingranaggi. Continuo — Le creature Robot e Bioguerriero coperte da questa Struttura da 2 turni possono ottenere un counter +1/+1 pagando 3 ingranaggi ciascuna. Le creature con Upgrade possono effettuare Upgrade pagando il costo in ingranaggi indicato sulla carta.",0,0,{},0),
+	C("Maiale","Creatura",{"Botanico":1,"Generico":1},"Nessuna abilità. «Un maiale diverso dagli altri maiali, un maiale vero e onesto.»",1,1,{},0,"Bestia"),
 	C("Agricoltore solitario","Creatura",{"Botanico":1,"Generico":1},"Innesco — All'inizio del tuo turno, se questa creatura è coperta, ottieni 1 vegetale.",0,2,{},0,"Agricoltore"),
 	C("Botanico zombie","Creatura",{"Botanico":1,"Sangue":2},"Attivata (fase principale o secondaria) — Paga 1 vegetale: pesca una carta, poi scarta una carta. Attivata (fase principale o secondaria) — Paga 3 vita: ottieni 1 vegetale.",1,2,{},0,"Studioso"),
 	C("Piccolo uomo verdura","Creatura",{"Botanico":1},"Innesco — Quando questa creatura entra in campo, se controlli un Agricoltore nella stessa lane, ottieni 1 vegetale. Attivata (in qualunque momento) — Sacrifica questa creatura: ottieni 1 vegetale.",0,1,{},0,"Bestia Vegetale"),
-	C("Florucertola","Creatura",{"Botanico":2,"Generico":2},"Primo colpo. Deve attaccare prima delle altre tue creature. Attivata (in qualunque momento, più volte) — Paga 1 vegetale: questa creatura ha +1 attacco fino alla fine del turno.",2,1,{},0,"Bestia"),
-	C("Negania dei Fiori","Creatura",{"Botanico":2,"Generico":1},"Continuo — Finché questa creatura è su un Terreno che produce solo mana Botanico, quel Terreno produce 1 mana Botanico aggiuntivo.",3,3,{},0,"Bestia"),
-	C("Grande uomo verdura","Creatura",{"Botanico":1,"Generico":3},"Innesco — Quando questa creatura va al cimitero, ottieni 5 vegetali.",4,5,{},0,"Bestia Vegetale"),
-	C("Cavalier Arbusto","Creatura",{"Botanico":2,"Generico":1},"Innesco — Se una Struttura nella stessa lane sta per essere distrutta, puoi sacrificare questa creatura: previeni quella distruzione. Solace — Attivata (fase principale o secondaria) — Paga 3 vegetali: rimetti in campo questa carta dal tuo cimitero in una lane legale.",2,2,{},0,"Arbusto Guerriero"),
-	C("Bombospino","Creatura",{"Botanico":1,"Generico":1},"Contiene fino a 5 vegetali. Innesco — Se i tuoi vegetali superano la capacità totale di contenimento a causa di questa creatura, distruggi questa creatura e perdi i vegetali in eccesso.",1,4,{},0,"Bestia Arbusto"),
+	C("Florucertola","Creatura",{"Botanico":2,"Generico":3},"Primo colpo. Deve attaccare prima delle altre tue creature. Attivata (in qualunque momento, più volte) — Paga 2 vegetali: questa creatura ha +1 attacco fino alla fine del turno.",2,1,{},0,"Bestia"),
+	C("Negania dei Fiori","Creatura",{"Botanico":2,"Generico":1},"Continuo — Finché questa creatura è su un Terreno che produce solo mana Botanico, quel Terreno produce 1 mana Botanico aggiuntivo. Massimo +1 mana per lane: non si cumula.",2,2,{},0,"Bestia"),
+	C("Grande uomo verdura","Creatura",{"Botanico":1,"Generico":4},"Innesco — Quando questa creatura va al cimitero, ottieni 3 vegetali.",3,4,{},0,"Bestia Vegetale"),
+	C("Cavalier Arbusto","Creatura",{"Botanico":2,"Generico":2},"Innesco — Se una Struttura nella stessa lane sta per essere distrutta, puoi sacrificare questa creatura: previeni quella distruzione. Solace — Attivata (fase principale o secondaria) — Paga 4 vegetali: rimetti in campo questa carta dal tuo cimitero in una lane legale.",2,2,{},0,"Arbusto Guerriero"),
+	C("Bombospino","Creatura",{"Botanico":1,"Generico":1},"Contiene fino a 5 vegetali. Innesco — Se i tuoi vegetali superano la capacità totale di contenimento a causa di questa creatura, distruggi questa creatura e perdi i vegetali in eccesso.",1,3,{},0,"Bestia Arbusto"),
 	C("Draghetto del frutteto","Creatura",{"Botanico":2,"Generico":2},"Mantenimento speciale: 1 vegetale. Continuo — Il Terreno in questa lane produce 1 mana Botanico aggiuntivo.",2,2,{},0,"Bestia"),
-	C("V.C. 34 Il Vagabondo","Creatura",{"Meccanico":3},"Innesco — Quando questa creatura attacca una creatura che non l'ha mai attaccata, scambia il suo attacco e la sua vita massima fino alla fine del combattimento. Innesco — Quando viene attaccata mentre è l'unica creatura scoperta nella sua lane, ha +2/+2 fino alla fine del tuo prossimo turno; poi va al cimitero e crea un token Rottami 0/1 nella stessa lane.",3,1,{},0,"Robot"),
+	C("V.C. 34 Il Vagabondo","Creatura",{"Meccanico":3,"Generico":1},"Innesco — Quando questa creatura attacca una creatura che non l'ha mai attaccata, scambia il suo attacco e la sua vita massima fino alla fine del combattimento. Innesco — Quando viene attaccata mentre è l'unica creatura scoperta nella sua lane, ha +2/+2 fino alla fine del tuo prossimo turno; poi va al cimitero e crea un token Rottami 0/1 nella stessa lane.",2,1,{},0,"Robot"),
 	C("G.R. Imperfect Machine","Creatura",{"Meccanico":1,"Generico":1},"Upgrade — Paga 3 ingranaggi: questa creatura diventa G.R. Evolving Machine 0.1, conservando counter e danni.",1,1,{},0,"Robot"),
 	C("Ingegnere","Creatura",{"Meccanico":1},"Upgrade — Se questa creatura e un Rottami sono coperti dalla stessa Fonderia BioTech, paga 5 ingranaggi: diventa Ingegnere Mk II, conservando counter e danni.",0,1,{},0,"Ingegnere"),
 	C("Semitrappola","Magia trappola",{"Botanico":3},"Trappola — Quando una creatura avversaria attacca questa lane, rivela questa carta: quella creatura subisce danni pari alla sua vita attuale. Ottieni Rinvigorisci. Poi questa carta va al cimitero.",0,0),
 	C("Confinamento","Magia trappola",{"Generico":2},"Trappola — Quando una creatura avversaria attacca questa lane, rivela questa carta: Sospendi quella creatura per 3 turni. Poi questa carta va al cimitero.",0,0),
-	C("Rosario","Magia rapida",{"Luce":1},"Rapida — Bersaglio: una creatura. Effetto: la sua vita massima aumenta di 2 in modo permanente e recupera 2 vita.",0,0),
-	C("Olio per guarnizioni","Magia rapida",{"Meccanico":1,"Generico":2},"Rapida — Scegli uno: ripara una Struttura difensiva bersaglio (rimuovi tutti i colpi subiti); oppure un Robot bersaglio ha +1/+1 e Doppio colpo fino alla fine del turno.",0,0),
-	C("Sacca di Poter","Magia rapida",{"Botanico":3},"Rapida — Una creatura bersaglio recupera tutta la vita. Se paghi 2 vegetali in aggiunta, scegli una seconda creatura bersaglio: recupera tutta la vita.",0,0),
-	C("Florealizzazione","Magia normale",{"Botanico":3},"Una creatura bersaglio diventa Fiore di pietra 1/1 e perde tutte le abilità. I counter restano.",0,0),
-	C("Aggrovigliare","Magia normale",{"Botanico":2},"Sospendi una creatura bersaglio per 2 turni.",0,0),
+	C("Rosario","Magia rapida",{"Luce":1},"Rapida — Bersaglio: una creatura. Effetto: la sua vita massima aumenta di 1 in modo permanente e recupera 1 vita.",0,0),
+	C("Olio per guarnizioni","Magia rapida",{"Generico":3,"Meccanico":1},"Rapida — Scegli uno: ripara una Struttura difensiva bersaglio (rimuovi tutti i colpi subiti); oppure un Robot bersaglio ha +1/+1 e Doppio colpo fino alla fine del turno.",0,0),
+	C("Sacca di Poter","Magia rapida",{"Botanico":1,"Generico":1},"Rapida — Una creatura bersaglio recupera tutta la vita. Se paghi 1 vegetale in aggiunta, scegli una seconda creatura bersaglio: recupera tutta la vita.",0,0),
+	C("Florealizzazione","Magia normale",{"Botanico":3,"Generico":1},"Una creatura bersaglio diventa Fiore di pietra 1/1 e perde tutte le abilità. I counter restano.",0,0),
+	C("Aggrovigliare","Magia normale",{"Botanico":1,"Generico":1},"Sospendi una creatura bersaglio per 3 turni.",0,0),
 	C("Parassita del maiale","Magia normale",{"Botanico":1},"Una creatura bersaglio diventa Infetta. Attivata (in qualunque momento) — Paga 3 vegetali: una creatura bersaglio nella stessa lane di una creatura Infetta diventa Infetta.",0,0),
 	C("Ripristino del Paesaggio","Magia normale",{"Generico":3},"Scegli una tua lane: Terreno, Strutture e creature in quella lane tornano allo stato in cui erano alla fine del tuo turno precedente. Trappole, reliquie e counter non vengono ripristinati.",0,0),
-	C("Carnificazione","Magia normale",{"Generico":4},"Tutte le creature in campo diventano Poltiglia di carne 2/1 e perdono tutte le abilità. I counter restano.",0,0),
+	C("Carnificazione","Magia normale",{"Generico":4},"Tutte le creature scoperte in campo diventano Poltiglia di carne 2/2 e perdono tutte le abilità. Le creature coperte non vengono trasformate. I counter restano.",0,0),
 	C("Lilla oscuro","Magia oggetto",{"Botanico":4},"Leggendaria. Innesco — Quando entra in campo, Germoglia e ottieni Rinvigorisci. Resta in campo come Magia oggetto.",0,0,{},0,"Leggendaria"),
 	C("Cubo convertitore verde","Magia oggetto",{"Botanico":1,"Generico":1},"Resta in campo fino alla fine del turno. Attivata (in qualunque momento, più volte) — Paga 4 vegetali: aggiungi 1 mana Botanico.",0,0),
-	C("Treno dei tulipani","Struttura",{"Botanico":1,"Generico":1},"Attivata (una volta per turno) — Scambia la lane di questa Struttura con quella di un'altra Struttura che controlli già in campo. Le creature coperte da entrambe si scoprono. Ottieni 1 vegetale.",0,0,{},0),
+	C("Treno dei tulipani","Struttura",{"Generico":1},"Attivata (una volta per turno) — Scambia la lane di questa Struttura con quella di un'altra Struttura che controlli già in campo. Le creature coperte da entrambe si scoprono. Ottieni 1 vegetale.",0,0,{},0),
 	C("Frassino dell'impiccato","Struttura",{"Botanico":2},"Continuo — Puoi pagare il mantenimento di una creatura in questa lane con 1 vegetale invece del suo costo normale. Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura: se è coperta da più di 3 turni, tira 1d6; con 5 o 6 diventa Aberrazione filiforme 0/1, altrimenti ottieni 1 vegetale. Negli altri casi ottieni 1 vegetale.",0,0,{},0),
 	C("Tempio del sacrificio del girasole","Struttura",{"Botanico":2,"Generico":2},"Continuo — Finché una creatura è coperta da questa Struttura, ogni tuo effetto che produce vegetali ne produce 1 aggiuntivo. Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura subisce 1 danno.",0,0,{},0),
 	C("Vegefabbrica di vegetorture","Struttura",{"Botanico":3,"Generico":1},"Attivata (in qualunque momento) — Paga 2 vegetali e sacrifica una creatura coperta da questa Struttura: prendi il controllo di una creatura avversaria bersaglio e mettila coperta da questa Struttura. Innesco — All'inizio del tuo turno, ogni creatura rubata coperta da questa Struttura subisce 1 danno.",0,0,{},0),
-	C("Bonosmaitropekia","Creatura",{"Botanico":2,"Generico":4},"Costo aggiuntivo: 3 vegetali. Può essere giocata su qualsiasi Terreno, ignorando l'identità di mana. Continuo — Ogni volta che paghi vegetali per un'azione attivata, puoi copiare quell'azione una volta senza pagarne di nuovo il costo in vegetali. Innesco — Quando va al cimitero, crea un Piccolo uomo verdura nella stessa lane.",4,4,{},0,"Bestia Agricoltore"),
+	C("Bonosmaitropekia","Creatura",{"Botanico":2,"Generico":2},"Costo aggiuntivo: 3 vegetali. Può essere giocata su qualsiasi Terreno, ignorando l'identità di mana. Continuo — Ogni volta che paghi vegetali per un'azione attivata, puoi copiare quell'azione una volta senza pagarne di nuovo il costo in vegetali. Innesco — Quando va al cimitero, crea un Piccolo uomo verdura nella stessa lane.",4,4,{},0,"Bestia Agricoltore"),
 	C("Florastasia Papvonka","Creatura",{"Botanico":5},"Leggendaria. Mantenimento speciale: 2 vegetali. Attacco e vita massima pari ai tuoi vegetali. Continuo — Le creature che controlli hanno Incorruttibile e «Quando questa creatura va al cimitero, ottieni Rinvigorisci».",0,0,{},0,"Umano Leggendaria"),
-	C("Bolle d'erba","Creatura",{"Botanico":2},"Innesco — Quando va al cimitero, aggiungi 1 mana Botanico e crea due token Bollicine d'erba 0/1 nella stessa lane.",0,1,{},0,"Mistica"),
+	C("Bolle d'erba","Creatura",{"Botanico":2},"Innesco — Quando va al cimitero, aggiungi 1 mana Botanico e crea un token Bollicine d'erba 0/1 nella stessa lane.",0,1,{},0,"Mistica"),
 	C("G.R. Evolving Machine 0.1","Creatura",{},"Solo Upgrade. Innesco — Ogni volta che attacca o difende, esperienza +25%: a 100% ottiene un counter +1/+1, l'esperienza torna a 0 e può effettuare Upgrade. Upgrade — Paga 10 ingranaggi: diventa G.R. Evolving Machine 0.2.",2,2,{},0,"Robot"),
 	C("G.R. Evolving Machine 0.2","Creatura",{},"Solo Upgrade. Trascendenza. Innesco — Ogni volta che attacca o difende, esperienza +20%: a 100% ottiene un counter +1/+1, l'esperienza torna a 0 e può effettuare Upgrade. Upgrade — Paga 30 ingranaggi: diventa G.R. Perfect Machine.",4,4,{},0,"Robot"),
 	C("G.R. Perfect Machine","Creatura",{},"Solo Upgrade. Trascendenza, Doppio colpo.",10,10,{},0,"Robot"),
@@ -152,14 +152,14 @@ func card_pool():
 	C("Aberrazione filiforme","Creatura",{},"Mantenimento speciale: 1 vegetale.",0,1,{},0,"Aberrazione"),
 	C("Cubo di pseudohumus","Magia trappola",{},"Token trappola. Risposta — Quando una creatura avversaria attiva un'abilità o fa innescare un effetto, puoi rivelare e scartare questo token: annulla quell'abilità o effetto e ottieni 1 vegetale. Non annulla attacchi né carte giocate.",0,0),
 	C("Fiore di pietra","Creatura",{},"Forma assunta tramite Florealizzazione. Nessuna abilità.",1,1,{},0,"Vegetale Pietra"),
-	C("Poltiglia di carne","Creatura",{},"Forma assunta tramite Carnificazione. Nessuna abilità.",2,1,{},0,"Carne"),
+	C("Poltiglia di carne","Creatura",{},"Forma assunta tramite Carnificazione. Nessuna abilità.",2,2,{},0,"Carne"),
 	# --- Carte Mente di Leonardo 2026-12-20 (+ Inciampare) ---
-	C("Organigramma della disperazione","Magia normale",{"Generico":6},"Ogni giocatore, per ciascuna delle proprie Strutture vuote, sceglie una propria creatura scoperta e la mette coperta da quella Struttura (una creatura per Struttura, rispettando l'identità di mana della lane). Le altre creature scoperte di quel giocatore vanno al cimitero. Tutte le creature coperte diventano Depresse."),
-	C("Angelus Novus","Creatura",{"Luce":6},"Creatura mitica leggendaria 0/1: non può attaccare. Continuo — Se la tua vita è sotto 10 prima di un danno letale, non perdi e resti a 1. Se supera 11, perdi subito. A 10 o 11: regole normali. Le cure da carte Luce ti fanno perdere altrettanta vita.",0,1,{},0,"Leggendaria Mitica"),
+	C("Organigramma della disperazione","Magia normale",{"Generico":4},"Ogni giocatore, per ciascuna delle proprie Strutture vuote, sceglie una propria creatura scoperta e la mette coperta da quella Struttura (una creatura per Struttura, rispettando l'identità di mana della lane). Le altre creature scoperte di quel giocatore vanno al cimitero. Tutte le creature coperte diventano Depresse."),
+	C("Angelus Novus","Creatura",{"Luce":4},"Creatura mitica leggendaria 0/1: non può attaccare. Continuo — Se la tua vita è sotto 10 prima di un danno letale, non perdi e resti a 1. Se supera 11, perdi subito. A 10 o 11: regole normali. Le cure da carte Luce ti fanno perdere altrettanta vita.",0,1,{},0,"Leggendaria Mitica"),
 	C("Decafantasia del prodotto mentale","Magia normale",{"Mente":3},"Ostruisci un giocatore avversario bersaglio."),
 	C("Malattia del prione","Magia trappola",{"Mente":2,"Generico":2},"Trappola — Quando una creatura infligge danno letale a un'altra creatura, rivela questa carta: la creatura che ha inflitto il danno contrae il Prione. Poi questa carta va al cimitero."),
-	C("Obliterare","Magia rapida",{"Mente":1,"Generico":1},"Rapida, Counter — Annulla una creatura o una Struttura avversaria mentre viene giocata: non entra in campo, i suoi effetti di entrata non si innescano e la carta va al cimitero del proprietario."),
-	C("Necronegoziare","Magia rapida",{"Mente":1},"Rapida, Counter — Annulla una Magia avversaria mentre viene giocata: non si risolve e va al cimitero del proprietario. Il proprietario della Magia annullata guadagna vita pari al costo totale di quella Magia."),
+	C("Obliterare","Magia rapida",{"Mente":1},"Rapida, Counter — Annulla una creatura o una Struttura avversaria mentre viene giocata: non entra in campo, i suoi effetti di entrata non si innescano e la carta va al cimitero del proprietario."),
+	C("Necronegoziare","Magia rapida",{"Mente":1},"Rapida, Counter — Annulla una Magia avversaria mentre viene giocata: non si risolve e va al cimitero del proprietario. Il proprietario della Magia annullata guadagna vita pari al costo totale di quella Magia. Chi annulla pesca una carta."),
 	C("Nanoparticella involontaria","Magia trappola",{"Mente":1,"Generico":2},"Trappola permanente — All'inizio del turno del suo controllore, tira 1d6. Se esce un numero dispari, ogni giocatore scarta una carta a caso dalla mano e sacrifica una creatura a sua scelta che controlla. Questa carta resta in campo."),
 	C("Periodo","Magia normale",{"Mente":1,"Generico":1},"Pesca una carta."),
 	C("Rimorso","Magia normale",{"Mente":1},"Pesca una carta, poi scarta una carta."),
@@ -168,29 +168,29 @@ func card_pool():
 	C("Sentinella metaforica","Creatura",{"Mente":1},"Continuo — Le carte Mente che giochi costano 1 mana generico in meno. Si cumula; il costo generico non scende sotto 0.",0,1,{},0,"Sentinella"),
 	C("Macchina per le macchine","Struttura",{"Mente":3,"Generico":1},"Attivata (una volta per turno per ciascuna Macchina) — Scarta una carta: guarda la mano dell'avversario. Innesco — Quando una creatura è coperta da questa Struttura da 2 turni, acquisisce Ossessione in modo permanente."),
 	C("Congegno per malati","Magia reliquia",{"Generico":4},"Reliquia. Innesco — Ogni volta che una tua creatura o Struttura va al cimitero, puoi pagare 3 vita. Se lo fai, pesca una carta."),
-	C("Mangiapietrame","Magia oggetto",{"Generico":2},"Pesca due carte e perdi 2 vita. Poi questa carta va al cimitero."),
-# PROPOSTE BILANCIAMENTO 2026-12-20 (da approvare Leonardo, dati simulatore audit): Viadotto slot 4->2, Sentiero slot 3->2, Citta 2->1 Mente, Cava 2->1, Neroinina 3->2, Lago 4->3, Golem 3/5->3/4, Drago 4/2->3/2, Torturatore 5/3->4/3.
-	C("Viadotto qualunque","Terreno",{},"Produce 2 mana generico. Ospita creature di qualsiasi identità di mana.",0,0,{"Generico":2},2),
+	C("Mangiapietrame","Magia oggetto",{"Generico":3},"Pesca due carte e perdi 2 vita. Poi questa carta va al cimitero."),
+# BILANCIAMENTO 2026-12-20 approvato da Leonardo (fonte numerica: simulatore CARDS/BAL; vedi README): valori allineati in carte-testi.json, qui e nelle facce.
+	C("Viadotto qualunque","Terreno",{},"Produce 2 mana generico. Ospita creature di qualsiasi identità di mana.",0,0,{"Generico":2},1),
 	C("Pietra di Pulsar","Magia reliquia",{"Generico":3},"Reliquia. Attivata (una volta per turno) — Aggiungi 2 mana generico."),
 	C("Pietra di legno","Magia reliquia",{"Generico":1},"Reliquia. Attivata (una volta per turno) — Aggiungi 1 mana di un elemento a tua scelta e perdi 1 vita."),
-	C("Sentiero dei miracoli","Terreno",{},"Produce 1 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.",0,0,{"Generico":1},2),
+	C("Sentiero dei miracoli","Terreno",{},"Produce 1 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.",0,0,{"Generico":1},1),
 	C("Citta del risentimento","Terreno",{},"Innesco — Ogni volta che peschi una carta, se una creatura in questa lane sta Studiando (coperta da Sala studi o Biblioliblioteca), Espandi la conoscenza.",0,0,{"Mente":1},2),
-	C("Sala studi","Struttura",{"Mente":2},"Studia Trascendenza e Dolore — Una creatura coperta da questa Struttura non può uscire finché non ha completato 3 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Dolore in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1."),
-	C("Biblioliblioteca","Struttura",{"Mente":2},"Studia Trascendenza e Rianimare — Una creatura coperta da questa Struttura non può uscire finché non ha completato 3 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Rianimare in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1."),
+	C("Sala studi","Struttura",{"Mente":1,"Generico":1},"Studia Trascendenza e Dolore — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Dolore in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1."),
+	C("Biblioliblioteca","Struttura",{"Mente":1,"Generico":1},"Studia Trascendenza e Rianimare — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Rianimare in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1."),
 	C("Trasmigratore","Magia reliquia",{"Generico":1},"Reliquia. Attivata (in qualunque momento) — Manda questa carta al cimitero: sposta una creatura bersaglio che controlli in un'altra tua lane legale. La creatura si scopre."),
-	C("Arciere di mais","Creatura",{"Botanico":2},"Può attaccare solo la propria lane se è in una lane laterale, oppure una lane laterale se è nella lane centrale. Non può mai attaccare la lane centrale. Un attaccante avversario nella lane centrale può attaccare questa creatura in una lane laterale invece della lane centrale.",3,1,{},0,"Arciere"),
-	C("Studioso generico","Creatura",{"Mente":1},"Viaggiare — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Continuo — Se ha completato uno Studio, ha un counter +1/+1 (già applicato all'uscita dalla Struttura di studio).",1,1,{},0,"Studioso"),
-	C("Globo della piramide","Magia reliquia",{"Mente":1,"Generico":1},"Reliquia. Mantenimento normale: 3 vita; se non paghi, distruggi questa carta. Continuo — Nessuna creatura può attaccare."),
+	C("Arciere di mais","Creatura",{"Botanico":2,"Generico":1},"Può attaccare solo la propria lane se è in una lane laterale, oppure una lane laterale se è nella lane centrale. Non può mai attaccare la lane centrale. Un attaccante avversario nella lane centrale può attaccare questa creatura in una lane laterale invece della lane centrale.",2,1,{},0,"Arciere"),
+	C("Studioso generico","Creatura",{"Mente":1,"Generico":1},"Viaggiare — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Continuo — Se ha completato uno Studio, ha un counter +1/+1 (già applicato all'uscita dalla Struttura di studio).",1,1,{},0,"Studioso"),
+	C("Globo della piramide","Magia reliquia",{"Mente":1,"Generico":1},"Reliquia. Mantenimento normale: 1 vita; se non paghi, distruggi questa carta. Continuo — Nessuna creatura può attaccare."),
 	C("Cava di cristalloidi","Terreno",{},"Innesco — Ogni volta che l'avversario pesca una carta, puoi spendere 2 conoscenze. Se lo fai, pesca una carta. Questa pesca non innesca altre Cave.",0,0,{"Mente":1},1),
 	C("Neroinina di Gulliver","Terreno",{},"Mantenimento normale: 1 conoscenza; se non paghi, distruggi questo Terreno (Strutture e trappola in questa lane vanno al cimitero, le creature si spostano se possono, altrimenti vanno al cimitero).",0,0,{"Mente":2},2),
-	C("Lago di ghiacciavite","Terreno",{},"Terreno Marino. Innesco — Quando la tua conoscenza raggiunge 20 o più e questo Terreno è in campo, trasformalo in Fossa Aberrante, conservando Strutture, creature, trappola e token in questa lane.",0,0,{"Mente":3},1),
+	C("Lago di ghiacciavite","Terreno",{},"Terreno Marino. Innesco — Quando la tua conoscenza raggiunge 20 o più e questo Terreno è in campo, trasformalo in Fossa Aberrante, conservando Strutture, creature, trappola e token in questa lane.",0,0,{"Mente":2},1),
 	C("Fossa Aberrante","Terreno",{},"Terreno Marino speciale. Può entrare in campo solo tramite la trasformazione del Lago di ghiacciavite. Innesco — Ogni volta che peschi una carta, l'avversario subisce 1 danno.",0,0,{"Mente":5},2),
-	C("Bomba mentale","Magia normale",{"Mente":2},"Una creatura bersaglio che controlli scambia attacco e vita massima in modo permanente; la sua vita attuale non supera la nuova vita massima. Espandi la conoscenza."),
-	C("Golem schizofrenico","Creatura",{"Mente":2,"Generico":2},"Mantenimento normale: 1 mana generico; se non paghi, questa creatura va al cimitero. Innesco — Ogni volta che questa creatura infligge danno letale a una creatura, Espandi la conoscenza.",3,5,{},0,"Golem"),
-	C("Drago marino","Creatura",{"Mente":2,"Generico":3},"Marino. Continuo — Le Magie Mente che giochi costano 1 mana generico in meno. Si cumula; il costo generico non scende sotto 0.",4,2,{},0,"Drago Marino"),
-	C("Torturatore di Valdiria","Creatura",{"Mente":4},"Marino. Innesco — Quando entra in campo, scegli uno: distruggi una Magia trappola avversaria bersaglio; oppure l'avversario scarta una carta a caso dalla mano. Espandi la conoscenza.",5,3,{},0,"Torturatore Marino"),
+	C("Bomba mentale","Magia normale",{"Mente":2,"Generico":2},"Una creatura bersaglio che controlli scambia attacco e vita massima in modo permanente; la sua vita attuale non supera la nuova vita massima."),
+	C("Golem schizofrenico","Creatura",{"Mente":2,"Generico":2},"Mantenimento normale: 1 mana generico; se non paghi, questa creatura va al cimitero. Innesco — Ogni volta che questa creatura infligge danno letale a una creatura, Espandi la conoscenza.",2,4,{},0,"Golem"),
+	C("Drago marino","Creatura",{"Mente":2,"Generico":4},"Marino. Continuo — Le Magie Mente che giochi costano 1 mana generico in meno. Si cumula; il costo generico non scende sotto 0.",2,2,{},0,"Drago Marino"),
+	C("Torturatore di Valdiria","Creatura",{"Mente":4,"Generico":1},"Marino. Innesco — Quando entra in campo, scegli uno: distruggi una Magia trappola avversaria bersaglio; oppure l'avversario scarta una carta a caso dalla mano. Espandi la conoscenza.",3,3,{},0,"Torturatore Marino"),
 	C("Simulatore di finzioni","Magia normale",{"Mente":3},"Cerca nel tuo mazzo una carta Terreno, rivelala e mettila nella tua mano. Poi mescola il mazzo."),
-	C("Inciampare","Magia normale",{"Mente":1,"Generico":2},"Manda al cimitero una creatura bersaglio. Non è danno: Incorruttibile la impedisce, Ossessione si applica normalmente."),
+	C("Inciampare","Magia normale",{"Mente":1,"Generico":3},"Manda al cimitero una creatura bersaglio. Non è danno: Incorruttibile la impedisce, Ossessione si applica normalmente."),
 ]
 
 func identity(card):
@@ -2528,11 +2528,11 @@ func check_deaths():
 					players[side].graveyard.append(cr.card)
 					log_msg("☠ %s va al cimitero"%cr.card.name)
 					congegno_offer(side,cr.card.name)
-					if cr.card.name=="Grande uomo verdura" and not cr.no_effects: gain_res2(side,"vegetali",5,"Grande uomo verdura")
+					if cr.card.name=="Grande uomo verdura" and not cr.no_effects: gain_res2(side,"vegetali",3,"Grande uomo verdura")
 					if cr.card.name=="Bolle d'erba" and not cr.no_effects:
 						players[side].mana["Botanico"]=players[side].mana.get("Botanico",0)+1
-						log_msg("🫧 Bolle d'erba: +1 mana Botanico e due Bollicine")
-						for i in 2: spawn_creature(side,li,find_card("Bollicine d'erba"),true)
+						log_msg("🫧 Bolle d'erba: +1 mana Botanico e una Bollicina")
+						spawn_creature(side,li,find_card("Bollicine d'erba"),true)  # token non-Marino: spawn_creature lo blocca su Lago/Fossa
 					var was_bonosma=cr.card.name=="Bonosmaitropekia" and not cr.no_effects
 					if is_instance_valid(cr.node): cr.node.queue_free()
 					if was_bonosma:
@@ -3080,16 +3080,16 @@ func run_phase(side):
 					if cr.covered_by.card.name=="Vegefabbrica di vegetorture" and cr.side!=side:
 						damage_creature(cr,1,"Vegefabbrica")
 					if cr.covered_by.card.name=="Sala studi":
-						log_msg("📚 %s studia in Sala studi (%d/3 turni)"%[cr.card.name,cr.covered_turns])
-						if cr.covered_turns>=3 and cr.hp>0 and not cr.studia_done:
+						log_msg("📚 %s studia in Sala studi (%d/2 turni)"%[cr.card.name,cr.covered_turns])
+						if cr.covered_turns>=2 and cr.hp>0 and not cr.studia_done:
 							cr.studia_done=true; cr.transcendence=true; cr.dolore=true
 							fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(1,0.9,0.45),"halo","TRASCENDENZA+DOLORE")
 							log_msg("📚 Studio completato: %s ha Trascendenza e Dolore (danno subito: -1 attacco, peschi)"%cr.card.name)
 							if cr.card.subtype.contains("Studioso") and not cr.studiato:
 								cr.studiato=true; add_counter(cr,1,"Studioso studiato")
 					if cr.covered_by.card.name=="Biblioliblioteca":
-						log_msg("📖 %s studia in Biblioliblioteca (%d/3 turni)"%[cr.card.name,cr.covered_turns])
-						if cr.covered_turns>=3 and not cr.studia_done:
+						log_msg("📖 %s studia in Biblioliblioteca (%d/2 turni)"%[cr.card.name,cr.covered_turns])
+						if cr.covered_turns>=2 and not cr.studia_done:
 							cr.studia_done=true; cr.transcendence=true; cr.rianimare=true
 							fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(0.55,0.85,1),"halo","TRASCENDENZA+RIANIMARE")
 							log_msg("📖 Studio completato: %s ha Trascendenza e Rianimare (sacrifica: rianima dal cimitero)"%cr.card.name)
@@ -3144,10 +3144,12 @@ func run_phase(side):
 					for cr in lane.creatures:
 						if cr.card.subtype.contains("Agricoltore"): prod["Botanico"]=prod.get("Botanico",0)+1; break
 				if lane.card.name=="Negania dei Fiori": pass
+				var negania_done=false  # bilanciamento: max +1 mana Negania per lane
 				for cr in lane.creatures:
-					if cr.card.name=="Negania dei Fiori" and lane.card.prod.keys()==["Botanico"]:
+					if cr.card.name=="Negania dei Fiori" and lane.card.prod.keys()==["Botanico"] and not negania_done:
+						negania_done=true
 						prod["Botanico"]=prod.get("Botanico",0)+1
-						log_msg("🌸 Negania dei Fiori su terreno SOLO botanico: +1 Botanico")
+						log_msg("🌸 Negania dei Fiori su terreno SOLO botanico: +1 Botanico (max 1 per lane)")
 					if cr.card.name=="Draghetto del frutteto":
 						prod["Botanico"]=prod.get("Botanico",0)+1
 				if lane.card.name=="Sentiero dei miracoli":
@@ -3193,8 +3195,8 @@ func run_phase(side):
 		for o in players[side].objects.duplicate():
 			if o.card.name=="Globo della piramide":
 				var obj=o
-				upkeep_choice(side,o.card,"Paga 3 vita",
-					func(): damage_player(side,3,"mantenimento Globo della piramide"); log_msg("🔮 Globo della piramide mantenuto: nessuno attacca"),
+				upkeep_choice(side,o.card,"Paga 1 vita",
+					func(): damage_player(side,1,"mantenimento Globo della piramide"); log_msg("🔮 Globo della piramide mantenuto: nessuno attacca"),
 					func(): destroy_object(side,obj,"mantenimento non pagato"),
 					players[side].life>8)
 		for li in 3:
@@ -3554,20 +3556,26 @@ func ai_play_card(card,lane):
 				var mtw2=create_tween(); mtw2.tween_interval(0.8); mtw2.tween_property(mn,"scale",Vector3(0.01,0.01,0.01),0.4); mtw2.tween_callback(mn.queue_free)
 	refresh_ui()
 
-# Gioca in ordine di valore finche' il mana (che brucia) lo permette.
+# Ordine IA come simulatore (ia_strutture_dopo_creature): terreni,
+# creature prima delle strutture, poi magie; dentro ogni gruppo il
+# punteggio migliore finche' il mana (che brucia) lo permette.
 func ai_play_loop():
-	var guard=0
-	while guard<20 and players[0].life>0:
-		guard+=1
-		var best=null; var best_lane=-1; var best_score=1.0
-		for card in players[1].hand:
-			if not can_pay(1,eff_cost(1,card)): continue
-			for lane in 3:
-				var sc=ai_play_score(card,lane)
-				if sc>best_score:
-					best_score=sc; best=card; best_lane=lane
-		if best==null: break
-		ai_play_card(best,best_lane)
+	for tier in ["Terreno","Creatura","Struttura","Magia"]:
+		var guard=0
+		while guard<20 and players[0].life>0:
+			guard+=1
+			var best=null; var best_lane=-1; var best_score=1.0
+			for card in players[1].hand:
+				if tier=="Magia":
+					if not card.kind.begins_with("Magia"): continue
+				elif card.kind!=tier: continue
+				if not can_pay(1,eff_cost(1,card)): continue
+				for lane in 3:
+					var sc=ai_play_score(card,lane)
+					if sc>best_score:
+						best_score=sc; best=card; best_lane=lane
+			if best==null: break
+			ai_play_card(best,best_lane)
 
 # Copertura: motore dentro struttura (1 spostamento per turno).
 func ai_cover():
@@ -3717,13 +3725,13 @@ func handle_click(pos):
 		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
 		if p.side==0 and (phase_idx in [5,6,7] or p.ref.card.name=="Piccolo uomo verdura"):
 			activation_menu(p)
-			if p.kind=="Terreno" and players[0].vegetali>=3:
+			if p.kind=="Terreno" and players[0].vegetali>=4:
 				for gc in players[0].graveyard:
 					if gc.name=="Cavalier Arbusto":
 						var glane=p.lane
-						show_choice("Solace: rievoca Cavalier Arbusto dal cimitero per 3 vegetali?",[
-							{"label":"Solace (3 vegetali)","icon":"🌿","card":gc,"action":func():
-								spend_veg(0,3,func():
+						show_choice("Solace: rievoca Cavalier Arbusto dal cimitero per 4 vegetali?",[
+							{"label":"Solace (4 vegetali)","icon":"🌿","card":gc,"action":func():
+								spend_veg(0,4,func():
 									players[0].graveyard.erase(gc)
 									var cr=spawn_creature(0,glane,gc,true)
 									if cr: fx(node_pos_of(cr),Color(0.75,1,0.7),"transform","SOLACE")
@@ -3762,7 +3770,7 @@ func eff_atk(cr):
 	var a=cr.atk+cr.counters+cr.temp_atk
 	var l=lane_of(cr)
 	if l:
-		if l.card.name=="Big EB 7600": a+=2
+		if l.card.name=="Big EB 7600": a+=1
 		if l.card.name=="Yorkweather City" and l.structures.size()>=l.card.slots and l.card.slots>0: a+=1
 		if l.card.name=="Giardini superiori" and cr.covered_by and cr.card.subtype.contains("Guerriero"): a+=3
 		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale"):
@@ -3777,7 +3785,7 @@ func eff_max_hp(cr):
 	var h=cr.max_hp+cr.counters+cr.temp_hp
 	var l=lane_of(cr)
 	if l:
-		if l.card.name=="Big EB 7600": h+=2
+		if l.card.name=="Big EB 7600": h+=1
 		if l.card.name=="Yorkweather City" and l.structures.size()>=l.card.slots and l.card.slots>0: h+=1
 		if l.card.name=="Praterie" and l.structures.size()>=l.card.slots: h+=1
 		if l.card.name=="Foresta degli spiriti animali" and cr.card.subtype.contains("Animale"):
@@ -4065,6 +4073,12 @@ func transform_creature(cr,new_name,keep_hp_frac=false):
 	cr.card=nc; cr.form=new_name; cr.atk=nc.atk; cr.max_hp=nc.hp
 	cr.hp=min(cr.hp,nc.hp) if keep_hp_frac else nc.hp
 	cr.transcendence=has_transcendence(cr); cr.double_strike=new_name=="G.R. Perfect Machine"
+	# Marino: una trasformazione in forma non-Marina su Lago/Fossa non puo'
+	# restare in campo (bug token sul Lago): va al cimitero.
+	var lane_st=players[cr.side].lanes[cr.lane]
+	if lane_st and lane_st.card.name in ["Lago di ghiacciavite","Fossa Aberrante"] and not nc.subtype.contains("Marino"):
+		cr.hp=0
+		log_msg("🌊 %s diventa %s, non Marino: non puo' stare su %s, va al cimitero"%[old,new_name,lane_st.card.name])
 	var node=build_creature_node(nc); node.position=pos; node.scale=scl; add_child(node); cr.node=node
 	for p in pickables: if p.ref==cr: p.node=node
 	update_stat(cr)
@@ -4203,7 +4217,7 @@ func resolve_target(p):
 		"sacca":
 			if p.kind=="Creatura": heal_creature(p.ref,eff_max_hp(p.ref),"Sacca di Poter")
 		"rosario":
-			if p.kind=="Creatura": p.ref.max_hp+=2; heal_creature(p.ref,2,"Rosario")
+			if p.kind=="Creatura": p.ref.max_hp+=1; heal_creature(p.ref,1,"Rosario")
 		"bomba":
 			if p.kind=="Creatura":
 				if is_incorruptible(p.ref): log_msg("⚠ %s Incorruttibile: non bersagliabile"%p.ref.card.name)
@@ -4296,8 +4310,8 @@ func activation_menu(p):
 	var ref=p.ref; var name=ref.card.name
 	if p.kind=="Terreno" and name=="Mercato":
 		opts.append({"label":"Cura 1 (1 🌿)","icon":"✚","card":ref.card,"action":func(): start_target("mercato_cura",ref,"Mercato: scegli creatura da curare")})
-		opts.append({"label":"+1 mana Botanico (2 🌿)","icon":"🌿","card":ref.card,"action":func(): spend_veg(0,2,func(): players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🌿 Mercato: +1 mana Botanico"),"Mercato")})
-		opts.append({"label":"Rianima Agricoltore ≤4 (3 🌿)","icon":"🌱","card":ref.card,"action":func(): mercato_revive(ref)})
+		opts.append({"label":"+1 mana Botanico (1 🌿)","icon":"🌿","card":ref.card,"action":func(): spend_veg(0,1,func(): players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🌿 Mercato: +1 mana Botanico"),"Mercato")})
+		opts.append({"label":"Rianima Agricoltore ≤4 (2 🌿)","icon":"🌱","card":ref.card,"action":func(): mercato_revive(ref)})
 	if p.kind=="Reliquia":
 		if name=="Pietra di legno":
 			opts.append({"label":"Attiva: +1 mana elemento, -1 vita (1/turno)","icon":"🪨","card":ref.card,"action":func():
@@ -4322,7 +4336,7 @@ func activation_menu(p):
 		if name in ["Sala studi","Biblioliblioteca"]:
 			opts.append({"label":"Stato Studia","icon":"📚","card":ref.card,"action":func():
 				if ref.covered.is_empty(): log_msg("📚 %s: nessuna creatura coperta, trascina qui una creatura per Studia"%ref.card.name)
-				for cr in ref.covered: log_msg("📚 %s studia in %s: %d/3 turni"%[cr.card.name,ref.card.name,cr.covered_turns])})
+				for cr in ref.covered: log_msg("📚 %s studia in %s: %d/2 turni"%[cr.card.name,ref.card.name,cr.covered_turns])})
 		if name=="Falciatore per disabilitazioni":
 			for n in [1,2,3]:
 				var nn=n
@@ -4338,9 +4352,9 @@ func activation_menu(p):
 			for cr in ref.covered:
 				var c=cr
 				if c.card.subtype.contains("Robot") or c.card.subtype.contains("Bioguerriero"):
-					opts.append({"label":"Counter +1/+1 a %s (5 ⚙)"%c.card.name,"icon":"⚙","card":c.card,"action":func():
-						if c.covered_turns>=3 and spend_gears(0,5,"Raffinamento"): add_counter(c,1,"Raffinamento BioTech")
-						elif c.covered_turns<3: log_msg("⚠ %s deve stanziare 3 turni (ora %d)"%[c.card.name,c.covered_turns])})
+					opts.append({"label":"Counter +1/+1 a %s (3 ⚙)"%c.card.name,"icon":"⚙","card":c.card,"action":func():
+						if c.covered_turns>=2 and spend_gears(0,3,"Raffinamento"): add_counter(c,1,"Raffinamento BioTech")
+						elif c.covered_turns<2: log_msg("⚠ %s deve stanziare 2 turni (ora %d)"%[c.card.name,c.covered_turns])})
 					if c.card.name.begins_with("G.R.") or c.card.name=="Ingegnere":
 						opts.append({"label":"Upgrade %s"%c.card.name,"icon":"⬆","card":c.card,"action":func(): upgrade_creature(c)})
 	if p.kind=="Creatura":
@@ -4359,7 +4373,7 @@ func activation_menu(p):
 				log_msg("🌿 Piccolo uomo verdura sacrificato per 1 vegetale")
 				ref.hp=0; check_deaths(); gain_res2(0,"vegetali",1,"sacrificio Piccolo uomo verdura")})
 		if name=="Florucertola":
-			opts.append({"label":"+1 attacco (1 🌿)","icon":"⚔","card":ref.card,"action":func(): spend_veg(0,1,func():
+			opts.append({"label":"+1 attacco (2 🌿)","icon":"⚔","card":ref.card,"action":func(): spend_veg(0,2,func():
 				ref.temp_atk+=1; update_stat(ref); fx(node_pos_of(ref)+Vector3(0,1.5,0),Color(1,0.72,0.5),"burst","+1 ATTACCO"),"Florucertola")})
 		if name.begins_with("G.R.") or name=="Ingegnere":
 			opts.append({"label":"Upgrade","icon":"⬆","card":ref.card,"action":func(): upgrade_creature(ref)})
@@ -4368,8 +4382,8 @@ func activation_menu(p):
 				players[0].mana["Botanico"]=players[0].mana.get("Botanico",0)+1; log_msg("🫧 Bollicine: +1 mana Botanico"),"Bollicine")})
 		if ref.infected:
 			opts.append({"label":"Espandi infezione (3 🌿)","icon":"🦠","card":ref.card,"action":func(): start_target("parassita_spread",ref,"Parassita: scegli altra creatura nella lane")})
-		if ref.clone_until>=turn_num and players[0].vegetali>=5:
-			opts.append({"label":"Clona (5 🌿)","icon":"🐸","card":ref.card,"action":func(): spend_veg(0,5,func():
+		if ref.clone_until>=turn_num and players[0].vegetali>=3:
+			opts.append({"label":"Clona (3 🌿)","icon":"🐸","card":ref.card,"action":func(): spend_veg(0,3,func():
 				var clone=spawn_creature(0,ref.lane,find_card(ref.card.name),true)
 				if clone: fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
 				log_msg("🐸 Casa fungo: %s clonata"%ref.card.name),"Casa fungo clone")})
@@ -4434,7 +4448,7 @@ func mercato_revive(ref):
 		# IA: rianima l'Agricoltore piu' costoso (migliore) senza UI
 		cands.sort_custom(func(x,y): return cost_total(x)>cost_total(y))
 		var cc=cands[0]
-		spend_veg(1,3,func():
+		spend_veg(1,2,func():
 			players[1].graveyard.erase(cc)
 			var cr=spawn_creature(1,ref.lane,cc,true)
 			if cr: fx(node_pos_of(cr)+Vector3(0,1.5,0),Color(0.62,1,0.62),"heal","RIANIMATO!")
@@ -4444,7 +4458,7 @@ func mercato_revive(ref):
 	for c in cands:
 		var cc=c
 		opts.append({"label":cc.name,"icon":"🌱","card":cc,"action":func():
-			spend_veg(0,3,func():
+			spend_veg(0,2,func():
 				players[0].graveyard.erase(cc)
 				var cr=spawn_creature(0,ref.lane,cc,true)
 				if cr: fx(node_pos_of(cr)+Vector3(0,1.5,0),Color(0.62,1,0.62),"heal","RIANIMATO!")
@@ -4463,8 +4477,8 @@ func sede_level_up(s):
 
 func exit_structure(cr):
 	var s=cr.covered_by; if not s: return
-	if s.card.name in ["Sala studi","Biblioliblioteca"] and cr.covered_turns<3:
-		log_msg("📚 %s sta Studiando in %s (%d/3 turni): non puo' uscire"%[cr.card.name,s.card.name,cr.covered_turns]); return
+	if s.card.name in ["Sala studi","Biblioliblioteca"] and cr.covered_turns<2:
+		log_msg("📚 %s sta Studiando in %s (%d/2 turni): non puo' uscire"%[cr.card.name,s.card.name,cr.covered_turns]); return
 	if cr.depressed and s.card.name!="Triste castello di Caroto":
 		if not can_pay(cr.side,cr.card.cost):
 			log_msg("😞 %s depressa: per uscire paga il costo di evocazione"%cr.card.name); return
@@ -4485,7 +4499,7 @@ func exit_structure(cr):
 		fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(0.85,0.92,1),"halo","INCORRUTTIBILE")
 	if s.card.name=="Casa fungo":
 		cr.clone_until=turn_num
-		log_msg("🍄 %s uscita da Casa fungo: fino a fine turno puo' clonarsi per 5 vegetali"%cr.card.name)
+		log_msg("🍄 %s uscita da Casa fungo: fino a fine turno puo' clonarsi per 3 vegetali"%cr.card.name)
 	log_msg("🚪 %s esce da %s"%[cr.card.name,s.card.name])
 	refresh_ui()
 
@@ -4543,10 +4557,10 @@ func resolve_magic_full(side,card,lane):
 				var cands=all_creatures(side)
 				if side==0 and not cands.is_empty():
 					# bersaglio scelto cliccando: effetto immediato sulla prima se nessuna scelta
-					start_target("rosario",card,"Rosario: scegli creatura +2 vita")
+					start_target("rosario",card,"Rosario: scegli creatura +1 vita massima")
 				elif not cands.is_empty():
 					cands.sort_custom(func(a,b): return creature_value(a)>creature_value(b))
-					cands[0].max_hp+=2; heal_creature(cands[0],2,"Rosario")
+					cands[0].max_hp+=1; heal_creature(cands[0],1,"Rosario")
 					log_msg("✨ IA Rosario su %s"%cands[0].card.name)
 			"Olio per guarnizioni":
 				if side==0: start_target("olio",card,"Olio: struttura difensiva o Robot")
@@ -4574,8 +4588,8 @@ func resolve_magic_full(side,card,lane):
 					hurt.sort_custom(func(a,b): return a.hp<b.hp)
 				if not hurt.is_empty():
 					heal_creature(hurt[0],eff_max_hp(hurt[0]),"Sacca di Poter")
-					if players[side].vegetali>=2 and hurt.size()>1 and (side==0 or creature_value(hurt[1])>=6.0):
-						spend_veg(side,2,func(): heal_creature(hurt[1],eff_max_hp(hurt[1]),"Sacca di Poter"),"Sacca di Poter x2")
+					if players[side].vegetali>=1 and hurt.size()>1 and (side==0 or creature_value(hurt[1])>=6.0):
+						spend_veg(side,1,func(): heal_creature(hurt[1],eff_max_hp(hurt[1]),"Sacca di Poter"),"Sacca di Poter x2")
 			"Florealizzazione":
 				var st=players[enemy].lanes[lane]
 				if st and not st.creatures.is_empty():
@@ -4589,9 +4603,9 @@ func resolve_magic_full(side,card,lane):
 					var cr=best_creature_in_lane(enemy,lane) if side==1 else st.creatures[0]
 					if is_incorruptible(cr): log_msg("⚠ %s Incorruttibile"%cr.card.name)
 					else:
-						cr.suspended=2
-						fx(node_pos_of(cr)+Vector3(0,1.3,0),Color(0.5,0.95,0.55),"spore","SOSPESA 2")
-						log_msg("🌿 %s sospesa per due turni"%cr.card.name)
+						cr.suspended=3
+						fx(node_pos_of(cr)+Vector3(0,1.3,0),Color(0.5,0.95,0.55),"spore","SOSPESA 3")
+						log_msg("🌿 %s sospesa per tre turni"%cr.card.name)
 			"Parassita del maiale":
 				var st=players[enemy].lanes[lane]
 				if st and not st.creatures.is_empty():
@@ -4601,10 +4615,11 @@ func resolve_magic_full(side,card,lane):
 			"Carnificazione":
 				for s2 in 2:
 					for cr in all_creatures(s2):
+						if cr.covered_by: continue  # bilanciamento: solo scoperte, coperte salve
 						if not is_incorruptible(cr):
 							cr.no_effects=true; cr.infected=false; cr.transcendence=false
 							transform_creature(cr,"Poltiglia di carne")
-				log_msg("🥩 Carnificazione: tutte le creature Poltiglia di carne 2/1 senza effetti")
+				log_msg("🥩 Carnificazione: creature scoperte Poltiglia di carne 2/2 senza effetti, coperte salve")
 			"Lilla oscuro":
 				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
 				germoglia(side); rinvigorisci(side,"Lilla oscuro")
@@ -4677,7 +4692,6 @@ func resolve_magic_full(side,card,lane):
 				fx(lane_pos(side,lane)+Vector3(0,2.0,0),EL_COLORS[identity(card)[0]],"halo","RELIQUIA")
 				log_msg("🏺 Magia reliquia in campo: %s resta in campo (%s)"%[card.name,who(side)])
 			"Bomba mentale":
-				espandi(side,1,"Bomba mentale")
 				if side==0: start_target("bomba",card,"Bomba mentale: scegli creatura, scambia attacco/difesa")
 				else:
 					var t=ai_best_enemy_target()
@@ -4852,32 +4866,32 @@ func ai_activate():
 			if s.card.name!="Raffinamento BioTech": continue
 			for cr in s.covered.duplicate():
 				if not (cr.card.subtype.contains("Robot") or cr.card.subtype.contains("Bioguerriero")): continue
-				if cr.covered_turns<3 or players[1].ingranaggi<5: continue
+				if cr.covered_turns<2 or players[1].ingranaggi<3: continue
 				var saving=false
 				for o in all_creatures(1):
 					if o.card.name.begins_with("G.R.") and o.card.name!="G.R. Perfect Machine" and players[1].ingranaggi<13:
 						saving=true
 				if saving: continue
-				if spend_gears(1,5,"Raffinamento IA"):
+				if spend_gears(1,3,"Raffinamento IA"):
 					add_counter(cr,1,"Raffinamento BioTech IA")
 	# Florucertola: pompa se chiude lethal, uccide un difensore o va faccia con surplus
 	for cr in all_creatures(1):
 		if cr.card.name!="Florucertola" or cr.sick or cr.covered_by or cr.attacked: continue
 		var veg=players[1].vegetali
-		if veg<=0: continue
+		if veg<2: continue  # pompa: 2 vegetali per +1 attacco
 		var need=players[0].life-ai_face_damage_potential(1)
 		var pumps=0
-		if need>0 and need<=veg and ai_face_damage_potential(1)>0:
+		if need>0 and need*2<=veg and ai_face_damage_potential(1)>0:
 			pumps=need
 		else:
 			var open_lane=false
 			for lane in 3:
 				if eligible_defenders(cr,0,lane).is_empty(): open_lane=true
 			if open_lane and (veg>=capacity(1,"vegetali")-1 or veg>=4):
-				pumps=min(2,veg)
+				pumps=min(2,veg/2)
 		if pumps>0:
 			var c=cr; var n=pumps
-			spend_veg(1,n,func():
+			spend_veg(1,2*n,func():
 				c.temp_atk+=n; update_stat(c)
 				fx(node_pos_of(c)+Vector3(0,1.5,0),Color(1,0.72,0.5),"burst","+%d ATTACCO"%n),"Florucertola IA")
 	# Piccolo uomo verdura: sacrificio solo se i vegetali servono davvero
@@ -4887,7 +4901,7 @@ func ai_activate():
 		var need_veg=false
 		if players[0].life<=3 and players[1].vegetali==2: need_veg=true
 		for l in players[1].lanes:
-			if l and l.card.name=="Mercato" and players[1].vegetali==2:
+			if l and l.card.name=="Mercato" and players[1].vegetali==1:
 				for gc in players[1].graveyard:
 					if gc.kind=="Creatura" and gc.subtype.contains("Agricoltore"): need_veg=true
 		if need_veg:
@@ -4899,7 +4913,7 @@ func ai_activate():
 	# Mercato: conversione se sblocca una giocata, rianima, cura preziosa
 	for l in players[1].lanes:
 		if not l or l.card.name!="Mercato": continue
-		if players[1].vegetali>=2:
+		if players[1].vegetali>=1:
 			var unlocks=false
 			for card in players[1].hand:
 				if not can_pay(1,card.cost):
@@ -4907,11 +4921,11 @@ func ai_activate():
 					if can_pay(1,card.cost): unlocks=true
 					players[1].mana["Botanico"]-=1
 			if unlocks:
-				spend_veg(1,2,func():
+				spend_veg(1,1,func():
 					players[1].mana["Botanico"]=players[1].mana.get("Botanico",0)+1
 					log_msg("🌿 IA Mercato: +1 mana Botanico"),"Mercato IA")
 				ai_play_loop()
-		if players[1].vegetali>=3:
+		if players[1].vegetali>=2:
 			mercato_revive(l)
 		if players[1].vegetali>=1:
 			var hurt=null
@@ -4944,14 +4958,14 @@ func ai_activate():
 				ai_play_loop()
 				break
 	# Solace: Cavalier Arbusto dal cimitero con surplus o campo vuoto
-	if players[1].vegetali>=3:
+	if players[1].vegetali>=4:
 		for gc in players[1].graveyard.duplicate():
 			if gc.name!="Cavalier Arbusto": continue
 			if players[1].vegetali<capacity(1,"vegetali")-2 and all_creatures(1).size()>=3: break
 			for lane in 3:
 				if identity_lane_ok(1,gc,lane):
 					var glane=lane
-					spend_veg(1,3,func():
+					spend_veg(1,4,func():
 						players[1].graveyard.erase(gc)
 						var cr=spawn_creature(1,glane,gc,true)
 						if cr: fx(node_pos_of(cr),Color(0.75,1,0.7),"transform","SOLACE")
@@ -4960,9 +4974,9 @@ func ai_activate():
 			break
 	# Casa fungo: clone di una Bestia preziosa appena uscita
 	for cr in all_creatures(1).duplicate():
-		if cr.clone_until>=turn_num and players[1].vegetali>=5 and creature_value(cr)>=8.0:
+		if cr.clone_until>=turn_num and players[1].vegetali>=3 and creature_value(cr)>=8.0:
 			var c=cr
-			spend_veg(1,5,func():
+			spend_veg(1,3,func():
 				var clone=spawn_creature(1,c.lane,find_card(c.card.name),true)
 				if clone: fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
 				log_msg("🐸 IA Casa fungo: %s clonata"%c.card.name),"Casa fungo IA")
@@ -5218,6 +5232,9 @@ func choose_element_mana(side,amount,source,card):
 		opts.append({"label":"+%d %s"%[amount,e],"icon":"💠","card":card,"action":func(): give.call(e)})
 	show_choice("%s produce %d mana qualunque: scegli elemento"%[source,amount],opts)
 func move_creature_to_lane(cr,lane,source=""):
+	var dest=players[cr.side].lanes[lane]
+	if not dest or not can_stand(cr,dest.card):
+		log_msg("🌊 %s non puo' stare in lane %d (%s): spostamento rifiutato"%[cr.card.name,lane+1,dest.card.name if dest else "nessun terreno"]); return
 	var from=players[cr.side].lanes[cr.lane]
 	if from: from.creatures.erase(cr)
 	if cr.covered_by:
@@ -5375,8 +5392,9 @@ func necro_check(side,card,resolve_fn):
 				players[side].graveyard.append(card)
 				fx(lane_pos(side,1)+Vector3(0,2.2,0),Color(0.45,0.65,1),"counter","NECRONEGOZIATA!")
 				play_sfx("magic",-4.0)
-				log_msg("🌀 Necronegoziare annulla %s; %s (proprietario) guadagna %d vita"%[card.name,who(side),cost_total(card)])
+				log_msg("🌀 Necronegoziare annulla %s; %s (proprietario) guadagna %d vita, chi annulla pesca 1"%[card.name,who(side),cost_total(card)])
 				heal_player(side,cost_total(card),"Necronegoziare")
+				draw_cards(enemy,1)
 				refresh_ui())
 	var do_pass=func():
 		stack_pop(card.name)
@@ -5482,7 +5500,7 @@ func run_mente_test():
 	for n in ["Organigramma della disperazione","Angelus Novus","Decafantasia del prodotto mentale","Malattia del prione","Obliterare","Necronegoziare","Nanoparticella involontaria","Periodo","Rimorso","Microrivelazione","Ricerca del povero","Sentinella metaforica","Macchina per le macchine","Congegno per malati","Mangiapietrame","Viadotto qualunque","Pietra di Pulsar","Pietra di legno","Sentiero dei miracoli","Citta del risentimento","Sala studi","Biblioliblioteca","Trasmigratore","Arciere di mais","Studioso generico","Globo della piramide","Cava di cristalloidi","Neroinina di Gulliver","Lago di ghiacciavite","Fossa Aberrante","Bomba mentale","Golem schizofrenico","Drago marino","Torturatore di Valdiria","Simulatore di finzioni","Inciampare"]:
 		test_assert(names.has(n),"carta Mente presente: "+n)
 	# mazzo Mente legale 30+terreno iniziale, IA Botanico 29+iniziale
-	test_assert(players[0].deck.size()+players[0].hand.size()==30,"mazzo Mente 30 carte totali in mano+mazzo, ottenuto %d"%(players[0].deck.size()+players[0].hand.size()))
+	test_assert(players[0].deck.size()+players[0].hand.size()==29,"mazzo Mente 29 in mano+mazzo + terreno iniziale in campo = 30, ottenuto %d"%(players[0].deck.size()+players[0].hand.size()))
 	test_assert(players[0].lanes[0].card.name=="Citta del risentimento","terreno iniziale Mente Citta del risentimento")
 	# setup campo
 	place_terrain(0,1,find_card("Lago di ghiacciavite"),true)
@@ -5492,13 +5510,17 @@ func run_mente_test():
 	var sent=spawn_creature(0,0,find_card("Sentinella metaforica"),true)
 	var stud=spawn_creature(0,0,find_card("Studioso generico"),true)
 	var drago=spawn_creature(0,1,find_card("Drago marino"),true)
-	test_assert(eff_atk(drago)==4 and eff_max_hp(drago)==2,"Marino nessun bonus: Drago 4/2 anche sul Lago, ottenuto %d/%d"%[eff_atk(drago),eff_max_hp(drago)])
+	test_assert(eff_atk(drago)==2 and eff_max_hp(drago)==2,"Marino nessun bonus: Drago 2/2 anche sul Lago, ottenuto %d/%d"%[eff_atk(drago),eff_max_hp(drago)])
 	test_assert(spawn_creature(0,1,find_card("Studioso generico"),true)==null,"Lago Marino: creatura non-Marina non puo' stare sul Lago")
+	test_assert(spawn_creature(0,1,find_card("Bollicine d'erba"),true)==null,"Lago Marino: token non-Marino non creato (clone/resurrezione stessa via spawn_creature)")
 	var fake_marino={"name":"Prova Marino Botanico","kind":"Creatura","cost":{"Botanico":1},"text":"Marino","atk":1,"hp":1,"prod":{},"slots":0,"subtype":"Bestia Marino","defensive":false}
 	var fm=spawn_creature(0,1,fake_marino,true)
 	test_assert(fm!=null,"Marino non-Mente sta sul Lago ignorando identita' di mana")
+	transform_creature(fm,"Poltiglia di carne")
+	test_assert(fm.hp<=0,"Lago: trasformazione non-Marina (Poltiglia) va al cimitero, niente token non-Marino sul Lago")
+	check_deaths()
 	if fm: players[0].lanes[1].creatures.erase(fm); fm.node.queue_free()
-	test_assert(eff_cost(0,find_card("Obliterare")).get("Generico",0)==0,"sconti Sentinella+Drago: Obliterare 1M1G -> 1M (generico azzerato), ottenuto %s"%str(eff_cost(0,find_card("Obliterare"))))
+	test_assert(eff_cost(0,find_card("Obliterare")).get("Generico",0)==0,"Obliterare costo bilanciato 1M senza generico, ottenuto %s"%str(eff_cost(0,find_card("Obliterare"))))
 	test_assert(eff_cost(0,find_card("Decafantasia del prodotto mentale")).get("Mente",0)==3,"sconti non toccano il mana elementale: Decafantasia resta 3M")
 	# conoscenza + Lago->Fossa
 	players[0].conoscenza=19
@@ -5538,7 +5560,7 @@ func run_mente_test():
 	# Bomba mentale swap + Inciampare via resolve_target
 	var golem=spawn_creature(0,0,find_card("Golem schizofrenico"),true)
 	swap_atk_def(golem)
-	test_assert(golem.atk==5 and golem.max_hp==3,"Bomba mentale scambia Golem 3/5 -> 5/3")
+	test_assert(golem.atk==4 and golem.max_hp==2,"Bomba mentale scambia Golem 2/4 -> 4/2, niente Espandi")
 	pending_target={"action":"inciampare","source":find_card("Inciampare")}
 	resolve_target({"kind":"Creatura","side":1,"lane":2,"ref":arc})
 	test_assert(arc.hp<=0,"Inciampare manda creatura al cimitero")
@@ -5567,7 +5589,8 @@ func run_mente_test():
 	test_press_choice("Necronegozia")
 	await get_tree().create_timer(0.4).timeout
 	test_assert(players[0].life==10,"Necronegoziare: chi countera NON guadagna vita, vita %d"%players[0].life)
-	test_assert(players[1].life==14,"Necronegoziare: il proprietario della Magia annullata guadagna 4 vita, vita IA %d"%players[1].life)
+	test_assert(players[1].life==13,"Necronegoziare: proprietario +4 vita, poi pesca di chi annulla innesca Fossa -1: vita IA %d"%players[1].life)
+	test_assert(players[0].hand.size()==1,"Necronegoziare: chi annulla pesca 1 (mano %d dopo aver giocato il counter)"%players[0].hand.size())
 	# Pila: Necronegoziare sul Necronegoziare avversario salva la Magia
 	players[1].hand=[find_card("Necronegoziare")]; players[1].mana={"Mente":2}
 	players[0].hand=[find_card("Necronegoziare")]; players[0].mana={"Mente":2}
@@ -5613,12 +5636,12 @@ func run_mente_test():
 	test_press_choice("Non pagare")
 	await get_tree().create_timer(0.4).timeout
 	test_assert(has_relic(0,"Globo della piramide")==null,"Mantenimento Globo non pagato: reliquia distrutta")
-	# Studia: Sala studi 3 turni Trascendenza + Studioso studiato
+	# Studia: Sala studi 2 turni Trascendenza + Studioso studiato
 	var sala=spawn_structure(0,0,find_card("Sala studi"),true)
 	if stud.covered_by: stud.covered_by.covered.erase(stud)
 	for li in 3: players[0].lanes[li].creatures.erase(stud)
 	stud.lane=0; players[0].lanes[0].creatures.append(stud)
-	stud.covered_by=sala; sala.covered.append(stud); stud.covered_turns=2; stud.hp=5; stud.max_hp=5; stud.studia_done=false; stud.transcendence=false; stud.dolore=false; stud.studiato=false; stud.depressed=false
+	stud.covered_by=sala; sala.covered.append(stud); stud.covered_turns=1; stud.hp=5; stud.max_hp=5; stud.studia_done=false; stud.transcendence=false; stud.dolore=false; stud.studiato=false; stud.depressed=false
 	phase_idx=1; run_phase(0)
 	test_assert(stud.transcendence and stud.studiato and stud.dolore,"Studia Sala studi: Trascendenza + Dolore + Studioso studiato (turns=%d hp=%d lane=%d)"%[stud.covered_turns,stud.hp,stud.lane])
 	var hand_dolore=players[0].hand.size(); var atk_dolore=eff_atk(stud)
@@ -5693,7 +5716,7 @@ func run_defender_test():
 	var negania=spawn_creature(0,0,find_card("Negania dei Fiori"),true)
 	var grande=spawn_creature(1,0,find_card("Grande uomo verdura"),true)
 	test_assert(maiale!=null and negania!=null and grande!=null,"setup scenario A: creature in campo")
-	test_assert(eff_atk(grande)==4 and grande.hp==5,"attaccante IA Grande uomo verdura 4/5")
+	test_assert(eff_atk(grande)==3 and grande.hp==4,"attaccante IA Grande uomo verdura 3/4")
 	ai_attack_with(grande,0) # non atteso: si ferma sulla scelta difensore
 	var shown=await test_wait_until(func(): return choice_panel.visible and choice_buttons.size()==3)
 	test_assert(shown,"UI scelta difensore visibile con 3 opzioni (2 difensori + non difendere)")
@@ -5714,11 +5737,11 @@ func run_defender_test():
 			test_assert(err==OK,"screenshot-difensore.png salvato in "+path)
 	test_assert(test_press_choice("Negania dei Fiori"),"premuto bottone vero: Difendi con Negania dei Fiori")
 	var resolved=await test_wait_until(func(): return not players[0].lanes[0].creatures.has(negania))
-	test_assert(resolved,"Negania (3/3) morta bloccando Grande (4): rimossa dalla lane")
+	test_assert(resolved,"Negania (2/2) morta bloccando Grande (3): rimossa dalla lane")
 	test_assert(players[0].graveyard.has(negania.card),"Negania al cimitero")
-	test_assert(grande.hp==2,"Grande uomo verdura a 2 vita (5-3 risposta Negania), ottenuto %d"%grande.hp)
+	test_assert(grande.hp==2,"Grande uomo verdura a 2 vita (4-2 risposta Negania), ottenuto %d"%grande.hp)
 	test_assert(players[0].life==22,"vita giocatore intatta difendendo: 22, ottenuto %d"%players[0].life)
-	test_assert(maiale.hp==2,"altro difensore Maiale intatto a 2 vita")
+	test_assert(maiale.hp==1,"altro difensore Maiale intatto a 1 vita")
 	# --- Scenario B: IA attacca lane 1, giocatore sceglie Non difendere ---
 	place_terrain(0,1,find_card("Praterie"),true)
 	place_terrain(1,1,find_card("Praterie"),true)
@@ -5731,7 +5754,7 @@ func run_defender_test():
 	test_assert(test_press_choice("Non difendere"),"premuto bottone vero: Non difendere")
 	resolved=await test_wait_until(func(): return players[0].life==20)
 	test_assert(resolved,"danno diretto subito: vita 22-2=20, ottenuto %d"%players[0].life)
-	test_assert(maiale2.hp==2,"Maiale non usato come difensore: intatto a 2 vita")
+	test_assert(maiale2.hp==1,"Maiale non usato come difensore: intatto a 1 vita")
 	test_assert(cavalier.hp==2,"Cavalier Arbusto intatto a 2 vita (nessuna risposta)")
 	# --- IA: lethal check, niente suicidi, difensore ottimale ---
 	grande.attacked=false; cavalier.attacked=false
@@ -5744,7 +5767,7 @@ func run_defender_test():
 	test_assert(ai_attack_lane_score(maiale_ia,2)<0.0,"niente attacco suicida: Maiale IA in lane Negania punteggio %.1f < 0"%ai_attack_lane_score(maiale_ia,2))
 	place_terrain(1,2,find_card("Praterie"),true)
 	var grande2=spawn_creature(1,2,find_card("Grande uomo verdura"),true)
-	test_assert(ai_choose_defender(grande2,[negania2])==null,"difensore IA ottimale: non sacrifica Negania 3/3 contro Grande fresco 4/5 per 4 danni a vita 22")
+	test_assert(ai_choose_defender(grande2,[negania2])==null,"difensore IA ottimale: non sacrifica Negania 2/2 contro Grande fresco 3/4 per 3 danni a vita 22")
 	players[0].life=2
 	test_assert(ai_choose_defender(grande,[maiale])==maiale,"difensore IA: blocca sempre il lethal anche col Maiale")
 	players[0].life=20
@@ -5795,7 +5818,7 @@ func run_ai_turn_test():
 		if cr.card.name=="Negania dei Fiori": negania_in_play=true
 	test_assert(negania_in_play,"IA ha giocato Negania dei Fiori dalla mano")
 	test_assert(players[0].life==21,"IA ha attaccato faccia nella lane libera col Maiale (1 danno): vita giocatore 21, ottenuto %d"%players[0].life)
-	test_assert(player_maiale.hp==2 and ia_maiale.hp==2,"niente scambio pari Maiale contro Maiale: entrambi intatti")
+	test_assert(player_maiale.hp==1 and ia_maiale.hp==1,"niente scambio pari Maiale 1/1 contro Maiale: entrambi intatti")
 	if test_failures.is_empty():
 		print("TEST_AI_TURN_PASS")
 		get_tree().quit(0)

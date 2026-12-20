@@ -157,7 +157,7 @@ Causa vera: l'animazione di piazzamento scalava l'intero nodo terreno a 1.34x1.3
 Pergamena animata in alto a destra (entra con scala/rotazione/fade, esce da sola dopo qualche secondo se non fissata): avvisa pesca, fasi, produzione, pagamenti, effetti attivati/risolti, danni, cure, distruzioni, scelte richieste, mosse illegali con motivo, mana bruciato, vittorie. Pulsanti Fissa/Chiudi, linguetta "Registro" per richiamarla, coda leggibile con scroll, colori per tipo evento. Le scelte si presentano su pergamena con faccia carta vera, icona e animazione, non testo piatto.
 
 ### Meccaniche implementate con animazione/suono
-Ogni effetto ha feedback visivo (testo fluttuante colorato, anelli, particelle, germogli, spore, alone, burst di trasformazione, scosse) e SFX procedurali puliti: Upgrade G.R. Imperfect->0.1->0.2->Perfect e Ingegnere->Mk II con esperienza 25%/20%, contatori e Trascendenza; Germoglia esponenziale (1,2,4... difesa strutture); Bonosmaitropekia copia le azioni pagate in vegetali e muore diventando Piccolo uomo verdura; Sede del seme livelli 10/20/30 (4 e 7 Botanico); Frassino dell'impiccato d6 dopo 3 turni, Aberrazione filiforme; Vegefabbrica furto creatura avversaria con danno/turno; Treno dei tulipani scambio struttura e +1 vegetale; Serra di Yuva token Cubo di pseudohumus senza limite che annullano effetti con anello che si chiude; Mercato conversioni e resurrezione Agricoltore; Trascendenza (attacca tutto, non attaccabile senza, Giardini superiori); Solace dal cimitero (clicca un tuo terreno, 3 vegetali); Incorruttibile non bersagliabile; Rinvigorisci +1 a ogni produzione vegetali; infezione Parassita con spore e diffusione a 3 vegetali; Florastasia attacco/vita = vegetali, creature Incorruttibili, morte Rinvigorisci; Falciatore 1/2/3 vegetali per 1/2/3 danni (3 anche al giocatore); ingranaggi con contenimento; terreni Luce/Meccanico speciali e maledetti (Luria cure, Rovine scelta distruzione/vita e pesca se vuota, Foresta spiriti animali cura e +1/+1, Monti riuso magie, Yorkweather +1/+1 a slot pieni, Centrale sacrifici sconto Robot, Big EB +2/+2 e penalità); V.C.34 inversione attacco/vita, buff e trasformazione in Rottami; Olio riparazione struttura difensiva o Robot +1/+1 doppio colpo; Casa fungo clone Bestia; Triste castello uscita a pagamento con Incorruttibile+Rinvigorisci; Cavalier Arbusto si sacrifica per salvare una struttura; Bombospino contenitore 5 e morte oltre limite; Cubo convertitore 4 vegetali=1 mana Botanico; Ripristino del Paesaggio; Carnificazione; Florealizzazione; Aggrovigliare; Rosario; Sacca di Poter uno/due bersagli; Lillà oscuro; Draghetto, Giardini superiori, Tempio del sacrificio, Caverna +1 vita massima, Granaio cura, Praterie +1 vita a slot pieni, Campi giurati, Promontorio conversione mana in vegetali, Purghe danno agli attaccanti, Negania solo su terreno SOLO Botanico. 65 carte nel pool, 65 facce uniche, accessori 3D specifici per le carte nuove.
+Ogni effetto ha feedback visivo (testo fluttuante colorato, anelli, particelle, germogli, spore, alone, burst di trasformazione, scosse) e SFX procedurali puliti: Upgrade G.R. Imperfect->0.1->0.2->Perfect e Ingegnere->Mk II con esperienza 25%/20%, contatori e Trascendenza; Germoglia esponenziale (1,2,4... difesa strutture); Bonosmaitropekia copia le azioni pagate in vegetali e muore diventando Piccolo uomo verdura; Sede del seme livelli 10/20/30 (4 e 7 Botanico); Frassino dell'impiccato d6 dopo 3 turni, Aberrazione filiforme; Vegefabbrica furto creatura avversaria con danno/turno; Treno dei tulipani scambio struttura e +1 vegetale; Serra di Yuva token Cubo di pseudohumus senza limite che annullano effetti con anello che si chiude; Mercato conversioni e resurrezione Agricoltore; Trascendenza (attacca tutto, non attaccabile senza, Giardini superiori); Solace dal cimitero (clicca un tuo terreno, 4 vegetali); Incorruttibile non bersagliabile; Rinvigorisci +1 a ogni produzione vegetali; infezione Parassita con spore e diffusione a 3 vegetali; Florastasia attacco/vita = vegetali, creature Incorruttibili, morte Rinvigorisci; Falciatore 1/2/3 vegetali per 1/2/3 danni (3 anche al giocatore); ingranaggi con contenimento; terreni Luce/Meccanico speciali e maledetti (Luria cure, Rovine scelta distruzione/vita e pesca se vuota, Foresta spiriti animali cura e +1/+1, Monti riuso magie, Yorkweather +1/+1 a slot pieni, Centrale sacrifici sconto Robot, Big EB +1/+1 e penalità); V.C.34 inversione attacco/vita, buff e trasformazione in Rottami; Olio riparazione struttura difensiva o Robot +1/+1 doppio colpo; Casa fungo clone Bestia; Triste castello uscita a pagamento con Incorruttibile+Rinvigorisci; Cavalier Arbusto si sacrifica per salvare una struttura; Bombospino contenitore 5 e morte oltre limite; Cubo convertitore 4 vegetali=1 mana Botanico; Ripristino del Paesaggio; Carnificazione; Florealizzazione; Aggrovigliare; Rosario; Sacca di Poter uno/due bersagli; Lillà oscuro; Draghetto, Giardini superiori, Tempio del sacrificio, Caverna +1 vita massima, Granaio cura, Praterie +1 vita a slot pieni, Campi giurati, Promontorio conversione mana in vegetali, Purghe danno agli attaccanti, Negania solo su terreno SOLO Botanico. 65 carte nel pool, 65 facce uniche, accessori 3D specifici per le carte nuove.
 
 ### Simulazione IA contro IA
 Numeri storici del simulatore separato `tools/simulate.gd` (mazzo 40, vita 25): primo 52, secondo 48 su 100. Non aggiornato: vedi nota sopra.
@@ -204,7 +204,7 @@ Verificato e reso coerente in regole, UI e facce carta: **capacità base 0** sen
 
 ### Test automatizzato scelta difensore (+ turno IA)
 Harness in `scripts/main.gd`, flag CLI, partita vera con seed fisso:
-- `godot --headless --path . -- --test-defender` — avvia la partita, forza un attacco IA (Grande uomo verdura 4/5) con due difensori disponibili, preme il bottone vero "Difendi con Negania dei Fiori" della UI carte vere e verifica: Negania morta al cimitero, Grande a 2 vita, vita giocatore intatta; poi secondo attacco IA e bottone vero "Non difendere": 2 danni diretti, difensore e attaccante intatti. In più assert su lethal check, niente attacco suicida, difensore IA ottimale/non-blocco/blocco lethal, e contenimento ingranaggi 0/10/20/30 con UI `Ingranaggi 30/30` e perdita eccedenza a distruzione contenitori. 30 assert, exit code 0/1.
+- `godot --headless --path . -- --test-defender` — avvia la partita, forza un attacco IA (Grande uomo verdura 3/4) con due difensori disponibili, preme il bottone vero "Difendi con Negania dei Fiori" della UI carte vere e verifica: Negania morta al cimitero, Grande a 2 vita, vita giocatore intatta; poi secondo attacco IA e bottone vero "Non difendere": 2 danni diretti, difensore e attaccante intatti. In più assert su lethal check, niente attacco suicida, difensore IA ottimale/non-blocco/blocco lethal, e contenimento ingranaggi 0/10/20/30 con UI `Ingranaggi 30/30` e perdita eccedenza a distruzione contenitori. 30 assert, exit code 0/1.
 - `godot --headless --path . -- --test-ai-turn` — turno IA completo end-to-end: gioca Negania dalla mano, attacca faccia nella lane libera invece dello scambio pari, controllo torna al giocatore. 4 assert.
 - Screenshot scelta difensore: con rendering vero (qui Xvfb 1920x1080) lo stesso `--test-defender` salva `screenshot-difensore.png` (1920x1080, verificato a vista: pannello pergamena, facce vere Maiale/Negania/Grande, bottoni leggibili, difensori evidenziati sul campo). In `--headless` puro lo screenshot è saltato e dichiarato nel log: il driver dummy non renderizza.
 - Screenshot principale `screenshot-1920x1080.png` rigenerato dopo il cambio UI ingranaggi (mostra `Ingranaggi 0/0`, vita 22).
@@ -259,18 +259,18 @@ Harness in `scripts/main.gd`, flag CLI, partita vera con seed fisso:
 - **Magia reliquia**: resta in campo come oggetto cliccabile (Congegno, Pietre, Trasmigratore, Globo, Angelus), con modello unico, menu al click dove attivabile.
 - **Conoscenza/Espandi**: risorsa giocatore in UI (`Conoscenza N`), Espandi = +1 (Organigramma +3, Bomba/Torturatore/Golem-che-uccide/Dolore/Città-con-Studioso +1). Lago a 20 conoscenze diventa Fossa Aberrante in campo (contenuti conservati); Fossa: ogni carta pescata = 1 danno all'avversario. Cava: quando l'avversario pesca, scelta di usare 2 conoscenze per pescare. Neroinina: mantenimento 1 conoscenza.
 - **Marino**: Drago/Torturatore +1/+1 su Lago/Fossa (terreni Marino).
-- **Studia**: Sala studi = Trascendenza dopo 3 turni coperta + Dolore (1 danno/turno alla coperta ed espandi); Biblioliblioteca = Rianimazione dopo 3 turni (ritorna in campo una volta da morta). Studioso studiato +1/+1.
+- **Studia**: Sala studi = Trascendenza dopo 2 turni coperta + Dolore (1 danno/turno alla coperta ed espandi); Biblioliblioteca = Rianimazione dopo 2 turni (ritorna in campo una volta da morta). Studioso studiato +1/+1.
 - **Ossessione**: coperta 2 turni in Macchina per le macchine: +2 attacco, deve attaccare (IA la prioritizza, registro ricorda al giocatore). Macchina attivabile: scarta una carta, guarda la mano avversaria (facce vere).
 - **Viaggiare**: Studioso si sposta su un altro proprio terreno dal menu (1/turno). **Ostruisci** (Decafantasia): guarda mano avversaria, scegli la carta da far scartare. **Depresse**: creatura nel Triste castello depressa, non attacca; all'uscita si libera (con Incorruttibile/Rinvigorisci esistenti).
 - **Prione contagioso**: trappola infetta l'attaccante, -1/-1 ogni turno (fase continuativi) e contagia un'altra creatura della lane. **Nanoparticella**: dado d6 animato nel registro, dispari = chi attacca scarta a caso e sacrifica una creatura a scelta.
 - **Counter**: Obliterare annulla creatura/struttura avversaria appena giocata (scelta con carte vere per il giocatore, IA countera se valore ≥6.5 o costo ≥4); Necronegoziare annulla Magia avversaria e guadagni vita pari al costo (IA countera costo ≥3 o magie impattanti). Giocati a mano restano in mano con avviso: sono solo risposte. Nota: le trappole restano senza risposta rapida come da regola esistente.
 - **Angelus Novus**: reliquia senza statistiche; vita <10 non perdi (anche ≤0), vita >11 perdi subito, cure Luce (es. Rosario, Luria) diventano danni per il proprietario. Giocarlo a vita >11 chiede conferma esplicita.
-- **Globo della piramide**: mantenimento 3 vita, nessuno può attaccare (giocatore, IA, strutture). **Arciere di mais**: attacca solo lane laterali (0/2), mai il centro, anche contro strutture; IA lo sa.
-- **Mantenimenti vita/conoscenza/mana con opzione non pagare = distruzione**: Globo 3 vita, Pietra di legno 1 vita, Neroinina 1 conoscenza (terreno distrutto con contenuti), Golem 1 Generico (muore), in Fase mantenimenti normali con scelta a carte vere; IA paga solo se sensato.
+- **Globo della piramide**: mantenimento 1 vita, nessuno può attaccare (giocatore, IA, strutture). **Arciere di mais**: attacca solo lane laterali (0/2), mai il centro, anche contro strutture; IA lo sa.
+- **Mantenimenti vita/conoscenza/mana con opzione non pagare = distruzione**: Globo 1 vita, Pietra di legno 1 vita, Neroinina 1 conoscenza (terreno distrutto con contenuti), Golem 1 Generico (muore), in Fase mantenimenti normali con scelta a carte vere; IA paga solo se sensato.
 - **Terreni qualunque**: Viadotto (2) e Sentiero (1) producono mana di un elemento a scelta (scelta a carte vere; IA sceglie l'elemento più richiesto dalla mano) e accettano qualsiasi identità di creatura. Pietra di Pulsar +2 Generico/turno, Pietra di legno +1 qualunque/turno.
 - **Sconti**: Sentinella -1 Mente a tutte le tue carte Mente, Drago marino -1 Mente alle Magie Mente (cumulativi, min 0).
 - **Altre**: Periodo pesca; Rimorso pesca+scarta a scelta; Microrivelazione guarda 4 scegli 1; Ricerca del povero cerca Magia; Simulatore cerca Terreno; Mangiapietrame pesca 2 -2 vita; Congegno: a morte di tua creatura/struttura scelta paga 3 vita e pesca; Trasmigratore sacrificabile per spostare una creatura; Bomba mentale scambia attacco/difesa (bersaglio a click) + espandi; Torturatore entra: distruggi trappola o scarto casuale avversario + espandi; Inciampare manda al cimitero creatura bersaglio (click, rispetta Incorruttibile).
-- **Mazzo Mente sensato (giocatore, 30 carte)**, IA resta Botanico: terreno iniziale Città del risentimento; terreni Cava, Neroinina, Lago, Viadotto, Sentiero, Monti dei miracoli; strutture Sala studi, Biblioliblioteca, Macchina per le macchine; creature Studioso x3, Sentinella x2, Arciere x1 (giocabile su Viadotto/Sentiero qualunque), Golem x2, Drago, Torturatore; magie Periodo x2, Rimorso, Microrivelazione, Decafantasia, Bomba mentale, Inciampare, Obliterare, Malattia del prione, Pietra di legno, Trasmigratore. Fuori mazzo (nel pool): Angelus (6 Luce irraggiungibile con questo mazzo), Organigramma, Globo, Congegno, Pietra di Pulsar, Mangiapietrame, Ricerca, Simulatore, Necronegoziare, Nanoparticella, Fossa (solo trasformazione).
+- **Mazzo Mente sensato (giocatore, 30 carte)**, IA resta Botanico: terreno iniziale Città del risentimento; terreni Cava, Neroinina, Lago, Viadotto, Sentiero, Monti dei miracoli; strutture Sala studi, Biblioliblioteca, Macchina per le macchine; creature Studioso x3, Sentinella x2, Arciere x1 (giocabile su Viadotto/Sentiero qualunque), Golem x2, Drago, Torturatore; magie Periodo x2, Rimorso, Microrivelazione, Decafantasia, Bomba mentale, Inciampare, Obliterare, Malattia del prione, Pietra di legno, Trasmigratore. Fuori mazzo (nel pool): Angelus (4 Luce, fuori mazzo), Organigramma, Globo, Congegno, Pietra di Pulsar, Mangiapietrame, Ricerca, Simulatore, Necronegoziare, Nanoparticella, Fossa (solo trasformazione).
 
 ### Test e screenshot Mente
 - `godot --headless --path . -- --test-mente`: pool 101, facce esistenti, mazzo Mente 30, Marino, sconti, Lago->Fossa a 20, danno Fossa in pesca, Angelus (cura Luce=danno, <10 non perdi, >11 perdi), Globo niente attacchi, Arciere laterali, Bomba swap, Inciampare, Prione, dado Nanoparticella, Obliterare IA, Necronegoziare con bottone vero (+4 vita), Ostruisci scarto scelto, Ricerca, mantenimento Globo non pagato=distruzione, Studia Trascendenza/studiato, Ossessione, Viaggiare, UI Conoscenza. PASS (qui Godot 4.3 headless).
@@ -278,7 +278,7 @@ Harness in `scripts/main.gd`, flag CLI, partita vera con seed fisso:
 
 ### Onestà: ambiguità interpretate e limiti (da confermare da Leonardo)
 - Testi completi recuperati dal riassunto del coordinatore, non dai messaggi originali: **Organigramma della disperazione** effetto non specificato nel riassunto, interpretato "Espandi conoscenza 3, pesca 2". Da confermare.
-- **Espandi** interpretato +1 conoscenza; **Marino** +1/+1 su terreno Marino; **Ossessione** +2 attacco e deve attaccare (per il giocatore è un promemoria nel registro, non forzatura); **Dolore** 1 danno/turno alla coperta in Sala studi + espandi; **Studia Rianimazione** durata 3 turni come Trascendenza; **Depressa** non attacca finché nel castello. Tutte interpretazioni dichiarate.
+- **Espandi** interpretato +1 conoscenza; **Marino** +1/+1 su terreno Marino; **Ossessione** +2 attacco e deve attaccare (per il giocatore è un promemoria nel registro, non forzatura); **Dolore** 1 danno/turno alla coperta in Sala studi + espandi; **Studia Rianimazione** durata 2 turni come Trascendenza; **Depressa** non attacca finché nel castello. Tutte interpretazioni dichiarate.
 - Angelus: "vita <10 non perdi" applicato anche a vita ≤0 finché resta in campo; se viene distrutto a vita ≤0 perdi subito. Cure Luce invertite solo per cure di carte con identità Luce (Rosario, Luria).
 - Counter Obliterare risolve appena la carta entra (prima degli effetti di entrata come Torturatore): non è una vera pila/stack; Necronegoziare prima del Cubo di pseudohumus. Trappole Prione/Nanoparticella non interrompono l'attacco (a differenza di Semitrappola/Confinamento) salvo sacrificio dell'attaccante.
 - Bomba mentale: scambia attacco e vita massima, vita corrente portata alla nuova massima. Sacrificio Nanoparticella: creatura a scelta di chi attacca. Città del risentimento: +1 conoscenza per carta pescata se uno Studioso è in quella lane. Mantenimenti in Fase mantenimenti normali (dopo le produzioni, così il Golem può pagare 1 Generico prodotto).
@@ -300,11 +300,11 @@ Nota testi carta: nessuna fonte unica `carte-testi` presente in workspace al mom
 
 **Questa sezione sostituisce le descrizioni Mente qui sopra dove divergono.**
 
-- **Fonte unica testi**: `../carte-testi.json` (+ copia `carte-testi.json`/`carte-testi.md` in questa cartella). Testi di tutte le 101 carte riscritti con templating uniforme (timing/innesco/continuo/attivata, costo, bersaglio, durata), parole chiave definite una volta nel glossario (28 voci). Rigenerare: `python3 tools/sync_carte_testi.py` (allinea tipo/costo/statistiche/testo in `scripts/main.gd`, rigenera `carte-testi.md`) poi `python3 tools/generate_cards.py` (101 facce, testo completo: il font si riduce finché entra, mai troncato). Il simulatore carica la stessa fonte e un test verifica coerenza tipo/costo di ogni carta.
+- **Fonte unica testi**: `../carte-testi.json` (+ copia `carte-testi.json`/`carte-testi.md` in questa cartella). Testi di tutte le 101 carte riscritti con templating uniforme (timing/innesco/continuo/attivata, costo, bersaglio, durata), parole chiave definite una volta nel glossario (28 voci). Rigenerare: `python3 tools/sync_carte_testi.py` (allinea tipo/costo/testo/atk/vita/produzione/slot Struttura in `scripts/main.gd`, rigenera `carte-testi.md` e la copia JSON) poi `python3 tools/generate_cards.py` (101 facce, testo completo: il font si riduce finché entra, mai troncato). Il simulatore carica la stessa fonte e un test verifica coerenza tipo/costo di ogni carta.
 - **Conoscenza**: «Espandi la conoscenza» = 1+espansioni precedenti (1,2,3…), gratis, senza costo in vita. Azione separata (bottone «CONOSCENZA: GUARDA», 1/turno): paghi X vita, 1≤X≤conoscenza, guardi le prime X carte; la conoscenza non si spende per guardare. IA Cava accumula se ha il Lago e conoscenza <20. Fossa Aberrante nel simulatore: da 3–17 a 101–141 volte su 2000 partite.
 - **Angelus Novus**: creatura mitica leggendaria 0/1, non può attaccare (non più reliquia). Vita <10 prima del danno letale: non perdi, resti a 1. Vita esattamente 10 o 11: regole normali. Vita >11: perdi subito (anche appena giocato, con conferma). Cure da carte Luce invertite in danno.
 - **Marino**: nessun bonus. Lago e Fossa ospitano solo creature Marine; una Marina ci sta anche senza identità di mana coincidente (Marino non-Mente sul Lago legale); non-Marine rifiutate.
-- **Ossessione/Dolore/Rianimare/Studia**: Ossessione torna a metà attacco/vita (difetto, min 1), muore da 1/1. Dolore: danno subito = −1 attacco permanente + pesca. Biblioliblioteca dà Rianimare. Studia 3 turni, uscita bloccata prima; Depressa generalizzata (esce pagando il costo di evocazione).
+- **Ossessione/Dolore/Rianimare/Studia**: Ossessione torna a metà attacco/vita (difetto, min 1), muore da 1/1. Dolore: danno subito = −1 attacco permanente + pesca. Biblioliblioteca dà Rianimare. Studia 2 turni, uscita bloccata prima; Depressa generalizzata (esce pagando il costo di evocazione).
 - **Organigramma/capienza**: effetto vero (1 creatura per Struttura vuota, identità/Marino rispettati, altre scoperte al cimitero, coperte Depresse). Capienza 2 creature per Struttura imposta in drag&drop e IA.
 - **Macchina per le macchine**: 1/turno per ciascuna Macchina. **Nanoparticella**: dado a inizio turno del controllore, entrambi scartano a caso e sacrificano a scelta, resta in campo. **Prione**: scatta su uccisione per danno, contagio per contatto.
 - **Pila di risposta vera**: annuncio → risposte → risposta alla risposta → LIFO; costi all'annuncio non rimborsati. Obliterare prima degli effetti di entrata; Necronegoziare può counterare un counter, vita al proprietario della Magia annullata; Cubo di pseudohumus solo abilità attivate/innescate (non attacchi/magie), token Serra senza limite.
@@ -313,18 +313,55 @@ Nota testi carta: nessuna fonte unica `carte-testi` presente in workspace al mom
 - **Pool Luce/Meccanico PROXY**: mancano creature/strutture/magie proprie per mazzi puri; gli splash sono dichiarati, nessuna carta inventata in silenzio (dettaglio in `carte-testi.json` → `proxy_pool` e appendice PDF).
 - **Verifiche qui (Godot 4.3)**: import headless pulito (0 SCRIPT ERROR); `--test-mente` 82 PASS, `--test-defender` 30 PASS, `--test-ai-turn` PASS; screenshot 1920×1080 Xvfb con bottone Conoscenza. **Non verificabile qui**: partita manuale e audio sul Godot 4.7 di Leonardo, bilanciamento con umani.
 
-## Proposte bilanciamento Compito B (2026-12-20, DA APPROVARE Leonardo)
+## Bilanciamento approvato e applicato (2026-12-20)
 
-Applicate in `scripts/main.gd` e nel simulatore per test, dai dati audit
-(dettaglio in `../simulatore/README.md`, sezione Compito B): Mente-aggro
-ottimizzato vinceva 87–93% contro i mazzi base e ~83% contro liste
-ottimizzate avversarie; causa principale la produzione dei terreni Mente
-(Città iniziale 2 mana contro 1 degli altri inizi).
-Cambi carta per carta: **Viadotto qualunque slot 4→2; Sentiero dei miracoli
-slot 3→2; Città del risentimento 2→1 Mente; Cava di cristalloidi 2→1;
-Neroinina di Gulliver 3→2; Lago di ghiacciavite 4→3 Mente** (Fossa Aberrante
-invariata 5 Mente/2 slot/soglia 20); **Golem schizofrenico 3/5→3/4;
-Drago marino 4/2→3/2; Torturatore di Valdiria 5/3→4/3**.
-Post-cambio (simulatore, 2000/cella): Mente-aggro vs Botanico-aggro 53,0%,
-vs lista Botanico ottimizzata 47,5%. Se Leonardo non approva, si revertano
-questi 9 numeri in entrambi i posti. NON pushato da questo compito.
+Approvato da Leonardo e applicato ovunque: simulatore (`../simulatore/`,
+fonte numerica `CARDS`/`BAL`/`BILANCIAMENTO_COSTI`), fonte unica testi
+`../carte-testi.json` (+ copia e `carte-testi.md` qui), definizioni e logica
+effetti in `scripts/main.gd`, facce carta (`tools/generate_cards.py`, ora con
+slot Struttura sui Terreni) e appendice PDF. Nessuna marcatura di proposta
+resta in vigore: questi sono i valori correnti.
+
+Cambi principali (prima → dopo): Negania dei Fiori 3/3 → 2/2 e max +1 mana
+per lane (non si cumula); Arciere di mais 3/1 costo 2 → 2/1 costo 3; Grande
+uomo verdura 4/5 costo 4 e 5 vegetali alla morte → 3/4 costo 5 e 3 vegetali;
+Golem schizofrenico attacco 3 → 2 (2/4); Drago marino 3/2 costo 5 → 2/2
+costo 6; Torturatore di Valdiria 4/3 costo 4 → 3/3 costo 5; Cavalier
+Arbusto costo 3 → 4, Solace 3 → 4 vegetali; Florucertola costo 4 → 5, pompa
+1 → 2 vegetali per +1 attacco; Maiale vita 2 → 1; Bombospino vita 4 → 3;
+V.C. 34 3/1 costo 3 → 2/1 costo 4; Bolle d'erba 2 token Bollicine → 1;
+Rosario +2 vita massima/recupero → +1/+1; Big EB 7600 aura +2/+2 → +1/+1;
+Serra di Yuva slot 1 → 0; Foresta degli spiriti animali slot 1 → 0; Rovine
+proibite produzione 3 → 2 Luce; Viadotto qualunque slot 2 → 1; Sentiero dei
+miracoli slot 2 → 1; Lago di ghiacciavite produzione 3 → 2 Mente;
+Falciatore per disabilitazioni costo 3 → 4; Florealizzazione costo 3 → 4;
+Inciampare costo 3 → 4; Bomba mentale costo 2 → 4 e niente più Espandi la
+conoscenza; Mangiapietrame costo 2 → 3; Olio per guarnizioni costo 3 → 4;
+Studioso generico costo 1 → 2; Mercato produce 1 Botanico con 1 slot
+Struttura, mana per 2 → 1 vegetale, resurrezione Agricoltore 3 → 2 vegetali;
+Globo della piramide mantenimento 3 → 1 vita; Carnificazione solo creature
+scoperte (coperte salve), Poltiglia di carne 2/1 → 2/2; Organigramma della
+disperazione 6 → 4 Generico; Sacca di Poter 3 Botanico → 1 Botanico + 1
+Generico, seconda cura 2 → 1 vegetale; Bonosmaitropekia 6 mana + 3 vegetali
+→ 4 mana + 3 vegetali; Raffinamento BioTech costo aggiuntivo 5 ingranaggi
+→ 0, counter dopo 3 → 2 turni coperta per 5 → 3 ingranaggi; Angelus Novus
+6 → 4 Luce; Aggrovigliare 2 Botanico/2 turni → 1 Botanico + 1 Generico/3
+turni; Sede del seme 2 Botanico → 1 Botanico + 1 Generico; Casa fungo costo
+3 → 2, clone 5 → 3 vegetali; Treno dei tulipani 1 Botanico + 1 Generico →
+1 Generico; Sala studi/Biblioliblioteca 2 Mente → 1 Mente + 1 Generico,
+Studia 3 → 2 turni; Obliterare 1 Mente + 1 Generico → 1 Mente;
+Necronegoziare: chi annulla pesca 1 carta. Allineati anche i bilanciamenti
+precedenti già nel simulatore: Viadotto/Sentiero slot (da 4/3 originari a
+1/1), Città del risentimento e Cava di cristalloidi produzione 2 → 1 Mente,
+Neroinina di Gulliver 3 → 2 Mente, Lago da 4 a 2 Mente, statistiche
+Drago/Torturatore/Golem dai valori originari a quelli sopra. IA Godot:
+terreni, poi creature prima delle strutture, poi magie (come simulatore).
+Fix Lago/Fossa: token, clone e resurrezioni non-Marino bloccati in
+`spawn_creature`; trasformazioni in forma non-Marina su Lago/Fossa vanno al
+cimitero (`transform_creature`); spostamenti verso lane illegali rifiutati.
+
+Validazione simulatore (numeri riportati dal bilanciamento): mazzo vincitore
+67 su 100, aggro contro controllo 65/35, crash 0, controllo forte/debole
+90 su 100. **Obiettivo di equilibrio non raggiunto**: il vincitore resta a
+67 e l'aggro resta favorito 65/35 contro il controllo; questi numeri sono
+lo stato misurato, non un pareggio ottenuto. NON pushato da questo compito.

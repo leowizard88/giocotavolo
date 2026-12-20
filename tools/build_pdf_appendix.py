@@ -64,14 +64,14 @@ amb=[
  ("Conoscenza","Espandi = 1+espansioni precedenti (1,2,3…), gratis. Guardare le carte è azione separata: 1/turno paghi X vita (1≤X≤conoscenza) e guardi le prime X; la conoscenza non si spende per guardare. Fossa Aberrante: da 3–17 volte su 2000 partite a 101–141 su 2000 (simulatore, posti scambiati)."),
  ("Angelus Novus","Creatura mitica leggendaria 0/1, non può attaccare. Vita <10 prima del danno letale: non perdi, resti a 1. Vita esattamente 10 o 11: regole normali. Vita >11: perdi subito. Cure da carte Luce invertite in danno."),
  ("Marino","Nessun bonus statistiche. Terreno Marino (Lago e Fossa) ospita solo creature Marine; una Marina ci sta anche se l'identità di mana non coincide (Marino non-Mente sul Lago: legale)."),
- ("Ossessione / Dolore / Rianimare","Ossessione: a morte torna scoperta con attacco/vita dimezzati (difetto, min 1), muore definitivamente da 1/1. Dolore (Sala studi): quando subisce danno, −1 attacco permanente e il controllore pesca. Rianimare (Biblioliblioteca): sacrifica per rianimare dal cimitero. Studia: 3 turni coperta, non si esce prima."),
+ ("Ossessione / Dolore / Rianimare","Ossessione: a morte torna scoperta con attacco/vita dimezzati (difetto, min 1), muore definitivamente da 1/1. Dolore (Sala studi): quando subisce danno, −1 attacco permanente e il controllore pesca. Rianimare (Biblioliblioteca): sacrifica per rianimare dal cimitero. Studia: 2 turni coperta, non si esce prima."),
  ("Organigramma / capienza","1 creatura per Struttura vuota (identità di lane e Marino rispettati), le altre scoperte al cimitero, tutte le coperte Depresse. Capienza generale: 2 creature per Struttura, imposta in gioco e simulatore."),
  ("Macchina per le macchine","Attivata una volta per turno per ciascuna Macchina: scarta una carta, guarda la mano avversaria."),
  ("Nanoparticella involontaria","Dado a inizio turno del controllore; dispari: ogni giocatore scarta a caso e sacrifica una creatura a scelta (anche coperta). Resta in campo; non scatta sull'attacco."),
  ("Pila di risposta","Carta/abilità annunciata → risposte rapide/Cubo legali → risposta alla risposta → risoluzione LIFO. Costi pagati all'annuncio, non rimborsati. Obliterare annulla prima degli effetti di entrata; Necronegoziare può annullare un counter avversario; la vita di Necronegoziare va al proprietario della Magia annullata. Cubo di pseudohumus annulla solo abilità attivate/innescate, non attacchi né carte giocate; token Serra senza limite."),
  ("Arciere di mais","Dalla lane laterale attacca solo la propria lane; dal centro attacca una laterale; mai il centro. Un attaccante avversario dal centro può deviare su un Arciere laterale scoperto."),
  ("Sconti / Viadotto / Pietra di legno / Città / Microrivelazione","Sentinella e Drago marino: −1 generico (non Mente), cumulativi, min 0. Viadotto produce 2 generici. Pietra di legno: attivata 1/turno +1 mana qualunque, −1 vita. Città: Espandi a ogni pesca solo con una creatura che sta Studiando in quella lane. Microrivelazione: due modi (altre scartate / altre in fondo + scarta)."),
- ("Costi tenuti come implementati","Praterie produce Botanico; Granaio/Caverna 1 generico; Maiale 1 Botanico+1 generico; Rosario 1 Luce (+2 vita massima permanente e recupera 2); Confinamento 2 generici; Ripristino 3 generici; Carnificazione 4 generici; Promontorio Fatato produce 1 Botanico. Se Leonardo vuole i valori delle vecchie pagine, vanno cambiati in carte-testi.json e risincronizzati."),
+ ("Costi tenuti come implementati","Praterie produce Botanico; Granaio/Caverna 1 generico; Maiale 1 Botanico+1 generico; Rosario 1 Luce (+1 vita massima permanente e recupera 1); Confinamento 2 generici; Ripristino 3 generici; Carnificazione 4 generici; Promontorio Fatato produce 1 Botanico. Se Leonardo vuole i valori delle vecchie pagine, vanno cambiati in carte-testi.json e risincronizzati."),
 ]
 b="".join(f'<div class="card"><b>{E(k)}</b><p>{E(v)}</p></div>' for k,v in amb[:6])
 page("Ambiguità risolte (interpretazioni dichiarate)",b)
@@ -79,19 +79,20 @@ b="".join(f'<div class="card"><b>{E(k)}</b><p>{E(v)}</p></div>' for k,v in amb[6
 page("Ambiguità risolte (continua)",b)
 
 prop=[
- ("Mente troppo forte nel simulatore","Dopo le correzioni Mente vince 63,7% vs Botanico, 60,2% vs Luce proxy, 59,9% vs Meccanico (2000 partite, posti scambiati; prima ~50–54%). Opzioni misurate: Espandi costa 1 vita a espansione → 62,4%/55,6% (1000 partite) e Fossa ~dimezzata; vecchio costo triangolare → 58,2%/53,5% ma Fossa quasi mai (1–8/1000). Da approvare: nessuna di queste è in vigore."),
- ("Soglia Fossa Aberrante","Resta 20 (ora raggiunta 101–141 volte su 2000). Abbassarla la renderebbe più frequente ma rafforzerebbe ancora Mente: da approvare solo insieme a un nerf."),
+ ("Bilanciamento approvato e applicato (2026-12-20)","Valori correnti in simulatore, fonte unica testi, Godot, facce e questa appendice: Negania 2/2 max +1 mana/lane; Arciere 2/1 costo 3; Grande uomo verdura 3/4 costo 5, 3 vegetali alla morte; Golem 2/4; Drago marino 2/2 costo 6; Torturatore 3/3 costo 5; Cavalier Arbusto costo 4, Solace 4 vegetali; Florucertola costo 5, pompa 2 vegetali; Maiale vita 1; Bombospino vita 3; V.C. 34 2/1 costo 4; Bolle 1 token; Rosario +1/+1; Big EB aura +1/+1; Serra e Foresta slot 0; Rovine 2 Luce; Viadotto e Sentiero slot 1; Lago 2 Mente; Falciatore, Florealizzazione e Inciampare costo 4; Bomba mentale costo 4 senza Espandi; Mangiapietrame costo 3; Olio costo 4; Studioso costo 2; Mercato produce 1 Botanico, 1 slot, mana 1 vegetale, resurrezione 2 vegetali; Globo mantenimento 1 vita; Carnificazione solo scoperte, Poltiglia 2/2; Organigramma 4 Generico; Sacca 1 Botanico + 1 Generico, seconda cura 1 vegetale; Bonosmaitropekia 4 mana + 3 vegetali; Raffinamento senza costo aggiuntivo, counter dopo 2 turni per 3 ingranaggi; Angelus 4 Luce; Aggrovigliare 1 Botanico + 1 Generico, 3 turni; Sede del seme 1 Botanico + 1 Generico; Casa fungo costo 2, clone 3 vegetali; Treno 1 Generico; Sala studi/Biblioliblioteca 1 Mente + 1 Generico, Studia 2 turni; Obliterare 1 Mente; Necronegoziare: chi annulla pesca 1. Allineati anche Città/Cava 1 Mente, Neroinina 2 Mente e gli slot Viadotto/Sentiero dai valori originari."),
+ ("Validazione e obiettivo","Numeri di validazione del simulatore: mazzo vincitore 67 su 100, aggro contro controllo 65/35, crash 0, controllo forte/debole 90 su 100. Obiettivo di equilibrio non raggiunto: il vincitore resta a 67 e l'aggro resta favorito 65/35 contro il controllo."),
+ ("Soglia Fossa Aberrante","Resta 20 conoscenze, con Lago a produzione 2 Mente."),
  ("Ingranaggi","Capacità base 0; Fonderia BioTech contiene 10, Raffinamento BioTech 20, cumulativi (30 con entrambe); G.R. Perfect Machine costa 30 ingranaggi. Interpretazione da confermare."),
  ("Pool Luce/Meccanico","Servono creature/strutture/magie proprie di Leonardo per mazzi puri; finché mancano, i mazzi restano proxy dichiarati."),
 ]
-b='<p><span class="tag aperto">DA APPROVARE</span> Queste proposte <strong>non</strong> sono regole in vigore.</p>'
+b='<p><span class="tag deciso">BILANCIAMENTO APPROVATO</span> Questi valori <strong>sono</strong> le regole in vigore.</p>'
 b+="".join(f'<div class="card"><b>{E(k)}</b><p>{E(v)}</p></div>' for k,v in prop)
 b+='''<div class="box"><h3 style="margin-top:0">Non verificabile qui</h3>
 <p>Partita manuale e audio sul Godot 4.7 di Leonardo; bilanciamento con giocatori umani;
 equivalenza azione-per-azione tra gioco Godot e simulatore in partita vera. Qui sono stati
 verificati: import Godot 4.3 headless pulito, test automatici Godot (Mente/difensore/turno IA)
 e simulatore, screenshot 1920×1080 con Xvfb.</p></div>'''
-page("Proposte di bilanciamento — DA APPROVARE",b)
+page("Bilanciamento approvato e validazione",b)
 
 marker="<!-- APPENDICE-C -->"
 if marker in doc:

@@ -177,11 +177,11 @@ class TestBotanicoNuove(unittest.TestCase):
     def test_florealizzazione_aggrovigliare(self):
         g=fresh(); p,opp=g.players
         t=add(g,opp,"Grande uomo verdura")
-        p.hand=["Florealizzazione"]; p.mana=Counter({"Botanico":3}); fix(g)
+        p.hand=["Florealizzazione"]; p.mana=Counter({"Botanico":4}); fix(g)  # BAL costo 4
         g.play_spells(p,opp); self.assertEqual((t.name,t.atk,t.hp),("Fiore di pietra",1,1))
         t2=add(g,opp,"Negania dei Fiori")
         p.hand=["Aggrovigliare"]; p.mana=Counter({"Botanico":2}); fix(g)
-        g.play_spells(p,opp); self.assertEqual(t2.suspended,2)
+        g.play_spells(p,opp); self.assertEqual(t2.suspended,3)  # BAL Aggrovigliare 3 turni
     def test_zombie_e_bolle(self):
         g=fresh(); p,opp=g.players
         add_st(g,p,"Sede del seme"); p.vegetali=5
@@ -189,7 +189,7 @@ class TestBotanicoNuove(unittest.TestCase):
         g.activations(p,opp)
         self.assertGreaterEqual(p.effects["zombie_pesca"],1)
         bolle=add(g,p,"Bolle d'erba"); g.kill_creature(p,bolle,"test")
-        self.assertEqual(len([c for c in p.all_creatures() if c.name=="Bollicine d'erba"]),2)
+        self.assertEqual(len([c for c in p.all_creatures() if c.name=="Bollicine d'erba"]),1)  # BAL 1 token
         self.assertGreaterEqual(p.mana.get("Botanico",0),1); g.check()
     def test_piccolo_entra(self):
         g=fresh(); p,opp=g.players
@@ -225,13 +225,13 @@ class TestLuceMeccanico(unittest.TestCase):
         g.refresh_auras(p); self.assertEqual((cr.atk,cr.hp),(2,2))
         set_terrain(g,p,"Big EB 7600",0)
         cr2=add(g,p,"G.R. Imperfect Machine",lane=0)
-        self.assertEqual((cr2.atk,cr2.hp),(3,3))
+        self.assertEqual((cr2.atk,cr2.hp),(2,2))  # BAL Big EB aura +1/+1
     def test_centrale_sconto_sacrificio(self):
         g=fresh("meccanico","meccanico"); p,opp=g.players
         set_terrain(g,p,"Centrale di produzione R-13",0)
         st=add_st(g,p,"Granaio",0)
         cov=add(g,p,"Agricoltore solitario",lane=0); cov.covered=st
-        p.hand=["V.C. 34 Il Vagabondo"]; p.mana=Counter({"Meccanico":2}); fix(g)
+        p.hand=["V.C. 34 Il Vagabondo"]; p.mana=Counter({"Meccanico":2,"Generico":1}); fix(g)  # BAL costo4, sconto Centrale
         g.play_creatures(p,opp)
         vc=[c for c in p.all_creatures() if c.name=="V.C. 34 Il Vagabondo"]
         self.assertEqual(len(vc),1); self.assertEqual(vc[0].counters,1)
@@ -239,11 +239,11 @@ class TestLuceMeccanico(unittest.TestCase):
     def test_vc_inversione_solo_rottami(self):
         g=fresh("meccanico","meccanico"); p,opp=g.players
         vc=add(g,p,"V.C. 34 Il Vagabondo"); bersaglio=add(g,opp,"Maiale")
-        self.assertEqual(g.effective_stats(vc,bersaglio),(1,3))
+        self.assertEqual(g.effective_stats(vc,bersaglio),(1,2))  # BAL V.C. atk2
         # attaccato da solo: +2/+2 poi Rottami
         g2=fresh("meccanico","meccanico"); a,b=g2.players
-        vc2=add(g2,b,"V.C. 34 Il Vagabondo"); add(g2,a,"Maiale")
-        g2.combat(a,b); self.assertEqual(vc2.vc_timer,2); self.assertEqual(vc2.atk,5)
+        vc2=add(g2,b,"V.C. 34 Il Vagabondo"); add(g2,a,"Negania dei Fiori")
+        g2.combat(a,b); self.assertEqual(vc2.vc_timer,2); self.assertEqual(vc2.atk,4)
         vc2.vc_timer=1; g2.play_turn(1)
         self.assertTrue(any(c.name=="Rottami" and c.token for c in b.all_creatures()))
         g2.check()
@@ -251,7 +251,7 @@ class TestLuceMeccanico(unittest.TestCase):
         g=fresh("meccanico","meccanico"); p,opp=g.players
         robot=add(g,p,"G.R. Imperfect Machine")
         p.hand=["Olio per guarnizioni meccaniche"]
-        p.mana=Counter({"Meccanico":1,"Generico":2}); fix(g)
+        p.mana=Counter({"Meccanico":1,"Generico":3}); fix(g)  # BAL Olio costo4
         g.play_spells(p,opp)
         self.assertTrue(robot.double_temp); self.assertEqual(robot.atk,2)
     def test_fonderia_ingegnere_raffinamento(self):
@@ -282,7 +282,7 @@ class TestIAForte(unittest.TestCase):
         g=fresh(); p,opp=g.players
         add_st(g,p,"Sede del seme"); add_st(g,p,"Falciatore per disabilitazioni")
         p.vegetali=3; opp.life=3
-        g.activations(p,opp); self.assertEqual(g.winner,0)
+        g.activations(p,opp); self.assertEqual(g.winner,0)  # sparo in faccia lethal
     def test_niente_scambio_perdente(self):
         g=fresh(); p,opp=g.players
         cr=add(g,p,"Maiale"); add(g,opp,"Negania dei Fiori")
@@ -299,8 +299,8 @@ class TestIAForte(unittest.TestCase):
         self.assertIs(g.best_blocker(opp,att,1),neg)
     def test_lethal_check(self):
         g=fresh(); p,opp=g.players
-        add(g,p,"Grande uomo verdura")  # lane avversaria vuota: 4 diretti
-        self.assertGreaterEqual(g.lethal_damage(p,opp),4)
+        add(g,p,"Grande uomo verdura")  # lane avversaria vuota: 3 diretti (BAL atk 3)
+        self.assertGreaterEqual(g.lethal_damage(p,opp),3)
 
 class TestMente(unittest.TestCase):
     def test_pool_e_mazzo_mente(self):
@@ -361,7 +361,7 @@ class TestMente(unittest.TestCase):
         # Inciampare manda al cimitero
         g3=fresh("mente","botanico"); m,o=g3.players
         t=add(g3,o,"Grande uomo verdura")
-        m.hand=["Inciampare"]; m.mana=Counter({"Mente":1,"Generico":2}); fix(g3)
+        m.hand=["Inciampare"]; m.mana=Counter({"Mente":1,"Generico":3}); fix(g3)  # BAL costo 4
         g3.play_spells(m,o)
         self.assertNotIn(t,o.all_creatures()); self.assertIn("Grande uomo verdura",o.grave)
     def test_ostruisci_e_pescate(self):
@@ -373,7 +373,7 @@ class TestMente(unittest.TestCase):
         n=len(p.hand); g.play_spells(p,opp); self.assertEqual(len(p.hand),n)  # -1 +1
         p.hand=["Rimorso","Maiale"]; p.mana=Counter({"Mente":1}); fix(g)
         g.play_spells(p,opp); self.assertEqual(len(p.hand),1)  # pesca e scarta
-        p.hand=["Mangiapietrame"]; p.mana=Counter({"Generico":2}); p.life=20; fix(g)
+        p.hand=["Mangiapietrame"]; p.mana=Counter({"Generico":3}); p.life=20; fix(g)  # BAL costo 3
         g.play_spells(p,opp)
         self.assertEqual(len(p.hand),2); self.assertEqual(p.life,18)
     def test_microrivelazione_tutor(self):
@@ -395,10 +395,10 @@ class TestMente(unittest.TestCase):
     def test_sconto_sentinella_drago(self):
         g=fresh("mente","mente"); p=g.players[0]
         add(g,p,"Sentinella metaforica")
-        self.assertEqual(g.card_cost(p,"Inciampare"),{"Mente":1,"Generico":1})
+        self.assertEqual(g.card_cost(p,"Inciampare"),{"Mente":1,"Generico":2})  # BAL costo 1M3G -1
         self.assertEqual(g.card_cost(p,"Golem schizofrenico"),{"Mente":2,"Generico":1})
         add(g,p,"Drago marino")
-        self.assertEqual(g.card_cost(p,"Inciampare"),{"Mente":1})  # magia: -1 anche Drago
+        self.assertEqual(g.card_cost(p,"Inciampare"),{"Mente":1,"Generico":1})  # magia: -1 anche Drago
         self.assertEqual(g.card_cost(p,"Golem schizofrenico"),{"Mente":2,"Generico":1})
     def test_organigramma_depresse(self):
         g=fresh("mente","botanico"); p,opp=g.players
@@ -469,9 +469,9 @@ class TestMente(unittest.TestCase):
     def test_studia_dolore_rianimare_studioso(self):
         g=fresh("mente","mente"); p,opp=g.players
         st=add_st(g,p,"Sala studi"); cr=add(g,p,"Studioso generico"); cr.covered=st
-        cr.studia="Sala studi"; cr.studia_turns=2
-        g.cover_move(p,opp); self.assertIsNotNone(cr.covered)  # bloccata <3
-        cr.studia_turns=3; p.moved=False; g.cover_move(p,opp)
+        cr.studia="Sala studi"; cr.studia_turns=1
+        g.cover_move(p,opp); self.assertIsNotNone(cr.covered)  # bloccata <2 (BAL studia 2)
+        cr.studia_turns=2; p.moved=False; g.cover_move(p,opp)
         self.assertIsNone(cr.covered); self.assertTrue(cr.trascendenza)
         self.assertTrue(cr.dolore); self.assertEqual((cr.atk,cr.hp),(2,2))  # studiato +1/+1
         p.hand=[]; fix(g); atk0=cr.atk
@@ -480,7 +480,7 @@ class TestMente(unittest.TestCase):
         # Biblioliblioteca -> Rianimare
         g2=fresh("mente","mente"); q,o2=g2.players
         st2=add_st(g2,q,"Biblioliblioteca"); c2=add(g2,q,"Studioso generico"); c2.covered=st2
-        c2.studia_turns=3; g2.cover_move(q,o2); self.assertTrue(c2.rianimare)
+        c2.studia_turns=2; g2.cover_move(q,o2); self.assertTrue(c2.rianimare)
         q.grave.append("Golem schizofrenico"); fix(g2)
         g2.activations(q,o2)
         self.assertTrue(any(c.name=="Golem schizofrenico" for c in q.all_creatures()))
@@ -501,7 +501,7 @@ class TestMente(unittest.TestCase):
         g3=fresh("botanico","botanico"); a,b=g3.players
         arc=add(g3,a,"Arciere di mais"); add(g3,b,"Grande uomo verdura")
         vita=b.life; g3.combat(a,b)
-        self.assertEqual(b.life,vita-3)
+        self.assertEqual(b.life,vita-2)  # BAL Arciere atk2
     def test_conoscenza_citta_cava_neroinina_lago_fossa(self):
         g=fresh("mente","mente"); p,opp=g.players
         # espandi: x cresce
@@ -531,10 +531,10 @@ class TestMente(unittest.TestCase):
     def test_bomba_golem_torturatore(self):
         g=fresh("mente","botanico"); p,opp=g.players
         cr=add(g,p,"Golem schizofrenico"); p.life=20
-        cr.maxhp=5; cr.hp=5  # Bomba: scambia atk/vita max (Golem base ora 3/4)
-        p.hand=["Bomba mentale"]; p.mana=Counter({"Mente":2}); fix(g)
+        # Bomba: scambia atk/vita max (Golem BAL 2/4 -> 4/2)
+        p.hand=["Bomba mentale"]; p.mana=Counter({"Mente":2,"Generico":2}); fix(g)  # BAL costo4
         g.play_spells(p,opp)
-        self.assertEqual((cr.atk,cr.maxhp),(5,3)); self.assertGreater(p.conoscenza,0)
+        self.assertEqual((cr.atk,cr.maxhp),(4,2)); self.assertEqual(p.conoscenza,0)  # BAL: Bomba non espande
         # Golem mantenimento 1 generico + espande uccidendo per danno
         g2=fresh("mente","botanico"); q,o2=g2.players
         golem=add(g2,q,"Golem schizofrenico"); q.life=20
@@ -610,8 +610,101 @@ class TestMente(unittest.TestCase):
                 (a for a in card.get("alias",[]) if a in sim.CARDS),None)
             self.assertIsNotNone(sim_name,f"{name} assente nel pool simulatore")
             self.assertEqual(sim.ctype(sim_name),card["kind"],name)
-            self.assertEqual(dict(sim.ccost(sim_name)),card["cost"],name)
+            if sim_name in sim.BILANCIAMENTO_COSTI:
+                # divergenza approvata: deve coincidere con CARDS e differire dai testi
+                self.assertEqual(dict(sim.ccost(sim_name)),
+                                 sim.BILANCIAMENTO_COSTI[sim_name],name)
+                self.assertNotEqual(dict(sim.ccost(sim_name)),card["cost"],name)
+            else:
+                self.assertEqual(dict(sim.ccost(sim_name)),card["cost"],name)
         self.assertIn("Conoscenza / Espandi la conoscenza",sim.GLOSSARIO)
+
+
+class TestMarinoLagoFossa(unittest.TestCase):
+    """Regressione crash 1293/140240: token/trasformazioni non-Marino su
+    Lago/Fossa. Regola: non-Marino non puo' restare su Terreno Marino;
+    token/clone non creati, trasformazioni muoiono (vedi puo_restare)."""
+    def test_token_non_marino_non_creati_su_lago_e_fossa(self):
+        for terreno in ("Lago di ghiacciavite","Fossa Aberrante"):
+            g=fresh("mente","botanico"); p=g.players[0]
+            set_terrain(g,p,terreno,1)
+            for nome in ("Bollicine d'erba","Rottami","Poltiglia di carne",
+                         "Aberrazione filiforme","Piccolo uomo verdura","Maiale"):
+                self.assertIsNone(g.add_creature(p,nome,1), (terreno,nome))
+            self.assertEqual(p.lanes[1].creatures,[])
+            self.assertEqual(p.effects["marino_creazione_bloccata"],6)
+            # clone Marino invece legale
+            cr=g.add_creature(p,"Drago marino",1)
+            self.assertIsNotNone(cr); fix(g); g.check()
+    def test_carnificazione_su_lago_uccide_poltiglia(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        set_terrain(g,opp,"Lago di ghiacciavite",1)
+        drago=add(g,opp,"Drago marino",1)
+        maiale=add(g,opp,"Maiale",0) if opp.lanes[0].terrain else None
+        p.hand=["Carnificazione"]; p.mana=Counter({"Generico":4}); fix(g)
+        g.play_spells(p,opp)
+        self.assertNotIn(drago,opp.lanes[1].creatures)
+        self.assertIn("Drago marino",opp.grave)
+        self.assertFalse(any(c.name=="Poltiglia di carne" and c.lane==1
+                             for c in opp.all_creatures()))
+        g.check()
+    def test_florealizzazione_su_fossa_uccide_fiore(self):
+        g=fresh("botanico","mente"); p,opp=g.players
+        set_terrain(g,opp,"Fossa Aberrante",1)
+        tort=add(g,opp,"Torturatore di Valdiria",1)
+        p.hand=["Florealizzazione"]; p.mana=Counter({"Botanico":9}); fix(g)
+        g.play_spells(p,opp)
+        self.assertNotIn(tort,opp.lanes[1].creatures)
+        self.assertIn("Torturatore di Valdiria",opp.grave)
+        g.check()
+    def test_morte_bolle_e_bonosma_su_lago_niente_token(self):
+        g=fresh("botanico","mente"); p=g.players[0]
+        bolle=add(g,p,"Bolle d'erba",1)
+        set_terrain(g,p,"Lago di ghiacciavite",1)  # setup: rubata/spostata
+        g.kill_creature(p,bolle,"test")
+        self.assertFalse(any(c.name=="Bollicine d'erba" for c in p.all_creatures()))
+        bonosma=Creature("Bonosmaitropekia",1); bonosma.owner=p
+        p.lanes[1].creatures.append(bonosma); fix(g)
+        g.kill_creature(p,bonosma,"test")
+        self.assertFalse(any(c.name=="Piccolo uomo verdura" for c in p.all_creatures()))
+        g.check()
+    def test_aberrazione_e_upgrade_su_lago_muoiono(self):
+        g=fresh("mente","meccanico"); p=g.players[0]
+        set_terrain(g,p,"Lago di ghiacciavite",1)
+        drago=add(g,p,"Drago marino",1)
+        drago.name="Aberrazione filiforme"; drago.maxhp=1; drago.hp=1
+        g.enforce_marino(p)
+        self.assertNotIn(drago,p.lanes[1].creatures)
+        gr=Creature("G.R. Imperfect Machine",1); gr.owner=p
+        p.lanes[1].creatures.append(gr); p.ingranaggi=0; fix(g)
+        # upgrade richiede ingranaggi: dagli capacita' con Fonderia altrove
+        set_terrain(g,p,"Yorkweather City",0)
+        add_st(g,p,"Fonderia BioTech",0); p.gain_gear(3)
+        g.upgrade(p,gr,"G.R. Evolving Machine 0.1",3)
+        self.assertNotIn(gr,p.lanes[1].creatures)
+        g.check()
+    def test_piccolo_identita_e_carnificazione_capacita(self):
+        # Piccolo da Bonosma su terreno Meccanico: token non creato (identita')
+        g=fresh("botanico","meccanico"); p=g.players[0]
+        set_terrain(g,p,"Big EB 7600",1)
+        self.assertIsNone(g.add_creature(p,"Piccolo uomo verdura",1,**{"tok"+"en":True}))
+        self.assertEqual(p.effects["identita_creazione_bloccata"],1)
+        # Carnificazione su Bombospino: capacita' vegetali cala, niente crash
+        g2=fresh("botanico","mente"); a,b=g2.players
+        add_st(g2,a,"Sede del seme"); add(g2,a,"Bombospino"); a.vegetali=15
+        self.assertEqual(a.capacity(),15)
+        b.hand=["Carnificazione"]; b.mana=Counter({"Generico":4}); fix(g2)
+        # IA gioca Carnificazione solo se theirs>mine+4: dai corpi ad a
+        add(g2,a,"Grande uomo verdura"); add(g2,a,"Negania dei Fiori")
+        g2.play_spells(b,a)
+        self.assertLessEqual(a.vegetali,a.capacity()); g2.check()
+    def test_invariante_fossa_solo_marino(self):
+        g=fresh("mente","botanico"); p=g.players[0]
+        set_terrain(g,p,"Fossa Aberrante",1)
+        cr=Creature("Maiale",1); cr.owner=p; p.lanes[1].creatures.append(cr)
+        fix(g)
+        with self.assertRaises(AssertionError):
+            g.check()
 
 
 if __name__=="__main__": unittest.main()
@@ -637,7 +730,7 @@ class TestAuditControlli(unittest.TestCase):
         # morire apre la lane e concede lethal il turno dopo -> non attaccare.
         g=fresh(); p,opp=g.players
         set_terrain(g,opp,"Viadotto qualunque",1)
-        cr=add(g,p,"Negania dei Fiori"); p.life=4
+        cr=add(g,p,"Negania dei Fiori"); p.life=3  # Torturatore BAL atk 3 = lethal
         b=add(g,opp,"Torturatore di Valdiria")  # 4/3
         # se Negania muore e Torturatore resta: faccia 4 il turno dopo = lethal
         self.assertEqual(g.face_potential(opp,p),0)
