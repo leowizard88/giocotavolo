@@ -1,0 +1,3100 @@
+{
+ "starter": {
+  "Botanico": {
+   "terreno_iniziale": "Campo agricolo",
+   "carte": [
+    "Campo agricolo",
+    "Praterie",
+    "Campi giurati",
+    "Mercato",
+    "Boschi di sempricerna",
+    "Sede del seme",
+    "Falciatore per disabilitazioni",
+    "Fontana della beatitudine",
+    "Agricoltore solitario",
+    "Agricoltore solitario",
+    "Agricoltore solitario",
+    "Piccolo uomo verdura",
+    "Piccolo uomo verdura",
+    "Maiale",
+    "Maiale",
+    "Negania dei Fiori",
+    "Negania dei Fiori",
+    "Malumaca",
+    "Malumaca",
+    "Fauno performativo",
+    "Mecenate erbivoro",
+    "Mecenate erbivoro",
+    "Fantasma silvestre",
+    "Blob di liane",
+    "Lillà oscuro",
+    "Cubo d'erba",
+    "Ritorno all'humus",
+    "Banca della memoria",
+    "Confinamento",
+    "Foresta degli spiriti animali"
+   ],
+   "lista": [
+    {
+     "carta": "Boschi di sempricerna",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Campi giurati",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Campo agricolo",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Foresta degli spiriti animali",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Mercato",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Praterie",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Falciatore per disabilitazioni",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Fontana della beatitudine",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Sede del seme",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Agricoltore solitario",
+     "copie": 3,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Blob di liane",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Fantasma silvestre",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Fauno performativo",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Maiale",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Malumaca",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Mecenate erbivoro",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Negania dei Fiori",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Piccolo uomo verdura",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Banca della memoria",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Confinamento",
+     "copie": 1,
+     "tipo": "Magia trappola"
+    },
+    {
+     "carta": "Cubo d'erba",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Lillà oscuro",
+     "copie": 1,
+     "tipo": "Magia oggetto"
+    },
+    {
+     "carta": "Ritorno all'humus",
+     "copie": 1,
+     "tipo": "Magia normale"
+    }
+   ],
+   "splash_altro_elemento": 0,
+   "generiche_non_terreno": 3,
+   "terreni_generici": [],
+   "estensione_35": [
+    "Campo agricolo",
+    "Praterie",
+    "Campi giurati",
+    "Mercato",
+    "Boschi di sempricerna",
+    "Sede del seme",
+    "Falciatore per disabilitazioni",
+    "Fontana della beatitudine",
+    "Agricoltore solitario",
+    "Agricoltore solitario",
+    "Agricoltore solitario",
+    "Piccolo uomo verdura",
+    "Piccolo uomo verdura",
+    "Maiale",
+    "Maiale",
+    "Negania dei Fiori",
+    "Negania dei Fiori",
+    "Malumaca",
+    "Malumaca",
+    "Fauno performativo",
+    "Mecenate erbivoro",
+    "Mecenate erbivoro",
+    "Fantasma silvestre",
+    "Blob di liane",
+    "Lillà oscuro",
+    "Cubo d'erba",
+    "Ritorno all'humus",
+    "Banca della memoria",
+    "Confinamento",
+    "Foresta degli spiriti animali",
+    "Malumaca",
+    "Malumaca",
+    "Piccolo uomo verdura",
+    "Piccolo uomo verdura",
+    "Agricoltore solitario"
+   ],
+   "estensione_40": [
+    "Campo agricolo",
+    "Praterie",
+    "Campi giurati",
+    "Mercato",
+    "Boschi di sempricerna",
+    "Sede del seme",
+    "Falciatore per disabilitazioni",
+    "Fontana della beatitudine",
+    "Agricoltore solitario",
+    "Agricoltore solitario",
+    "Agricoltore solitario",
+    "Piccolo uomo verdura",
+    "Piccolo uomo verdura",
+    "Maiale",
+    "Maiale",
+    "Negania dei Fiori",
+    "Negania dei Fiori",
+    "Malumaca",
+    "Malumaca",
+    "Fauno performativo",
+    "Mecenate erbivoro",
+    "Mecenate erbivoro",
+    "Fantasma silvestre",
+    "Blob di liane",
+    "Lillà oscuro",
+    "Cubo d'erba",
+    "Ritorno all'humus",
+    "Banca della memoria",
+    "Confinamento",
+    "Foresta degli spiriti animali",
+    "Frutteto del tutto",
+    "Giardini superiori",
+    "Malumaca",
+    "Malumaca",
+    "Piccolo uomo verdura",
+    "Piccolo uomo verdura",
+    "Agricoltore solitario",
+    "Blob di liane",
+    "Blob di liane",
+    "Blob di liane"
+   ]
+  },
+  "Mente": {
+   "terreno_iniziale": "Città del risentimento",
+   "carte": [
+    "Città del risentimento",
+    "Agorà dell'agape",
+    "Neroinina di Gulliver",
+    "Lago di ghiacciavite",
+    "Monti dei miracoli",
+    "Viadotto qualunque",
+    "Sala studi",
+    "Torre di controllo",
+    "Studioso generico",
+    "Studioso generico",
+    "Anziano",
+    "Fantasma della spazzatura",
+    "Fantasma della spazzatura",
+    "Fantasma della spazzatura",
+    "Fantamasma",
+    "Fantamasma",
+    "Fantamasma",
+    "Drago volante dei novi pensieri",
+    "Drago volante dei novi pensieri",
+    "Stregone della solitudine",
+    "Bomba mentale",
+    "Inciampare",
+    "Manipolazione",
+    "Multa mentale",
+    "Pietra di Howller",
+    "Endocanalizzatore",
+    "Soldato di pietra",
+    "Pietra di Pulsar",
+    "Tempesta mentale",
+    "Ripristino strutture"
+   ],
+   "lista": [
+    {
+     "carta": "Agorà dell'agape",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Città del risentimento",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Lago di ghiacciavite",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Monti dei miracoli",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Neroinina di Gulliver",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Viadotto qualunque",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Sala studi",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Torre di controllo",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Anziano",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Drago volante dei novi pensieri",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Fantamasma",
+     "copie": 3,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Fantasma della spazzatura",
+     "copie": 3,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Soldato di pietra",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Stregone della solitudine",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Studioso generico",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Bomba mentale",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Endocanalizzatore",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Inciampare",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Manipolazione",
+     "copie": 1,
+     "tipo": "Magia rapida"
+    },
+    {
+     "carta": "Multa mentale",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Pietra di Howller",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Pietra di Pulsar",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Ripristino strutture",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Tempesta mentale",
+     "copie": 1,
+     "tipo": "Magia normale"
+    }
+   ],
+   "splash_altro_elemento": 0,
+   "generiche_non_terreno": 3,
+   "terreni_generici": [
+    "Viadotto qualunque"
+   ],
+   "estensione_35": [
+    "Città del risentimento",
+    "Agorà dell'agape",
+    "Neroinina di Gulliver",
+    "Lago di ghiacciavite",
+    "Monti dei miracoli",
+    "Viadotto qualunque",
+    "Sala studi",
+    "Torre di controllo",
+    "Studioso generico",
+    "Studioso generico",
+    "Anziano",
+    "Fantasma della spazzatura",
+    "Fantasma della spazzatura",
+    "Fantasma della spazzatura",
+    "Fantamasma",
+    "Fantamasma",
+    "Fantamasma",
+    "Drago volante dei novi pensieri",
+    "Drago volante dei novi pensieri",
+    "Stregone della solitudine",
+    "Bomba mentale",
+    "Inciampare",
+    "Manipolazione",
+    "Multa mentale",
+    "Pietra di Howller",
+    "Endocanalizzatore",
+    "Soldato di pietra",
+    "Pietra di Pulsar",
+    "Tempesta mentale",
+    "Ripristino strutture",
+    "Anziano",
+    "Anziano",
+    "Anziano",
+    "Fantasma della spazzatura",
+    "Studioso generico"
+   ],
+   "estensione_40": [
+    "Città del risentimento",
+    "Agorà dell'agape",
+    "Neroinina di Gulliver",
+    "Lago di ghiacciavite",
+    "Monti dei miracoli",
+    "Viadotto qualunque",
+    "Sala studi",
+    "Torre di controllo",
+    "Studioso generico",
+    "Studioso generico",
+    "Anziano",
+    "Fantasma della spazzatura",
+    "Fantasma della spazzatura",
+    "Fantasma della spazzatura",
+    "Fantamasma",
+    "Fantamasma",
+    "Fantamasma",
+    "Drago volante dei novi pensieri",
+    "Drago volante dei novi pensieri",
+    "Stregone della solitudine",
+    "Bomba mentale",
+    "Inciampare",
+    "Manipolazione",
+    "Multa mentale",
+    "Pietra di Howller",
+    "Endocanalizzatore",
+    "Soldato di pietra",
+    "Pietra di Pulsar",
+    "Tempesta mentale",
+    "Ripristino strutture",
+    "Cava di cristalloidi",
+    "Frutteto del tutto",
+    "Anziano",
+    "Anziano",
+    "Anziano",
+    "Fantasma della spazzatura",
+    "Studioso generico",
+    "Studioso generico",
+    "Fantamasma",
+    "Stregone della solitudine"
+   ]
+  },
+  "Sangue": {
+   "terreno_iniziale": "Fiume di sangue",
+   "carte": [
+    "Fiume di sangue",
+    "Caveau sinistro",
+    "Pianura lancinante",
+    "Festa delle baccanti",
+    "Campi di fango",
+    "Necropoli",
+    "Villa Morte",
+    "Prigioni di Saegan",
+    "Granaio",
+    "Zombo",
+    "Zombo",
+    "Muro di carne",
+    "Muro di carne",
+    "Ragno delle fogne",
+    "Becchino Benson",
+    "Becchino Benson",
+    "Fumatore incallito",
+    "Fumatore incallito",
+    "Emorragia",
+    "Paura",
+    "Rianimare",
+    "Vortice del terrore",
+    "Amuleto spinato",
+    "Statua di sangue",
+    "Emomagia",
+    "Sacrificio del sangue",
+    "Contratto vampirico",
+    "Valanga di sangue",
+    "Castello soffrire",
+    "Mangiapietrame"
+   ],
+   "lista": [
+    {
+     "carta": "Campi di fango",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Caveau sinistro",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Festa delle baccanti",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Fiume di sangue",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Necropoli",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Pianura lancinante",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Castello soffrire",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Granaio",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Prigioni di Saegan",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Villa Morte",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Becchino Benson",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Fumatore incallito",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Muro di carne",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Ragno delle fogne",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Zombo",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Amuleto spinato",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Contratto vampirico",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Emomagia",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Emorragia",
+     "copie": 1,
+     "tipo": "Magia rapida"
+    },
+    {
+     "carta": "Mangiapietrame",
+     "copie": 1,
+     "tipo": "Magia oggetto"
+    },
+    {
+     "carta": "Paura",
+     "copie": 1,
+     "tipo": "Magia rapida"
+    },
+    {
+     "carta": "Rianimare",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Sacrificio del sangue",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Statua di sangue",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Valanga di sangue",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Vortice del terrore",
+     "copie": 1,
+     "tipo": "Magia trappola"
+    }
+   ],
+   "splash_altro_elemento": 0,
+   "generiche_non_terreno": 2,
+   "terreni_generici": [],
+   "estensione_35": [
+    "Fiume di sangue",
+    "Caveau sinistro",
+    "Pianura lancinante",
+    "Festa delle baccanti",
+    "Campi di fango",
+    "Necropoli",
+    "Villa Morte",
+    "Prigioni di Saegan",
+    "Granaio",
+    "Zombo",
+    "Zombo",
+    "Muro di carne",
+    "Muro di carne",
+    "Ragno delle fogne",
+    "Becchino Benson",
+    "Becchino Benson",
+    "Fumatore incallito",
+    "Fumatore incallito",
+    "Emorragia",
+    "Paura",
+    "Rianimare",
+    "Vortice del terrore",
+    "Amuleto spinato",
+    "Statua di sangue",
+    "Emomagia",
+    "Sacrificio del sangue",
+    "Contratto vampirico",
+    "Valanga di sangue",
+    "Castello soffrire",
+    "Mangiapietrame",
+    "Ragno delle fogne",
+    "Ragno delle fogne",
+    "Ragno delle fogne",
+    "Fumatore incallito",
+    "Fumatore incallito"
+   ],
+   "estensione_40": [
+    "Fiume di sangue",
+    "Caveau sinistro",
+    "Pianura lancinante",
+    "Festa delle baccanti",
+    "Campi di fango",
+    "Necropoli",
+    "Villa Morte",
+    "Prigioni di Saegan",
+    "Granaio",
+    "Zombo",
+    "Zombo",
+    "Muro di carne",
+    "Muro di carne",
+    "Ragno delle fogne",
+    "Becchino Benson",
+    "Becchino Benson",
+    "Fumatore incallito",
+    "Fumatore incallito",
+    "Emorragia",
+    "Paura",
+    "Rianimare",
+    "Vortice del terrore",
+    "Amuleto spinato",
+    "Statua di sangue",
+    "Emomagia",
+    "Sacrificio del sangue",
+    "Contratto vampirico",
+    "Valanga di sangue",
+    "Castello soffrire",
+    "Mangiapietrame",
+    "Frutteto del tutto",
+    "Landa Laida",
+    "Ragno delle fogne",
+    "Ragno delle fogne",
+    "Ragno delle fogne",
+    "Fumatore incallito",
+    "Fumatore incallito",
+    "Muro di carne",
+    "Muro di carne",
+    "Zombo"
+   ]
+  },
+  "Luce": {
+   "terreno_iniziale": "Foresta degli spiriti animali",
+   "carte": [
+    "Luria",
+    "Rovine proibite",
+    "Foresta degli spiriti animali",
+    "Monti dei miracoli",
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Fontana della beatitudine",
+    "Paladino di Combrance",
+    "Paladino di Combrance",
+    "Urlatore onesto",
+    "Urlatore onesto",
+    "Angelus Novus",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Sismocronimetro alato",
+    "Rosario",
+    "Rosario",
+    "Serenità",
+    "Serenità",
+    "Ripristino creature",
+    "Ripristino creature",
+    "Architettare",
+    "Architettare",
+    "Confinamento",
+    "Accumulatore",
+    "Rosario",
+    "Architettare",
+    "Elisir abietto",
+    "Granaio"
+   ],
+   "lista": [
+    {
+     "carta": "Foresta degli spiriti animali",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Luria",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Monti dei miracoli",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Rovine proibite",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Sentiero dei miracoli",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Viadotto qualunque",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Fontana della beatitudine",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Granaio",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Angelus Novus",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Cannibale di pietra",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Paladino di Combrance",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Sismocronimetro alato",
+     "copie": 1,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Soldato di pietra",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Urlatore onesto",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Accumulatore",
+     "copie": 1,
+     "tipo": "Magia reliquia"
+    },
+    {
+     "carta": "Architettare",
+     "copie": 3,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Confinamento",
+     "copie": 1,
+     "tipo": "Magia trappola"
+    },
+    {
+     "carta": "Elisir abietto",
+     "copie": 1,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Ripristino creature",
+     "copie": 2,
+     "tipo": "Magia normale"
+    },
+    {
+     "carta": "Rosario",
+     "copie": 3,
+     "tipo": "Magia rapida"
+    },
+    {
+     "carta": "Serenità",
+     "copie": 2,
+     "tipo": "Incantesimo"
+    }
+   ],
+   "splash_altro_elemento": 0,
+   "generiche_non_terreno": 9,
+   "terreni_generici": [
+    "Viadotto qualunque",
+    "Sentiero dei miracoli"
+   ],
+   "estensione_35": [
+    "Luria",
+    "Rovine proibite",
+    "Foresta degli spiriti animali",
+    "Monti dei miracoli",
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Fontana della beatitudine",
+    "Paladino di Combrance",
+    "Paladino di Combrance",
+    "Urlatore onesto",
+    "Urlatore onesto",
+    "Angelus Novus",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Sismocronimetro alato",
+    "Rosario",
+    "Rosario",
+    "Serenità",
+    "Serenità",
+    "Ripristino creature",
+    "Ripristino creature",
+    "Architettare",
+    "Architettare",
+    "Confinamento",
+    "Accumulatore",
+    "Rosario",
+    "Architettare",
+    "Elisir abietto",
+    "Granaio",
+    "Urlatore onesto",
+    "Urlatore onesto",
+    "Paladino di Combrance",
+    "Paladino di Combrance",
+    "Rosario"
+   ],
+   "estensione_40": [
+    "Luria",
+    "Rovine proibite",
+    "Foresta degli spiriti animali",
+    "Monti dei miracoli",
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Fontana della beatitudine",
+    "Paladino di Combrance",
+    "Paladino di Combrance",
+    "Urlatore onesto",
+    "Urlatore onesto",
+    "Angelus Novus",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Sismocronimetro alato",
+    "Rosario",
+    "Rosario",
+    "Serenità",
+    "Serenità",
+    "Ripristino creature",
+    "Ripristino creature",
+    "Architettare",
+    "Architettare",
+    "Confinamento",
+    "Accumulatore",
+    "Rosario",
+    "Architettare",
+    "Elisir abietto",
+    "Granaio",
+    "Frutteto del tutto",
+    "Urlatore onesto",
+    "Urlatore onesto",
+    "Paladino di Combrance",
+    "Paladino di Combrance",
+    "Rosario",
+    "Architettare",
+    "Ripristino creature",
+    "Ripristino creature",
+    "Serenità"
+   ]
+  },
+  "Meccanico": {
+   "terreno_iniziale": "Yorkweather City",
+   "carte": [
+    "Yorkweather City",
+    "Centrale di produzione R-13",
+    "Big EB 7600",
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Frutteto del tutto",
+    "Fonderia BioTech",
+    "Raffinamento BioTech",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "Ingegnere",
+    "Ingegnere",
+    "Ingegnere",
+    "Ingegnere",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Granaio",
+    "Cannibale di pietra"
+   ],
+   "lista": [
+    {
+     "carta": "Big EB 7600",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Centrale di produzione R-13",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Frutteto del tutto",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Sentiero dei miracoli",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Viadotto qualunque",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Yorkweather City",
+     "copie": 1,
+     "tipo": "Terreno"
+    },
+    {
+     "carta": "Fonderia BioTech",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Granaio",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Raffinamento BioTech",
+     "copie": 1,
+     "tipo": "Struttura"
+    },
+    {
+     "carta": "Cannibale di pietra",
+     "copie": 2,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "G.R. Imperfect Machine",
+     "copie": 4,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Ingegnere",
+     "copie": 4,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Soldato di pietra",
+     "copie": 3,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "V.C. 34 Il Vagabondo",
+     "copie": 4,
+     "tipo": "Creatura"
+    },
+    {
+     "carta": "Olio per guarnizioni meccaniche",
+     "copie": 4,
+     "tipo": "Magia rapida"
+    }
+   ],
+   "splash_altro_elemento": 0,
+   "generiche_non_terreno": 6,
+   "terreni_generici": [
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Frutteto del tutto"
+   ],
+   "estensione_35": [
+    "Yorkweather City",
+    "Centrale di produzione R-13",
+    "Big EB 7600",
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Frutteto del tutto",
+    "Fonderia BioTech",
+    "Raffinamento BioTech",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "Ingegnere",
+    "Ingegnere",
+    "Ingegnere",
+    "Ingegnere",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Granaio",
+    "Cannibale di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Cannibale di pietra",
+    "Terremoto meccanico",
+    "Terremoto meccanico"
+   ],
+   "estensione_40": [
+    "Yorkweather City",
+    "Centrale di produzione R-13",
+    "Big EB 7600",
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Frutteto del tutto",
+    "Fonderia BioTech",
+    "Raffinamento BioTech",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "G.R. Imperfect Machine",
+    "Ingegnere",
+    "Ingegnere",
+    "Ingegnere",
+    "Ingegnere",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "V.C. 34 Il Vagabondo",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Olio per guarnizioni meccaniche",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Granaio",
+    "Cannibale di pietra",
+    "Soldato di pietra",
+    "Cannibale di pietra",
+    "Cannibale di pietra",
+    "Terremoto meccanico",
+    "Terremoto meccanico",
+    "Terremoto meccanico",
+    "Terremoto meccanico",
+    "Sismocronimetro alato",
+    "Sismocronimetro alato",
+    "Sismocronimetro alato"
+   ]
+  }
+ },
+ "validazione": {
+  "matrice": {
+   "starter-botanico": {
+    "starter-mente": {
+     "vittorie": 1066,
+     "partite": 2000,
+     "su_100": 53.3
+    },
+    "starter-sangue": {
+     "vittorie": 925,
+     "partite": 2000,
+     "su_100": 46.2
+    },
+    "starter-luce": {
+     "vittorie": 1002,
+     "partite": 2000,
+     "su_100": 50.1
+    },
+    "starter-meccanico": {
+     "vittorie": 1083,
+     "partite": 2000,
+     "su_100": 54.1
+    },
+    "_media": {
+     "vittorie": 4076,
+     "partite": 8000,
+     "su_100": 51.0
+    }
+   },
+   "starter-mente": {
+    "starter-botanico": {
+     "vittorie": 934,
+     "partite": 2000,
+     "su_100": 46.7
+    },
+    "starter-sangue": {
+     "vittorie": 950,
+     "partite": 2000,
+     "su_100": 47.5
+    },
+    "starter-luce": {
+     "vittorie": 1035,
+     "partite": 2000,
+     "su_100": 51.8
+    },
+    "starter-meccanico": {
+     "vittorie": 991,
+     "partite": 2000,
+     "su_100": 49.5
+    },
+    "_media": {
+     "vittorie": 3910,
+     "partite": 8000,
+     "su_100": 48.9
+    }
+   },
+   "starter-sangue": {
+    "starter-botanico": {
+     "vittorie": 1075,
+     "partite": 2000,
+     "su_100": 53.8
+    },
+    "starter-mente": {
+     "vittorie": 1050,
+     "partite": 2000,
+     "su_100": 52.5
+    },
+    "starter-luce": {
+     "vittorie": 967,
+     "partite": 2000,
+     "su_100": 48.4
+    },
+    "starter-meccanico": {
+     "vittorie": 967,
+     "partite": 2000,
+     "su_100": 48.4
+    },
+    "_media": {
+     "vittorie": 4059,
+     "partite": 8000,
+     "su_100": 50.7
+    }
+   },
+   "starter-luce": {
+    "starter-botanico": {
+     "vittorie": 998,
+     "partite": 2000,
+     "su_100": 49.9
+    },
+    "starter-mente": {
+     "vittorie": 965,
+     "partite": 2000,
+     "su_100": 48.2
+    },
+    "starter-sangue": {
+     "vittorie": 1033,
+     "partite": 2000,
+     "su_100": 51.6
+    },
+    "starter-meccanico": {
+     "vittorie": 993,
+     "partite": 2000,
+     "su_100": 49.6
+    },
+    "_media": {
+     "vittorie": 3989,
+     "partite": 8000,
+     "su_100": 49.9
+    }
+   },
+   "starter-meccanico": {
+    "starter-botanico": {
+     "vittorie": 917,
+     "partite": 2000,
+     "su_100": 45.9
+    },
+    "starter-mente": {
+     "vittorie": 1009,
+     "partite": 2000,
+     "su_100": 50.5
+    },
+    "starter-sangue": {
+     "vittorie": 1033,
+     "partite": 2000,
+     "su_100": 51.6
+    },
+    "starter-luce": {
+     "vittorie": 1007,
+     "partite": 2000,
+     "su_100": 50.4
+    },
+    "_media": {
+     "vittorie": 3966,
+     "partite": 8000,
+     "su_100": 49.6
+    }
+   }
+  },
+  "partite": 20000,
+  "primo_su_100": 51.6,
+  "turni_mediana": 13,
+  "turni_media": 14.2,
+  "turni_p10": 10,
+  "turni_p90": 20,
+  "lampo_max10_turni_su_100": 15.5,
+  "lunghe_min30_turni_su_100": 0.9,
+  "timeout": 0,
+  "crash": [],
+  "carte_distinte_giocate_media": 16.7,
+  "scarti_limite_mano_per_partita": 0.32,
+  "giocate_totali": [
+   [
+    "Soldato di pietra",
+    18780
+   ],
+   [
+    "Ingegnere",
+    12878
+   ],
+   [
+    "G.R. Imperfect Machine",
+    12073
+   ],
+   [
+    "Granaio",
+    10320
+   ],
+   [
+    "Agricoltore solitario",
+    10037
+   ],
+   [
+    "Viadotto qualunque",
+    9554
+   ],
+   [
+    "Fantamasma",
+    9315
+   ],
+   [
+    "Rosario",
+    9025
+   ],
+   [
+    "Fantasma della spazzatura",
+    8381
+   ],
+   [
+    "Cannibale di pietra",
+    8334
+   ],
+   [
+    "Becchino Benson",
+    7980
+   ],
+   [
+    "Fumatore incallito",
+    7774
+   ],
+   [
+    "Zombo",
+    7603
+   ],
+   [
+    "Muro di carne",
+    7581
+   ],
+   [
+    "Malumaca",
+    6847
+   ],
+   [
+    "Piccolo uomo verdura",
+    6700
+   ],
+   [
+    "Maiale",
+    6617
+   ],
+   [
+    "Monti dei miracoli",
+    6583
+   ],
+   [
+    "V.C. 34 Il Vagabondo",
+    6386
+   ],
+   [
+    "Studioso generico",
+    6207
+   ],
+   [
+    "Mecenate erbivoro",
+    6158
+   ],
+   [
+    "Confinamento",
+    5948
+   ],
+   [
+    "Negania dei Fiori",
+    5761
+   ],
+   [
+    "Fontana della beatitudine",
+    5707
+   ],
+   [
+    "Sentiero dei miracoli",
+    5507
+   ],
+   [
+    "Paladino di Combrance",
+    5506
+   ],
+   [
+    "Serenità",
+    5234
+   ],
+   [
+    "Urlatore onesto",
+    4943
+   ],
+   [
+    "Drago volante dei novi pensieri",
+    4439
+   ],
+   [
+    "Ragno delle fogne",
+    3865
+   ],
+   [
+    "Amuleto spinato",
+    3756
+   ],
+   [
+    "Prigioni di Saegan",
+    3716
+   ],
+   [
+    "Statua di sangue",
+    3676
+   ],
+   [
+    "Sismocronimetro alato",
+    3531
+   ],
+   [
+    "Vortice del terrore",
+    3524
+   ],
+   [
+    "Fauno performativo",
+    3413
+   ],
+   [
+    "Blob di liane",
+    3405
+   ],
+   [
+    "Lago di ghiacciavite",
+    3401
+   ],
+   [
+    "Agorà dell'agape",
+    3390
+   ],
+   [
+    "Villa Morte",
+    3349
+   ],
+   [
+    "Castello soffrire",
+    3315
+   ],
+   [
+    "Festa delle baccanti",
+    3301
+   ],
+   [
+    "Campi di fango",
+    3271
+   ],
+   [
+    "Pianura lancinante",
+    3240
+   ],
+   [
+    "Caveau sinistro",
+    3214
+   ],
+   [
+    "Big EB 7600",
+    3207
+   ],
+   [
+    "Boschi di sempricerna",
+    3200
+   ],
+   [
+    "Contratto vampirico",
+    3190
+   ],
+   [
+    "Necropoli",
+    3188
+   ],
+   [
+    "Sede del seme",
+    3149
+   ],
+   [
+    "Foresta degli spiriti animali",
+    3146
+   ],
+   [
+    "Rovine proibite",
+    3130
+   ],
+   [
+    "Raffinamento BioTech",
+    3096
+   ],
+   [
+    "Mangiapietrame",
+    3093
+   ],
+   [
+    "Luria",
+    3088
+   ],
+   [
+    "Olio per guarnizioni meccaniche",
+    3072
+   ],
+   [
+    "Centrale di produzione R-13",
+    3066
+   ],
+   [
+    "Neroinina di Gulliver",
+    3060
+   ],
+   [
+    "Emorragia",
+    3058
+   ],
+   [
+    "Fonderia BioTech",
+    3055
+   ],
+   [
+    "Fantasma silvestre",
+    3048
+   ],
+   [
+    "Anziano",
+    3031
+   ],
+   [
+    "Sacrificio del sangue",
+    3026
+   ],
+   [
+    "Praterie",
+    2999
+   ],
+   [
+    "Stregone della solitudine",
+    2982
+   ],
+   [
+    "Mercato",
+    2974
+   ],
+   [
+    "Campi giurati",
+    2959
+   ],
+   [
+    "Accumulatore",
+    2888
+   ],
+   [
+    "Frutteto del tutto",
+    2828
+   ],
+   [
+    "Sala studi",
+    2827
+   ],
+   [
+    "Cubo d'erba",
+    2755
+   ],
+   [
+    "Rianimare",
+    2616
+   ],
+   [
+    "Paura",
+    2574
+   ],
+   [
+    "Ripristino creature",
+    2377
+   ],
+   [
+    "Pietra di Pulsar",
+    2301
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    2034
+   ],
+   [
+    "Endocanalizzatore",
+    1854
+   ],
+   [
+    "Pietra di Howller",
+    1841
+   ],
+   [
+    "Manipolazione",
+    1691
+   ],
+   [
+    "Valanga di sangue",
+    1684
+   ],
+   [
+    "Banca della memoria",
+    1639
+   ],
+   [
+    "Multa mentale",
+    1468
+   ],
+   [
+    "Torre di controllo",
+    1433
+   ],
+   [
+    "Lillà oscuro",
+    1243
+   ],
+   [
+    "Emomagia",
+    1213
+   ],
+   [
+    "Inciampare",
+    1159
+   ],
+   [
+    "Elisir abietto",
+    814
+   ],
+   [
+    "Angelus Novus",
+    779
+   ],
+   [
+    "Architettare",
+    478
+   ],
+   [
+    "Ritorno all'humus",
+    115
+   ],
+   [
+    "Ripristino strutture",
+    47
+   ],
+   [
+    "Tempesta mentale",
+    42
+   ],
+   [
+    "Bomba mentale",
+    1
+   ]
+  ],
+  "carta_per_mazzo": {
+   "starter-botanico|Agricoltore solitario": {
+    "partite_giocata": 6434,
+    "vittorie_su_100": 49.3
+   },
+   "starter-botanico|Banca della memoria": {
+    "partite_giocata": 1639,
+    "vittorie_su_100": 56.2
+   },
+   "starter-botanico|Blob di liane": {
+    "partite_giocata": 3404,
+    "vittorie_su_100": 46.4
+   },
+   "starter-botanico|Boschi di sempricerna": {
+    "partite_giocata": 3200,
+    "vittorie_su_100": 61.8
+   },
+   "starter-botanico|Campi giurati": {
+    "partite_giocata": 2959,
+    "vittorie_su_100": 47.7
+   },
+   "starter-botanico|Confinamento": {
+    "partite_giocata": 2734,
+    "vittorie_su_100": 54.8
+   },
+   "starter-botanico|Cubo d'erba": {
+    "partite_giocata": 2755,
+    "vittorie_su_100": 50.1
+   },
+   "starter-botanico|Falciatore per disabilitazioni": {
+    "partite_giocata": 2034,
+    "vittorie_su_100": 64.1
+   },
+   "starter-botanico|Fantasma silvestre": {
+    "partite_giocata": 3047,
+    "vittorie_su_100": 58.6
+   },
+   "starter-botanico|Fauno performativo": {
+    "partite_giocata": 3413,
+    "vittorie_su_100": 51.0
+   },
+   "starter-botanico|Fontana della beatitudine": {
+    "partite_giocata": 2302,
+    "vittorie_su_100": 53.8
+   },
+   "starter-botanico|Foresta degli spiriti animali": {
+    "partite_giocata": 3146,
+    "vittorie_su_100": 55.0
+   },
+   "starter-botanico|Lillà oscuro": {
+    "partite_giocata": 1243,
+    "vittorie_su_100": 58.4
+   },
+   "starter-botanico|Maiale": {
+    "partite_giocata": 5237,
+    "vittorie_su_100": 51.1
+   },
+   "starter-botanico|Malumaca": {
+    "partite_giocata": 5405,
+    "vittorie_su_100": 51.8
+   },
+   "starter-botanico|Mecenate erbivoro": {
+    "partite_giocata": 5015,
+    "vittorie_su_100": 67.0
+   },
+   "starter-botanico|Mercato": {
+    "partite_giocata": 2974,
+    "vittorie_su_100": 48.5
+   },
+   "starter-botanico|Negania dei Fiori": {
+    "partite_giocata": 4623,
+    "vittorie_su_100": 59.1
+   },
+   "starter-botanico|Piccolo uomo verdura": {
+    "partite_giocata": 5269,
+    "vittorie_su_100": 49.6
+   },
+   "starter-botanico|Praterie": {
+    "partite_giocata": 2999,
+    "vittorie_su_100": 48.5
+   },
+   "starter-botanico|Ritorno all'humus": {
+    "partite_giocata": 115,
+    "vittorie_su_100": 47.8
+   },
+   "starter-botanico|Sede del seme": {
+    "partite_giocata": 3149,
+    "vittorie_su_100": 49.4
+   },
+   "starter-luce|Accumulatore": {
+    "partite_giocata": 2888,
+    "vittorie_su_100": 45.3
+   },
+   "starter-luce|Angelus Novus": {
+    "partite_giocata": 779,
+    "vittorie_su_100": 71.0
+   },
+   "starter-luce|Architettare": {
+    "partite_giocata": 440,
+    "vittorie_su_100": 47.3
+   },
+   "starter-luce|Cannibale di pietra": {
+    "partite_giocata": 3418,
+    "vittorie_su_100": 58.7
+   },
+   "starter-luce|Confinamento": {
+    "partite_giocata": 3214,
+    "vittorie_su_100": 50.2
+   },
+   "starter-luce|Elisir abietto": {
+    "partite_giocata": 814,
+    "vittorie_su_100": 84.3
+   },
+   "starter-luce|Fontana della beatitudine": {
+    "partite_giocata": 3130,
+    "vittorie_su_100": 51.7
+   },
+   "starter-luce|Granaio": {
+    "partite_giocata": 3327,
+    "vittorie_su_100": 48.6
+   },
+   "starter-luce|Luria": {
+    "partite_giocata": 3088,
+    "vittorie_su_100": 66.1
+   },
+   "starter-luce|Monti dei miracoli": {
+    "partite_giocata": 3117,
+    "vittorie_su_100": 46.3
+   },
+   "starter-luce|Paladino di Combrance": {
+    "partite_giocata": 4467,
+    "vittorie_su_100": 65.7
+   },
+   "starter-luce|Ripristino creature": {
+    "partite_giocata": 2200,
+    "vittorie_su_100": 46.5
+   },
+   "starter-luce|Rosario": {
+    "partite_giocata": 5928,
+    "vittorie_su_100": 51.0
+   },
+   "starter-luce|Rovine proibite": {
+    "partite_giocata": 3130,
+    "vittorie_su_100": 59.4
+   },
+   "starter-luce|Sentiero dei miracoli": {
+    "partite_giocata": 2707,
+    "vittorie_su_100": 43.6
+   },
+   "starter-luce|Serenità": {
+    "partite_giocata": 4330,
+    "vittorie_su_100": 47.6
+   },
+   "starter-luce|Sismocronimetro alato": {
+    "partite_giocata": 3529,
+    "vittorie_su_100": 48.3
+   },
+   "starter-luce|Soldato di pietra": {
+    "partite_giocata": 5467,
+    "vittorie_su_100": 52.9
+   },
+   "starter-luce|Urlatore onesto": {
+    "partite_giocata": 4032,
+    "vittorie_su_100": 69.5
+   },
+   "starter-luce|Viadotto qualunque": {
+    "partite_giocata": 3012,
+    "vittorie_su_100": 38.4
+   },
+   "starter-meccanico|Big EB 7600": {
+    "partite_giocata": 3207,
+    "vittorie_su_100": 71.1
+   },
+   "starter-meccanico|Cannibale di pietra": {
+    "partite_giocata": 4041,
+    "vittorie_su_100": 59.6
+   },
+   "starter-meccanico|Centrale di produzione R-13": {
+    "partite_giocata": 3066,
+    "vittorie_su_100": 54.1
+   },
+   "starter-meccanico|Fonderia BioTech": {
+    "partite_giocata": 3053,
+    "vittorie_su_100": 50.2
+   },
+   "starter-meccanico|Frutteto del tutto": {
+    "partite_giocata": 2828,
+    "vittorie_su_100": 40.0
+   },
+   "starter-meccanico|G.R. Imperfect Machine": {
+    "partite_giocata": 6776,
+    "vittorie_su_100": 50.8
+   },
+   "starter-meccanico|Granaio": {
+    "partite_giocata": 3131,
+    "vittorie_su_100": 46.6
+   },
+   "starter-meccanico|Ingegnere": {
+    "partite_giocata": 7053,
+    "vittorie_su_100": 49.2
+   },
+   "starter-meccanico|Olio per guarnizioni meccaniche": {
+    "partite_giocata": 2272,
+    "vittorie_su_100": 69.5
+   },
+   "starter-meccanico|Raffinamento BioTech": {
+    "partite_giocata": 3088,
+    "vittorie_su_100": 47.9
+   },
+   "starter-meccanico|Sentiero dei miracoli": {
+    "partite_giocata": 2800,
+    "vittorie_su_100": 40.4
+   },
+   "starter-meccanico|Soldato di pietra": {
+    "partite_giocata": 5816,
+    "vittorie_su_100": 56.4
+   },
+   "starter-meccanico|V.C. 34 Il Vagabondo": {
+    "partite_giocata": 4013,
+    "vittorie_su_100": 68.0
+   },
+   "starter-meccanico|Viadotto qualunque": {
+    "partite_giocata": 3064,
+    "vittorie_su_100": 49.8
+   },
+   "starter-mente|Agorà dell'agape": {
+    "partite_giocata": 3390,
+    "vittorie_su_100": 57.5
+   },
+   "starter-mente|Anziano": {
+    "partite_giocata": 3025,
+    "vittorie_su_100": 53.9
+   },
+   "starter-mente|Bomba mentale": {
+    "partite_giocata": 1,
+    "vittorie_su_100": 100.0
+   },
+   "starter-mente|Drago volante dei novi pensieri": {
+    "partite_giocata": 3630,
+    "vittorie_su_100": 62.7
+   },
+   "starter-mente|Endocanalizzatore": {
+    "partite_giocata": 1854,
+    "vittorie_su_100": 66.4
+   },
+   "starter-mente|Fantamasma": {
+    "partite_giocata": 6109,
+    "vittorie_su_100": 53.5
+   },
+   "starter-mente|Fantasma della spazzatura": {
+    "partite_giocata": 5545,
+    "vittorie_su_100": 57.1
+   },
+   "starter-mente|Inciampare": {
+    "partite_giocata": 1159,
+    "vittorie_su_100": 66.3
+   },
+   "starter-mente|Lago di ghiacciavite": {
+    "partite_giocata": 3401,
+    "vittorie_su_100": 56.1
+   },
+   "starter-mente|Manipolazione": {
+    "partite_giocata": 1691,
+    "vittorie_su_100": 62.7
+   },
+   "starter-mente|Monti dei miracoli": {
+    "partite_giocata": 3466,
+    "vittorie_su_100": 54.1
+   },
+   "starter-mente|Multa mentale": {
+    "partite_giocata": 1468,
+    "vittorie_su_100": 64.9
+   },
+   "starter-mente|Neroinina di Gulliver": {
+    "partite_giocata": 3060,
+    "vittorie_su_100": 44.0
+   },
+   "starter-mente|Pietra di Howller": {
+    "partite_giocata": 1841,
+    "vittorie_su_100": 65.1
+   },
+   "starter-mente|Pietra di Pulsar": {
+    "partite_giocata": 2301,
+    "vittorie_su_100": 57.4
+   },
+   "starter-mente|Ripristino strutture": {
+    "partite_giocata": 47,
+    "vittorie_su_100": 57.4
+   },
+   "starter-mente|Sala studi": {
+    "partite_giocata": 2811,
+    "vittorie_su_100": 49.7
+   },
+   "starter-mente|Soldato di pietra": {
+    "partite_giocata": 3267,
+    "vittorie_su_100": 56.4
+   },
+   "starter-mente|Stregone della solitudine": {
+    "partite_giocata": 2980,
+    "vittorie_su_100": 58.2
+   },
+   "starter-mente|Studioso generico": {
+    "partite_giocata": 4944,
+    "vittorie_su_100": 53.1
+   },
+   "starter-mente|Tempesta mentale": {
+    "partite_giocata": 42,
+    "vittorie_su_100": 33.3
+   },
+   "starter-mente|Torre di controllo": {
+    "partite_giocata": 1430,
+    "vittorie_su_100": 64.5
+   },
+   "starter-mente|Viadotto qualunque": {
+    "partite_giocata": 3478,
+    "vittorie_su_100": 46.6
+   },
+   "starter-sangue|Amuleto spinato": {
+    "partite_giocata": 3756,
+    "vittorie_su_100": 57.4
+   },
+   "starter-sangue|Becchino Benson": {
+    "partite_giocata": 6059,
+    "vittorie_su_100": 57.1
+   },
+   "starter-sangue|Campi di fango": {
+    "partite_giocata": 3271,
+    "vittorie_su_100": 54.4
+   },
+   "starter-sangue|Castello soffrire": {
+    "partite_giocata": 3310,
+    "vittorie_su_100": 43.0
+   },
+   "starter-sangue|Caveau sinistro": {
+    "partite_giocata": 3214,
+    "vittorie_su_100": 51.8
+   },
+   "starter-sangue|Contratto vampirico": {
+    "partite_giocata": 3190,
+    "vittorie_su_100": 50.7
+   },
+   "starter-sangue|Emomagia": {
+    "partite_giocata": 1213,
+    "vittorie_su_100": 51.9
+   },
+   "starter-sangue|Emorragia": {
+    "partite_giocata": 3058,
+    "vittorie_su_100": 54.9
+   },
+   "starter-sangue|Festa delle baccanti": {
+    "partite_giocata": 3301,
+    "vittorie_su_100": 51.1
+   },
+   "starter-sangue|Fumatore incallito": {
+    "partite_giocata": 5962,
+    "vittorie_su_100": 56.0
+   },
+   "starter-sangue|Granaio": {
+    "partite_giocata": 3850,
+    "vittorie_su_100": 50.3
+   },
+   "starter-sangue|Mangiapietrame": {
+    "partite_giocata": 3093,
+    "vittorie_su_100": 53.1
+   },
+   "starter-sangue|Muro di carne": {
+    "partite_giocata": 5769,
+    "vittorie_su_100": 52.6
+   },
+   "starter-sangue|Necropoli": {
+    "partite_giocata": 3188,
+    "vittorie_su_100": 51.2
+   },
+   "starter-sangue|Paura": {
+    "partite_giocata": 2574,
+    "vittorie_su_100": 41.1
+   },
+   "starter-sangue|Pianura lancinante": {
+    "partite_giocata": 3240,
+    "vittorie_su_100": 47.3
+   },
+   "starter-sangue|Prigioni di Saegan": {
+    "partite_giocata": 3710,
+    "vittorie_su_100": 50.9
+   },
+   "starter-sangue|Ragno delle fogne": {
+    "partite_giocata": 3860,
+    "vittorie_su_100": 53.5
+   },
+   "starter-sangue|Rianimare": {
+    "partite_giocata": 2616,
+    "vittorie_su_100": 59.1
+   },
+   "starter-sangue|Sacrificio del sangue": {
+    "partite_giocata": 3026,
+    "vittorie_su_100": 50.7
+   },
+   "starter-sangue|Statua di sangue": {
+    "partite_giocata": 3676,
+    "vittorie_su_100": 62.0
+   },
+   "starter-sangue|Valanga di sangue": {
+    "partite_giocata": 1684,
+    "vittorie_su_100": 45.7
+   },
+   "starter-sangue|Villa Morte": {
+    "partite_giocata": 3341,
+    "vittorie_su_100": 49.7
+   },
+   "starter-sangue|Vortice del terrore": {
+    "partite_giocata": 3524,
+    "vittorie_su_100": 49.9
+   },
+   "starter-sangue|Zombo": {
+    "partite_giocata": 5727,
+    "vittorie_su_100": 58.3
+   }
+  }
+ },
+ "controllo_forte_debole": {
+  "controllo-forte vs controllo-debole": {
+   "vittorie_a": 1736,
+   "partite": 2000,
+   "a_su_100": 86.8,
+   "timeout": 0,
+   "crash": 0
+  },
+  "starter-botanico vs controllo-debole": {
+   "vittorie_a": 936,
+   "partite": 1000,
+   "a_su_100": 93.6,
+   "timeout": 0,
+   "crash": 0
+  },
+  "starter-botanico vs controllo-forte": {
+   "vittorie_a": 611,
+   "partite": 1000,
+   "a_su_100": 61.1,
+   "timeout": 0,
+   "crash": 0
+  }
+ },
+ "formato": [
+  {
+   "cella": "30 carte, vita 22, mano 5, primo pesca, limite mano 6 (attuale)",
+   "note": "baseline",
+   "kw": {},
+   "primo_su_100": 49.7,
+   "turni_mediana": 13,
+   "turni_media": 14.3,
+   "turni_p10": 10,
+   "turni_p90": 20,
+   "lampo_max10_su_100": 16.2,
+   "lunghe_min30_su_100": 1.0,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 16.8,
+   "scarti_mano_per_partita": 0.35,
+   "medie_mazzi": {
+    "Botanico": 49.3,
+    "Mente": 48.3,
+    "Sangue": 51.0,
+    "Luce": 51.8,
+    "Meccanico": 49.5
+   },
+   "pairing_min": 45.0,
+   "pairing_max": 53.0
+  },
+  {
+   "cella": "35 carte, resto uguale",
+   "note": "estensioni +5",
+   "kw": {
+    "deck_size": 35
+   },
+   "primo_su_100": 51.4,
+   "turni_mediana": 13,
+   "turni_media": 13.7,
+   "turni_p10": 9,
+   "turni_p90": 19,
+   "lampo_max10_su_100": 20.2,
+   "lunghe_min30_su_100": 0.7,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 15.1,
+   "scarti_mano_per_partita": 0.46,
+   "medie_mazzi": {
+    "Botanico": 47.2,
+    "Mente": 45.9,
+    "Sangue": 59.4,
+    "Luce": 53.8,
+    "Meccanico": 43.7
+   },
+   "pairing_min": 34.0,
+   "pairing_max": 59.0
+  },
+  {
+   "cella": "40 carte, resto uguale",
+   "note": "estensioni +10 (Leonardo: 40)",
+   "kw": {
+    "deck_size": 40
+   },
+   "primo_su_100": 52.5,
+   "turni_mediana": 13,
+   "turni_media": 14.2,
+   "turni_p10": 10,
+   "turni_p90": 20,
+   "lampo_max10_su_100": 16.6,
+   "lunghe_min30_su_100": 1.0,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 14.8,
+   "scarti_mano_per_partita": 0.55,
+   "medie_mazzi": {
+    "Botanico": 39.2,
+    "Mente": 49.6,
+    "Sangue": 64.2,
+    "Luce": 50.7,
+    "Meccanico": 46.3
+   },
+   "pairing_min": 32.0,
+   "pairing_max": 66.3
+  },
+  {
+   "cella": "40 carte, vita 24",
+   "note": "",
+   "kw": {
+    "deck_size": 40,
+    "life": 24
+   },
+   "primo_su_100": 50.6,
+   "turni_mediana": 14,
+   "turni_media": 14.8,
+   "turni_p10": 10,
+   "turni_p90": 20,
+   "lampo_max10_su_100": 12.4,
+   "lunghe_min30_su_100": 1.2,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 15.3,
+   "scarti_mano_per_partita": 0.55,
+   "medie_mazzi": {
+    "Botanico": 39.1,
+    "Mente": 52.4,
+    "Sangue": 63.8,
+    "Luce": 49.8,
+    "Meccanico": 44.9
+   },
+   "pairing_min": 29.7,
+   "pairing_max": 61.0
+  },
+  {
+   "cella": "40 carte, mano 6",
+   "note": "secondo 7",
+   "kw": {
+    "deck_size": 40,
+    "hand_size": 6
+   },
+   "primo_su_100": 53.9,
+   "turni_mediana": 13,
+   "turni_media": 13.6,
+   "turni_p10": 9,
+   "turni_p90": 19,
+   "lampo_max10_su_100": 20.3,
+   "lunghe_min30_su_100": 0.5,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 15.2,
+   "scarti_mano_per_partita": 0.83,
+   "medie_mazzi": {
+    "Botanico": 40.1,
+    "Mente": 48.3,
+    "Sangue": 64.8,
+    "Luce": 52.2,
+    "Meccanico": 44.6
+   },
+   "pairing_min": 29.7,
+   "pairing_max": 63.0
+  },
+  {
+   "cella": "30 carte, vita 20",
+   "note": "",
+   "kw": {
+    "life": 20
+   },
+   "primo_su_100": 51.7,
+   "turni_mediana": 13,
+   "turni_media": 13.7,
+   "turni_p10": 9,
+   "turni_p90": 19,
+   "lampo_max10_su_100": 19.7,
+   "lunghe_min30_su_100": 0.8,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 16.3,
+   "scarti_mano_per_partita": 0.29,
+   "medie_mazzi": {
+    "Botanico": 50.6,
+    "Mente": 48.2,
+    "Sangue": 53.0,
+    "Luce": 47.9,
+    "Meccanico": 50.2
+   },
+   "pairing_min": 45.7,
+   "pairing_max": 54.3
+  },
+  {
+   "cella": "30 carte, vita 24",
+   "note": "",
+   "kw": {
+    "life": 24
+   },
+   "primo_su_100": 51.6,
+   "turni_mediana": 14,
+   "turni_media": 14.9,
+   "turni_p10": 10,
+   "turni_p90": 21,
+   "lampo_max10_su_100": 11.4,
+   "lunghe_min30_su_100": 1.0,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 17.2,
+   "scarti_mano_per_partita": 0.38,
+   "medie_mazzi": {
+    "Botanico": 52.0,
+    "Mente": 47.6,
+    "Sangue": 52.6,
+    "Luce": 49.3,
+    "Meccanico": 48.5
+   },
+   "pairing_min": 44.0,
+   "pairing_max": 54.7
+  },
+  {
+   "cella": "30 carte, mano 4",
+   "note": "secondo 5",
+   "kw": {
+    "hand_size": 4
+   },
+   "primo_su_100": 50.8,
+   "turni_mediana": 14,
+   "turni_media": 14.9,
+   "turni_p10": 10,
+   "turni_p90": 21,
+   "lampo_max10_su_100": 11.3,
+   "lunghe_min30_su_100": 1.1,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 16.4,
+   "scarti_mano_per_partita": 0.23,
+   "medie_mazzi": {
+    "Botanico": 49.2,
+    "Mente": 51.2,
+    "Sangue": 48.5,
+    "Luce": 49.1,
+    "Meccanico": 51.9
+   },
+   "pairing_min": 40.3,
+   "pairing_max": 53.7
+  },
+  {
+   "cella": "30 carte, mano 6",
+   "note": "secondo 7",
+   "kw": {
+    "hand_size": 6
+   },
+   "primo_su_100": 51.9,
+   "turni_mediana": 13,
+   "turni_media": 13.5,
+   "turni_p10": 9,
+   "turni_p90": 18,
+   "lampo_max10_su_100": 20.7,
+   "lunghe_min30_su_100": 0.7,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 17.1,
+   "scarti_mano_per_partita": 0.54,
+   "medie_mazzi": {
+    "Botanico": 52.5,
+    "Mente": 49.3,
+    "Sangue": 49.2,
+    "Luce": 51.4,
+    "Meccanico": 47.6
+   },
+   "pairing_min": 47.7,
+   "pairing_max": 57.0
+  },
+  {
+   "cella": "30 carte, primo salta pesca",
+   "note": "",
+   "kw": {
+    "first_draws": false
+   },
+   "primo_su_100": 43.2,
+   "turni_mediana": 14,
+   "turni_media": 14.6,
+   "turni_p10": 10,
+   "turni_p90": 20,
+   "lampo_max10_su_100": 14.4,
+   "lunghe_min30_su_100": 1.0,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 16.5,
+   "scarti_mano_per_partita": 0.27,
+   "medie_mazzi": {
+    "Botanico": 51.4,
+    "Mente": 48.7,
+    "Sangue": 50.1,
+    "Luce": 49.8,
+    "Meccanico": 50.1
+   },
+   "pairing_min": 43.0,
+   "pairing_max": 55.0
+  },
+  {
+   "cella": "30 carte, limite mano 5",
+   "note": "",
+   "kw": {
+    "limite_mano": 5
+   },
+   "primo_su_100": 52.1,
+   "turni_mediana": 13,
+   "turni_media": 14.3,
+   "turni_p10": 10,
+   "turni_p90": 20,
+   "lampo_max10_su_100": 15.3,
+   "lunghe_min30_su_100": 1.2,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 16.7,
+   "scarti_mano_per_partita": 0.82,
+   "medie_mazzi": {
+    "Botanico": 52.0,
+    "Mente": 47.4,
+    "Sangue": 51.9,
+    "Luce": 50.2,
+    "Meccanico": 48.5
+   },
+   "pairing_min": 42.3,
+   "pairing_max": 57.3
+  },
+  {
+   "cella": "30 carte, limite mano 7",
+   "note": "",
+   "kw": {
+    "limite_mano": 7
+   },
+   "primo_su_100": 50.0,
+   "turni_mediana": 13,
+   "turni_media": 14.3,
+   "turni_p10": 10,
+   "turni_p90": 20,
+   "lampo_max10_su_100": 15.9,
+   "lunghe_min30_su_100": 1.1,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 16.7,
+   "scarti_mano_per_partita": 0.17,
+   "medie_mazzi": {
+    "Botanico": 52.2,
+    "Mente": 46.8,
+    "Sangue": 50.4,
+    "Luce": 48.9,
+    "Meccanico": 51.8
+   },
+   "pairing_min": 41.0,
+   "pairing_max": 57.0
+  },
+  {
+   "cella": "30 carte, nessun limite mano",
+   "note": "",
+   "kw": {
+    "limite_mano": 99
+   },
+   "primo_su_100": 50.0,
+   "turni_mediana": 13,
+   "turni_media": 14.2,
+   "turni_p10": 10,
+   "turni_p90": 19,
+   "lampo_max10_su_100": 15.9,
+   "lunghe_min30_su_100": 0.8,
+   "timeout": 0,
+   "crash": 0,
+   "carte_distinte_media": 16.7,
+   "scarti_mano_per_partita": 0.0,
+   "medie_mazzi": {
+    "Botanico": 54.8,
+    "Mente": 49.2,
+    "Sangue": 49.8,
+    "Luce": 47.7,
+    "Meccanico": 48.6
+   },
+   "pairing_min": 46.7,
+   "pairing_max": 59.3
+  }
+ ],
+ "storia_ottimizzazione": [
+  {
+   "round": 0,
+   "obiettivo": 6.0,
+   "medie": {
+    "Botanico": 49.2,
+    "Mente": 50.1,
+    "Sangue": 52.2,
+    "Luce": 49.4,
+    "Meccanico": 49.1
+   }
+  },
+  {
+   "round": 1,
+   "obiettivo": 22.0,
+   "applicati": [
+    {
+     "elemento": "Sangue",
+     "fuori": "Ragno delle fogne",
+     "dentro": "Mangiapietrame",
+     "penalita_screen": 1.1,
+     "base_screen": 4.5,
+     "pairing_screen": {
+      "starter-botanico": 46.9,
+      "starter-mente": 49.4,
+      "starter-luce": 50.0,
+      "starter-meccanico": 50.0
+     }
+    },
+    {
+     "elemento": "Botanico",
+     "fuori": "Taglio viperico",
+     "dentro": "Confinamento",
+     "penalita_screen": 1.9,
+     "base_screen": 4.5,
+     "pairing_screen": {
+      "starter-mente": 46.9,
+      "starter-sangue": 50.0,
+      "starter-luce": 52.5,
+      "starter-meccanico": 49.4
+     }
+    },
+    {
+     "elemento": "Luce",
+     "fuori": "Granaio",
+     "dentro": "Elisir abietto",
+     "penalita_screen": 2.8,
+     "base_screen": 10.0,
+     "pairing_screen": {
+      "starter-botanico": 48.8,
+      "starter-mente": 48.8,
+      "starter-sangue": 45.6,
+      "starter-meccanico": 52.5
+     }
+    },
+    {
+     "elemento": "Mente",
+     "fuori": "Porta sul futuro",
+     "dentro": "Tempesta mentale",
+     "penalita_screen": 3.2,
+     "base_screen": 17.2,
+     "pairing_screen": {
+      "starter-botanico": 47.5,
+      "starter-sangue": 48.8,
+      "starter-luce": 54.4,
+      "starter-meccanico": 47.5
+     }
+    }
+   ],
+   "medie": {
+    "Botanico": 53.4,
+    "Mente": 50.9,
+    "Sangue": 49.8,
+    "Luce": 46.1,
+    "Meccanico": 49.9
+   },
+   "starter": {
+    "Botanico": [
+     "Agricoltore solitario",
+     "Agricoltore solitario",
+     "Agricoltore solitario",
+     "Banca della memoria",
+     "Blob di liane",
+     "Boschi di sempricerna",
+     "Campi giurati",
+     "Campo agricolo",
+     "Confinamento",
+     "Cubo d'erba",
+     "Falciatore per disabilitazioni",
+     "Fantasma silvestre",
+     "Fauno performativo",
+     "Fontana della beatitudine",
+     "Lillà oscuro",
+     "Maiale",
+     "Maiale",
+     "Malumaca",
+     "Malumaca",
+     "Mecenate erbivoro",
+     "Mecenate erbivoro",
+     "Mercato",
+     "Negania dei Fiori",
+     "Negania dei Fiori",
+     "Piccolo uomo verdura",
+     "Piccolo uomo verdura",
+     "Praterie",
+     "Ritorno all'humus",
+     "Sede del seme",
+     "Serra di Yuva"
+    ],
+    "Mente": [
+     "Agorà dell'agape",
+     "Anziano",
+     "Bomba mentale",
+     "Cava di cristalloidi",
+     "Città del risentimento",
+     "Drago volante dei novi pensieri",
+     "Drago volante dei novi pensieri",
+     "Endocanalizzatore",
+     "Fantamasma",
+     "Fantamasma",
+     "Fantamasma",
+     "Fantasma della spazzatura",
+     "Fantasma della spazzatura",
+     "Fantasma della spazzatura",
+     "Inciampare",
+     "Lago di ghiacciavite",
+     "Manipolazione",
+     "Monti dei miracoli",
+     "Multa mentale",
+     "Neroinina di Gulliver",
+     "Pietra di Howller",
+     "Pietra di Pulsar",
+     "Sala studi",
+     "Soldato di pietra",
+     "Stregone della solitudine",
+     "Studioso generico",
+     "Studioso generico",
+     "Tempesta mentale",
+     "Torre di controllo",
+     "Viadotto qualunque"
+    ],
+    "Sangue": [
+     "Amuleto spinato",
+     "Becchino Benson",
+     "Becchino Benson",
+     "Campi di fango",
+     "Castello soffrire",
+     "Caveau sinistro",
+     "Contratto vampirico",
+     "Emomagia",
+     "Emorragia",
+     "Festa delle baccanti",
+     "Fiume di sangue",
+     "Fumatore incallito",
+     "Fumatore incallito",
+     "Granaio",
+     "Mangiapietrame",
+     "Muro di carne",
+     "Muro di carne",
+     "Necropoli",
+     "Paura",
+     "Pianura lancinante",
+     "Prigioni di Saegan",
+     "Ragno delle fogne",
+     "Rianimare",
+     "Sacrificio del sangue",
+     "Statua di sangue",
+     "Valanga di sangue",
+     "Villa Morte",
+     "Vortice del terrore",
+     "Zombo",
+     "Zombo"
+    ],
+    "Luce": [
+     "Accumulatore",
+     "Angelus Novus",
+     "Architettare",
+     "Architettare",
+     "Architettare",
+     "Cannibale di pietra",
+     "Confinamento",
+     "Elisir abietto",
+     "Elisir abietto",
+     "Fontana della beatitudine",
+     "Foresta degli spiriti animali",
+     "Luria",
+     "Monti dei miracoli",
+     "Paladino di Combrance",
+     "Paladino di Combrance",
+     "Ripristino creature",
+     "Ripristino creature",
+     "Rosario",
+     "Rosario",
+     "Rosario",
+     "Rovine proibite",
+     "Sentiero dei miracoli",
+     "Serenità",
+     "Serenità",
+     "Sismocronimetro alato",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "Urlatore onesto",
+     "Urlatore onesto",
+     "Viadotto qualunque"
+    ],
+    "Meccanico": [
+     "Big EB 7600",
+     "Cannibale di pietra",
+     "Cannibale di pietra",
+     "Centrale di produzione R-13",
+     "Fonderia BioTech",
+     "Frutteto del tutto",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "Granaio",
+     "Ingegnere",
+     "Ingegnere",
+     "Ingegnere",
+     "Ingegnere",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Raffinamento BioTech",
+     "Sentiero dei miracoli",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "Viadotto qualunque",
+     "Yorkweather City"
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "obiettivo": 7.9,
+   "applicati": [],
+   "medie": {
+    "Botanico": 52.9,
+    "Mente": 51.1,
+    "Sangue": 48.4,
+    "Luce": 48.8,
+    "Meccanico": 48.8
+   },
+   "starter": {
+    "Botanico": [
+     "Agricoltore solitario",
+     "Agricoltore solitario",
+     "Agricoltore solitario",
+     "Banca della memoria",
+     "Blob di liane",
+     "Boschi di sempricerna",
+     "Campi giurati",
+     "Campo agricolo",
+     "Confinamento",
+     "Cubo d'erba",
+     "Falciatore per disabilitazioni",
+     "Fantasma silvestre",
+     "Fauno performativo",
+     "Fontana della beatitudine",
+     "Lillà oscuro",
+     "Maiale",
+     "Maiale",
+     "Malumaca",
+     "Malumaca",
+     "Mecenate erbivoro",
+     "Mecenate erbivoro",
+     "Mercato",
+     "Negania dei Fiori",
+     "Negania dei Fiori",
+     "Piccolo uomo verdura",
+     "Piccolo uomo verdura",
+     "Praterie",
+     "Ritorno all'humus",
+     "Sede del seme",
+     "Serra di Yuva"
+    ],
+    "Mente": [
+     "Agorà dell'agape",
+     "Anziano",
+     "Bomba mentale",
+     "Cava di cristalloidi",
+     "Città del risentimento",
+     "Drago volante dei novi pensieri",
+     "Drago volante dei novi pensieri",
+     "Endocanalizzatore",
+     "Fantamasma",
+     "Fantamasma",
+     "Fantamasma",
+     "Fantasma della spazzatura",
+     "Fantasma della spazzatura",
+     "Fantasma della spazzatura",
+     "Inciampare",
+     "Lago di ghiacciavite",
+     "Manipolazione",
+     "Monti dei miracoli",
+     "Multa mentale",
+     "Neroinina di Gulliver",
+     "Pietra di Howller",
+     "Pietra di Pulsar",
+     "Sala studi",
+     "Soldato di pietra",
+     "Stregone della solitudine",
+     "Studioso generico",
+     "Studioso generico",
+     "Tempesta mentale",
+     "Torre di controllo",
+     "Viadotto qualunque"
+    ],
+    "Sangue": [
+     "Amuleto spinato",
+     "Becchino Benson",
+     "Becchino Benson",
+     "Campi di fango",
+     "Castello soffrire",
+     "Caveau sinistro",
+     "Contratto vampirico",
+     "Emomagia",
+     "Emorragia",
+     "Festa delle baccanti",
+     "Fiume di sangue",
+     "Fumatore incallito",
+     "Fumatore incallito",
+     "Granaio",
+     "Mangiapietrame",
+     "Muro di carne",
+     "Muro di carne",
+     "Necropoli",
+     "Paura",
+     "Pianura lancinante",
+     "Prigioni di Saegan",
+     "Ragno delle fogne",
+     "Rianimare",
+     "Sacrificio del sangue",
+     "Statua di sangue",
+     "Valanga di sangue",
+     "Villa Morte",
+     "Vortice del terrore",
+     "Zombo",
+     "Zombo"
+    ],
+    "Luce": [
+     "Accumulatore",
+     "Angelus Novus",
+     "Architettare",
+     "Architettare",
+     "Architettare",
+     "Cannibale di pietra",
+     "Confinamento",
+     "Elisir abietto",
+     "Elisir abietto",
+     "Fontana della beatitudine",
+     "Foresta degli spiriti animali",
+     "Luria",
+     "Monti dei miracoli",
+     "Paladino di Combrance",
+     "Paladino di Combrance",
+     "Ripristino creature",
+     "Ripristino creature",
+     "Rosario",
+     "Rosario",
+     "Rosario",
+     "Rovine proibite",
+     "Sentiero dei miracoli",
+     "Serenità",
+     "Serenità",
+     "Sismocronimetro alato",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "Urlatore onesto",
+     "Urlatore onesto",
+     "Viadotto qualunque"
+    ],
+    "Meccanico": [
+     "Big EB 7600",
+     "Cannibale di pietra",
+     "Cannibale di pietra",
+     "Centrale di produzione R-13",
+     "Fonderia BioTech",
+     "Frutteto del tutto",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "Granaio",
+     "Ingegnere",
+     "Ingegnere",
+     "Ingegnere",
+     "Ingegnere",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Raffinamento BioTech",
+     "Sentiero dei miracoli",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "Viadotto qualunque",
+     "Yorkweather City"
+    ]
+   }
+  },
+  {
+   "round": 3,
+   "obiettivo": 7.1,
+   "applicati": [
+    {
+     "elemento": "Mente",
+     "fuori": "Cava di cristalloidi",
+     "dentro": "Ripristino strutture",
+     "penalita_screen": 0.7,
+     "base_screen": 6.9,
+     "pairing_screen": {
+      "starter-botanico": 51.2,
+      "starter-sangue": 50.0,
+      "starter-luce": 50.0,
+      "starter-meccanico": 48.8
+     }
+    },
+    {
+     "elemento": "Botanico",
+     "fuori": "Serra di Yuva",
+     "dentro": "Foresta degli spiriti animali",
+     "penalita_screen": 2.2,
+     "base_screen": 11.1,
+     "pairing_screen": {
+      "starter-mente": 48.1,
+      "starter-sangue": 50.0,
+      "starter-luce": 49.4,
+      "starter-meccanico": 55.0
+     }
+    },
+    {
+     "elemento": "Luce",
+     "fuori": "Elisir abietto",
+     "dentro": "Granaio",
+     "penalita_screen": 65.0,
+     "base_screen": 71.4,
+     "pairing_screen": {
+      "starter-botanico": 42.5,
+      "starter-mente": 43.8,
+      "starter-sangue": 61.9,
+      "starter-meccanico": 44.4
+     }
+    }
+   ],
+   "medie": {
+    "Botanico": 50.2,
+    "Mente": 48.5,
+    "Sangue": 51.2,
+    "Luce": 48.7,
+    "Meccanico": 51.3
+   },
+   "starter": {
+    "Botanico": [
+     "Agricoltore solitario",
+     "Agricoltore solitario",
+     "Agricoltore solitario",
+     "Banca della memoria",
+     "Blob di liane",
+     "Boschi di sempricerna",
+     "Campi giurati",
+     "Campo agricolo",
+     "Confinamento",
+     "Cubo d'erba",
+     "Falciatore per disabilitazioni",
+     "Fantasma silvestre",
+     "Fauno performativo",
+     "Fontana della beatitudine",
+     "Foresta degli spiriti animali",
+     "Lillà oscuro",
+     "Maiale",
+     "Maiale",
+     "Malumaca",
+     "Malumaca",
+     "Mecenate erbivoro",
+     "Mecenate erbivoro",
+     "Mercato",
+     "Negania dei Fiori",
+     "Negania dei Fiori",
+     "Piccolo uomo verdura",
+     "Piccolo uomo verdura",
+     "Praterie",
+     "Ritorno all'humus",
+     "Sede del seme"
+    ],
+    "Mente": [
+     "Agorà dell'agape",
+     "Anziano",
+     "Bomba mentale",
+     "Città del risentimento",
+     "Drago volante dei novi pensieri",
+     "Drago volante dei novi pensieri",
+     "Endocanalizzatore",
+     "Fantamasma",
+     "Fantamasma",
+     "Fantamasma",
+     "Fantasma della spazzatura",
+     "Fantasma della spazzatura",
+     "Fantasma della spazzatura",
+     "Inciampare",
+     "Lago di ghiacciavite",
+     "Manipolazione",
+     "Monti dei miracoli",
+     "Multa mentale",
+     "Neroinina di Gulliver",
+     "Pietra di Howller",
+     "Pietra di Pulsar",
+     "Ripristino strutture",
+     "Sala studi",
+     "Soldato di pietra",
+     "Stregone della solitudine",
+     "Studioso generico",
+     "Studioso generico",
+     "Tempesta mentale",
+     "Torre di controllo",
+     "Viadotto qualunque"
+    ],
+    "Sangue": [
+     "Amuleto spinato",
+     "Becchino Benson",
+     "Becchino Benson",
+     "Campi di fango",
+     "Castello soffrire",
+     "Caveau sinistro",
+     "Contratto vampirico",
+     "Emomagia",
+     "Emorragia",
+     "Festa delle baccanti",
+     "Fiume di sangue",
+     "Fumatore incallito",
+     "Fumatore incallito",
+     "Granaio",
+     "Mangiapietrame",
+     "Muro di carne",
+     "Muro di carne",
+     "Necropoli",
+     "Paura",
+     "Pianura lancinante",
+     "Prigioni di Saegan",
+     "Ragno delle fogne",
+     "Rianimare",
+     "Sacrificio del sangue",
+     "Statua di sangue",
+     "Valanga di sangue",
+     "Villa Morte",
+     "Vortice del terrore",
+     "Zombo",
+     "Zombo"
+    ],
+    "Luce": [
+     "Accumulatore",
+     "Angelus Novus",
+     "Architettare",
+     "Architettare",
+     "Architettare",
+     "Cannibale di pietra",
+     "Confinamento",
+     "Elisir abietto",
+     "Fontana della beatitudine",
+     "Foresta degli spiriti animali",
+     "Granaio",
+     "Luria",
+     "Monti dei miracoli",
+     "Paladino di Combrance",
+     "Paladino di Combrance",
+     "Ripristino creature",
+     "Ripristino creature",
+     "Rosario",
+     "Rosario",
+     "Rosario",
+     "Rovine proibite",
+     "Sentiero dei miracoli",
+     "Serenità",
+     "Serenità",
+     "Sismocronimetro alato",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "Urlatore onesto",
+     "Urlatore onesto",
+     "Viadotto qualunque"
+    ],
+    "Meccanico": [
+     "Big EB 7600",
+     "Cannibale di pietra",
+     "Cannibale di pietra",
+     "Centrale di produzione R-13",
+     "Fonderia BioTech",
+     "Frutteto del tutto",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "G.R. Imperfect Machine",
+     "Granaio",
+     "Ingegnere",
+     "Ingegnere",
+     "Ingegnere",
+     "Ingegnere",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Olio per guarnizioni meccaniche",
+     "Raffinamento BioTech",
+     "Sentiero dei miracoli",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "Soldato di pietra",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "V.C. 34 Il Vagabondo",
+     "Viadotto qualunque",
+     "Yorkweather City"
+    ]
+   }
+  }
+ ]
+}

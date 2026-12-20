@@ -682,3 +682,16 @@ Analisi ampia aggiornata: vedi ANALISI-COMBINAZIONI.md e grafici 19-27
 semi freschi, posti scambiati, controllo forte/debole). IA euristica con
 lookahead 1 turno, niente bluff; rapide non simulate come risposta completa
 nel turno avversario.
+
+## Regole Strutture Leonardo 2026-12-20 sera + starter deck
+
+Entrate/uscite da Struttura senza mana (solo azione spostamento), capienza
+1 creatura per Struttura, creature in Struttura non bersagliabili (effetti
+non mirati restano come da testo; sacrificio come costo ed effetto della
+Struttura sull'occupante non sono bersaglio; Depressa paga ancora il costo
+di evocazione per uscire). Conflitto aperto: Upgrade Ingegnere Mk II
+irraggiungibile con capienza 1. Starter deck 30 carte uno per elemento,
+matrice validata 2000/pairing, analisi formato 30 vs 40 e raccomandazione:
+vedi `STARTER-DECK.md` (script `starter_deck.py`, liste
+`starter-deck-liste.txt`, dati `starter-deck-dati.json`, grafico
+`grafici-combinazioni/31-matrice-starter-deck.png`). Test: 140 verdi.

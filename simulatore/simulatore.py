@@ -584,9 +584,9 @@ EXTRA_FILLER = ["Maiale","Maiale","Agricoltore solitario","Piccolo uomo verdura"
  "Bolle d'erba","Aggrovigliare","Florealizzazione","Cubo convertitore verde","Sacca di Poter",
  "Botanico zombie","Parassita del maiale","Semitrappola","Maiale"]
 
-def register_deck(name,cards,elemento,inizio):
+def register_deck(name,cards,elemento,inizio,size=30):
     """Registra un mazzo custom (ricerca combinazioni) validandolo."""
-    errs=validate_deck(cards)
+    errs=validate_deck(cards,size=size)
     assert not errs,(name,errs)
     assert inizio in cards
     DECKS[name]={"elemento":elemento,"inizio":inizio,"carte":list(cards)}
@@ -608,7 +608,7 @@ def validate_deck(cards,size=30):
 def build_deck(size=30,deck_name="botanico"):
     """Mazzo di size carte dal mazzo base: taglia/aggiunge filler legali."""
     base=list(DECKS[deck_name]["carte"])
-    if size==30: return base
+    if size==len(base): return base
     if size<30:
         # toglie prima le copie duplicate piu' deboli, poi magie, mai terreni/strutture
         remove_order=["Maiale","Piccolo uomo verdura","Agricoltore solitario","Parassita del maiale",
@@ -814,12 +814,13 @@ class Game:
                  deck_a="botanico",deck_b="botanico",life_a=None,life_b=None,
                  hand_a=None,hand_b=None,ia_a="forte",ia_b="forte",
                  terreno_garantito=True,counter_gratis=True,secondo_extra=True,
-                 controlli=True):
+                 controlli=True,limite_mano=6):
         # Asimmetrie (audit/controlli): life_a/hand_a espliciti disattivano
         # le compensazioni automatiche per quel lato (niente +1 secondo).
         s.first_draws=first_draws; s.deck_size=deck_size; s.life0=life; s.hand0=hand_size
         s.ia=[ia_a,ia_b]; s.terreno_garantito=terreno_garantito; s.controlli=controlli
         s.counter_gratis=counter_gratis; s.secondo_extra=secondo_extra
+        s.limite_mano=limite_mano
         s.rng=random.Random(seed); s.seed=seed
         s.players=[Player(0,s.rng,life if life_a is None else life_a,deck_size,deck_a),
                    Player(1,s.rng,life if life_b is None else life_b,deck_size,deck_b)]
@@ -853,6 +854,9 @@ class Game:
                 else:
                     assert not ln.structures and not ln.creatures and not ln.trap and not ln.enchantments
                 assert ln.trap is None or isinstance(ln.trap,str)
+                for st in ln.structures:  # capienza 1: una sola creatura ospitata
+                    assert sum(1 for c in p.all_creatures() if c.covered is st)<=1, \
+                        f"capienza {st.name}"
                 assert not (ln.trap and is_aperta(ln.terrain)), "trappola su Terreno Aperto"
                 for ench in ln.enchantments:
                     assert ln.terrain and ctype(ench["name"])=="Incantesimo"
@@ -876,7 +880,7 @@ class Game:
         for k,v in cost.items():
             if k=="Generico": continue
             if pool.get(k,0)<v: return False
-            pool[k]-=v
+            pool[k]=pool.get(k,0)-v
         return sum(pool.values())>=cost.get("Generico",0)
     def pay(s,p,cost):
         assert s.can_pay(p,cost)
@@ -922,6 +926,9 @@ class Game:
     def enter_structure(s,p,cr,st):
         """Creatura entra in una Struttura (copertura): Fontana della
         beatitudine fa guadagnare 1 vita al controllore."""
+        assert not any(c is not cr and c.covered is st
+                       for pl in s.players for c in pl.all_creatures()), \
+            f"capienza 1 violata: {st.name}"
         cr.covered=st; cr.covered_turns=0
         if st.name=="Fontana della beatitudine":
             p.effects["fontana_entrata"]+=1; s.gain_life(p,1,st.name)
@@ -1106,7 +1113,7 @@ class Game:
     def stregone_move(s,p,opp):
         """Sposta la miglior coppia (creatura, struttura) nella stessa lane
         dentro la struttura, se il punteggio euristico lo giustifica.
-        Stesse restrizioni della copertura normale: capienza 2, Torre non
+        Stesse restrizioni della copertura normale: capienza 1, Torre non
         copre, Casa fungo solo Bestie, Testuggine non copribile."""
         best=None
         for ln in p.lanes:
@@ -1116,7 +1123,7 @@ class Game:
                 for ln2 in p.lanes:
                     if not identity_ok(cr.name,ln2.terrain): continue
                     for st in ln2.structures:
-                        if sum(1 for c in p.all_creatures() if c.covered is st)>=2: continue
+                        if sum(1 for c in p.all_creatures() if c.covered is st)>=1: continue  # capienza 1 (Leonardo 2026-12-20)
                         if st.name=="Torre di controllo": continue
                         if st.name=="Casa fungo" and "Bestia" not in cr.subtype: continue
                         sc=0
@@ -2026,7 +2033,7 @@ class Game:
                     p.effects["incantesimo_scaduto"]+=1
         s.refresh_auras(p)
         # Limite di mano: fine turno si scarta fino a 6 (regola generale)
-        while len(p.hand)>6:
+        while len(p.hand)>s.limite_mano:
             s.discard_worst(p); p.effects["limite_mano_scarto"]+=1
         # Banca di mana: conserva fino a 3 mana non speso tra i turni
         for st in p.all_structures():
@@ -3223,10 +3230,10 @@ class Game:
                     p.effects["casa_fungo_clone"]+=1; return
                 if cr.covered.name=="Villa Morte":
                     # Patto: non esce prima di 3 turni coperta; dopo esce
-                    # pagando 1 generico (spostamento del turno), -1 vita
-                    # massima permanente minimo 1. IA esce appena puo'.
-                    if cr.covered_turns>=3 and s.can_pay(p,{"Generico":1}):
-                        s.pay(p,{"Generico":1})
+                    # con la sola azione spostamento (niente mana, regola
+                    # Leonardo 2026-12-20), -1 vita massima permanente
+                    # minimo 1. IA esce appena puo'.
+                    if cr.covered_turns>=3:
                         cr.covered=None; cr.covered_turns=0; cr.patto=True
                         cr.maxhp=max(1,cr.maxhp-1); cr.hp=min(cr.hp,cr.maxhp)
                         p.moved=True; p.effects["villa_morte_patto"]+=1; return
@@ -3243,7 +3250,7 @@ class Game:
                 if cr.imprigionata: continue  # nel fango: non si sposta/copre
                 if cextra(cr.name).get("non_copribile"): continue  # Testuggine
                 for st in ln.structures:
-                    if sum(1 for c in p.all_creatures() if c.covered is st)>=2: continue
+                    if sum(1 for c in p.all_creatures() if c.covered is st)>=1: continue  # capienza 1 (Leonardo 2026-12-20)
                     if st.name=="Torre di controllo": continue  # non puo' coprire creature
                     if st.name=="Casa fungo" and "Bestia" not in cr.subtype: continue
                     sc=0
@@ -3268,9 +3275,9 @@ class Game:
                         sc=6  # rifugio 3 turni per creatura di valore minacciata
                     elif st.name=="Castello soffrire" and cr.atk>=1 and p.life>8: sc=7
                     if sc and (best is None or sc>best[0]): best=(sc,cr,st)
-        if best and s.can_pay(p,{"Generico":1}):
+        if best:  # entrare in Struttura: niente mana, solo azione spostamento
             _,cr,st=best
-            s.pay(p,{"Generico":1}); s.enter_structure(p,cr,st); p.moved=True
+            s.enter_structure(p,cr,st); p.moved=True
             if st.name in ("Triste castello di Caroto","Camera di prismi"): cr.depresso=True
             if st.name in ("Sala studi","Biblioliblioteca"):
                 cr.studia=st.name; cr.studia_turns=0
@@ -3423,6 +3430,7 @@ class Game:
         for st in list(p.all_structures()):
             if st.name!="Torre di controllo" or st.controllo<5: continue
             targets=[c for c in opp.all_creatures() if not c.incorruttibile
+                     and not c.covered  # in Struttura: non bersagliabile
                      and not c.suspended and puo_restare(c.name,p.lanes[st.lane].terrain)]
             if targets and creature_value(max(targets,key=creature_value))>=6:
                 t=max(targets,key=creature_value); st.controllo-=5
@@ -3538,7 +3546,8 @@ class Game:
                 def mercato_mana(): p.mana["Botanico"]=p.mana.get("Botanico",0)+1
                 s.veg_action(p,BAL["mercato_mana_vegetali"],mercato_mana,"mercato_mana")
                 p.effects["mercato_mana"]+=1
-            hurt=[c for c in p.all_creatures() if c.hp<c.maxhp and creature_value(c)>=6]
+            hurt=[c for c in p.all_creatures() if c.hp<c.maxhp and not c.covered
+                  and creature_value(c)>=6]  # cura mirata Mercato: non su coperta
             if hurt and p.vegetali>=BAL["mercato_cura_vegetali"]+s.reserve_veg(p)+2:
                 t=max(hurt,key=creature_value)
                 def heal(): t.hp=min(t.maxhp,t.hp+1)
@@ -3548,6 +3557,7 @@ class Game:
             if st.name!="Vegefabbrica di vegetorture": continue
             covered=[c for c in p.lanes[st.lane].creatures if c.covered is st]
             targets=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended
+                     and not c.covered  # in Struttura: non bersagliabile
                      and not cextra(c.name).get("non_copribile")
                      and puo_restare(c.name,p.lanes[st.lane].terrain)]
             if covered and targets and p.vegetali>=2 \
@@ -3555,6 +3565,7 @@ class Game:
                 def steal():
                     cov=[c for c in p.lanes[st.lane].creatures if c.covered is st]
                     tg=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended
+                        and not c.covered
                         and not cextra(c.name).get("non_copribile")
                         and puo_restare(c.name,p.lanes[st.lane].terrain)]
                     if not cov or not tg: return
@@ -3599,7 +3610,8 @@ class Game:
         if infected and p.vegetali>=3+s.reserve_veg(p):
             for inf in infected:
                 targets=[c for c in opp.lanes[inf.lane].creatures
-                         if not c.infected and not c.incorruttibile and c.hp>=3]
+                         if not c.infected and not c.incorruttibile and not c.covered
+                         and c.hp>=3]  # in Struttura: non bersagliabile
                 if targets:
                     t=max(targets,key=creature_value)
                     def extend(): t.infected=True
@@ -3626,7 +3638,7 @@ class Game:
                     s.veg_action(p,dmg,shot_face,"falciatore")
                     p.effects["falciatore"]+=1; break
                 targets=[c for c in opp.all_creatures()
-                         if not c.incorruttibile and not c.suspended
+                         if not c.incorruttibile and not c.suspended and not c.covered
                          and not (any(x.name=="Florastasia Papvonka" for x in opp.all_creatures()))]
                 killable=[c for c in targets if c.hp<=min(3,p.vegetali)
                           and creature_value(c)>=6]

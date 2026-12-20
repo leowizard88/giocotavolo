@@ -1,0 +1,118 @@
+# Starter Botanico — terreno iniziale: Campo agricolo
+1x Boschi di sempricerna
+1x Campi giurati
+1x Campo agricolo
+1x Foresta degli spiriti animali
+1x Mercato
+1x Praterie
+1x Falciatore per disabilitazioni
+1x Fontana della beatitudine
+1x Sede del seme
+3x Agricoltore solitario
+1x Blob di liane
+1x Fantasma silvestre
+1x Fauno performativo
+2x Maiale
+2x Malumaca
+2x Mecenate erbivoro
+2x Negania dei Fiori
+2x Piccolo uomo verdura
+1x Banca della memoria
+1x Confinamento
+1x Cubo d'erba
+1x Lillà oscuro
+1x Ritorno all'humus
+
+# Starter Mente — terreno iniziale: Città del risentimento
+1x Agorà dell'agape
+1x Città del risentimento
+1x Lago di ghiacciavite
+1x Monti dei miracoli
+1x Neroinina di Gulliver
+1x Viadotto qualunque
+1x Sala studi
+1x Torre di controllo
+1x Anziano
+2x Drago volante dei novi pensieri
+3x Fantamasma
+3x Fantasma della spazzatura
+1x Soldato di pietra
+1x Stregone della solitudine
+2x Studioso generico
+1x Bomba mentale
+1x Endocanalizzatore
+1x Inciampare
+1x Manipolazione
+1x Multa mentale
+1x Pietra di Howller
+1x Pietra di Pulsar
+1x Ripristino strutture
+1x Tempesta mentale
+
+# Starter Sangue — terreno iniziale: Fiume di sangue
+1x Campi di fango
+1x Caveau sinistro
+1x Festa delle baccanti
+1x Fiume di sangue
+1x Necropoli
+1x Pianura lancinante
+1x Castello soffrire
+1x Granaio
+1x Prigioni di Saegan
+1x Villa Morte
+2x Becchino Benson
+2x Fumatore incallito
+2x Muro di carne
+1x Ragno delle fogne
+2x Zombo
+1x Amuleto spinato
+1x Contratto vampirico
+1x Emomagia
+1x Emorragia
+1x Mangiapietrame
+1x Paura
+1x Rianimare
+1x Sacrificio del sangue
+1x Statua di sangue
+1x Valanga di sangue
+1x Vortice del terrore
+
+# Starter Luce — terreno iniziale: Foresta degli spiriti animali
+1x Foresta degli spiriti animali
+1x Luria
+1x Monti dei miracoli
+1x Rovine proibite
+1x Sentiero dei miracoli
+1x Viadotto qualunque
+1x Fontana della beatitudine
+1x Granaio
+1x Angelus Novus
+1x Cannibale di pietra
+2x Paladino di Combrance
+1x Sismocronimetro alato
+2x Soldato di pietra
+2x Urlatore onesto
+1x Accumulatore
+3x Architettare
+1x Confinamento
+1x Elisir abietto
+2x Ripristino creature
+3x Rosario
+2x Serenità
+
+# Starter Meccanico — terreno iniziale: Yorkweather City
+1x Big EB 7600
+1x Centrale di produzione R-13
+1x Frutteto del tutto
+1x Sentiero dei miracoli
+1x Viadotto qualunque
+1x Yorkweather City
+1x Fonderia BioTech
+1x Granaio
+1x Raffinamento BioTech
+2x Cannibale di pietra
+4x G.R. Imperfect Machine
+4x Ingegnere
+3x Soldato di pietra
+4x V.C. 34 Il Vagabondo
+4x Olio per guarnizioni meccaniche

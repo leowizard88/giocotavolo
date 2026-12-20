@@ -6,12 +6,13 @@ Rifatto da capo con le novità di Leonardo. Solo carte di Leonardo, niente carte
 Godot 4.7: Importa / Apri la cartella del progetto (quella con `project.godot`), poi Play (F6/F5). Fullscreen 1920x1080.
 
 ## Controlli
+- Menu: scelta tra i 5 starter finali dal simulatore (Botanico/Mente/Sangue/Luce/Meccanico, 30 carte, terreno iniziale preselezionato) o mazzo tuo salvato; gli starter sono anche i preset del deckbuilder e le scelte mazzo in multiplayer.
 - All'apertura: MENU con NUOVA PARTITA CONTRO IA oppure CREA / MODIFICA MAZZO (30 carte, Terreni/Strutture singleton, altre max 4 copie, salvataggio e uso in partita). Nuova partita: scegli il terreno iniziale tra i Terreni del mazzo, mano di 5 carte, mana iniziale gia' prodotto.
 - Trascina una carta dalla mano (in basso al centro, niente nomi sotto le carte, hover ingrandisce e mostra la carta vera) su una tua lane evidenziata in oro, oppure cliccala e poi clicca la lane. Mosse illegali spiegate nel Registro.
 - Clicca qualunque cosa piazzata o in mano, anche nel turno IA: carta vera grande a sinistra col nome in alto.
 - Vittoria/sconfitta: schermata dedicata con RIGIOCA e MENU PRINCIPALE.
 - Test giocabilita': `godot --headless --path . -- --test-playable` (menu, deck builder, mano, click, gioca magia/struttura/creatura, attacco, turno IA, vittoria, sconfitta, sfx). Screenshot schermate: `--screenshot-screens`.
-- Trascina una tua creatura dentro una tua struttura per coprirla (1 spostamento in Fase principale).
+- Trascina una tua creatura dentro una tua struttura per coprirla: niente mana, solo l'azione di spostamento in fase Principale o Secondaria. Ogni Struttura ospita una sola creatura (capienza 1); coperta non attacca, non difende e non è bersaglio di nulla (effetti non mirati solo se il testo dice «coperte o scoperte»). Uscire: stesso spostamento, niente mana (Depressa paga l'evocazione).
 - In Fase di combattimento: clicca una tua creatura, poi una lane avversaria per attaccare (animazione di lancio). Clicca una struttura avversaria per colpirla: strutture giù con 2 colpi, difensive con 3.
 - Clicca qualunque cosa piazzata: pannello carta a sinistra con fascia laterale dei colori identità.
 - Bottone AVANTI FASE per avanzare nelle fasi: Pesca, effetti continuativi, mantenimenti speciali, produzioni, mantenimenti normali, principale, combattimento, secondaria, finale.
@@ -305,7 +306,7 @@ Nota testi carta: nessuna fonte unica `carte-testi` presente in workspace al mom
 - **Angelus Novus**: creatura mitica leggendaria 0/1, non può attaccare (non più reliquia). Vita <10 prima del danno letale: non perdi, resti a 1. Vita esattamente 10 o 11: regole normali. Vita >11: perdi subito (anche appena giocato, con conferma). Cure da carte Luce invertite in danno.
 - **Marino**: nessun bonus. Lago e Fossa ospitano solo creature Marine; una Marina ci sta anche senza identità di mana coincidente (Marino non-Mente sul Lago legale); non-Marine rifiutate.
 - **Ossessione/Dolore/Rianimare/Studia**: Ossessione torna a metà attacco/vita (difetto, min 1), muore da 1/1. Dolore: danno subito = −1 attacco permanente + pesca. Biblioliblioteca dà Rianimare. Studia 2 turni, uscita bloccata prima; Depressa generalizzata (esce pagando il costo di evocazione).
-- **Organigramma/capienza**: effetto vero (1 creatura per Struttura vuota, identità/Marino rispettati, altre scoperte al cimitero, coperte Depresse). Capienza 2 creature per Struttura imposta in drag&drop e IA.
+- **Organigramma/capienza**: effetto vero (1 creatura per Struttura vuota, identità/Marino rispettati, altre scoperte al cimitero, coperte Depresse). Capienza 1 creatura per Struttura imposta in drag&drop, IA, effetti e multiplayer; entrare/uscire niente mana, solo spostamento; coperta non bersagliabile.
 - **Macchina per le macchine**: 1/turno per ciascuna Macchina. **Nanoparticella**: dado a inizio turno del controllore, entrambi scartano a caso e sacrificano a scelta, resta in campo. **Prione**: scatta su uccisione per danno, contagio per contatto.
 - **Pila di risposta vera**: annuncio → risposte → risposta alla risposta → LIFO; costi all'annuncio non rimborsati. Obliterare prima degli effetti di entrata; Necronegoziare può counterare un counter, vita al proprietario della Magia annullata; Cubo di pseudohumus solo abilità attivate/innescate (non attacchi/magie), token Serra senza limite.
 - **Arciere di mais**: laterale→propria lane, centro→laterale, mai centro; attaccante dal centro può deviare su Arciere laterale scoperto. Regola base: si attacca la lane davanti (stesso indice).

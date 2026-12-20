@@ -1,9 +1,10 @@
 extends Node3D
 # Paesaggio v2 - solo carte di Leonardo. Valori da testing simulatore: vita 22, mazzo 30, mano 5 (secondo +1). Primo pesca al primo turno.
+const STRUCTURE_CAPACITY = 1 # una sola creatura ospitata per Struttura (Leonardo 2026-12-20)
 const EL_COLORS = {"Sangue": Color(0.85,0.15,0.2), "Luce": Color(1,0.85,0.2), "Meccanico": Color(0.55,0.35,0.17), "Mente": Color(0.25,0.45,0.95), "Botanico": Color(0.2,0.75,0.3), "Generico": Color(0.54,0.53,0.5)}
 const KEYWORD_DEFS = {
 	"Identità di mana": "Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.",
-	"Coperto / scoperta": "Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende, non può essere bersaglio di attacchi o Magie. Capienza: 2 creature per Struttura. Entrare o uscire costa 1 mana generico e usa l'unico spostamento del turno, salvo effetti che dicono diversamente. Se la Struttura viene distrutta, le creature coperte si scoprono nella stessa lane.",
+	"Coperto / scoperta": "Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). Ogni Struttura ospita una sola creatura (capienza 1). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Gli effetti non mirati la colpiscono solo se il testo lo dice (es. «coperte o scoperte»). Se la Struttura viene distrutta, la creatura coperta si scopre nella stessa lane.",
 	"Difensiva": "Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.",
 	"Trascendenza": "Può attaccare creature con o senza Trascendenza. Non può essere attaccata né scelta come difensore contro creature senza Trascendenza. Solo creature con Trascendenza possono attaccare la lane dei Giardini superiori.",
 	"Incorruttibile": "Non può essere bersaglio di Magie o abilità avversarie. Può comunque essere attaccata, subire danni da combattimento ed effetti che non bersagliano.",
@@ -137,6 +138,7 @@ signal cubo_picked(annul)
 static var boot_mode="menu" # menu | game
 static var chosen_start_terrain=""
 static var custom_deck_names=[] # mazzo giocatore salvato (30 nomi, terreno iniziale incluso)
+static var chosen_starter="" # starter scelto dal menu (Botanico/Mente/Sangue/Luce/Meccanico), "" = nessuno
 var overlay: Control
 var drag_hand_idx=-1
 var drag_ghost: TextureRect
@@ -365,22 +367,22 @@ func card_pool():
 	C("Fauno performativo","Creatura",{"Botanico":2,"Generico":1},"Ciclo 1. Innesco — Quando questa creatura entra in campo, distruggi una carta Magia trappola bersaglio.",3,2,{},0,"Bestia"),
 	C("Richiamo della natura","Magia rapida",{"Botanico":4},"Rapida — Puoi pagare 4 vegetali invece del costo di mana di questa carta. Le creature che controlli hanno +3 vita massima fino alla fine del turno."),
 	# --- Carte Leonardo 2026-12-20 16:53 (16 carte, pool 197; testi fonte unica carte-testi.json) ---
-	C("Severance","Magia normale",{},"Perdi metà della tua vita attuale, arrotondata per eccesso. Un giocatore bersaglio Macina un numero di carte pari a metà del suo mazzo, arrotondato per eccesso.",0,0,{},0,"",false),
-	C("Amuleto spinato","Magia reliquia",{"Sangue":2},"Reliquia. Mantenimento normale: 1 vita; se non paghi, distruggi questa carta. Innesco — Ogni volta che una creatura che controlli va al cimitero, crea un token Bolla di sangue.",0,0,{},0,"",false),
-	C("Statua di sangue","Magia reliquia",{"Sangue":3, "Generico":1},"Reliquia. Attivata — Sacrifica una creatura che controlli: una creatura bersaglio acquisisce Drenaggio in modo permanente.",0,0,{},0,"",false),
-	C("Villa Morte","Struttura",{"Sangue":2, "Generico":2},"Patto di sangue — Una creatura coperta da questa Struttura non può uscire finché non ha completato 3 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1 in modo permanente, minimo 1, e la sua vita attuale non supera la nuova vita massima.",0,0,{},0,"",false),
-	C("Castello soffrire","Struttura",{"Sangue":4},"Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura subisce 1 danno, ottiene +1 attacco in modo permanente e acquisisce Incorruttibile in modo permanente.",0,0,{},0,"",false),
-	C("Prigioni di Saegan","Struttura",{"Sangue":2, "Generico":1},"Attivata (fase principale o secondaria) — Se hai perso vita in questo turno, paga 3 mana Sangue: una creatura bersaglio scoperta diventa Imprigionata finché questa Struttura resta in campo. Il controllore di una creatura Imprigionata da questa Struttura può liberarla in fase principale o secondaria del suo turno pagando vita pari al costo totale di quella creatura, minimo 1.",0,0,{},0,"",false),
-	C("Fumatore incallito","Creatura",{"Sangue":2},"Continuo — Finché hai perso vita in questo turno, questa creatura ha Sorpassare.",2,1,{},0,"Non-morto",false),
-	C("Necropoli","Terreno",{},"Innesco — Ogni volta che una creatura in questa lane va al cimitero, puoi pagare 2 vita. Se lo fai, crea in questa lane un token creatura Zombie 1/1.",0,0,{"Sangue":1},1,"",false),
-	C("Rubino dell'immortalità","Magia trappola",{"Generico":5},"Trappola — All'inizio del tuo turno, se non hai carte in mano, rivela questa carta: guadagni vita pari alla tua vita attuale, raddoppiandola. Poi questa carta va al cimitero.",0,0,{},0,"",false),
-	C("Paladino di Combrance","Creatura",{"Luce":3, "Generico":1},"Entra in campo con un counter Scudo.",4,4,{},0,"Umano Guerriero",false),
-	C("Urlatore onesto","Creatura",{"Luce":3},"Continuo — Le creature Umano che controlli hanno +1 attacco.",3,2,{},0,"Umano Guerriero",false),
-	C("Cataclisma divino","Magia normale",{"Luce":6},"Distruggi tutte le Strutture e tutte le creature in campo, coperte o scoperte.",0,0,{},0,"",false),
-	C("Tempesta mentale","Magia normale",{"Mente":6},"Fai tornare in mano dei rispettivi proprietari tutte le creature e tutte le Strutture in campo, coperte o scoperte. I token che tornerebbero in mano scompaiono invece.",0,0,{},0,"",false),
-	C("Terremoto meccanico","Magia normale",{"Meccanico":6},"Nelle prossime 3 fasi Produzioni di ciascun giocatore, a partire dalla prossima, i Terreni non producono mana. Le altre fonti di mana funzionano normalmente.",0,0,{},0,"",false),
-	C("Valanga di sangue","Magia normale",{"Sangue":6},"Ciascun giocatore sceglie un Terreno che controlla. Distruggi quei Terreni e tutto ciò che si trova nelle loro lane: Strutture, creature coperte o scoperte, Magie trappola piazzate e Incantesimi su quei Terreni.",0,0,{},0,"",false),
-	C("Ritorno all'humus","Magia normale",{"Botanico":6},"Distruggi tutte le Magie reliquia in campo.",0,0,{},0,"",false),
+	C("Severance","Magia normale",{},"Perdi metà della tua vita attuale, arrotondata per eccesso. Un giocatore bersaglio Macina un numero di carte pari a metà del suo mazzo, arrotondato per eccesso.",0,0,{},0,""),
+	C("Amuleto spinato","Magia reliquia",{"Sangue":2},"Reliquia. Mantenimento normale: 1 vita; se non paghi, distruggi questa carta. Innesco — Ogni volta che una creatura che controlli va al cimitero, crea un token Bolla di sangue.",0,0,{},0,""),
+	C("Statua di sangue","Magia reliquia",{"Sangue":3,"Generico":1},"Reliquia. Attivata — Sacrifica una creatura che controlli: una creatura bersaglio acquisisce Drenaggio in modo permanente.",0,0,{},0,""),
+	C("Villa Morte","Struttura",{"Sangue":2,"Generico":2},"Patto di sangue — Una creatura coperta da questa Struttura non può uscire finché non ha completato 3 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1 in modo permanente, minimo 1, e la sua vita attuale non supera la nuova vita massima.",0,0,{},0,""),
+	C("Castello soffrire","Struttura",{"Sangue":4},"Innesco — All'inizio del tuo turno, ogni creatura coperta da questa Struttura subisce 1 danno, ottiene +1 attacco in modo permanente e acquisisce Incorruttibile in modo permanente.",0,0,{},0,""),
+	C("Prigioni di Saegan","Struttura",{"Sangue":2,"Generico":1},"Attivata (fase principale o secondaria) — Se hai perso vita in questo turno, paga 3 mana Sangue: una creatura bersaglio scoperta diventa Imprigionata finché questa Struttura resta in campo. Il controllore di una creatura Imprigionata da questa Struttura può liberarla in fase principale o secondaria del suo turno pagando vita pari al costo totale di quella creatura, minimo 1.",0,0,{},0,""),
+	C("Fumatore incallito","Creatura",{"Sangue":2},"Continuo — Finché hai perso vita in questo turno, questa creatura ha Sorpassare.",2,1,{},0,"Non-morto"),
+	C("Necropoli","Terreno",{},"Innesco — Ogni volta che una creatura in questa lane va al cimitero, puoi pagare 2 vita. Se lo fai, crea in questa lane un token creatura Zombie 1/1.",0,0,{"Sangue":1},1,""),
+	C("Rubino dell'immortalità","Magia trappola",{"Generico":5},"Trappola — All'inizio del tuo turno, se non hai carte in mano, rivela questa carta: guadagni vita pari alla tua vita attuale, raddoppiandola. Poi questa carta va al cimitero.",0,0,{},0,""),
+	C("Paladino di Combrance","Creatura",{"Luce":3,"Generico":1},"Entra in campo con un counter Scudo.",4,4,{},0,"Umano Guerriero"),
+	C("Urlatore onesto","Creatura",{"Luce":3},"Continuo — Le creature Umano che controlli hanno +1 attacco.",3,2,{},0,"Umano Guerriero"),
+	C("Cataclisma divino","Magia normale",{"Luce":6},"Distruggi tutte le Strutture e tutte le creature in campo, coperte o scoperte.",0,0,{},0,""),
+	C("Tempesta mentale","Magia normale",{"Mente":6},"Fai tornare in mano dei rispettivi proprietari tutte le creature e tutte le Strutture in campo, coperte o scoperte. I token che tornerebbero in mano scompaiono invece.",0,0,{},0,""),
+	C("Terremoto meccanico","Magia normale",{"Meccanico":6},"Nelle prossime 3 fasi Produzioni di ciascun giocatore, a partire dalla prossima, i Terreni non producono mana. Le altre fonti di mana funzionano normalmente.",0,0,{},0,""),
+	C("Valanga di sangue","Magia normale",{"Sangue":6},"Ciascun giocatore sceglie un Terreno che controlla. Distruggi quei Terreni e tutto ciò che si trova nelle loro lane: Strutture, creature coperte o scoperte, Magie trappola piazzate e Incantesimi su quei Terreni.",0,0,{},0,""),
+	C("Ritorno all'humus","Magia normale",{"Botanico":6},"Distruggi tutte le Magie reliquia in campo.",0,0,{},0,""),
 ]
 
 func identity(card):
@@ -3386,6 +3388,30 @@ const DECK_LIST_MENTE = {
 	"Legge caldaica":1,"Multa mentale":1,"Igiene mentale":1,
 	"Levitazione":1,"Banca della memoria":1,"Pietra di Howller":1,"Manipolazione":1,
 	"Legge imparziale":1,"Porta sul futuro":1}
+# Starter deck finali dal simulatore (simulatore/starter-deck-liste.txt, 30 carte,
+# terreno iniziale indicato; nomi canonici Godot per gli alias Luria/Lilla/Citta/Olio).
+const STARTER_DECKS = {
+	"Botanico":{"terrain":"Campo agricolo","cards":{"Boschi di sempricerna":1,"Campi giurati":1,"Campo agricolo":1,"Mercato":1,"Praterie":1,"Serra di Yuva":1,"Falciatore per disabilitazioni":1,"Fontana della beatitudine":1,"Sede del seme":1,"Agricoltore solitario":3,"Blob di liane":1,"Fantasma silvestre":1,"Fauno performativo":1,"Maiale":2,"Malumaca":2,"Mecenate erbivoro":2,"Negania dei Fiori":2,"Piccolo uomo verdura":2,"Banca della memoria":1,"Cubo d'erba":1,"Lilla oscuro":1,"Ritorno all'humus":1,"Taglio viperico":1}},
+	"Mente":{"terrain":"Citta del risentimento","cards":{"Agorà dell'agape":1,"Cava di cristalloidi":1,"Citta del risentimento":1,"Lago di ghiacciavite":1,"Monti dei miracoli":1,"Neroinina di Gulliver":1,"Viadotto qualunque":1,"Sala studi":1,"Torre di controllo":1,"Anziano":1,"Drago volante dei novi pensieri":2,"Fantamasma":3,"Fantasma della spazzatura":3,"Soldato di pietra":1,"Stregone della solitudine":1,"Studioso generico":2,"Bomba mentale":1,"Endocanalizzatore":1,"Inciampare":1,"Manipolazione":1,"Multa mentale":1,"Pietra di Howller":1,"Pietra di Pulsar":1,"Porta sul futuro":1}},
+	"Sangue":{"terrain":"Fiume di sangue","cards":{"Campi di fango":1,"Caveau sinistro":1,"Festa delle baccanti":1,"Fiume di sangue":1,"Necropoli":1,"Pianura lancinante":1,"Castello soffrire":1,"Granaio":1,"Prigioni di Saegan":1,"Villa Morte":1,"Becchino Benson":2,"Fumatore incallito":2,"Muro di carne":2,"Ragno delle fogne":2,"Zombo":2,"Amuleto spinato":1,"Contratto vampirico":1,"Emomagia":1,"Emorragia":1,"Paura":1,"Rianimare":1,"Sacrificio del sangue":1,"Statua di sangue":1,"Valanga di sangue":1,"Vortice del terrore":1}},
+	"Luce":{"terrain":"Foresta degli spiriti animali","cards":{"Foresta degli spiriti animali":1,"Luria (Citta)":1,"Monti dei miracoli":1,"Rovine proibite":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Fontana della beatitudine":1,"Granaio":1,"Angelus Novus":1,"Cannibale di pietra":1,"Paladino di Combrance":2,"Sismocronimetro alato":1,"Soldato di pietra":2,"Urlatore onesto":2,"Accumulatore":1,"Architettare":3,"Confinamento":1,"Elisir abietto":1,"Ripristino creature":2,"Rosario":3,"Serenità":2}},
+	"Meccanico":{"terrain":"Yorkweather City","cards":{"Big EB 7600":1,"Centrale di produzione R-13":1,"Frutteto del tutto":1,"Sentiero dei miracoli":1,"Viadotto qualunque":1,"Yorkweather City":1,"Fonderia BioTech":1,"Granaio":1,"Raffinamento BioTech":1,"Cannibale di pietra":2,"G.R. Imperfect Machine":4,"Ingegnere":4,"Soldato di pietra":3,"V.C. 34 Il Vagabondo":4,"Olio per guarnizioni":4}},
+}
+func starter_deck_names(element):
+	var names=[]
+	if STARTER_DECKS.has(element):
+		for n in STARTER_DECKS[element].cards.keys():
+			for i in STARTER_DECKS[element].cards[n]: names.append(n)
+	return names
+
+func player_deck_names():
+	if STARTER_DECKS.has(chosen_starter): return starter_deck_names(chosen_starter)
+	if custom_deck_names.size()==30: return custom_deck_names.duplicate()
+	var names=[]
+	for n in DECK_LIST_MENTE.keys():
+		for i in DECK_LIST_MENTE[n]: names.append(n)
+	return names
+
 func make_deck(side=1):
 	var deck=[]
 	if mp_mode and mp_decks[side].size()>=29:
@@ -3394,14 +3420,14 @@ func make_deck(side=1):
 			if name==mp_terrains[side] and not skipped: skipped=true; continue
 			deck.append(find_card(name))
 		deck.shuffle(); return deck
-	if side==0 and custom_deck_names.size()==30:
+	if side==0 and (STARTER_DECKS.has(chosen_starter) or custom_deck_names.size()==30):
 		var skipped=false
-		for name in custom_deck_names:
+		for name in player_deck_names():
 			if name==chosen_start_terrain and not skipped: skipped=true; continue
 			deck.append(find_card(name))
 		deck.shuffle(); return deck
 	var list = DECK_LIST_MENTE if side==0 else DECK_LIST
-	var start_skip = (chosen_start_terrain if chosen_start_terrain!="" else "Citta del risentimento") if side==0 else "Campo agricolo"
+	var start_skip = (chosen_start_terrain if chosen_start_terrain!="" else (STARTER_DECKS[chosen_starter].terrain if STARTER_DECKS.has(chosen_starter) else "Citta del risentimento")) if side==0 else "Campo agricolo"
 	for name in list.keys():
 		if name==start_skip: continue # terreno iniziale scelto, gia' in campo
 		for i in list[name]: deck.append(find_card(name))
@@ -3415,7 +3441,7 @@ func new_game():
 	players=[new_player(0),new_player(1)]
 	for side in 2:
 		# starting terrain chosen: player Praterie for demo/choice via log, AI Yorkweather
-		var start_name = (chosen_start_terrain if chosen_start_terrain!="" else "Citta del risentimento") if side==0 else "Campo agricolo"
+		var start_name = (chosen_start_terrain if chosen_start_terrain!="" else (STARTER_DECKS[chosen_starter].terrain if STARTER_DECKS.has(chosen_starter) else "Citta del risentimento")) if side==0 else "Campo agricolo"
 		for c in card_pool():
 			if c.name==start_name: place_terrain(side,0,c,true)
 		draw_cards(side,5 if side==0 else 6) # secondo giocatore +1 carta
@@ -4024,7 +4050,7 @@ func hint_text_now():
 			var playable=0
 			for c in players[0].hand:
 				if playability_reason(c)=="": playable+=1
-			return "🎴 Fase %s: %d carte giocabili in mano (bordo verde). Clicca una carta → lane verde. Trascina una creatura su una Struttura per coprirla (1 mana + spostamento, %s). Clicca le tue cose per le azioni attivate. AVANTI quando hai finito."%[PHASES[phase_idx],playable,"disponibile" if moves_left>0 else "già usato"]
+			return "🎴 Fase %s: %d carte giocabili in mano (bordo verde). Clicca una carta → lane verde. Trascina una creatura su una Struttura per coprirla (niente mana, solo spostamento %s; capienza 1, coperta non bersagliabile). Clicca le tue cose per le azioni attivate. AVANTI quando hai finito."%[PHASES[phase_idx],playable,"disponibile" if moves_left>0 else "già usato"]
 		6:
 			var ready=0
 			for cr in all_creatures(0):
@@ -4147,7 +4173,7 @@ func build_ui():
 	help_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	help_text.add_theme_font_size_override("normal_font_size",26)
 	help_text.add_theme_color_override("default_color",Color(0.25,0.17,0.09))
-	help_text.text="[b]COME SI GIOCA — Paesaggio[/b]\n\n[b]Obiettivo:[/b] porta l'avversario a 0 vita (parti da 22) attaccando le sue 3 lane, oppure fallo pescare a mazzo vuoto.\n\n[b]Le fasi del tuo turno[/b] (bottone AVANTI in basso a destra): Pesca → Effetti → Mantenimenti speciali → Produzioni (i Terreni danno mana) → Mantenimenti normali → [b]Principale[/b] (giochi carte, sposti/copri 1 creatura) → [b]Combattimento[/b] (dichiari attaccanti, l'avversario sceglie i difensori) → Secondaria (come Principale) → Finale (mana brucia, limite mano 6).\n\n[b]Giocare una carta:[/b] le carte in mano con bordo verde e scritta GIOCABILE si possono giocare ora; quelle rosse dicono perché no (mana, fase, bersaglio). Clicca la carta, poi clicca una lane evidenziata in verde (rosso = illegale, con il motivo), oppure trascinala sulla lane. Il costo si paga subito: pallini in basso a sinistra = il tuo mana.\n\n[b]Identità di mana:[/b] una creatura può stare solo su un Terreno che produce uno dei suoi elementi (costo generico = ovunque). Le Strutture occupano gli slot del Terreno (2 colpi, 3 se Difensive).\n\n[b]Coprire:[/b] trascina una tua creatura su una tua Struttura: costa 1 mana generico e lo spostamento del turno. Coperta non attacca, non difende, non è bersagliabile. Cliccala per farla uscire (stesso costo).\n\n[b]Attaccare:[/b] in Combattimento clicca una tua creatura pronta (non appena evocata, non coperta), poi clicca la lane avversaria davanti a lei o una Struttura lì. Se nessuno difende, danni diretti alla vita.\n\n[b]Bersagli e scelte:[/b] quando un effetto chiede un bersaglio, la barra in alto lo dice e i bersagli validi lampeggiano: clicca uno di loro, oppure ANNULLA SELEZIONE. Le finestre di scelta mostrano costo e conseguenze; le opzioni non disponibili sono disattivate con il motivo.\n\n[b]Magie rapide e counter[/b] si giocano in risposta quando il gioco te lo propone. Le trappole si piazzano coperte su un tuo Terreno (max 1) pagando subito.\n\nLa barra verde in alto dice sempre cosa puoi fare adesso. Il Registro (alto a destra) racconta ogni effetto."
+	help_text.text="[b]COME SI GIOCA — Paesaggio[/b]\n\n[b]Obiettivo:[/b] porta l'avversario a 0 vita (parti da 22) attaccando le sue 3 lane, oppure fallo pescare a mazzo vuoto.\n\n[b]Le fasi del tuo turno[/b] (bottone AVANTI in basso a destra): Pesca → Effetti → Mantenimenti speciali → Produzioni (i Terreni danno mana) → Mantenimenti normali → [b]Principale[/b] (giochi carte, sposti/copri 1 creatura) → [b]Combattimento[/b] (dichiari attaccanti, l'avversario sceglie i difensori) → Secondaria (come Principale) → Finale (mana brucia, limite mano 6).\n\n[b]Giocare una carta:[/b] le carte in mano con bordo verde e scritta GIOCABILE si possono giocare ora; quelle rosse dicono perché no (mana, fase, bersaglio). Clicca la carta, poi clicca una lane evidenziata in verde (rosso = illegale, con il motivo), oppure trascinala sulla lane. Il costo si paga subito: pallini in basso a sinistra = il tuo mana.\n\n[b]Identità di mana:[/b] una creatura può stare solo su un Terreno che produce uno dei suoi elementi (costo generico = ovunque). Le Strutture occupano gli slot del Terreno (2 colpi, 3 se Difensive).\n\n[b]Coprire:[/b] trascina una tua creatura su una tua Struttura: non costa mana: usa solo lo spostamento del turno in fase Principale o Secondaria. Ogni Struttura ospita una sola creatura. Coperta non attacca, non difende e non è bersaglio di nulla. Cliccala per farla uscire (stesso spostamento, niente mana).\n\n[b]Attaccare:[/b] in Combattimento clicca una tua creatura pronta (non appena evocata, non coperta), poi clicca la lane avversaria davanti a lei o una Struttura lì. Se nessuno difende, danni diretti alla vita.\n\n[b]Bersagli e scelte:[/b] quando un effetto chiede un bersaglio, la barra in alto lo dice e i bersagli validi lampeggiano: clicca uno di loro, oppure ANNULLA SELEZIONE. Le finestre di scelta mostrano costo e conseguenze; le opzioni non disponibili sono disattivate con il motivo.\n\n[b]Magie rapide e counter[/b] si giocano in risposta quando il gioco te lo propone. Le trappole si piazzano coperte su un tuo Terreno (max 1) pagando subito.\n\nLa barra verde in alto dice sempre cosa puoi fare adesso. Il Registro (alto a destra) racconta ogni effetto."
 	help_scroll.add_child(help_text)
 	build_logbox()
 	show_card(find_card("Citta del risentimento"))
@@ -5749,7 +5775,7 @@ func identity_lane_ok(side,card,lane):
 func ai_best_enemy_target():
 	var best=null; var best_v=-1.0
 	for cr in all_creatures(0):
-		if cr.hp<=0 or is_incorruptible(cr): continue
+		if cr.hp<=0 or cr.covered_by or is_incorruptible(cr): continue # coperta: non bersagliabile
 		var v=creature_value(cr)+eff_atk(cr)*0.5
 		if v>best_v: best_v=v; best=cr
 	return best
@@ -5770,12 +5796,13 @@ func ai_magic_plan(card):
 				plan={"score":creature_value(target)-3.0,"lane":target.lane}
 		"Sacca di Poter":
 			for cr in all_creatures(1):
+				if cr.covered_by: continue # coperta: non bersagliabile, nemmeno da Sacca
 				var missing=eff_max_hp(cr)-cr.hp
 				if missing>=2 and creature_value(cr)>=6.0:
 					plan={"score":max(plan.score,missing*1.4+creature_value(cr)*0.25),"lane":cr.lane}
 		"Rosario":
 			for cr in all_creatures(1):
-				if cr.hp<eff_max_hp(cr) or creature_value(cr)>=9.0:
+				if not cr.covered_by and (cr.hp<eff_max_hp(cr) or creature_value(cr)>=9.0):
 					plan={"score":max(plan.score,4.5),"lane":cr.lane}
 		"Olio per guarnizioni":
 			for l in players[1].lanes:
@@ -6217,7 +6244,7 @@ func ai_cover():
 			var st=players[1].lanes[lane]
 			if not st: continue
 			for s in st.structures:
-				if s.covered.size()>=2: continue # capienza Struttura: 2 creature
+				if s.covered.size()>=STRUCTURE_CAPACITY: continue # capienza Struttura: 1 creatura
 				if s.card.name=="Torre di controllo": continue # non puo' coprire creature
 				if s.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): continue
 				if s.card.name=="Vegefabbrica di vegetorture": continue
@@ -6242,9 +6269,7 @@ func ai_cover():
 	if best==null: return
 	if not can_cover(best,best_s):
 		log_msg("🏠 IA: %s non può stare coperta in %s (identità/capienza), copertura annullata"%[best.card.name,best_s.card.name]); return
-	if can_pay(1,{"Generico":1}): pay(1,{"Generico":1})
-	else:
-		log_msg("🏠 IA: niente 1 mana generico per coprire %s, resta scoperta"%best.card.name); return
+	# entrare in Struttura: niente mana, solo l'azione di spostamento
 	var old_lane=players[1].lanes[best.lane]
 	if old_lane and best.lane!=best_s.lane:
 		old_lane.creatures.erase(best)
@@ -6262,6 +6287,22 @@ func ai_cover():
 	log_msg("🏠 IA copre %s in %s"%[best.card.name,best_s.card.name])
 	refresh_ui()
 
+# Uscita IA dalla Struttura: niente mana, solo spostamento (Depressa paga
+# l'evocazione, eccezione di keyword). Esce quando il beneficio e' compiuto.
+func ai_exit():
+	if moves_left<=0: return
+	for cr in all_creatures(1):
+		var st=cr.covered_by
+		if not st or cr.get("imprigionato",false): continue
+		var want=false
+		if st.card.name in ["Sala studi","Biblioliblioteca"] and cr.covered_turns>=2: want=true
+		elif st.card.name=="Villa Morte" and cr.covered_turns>=3: want=true
+		elif st.card.name=="Castello soffrire" and (cr.covered_turns>=2 or players[1].life<=6) and eff_atk(cr)>=2: want=true
+		elif cr.get("depressed",false) and eff_atk(cr)>=2 and can_pay(1,cr.card.cost):
+			want=not (st.card.name=="Camera di prismi" and players[0].lanes.any(func(l): return l and l.trap))
+		if want:
+			exit_structure(cr); return
+
 func ai_turn():
 	turn_owner=1
 	for i in 5:
@@ -6269,6 +6310,7 @@ func ai_turn():
 		if players[0].life<=0 or players[1].life<=0: return
 	phase_idx=5; run_phase(1); refresh_ui(); await ai_wait(0.4)
 	ai_play_loop()
+	ai_exit()
 	ai_cover()
 	ai_activate()
 	ai_play_loop()
@@ -6279,6 +6321,7 @@ func ai_turn():
 		refresh_ui(); return
 	phase_idx=7; run_phase(1); refresh_ui(); await ai_wait(0.35)
 	ai_play_loop()
+	ai_exit()
 	ai_cover()
 	ai_activate()
 	phase_idx=8; run_phase(1); refresh_ui(); await ai_wait(0.4)
@@ -6343,10 +6386,10 @@ func _unhandled_input(event):
 					log_msg("⚠ Spostamento del turno già usato: non puoi coprire %s ora"%drag_creature.card.name); cover_ok=false
 				if cover_ok and drag_creature.suspended>0:
 					log_msg("⚠ %s è sospesa: non può entrare in una Struttura"%drag_creature.card.name); cover_ok=false
-				if cover_ok and not can_pay(0,{"Generico":1}):
-					log_msg("⚠ Entrare in una Struttura costa 1 mana generico e 1 spostamento: mana insufficiente"); cover_ok=false
+				if p and p.kind=="Struttura" and p.side==0 and p.ref.covered.size()>=STRUCTURE_CAPACITY and drag_creature.covered_by!=p.ref:
+					log_msg("⚠ %s è piena: ogni Struttura ospita una sola creatura (capienza 1)"%p.ref.card.name); cover_ok=false
+				# entrare in Struttura: niente mana, solo l'azione di spostamento
 				if cover_ok:
-					pay(0,{"Generico":1})
 					if drag_creature.covered_by: drag_creature.covered_by.covered.erase(drag_creature)
 					drag_creature.covered_by=p.ref; p.ref.covered.append(drag_creature); drag_creature.lane=p.lane; drag_creature.covered_turns=0
 					if p.ref.card.name in ["Triste castello di Caroto","Camera di prismi"]:
@@ -6357,7 +6400,7 @@ func _unhandled_input(event):
 					ctw.tween_property(drag_creature.node,"scale",Vector3(1.05,1.05,1.05),0.3)
 					ctw.tween_property(drag_creature.node,"rotation",Vector3.ZERO,0.3)
 					moves_left-=1; play_sfx("cover")
-					log_msg("🏠 "+drag_creature.card.name+" coperta in "+p.ref.card.name+" (pagati 1 mana generico e lo spostamento del turno)")
+					log_msg("🏠 "+drag_creature.card.name+" coperta in "+p.ref.card.name+" (niente mana, usato lo spostamento del turno)")
 				else:
 					var st=players[0].lanes[drag_creature.lane]
 					var idx=st.creatures.find(drag_creature)
@@ -7064,6 +7107,12 @@ func all_creatures(side):
 		if l: out.append_array(l.creatures)
 	return out
 
+# Regola Leonardo: una creatura coperta in una Struttura non e' bersaglio di nulla
+# (attacchi, Magie, abilita', anche benefici propri). Gli effetti non mirati la
+# colpiscono solo se il testo lo dice (es. "coperte o scoperte").
+func is_targetable(cr):
+	return cr!=null and cr.get("covered_by",null)==null
+
 func start_target(action_id,source_ref,title):
 	pending_target={"action":action_id,"source":source_ref,"title":title}
 	log_msg("🎯 "+title+" — clicca un bersaglio evidenziato, o ANNULLA SELEZIONE in alto a destra")
@@ -7073,9 +7122,9 @@ func start_target(action_id,source_ref,title):
 		var ok=false
 		if action_id=="sfondacatrami": ok=pk.kind=="Reliquia"
 		elif action_id=="treno_swap": ok=pk.kind=="Struttura" and pk.side==0 and pk.ref!=source_ref
-		elif action_id=="olio": ok=(pk.kind=="Struttura" and pk.ref.card.defensive) or (pk.kind=="Creatura" and pk.ref.card.subtype.contains("Robot"))
+		elif action_id=="olio": ok=(pk.kind=="Struttura" and pk.ref.card.defensive) or (pk.kind=="Creatura" and not pk.ref.covered_by and pk.ref.card.subtype.contains("Robot"))
 		elif action_id=="vegefabbrica": ok=pk.kind=="Creatura" and pk.side==1 and not pk.ref.covered_by and not is_incorruptible(pk.ref)
-		elif action_id=="bomba": ok=pk.kind=="Creatura" and pk.side==0
+		elif action_id=="bomba": ok=pk.kind=="Creatura" and pk.side==0 and not pk.ref.covered_by
 		elif pk.kind=="Creatura":
 			ok=not pk.ref.covered_by and not (pk.side==1 and is_incorruptible(pk.ref))
 		if ok:
@@ -7087,6 +7136,8 @@ func resolve_target(p):
 	if pending_target.is_empty(): return false
 	var a=pending_target.action; var src=pending_target.source
 	pending_target={}
+	if p.kind=="Creatura" and p.ref.covered_by:
+		log_msg("⚠ %s è coperta in %s: non è bersaglio di nulla, effetto a vuoto"%[p.ref.card.name,p.ref.covered_by.card.name]); refresh_ui(); return true
 	match a:
 		"falciatore1","falciatore2","falciatore3":
 			var n=int(a.right(1))
@@ -7258,9 +7309,9 @@ func swap_structures(a,b):
 
 func trasmigratore_use(obj):
 	var side=obj.get("side",0)
-	var cands=all_creatures(side)
+	var cands=all_creatures(side).filter(func(cr): return not cr.covered_by) # coperta: non bersagliabile/spostabile
 	if cands.is_empty():
-		log_msg("⚠ Trasmigratore: nessuna creatura da spostare"); return
+		log_msg("⚠ Trasmigratore: nessuna creatura scoperta da spostare"); return
 	for cr in cands: highlight_ref(cr)
 	var opts=[]
 	for cr in cands:
@@ -7478,7 +7529,7 @@ func activation_menu(p):
 		if ref.get("rianimare",false) and not ref.covered_by:
 			opts.append({"label":"Rianimare: sacrifica, rianima dal cimitero","icon":"📖","card":ref.card,"action":func(): rianimare_use(ref)})
 		if ref.covered_by:
-			opts.append({"label":"Esci dalla struttura","icon":"🚪","card":ref.card,"action":func(): exit_structure(ref)})
+			opts.append({"label":"Esci dalla struttura (spostamento, niente mana)","icon":"🚪","card":ref.card,"action":func(): exit_structure(ref)})
 	# oggetti in campo
 	for o in players[actor].objects:
 		if o.card.name=="Trasmigratore" and p.kind!="Reliquia":
@@ -7558,24 +7609,18 @@ func exit_structure(cr):
 		log_msg("📚 %s sta Studiando in %s (%d/2 turni): non puo' uscire"%[cr.card.name,s.card.name,cr.covered_turns]); return
 	if s.card.name=="Villa Morte" and cr.covered_turns<3:
 		log_msg("🏚 Patto di sangue: %s coperta da Villa Morte da %d/3 turni, non può uscire"%[cr.card.name,cr.covered_turns]); return
-	if cr.depressed and s.card.name!="Triste castello di Caroto":
+	# Uscire: niente mana, solo l'azione di spostamento in fase Principale o
+	# Secondaria del proprio turno. Eccezione Depressa: paga l'evocazione.
+	if turn_owner!=cr.side or not (phase_idx in [5,7]):
+		log_msg("⚠ Uscire da una Struttura: solo nel tuo turno, in fase Principale o Secondaria (ora %s)"%PHASES[clamp(phase_idx,0,8)]); return
+	if moves_left<=0:
+		log_msg("⚠ Spostamento del turno già usato: %s non può uscire ora"%cr.card.name); return
+	if cr.depressed or s.card.name=="Triste castello di Caroto":
 		if not can_pay(cr.side,cr.card.cost):
 			log_msg("😞 %s depressa: per uscire paga il costo di evocazione"%cr.card.name); return
 		pay(cr.side,cr.card.cost); log_msg("😞 %s paga il costo di evocazione ed esce (Depressa finita)"%cr.card.name)
-	if s.card.name=="Triste castello di Caroto":
-		if not can_pay(cr.side,cr.card.cost):
-			log_msg("⚠ %s depressa: per uscire paga il costo di evocazione"%cr.card.name); return
-		pay(cr.side,cr.card.cost)
-		log_msg("🏰 %s paga il costo ed esce dal Triste castello"%cr.card.name)
-	if cr.side==0 and turn_owner==0 and phase_idx in [5,7]:
-		if moves_left<=0:
-			log_msg("⚠ Spostamento del turno già usato: %s non può uscire ora"%cr.card.name); return
-		if not cr.depressed:
-			if not can_pay(cr.side,{"Generico":1}):
-				log_msg("⚠ Uscire da una Struttura costa 1 mana generico e 1 spostamento: mana insufficiente"); return
-			pay(cr.side,{"Generico":1})
-		moves_left-=1
-		log_msg("🚪 Uscita da %s: usato lo spostamento del turno"%s.card.name)
+	moves_left-=1
+	log_msg("🚪 Uscita da %s: usato lo spostamento del turno, niente mana"%s.card.name)
 	var patto_done = s.card.name=="Villa Morte" and cr.covered_turns>=3
 	s.covered.erase(cr); cr.covered_by=null; cr.covered_turns=0; cr.depressed=false
 	if patto_done:
@@ -7648,6 +7693,8 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 	if target_side<0: target_side=side
 	var resolve_holder=[null]
 	var resolve_fn=func():
+		if levitazione_target is Dictionary and levitazione_target.get("covered_by",null)!=null:
+			log_msg("⚠ %s è coperta: non è bersaglio di nulla, %s si risolve a vuoto"%[levitazione_target.card.name,card.name]); levitazione_target=null; return
 		fx(lane_pos(side,lane)+Vector3(0,1.8,0),EL_COLORS[identity(card)[0]],"transform",card.name)
 		play_sfx("magic",-5.0)
 		match card.name:
@@ -7656,7 +7703,7 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 				if redirected:
 					var cr=levitazione_target; levitazione_target=null
 					cr.max_hp+=1; heal_creature(cr,1,"Rosario")
-				var cands=[] if redirected else all_creatures(side)
+				var cands=[] if redirected else all_creatures(side).filter(func(cr): return not cr.covered_by) # coperta non bersagliabile
 				if side==0 and not cands.is_empty():
 					# bersaglio scelto cliccando: effetto immediato sulla prima se nessuna scelta
 					start_target("rosario",card,"Rosario: scegli creatura +1 vita massima")
@@ -7685,7 +7732,7 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 				if side==0 and not screenshot_mode:
 					start_target("sacca",card,"Sacca di Poter: clicca la creatura che recupera tutta la vita")
 				var hurt=[]
-				for cr in all_creatures(side): if cr.hp<eff_max_hp(cr): hurt.append(cr)
+				for cr in all_creatures(side): if not cr.covered_by and cr.hp<eff_max_hp(cr): hurt.append(cr) # coperta non bersagliabile
 				if side==1:
 					hurt.sort_custom(func(a,b): return creature_value(a)*(eff_max_hp(a)-a.hp)>creature_value(b)*(eff_max_hp(b)-b.hp))
 				else:
@@ -8319,7 +8366,7 @@ func choose_redirect_target(side,card,resolve_fn):
 	var cands=[]
 	for s2 in 2:
 		for cr in all_creatures(s2):
-			if not is_incorruptible(cr) and cr.hp>0: cands.append(cr)
+			if not cr.covered_by and not is_incorruptible(cr) and cr.hp>0: cands.append(cr) # coperta: mai nuovo bersaglio
 	if cands.is_empty():
 		log_msg("🌀 Levitazione: nessun nuovo bersaglio legale, %s si risolve a vuoto"%card.name)
 		return
@@ -8812,13 +8859,15 @@ func can_cover(cr,st):
 	if cr.get("fango",false) or cr.get("imprigionato",false): return false
 	if cr.card.name in ["Testuggine temporale","Rottami"]: return false
 	if st.card.name=="Torre di controllo": return false
-	if st.covered.size()>=2: return false
+	if st.covered.size()>=STRUCTURE_CAPACITY: return false # capienza 1: una sola creatura ospitata
 	if st.card.name=="Casa fungo" and not cr.card.subtype.contains("Bestia"): return false
 	var lane=players[cr.side].lanes[st.lane]
 	if not lane or not can_stand(cr,lane.card): return false
 	return true
 
 func do_cover(cr,st,source=""):
+	if st.covered.size()>=STRUCTURE_CAPACITY and cr.covered_by!=st:
+		log_msg("⚠ %s è piena: ogni Struttura ospita una sola creatura (capienza 1), %s resta scoperta"%[st.card.name,cr.card.name]); return
 	var from=players[cr.side].lanes[cr.lane]
 	if cr.covered_by: cr.covered_by.covered.erase(cr)
 	if from and cr.lane!=st.lane:
@@ -10143,11 +10192,11 @@ func run_mente_test():
 	test_press_choice("Necronegozia")
 	await get_tree().create_timer(0.4).timeout
 	test_assert(response_stack.is_empty(),"Pila di risposta svuotata dopo Necro su Necro")
-	# Organigramma + capienza 2 + Macchina 1/turno + Conoscenza guarda
+	# Organigramma + capienza 1 + Macchina 1/turno + Conoscenza guarda
 	var org_struct=spawn_structure(0,2,find_card("Granaio"),true)
 	organigramma()
 	test_assert(all_creatures(0).filter(func(c): return c.covered_by).all(func(c): return c.depressed),"Organigramma: tutte le coperte Depresse")
-	test_assert(org_struct.covered.size()<=2,"Capienza Struttura rispettata (max 2, Organigramma ne mette 1)")
+	test_assert(org_struct.covered.size()<=1,"Capienza Struttura rispettata (max 1, Organigramma ne mette 1)")
 	players[0].conoscenza=3; players[0].life=10; players[0].conoscenza_look_turn=-1
 	conoscenza_look()
 	await get_tree().create_timer(0.2).timeout
@@ -10631,7 +10680,7 @@ func run_sangue_test():
 	players[0].life=20; players[1].life=15
 	do_cover(spino,fontana,"test")
 	test_assert(players[0].life==21 and spino.covered_by==fontana,"Fontana: creatura entra nella Struttura, +1 vita")
-	exit_structure(spino)
+	phase_idx=5; turn_owner=0; moves_left=1; exit_structure(spino)
 	hit_structure(0,1,fontana,"test"); hit_structure(0,1,fontana,"test")
 	test_assert(players[1].life==10 and not players[0].lanes[1].structures.has(fontana),"Fontana distrutta: avversario perde 5 vita")
 	# Magie Sangue
@@ -10973,19 +11022,38 @@ func big_button(parent,text,action,color=Color(0.13,0.4,0.2,0.97)):
 
 func deck_terrain_names():
 	var names=[]
-	if custom_deck_names.size()==30:
-		for n in custom_deck_names:
-			var c=find_card(n)
-			if c and c.kind=="Terreno" and not names.has(n): names.append(n)
-	else:
-		for n in DECK_LIST_MENTE.keys():
-			var c=find_card(n)
-			if c and c.kind=="Terreno" and not names.has(n): names.append(n)
+	for n in player_deck_names():
+		var c=find_card(n)
+		if c and c.kind=="Terreno" and not names.has(n): names.append(n)
 	return names
 
 func show_main_menu():
-	var deck_info="Mazzo Mente predefinito" if custom_deck_names.size()!=30 else "Mazzo tuo salvato (30 carte)"
+	var deck_info="Starter %s (30 carte, terreno %s)"%[chosen_starter,STARTER_DECKS[chosen_starter].terrain] if STARTER_DECKS.has(chosen_starter) else ("Mazzo tuo salvato (30 carte)" if custom_deck_names.size()==30 else "Mazzo Mente predefinito")
 	var vb=make_overlay("PAESAGGIO","Gioco di carte di Leonardo e del suo amico.\n%s · Vita 22 · Mano 5 · 3 lane per giocatore."%deck_info)
+	var starter_label=Label.new(); starter_label.text="Scegli il mazzo starter:"
+	starter_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	starter_label.add_theme_font_size_override("font_size",27)
+	starter_label.add_theme_color_override("font_color",Color(0.95,0.9,0.78)); vb.add_child(starter_label)
+	var starter_row=HBoxContainer.new(); starter_row.alignment=BoxContainer.ALIGNMENT_CENTER
+	starter_row.add_theme_constant_override("separation",14); vb.add_child(starter_row)
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico"]:
+		var ee=e
+		var b=Button.new(); b.text=("✓ " if chosen_starter==ee else "")+ee.to_upper()
+		b.custom_minimum_size=Vector2(252,72); b.add_theme_font_size_override("font_size",27)
+		b.add_theme_color_override("font_color",Color(1,0.97,0.88))
+		var col=EL_COLORS[ee].darkened(0.35)
+		b.add_theme_stylebox_override("normal",hud_style(Color(col,0.97),Color(1,0.85,0.45) if chosen_starter==ee else Color(0,0,0,0)))
+		b.add_theme_stylebox_override("hover",hud_style(Color(col.lightened(0.16),0.97),Color(1,0.85,0.45)))
+		b.pressed.connect(func():
+			chosen_starter=ee; chosen_start_terrain=STARTER_DECKS[ee].terrain; play_sfx("magic",-8.0); show_main_menu())
+		starter_row.add_child(b)
+	if custom_deck_names.size()==30:
+		var cb=Button.new(); cb.text=("✓ " if chosen_starter=="" else "")+"MAZZO TUO SALVATO"
+		cb.custom_minimum_size=Vector2(420,64); cb.add_theme_font_size_override("font_size",25)
+		cb.add_theme_color_override("font_color",Color(1,0.97,0.88))
+		cb.add_theme_stylebox_override("normal",hud_style(Color(0.24,0.2,0.42,0.97)))
+		cb.pressed.connect(func(): chosen_starter=""; chosen_start_terrain=""; show_main_menu())
+		var cc=CenterContainer.new(); cc.add_child(cb); vb.add_child(cc)
 	big_button(vb,"▶  NUOVA PARTITA CONTRO IA",func(): show_terrain_choice())
 	big_button(vb,"CREA / MODIFICA MAZZO",func(): show_deck_builder(),Color(0.24,0.2,0.42,0.97))
 	big_button(vb,"🌐  MULTIPLAYER 1v1 (stanze a codice)",func(): mp.show_lobby(),Color(0.16,0.38,0.34,0.97))
@@ -11210,6 +11278,10 @@ func db_synergy(counts):
 	return tips
 
 func db_preset(element):
+	if STARTER_DECKS.has(element):
+		var sd={}
+		for n in STARTER_DECKS[element].cards.keys(): sd[n]=STARTER_DECKS[element].cards[n]
+		return sd
 	if element=="Botanico":
 		var d={}
 		for n in DECK_LIST.keys(): d[n]=DECK_LIST[n]
@@ -11500,7 +11572,8 @@ func db_refresh_compare():
 	if not db.ui.has("compare_label"): return
 	var target=db.ui.compare_opt.get_item_text(db.ui.compare_opt.selected)
 	var other={}
-	if target.begins_with("Predefinito "): other=db_preset(target.trim_prefix("Predefinito "))
+	if target.begins_with("Starter "): other=db_preset(target.trim_prefix("Starter "))
+	elif target.begins_with("Predefinito "): other=db_preset(target.trim_prefix("Predefinito "))
 	elif db.saved.has(target): other=db.saved[target]
 	else:
 		db.ui.compare_label.text="Confronto: scegli un mazzo."
@@ -11525,7 +11598,8 @@ func db_refresh_saved_opt():
 	var co=db.ui.compare_opt
 	var prev=co.get_item_text(co.selected) if co.item_count>0 else ""
 	co.clear()
-	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]: co.add_item("Predefinito "+e)
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico"]: co.add_item("Starter "+e)
+	co.add_item("Predefinito Generico")
 	for n in names: co.add_item(n)
 	for i in co.item_count:
 		if co.get_item_text(i)==prev: co.select(i)
@@ -11684,7 +11758,7 @@ func show_deck_builder():
 	var cmp_l=db_label(compare_row,"Confronta:",18,Color(0.93,0.87,0.73))
 	cmp_l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	cmp_l.autowrap_mode=TextServer.AUTOWRAP_OFF
-	db.ui.compare_opt=db_option(compare_row,["Predefinito Botanico"],Vector2.ZERO,Vector2(200,44),func(v): db_refresh_compare())
+	db.ui.compare_opt=db_option(compare_row,["Starter Botanico"],Vector2.ZERO,Vector2(200,44),func(v): db_refresh_compare())
 	db.ui.compare_opt.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	db.ui.compare_label=db_label(compare_wrap,"",16,Color(0.9,0.88,0.78))
 	db.ui.compare_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -11692,13 +11766,13 @@ func show_deck_builder():
 	var bottom=db_panel_c(root,Color(0.16,0.12,0.1,0.96))
 	var bottom_box=db_box(db_margin(bottom,10),true,8)
 	var row1=db_flow(bottom_box,8)
-	var pre_l=db_label(row1,"Predefiniti:",19,Color(0.93,0.87,0.73))
+	var pre_l=db_label(row1,"Starter:",19,Color(0.93,0.87,0.73))
 	pre_l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	pre_l.autowrap_mode=TextServer.AUTOWRAP_OFF
 	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Generico"]:
 		var ee=e
 		db_btn(row1,e,Vector2.ZERO,Vector2(112,52),func():
-			db.counts=db_preset(ee); db.name="Predefinito "+ee; db.ui.name_edit.text=db.name
+			db.counts=db_preset(ee); db.name=("Starter "+ee if STARTER_DECKS.has(ee) else "Predefinito "+ee); db.ui.name_edit.text=db.name
 			play_sfx("magic",-8.0); db_refresh_pool(); db_refresh_side(),
 			Color(EL_COLORS[e].darkened(0.35),0.97),19)
 	db_btn(row1,"Vuoto",Vector2.ZERO,Vector2(96,52),func():
@@ -11717,6 +11791,7 @@ func show_deck_builder():
 		custom_deck_names=[]
 		for n in db.counts.keys():
 			for i in db.counts[n]: custom_deck_names.append(n)
+		chosen_starter=""; chosen_start_terrain=""
 		save_deck_file(); play_sfx("victory",-8.0); show_main_menu(),Color(0.13,0.46,0.24,0.97),24)
 	db_btn(row1,"← MENU",Vector2.ZERO,Vector2(150,52),func(): show_main_menu(),Color(0.35,0.22,0.14,0.97),22)
 	var row2=db_flow(bottom_box,8)
@@ -12054,16 +12129,47 @@ func run_audit_test():
 	place_terrain(1,1,find_card("Campo agricolo"),true)
 	spawn_structure(1,1,find_card("Granaio"),true)
 	var ai_cr=spawn_creature(1,0,find_card("Agricoltore solitario"),true)
-	players[1].mana={"Generico":2}; moves_left=1
+	players[1].mana={}; moves_left=1
 	ai_cover()
-	assert_true(players[1].lanes[1].creatures.has(ai_cr) and not players[1].lanes[0].creatures.has(ai_cr),"audit: copertura IA aggiorna le liste delle lane")
-	# 18 uscita da Struttura costa 1 generico + spostamento
+	assert_true(ai_cr.covered_by!=null and players[1].lanes[1].creatures.has(ai_cr) and not players[1].lanes[0].creatures.has(ai_cr),"audit: copertura IA aggiorna le liste delle lane")
+	assert_true(moves_left==0 and players[1].mana.is_empty(),"audit: entrare in Struttura niente mana, solo spostamento (IA)")
+	# 17b capienza 1: seconda creatura nella stessa Struttura rifiutata
+	var ai_cr2=spawn_creature(1,1,find_card("Agricoltore solitario"),true)
+	assert_true(not can_cover(ai_cr2,ai_cr.covered_by),"audit: capienza 1, can_cover falso se Struttura occupata")
+	do_cover(ai_cr2,ai_cr.covered_by,"test")
+	assert_true(ai_cr2.covered_by==null and ai_cr.covered_by.covered.size()==1,"audit: capienza 1, do_cover rifiuta la seconda creatura")
+	# 18 uscita da Struttura: niente mana, solo spostamento in Principale/Secondaria
 	phase_idx=5; turn_owner=0; moves_left=1; players[0].mana={"Generico":1}
 	var own=spawn_creature(0,0,find_card("Maiale"),true)
 	var st0=spawn_structure(0,0,find_card("Granaio"),true)
 	own.covered_by=st0; st0.covered.append(own)
 	exit_structure(own)
-	assert_true(own.covered_by==null and moves_left==0 and players[0].mana.get("Generico",0)==0,"audit: uscire da Struttura costa 1 mana generico e lo spostamento")
+	assert_true(own.covered_by==null and moves_left==0 and players[0].mana.get("Generico",0)==1,"audit: uscire da Struttura niente mana, solo lo spostamento")
+	# 18b senza spostamento o fuori fase non si esce
+	own.covered_by=st0; st0.covered.append(own)
+	exit_structure(own)
+	assert_true(own.covered_by==st0,"audit: uscita rifiutata, spostamento gia' usato")
+	moves_left=1; phase_idx=6; exit_structure(own)
+	assert_true(own.covered_by==st0 and moves_left==1,"audit: uscita rifiutata in fase Combattimento")
+	phase_idx=5
+	# 18c coperta non bersaglio di nulla: Emorragia su coperta a vuoto, IA la ignora
+	var own_hp=own.hp
+	pending_target={"action":"emorragia","source":find_card("Emorragia"),"title":"test"}
+	resolve_target({"kind":"Creatura","side":0,"lane":0,"ref":own})
+	assert_true(own.hp==own_hp and own.covered_by==st0,"audit: creatura coperta non bersagliabile (Emorragia a vuoto)")
+	assert_true(not is_targetable(own) and is_targetable(ai_cr2),"audit: is_targetable falso per coperta, vero per scoperta")
+	var ai_tgt=ai_best_enemy_target()
+	assert_true(ai_tgt==null or ai_tgt.covered_by==null,"audit: IA non sceglie bersagli coperti")
+	exit_structure(own)
+	assert_true(own.covered_by==null and moves_left==0,"audit: uscita in Principale con spostamento disponibile")
+	# 19 starter deck finali: 5 mazzi legali da 30, terreno iniziale nel mazzo
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico"]:
+		assert_true(validate_deck(STARTER_DECKS[e].cards).is_empty(),"audit: starter %s legale 30 carte"%e)
+		assert_true(starter_deck_names(e).size()==30 and STARTER_DECKS[e].cards.has(STARTER_DECKS[e].terrain),"audit: starter %s 30 nomi, terreno iniziale %s nel mazzo"%[e,STARTER_DECKS[e].terrain])
+		assert_true(db_preset(e)==STARTER_DECKS[e].cards,"audit: deckbuilder preset %s = starter finale"%e)
+	chosen_starter="Luce"; chosen_start_terrain=STARTER_DECKS["Luce"].terrain
+	assert_true(player_deck_names().size()==30 and deck_terrain_names().has("Foresta degli spiriti animali"),"audit: selezione starter Luce, terreni dal mazzo starter")
+	chosen_starter=""; chosen_start_terrain=""
 	if test_failures.is_empty(): print("AUDIT_TEST ALL PASS")
 	else: print("AUDIT_TEST FAILURES: ",test_failures)
 	get_tree().quit(0 if test_failures.is_empty() else 1)
@@ -12092,6 +12198,16 @@ func run_audit_screenshot():
 	await save_shot(root+"screenshot-audit-target.png")
 	cancel_selection(); toggle_help(); refresh_ui()
 	await save_shot(root+"screenshot-audit-help.png")
+	toggle_help()
+	# struttura coperta capienza 1 + box keyword aggiornato
+	var cov_st=players[0].lanes[0].structures[0]
+	var cov_cr=players[0].lanes[0].creatures[0]
+	cov_cr.covered_by=cov_st; cov_st.covered.append(cov_cr)
+	cov_cr.node.position=cov_st.node.position+Vector3(0,0.25,0.9)
+	phase_idx=5; turn_owner=0; moves_left=1; players[0].mana={}
+	log_msg("🏠 Maiale coperta in Granaio (niente mana, usato lo spostamento; capienza 1, non bersagliabile)")
+	show_card(cov_cr.card,cov_cr); refresh_ui()
+	await save_shot(root+"screenshot-struttura-coperta.png")
 	print("SCREENSHOT_AUDIT_SAVED")
 	get_tree().quit()
 
@@ -12332,12 +12448,13 @@ func mp_execute_intent(action):
 			if st and int(action.idx)>=0 and int(action.idx)<st.creatures.size():
 				attack_lane(st.creatures[int(action.idx)],int(action.lane),1)
 		"cover":
-			if turn_owner!=1 or moves_left<=0: return
+			# entrare in Struttura: niente mana, solo spostamento in Principale/Secondaria, capienza 1
+			if turn_owner!=1 or moves_left<=0 or not (phase_idx in [5,7]): return
 			var st2=players[1].lanes[int(action.from_lane)]
 			var dst=players[1].lanes[int(action.lane)]
-			if st2 and dst and int(action.idx)<st2.creatures.size() and int(action.struct_idx)<dst.structures.size():
+			if st2 and dst and int(action.idx)>=0 and int(action.idx)<st2.creatures.size() and int(action.struct_idx)>=0 and int(action.struct_idx)<dst.structures.size():
 				var cr=st2.creatures[int(action.idx)]; var stru=dst.structures[int(action.struct_idx)]
-				if cr.card.name=="Testuggine temporale" or stru.card.name=="Torre di controllo": return
+				if cr.suspended>0 or not can_cover(cr,stru): return # capienza 1 / identita' / non copribile
 				if cr.covered_by: cr.covered_by.covered.erase(cr)
 				cr.covered_by=stru; stru.covered.append(cr); cr.lane=int(action.lane); cr.covered_turns=0
 				if stru.card.name in ["Triste castello di Caroto","Camera di prismi"]: cr.depressed=true
@@ -12443,6 +12560,21 @@ func run_mp_logic_test():
 		if turn_owner==1: break
 		advance_phase()
 	assert_true(turn_owner==1,"turno passato al client")
+	assert_true(mp.chosen_deck_names().size()==30,"mp: mazzo starter di default 30 carte")
+	# intento cover client: niente mana, solo spostamento, capienza 1
+	phase_idx=5; moves_left=1; players[1].mana={}
+	var mp_st=spawn_structure(1,0,find_card("Granaio"),true)
+	var mp_cr=spawn_creature(1,0,find_card("Studioso generico"),true)
+	var mp_idx=players[1].lanes[0].creatures.find(mp_cr)
+	mp_execute_intent({"type":"cover","from_lane":0,"idx":mp_idx,"lane":0,"struct_idx":players[1].lanes[0].structures.find(mp_st)})
+	assert_true(mp_cr.covered_by==mp_st and moves_left==0 and players[1].mana.is_empty(),"mp: cover client niente mana, solo spostamento")
+	moves_left=1
+	var mp_cr2=spawn_creature(1,0,find_card("Studioso generico"),true)
+	mp_execute_intent({"type":"cover","from_lane":0,"idx":players[1].lanes[0].creatures.find(mp_cr2),"lane":0,"struct_idx":players[1].lanes[0].structures.find(mp_st)})
+	assert_true(mp_cr2.covered_by==null and mp_st.covered.size()==1 and moves_left==1,"mp: capienza 1, secondo cover rifiutato dall'host")
+	assert_true(not is_targetable(mp_cr),"mp: creatura coperta non bersagliabile")
+	exit_structure(mp_cr)
+	assert_true(mp_cr.covered_by==null and moves_left==0 and players[1].mana.is_empty(),"mp: uscita client niente mana, solo spostamento")
 	# intento client: gioca prima carta in lane 0 (puo' fallire per mana/identita': non deve crashare)
 	var before=players[1].hand.size()
 	mp_execute_intent({"type":"play","hand_idx":0,"lane":0,"target_side":0})
@@ -12599,6 +12731,7 @@ func run_carte16_test():
 	var villa=spawn_structure(1,0,find_card("Villa Morte"),true)
 	var fum2=spawn_creature(0,0,find_card("Fumatore incallito"),true)
 	do_cover(fum2,villa)
+	phase_idx=5; turn_owner=0; moves_left=1
 	fum2.covered_turns=2; exit_structure(fum2)
 	test_assert(fum2.covered_by==villa,"Villa Morte: non esce prima di 3 turni coperta")
 	fum2.covered_turns=3; exit_structure(fum2)
