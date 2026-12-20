@@ -302,4 +302,246 @@ class TestIAForte(unittest.TestCase):
         add(g,p,"Grande uomo verdura")  # lane avversaria vuota: 4 diretti
         self.assertGreaterEqual(g.lethal_damage(p,opp),4)
 
+class TestMente(unittest.TestCase):
+    def test_pool_e_mazzo_mente(self):
+        attese=["Organigramma della disperazione","Angelus Novus",
+         "Decafantasia del prodotto mentale","Malattia del prione","Obliterare",
+         "Necronegoziare","Nanoparticella involontaria","Periodo","Rimorso",
+         "Microrivelazione","Ricerca del povero","Sentinella metaforica",
+         "Macchina per le macchine","Congegno per malati","Mangiapietrame",
+         "Viadotto qualunque","Pietra di Pulsar","Pietra di legno",
+         "Sentiero dei miracoli","Città del risentimento","Sala studi",
+         "Biblioliblioteca","Trasmigratore","Arciere di mais","Studioso generico",
+         "Globo della piramide","Cava di cristalloidi","Neroinina di Gulliver",
+         "Lago di ghiacciavite","Fossa Aberrante","Bomba mentale",
+         "Golem schizofrenico","Drago marino","Torturatore di Valdiria",
+         "Simulatore di finzioni","Inciampare"]
+        for c in attese: self.assertIn(c,CARDS)
+        self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
+        self.assertIn("Inciampare",DECKS["mente"]["carte"])
+        self.assertTrue(validate_deck(["Fossa Aberrante"]+["Maiale"]*29))
+        for a,b in [("mente","botanico"),("mente","luce"),("mente","meccanico")]:
+            g=play_game(11,deck_a=a,deck_b=b); g.check()
+            self.assertEqual(sum(p.card_count() for p in g.players),60)
+    def test_terreni_nuovi_produzione_identita(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        set_terrain(g,p,"Viadotto qualunque",0); set_terrain(g,p,"Sentiero dei miracoli",2)
+        cr=add(g,p,"Studioso generico",lane=0)  # identita' Mente su generico: ok
+        g.play_turn(0)
+        self.assertGreaterEqual(p.effects["pescate"],1)
+        g.check()
+        # Lago: solo Marino
+        self.assertNotIn(0,g.creature_lanes(p,"Studioso generico")) if False else None
+        set_terrain(g,p,"Lago di ghiacciavite",0)
+        self.assertNotIn(0,g.creature_lanes(p,"Studioso generico"))
+        self.assertIn(0,g.creature_lanes(p,"Drago marino"))
+    def test_angelus(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        set_terrain(g,p,"Sentiero dei miracoli",0)
+        p.life=9; add(g,p,"Angelus Novus",lane=0)
+        g.damage_player(p,20,"test"); self.assertIsNone(g.winner); self.assertEqual(p.life,1)
+        g.gain_life(p,3,"Luria")  # Luce in gioco: invece diminuisce
+        self.assertEqual(p.life,1)  # danno 3 da vita<10: non perde, resta 1
+        p.life=11; g.gain_life(p,1,"Necronegoziare")  # >11: ha perso
+        self.assertEqual(g.winner,1)
+    def test_counter_e_inciampare(self):
+        g=fresh("botanico","mente"); p,opp=g.players
+        opp.hand=["Obliterare"]; fix(g)
+        p.hand=["Grande uomo verdura"]; p.mana=Counter({"Botanico":1,"Generico":3}); fix(g)
+        g.play_creatures(p,opp)
+        self.assertFalse(any(c.name=="Grande uomo verdura" for c in p.all_creatures()))
+        self.assertIn("Obliterare",opp.grave)
+        # Necronegoziare: countera magia, caster guadagna vita pari al costo
+        g2=fresh("botanico","mente"); a,b=g2.players
+        b.hand=["Necronegoziare"]; a.life=10; add_st(g2,a,"Granaio"); fix(g2)
+        a.hand=["Lillà oscuro"]; a.mana=Counter({"Botanico":4}); fix(g2)
+        g2.play_spells(a,b)
+        self.assertEqual(a.life,14); self.assertEqual(a.germoglia_count,0)
+        # Inciampare manda al cimitero
+        g3=fresh("mente","botanico"); m,o=g3.players
+        t=add(g3,o,"Grande uomo verdura")
+        m.hand=["Inciampare"]; m.mana=Counter({"Mente":1,"Generico":2}); fix(g3)
+        g3.play_spells(m,o)
+        self.assertNotIn(t,o.all_creatures()); self.assertIn("Grande uomo verdura",o.grave)
+    def test_ostruisci_e_pescate(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        opp.hand=["Maiale","Grande uomo verdura"]; fix(g)
+        seen,card=g.ostruisci(p,opp)
+        self.assertEqual(card,"Grande uomo verdura"); self.assertEqual(len(seen),2)
+        p.hand=["Periodo"]; p.mana=Counter({"Mente":1,"Generico":1}); fix(g)
+        n=len(p.hand); g.play_spells(p,opp); self.assertEqual(len(p.hand),n)  # -1 +1
+        p.hand=["Rimorso","Maiale"]; p.mana=Counter({"Mente":1}); fix(g)
+        g.play_spells(p,opp); self.assertEqual(len(p.hand),1)  # pesca e scarta
+        p.hand=["Mangiapietrame"]; p.mana=Counter({"Generico":2}); p.life=20; fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(len(p.hand),2); self.assertEqual(p.life,18)
+    def test_microrivelazione_tutor(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        p.deck=["Maiale","Periodo","Grande uomo verdura","Rimorso","Inciampare"]
+        p.hand=[]; fix(g)
+        pick=g.microrivelazione(p,mode="A")
+        self.assertIn(pick,p.hand); self.assertEqual(len(p.deck),1)
+        g2=fresh("mente","mente"); p2=g2.players[0]
+        p2.deck=["Maiale","Periodo","Grande uomo verdura","Rimorso","Inciampare"]
+        p2.hand=["Sentinella metaforica"]; fix(g2)
+        g2.microrivelazione(p2,mode="B")
+        self.assertEqual(len(p2.deck),4)  # altre in fondo
+        self.assertEqual(len(p2.hand),1)  # una scelta, una scartata
+        p2.deck=["Maiale","Inciampare","Studioso generico"]; fix(g2)
+        self.assertEqual(g2.tutor(p2,{"Magia"}),"Inciampare")
+        p2.deck=["Maiale","Cava di cristalloidi"]; fix(g2)
+        self.assertEqual(g2.tutor(p2,{"Terreno"}),"Cava di cristalloidi")
+    def test_sconto_sentinella_drago(self):
+        g=fresh("mente","mente"); p=g.players[0]
+        add(g,p,"Sentinella metaforica")
+        self.assertEqual(g.card_cost(p,"Inciampare"),{"Mente":1,"Generico":1})
+        self.assertEqual(g.card_cost(p,"Golem schizofrenico"),{"Mente":2,"Generico":1})
+        add(g,p,"Drago marino")
+        self.assertEqual(g.card_cost(p,"Inciampare"),{"Mente":1})  # magia: -1 anche Drago
+        self.assertEqual(g.card_cost(p,"Golem schizofrenico"),{"Mente":2,"Generico":1})
+    def test_organigramma_depresse(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        add_st(g,p,"Sala studi"); a=add(g,p,"Studioso generico"); b=add(g,p,"Sentinella metaforica")
+        c=add(g,opp,"Maiale"); d=add(g,opp,"Grande uomo verdura")
+        g.organigramma(p,opp)
+        self.assertEqual(len(p.all_creatures()),1)
+        self.assertTrue(p.all_creatures()[0].covered)
+        self.assertTrue(p.all_creatures()[0].depresso)
+        self.assertEqual(len(opp.all_creatures()),0)  # nessuna struttura: cimitero
+        g.check()
+    def test_prione_trappola_contatto_tick(self):
+        g=fresh("botanico","mente"); p,opp=g.players
+        opp.lanes[1].trap="Malattia del prione"; fix(g)
+        killer=add(g,p,"Grande uomo verdura"); victim=add(g,opp,"Studioso generico")
+        g.combat(p,opp)
+        self.assertNotIn(victim,opp.all_creatures()); self.assertTrue(killer.prione)
+        atk0,hp0=killer.atk,killer.hp
+        g.play_turn(0)
+        self.assertLess(killer.atk,atk0); self.assertLess(killer.hp,hp0)
+        # contatto: difensore con Prione lo passa all'attaccante
+        g2=fresh("botanico","mente"); a,b=g2.players
+        att=add(g2,a,"Grande uomo verdura"); dfn=add(g2,b,"Golem schizofrenico")
+        dfn.prione=True; g2.combat(a,b); self.assertTrue(att.prione)
+    def test_nanoparticella(self):
+        seed=next(i for i in range(1000) if random.Random(i).randint(1,6)%2==1)
+        g=fresh("mente","mente",seed=seed); p,opp=g.players
+        p.lanes[1].trap="Nanoparticella involontaria"; fix(g)
+        p.hand=["Maiale"]; opp.hand=["Maiale"]; fix(g)
+        add(g,p,"Studioso generico"); add(g,opp,"Studioso generico")
+        g.rng=random.Random(seed); g.play_turn(0)
+        self.assertGreaterEqual(p.effects["nanoparticella"],1)
+        self.assertEqual(len(p.all_creatures()),0)
+    def test_reliquie_pietre_congegno_globo(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        p.hand=["Pietra di legno"]; p.mana=Counter({"Generico":1}); p.life=20; fix(g)
+        g.play_spells(p,opp)
+        self.assertIn("Pietra di legno",p.reliquie); self.assertEqual(p.life,19)
+        self.assertEqual(p.mana.get("Mente",0),1)
+        p.reliquie.append("Pietra di Pulsar"); fix(g); p.reliquie_usate=set()
+        g.activations(p,opp); self.assertGreaterEqual(p.mana.get("Generico",0),2)
+        # Congegno: creatura in cimitero, paga 3 vita pesca
+        p.reliquie.append("Congegno per malati"); fix(g)
+        cr=add(g,p,"Studioso generico"); p.life=20; p.hand=[]; fix(g)
+        g.kill_creature(p,cr,"test")
+        self.assertEqual(p.life,17); self.assertEqual(len(p.hand),1)
+        # Globo: nessuno attacca; mantenimento rinunciabile
+        p.reliquie.append("Globo della piramide"); fix(g)
+        add(g,p,"Golem schizofrenico"); vita=opp.life
+        g.combat(p,opp); self.assertEqual(opp.life,vita)
+        g.check()
+    def test_macchina_ossessione_guarda_mano(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        st=add_st(g,p,"Macchina per le macchine")
+        cr=add(g,p,"Golem schizofrenico"); cr.covered=st
+        p.hand=["Maiale","Periodo"]; opp.hand=["Inciampare"]; fix(g)
+        seen=g.macchina_look(p,opp)
+        self.assertEqual(seen,["Inciampare"]); self.assertEqual(len(p.hand),1)
+        cr.covered_turns=1; g.play_turn(0)
+        self.assertTrue(cr.ossessione)
+        cr.covered=None; g.kill_creature(p,cr,"test")
+        self.assertIn(cr,p.all_creatures())  # torna meta' (3/5 -> 1/2)
+        self.assertEqual((cr.atk,cr.maxhp),(1,2))
+        g.kill_creature(p,cr,"test")  # 1/2 -> 1/1
+        self.assertEqual((cr.atk,cr.maxhp),(1,1))
+        g.kill_creature(p,cr,"test")  # 1/1: muore definitivamente
+        self.assertNotIn(cr,p.all_creatures())
+    def test_studia_dolore_rianimare_studioso(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        st=add_st(g,p,"Sala studi"); cr=add(g,p,"Studioso generico"); cr.covered=st
+        cr.studia="Sala studi"; cr.studia_turns=2
+        g.cover_move(p,opp); self.assertIsNotNone(cr.covered)  # bloccata <3
+        cr.studia_turns=3; p.moved=False; g.cover_move(p,opp)
+        self.assertIsNone(cr.covered); self.assertTrue(cr.trascendenza)
+        self.assertTrue(cr.dolore); self.assertEqual((cr.atk,cr.hp),(2,2))  # studiato +1/+1
+        p.hand=[]; fix(g); atk0=cr.atk
+        g.damage_creature(p,cr,1,"test")
+        self.assertEqual(cr.atk,atk0-1); self.assertEqual(len(p.hand),1)  # Dolore pesca
+        # Biblioliblioteca -> Rianimare
+        g2=fresh("mente","mente"); q,o2=g2.players
+        st2=add_st(g2,q,"Biblioliblioteca"); c2=add(g2,q,"Studioso generico"); c2.covered=st2
+        c2.studia_turns=3; g2.cover_move(q,o2); self.assertTrue(c2.rianimare)
+        q.grave.append("Golem schizofrenico"); fix(g2)
+        g2.activations(q,o2)
+        self.assertTrue(any(c.name=="Golem schizofrenico" for c in q.all_creatures()))
+        self.assertNotIn(c2,q.all_creatures())
+    def test_trasmigratore_viaggiare_arciere(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        set_terrain(g,p,"Cava di cristalloidi",0)
+        cr=add(g,p,"Golem schizofrenico"); add(g,opp,"Grande uomo verdura")
+        p.reliquie.append("Trasmigratore"); fix(g)
+        g.activations(p,opp)
+        self.assertIn(cr.lane,(0,2)); self.assertIn("Trasmigratore",p.grave)
+        # Viaggiare senza Trasmigratore
+        g2=fresh("mente","botanico"); q,o2=g2.players
+        set_terrain(g2,q,"Cava di cristalloidi",0)
+        s2=add(g2,q,"Studioso generico"); add(g2,o2,"Grande uomo verdura")
+        g2.activations(q,o2); self.assertNotEqual(s2.lane,1)
+        # Arciere dal centro attacca lane laterale, non centro
+        g3=fresh("botanico","botanico"); a,b=g3.players
+        arc=add(g3,a,"Arciere di mais"); add(g3,b,"Grande uomo verdura")
+        vita=b.life; g3.combat(a,b)
+        self.assertEqual(b.life,vita-3)
+    def test_conoscenza_citta_cava_neroinina_lago_fossa(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        # espandi: x cresce
+        p.life=20; self.assertEqual(g.expand_knowledge(p,"test"),1)
+        self.assertEqual((p.life,p.conoscenza),(19,1))
+        self.assertEqual(g.expand_knowledge(p,"test"),2)
+        self.assertEqual((p.life,p.conoscenza),(17,3))
+        # Città: pesca con creatura che studia qui -> espande
+        st=add_st(g,p,"Sala studi"); cr=add(g,p,"Studioso generico"); cr.covered=st
+        life0,con0=p.life,p.conoscenza; g.draw_card(p,"test")
+        self.assertGreater(p.conoscenza,con0); self.assertLess(p.life,life0)
+        # Cava: avversario pesca, spendi 2 conoscenze e peschi
+        set_terrain(g,opp,"Cava di cristalloidi",0); opp.conoscenza=2; opp.hand=[]
+        fix(g); g.draw_card(p,"test")
+        self.assertEqual(opp.conoscenza,0); self.assertEqual(len(opp.hand),1)
+        # Neroinina: mantenimento 1 conoscenza
+        g2=fresh("mente","mente"); q=g2.players[0]
+        set_terrain(g2,q,"Neroinina di Gulliver",0); q.conoscenza=1
+        g2.play_turn(0); self.assertEqual(q.conoscenza,0)
+        self.assertEqual(q.lanes[0].terrain,"Neroinina di Gulliver")
+        # Lago -> Fossa a conoscenza>=20; Fossa: quando peschi avversario 1 danno
+        set_terrain(g2,q,"Lago di ghiacciavite",2); q.conoscenza=20; g2.check_lago(q)
+        self.assertEqual(q.lanes[2].terrain,"Fossa Aberrante")
+        vita=g2.players[1].life; g2.draw_card(q,"test")
+        self.assertEqual(g2.players[1].life,vita-1)
+        g2.check()
+    def test_bomba_golem_torturatore(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        cr=add(g,p,"Golem schizofrenico"); p.life=20
+        p.hand=["Bomba mentale"]; p.mana=Counter({"Mente":2}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual((cr.atk,cr.maxhp),(5,3)); self.assertGreater(p.conoscenza,0)
+        # Golem mantenimento 1 generico + espande uccidendo per danno
+        g2=fresh("mente","botanico"); q,o2=g2.players
+        golem=add(g2,q,"Golem schizofrenico"); q.life=20
+        victim=add(g2,o2,"Maiale"); g2.combat(q,o2)
+        self.assertNotIn(victim,o2.all_creatures()); self.assertGreater(q.conoscenza,0)
+        # Torturatore: entra, distrugge trappola avversaria o scarto casuale, espande
+        g3=fresh("mente","botanico"); m,o3=g3.players
+        o3.lanes[0].trap="Semitrappola"; fix(g3); m.life=20
+        add(g3,m,"Torturatore di Valdiria")
+        self.assertIsNone(o3.lanes[0].trap); self.assertGreater(m.conoscenza,0)
+
 if __name__=="__main__": unittest.main()

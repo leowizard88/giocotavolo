@@ -166,3 +166,76 @@ Harness in `scripts/main.gd`, flag CLI, partita vera con seed fisso:
 - Import headless pulito verificato. Nota: eseguire il gioco in `--headless` stampa molti errori del renderer dummy sulle mesh (`mesh_get_surface_count`): è il driver senza rendering, non un errore di script; nessun `SCRIPT ERROR` nei test.
 
 **Non provato su Godot 4.7 di Leonardo**: qui Godot è 4.3 (headless/Xvfb). Da riverificare da lui su 4.7: import, partita vera giocata a mano, scelta difensore col mouse vero, audio a orecchio. Sovrapposizioni UI preesistenti non toccate: il pannello scelta copre in parte il registro a destra e l'etichetta "Fase: Combattimento" va sotto la linguetta Registro.
+
+## Aggiornamento carte Mente di Leonardo (2026-12-20) + Inciampare
+
+36 carte nuove nel pool (101 totali, 101 facce uniche generate da `tools/generate_cards.py`, 0 hash duplicati verificati con md5). Fascia identità sulle facce: Mente blu, generiche grigie, miste blu+grigia (segmento grigio per la parte Generico del costo; vale ora per tutte le carte), Angelus Novus Luce gialla, Arciere di mais Botanico verde. Ogni carta ha modello 3D unico in campo (landmark terreni, corpi/accessori creature, accessori strutture, modello Magia/reliquia/trappola) e faccia unica `assets/cards/<slug>.png`. Effetti con animazioni/particelle/testo fluttuante/SFX esistenti, registro pergamena che avvisa ogni effetto/pagamento/scelta, scelte con facce carta vere (griglia se >3 opzioni, coda scelte se una è già aperta) e modelli evidenziati (alone + scala) per bersagli/sacrifici/mantenimenti.
+
+| Carta | Tipo/costo | Modello 3D unico |
+|---|---|---|
+| Organigramma della disperazione | Magia normale 6G | organigramma 3D a nodi e rami |
+| Angelus Novus | Magia reliquia 6 Luce, mitica leggendaria, no stats | angelo alato con aureola e sfera dorata |
+| Decafantasia del prodotto mentale | Magia normale 3M, Ostruisci | ventaglio di carte + occhio blu |
+| Malattia del prione | Magia trappola 2M2G | grappolo di prioni verdi con faccia |
+| Obliterare | Magia rapida 1M1G, counter | anello blu con X rossa |
+| Necronegoziare | Magia rapida 1M, counter | teschio, mani che si stringono, monete |
+| Nanoparticella involontaria | Magia trappola 1M2G | nucleo con orbite rotanti + dado |
+| Periodo | Magia normale 1M1G | foglio con righe e punto blu |
+| Rimorso | Magia normale 1M | faccia blu piangente con lacrime |
+| Microrivelazione | Magia normale 2M1G | cono di luce su 4 carte |
+| Ricerca del povero | Magia normale 3M | viandante con lente e libro blu |
+| Sentinella metaforica | Creatura 1M 0/1 | statua con occhio blu, aureola, lancia |
+| Macchina per le macchine | Struttura 3M1G | torre con 3 ingranaggi e sfera in tubo |
+| Congegno per malati | Magia reliquia 4G | macchina medica con cuore e croce |
+| Mangiapietrame | Magia oggetto 2G | roccia dentata che mangia pietre |
+| Viadotto qualunque | Terreno 2 qualunque, 4 slot | viadotto a 3 archi con 5 sfere elemento |
+| Pietra di Pulsar | Magia reliquia 3G | roccia con stella pulsante e anelli |
+| Pietra di legno | Magia reliquia 1G | pietra-legno con anelli e foglia |
+| Sentiero dei miracoli | Terreno 1 qualunque, 3 slot | sentiero di pietre chiare e luci |
+| Citta del risentimento | Terreno 2M, 2 slot | città blu con occhio |
+| Sala studi | Struttura 2M | torre con scaffali di libri colorati |
+| Biblioliblioteca | Struttura 2M | libri giganti ad arco con sfera |
+| Trasmigratore | Magia reliquia 1G | portale ad anelli concentrici |
+| Arciere di mais | Creatura 2 Botanico 3/1 | umanoide con arco, freccia e pannocchie |
+| Studioso generico | Creatura 1M 1/1 | umanoide blu con libro e occhiali |
+| Globo della piramide | Magia reliquia 1M1G | piramide dorata con globo di vetro |
+| Cava di cristalloidi | Terreno 2M, 1 slot | cristalli blu luminosi |
+| Neroinina di Gulliver | Terreno 3M, 2 slot | casette minuscole e gigante |
+| Lago di ghiacciavite | Terreno 4M, 1 slot, Marino | lago ghiacciato con punte di ghiaccio |
+| Fossa Aberrante | Terreno 5M, 2 slot, Marino (da Lago) | fossa scura con punte e particelle |
+| Bomba mentale | Magia normale 2M | cervello-bomba blu con miccia |
+| Golem schizofrenico | Creatura 2M2G 3/5 | golem di pietra a due teste |
+| Drago marino | Creatura 2M3G 4/2, Marino | drago azzurro alato su acqua |
+| Torturatore di Valdiria | Creatura 4M 5/3, Marino | umanoide con frusta a sfere |
+| Simulatore di finzioni | Magia normale 3M | tre schermi con paesaggi |
+| Inciampare | Magia normale 1M2G | umanoide che inciampa su una roccia |
+
+### Meccaniche implementate
+- **Magia reliquia**: resta in campo come oggetto cliccabile (Congegno, Pietre, Trasmigratore, Globo, Angelus), con modello unico, menu al click dove attivabile.
+- **Conoscenza/Espandi**: risorsa giocatore in UI (`Conoscenza N`), Espandi = +1 (Organigramma +3, Bomba/Torturatore/Golem-che-uccide/Dolore/Città-con-Studioso +1). Lago a 20 conoscenze diventa Fossa Aberrante in campo (contenuti conservati); Fossa: ogni carta pescata = 1 danno all'avversario. Cava: quando l'avversario pesca, scelta di usare 2 conoscenze per pescare. Neroinina: mantenimento 1 conoscenza.
+- **Marino**: Drago/Torturatore +1/+1 su Lago/Fossa (terreni Marino).
+- **Studia**: Sala studi = Trascendenza dopo 3 turni coperta + Dolore (1 danno/turno alla coperta ed espandi); Biblioliblioteca = Rianimazione dopo 3 turni (ritorna in campo una volta da morta). Studioso studiato +1/+1.
+- **Ossessione**: coperta 2 turni in Macchina per le macchine: +2 attacco, deve attaccare (IA la prioritizza, registro ricorda al giocatore). Macchina attivabile: scarta una carta, guarda la mano avversaria (facce vere).
+- **Viaggiare**: Studioso si sposta su un altro proprio terreno dal menu (1/turno). **Ostruisci** (Decafantasia): guarda mano avversaria, scegli la carta da far scartare. **Depresse**: creatura nel Triste castello depressa, non attacca; all'uscita si libera (con Incorruttibile/Rinvigorisci esistenti).
+- **Prione contagioso**: trappola infetta l'attaccante, -1/-1 ogni turno (fase continuativi) e contagia un'altra creatura della lane. **Nanoparticella**: dado d6 animato nel registro, dispari = chi attacca scarta a caso e sacrifica una creatura a scelta.
+- **Counter**: Obliterare annulla creatura/struttura avversaria appena giocata (scelta con carte vere per il giocatore, IA countera se valore ≥6.5 o costo ≥4); Necronegoziare annulla Magia avversaria e guadagni vita pari al costo (IA countera costo ≥3 o magie impattanti). Giocati a mano restano in mano con avviso: sono solo risposte. Nota: le trappole restano senza risposta rapida come da regola esistente.
+- **Angelus Novus**: reliquia senza statistiche; vita <10 non perdi (anche ≤0), vita >11 perdi subito, cure Luce (es. Rosario, Luria) diventano danni per il proprietario. Giocarlo a vita >11 chiede conferma esplicita.
+- **Globo della piramide**: mantenimento 3 vita, nessuno può attaccare (giocatore, IA, strutture). **Arciere di mais**: attacca solo lane laterali (0/2), mai il centro, anche contro strutture; IA lo sa.
+- **Mantenimenti vita/conoscenza/mana con opzione non pagare = distruzione**: Globo 3 vita, Pietra di legno 1 vita, Neroinina 1 conoscenza (terreno distrutto con contenuti), Golem 1 Generico (muore), in Fase mantenimenti normali con scelta a carte vere; IA paga solo se sensato.
+- **Terreni qualunque**: Viadotto (2) e Sentiero (1) producono mana di un elemento a scelta (scelta a carte vere; IA sceglie l'elemento più richiesto dalla mano) e accettano qualsiasi identità di creatura. Pietra di Pulsar +2 Generico/turno, Pietra di legno +1 qualunque/turno.
+- **Sconti**: Sentinella -1 Mente a tutte le tue carte Mente, Drago marino -1 Mente alle Magie Mente (cumulativi, min 0).
+- **Altre**: Periodo pesca; Rimorso pesca+scarta a scelta; Microrivelazione guarda 4 scegli 1; Ricerca del povero cerca Magia; Simulatore cerca Terreno; Mangiapietrame pesca 2 -2 vita; Congegno: a morte di tua creatura/struttura scelta paga 3 vita e pesca; Trasmigratore sacrificabile per spostare una creatura; Bomba mentale scambia attacco/difesa (bersaglio a click) + espandi; Torturatore entra: distruggi trappola o scarto casuale avversario + espandi; Inciampare manda al cimitero creatura bersaglio (click, rispetta Incorruttibile).
+- **Mazzo Mente sensato (giocatore, 30 carte)**, IA resta Botanico: terreno iniziale Città del risentimento; terreni Cava, Neroinina, Lago, Viadotto, Sentiero, Monti dei miracoli; strutture Sala studi, Biblioliblioteca, Macchina per le macchine; creature Studioso x3, Sentinella x2, Arciere x1 (giocabile su Viadotto/Sentiero qualunque), Golem x2, Drago, Torturatore; magie Periodo x2, Rimorso, Microrivelazione, Decafantasia, Bomba mentale, Inciampare, Obliterare, Malattia del prione, Pietra di legno, Trasmigratore. Fuori mazzo (nel pool): Angelus (6 Luce irraggiungibile con questo mazzo), Organigramma, Globo, Congegno, Pietra di Pulsar, Mangiapietrame, Ricerca, Simulatore, Necronegoziare, Nanoparticella, Fossa (solo trasformazione).
+
+### Test e screenshot Mente
+- `godot --headless --path . -- --test-mente`: pool 101, facce esistenti, mazzo Mente 30, Marino, sconti, Lago->Fossa a 20, danno Fossa in pesca, Angelus (cura Luce=danno, <10 non perdi, >11 perdi), Globo niente attacchi, Arciere laterali, Bomba swap, Inciampare, Prione, dado Nanoparticella, Obliterare IA, Necronegoziare con bottone vero (+4 vita), Ostruisci scarto scelto, Ricerca, mantenimento Globo non pagato=distruzione, Studia Trascendenza/studiato, Ossessione, Viaggiare, UI Conoscenza. PASS (qui Godot 4.3 headless).
+- Screenshot `screenshot-mente.png` 1920x1080 con rendering vero (Xvfb): `xvfb-run -s "-screen 0 1920x1080x24" godot --path . -- --screenshot-mente`. Verificato a vista: terreni Mente/qualunque affiancati senza overlap, Studioso/Sentinella/Golem/Drago/Arciere/Torturatore, Sala/Macchina/Biblioliblioteca, Angelus/Globo/Pietra di Pulsar, mano Mente con fascia blu e mista blu/grigia, registro e Conoscenza 12 in UI.
+
+### Onestà: ambiguità interpretate e limiti (da confermare da Leonardo)
+- Testi completi recuperati dal riassunto del coordinatore, non dai messaggi originali: **Organigramma della disperazione** effetto non specificato nel riassunto, interpretato "Espandi conoscenza 3, pesca 2". Da confermare.
+- **Espandi** interpretato +1 conoscenza; **Marino** +1/+1 su terreno Marino; **Ossessione** +2 attacco e deve attaccare (per il giocatore è un promemoria nel registro, non forzatura); **Dolore** 1 danno/turno alla coperta in Sala studi + espandi; **Studia Rianimazione** durata 3 turni come Trascendenza; **Depressa** non attacca finché nel castello. Tutte interpretazioni dichiarate.
+- Angelus: "vita <10 non perdi" applicato anche a vita ≤0 finché resta in campo; se viene distrutto a vita ≤0 perdi subito. Cure Luce invertite solo per cure di carte con identità Luce (Rosario, Luria).
+- Counter Obliterare risolve appena la carta entra (prima degli effetti di entrata come Torturatore): non è una vera pila/stack; Necronegoziare prima del Cubo di pseudohumus. Trappole Prione/Nanoparticella non interrompono l'attacco (a differenza di Semitrappola/Confinamento) salvo sacrificio dell'attaccante.
+- Bomba mentale: scambia attacco e vita massima, vita corrente portata alla nuova massima. Sacrificio Nanoparticella: creatura a scelta di chi attacca. Città del risentimento: +1 conoscenza per carta pescata se uno Studioso è in quella lane. Mantenimenti in Fase mantenimenti normali (dopo le produzioni, così il Golem può pagare 1 Generico prodotto).
+- IA: usa le nuove magie/reliquie con piano euristico e i counter con soglie dichiarate; non usa Trasmigratore/Macchina attivamente, non pianifica Angelus/Globo oltre le soglie in `ai_magic_plan`, non prevede conoscenza/Lago a lungo termine.
+- Non provato su Godot 4.7 di Leonardo né partita completa a mano con mazzo Mente; audio non ascoltato (SFX procedurali esistenti riusati). Emoji nel registro possono mancare di glifo su alcuni font (preesistente).

@@ -1,0 +1,1417 @@
+{
+  "vita": 22,
+  "mazzo": 30,
+  "mano": 5,
+  "partite_per_matchup": 2000,
+  "posti_scambiati": true,
+  "mazzo_mente": [
+    "Città del risentimento",
+    "Cava di cristalloidi",
+    "Neroinina di Gulliver",
+    "Lago di ghiacciavite",
+    "Viadotto qualunque",
+    "Sentiero dei miracoli",
+    "Monti dei miracoli",
+    "Sala studi",
+    "Biblioliblioteca",
+    "Macchina per le macchine",
+    "Studioso generico",
+    "Studioso generico",
+    "Studioso generico",
+    "Sentinella metaforica",
+    "Sentinella metaforica",
+    "Golem schizofrenico",
+    "Drago marino",
+    "Torturatore di Valdiria",
+    "Periodo",
+    "Rimorso",
+    "Inciampare",
+    "Obliterare",
+    "Necronegoziare",
+    "Microrivelazione",
+    "Decafantasia del prodotto mentale",
+    "Bomba mentale",
+    "Mangiapietrame",
+    "Pietra di legno",
+    "Congegno per malati",
+    "Malattia del prione"
+  ],
+  "matchup": {
+    "mente_vs_botanico": {
+      "partite": 2000,
+      "mazzo_primo_meta": "mente",
+      "mazzo_secondo_meta": "botanico",
+      "posti_scambiati": true,
+      "vittorie_primo": 1044,
+      "vittorie_secondo": 956,
+      "timeout": 0,
+      "vittorie_per_mazzo": {
+        "mente": 1072,
+        "botanico": 928
+      },
+      "turni_media": 17.5,
+      "turni_mediana": 17,
+      "turni_massimo": 41,
+      "primo_vince_su_100": 52.2,
+      "intervallo_confidenza_95_su_100": [
+        50.0,
+        54.4
+      ],
+      "colpo_finale": [
+        [
+          "Torturatore di Valdiria",
+          307
+        ],
+        [
+          "Drago marino",
+          276
+        ],
+        [
+          "Golem schizofrenico",
+          271
+        ],
+        [
+          "Negania dei Fiori",
+          259
+        ],
+        [
+          "Maiale",
+          229
+        ],
+        [
+          "Studioso generico",
+          218
+        ],
+        [
+          "Grande uomo verdura",
+          162
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          124
+        ],
+        [
+          "Florucertola",
+          71
+        ],
+        [
+          "Bombospino",
+          59
+        ],
+        [
+          "mazzo finito",
+          13
+        ],
+        [
+          "Mangiapietrame",
+          11
+        ]
+      ],
+      "giocate_totali": [
+        [
+          "Studioso generico",
+          3475
+        ],
+        [
+          "Piccolo uomo verdura",
+          2788
+        ],
+        [
+          "Agricoltore solitario",
+          2599
+        ],
+        [
+          "Maiale",
+          2520
+        ],
+        [
+          "Sentinella metaforica",
+          2229
+        ],
+        [
+          "Negania dei Fiori",
+          1456
+        ],
+        [
+          "Golem schizofrenico",
+          1283
+        ],
+        [
+          "Drago marino",
+          1243
+        ],
+        [
+          "Malattia del prione",
+          1171
+        ],
+        [
+          "Macchina per le macchine",
+          1158
+        ],
+        [
+          "Sala studi",
+          1138
+        ],
+        [
+          "Biblioliblioteca",
+          1123
+        ],
+        [
+          "Pietra di legno",
+          1111
+        ],
+        [
+          "Torturatore di Valdiria",
+          1108
+        ],
+        [
+          "Periodo",
+          1104
+        ],
+        [
+          "Rimorso",
+          1100
+        ],
+        [
+          "Microrivelazione",
+          1083
+        ],
+        [
+          "Decafantasia del prodotto mentale",
+          1041
+        ],
+        [
+          "Obliterare",
+          1019
+        ],
+        [
+          "Inciampare",
+          1004
+        ],
+        [
+          "Mangiapietrame",
+          990
+        ],
+        [
+          "Granaio",
+          973
+        ],
+        [
+          "Congegno per malati",
+          948
+        ],
+        [
+          "Sede del seme",
+          932
+        ],
+        [
+          "Treno dei tulipani",
+          889
+        ],
+        [
+          "Bombospino",
+          881
+        ],
+        [
+          "Frassino dell'impiccato",
+          853
+        ],
+        [
+          "Lago di ghiacciavite",
+          808
+        ],
+        [
+          "Monti dei miracoli",
+          779
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          773
+        ],
+        [
+          "Viadotto qualunque",
+          768
+        ],
+        [
+          "Cava di cristalloidi",
+          743
+        ],
+        [
+          "Foresta degli spiriti animali",
+          736
+        ],
+        [
+          "Serra di Yuva",
+          733
+        ],
+        [
+          "Sentiero dei miracoli",
+          717
+        ],
+        [
+          "Casa fungo",
+          717
+        ],
+        [
+          "Promontorio Fatato",
+          710
+        ],
+        [
+          "Campi giurati",
+          705
+        ],
+        [
+          "Praterie",
+          687
+        ],
+        [
+          "Neroinina di Gulliver",
+          584
+        ],
+        [
+          "Bomba mentale",
+          580
+        ],
+        [
+          "Grande uomo verdura",
+          578
+        ],
+        [
+          "Semitrappola",
+          482
+        ],
+        [
+          "Florucertola",
+          418
+        ],
+        [
+          "Mercato",
+          220
+        ],
+        [
+          "Lillà oscuro",
+          198
+        ],
+        [
+          "Necronegoziare",
+          78
+        ],
+        [
+          "Bonosmaitropekia",
+          19
+        ]
+      ],
+      "effetti": [
+        [
+          "pescate",
+          40296
+        ],
+        [
+          "coperture",
+          8113
+        ],
+        [
+          "vegetali_prodotti",
+          7180
+        ],
+        [
+          "attiva_Pietra di legno",
+          5318
+        ],
+        [
+          "golem_mantenimento",
+          4838
+        ],
+        [
+          "creature_morte",
+          4099
+        ],
+        [
+          "espandi_conoscenza",
+          3380
+        ],
+        [
+          "attacchi_struttura",
+          2846
+        ],
+        [
+          "reliquie_giocate",
+          2059
+        ],
+        [
+          "studia_completata",
+          1777
+        ],
+        [
+          "ossessione",
+          1297
+        ],
+        [
+          "strutture_distrutte",
+          1265
+        ],
+        [
+          "treno_scambio",
+          1252
+        ],
+        [
+          "torturatore_scarto",
+          1110
+        ],
+        [
+          "rimorso",
+          1100
+        ],
+        [
+          "counter",
+          1097
+        ],
+        [
+          "ostruisci",
+          1041
+        ],
+        [
+          "inciampare",
+          1004
+        ],
+        [
+          "mangiapietrame",
+          990
+        ],
+        [
+          "microrivelazione_A",
+          957
+        ],
+        [
+          "falciatore",
+          654
+        ],
+        [
+          "piccolo_sacrificato",
+          615
+        ],
+        [
+          "bomba_mentale",
+          580
+        ],
+        [
+          "viaggiare",
+          578
+        ],
+        [
+          "neroinina_persa",
+          550
+        ],
+        [
+          "cava_pesca",
+          512
+        ],
+        [
+          "congegno_pesca",
+          492
+        ],
+        [
+          "prione_tick",
+          489
+        ],
+        [
+          "prione_trappola",
+          359
+        ],
+        [
+          "piccolo_entra",
+          324
+        ],
+        [
+          "semitrappola_attivata",
+          301
+        ],
+        [
+          "dolore",
+          193
+        ],
+        [
+          "frassino_aberrazione",
+          180
+        ],
+        [
+          "serra_token",
+          170
+        ],
+        [
+          "macchina_guarda_mano",
+          168
+        ],
+        [
+          "microrivelazione_B",
+          126
+        ],
+        [
+          "lilla_germoglia",
+          120
+        ],
+        [
+          "rianimare",
+          118
+        ],
+        [
+          "neroinina_mantenimento",
+          112
+        ],
+        [
+          "ossessione_rinasce",
+          72
+        ],
+        [
+          "prione_contatto",
+          68
+        ],
+        [
+          "casa_fungo_clone",
+          63
+        ],
+        [
+          "florucertola_pompa",
+          56
+        ],
+        [
+          "mercato_resurrezione",
+          53
+        ],
+        [
+          "torturatore_trappola",
+          45
+        ],
+        [
+          "mercato_mana",
+          34
+        ],
+        [
+          "fossa_aberrante",
+          17
+        ],
+        [
+          "sede_livelli",
+          15
+        ],
+        [
+          "bonosma_copia",
+          4
+        ],
+        [
+          "mercato_cura",
+          3
+        ],
+        [
+          "bonosma_piccolo",
+          1
+        ]
+      ],
+      "mente_vince_su_100": 53.6,
+      "intervallo_95_mente": [
+        51.4,
+        55.8
+      ]
+    },
+    "mente_vs_luce": {
+      "partite": 2000,
+      "mazzo_primo_meta": "mente",
+      "mazzo_secondo_meta": "luce",
+      "posti_scambiati": true,
+      "vittorie_primo": 1042,
+      "vittorie_secondo": 958,
+      "timeout": 0,
+      "vittorie_per_mazzo": {
+        "luce": 998,
+        "mente": 1002
+      },
+      "turni_media": 16.2,
+      "turni_mediana": 15,
+      "turni_massimo": 47,
+      "primo_vince_su_100": 52.1,
+      "intervallo_confidenza_95_su_100": [
+        49.9,
+        54.3
+      ],
+      "colpo_finale": [
+        [
+          "Negania dei Fiori",
+          318
+        ],
+        [
+          "Maiale",
+          316
+        ],
+        [
+          "Torturatore di Valdiria",
+          282
+        ],
+        [
+          "Golem schizofrenico",
+          274
+        ],
+        [
+          "Drago marino",
+          244
+        ],
+        [
+          "Studioso generico",
+          202
+        ],
+        [
+          "Florucertola",
+          143
+        ],
+        [
+          "Cavalier Arbusto",
+          135
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          72
+        ],
+        [
+          "mazzo finito",
+          9
+        ],
+        [
+          "Mangiapietrame",
+          5
+        ]
+      ],
+      "giocate_totali": [
+        [
+          "Studioso generico",
+          3259
+        ],
+        [
+          "Agricoltore solitario",
+          2988
+        ],
+        [
+          "Maiale",
+          2888
+        ],
+        [
+          "Piccolo uomo verdura",
+          2585
+        ],
+        [
+          "Sentinella metaforica",
+          2096
+        ],
+        [
+          "Negania dei Fiori",
+          1579
+        ],
+        [
+          "Monti dei miracoli",
+          1365
+        ],
+        [
+          "Golem schizofrenico",
+          1185
+        ],
+        [
+          "Drago marino",
+          1132
+        ],
+        [
+          "Malattia del prione",
+          1096
+        ],
+        [
+          "Macchina per le macchine",
+          1077
+        ],
+        [
+          "Biblioliblioteca",
+          1066
+        ],
+        [
+          "Sala studi",
+          1060
+        ],
+        [
+          "Periodo",
+          1032
+        ],
+        [
+          "Treno dei tulipani",
+          1029
+        ],
+        [
+          "Pietra di legno",
+          1028
+        ],
+        [
+          "Rimorso",
+          1023
+        ],
+        [
+          "Microrivelazione",
+          1006
+        ],
+        [
+          "Decafantasia del prodotto mentale",
+          996
+        ],
+        [
+          "Torturatore di Valdiria",
+          982
+        ],
+        [
+          "Granaio",
+          978
+        ],
+        [
+          "Caverna",
+          975
+        ],
+        [
+          "Inciampare",
+          970
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          961
+        ],
+        [
+          "Obliterare",
+          944
+        ],
+        [
+          "Mangiapietrame",
+          919
+        ],
+        [
+          "Congegno per malati",
+          860
+        ],
+        [
+          "Lago di ghiacciavite",
+          797
+        ],
+        [
+          "Sede del seme",
+          786
+        ],
+        [
+          "Viadotto qualunque",
+          762
+        ],
+        [
+          "Cava di cristalloidi",
+          742
+        ],
+        [
+          "Cavalier Arbusto",
+          722
+        ],
+        [
+          "Sentiero dei miracoli",
+          710
+        ],
+        [
+          "Rovine proibite",
+          621
+        ],
+        [
+          "Serra di Yuva",
+          616
+        ],
+        [
+          "Neroinina di Gulliver",
+          581
+        ],
+        [
+          "Luria",
+          573
+        ],
+        [
+          "Florucertola",
+          572
+        ],
+        [
+          "Campo agricolo",
+          518
+        ],
+        [
+          "Praterie",
+          516
+        ],
+        [
+          "Campi giurati",
+          504
+        ],
+        [
+          "Bomba mentale",
+          501
+        ],
+        [
+          "Lillà oscuro",
+          142
+        ],
+        [
+          "Cubo convertitore verde",
+          58
+        ],
+        [
+          "Necronegoziare",
+          57
+        ],
+        [
+          "Sacca di Poter",
+          12
+        ]
+      ],
+      "effetti": [
+        [
+          "pescate",
+          39705
+        ],
+        [
+          "coperture",
+          8026
+        ],
+        [
+          "attiva_Pietra di legno",
+          4586
+        ],
+        [
+          "golem_mantenimento",
+          4339
+        ],
+        [
+          "vegetali_prodotti",
+          3425
+        ],
+        [
+          "rovine_pesca",
+          2793
+        ],
+        [
+          "espandi_conoscenza",
+          2760
+        ],
+        [
+          "creature_morte",
+          2713
+        ],
+        [
+          "attacchi_struttura",
+          2497
+        ],
+        [
+          "reliquie_giocate",
+          1888
+        ],
+        [
+          "rovine_malus",
+          1660
+        ],
+        [
+          "strutture_distrutte",
+          1658
+        ],
+        [
+          "studia_completata",
+          1581
+        ],
+        [
+          "ossessione",
+          1213
+        ],
+        [
+          "piccolo_entra",
+          1192
+        ],
+        [
+          "treno_scambio",
+          1076
+        ],
+        [
+          "rimorso",
+          1023
+        ],
+        [
+          "torturatore_scarto",
+          1008
+        ],
+        [
+          "counter",
+          1001
+        ],
+        [
+          "ostruisci",
+          996
+        ],
+        [
+          "inciampare",
+          970
+        ],
+        [
+          "mangiapietrame",
+          919
+        ],
+        [
+          "microrivelazione_A",
+          905
+        ],
+        [
+          "neroinina_persa",
+          547
+        ],
+        [
+          "bomba_mentale",
+          501
+        ],
+        [
+          "falciatore",
+          417
+        ],
+        [
+          "cava_pesca",
+          349
+        ],
+        [
+          "congegno_pesca",
+          331
+        ],
+        [
+          "viaggiare",
+          313
+        ],
+        [
+          "prione_tick",
+          271
+        ],
+        [
+          "prione_trappola",
+          236
+        ],
+        [
+          "piccolo_sacrificato",
+          217
+        ],
+        [
+          "serra_token",
+          118
+        ],
+        [
+          "neroinina_mantenimento",
+          104
+        ],
+        [
+          "macchina_guarda_mano",
+          104
+        ],
+        [
+          "microrivelazione_B",
+          101
+        ],
+        [
+          "lilla_germoglia",
+          85
+        ],
+        [
+          "dolore",
+          76
+        ],
+        [
+          "rianimare",
+          72
+        ],
+        [
+          "solace",
+          69
+        ],
+        [
+          "cubo_conversione",
+          68
+        ],
+        [
+          "florucertola_pompa",
+          53
+        ],
+        [
+          "prione_contatto",
+          40
+        ],
+        [
+          "ossessione_rinasce",
+          25
+        ],
+        [
+          "sede_livelli",
+          12
+        ],
+        [
+          "fossa_aberrante",
+          4
+        ],
+        [
+          "cavalier_salva",
+          1
+        ]
+      ],
+      "mente_vince_su_100": 50.1,
+      "intervallo_95_mente": [
+        47.9,
+        52.3
+      ]
+    },
+    "mente_vs_meccanico": {
+      "partite": 2000,
+      "mazzo_primo_meta": "mente",
+      "mazzo_secondo_meta": "meccanico",
+      "posti_scambiati": true,
+      "vittorie_primo": 1052,
+      "vittorie_secondo": 948,
+      "timeout": 0,
+      "vittorie_per_mazzo": {
+        "mente": 1010,
+        "meccanico": 990
+      },
+      "turni_media": 16.3,
+      "turni_mediana": 16,
+      "turni_massimo": 37,
+      "primo_vince_su_100": 52.6,
+      "intervallo_confidenza_95_su_100": [
+        50.4,
+        54.8
+      ],
+      "colpo_finale": [
+        [
+          "G.R. Imperfect Machine",
+          365
+        ],
+        [
+          "Torturatore di Valdiria",
+          281
+        ],
+        [
+          "Golem schizofrenico",
+          265
+        ],
+        [
+          "Drago marino",
+          260
+        ],
+        [
+          "V.C. 34 Il Vagabondo",
+          233
+        ],
+        [
+          "Studioso generico",
+          204
+        ],
+        [
+          "G.R. Evolving Machine 0.1",
+          180
+        ],
+        [
+          "Maiale",
+          95
+        ],
+        [
+          "Ingegnere",
+          88
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          15
+        ],
+        [
+          "mazzo finito",
+          11
+        ],
+        [
+          "Mangiapietrame",
+          3
+        ]
+      ],
+      "giocate_totali": [
+        [
+          "G.R. Imperfect Machine",
+          3538
+        ],
+        [
+          "Studioso generico",
+          3265
+        ],
+        [
+          "Ingegnere",
+          2770
+        ],
+        [
+          "Sentinella metaforica",
+          2098
+        ],
+        [
+          "Olio per guarnizioni meccaniche",
+          1753
+        ],
+        [
+          "Agricoltore solitario",
+          1582
+        ],
+        [
+          "Golem schizofrenico",
+          1216
+        ],
+        [
+          "Drago marino",
+          1141
+        ],
+        [
+          "Macchina per le macchine",
+          1097
+        ],
+        [
+          "Malattia del prione",
+          1083
+        ],
+        [
+          "Sala studi",
+          1065
+        ],
+        [
+          "Periodo",
+          1042
+        ],
+        [
+          "Biblioliblioteca",
+          1041
+        ],
+        [
+          "Pietra di legno",
+          1034
+        ],
+        [
+          "Rimorso",
+          1027
+        ],
+        [
+          "Microrivelazione",
+          1002
+        ],
+        [
+          "Torturatore di Valdiria",
+          986
+        ],
+        [
+          "Decafantasia del prodotto mentale",
+          969
+        ],
+        [
+          "V.C. 34 Il Vagabondo",
+          961
+        ],
+        [
+          "Obliterare",
+          936
+        ],
+        [
+          "Fonderia BioTech",
+          919
+        ],
+        [
+          "Mangiapietrame",
+          909
+        ],
+        [
+          "Granaio",
+          904
+        ],
+        [
+          "Caverna",
+          881
+        ],
+        [
+          "Inciampare",
+          862
+        ],
+        [
+          "Congegno per malati",
+          836
+        ],
+        [
+          "Maiale",
+          804
+        ],
+        [
+          "Lago di ghiacciavite",
+          789
+        ],
+        [
+          "Monti dei miracoli",
+          780
+        ],
+        [
+          "Falciatore per disabilitazioni",
+          772
+        ],
+        [
+          "Viadotto qualunque",
+          755
+        ],
+        [
+          "Piccolo uomo verdura",
+          734
+        ],
+        [
+          "Cava di cristalloidi",
+          734
+        ],
+        [
+          "Sentiero dei miracoli",
+          713
+        ],
+        [
+          "Big EB 7600",
+          688
+        ],
+        [
+          "Foresta degli spiriti animali",
+          675
+        ],
+        [
+          "Centrale di produzione R-13",
+          658
+        ],
+        [
+          "Campo agricolo",
+          629
+        ],
+        [
+          "Praterie",
+          613
+        ],
+        [
+          "Campi giurati",
+          603
+        ],
+        [
+          "Neroinina di Gulliver",
+          573
+        ],
+        [
+          "Bomba mentale",
+          512
+        ],
+        [
+          "Sede del seme",
+          357
+        ],
+        [
+          "Raffinamento BioTech",
+          119
+        ],
+        [
+          "Semitrappola",
+          16
+        ]
+      ],
+      "effetti": [
+        [
+          "pescate",
+          37193
+        ],
+        [
+          "coperture",
+          6017
+        ],
+        [
+          "ingranaggi_prodotti",
+          5012
+        ],
+        [
+          "attiva_Pietra di legno",
+          4536
+        ],
+        [
+          "golem_mantenimento",
+          4328
+        ],
+        [
+          "fonderia",
+          3560
+        ],
+        [
+          "creature_morte",
+          3177
+        ],
+        [
+          "espandi_conoscenza",
+          2600
+        ],
+        [
+          "attacchi_struttura",
+          2005
+        ],
+        [
+          "reliquie_giocate",
+          1870
+        ],
+        [
+          "olio_robot",
+          1693
+        ],
+        [
+          "studia_completata",
+          1626
+        ],
+        [
+          "ossessione",
+          1130
+        ],
+        [
+          "rimorso",
+          1027
+        ],
+        [
+          "torturatore_scarto",
+          1003
+        ],
+        [
+          "ostruisci",
+          969
+        ],
+        [
+          "strutture_distrutte",
+          955
+        ],
+        [
+          "counter",
+          936
+        ],
+        [
+          "mangiapietrame",
+          909
+        ],
+        [
+          "microrivelazione_A",
+          885
+        ],
+        [
+          "inciampare",
+          862
+        ],
+        [
+          "upgrade_G.R. Evolving Machine 0.1",
+          727
+        ],
+        [
+          "big_eb_malus",
+          696
+        ],
+        [
+          "neroinina_persa",
+          543
+        ],
+        [
+          "bomba_mentale",
+          512
+        ],
+        [
+          "viaggiare",
+          491
+        ],
+        [
+          "prione_tick",
+          413
+        ],
+        [
+          "cava_pesca",
+          358
+        ],
+        [
+          "prione_trappola",
+          354
+        ],
+        [
+          "congegno_pesca",
+          315
+        ],
+        [
+          "vegetali_prodotti",
+          305
+        ],
+        [
+          "piccolo_entra",
+          203
+        ],
+        [
+          "microrivelazione_B",
+          117
+        ],
+        [
+          "gr_esperienza_counter",
+          116
+        ],
+        [
+          "macchina_guarda_mano",
+          116
+        ],
+        [
+          "rianimare",
+          91
+        ],
+        [
+          "neroinina_mantenimento",
+          87
+        ],
+        [
+          "dolore",
+          86
+        ],
+        [
+          "falciatore",
+          82
+        ],
+        [
+          "olio_ripara",
+          60
+        ],
+        [
+          "prione_contatto",
+          51
+        ],
+        [
+          "piccolo_sacrificato",
+          29
+        ],
+        [
+          "vc_solo_buff",
+          20
+        ],
+        [
+          "ossessione_rinasce",
+          18
+        ],
+        [
+          "semitrappola_attivata",
+          9
+        ],
+        [
+          "raffinamento_counter",
+          6
+        ],
+        [
+          "fossa_aberrante",
+          3
+        ],
+        [
+          "torturatore_trappola",
+          2
+        ]
+      ],
+      "mente_vince_su_100": 50.5,
+      "intervallo_95_mente": [
+        48.3,
+        52.7
+      ]
+    }
+  }
+}
