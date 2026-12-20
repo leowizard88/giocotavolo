@@ -7,11 +7,12 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Luce**: POOL INCOMPLETO — PROXY DICHIARATO: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli), 3 creature proprie (Angelus Novus, Paladino di Combrance, Urlatore onesto) e nessuna Struttura Luce propria. Foresta degli spiriti animali è inerte negli effetti finché mancano creature Animale/Spirito Luce. Lo starter Luce usa carte generiche per completare le 30, dichiarato in STARTER-DECK.md. Nessuna carta Luce è stata inventata.
 - **Meccanico**: POOL INCOMPLETO — PROXY DICHIARATO: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza carte generiche. Lo starter Meccanico usa carte generiche, dichiarato in STARTER-DECK.md. Nessuna carta Meccanico è stata inventata.
 - **Sangue**: POOL AGGIORNATO: Sangue ha anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue (ora 4 Sangue + 2 generici). Nessuna carta Sangue è stata inventata.
+- **Omini**: Gruppo multicolore: costi con Sangue, Botanico, Mente, Luce, Meccanico e generici; uno starter Omini legale usa Terreni di più elementi e identità per lane (almeno un elemento in comune, generiche ovunque).
 
 ## Glossario (parole chiave definite una volta)
 
 - **Identità di mana** — Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.
-- **Coperto / scoperta** — Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.
+- **Coperto / scoperta** — Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1), salvo Bordello immane che ospita fino a due Omini. Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.
 - **Difensiva** — Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.
 - **Trascendenza** — Può attaccare creature con o senza Trascendenza. Non può essere attaccata né scelta come difensore contro creature senza Trascendenza. Solo creature con Trascendenza possono attaccare la lane dei Giardini superiori.
 - **Incorruttibile** — Non può essere bersaglio di Magie o abilità avversarie. Può comunque essere attaccata e subire danni da combattimento ed effetti globali che colpiscono le creature scoperte; se è coperta, è immune anche agli effetti globali (vedi Coperto / scoperta).
@@ -62,6 +63,13 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Scudo** — Counter Scudo: se una creatura con un counter Scudo sta per subire danno o essere distrutta, rimuovi un counter Scudo da essa: previeni tutto quel danno oppure impedisci quella distruzione. Non impedisce sacrificio, esilio, riduzione della vita massima né effetti che mandano la creatura al cimitero senza distruggerla. Paladino di Combrance entra in campo con un counter Scudo.
 - **Bolla di sangue** — Token oggetto creato da Amuleto spinato ogni volta che una creatura del suo controllore va al cimitero. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
 - **Mazzo vuoto / pescare** — Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.
+- **Indistruttibile** — Una creatura Indistruttibile non può andare al cimitero per danni o per vita pari o inferiore a 0: se il danno la porterebbe a 0 vita o sotto, resta in campo a 1 vita. Sacrificio, esilio, rimbalzo in mano ed effetti che la mandano al cimitero senza infliggerle danno la rimuovono normalmente.
+- **Salute** — La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero.
+- **Comitato 3** — Quando Re omino entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo: prendine il controllo e spostale scoperte nel Terreno di Re omino; sono il suo Comitato. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non può andare al cimitero: se un danno o una distruzione lo manderebbe al cimitero, resta in campo a 1 vita. Se Re omino lascia il campo, le creature del Comitato restano sotto il controllo di chi le controlla.
+- **Viaggiare** — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Definizione già usata da Studioso generico, ora nel glossario per Omino fantasma.
+- **Omino bianco** — Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).
+- **Cubo di carne** — Token creatura 0/1 creato da Macina omini. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non è una carta del mazzo.
+- **Omino** — Tipo di creatura delle carte Omini di Leonardo (2026-12-20). Gli effetti che riguardano gli Omini riguardano le creature con tipo Omino, token Omino bianco e Ominidi inclusi; le aure valgono solo per gli Omini scoperti.
 
 ## Carte
 
@@ -1064,3 +1072,158 @@ Token oggetto. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore
 Magia oggetto · — · stato: token/forma
 
 Token oggetto. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non occupa slot Struttura e non può essere attaccato.
+
+### Regolatore MKULTRA
+Magia reliquia · 3 Meccanico · stato: definitiva
+
+Attivata (fase principale o secondaria) — Sacrifica questa reliquia: prendi il controllo di una creatura bersaglio scoperta fino alla fine del turno. La sposti scoperta in un tuo Terreno legale per quella creatura; a fine turno torna al suo controllore, in un suo Terreno legale.
+
+### Omino rosso
+Creatura · Omino · 1 Sangue, 1 Generico 1/1 · stato: definitiva
+
+Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti sullo stesso Terreno, sacrifica tutti e tre: evoca Ominidi in quel Terreno.
+
+### Omino verde
+Creatura · Omino · 1 Botanico, 1 Generico 1/1 · stato: definitiva
+
+Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti sullo stesso Terreno, sacrifica tutti e tre: evoca Ominidi in quel Terreno.
+
+### Omino blu
+Creatura · Omino · 1 Mente, 1 Generico 1/1 · stato: definitiva
+
+Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti sullo stesso Terreno, sacrifica tutti e tre: evoca Ominidi in quel Terreno.
+
+### Ominidi
+Creatura · Omino · — 3/3 · stato: solo speciale
+
+Solo speciale: non può stare nel mazzo; si evoca solo sacrificando Omino rosso, Omino verde e Omino blu sullo stesso Terreno. Incorruttibile. Ossessione. Innesco — Ogni volta che questa creatura infligge danno a una creatura, crea un token Cristallo di mana.
+
+### Omino divertente
+Creatura · Omino · 1 Luce, 1 Generico 0/1 · stato: definitiva
+
+Innesco — Quando questa creatura entra in campo, scegli uno: un Omino bersaglio che controlli diventa Indistruttibile finché resta in campo; oppure tutti gli Omini scoperti che controlli hanno un counter +1/+1; oppure rianima un Omino dal tuo cimitero in un Terreno legale.
+
+### Omino nero
+Creatura · Omino · 3 Generico 1/2 · stato: definitiva
+
+Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo un Omino e mettilo in campo in un Terreno legale, poi mischia il mazzo.
+
+### Omino del male
+Creatura · Omino · — 3/1 · stato: definitiva
+
+Mantenimento normale: 1 vita. Incorruttibile. Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo Omino del bene e mettilo in campo in un Terreno legale, poi mischia il mazzo.
+
+### Omino del bene
+Creatura · Omino · — 3/1 · stato: definitiva
+
+Mantenimento normale: 1 vita. Trascendenza. Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo Omino del male e mettilo in campo in un Terreno legale, poi mischia il mazzo.
+
+### Re omino
+Creatura · Omino · 1 Luce, 1 Mente, 2 Generico 3/3 · stato: definitiva
+
+Può essere giocato solo se non controlli Omino del male. Continuo — Se controlli Omino del male mentre Re omino è in campo, Omino del male va al cimitero. Comitato 3 — Innesco — Quando questa creatura entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo: prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo, Re omino non può andare al cimitero.
+
+### Omino di cristallo
+Creatura · Omino · 2 Generico 0/1 · stato: definitiva
+
+Innesco — Ogni volta che un altro Omino che controlli va al cimitero, puoi sacrificare questa creatura: crea un token Cristallo di mana.
+
+### Omino fantasma
+Creatura · Omino · — 0/1 · stato: definitiva
+
+Viaggiare — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre.
+
+### Macina omini
+Magia reliquia · 4 Generico · stato: definitiva
+
+Attivata (una volta per turno, fase principale o secondaria) — Sacrifica un Omino che controlli: crea un token Cubo di carne in quel Terreno.
+
+### Coppia di omini
+Creatura · Omino · 2 Generico 0/0 · stato: definitiva
+
+Costo aggiuntivo: sacrifica due Omini che controlli. Attacco e vita massima di Coppia di omini sono pari alla somma di attacco e vita massima degli Omini sacrificati per giocarla.
+
+### Stampante di omini
+Magia reliquia · 5 Generico · stato: definitiva
+
+Attivata (una volta per turno, fase principale o secondaria) — Paga 3 vita: crea un token Omino bianco 1/2 in un tuo Terreno a tua scelta.
+
+### Duplicazione
+Magia normale · 2 Mente, 2 Generico · stato: definitiva
+
+Scegli una creatura bersaglio che controlli con costo totale 3 o inferiore: Sospendi quella creatura per 2 turni. Alla fine della sospensione, crea una copia token di quella creatura nel suo Terreno.
+
+### Ominopoli
+Terreno · produce 1 Mente, 2 slot Struttura · stato: definitiva
+
+Costo di gioco: 1 Generico, 1 Mente. Produce 1 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.
+
+### Casa di cura
+Struttura · 2 Generico · stato: definitiva
+
+Salute — La creatura coperta da questa Struttura ripristina tutta la sua vita alla fine del turno del suo controllore. Innesco — Quando Omino pazzo entra in questa Struttura, si trasforma in Omino per bene, conservando i danni subiti.
+
+### Omino pazzo
+Creatura · Omino · 2 Generico 4/1 · stato: definitiva
+
+Innesco — Quando questa creatura attacca, tira un dado: se il risultato è dispari, una tua creatura scoperta a caso perde 1 vita.
+
+### Omino per bene
+Creatura · Omino · 2 Generico, 1 Luce 3/2 · stato: definitiva
+
+Non può attaccare. Continuo — Gli Omini scoperti nel Terreno di questa creatura hanno Trascendenza.
+
+### Affetto reciproco
+Magia rapida · 1 Luce, 1 Mente, 1 Generico · stato: definitiva
+
+Una creatura bersaglio scoperta che controlli ha +2/+2 fino alla fine del turno. Le altre creature scoperte che controlli che condividono un tipo con essa hanno +1/+1 fino alla fine del turno.
+
+### Omino amore
+Creatura · Omino · 2 Luce, 1 Mente 0/3 · stato: definitiva
+
+Continuo — Gli altri Omini scoperti che controlli hanno Primo colpo.
+
+### Omino triste
+Creatura · Omino · 2 Mente, 1 Generico 0/3 · stato: definitiva
+
+Continuo — Gli altri Omini scoperti che controlli entrano in campo con un counter Scudo; se Omino triste entra in campo, gli altri Omini scoperti che controlli ottengono un counter Scudo se non ne hanno già uno da questa abilità.
+
+### Omino di omini
+Creatura · Omino · 2 Mente, 3 Generico 6/6 · stato: definitiva
+
+Costo aggiuntivo: sacrifica tre Omini che controlli. Sorpassare.
+
+### Catapulta di omini
+Struttura · 3 Generico · stato: definitiva
+
+Innesco — Quando un Omino entra in questa Struttura, puoi sacrificarlo: infliggi 2 danni all'avversario.
+
+### Bordello immane
+Struttura · 4 Generico · stato: definitiva
+
+Eccezione alla capienza: ospita fino a due Omini coperti. Dopo che un Omino è rimasto coperto qui per 2 turni del suo controllore, esce scoperto nella stessa lane; quando l'ultimo Omino di quel soggiorno esce, crea un token Omino bianco 1/2 in questa lane.
+
+### Omino vampiro
+Creatura · Omino · 3 Sangue 2/1 · stato: definitiva
+
+Drenaggio. Incorruttibile.
+
+### Omino obeso
+Creatura · Omino · 4 Generico 1/2 · stato: definitiva
+
+Continuo — Alla fine del tuo turno, se questa creatura è scoperta, puoi conservare 1 mana non speso su di essa fino alla tua prossima fase Produzioni; quel mana rientra nella tua riserva in quella fase. Innesco — Quando questa creatura va al cimitero, il mana conservato su di essa è perso e infliggi 1 danno all'avversario.
+
+### Omino bianco
+Creatura · Token Omino · — 1/2 · stato: token/forma
+
+Token creatura Omino 1/2. Nessuna abilità.
+
+### Cubo di carne
+Creatura · Token Carne · — 0/1 · stato: token/forma
+
+Token creatura 0/1. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita.
+
+### Cava di cristalli
+Terreno · Leggendaria · produce 0, 2 slot Struttura · stato: definitiva
+
+Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.

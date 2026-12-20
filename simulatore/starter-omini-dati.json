@@ -1,0 +1,227 @@
+{
+ "partite_per_pairing": 1000,
+ "seme_base": 2026122000,
+ "posti_scambiati": true,
+ "semi_accoppiati": true,
+ "starter_omini": [
+  "Ominopoli",
+  "Monti dei miracoli",
+  "Luria",
+  "Città del risentimento",
+  "Cava di cristalli",
+  "Praterie",
+  "Yorkweather City",
+  "Casa di cura",
+  "Bordello immane",
+  "Omino rosso",
+  "Omino rosso",
+  "Omino verde",
+  "Omino verde",
+  "Omino blu",
+  "Omino blu",
+  "Omino divertente",
+  "Omino nero",
+  "Omino pazzo",
+  "Omino del bene",
+  "Re omino",
+  "Omino di cristallo",
+  "Omino fantasma",
+  "Omino amore",
+  "Omino triste",
+  "Regolatore MKULTRA",
+  "Macina omini",
+  "Stampante di omini",
+  "Duplicazione",
+  "Affetto reciproco",
+  "Affetto reciproco"
+ ],
+ "terreno_iniziale": "Ominopoli",
+ "pairing": {
+  "starter-botanico": {
+   "vittorie_omini": 492,
+   "partite": 1000,
+   "omini_su_100": 49,
+   "primo_su_100": 52,
+   "turni_mediana": 14,
+   "timeout": 0,
+   "crash": 0
+  },
+  "starter-mente": {
+   "vittorie_omini": 501,
+   "partite": 1000,
+   "omini_su_100": 50,
+   "primo_su_100": 48,
+   "turni_mediana": 13,
+   "timeout": 0,
+   "crash": 0
+  },
+  "starter-sangue": {
+   "vittorie_omini": 470,
+   "partite": 1000,
+   "omini_su_100": 47,
+   "primo_su_100": 51,
+   "turni_mediana": 15,
+   "timeout": 0,
+   "crash": 0
+  },
+  "starter-luce": {
+   "vittorie_omini": 535,
+   "partite": 1000,
+   "omini_su_100": 54,
+   "primo_su_100": 50,
+   "turni_mediana": 11,
+   "timeout": 0,
+   "crash": 0
+  },
+  "starter-meccanico": {
+   "vittorie_omini": 510,
+   "partite": 1000,
+   "omini_su_100": 51,
+   "primo_su_100": 51,
+   "turni_mediana": 12,
+   "timeout": 0,
+   "crash": 0
+  },
+  "starter-omini": {
+   "vittorie_omini": 1000,
+   "partite": 1000,
+   "omini_su_100": 100,
+   "primo_su_100": 49,
+   "turni_mediana": 16,
+   "timeout": 0,
+   "crash": 0
+  }
+ },
+ "totale_vs_5": {
+  "vittorie_omini": 2508,
+  "partite": 5000,
+  "omini_su_100": 50
+ },
+ "carte_omini_giocate": {
+  "Omino blu": {
+   "partite_giocata": 3389,
+   "vittorie": 1778,
+   "vittorie_su_100": 52
+  },
+  "Omino del bene": {
+   "partite_giocata": 2160,
+   "vittorie": 1363,
+   "vittorie_su_100": 63
+  },
+  "Omino fantasma": {
+   "partite_giocata": 2131,
+   "vittorie": 1098,
+   "vittorie_su_100": 52
+  },
+  "Omino di cristallo": {
+   "partite_giocata": 2092,
+   "vittorie": 1048,
+   "vittorie_su_100": 50
+  },
+  "Omino pazzo": {
+   "partite_giocata": 2079,
+   "vittorie": 1093,
+   "vittorie_su_100": 53
+  },
+  "Casa di cura": {
+   "partite_giocata": 2054,
+   "vittorie": 846,
+   "vittorie_su_100": 41
+  },
+  "Omino nero": {
+   "partite_giocata": 1940,
+   "vittorie": 1095,
+   "vittorie_su_100": 56
+  },
+  "Monti dei miracoli": {
+   "partite_giocata": 1738,
+   "vittorie": 1005,
+   "vittorie_su_100": 58
+  },
+  "Luria": {
+   "partite_giocata": 1717,
+   "vittorie": 992,
+   "vittorie_su_100": 58
+  },
+  "Città del risentimento": {
+   "partite_giocata": 1631,
+   "vittorie": 722,
+   "vittorie_su_100": 44
+  },
+  "Praterie": {
+   "partite_giocata": 1596,
+   "vittorie": 742,
+   "vittorie_su_100": 46
+  },
+  "Omino verde": {
+   "partite_giocata": 1593,
+   "vittorie": 773,
+   "vittorie_su_100": 49
+  },
+  "Affetto reciproco": {
+   "partite_giocata": 1587,
+   "vittorie": 1097,
+   "vittorie_su_100": 69
+  },
+  "Yorkweather City": {
+   "partite_giocata": 1582,
+   "vittorie": 671,
+   "vittorie_su_100": 42
+  },
+  "Omino divertente": {
+   "partite_giocata": 1521,
+   "vittorie": 984,
+   "vittorie_su_100": 65
+  },
+  "Cava di cristalli": {
+   "partite_giocata": 1401,
+   "vittorie": 735,
+   "vittorie_su_100": 52
+  },
+  "Omino triste": {
+   "partite_giocata": 1349,
+   "vittorie": 779,
+   "vittorie_su_100": 58
+  },
+  "Re omino": {
+   "partite_giocata": 1308,
+   "vittorie": 859,
+   "vittorie_su_100": 66
+  },
+  "Bordello immane": {
+   "partite_giocata": 983,
+   "vittorie": 461,
+   "vittorie_su_100": 47
+  },
+  "Omino amore": {
+   "partite_giocata": 807,
+   "vittorie": 455,
+   "vittorie_su_100": 56
+  },
+  "Omino rosso": {
+   "partite_giocata": 781,
+   "vittorie": 392,
+   "vittorie_su_100": 50
+  },
+  "Macina omini": {
+   "partite_giocata": 667,
+   "vittorie": 318,
+   "vittorie_su_100": 48
+  },
+  "Duplicazione": {
+   "partite_giocata": 496,
+   "vittorie": 254,
+   "vittorie_su_100": 51
+  },
+  "Stampante di omini": {
+   "partite_giocata": 118,
+   "vittorie": 72,
+   "vittorie_su_100": 61
+  },
+  "Fantamasma": {
+   "partite_giocata": 2,
+   "vittorie": 1,
+   "vittorie_su_100": 50
+  }
+ }
+}

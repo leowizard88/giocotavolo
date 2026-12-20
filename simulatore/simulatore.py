@@ -282,6 +282,55 @@ CARDS = {
  "Valanga di sangue": C("Magia normale",{"Sangue":4,"Generico":2},0,0,{},"",False),
  "Ritorno all'humus": C("Magia normale",{"Botanico":4,"Generico":2},0,0,{},"",False),
  "Bolla di sangue": C("Magia oggetto",{},0,0,{},"",False,{"token":True}),
+ # --- Omini + Cava Leonardo 2026-12-20 (31 voci: 28 da mazzo + Ominidi
+ # solo speciale + token Omino bianco/Cubo di carne; testi ../carte-testi.json) ---
+ # Nomi canonici completi di Leonardo (Omino del male/Omino del bene/
+ # Omino di cristallo/Omino fantasma/Coppia di omini/Omino amore/Omino triste/
+ # Omino pazzo/Omino per bene/Omino vampiro/Omino obeso), tipo Omino
+ # per tutte le creature del gruppo; Ominopoli costa 1G+1M e produce 1M
+ # (produzione non detta); Cubo di carne 0/1 (statistiche non dette);
+ # reliquie Macina omini/Stampante di omini 1 attivazione/turno per copia.
+ "Regolatore MKULTRA": C("Magia reliquia",{"Meccanico":3},0,0,{},"",False,{"reliquia":True}),
+ "Omino rosso": C("Creatura",{"Sangue":1,"Generico":1},1,1,{},"Omino",False),
+ "Omino verde": C("Creatura",{"Botanico":1,"Generico":1},1,1,{},"Omino",False),
+ "Omino blu": C("Creatura",{"Mente":1,"Generico":1},1,1,{},"Omino",False),
+ "Ominidi": C("Creatura",{},3,3,{},"Omino",False,
+   {"token":True,"solo_speciale":True,"incorruttibile":True,"ossessione":True}),
+ "Omino divertente": C("Creatura",{"Luce":1,"Generico":1},0,1,{},"Omino",False),
+ "Omino nero": C("Creatura",{"Generico":3},1,2,{},"Omino",False),
+ "Omino del male": C("Creatura",{},3,1,{},"Omino",False,
+   {"incorruttibile":True,"mantenimento_vita":1}),
+ "Omino del bene": C("Creatura",{},3,1,{},"Omino",False,
+   {"trascendenza":True,"mantenimento_vita":1}),
+ "Re omino": C("Creatura",{"Luce":1,"Mente":1,"Generico":2},3,3,{},"Omino",False),
+ "Omino di cristallo": C("Creatura",{"Generico":2},0,1,{},"Omino",False),
+ "Omino fantasma": C("Creatura",{},0,1,{},"Omino",False),
+ "Macina omini": C("Magia reliquia",{"Generico":4},0,0,{},"",False,{"reliquia":True}),
+ "Coppia di omini": C("Creatura",{"Generico":2},0,0,{},"Omino",False,{"sacrifica_omini":2}),
+ "Stampante di omini": C("Magia reliquia",{"Generico":5},0,0,{},"",False,{"reliquia":True}),
+ "Duplicazione": C("Magia normale",{"Mente":2,"Generico":2},0,0,{},"",False),
+ "Ominopoli": C("Terreno",{"Generico":1,"Mente":1},0,0,{"Mente":1},2,"",False),
+ "Casa di cura": C("Struttura",{"Generico":2},0,0,{},0,"",False),
+ "Omino pazzo": C("Creatura",{"Generico":2},4,1,{},"Omino",False),
+ "Omino per bene": C("Creatura",{"Generico":2,"Luce":1},3,2,{},"Omino",False,{"solo_difesa":True}),
+ "Affetto reciproco": C("Magia rapida",{"Luce":1,"Mente":1,"Generico":1},0,0,{},"",False),
+ "Omino amore": C("Creatura",{"Luce":2,"Mente":1},0,3,{},"Omino",False),
+ "Omino triste": C("Creatura",{"Mente":2,"Generico":1},0,3,{},"Omino",False),
+ "Omino di omini": C("Creatura",{"Mente":2,"Generico":3},6,6,{},"Omino",False,
+   {"sacrifica_omini":3,"sorpassare":True}),
+ "Catapulta di omini": C("Struttura",{"Generico":3},0,0,{},0,"",False),
+ "Bordello immane": C("Struttura",{"Generico":4},0,0,{},0,"",False,{"capienza":2}),
+ "Omino vampiro": C("Creatura",{"Sangue":3},2,1,{},"Omino",False,
+   {"incorruttibile":True,"drenaggio":True}),
+ "Omino obeso": C("Creatura",{"Generico":4},1,2,{},"Omino",False),
+ "Omino bianco": C("Creatura",{},1,2,{},"Token Omino",False,{"token":True}),
+ "Cubo di carne": C("Creatura",{},0,1,{},"Token Carne",False,{"token":True}),
+ # Cava di cristalli Leonardo 2026-12-20: costo/identita' non detti ->
+ # interpretazione dichiarata costo 0 (come gli altri Terreni salvo
+ # Ominopoli), identita' generica; cristallo in fase Produzioni, bonus
+ # +1 per evento solo da altri effetti; creature in lane non attaccano.
+ "Cava di cristalli": C("Terreno",{},0,0,{},2,"Leggendaria",False,
+   {"identita_generica":True,"leggendaria":True}),
 }
 def ctype(n): return CARDS[n][0]
 def is_magia(n):
@@ -323,7 +372,16 @@ def identity_ok(name,terrain):
     if marino_solo(terrain): return bool(cextra(name).get("marino"))
     ids=identity(name); prod=set(CARDS[terrain][4])
     if terrain=="Fiume di sangue" and cextra(name).get("marino"): return True
+    if cextra(terrain).get("identita_generica"): return True  # Cava di cristalli
     return not ids or bool(ids & prod) or bool(prod & {"Generico","Qualunque"})
+def is_omino(name):
+    """Tipo Omino (Ominidi e token Omino bianco inclusi)."""
+    return name in CARDS and "Omino" in CARDS[name][6].split()
+def structure_capacity(st):
+    """Capienza Struttura: 1, salvo Bordello immane (2 Omini)."""
+    return cextra(st.name).get("capienza",1)
+def structure_occupants(p,st):
+    return [c for c in p.all_creatures() if c.covered is st]
 
 # Mazzi 30. Legali: terreni/strutture singleton, creature/magie max 4,
 # leggendarie max 1 (assunzione), niente solo-upgrade/token.
@@ -412,14 +470,14 @@ DECKS = {
   "elemento":"Mente","inizio":"Città del risentimento",
   # Aggiornato 2026-12-20 con le carte nuove: Agorà, Camera, Torre, Banca,
   # Fantasmi, Drago volante, Sismocronimetro, Legge caldaica, Multa,
-  # Cristallo, Levitazione, Agorrare, Pietra di Howller, Manipolazione,
+  # Cristallo di Botan, Levitazione, Agorrare, Pietra di Howller, Manipolazione,
   # Legge imparziale. Fuori dal mazzo (pool/test/combinazioni): Osservare
   # il noumeno (7 Mente), Sfondacatrami, Macchina, Biblioliblioteca,
   # Angelus, Arciere. NON piu' identico a DECK_LIST_MENTE in Godot
   # (aggiornamento solo simulatore 2026-12-20, 16 carte nuove):
   # Anziano x2, Stregone, Endocanalizzatore (reliquia che abilita Igiene/
   # Ansiolitico), Igiene mentale, Ansiolitico, Pioggia. Fuori: Sentinella,
-  # Sismocronimetro, Golem, Drago marino, Cristallo, Agorrare, Inciampare.
+  # Sismocronimetro, Golem, Drago marino, Cristallo di Botan, Agorrare, Inciampare.
   # 15:11: Frutteto, Porta sul futuro, Banca della memoria, Soldato.
   # Fuori: 1 Anziano, 1 Studioso, Ansiolitico, Pioggia.
   "carte":(["Città del risentimento","Agorà dell'agape","Cava di cristalloidi",
@@ -436,6 +494,21 @@ DECKS = {
      "Manipolazione","Legge imparziale","Endocanalizzatore",
      "Porta sul futuro","Tempesta mentale","Rubino dell'immortalità",
      "Severance"])},
+ "omini": {
+  # Starter Omini Leonardo 2026-12-20: multicolore dichiarato, Terreni
+  # Sangue/Botanico/Mente/Luce/Meccanico, identita' per lane (almeno un
+  # elemento in comune), generiche ovunque. Terreno iniziale Ominopoli
+  # (in campo a inizio partita, costo di gioco non pagato come per ogni
+  # terreno iniziale scelto). Lista in STARTER-DECK.md/starter_deck.py.
+  "elemento":"Mente","inizio":"Ominopoli",
+  "carte":(["Ominopoli","Monti dei miracoli","Luria","Città del risentimento",
+     "Cava di cristalli","Praterie","Yorkweather City"]
+   +["Casa di cura","Bordello immane"]
+   +["Omino rosso"]*2+["Omino verde"]*2+["Omino blu"]*2
+   +["Omino divertente","Omino nero","Omino pazzo","Omino del bene","Re omino","Omino di cristallo",
+     "Omino fantasma","Omino amore","Omino triste"]
+   +["Regolatore MKULTRA","Macina omini","Stampante di omini","Duplicazione",
+     "Affetto reciproco"]*1+["Affetto reciproco"])},
 }
 # --- Varianti per audit/griglia (2026-12-20): aggro/controllo per elemento
 # (Luce/Meccanico restano proxy con splash, vedi sopra) e mazzi di controllo
@@ -598,6 +671,7 @@ def validate_deck(cards,size=30):
     for name,n in Counter(cards).items():
         if name not in CARDS: errs.append(f"carta ignota {name}"); continue
         if cextra(name).get("solo_upgrade") or cextra(name).get("token") \
+           or cextra(name).get("solo_speciale") \
            or cextra(name).get("solo_trasformazione"):
             errs.append(f"{name} non puo' stare in mazzo")
         if ctype(name) in ("Terreno","Struttura") and n>1: errs.append(f"{name} singleton x{n}")
@@ -636,7 +710,9 @@ class Creature:
      "prione","ossessione","studia","studia_turns","studiato","dolore","rianimare","card_name",
      "trascendenza_dyn","atk_perm","base_atk_override","viaggiato_turno","vege_stolen",
      "pacifizzata","furiosa","aura_hp_serenita","anziano_turno","stregone_turno","imprigionata",
-     "incorruttibile_base","scudo","drenaggio","patto","prigione","prigione_st","upgrade_ready")
+     "incorruttibile_base","scudo","drenaggio","patto","prigione","prigione_st","upgrade_ready",
+     "indistruttibile","comitato","primo_colpo_dyn","trascendenza_aura","scudo_da_triste",
+     "obeso_mana","bordello_turni","trasformato")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
@@ -653,6 +729,9 @@ class Creature:
         s.anziano_turno=-1; s.stregone_turno=-1; s.imprigionata=False
         s.scudo=0; s.drenaggio=False; s.patto=False; s.prigione=False; s.prigione_st=None
         s.upgrade_ready=False
+        s.indistruttibile=False; s.comitato=False; s.primo_colpo_dyn=False
+        s.trascendenza_aura=False; s.scudo_da_triste=False
+        s.obeso_mana=None; s.bordello_turni=0; s.trasformato=False
     @property
     def atk(s):
         if s.base_atk_override is not None: base=s.base_atk_override
@@ -661,7 +740,8 @@ class Creature:
     @property
     def subtype(s): return CARDS[s.name][6]
     @property
-    def trascendenza(s): return s.trascendenza_dyn or bool(cextra(s.name).get("trascendenza"))
+    def trascendenza(s): return (s.trascendenza_dyn or s.trascendenza_aura
+                                  or bool(cextra(s.name).get("trascendenza")))
     @property
     def marino(s): return bool(cextra(s.name).get("marino"))
     @property
@@ -723,6 +803,9 @@ def creature_value(cr):
     if cr.incorruttibile: v+=2
     if cr.scudo: v+=3
     if cr.drenaggio: v+=2
+    if cr.indistruttibile: v+=4
+    if cr.primo_colpo_dyn: v+=2
+    if cr.comitato: v+=1
     if cr.patto: v-=1  # Patto completato: -1 vita massima gia' applicato
     if cr.imprigionata: v-=cr.atk+2  # non attacca ne' difende
     if cr.pacifizzata: v-=cr.atk  # blocca ancora, ma non attacca piu'
@@ -855,6 +938,8 @@ class Game:
                         p.hand[0],p.deck[j]=p.deck[j],p.hand[0]; break
         s.turn=0; s.winner=None; s.lethal_source=None; s.current=0
         s.terremoto_da=-1; s.terremoto_a=-1  # Terreni senza produzione
+        s.controlli_temporanei=[]  # MKULTRA: (creatura, proprietario, lane, turno)
+        s.duplicazioni=[]  # (proprietario, nome, lane, turni rimasti)
         s.check()
     # --- invarianti ---
     def check(s):
@@ -874,9 +959,11 @@ class Game:
                 else:
                     assert not ln.structures and not ln.creatures and not ln.trap and not ln.enchantments
                 assert ln.trap is None or isinstance(ln.trap,str)
-                for st in ln.structures:  # capienza 1: una sola creatura ospitata
-                    assert sum(1 for c in p.all_creatures() if c.covered is st)<=1, \
-                        f"capienza {st.name}"
+                for st in ln.structures:  # capienza 1 (Bordello immane: 2 Omini)
+                    occ=structure_occupants(p,st)
+                    assert len(occ)<=structure_capacity(st), f"capienza {st.name}"
+                    if st.name=="Bordello immane":
+                        assert all(is_omino(c.name) for c in occ), "Bordello immane: solo Omini"
                 assert not (ln.trap and is_aperta(ln.terrain)), "trappola su Terreno Aperto"
                 for ench in ln.enchantments:
                     assert ln.terrain and ctype(ench["name"])=="Incantesimo"
@@ -891,8 +978,8 @@ class Game:
                     assert cr.hp>0, f"{cr.name} hp {cr.hp}"
                     assert cr.suspended>=0 and cr.exp>=0
                     if cr.imprigionata: continue  # nel fango: identita' non conta
-                    assert identity_ok(cr.name,ln.terrain) or cr.stolen, \
-                        f"identita {cr.name} su {ln.terrain}"
+                    assert identity_ok(cr.name,ln.terrain) or cr.stolen \
+                        or cr.trasformato, f"identita {cr.name} su {ln.terrain}"
         assert total==2*s.deck_size, f"carte totali {total}!={2*s.deck_size}"
     # --- pagamenti ---
     def can_pay(s,p,cost):
@@ -946,12 +1033,20 @@ class Game:
     def enter_structure(s,p,cr,st):
         """Creatura entra in una Struttura (copertura): Fontana della
         beatitudine fa guadagnare 1 vita al controllore."""
-        assert not any(c is not cr and c.covered is st
-                       for pl in s.players for c in pl.all_creatures()), \
-            f"capienza 1 violata: {st.name}"
+        occ=[c for pl in s.players for c in pl.all_creatures()
+             if c is not cr and c.covered is st]
+        assert len(occ)<structure_capacity(st), f"capienza violata: {st.name}"
+        if st.name=="Bordello immane":
+            assert is_omino(cr.name), "Bordello immane ospita solo Omini"
+            cr.bordello_turni=0
         cr.covered=st; cr.covered_turns=0
         if st.name=="Fontana della beatitudine":
             p.effects["fontana_entrata"]+=1; s.gain_life(p,1,st.name)
+        if st.name=="Casa di cura" and cr.name=="Omino pazzo":
+            # Trasformazione in Omino per bene conservando i danni subiti.
+            dmg=cr.maxhp-cr.hp; cr.name="Omino per bene"; cr.trasformato=True
+            cr.maxhp=CARDS["Omino per bene"][3]+cr.counters; cr.hp=max(1,cr.maxhp-dmg)
+            p.effects["pazzo_per_bene"]+=1; s.refresh_auras(p)
     def trap_blocked(s,owner):
         """Camera di prismi: con una Depressa coperta, l'avversario del
         controllore non puo' attivare Magie trappola (piazzarle si')."""
@@ -960,7 +1055,7 @@ class Game:
             c.covered is st and c.depresso for c in opp.all_creatures())
             for st in opp.all_structures())
     def magic_played(s,p,card):
-        """Trigger 'giochi una Magia': Fantasma +1 attacco permanente,
+        """Trigger 'giochi una Magia': Fantasma della spazzatura +1 attacco permanente,
         Drago volante +1/+1 fino a fine turno, Torre +1 counter Controllo.
         Vale per ogni Magia giocata (trappola piazzata, reliquia, rapida,
         counter, anche se poi annullata); non per riusi Monti."""
@@ -1032,6 +1127,15 @@ class Game:
                 s.gain_life(p,p.life,"Rubino dell'immortalità")
                 return True
         return False
+    def gain_cristalli(s,p,n=1,source=None,da_cava=False):
+        """Creazione token Cristallo di mana centralizzata. Cava di
+        cristalli: +1 per evento se l'effetto non e' la Cava stessa."""
+        if n<=0: return 0
+        bonus=1 if (not da_cava and any(ln.terrain=="Cava di cristalli"
+                                        for ln in p.lanes)) else 0
+        p.cristalli+=n+bonus
+        if bonus: p.effects["cava_cristalli_bonus"]+=bonus
+        return n+bonus
     def gain_life(s,p,n,source=None):
         if n<=0: return
         # Angelus: effetti di carte Luce in gioco che aumentano la vita la diminuiscono
@@ -1143,7 +1247,7 @@ class Game:
                 for ln2 in p.lanes:
                     if not identity_ok(cr.name,ln2.terrain): continue
                     for st in ln2.structures:
-                        if sum(1 for c in p.all_creatures() if c.covered is st)>=1: continue  # capienza 1 (Leonardo 2026-12-20)
+                        if sum(1 for c in p.all_creatures() if c.covered is st)>=structure_capacity(st): continue
                         if st.name=="Torre di controllo": continue
                         if st.name=="Casa fungo" and "Bestia" not in cr.subtype: continue
                         sc=0
@@ -1372,7 +1476,99 @@ class Game:
                 and s.lost_life_this_turn(cr.owner))
     def damage_player(s,p,n,source):
         s.lose_life(p,n,source)
-    def add_creature(s,p,name,lane,token=False,sick=True):
+    # --- Omini Leonardo 2026-12-20: helper ---
+    def omini(s,p,scoperti=False):
+        return [c for c in p.all_creatures() if is_omino(c.name)
+                and (not scoperti or not c.covered)]
+    def search_to_field(s,p,name,lane=None):
+        """Cerca una carta nel mazzo e mettila in campo (lane legale),
+        poi mischia. Ritorna la creatura o None."""
+        if name not in p.deck: return None
+        lanes=s.creature_lanes(p,name)
+        if lane is not None and lane in lanes: lanes=[lane]+[i for i in lanes if i!=lane]
+        if not lanes: return None
+        p.deck.remove(name); s.rng.shuffle(p.deck)
+        return s.add_creature(p,name,lanes[0])
+    def divertente_apply(s,p,cr,mode,target=None):
+        """Omino divertente ETB, modo esplicito (test/IA): indistruttibile,
+        buff (+1/+1 counter a Omini scoperti), rianima (Omino dal cimitero)."""
+        if mode=="indistruttibile":
+            t=target or max(s.omini(p,scoperti=True) or [cr],key=creature_value)
+            t.indistruttibile=True; p.effects["divertente_indistruttibile"]+=1
+            return t
+        if mode=="buff":
+            for c in s.omini(p,scoperti=True):
+                c.counters+=1; c.hp+=1; c.maxhp+=1
+            p.effects["divertente_buff"]+=1; s.refresh_auras(p); return cr
+        if mode=="rianima":
+            dead=[c for c in p.grave if ctype(c)=="Creatura" and is_omino(c)
+                  and s.creature_lanes(p,c)]
+            if not dead: return None
+            card=max(dead,key=lambda c:2*CARDS[c][2]+CARDS[c][3]+ENGINE_VALUE.get(c,0))
+            lane=cr.lane if cr.lane in s.creature_lanes(p,card) else s.creature_lanes(p,card)[0]
+            p.grave.remove(card); out=s.add_creature(p,card,lane)
+            if out is not None: p.effects["divertente_rianima"]+=1
+            return out
+        return None
+    def divertente_ia(s,p,cr):
+        dead=[c for c in p.grave if ctype(c)=="Creatura" and is_omino(c)
+              and s.creature_lanes(p,c)]
+        if dead and max(2*CARDS[c][2]+CARDS[c][3] for c in dead)>=4:
+            return s.divertente_apply(p,cr,"rianima")
+        if len(s.omini(p,scoperti=True))>=3:
+            return s.divertente_apply(p,cr,"buff")
+        return s.divertente_apply(p,cr,"indistruttibile")
+    def comitato_etb(s,p,re):
+        """Comitato 3: tre creature bersaglio scoperte stesso tipo (IA:
+        gruppo avversario piu' prezioso, altrimenti proprio), controllo
+        a p, spostate scoperte nel Terreno del Re."""
+        opp=s.players[1-p.idx]
+        def groups(owner):
+            by={}
+            for c in owner.all_creatures():
+                if c.covered or c.suspended or c is re: continue
+                if owner is opp and c.incorruttibile: continue
+                for t in c.subtype.split(): by.setdefault(t,[]).append(c)
+            return [sorted(v,key=creature_value,reverse=True)[:3]
+                    for v in by.values() if len(v)>=3]
+        cand=[(sum(creature_value(c) for c in g),opp,g) for g in groups(opp)]
+        if not cand:
+            cand=[(sum(creature_value(c) for c in g),p,g) for g in groups(p)]
+        if not cand: return []
+        _,owner,group=max(cand,key=lambda x:x[0])
+        for c in group:
+            owner.lanes[c.lane].creatures.remove(c)
+            c.lane=re.lane; c.covered=None; c.owner=p; c.stolen=True
+            c.comitato=True; c.sick=True
+            p.lanes[re.lane].creatures.append(c)
+        p.effects["comitato_3"]+=1
+        owner.clamp_resources(); p.clamp_resources()
+        s.refresh_auras(p); s.refresh_auras(owner)
+        return group
+    def trio_ominidi(s,p):
+        """Rosso+verde+blu scoperti stesso Terreno: sacrificali, evoca
+        Ominidi. IA: solo se Ominidi vale piu' dei tre (quasi sempre) o
+        la lane avversaria e' vuota. Ritorna Ominidi o None."""
+        for i,ln in enumerate(p.lanes):
+            trio={}
+            for c in ln.creatures:
+                if not c.covered and c.name in ("Omino rosso","Omino verde","Omino blu"):
+                    trio.setdefault(c.name,c)
+            if len(trio)==3:
+                for c in trio.values(): s.kill_creature(p,c,"evocazione Ominidi")
+                out=s.add_creature(p,"Ominidi",i,token=True)
+                if out is not None: p.effects["ominidi_evocato"]+=1
+                return out
+        return None
+    def catapulta_launch(s,p,cr):
+        """Omino entrato in Catapulta di omini: sacrificalo, 2 danni all'avversario."""
+        if not (cr.covered and cr.covered.name=="Catapulta di omini" and is_omino(cr.name)):
+            return False
+        opp=s.players[1-p.idx]
+        s.kill_creature(p,cr,"Catapulta di omini")
+        p.effects["catapulta"]+=1; s.damage_player(opp,2,"Catapulta di omini")
+        return True
+    def add_creature(s,p,name,lane,token=False,sick=True,stats=None):
         if not puo_restare(name,p.lanes[lane].terrain):
             # Token/clone/resurrezione non-Marino su Lago/Fossa: non creata
             # (regola Marino, vedi puo_restare). Chi chiama deve gestire None.
@@ -1383,7 +1579,11 @@ class Game:
             # identita' Botanico incompatibile, token non creato.
             p.effects["identita_creazione_bloccata"]+=1; return None
         cr=Creature(name,lane,token=token,origin=p.idx); cr.owner=p; cr.sick=sick
+        if stats is not None:  # Coppia di omini */*: somma degli Omini sacrificati
+            cr.base_atk_override,cr.maxhp=stats; cr.hp=cr.maxhp
         if cextra(name).get("incorruttibile"): cr.incorruttibile=True; cr.incorruttibile_base=True
+        if cextra(name).get("ossessione"): cr.ossessione=True
+        if cextra(name).get("drenaggio"): cr.drenaggio=True
         if name=="Paladino di Combrance": cr.scudo=1  # counter Scudo
         p.lanes[lane].creatures.append(cr)
         if name=="Florastasia Papvonka": p._sync_florastasia()
@@ -1421,6 +1621,19 @@ class Game:
                         owner.grave.append(ln2.trap); ln2.trap=None
                         p.effects["fauno_trappola"]+=1; done=True; break
                 if done: break
+        # Omini ETB / restrizioni Omino del male-Re (dopo refresh_auras sopra)
+        if name=="Omino divertente" and cr in ln.creatures:
+            s.divertente_ia(p,cr)
+        if name=="Re omino" and cr in ln.creatures:
+            for c in list(p.all_creatures()):
+                if c.name=="Omino del male":
+                    p.effects["re_male_cimitero"]+=1
+                    s.kill_creature(p,c,"Re omino: Omino del male in campo")
+            if cr in p.lanes[cr.lane].creatures: s.comitato_etb(p,cr)
+        if name=="Omino del male" and cr in ln.creatures and any(
+                c.name=="Re omino" for c in p.all_creatures()):
+            p.effects["re_male_cimitero"]+=1
+            s.kill_creature(p,cr,"Re omino in campo: Omino del male al cimitero")
         return cr
     def enforce_marino(s,p):
         """Trasformazioni/movimenti: chi non e' Marino e si ritrova su un
@@ -1436,9 +1649,22 @@ class Game:
            and len(owner.hand)<=5 and owner.deck and s.winner is None:
             s.lose_life(owner,3,"Congegno per malati"); owner.effects["congegno_pesca"]+=1
             s.draw_card(owner,"Congegno per malati")
+    def actual_owner(s,cr,fallback=None):
+        """Controllore reale dalla lista lane (Comitato/MKULTRA possono
+        rubare una creatura a meta' combattimento: owner passato stale)."""
+        for pl in s.players:
+            for li,ln in enumerate(pl.lanes):
+                if cr in ln.creatures:
+                    cr.lane=li; cr.owner=pl; return pl
+        return fallback
     def kill_creature(s,owner,cr,source,destroy=False):
+        owner=s.actual_owner(cr,owner)
+        if owner is None: return
         ln=owner.lanes[cr.lane]
         if cr not in ln.creatures: return
+        # Re omino + Comitato in campo: non puo' andare al cimitero.
+        if cr.name=="Re omino" and any(c.comitato for c in owner.all_creatures()):
+            cr.hp=max(1,cr.hp); owner.effects["re_comitato_salva"]+=1; return
         # Scudo (glossario): impedisce una distruzione, non un sacrificio
         # ne' un effetto che manda al cimitero senza distruggere.
         if destroy and cr.scudo>0:
@@ -1456,6 +1682,47 @@ class Game:
         ln.creatures.remove(cr)
         if not cr.token: owner.grave.append(cr.card_name)
         owner.effects["creature_morte"]+=1
+        # Omini: trigger di morte (Nero tutora, Omino del male<->Omino del bene, Omino obeso, Omino di cristallo)
+        if cr.name=="Omino nero" and s.winner is None:
+            cands=[c for c in owner.deck if ctype(c)=="Creatura" and is_omino(c)
+                   and s.creature_lanes(owner,c)]
+            if cands:
+                card=max(cands,key=lambda c:2*CARDS[c][2]+CARDS[c][3]
+                         +ENGINE_VALUE.get(c,0))
+                if s.search_to_field(owner,card,lane=cr.lane) is not None:
+                    owner.effects["omino_nero_tutor"]+=1
+        if cr.name in ("Omino del male","Omino del bene") and s.winner is None:
+            altro="Omino del bene" if cr.name=="Omino del male" else "Omino del male"
+            # Re in campo: Omino del male cercato andrebbe subito al cimitero (loop
+            # Omino del male->Omino del bene->Omino del male): l'IA non lo cerca, dichiarato.
+            if not (altro=="Omino del male" and any(c.name=="Re omino"
+                                          for c in owner.all_creatures())):
+                if s.search_to_field(owner,altro,lane=cr.lane) is not None:
+                    owner.effects[f"{cr.name.lower()}_cerca_{altro.lower()}"]+=1
+        if cr.name=="Omino obeso" and s.winner is None:
+            if cr.obeso_mana: owner.effects["obeso_mana_perso"]+=1
+            owner.effects["obeso_danno"]+=1
+            s.damage_player(s.players[1-owner.idx],1,"Omino obeso")
+        if is_omino(cr.name) and cr.name!="Omino di cristallo" and s.winner is None \
+           and not getattr(s,"_cristallo_attivo",False):
+            for c in list(owner.all_creatures()):
+                if c.name!="Omino di cristallo" or c.covered: continue
+                # IA: sacrifica Omino di cristallo solo se il Cristallo di mana
+                # sblocca una giocata in mano (euristica dichiarata).
+                unlock=False
+                for card in owner.hand:
+                    if ctype(card)=="Terreno" or s.can_pay_card(owner,card): continue
+                    for el in ("Sangue","Botanico","Mente","Luce","Meccanico"):
+                        trial=Counter(owner.mana); trial[el]+=1; saved=owner.mana
+                        owner.mana=trial; ok=s.can_pay_card(owner,card); owner.mana=saved
+                        if ok: unlock=True; break
+                    if unlock: break
+                if unlock:
+                    s._cristallo_attivo=True
+                    try: s.kill_creature(owner,c,"Omino di cristallo: Omino morto")
+                    finally: s._cristallo_attivo=False
+                    s.gain_cristalli(owner,1,"Omino di cristallo"); owner.effects["cristallo_sacrificato"]+=1
+                break
         # Purghe di Porcupine, Sigilla: rievoca la creatura morta in questa
         # lane pagando 2 Sangue e sacrificando una creatura che controlli.
         # IA: solo se il sacrificio vale meno della creatura rievocata.
@@ -1495,16 +1762,16 @@ class Game:
             if s.add_creature(owner,"Zombie",cr.lane,token=True) is not None:
                 owner.effects["zombo_token"]+=1
         if cr.name=="Blob di liane":
-            owner.cristalli+=1; owner.effects["blob_cristallo"]+=1
+            s.gain_cristalli(owner,1,"Blob di liane"); owner.effects["blob_cristallo"]+=1
         if cr.name=="Soldato di pietra":
-            owner.cristalli+=1; owner.effects["soldato_cristallo"]+=1
+            s.gain_cristalli(owner,1,"Soldato di pietra"); owner.effects["soldato_cristallo"]+=1
         if cr.name=="Malumaca":
-            # IA: vegetale se c'e' capienza e scorta bassa, altrimenti Cristallo
+            # IA: vegetale se c'e' capienza e scorta bassa, altrimenti Omino di cristallo
             if owner.capacity()>0 and owner.vegetali<owner.capacity() \
                and owner.vegetali<=2:
                 owner.gain_veg(1,cr.name); owner.effects["malumaca_vegetale"]+=1
             else:
-                owner.cristalli+=1; owner.effects["malumaca_cristallo"]+=1
+                s.gain_cristalli(owner,1,"Malumaca"); owner.effects["malumaca_cristallo"]+=1
         if is_generic_creature(cr.card_name) and "Banca della memoria" in owner.reliquie:
             s.sync_relic_state(owner)
             for st in owner.memoria: st["counters"]+=1
@@ -1529,7 +1796,7 @@ class Game:
                         owner.grave.append(card)
         if cr.name=="Fantasma silvestre" and owner.vegetali>=2 and \
            (owner.vegetali>=6 or owner.vegetali>=owner.capacity()):
-            owner.spend_veg(2); owner.cristalli+=1
+            owner.spend_veg(2); s.gain_cristalli(owner,1,"Fantasma silvestre")
             owner.effects["fantasma_silvestre_cristallo"]+=1
         if "Bestia" in cr.subtype and "Lapide animale" in owner.reliquie:
             n=owner.reliquie.count("Lapide animale")
@@ -1559,6 +1826,8 @@ class Game:
         s.congegno_trigger(owner)
     def damage_creature(s,owner,cr,n,source,source_cr=None,source_owner=None):
         if n<=0: return
+        owner=s.actual_owner(cr,owner)
+        if owner is None: return
         # Scudo (Paladino di Combrance): previene per intero il primo
         # danno subito, Letale incluso; precede Banca della memoria.
         if cr.scudo>0:
@@ -1586,13 +1855,18 @@ class Game:
            and source_cr.drenaggio and s.winner is None:
             source_owner.effects["drenaggio"]+=n
             s.gain_life(source_owner,n,"Drenaggio")
+        if source_cr is not None and source_cr.name=="Ominidi" \
+           and source_owner is not None and s.winner is None:
+            s.gain_cristalli(source_owner,1,"Ominidi"); source_owner.effects["ominidi_cristallo"]+=1
         if source_cr is not None and cextra(source_cr.name).get("letale") \
            and cr.hp>0:
             cr.hp=0; owner.effects["letale_uccide"]+=1  # Letale: danno = morte
         if cr.dolore and s.winner is None:
             cr.atk_perm-=1; owner.effects["dolore"]+=1
             s.draw_card(owner,"Dolore")
-        if cr.hp<=0:
+        if cr.hp<=0 and cr.indistruttibile:
+            cr.hp=1; owner.effects["indistruttibile_salva"]+=1
+        elif cr.hp<=0:
             s.kill_creature(owner,cr,source)
             # Malattia del prione: la vincitrice contrae il Prione
             if source_cr is not None and source_owner is not None \
@@ -1699,6 +1973,12 @@ class Game:
             florastasia = any(c.name=="Florastasia Papvonka" and not c.covered for c in p.all_creatures())
             mecenati=sum(1 for c in ln.creatures if c.name=="Mecenate erbivoro" and not c.covered)
             urlatori=sum(1 for c in p.all_creatures() if c.name=="Urlatore onesto" and not c.covered)
+            # Aure Omini: solo creature scoperte (regola globale)
+            amore=any(c.name=="Omino amore" and not c.covered for c in p.all_creatures())
+            per_bene_lane=any(c.name=="Omino per bene" and not c.covered for c in ln.creatures)
+            triste=any(c.name=="Omino triste" and not c.covered for c in p.all_creatures())
+            if not triste:
+                for c in p.all_creatures(): c.scudo_da_triste=False
             for cr in ln.creatures:
                 atk=hp=0
                 if cr.covered:
@@ -1712,6 +1992,7 @@ class Game:
                         cr.maxhp-=cr.aura_hp_serenita; cr.aura_hp_serenita=0
                         if cr.hp>cr.maxhp: cr.hp=cr.maxhp
                     cr.incorruttibile=bool(cr.incorruttibile_base)
+                    cr.primo_colpo_dyn=False; cr.trascendenza_aura=False
                     cr.aura_atk=atk
                     continue
                 if mecenati and cr.name!="Mecenate erbivoro" \
@@ -1725,6 +2006,16 @@ class Game:
                         and is_generic_creature(cr.card_name)))
                 if york: atk+=1; hp+=1
                 if urlatori and "Umano" in cr.subtype: atk+=urlatori
+                if ln.terrain=="Ominopoli" and is_omino(cr.name): atk+=1
+                cr.primo_colpo_dyn=bool(amore and is_omino(cr.name)
+                                        and cr.name!="Omino amore")
+                cr.trascendenza_aura=bool(per_bene_lane and is_omino(cr.name))
+                if triste and is_omino(cr.name) and cr.name!="Omino triste" \
+                   and not cr.scudo_da_triste:
+                    # Scudo 1 da Omino triste: counter concesso una volta, non
+                    # ricaricato finche' lo stesso Omino triste resta in campo.
+                    cr.scudo_da_triste=True
+                    if cr.scudo<1: cr.scudo=1
                 if big_eb: atk+=BAL["big_eb_aura"]; hp+=BAL["big_eb_aura"]
                 if cr is foresta_target: atk+=foresta_bonus; hp+=foresta_bonus
                 if ln.terrain=="Giardini superiori" and cr.covered and "Guerriero" in cr.subtype:
@@ -1742,7 +2033,8 @@ class Game:
                     if cr.hp>cr.maxhp: cr.hp=cr.maxhp
                 cr.aura_atk=atk
         for cr in list(p.all_creatures()):
-            if cr.hp<=0: s.kill_creature(p,cr,"aura persa")
+            if cr.hp<=0 and cr.indistruttibile: cr.hp=1
+            elif cr.hp<=0: s.kill_creature(p,cr,"aura persa")
     # --- magie di massa 2026-12-20 sera ---
     def board_value(s,pl):
         return (sum(creature_value(c) for c in pl.all_creatures())
@@ -1989,6 +2281,20 @@ class Game:
                 p.effects["castello_soffrire"]+=1
                 s.damage_creature(p,cr,1,"Castello soffrire")
         if s.winner is not None: return
+        # Bordello immane: Omini coperti da 2 turni propri escono; quando
+        # l'ultimo di quel soggiorno esce, +1 token Omino bianco.
+        for st in list(p.all_structures()):
+            if st.name!="Bordello immane": continue
+            occ=structure_occupants(p,st)
+            for cr in occ: cr.bordello_turni+=1
+            usciti=[cr for cr in occ if cr.bordello_turni>=2]
+            for cr in usciti:
+                cr.covered=None; cr.covered_turns=0; cr.bordello_turni=-1
+                p.effects["bordello_uscita"]+=1
+            if usciti and not structure_occupants(p,st):
+                if s.add_creature(p,"Omino bianco",st.lane,token=True) is not None:
+                    p.effects["bordello_bianco"]+=1
+            if usciti: s.refresh_auras(p)
         # Accumulatore: +1 counter Accumulo a inizio del tuo turno, per copia
         s.sync_relic_state(p)
         for i in range(len(p.accumulo)):
@@ -1996,6 +2302,17 @@ class Game:
         # Continuativi / inizio turno
         for cr in p.all_creatures():
             if cr.suspended>0: cr.suspended-=1
+        # Duplicazione: fine sospensione -> copia token nel suo Terreno
+        for dup in list(s.duplicazioni):
+            if dup[0]!=idx: continue
+            dup[3]-=1
+            if dup[3]<=0:
+                s.duplicazioni.remove(dup)
+                lanes=s.creature_lanes(p,dup[1])
+                lane=dup[2] if dup[2] in lanes else (lanes[0] if lanes else None)
+                if lane is not None and s.add_creature(
+                        p,dup[1],lane,token=True) is not None:
+                    p.effects["duplicazione_copia"]+=1
         # Nanoparticella involontaria: ogni turno dado, dispari si attiva
         for ln in p.lanes:
             if ln.trap=="Nanoparticella involontaria" and not s.trap_blocked(p) and s.rng.randint(1,6)%2==1:
@@ -2093,6 +2410,10 @@ class Game:
             if st.name=="Banca di mana" and sum(st.banca.values()):
                 p.mana.update(st.banca); p.effects["banca_rientro"]+=sum(st.banca.values())
                 st.banca=Counter()
+        for cr in p.all_creatures():  # Omino obeso: mana conservato rientra
+            if cr.name=="Omino obeso" and cr.obeso_mana:
+                p.mana[cr.obeso_mana]+=1; p.effects["obeso_mana_rientro"]+=1
+                cr.obeso_mana=None
         if "Pietra di Howller" in p.reliquie:
             p.mana["Mente"]+=p.reliquie.count("Pietra di Howller")
             p.effects["pietra_howller"]+=p.reliquie.count("Pietra di Howller")
@@ -2100,6 +2421,9 @@ class Game:
             n=2 if p.vegetali>=10 else 1
             p.mana["Botanico"]+=n; p.effects["pietra_shekara"]+=n
         for ln in p.lanes:
+            if ln.terrain=="Cava di cristalli" and (ln.age>=1 or ln.terrain_ready):
+                s.gain_cristalli(p,1,"Cava di cristalli",da_cava=True)
+                p.effects["cava_cristalli_produzione"]+=1
             if ln.terrain and (ln.age>=1 or ln.terrain_ready):
                 for k,v in s.lane_production(ln).items():
                     # Sentiero: 1 mana di qualunque colore (scelta IA: elemento mazzo)
@@ -2191,6 +2515,16 @@ class Game:
                 elif s.can_pay(p,{"Generico":1}):
                     s.pay(p,{"Generico":1}); p.effects["golem_mantenimento"]+=1
                 else: s.kill_creature(p,cr,"mantenimento non pagato")
+        for cr in list(p.all_creatures()):
+            need=cextra(cr.name).get("mantenimento_vita",0)
+            if need:  # Omino del male/Omino del bene: 1 vita o cimitero (IA paga se vita>3)
+                if p.life>3:
+                    s.lose_life(p,need,f"{cr.name} mantenimento")
+                    p.effects["mantenimento_vita_pagato"]+=1
+                else:
+                    p.effects["mantenimento_vita_non_pagato"]+=1
+                    s.kill_creature(p,cr,"mantenimento vita non pagato")
+            if s.winner is not None: return
         s.check_angelus(p); s.check_angelus(opp)
         if s.winner is not None: return
         s.main_phase(p,opp)
@@ -2254,6 +2588,35 @@ class Game:
             if take>0:
                 st["stored"]+=take; p.mana["Generico"]-=take
                 p.effects["banca_memoria_deposito"]+=take
+        # Casa di cura Salute: coperta ripristina vita a fine turno
+        for cr in p.all_creatures():
+            if cr.covered and cr.covered.name=="Casa di cura" and cr.hp<cr.maxhp:
+                cr.hp=cr.maxhp; p.effects["casa_di_cura_salute"]+=1
+        # Omino obeso scoperto: conserva 1 mana non speso tra i turni
+        for cr in p.all_creatures():
+            if cr.name=="Omino obeso" and not cr.covered and not cr.obeso_mana \
+               and sum(p.mana.values())>0:
+                el=p.element if p.mana.get(p.element,0)>0 else max(
+                    p.mana,key=lambda k:p.mana[k])
+                p.mana[el]-=1; cr.obeso_mana=el; p.effects["obeso_mana_conservato"]+=1
+        # Regolatore MKULTRA: controllo fino a fine turno, poi torna
+        for entry in list(s.controlli_temporanei):
+            cr,orig,lane0,turn0,attivatore=entry
+            if attivatore!=idx or turn0>s.turn: continue
+            s.controlli_temporanei.remove(entry)
+            if cr not in p.lanes[cr.lane].creatures: continue
+            p.lanes[cr.lane].creatures.remove(cr)
+            lanes=[i for i,ln in enumerate(orig.lanes)
+                   if ln.terrain and (identity_ok(cr.name,ln.terrain) or cr.stolen)]
+            if lane0 in lanes: dest=lane0
+            elif lanes: dest=lanes[0]
+            else:
+                if not cr.token: orig.grave.append(cr.card_name)
+                continue
+            cr.lane=dest; cr.covered=None; cr.owner=orig; cr.sick=True
+            orig.lanes[dest].creatures.append(cr)
+            p.effects["mkultra_ritorno"]+=1
+            s.refresh_auras(p); s.refresh_auras(orig)
         # Mana brucia (entrambi: niente trascinamenti), temporanei scadono
         for pl in s.players: pl.mana=Counter()
         for cr in p.all_creatures()+opp.all_creatures():
@@ -2272,7 +2635,10 @@ class Game:
                         p.effects["vc_rottami"]+=1
         for pl in s.players:
             for cr in list(pl.all_creatures()):
-                if cr.hp<=0: s.kill_creature(pl,cr,"effetto temporaneo scaduto")
+                if cr.hp<=0 and cr.indistruttibile: cr.hp=1
+                elif cr.hp<=0: s.kill_creature(pl,cr,"effetto temporaneo scaduto")
+        for cr in p.all_creatures():
+            if cr.bordello_turni<0: cr.bordello_turni=0
         for ln in p.lanes: ln.age+=1
         s.refresh_auras(p)
         # Ripristino del Paesaggio: snapshot a fine del turno proprio
@@ -2297,6 +2663,7 @@ class Game:
         else:
             total=0
             for i,ln in enumerate(p.lanes):
+                if ln.terrain=="Cava di cristalli": continue
                 for cr in ln.creatures:
                     if cr.covered or cr.sick or cr.suspended or cr.atk<=0 or cr.pacifizzata: continue
                     if cr.imprigionata or cextra(cr.name).get("solo_difesa"): continue
@@ -2429,7 +2796,12 @@ class Game:
             if card=="Neroinina di Gulliver" and p.conoscenza==0 and mana_now>=5: continue
             if card=="Giardini superiori" and not (p.capacity()>=10 and p.vegetali>=4) and not need_lane: continue
             if card=="Mercato" and not CARDS[card][4] and p.capacity()==0 and not need_lane: continue
+            if cextra(card).get("leggendaria") and any(
+                    ln.terrain==card for pl in s.players for ln in pl.lanes):
+                continue  # leggendaria: unico in campo (Cava di cristalli)
+            if ccost(card) and not s.can_pay_card(p,card): continue
             i=empty[0]; ln=p.lanes[i]
+            if ccost(card): s.pay_card(p,card)  # Ominopoli: 1G+1M
             ln.terrain=card; ln.age=0; p.hand.remove(card); p.played[card]+=1
     def play_structures(s,p,opp):
         order={"Sede del seme":0,"Fonderia BioTech":0,"Falciatore per disabilitazioni":1,
@@ -2451,6 +2823,8 @@ class Game:
                 if ln.terrain=="Yorkweather City": sc+=3  # riempire slot = +1/+1
                 if ln.terrain=="Giardini superiori": sc-=2  # consuma vegetali
                 if ln.terrain=="Boschi di sempricerna": sc-=5  # blocca il vegetale
+                if card in ("Casa di cura","Bordello immane","Catapulta di omini") \
+                   and any(is_omino(c.name) for c in ln.creatures): sc+=4
                 return sc
             i=max(lanes,key=lane_score)
             s.pay_card(p,card)
@@ -2468,8 +2842,8 @@ class Game:
         return [i for i,ln in enumerate(p.lanes)
                 if ln.terrain and identity_ok(card,ln.terrain)]
     def play_creatures(s,p,opp):
-        # Ciclo 1 (Fauno performativo): scarta dalla mano, crea Cristallo.
-        # IA: cicla se non puo' castarlo e il Cristallo sblocca un'altra
+        # Ciclo 1 (Fauno performativo): scarta dalla mano, crea Omino di cristallo.
+        # IA: cicla se non puo' castarlo e il Omino di cristallo sblocca un'altra
         # giocata, o se non c'e' trappola da distruggere e serve 1 mana.
         while "Fauno performativo" in p.hand and s.winner is None:
             can_cast=s.can_pay_card(p,"Fauno performativo") and \
@@ -2486,9 +2860,9 @@ class Game:
                 if unlock: break
             if unlock and (not can_cast or not trap_target):
                 p.hand.remove("Fauno performativo"); p.grave.append("Fauno performativo")
-                p.played["Fauno performativo"]+=1; p.cristalli+=1
+                p.played["Fauno performativo"]+=1; s.gain_cristalli(p,1,"Fauno performativo")
                 p.effects["ciclo_fauno"]+=1
-                # usa subito il Cristallo per il mana che sblocca
+                # usa subito il Omino di cristallo per il mana che sblocca
                 for c in p.hand:
                     if ctype(c)=="Terreno" or s.can_pay_card(p,c): continue
                     done=False
@@ -2512,6 +2886,16 @@ class Game:
                 if card=="Florastasia Papvonka" and p.vegetali<3: continue
                 if card=="Draghetto del frutteto" and p.capacity()<3: continue
                 if card=="Angelus Novus" and p.life>10: continue  # >11 muore, 11 rischioso
+                if card=="Re omino" and any(c.name=="Omino del male" for c in p.all_creatures()):
+                    continue  # giocabile solo senza Omino del male in campo
+                if card=="Omino del male" and any(c.name=="Re omino" for c in p.all_creatures()):
+                    continue  # andrebbe subito al cimitero
+                need_omini=cextra(card).get("sacrifica_omini",0)
+                omini_sacr=[]
+                if need_omini:
+                    pool=sorted(s.omini(p),key=creature_value)
+                    if len(pool)<need_omini: continue
+                    omini_sacr=pool[:need_omini]
                 cost=s.card_cost(p,card); discount=0; sacrifices=[]
                 if s.can_pay(p,cost):
                     pass
@@ -2532,13 +2916,17 @@ class Game:
                 else: continue
                 value=2*CARDS[card][2]+CARDS[card][3]+ENGINE_VALUE.get(card,0)
                 if card=="Florastasia Papvonka": value=2*p.vegetali+p.vegetali+6
+                if card=="Coppia di omini" and omini_sacr:
+                    value=sum(2*c.atk+c.maxhp for c in omini_sacr)
+                if need_omini:
+                    value-=sum(creature_value(c) for c in omini_sacr)//2
                 score=value/max(1,total_cost(card)+veg_cost) + 0.3*value
-                cands.append((score,card,lanes,cost,sacrifices))
+                cands.append((score,card,lanes,cost,sacrifices,omini_sacr))
             if not cands: break
             if s.ia[p.idx]=="debole":  # controllo: gioca a caso tra le pagabili
-                _,card,lanes,cost,sacrifices=s.rng.choice(cands)
+                _,card,lanes,cost,sacrifices,omini_sacr=s.rng.choice(cands)
             else:
-                _,card,lanes,cost,sacrifices=max(cands,key=lambda x:x[0])
+                _,card,lanes,cost,sacrifices,omini_sacr=max(cands,key=lambda x:x[0])
             def lane_score(i):
                 ln=p.lanes[i]; sc=0
                 if not s.eligible_blockers(opp,p,Creature(card,i),i): sc+=2
@@ -2557,6 +2945,12 @@ class Game:
                 if ln.terrain=="Boschi di sempricerna" and "Umano" in CARDS[card][6]: sc-=3
                 if any(st.name=="Raffinamento BioTech" for st in ln.structures) \
                    and "Robot" in CARDS[card][6]: sc+=3
+                if is_omino(card) and ln.terrain=="Ominopoli": sc+=3
+                if ln.terrain=="Cava di cristalli":
+                    sc+=3 if card in ("Omino di cristallo","Ominidi") else -3
+                if card in ("Omino rosso","Omino verde","Omino blu") and any(
+                        c.name in ("Omino rosso","Omino verde","Omino blu")
+                        and c.name!=card for c in ln.creatures): sc+=4  # trio Ominidi
                 return sc
             i=max(lanes,key=lane_score)
             s.pay(p,cost); p.hand.remove(card); p.played[card]+=1
@@ -2566,7 +2960,15 @@ class Game:
                 p.grave.append(card); continue
             for c in sacrifices: s.kill_creature(p,c,"Centrale di produzione R-13")
             if sacrifices: p.effects["centrale_sacrifici"]+=len(sacrifices)
-            cr=s.add_creature(p,card,i)
+            stats=None
+            if omini_sacr:
+                if card=="Coppia di omini":
+                    stats=(sum(c.atk for c in omini_sacr),
+                           sum(c.maxhp for c in omini_sacr))
+                for c in list(omini_sacr):
+                    s.kill_creature(p,c,f"costo aggiuntivo {card}")
+                p.effects[f"sacrificio_omini_{card}"]+=len(omini_sacr)
+            cr=s.add_creature(p,card,i,stats=stats)
             if sacrifices: cr.counters+=len(sacrifices); cr.hp+=len(sacrifices); cr.maxhp+=len(sacrifices)
     def spell_target(s,opp,cond=lambda c:True):
         targets=[c for c in opp.all_creatures() if not c.incorruttibile and not c.suspended and not c.covered and cond(c)]
@@ -2582,7 +2984,7 @@ class Game:
         for pl in s.players:
             empty=[st for st in pl.all_structures()
                    if st.name!="Torre di controllo"
-                   and not any(c.covered is st for c in pl.all_creatures())]
+                   and len(structure_occupants(pl,st))<structure_capacity(st)]
             uncovered=[c for c in pl.all_creatures() if not c.covered]
             newly=[]
             for st in empty:
@@ -3224,6 +3626,33 @@ class Game:
                                 for r in list(pl.reliquie):
                                     pl.reliquie.remove(r); pl.grave.append(r)
                                 s.sync_relic_state(pl)
+            elif card=="Duplicazione":
+                cands=[c for c in p.all_creatures() if not c.covered
+                       and not c.suspended and total_cost(c.card_name)<=3
+                       and creature_value(c)>=5]
+                if cands:
+                    t=max(cands,key=creature_value)
+                    def effect(t=t):
+                        t.suspended=2; t.covered=None
+                        s.duplicazioni.append([p.idx,t.card_name,t.lane,2])
+                        p.effects["duplicazione"]+=1
+            elif card=="Affetto reciproco" and not secondary:
+                mine=[c for c in p.all_creatures() if not c.covered
+                      and not c.sick and not c.suspended and c.atk>0
+                      and not c.pacifizzata and not c.imprigionata
+                      and not cextra(c.name).get("solo_difesa")]
+                if mine:
+                    t=max(mine,key=lambda c:(c.atk,creature_value(c)))
+                    if t.atk+2>=opp.life or len(mine)>=2:
+                        def effect(t=t):
+                            tipi=set(t.subtype.split())
+                            t.temp_atk+=2; t.temp_hp+=2; t.maxhp+=2; t.hp+=2
+                            for c in p.all_creatures():
+                                if c is not t and not c.covered \
+                                   and tipi & set(c.subtype.split()):
+                                    c.temp_atk+=1; c.temp_hp+=1
+                                    c.maxhp+=1; c.hp+=1
+                            p.effects["affetto_reciproco"]+=1
             elif cextra(card).get("reliquia"):
                 # Reliquie restano in campo; IA le gioca se utili/abbordabili
                 useful=True
@@ -3248,6 +3677,13 @@ class Game:
                     useful=p.life>6 and len(p.all_creatures())>=1
                 if card=="Statua di sangue":
                     useful=len(p.all_creatures())>=2
+                if card=="Regolatore MKULTRA":
+                    useful=any(not c.covered and not c.incorruttibile
+                               and creature_value(c)>=6 for c in opp.all_creatures())
+                if card=="Macina omini":
+                    useful=len(s.omini(p))>=2 or p.life<=10 and len(s.omini(p))>=1
+                if card=="Stampante di omini":
+                    useful=p.life>8
                 if useful:
                     def effect(card=card):
                         p.reliquie.append(card); p.effects["reliquie_giocate"]+=1
@@ -3426,7 +3862,7 @@ class Game:
                     p.effects["cubo_conversione"]+=1
     def cover_move(s,p,opp):
         if p.moved: return
-        # Uscita da Casa fungo con clone, o da Triste castello
+        # Uscita da Casa fungo con clone, o da Omino triste castello
         for ln in p.lanes:
             for cr in list(ln.creatures):
                 if not cr.covered or cr.suspended: continue
@@ -3445,7 +3881,7 @@ class Game:
                 if cr.depresso and cr.covered.name=="Camera di prismi" and any(
                         ln.trap for ln in opp.lanes):
                     continue
-                # Triste castello: uscita Depressa con bonus (Incorruttibile
+                # Omino triste castello: uscita Depressa con bonus (Incorruttibile
                 # + Rinvigorisci), prima del ramo generico Depressa
                 if cr.covered.name=="Triste castello di Caroto" and cr.atk>=2 \
                    and s.can_pay(p,ccost(cr.name)):
@@ -3487,9 +3923,11 @@ class Game:
                 if cr.imprigionata: continue  # nel fango: non si sposta/copre
                 if cextra(cr.name).get("non_copribile"): continue  # Testuggine
                 for st in ln.structures:
-                    if sum(1 for c in p.all_creatures() if c.covered is st)>=1: continue  # capienza 1 (Leonardo 2026-12-20)
+                    if sum(1 for c in p.all_creatures() if c.covered is st)>=structure_capacity(st): continue
                     if st.name=="Torre di controllo": continue  # non puo' coprire creature
                     if st.name=="Casa fungo" and "Bestia" not in cr.subtype: continue
+                    if st.name=="Bordello immane" and (not is_omino(cr.name)
+                       or cr.bordello_turni<0): continue  # appena uscito: non rientra
                     sc=0
                     if cr.name=="Agricoltore solitario": sc=10
                     elif cr.name=="Ingegnere" and st.name=="Fonderia BioTech": sc=10
@@ -3511,6 +3949,10 @@ class Game:
                                  if not c.covered)>=cr.hp+2:
                         sc=6  # rifugio 3 turni per creatura di valore minacciata
                     elif st.name=="Castello soffrire" and cr.atk>=1 and p.life>8: sc=7
+                    elif st.name=="Casa di cura" and cr.name=="Omino pazzo": sc=9
+                    elif st.name=="Casa di cura" and cr.hp<cr.maxhp and creature_value(cr)>=5: sc=6
+                    elif st.name=="Bordello immane" and is_omino(cr.name) and creature_value(cr)<=6: sc=6
+                    elif st.name=="Catapulta di omini" and is_omino(cr.name) and creature_value(cr)<=4 and opp.life<=10: sc=7
                     if sc and (best is None or sc>best[0]): best=(sc,cr,st)
         if best:  # entrare in Struttura: niente mana, solo azione spostamento
             _,cr,st=best
@@ -3533,6 +3975,58 @@ class Game:
         s.discard_worst(p); p.effects["macchina_guarda_mano"]+=1
         return list(opp.hand)
     def activations(s,p,opp,secondary=False):
+        # Omini: trio Ominidi, reliquie, Cubo di carne, Catapulta di omini
+        if s.winner is None: s.trio_ominidi(p)
+        if "Regolatore MKULTRA" in p.reliquie and s.winner is None:
+            targets=[c for c in opp.all_creatures() if not c.covered
+                     and not c.incorruttibile and not c.suspended
+                     and any(identity_ok(c.name,ln.terrain) for ln in p.lanes if ln.terrain)]
+            if targets and creature_value(max(targets,key=creature_value))>=6:
+                t=max(targets,key=creature_value)
+                lanes=[i for i,ln in enumerate(p.lanes)
+                       if ln.terrain and identity_ok(t.name,ln.terrain)]
+                dest=t.lane if t.lane in lanes else lanes[0]
+                p.reliquie.remove("Regolatore MKULTRA")
+                p.grave.append("Regolatore MKULTRA")
+                opp.lanes[t.lane].creatures.remove(t)
+                s.controlli_temporanei.append((t,opp,t.lane,s.turn,p.idx))
+                t.lane=dest; t.covered=None; t.owner=p; t.stolen=True
+                p.lanes[dest].creatures.append(t)
+                p.effects["mkultra_controllo"]+=1
+                opp.clamp_resources(); p.clamp_resources()
+                s.refresh_auras(p); s.refresh_auras(opp)
+        for card in ("Macina omini","Stampante di omini"):
+            for _ in range(p.reliquie.count(card)):
+                if p.reliquie_usate[card]>=p.reliquie.count(card): break
+                if s.winner is not None: break
+                if card=="Macina omini":
+                    fodder=[c for c in s.omini(p) if not c.covered]
+                    if not fodder: break
+                    f=min(fodder,key=creature_value)
+                    if creature_value(f)>5 and p.life>8: break
+                    lane=f.lane; s.kill_creature(p,f,"Macina omini")
+                    if s.add_creature(p,"Cubo di carne",lane,token=True) is not None:
+                        p.effects["macina_omini"]+=1
+                    p.reliquie_usate[card]+=1
+                else:
+                    if p.life<=8: break
+                    lanes=[i for i,ln in enumerate(p.lanes) if ln.terrain]
+                    if not lanes: break
+                    s.lose_life(p,3,"Stampante di omini")
+                    if s.winner is not None: break
+                    i=max(lanes,key=lambda i:len(s.omini(p)))
+                    if s.add_creature(p,"Omino bianco",i,token=True) is not None:
+                        p.effects["stampante_bianco"]+=1
+                    p.reliquie_usate[card]+=1
+        for cr in list(p.all_creatures()):
+            if cr.name=="Cubo di carne" and (p.life<=10 or opp.life<=4):
+                s.kill_creature(p,cr,"Cubo di carne")
+                p.effects["cubo_carne_vita"]+=1; s.gain_life(p,2,"Cubo di carne")
+        for cr in list(p.all_creatures()):
+            if cr.covered and cr.covered.name=="Catapulta di omini" and is_omino(cr.name) \
+               and (opp.life<=6 or creature_value(cr)<=3):
+                s.catapulta_launch(p,cr)
+                if s.winner is not None: return
         # Bolla di sangue (token Amuleto spinato): usala per 3 danni a un
         # bersaglio. IA: letale in faccia, uccisione di valore, faccia se
         # avversario a vita bassa.
@@ -3607,12 +4101,12 @@ class Game:
                 if t in p.lanes[t.lane].creatures:
                     t.drenaggio=True; p.effects["statua_drenaggio"]+=1
                 else: break
-        # Accumulatore: rimuovi 3 counter -> Cristallo, perdi 1 vita
-        # (IA: vita>4; il Cristallo si usa subito sotto se sblocca).
+        # Accumulatore: rimuovi 3 counter -> Omino di cristallo, perdi 1 vita
+        # (IA: vita>4; il Omino di cristallo si usa subito sotto se sblocca).
         s.sync_relic_state(p)
         for i in range(len(p.accumulo)):
             while p.accumulo[i]>=3 and p.life>4 and s.winner is None:
-                p.accumulo[i]-=3; p.cristalli+=1
+                p.accumulo[i]-=3; s.gain_cristalli(p,1,"Accumulatore")
                 p.effects["accumulatore_cristallo"]+=1
                 s.damage_player(p,1,"Accumulatore")
         # Macinatore: paga 1 generico, avversario macina 1 (ripetibile).
@@ -3691,7 +4185,7 @@ class Game:
                             p.effects["rianimare"]+=1
         # Viaggiare: Studioso generico cambia terreno 1/turno verso lane libera
         for cr in list(p.all_creatures()):
-            if cr.name=="Studioso generico" and not cr.covered and not cr.sick \
+            if cr.name in ("Studioso generico","Omino fantasma") and not cr.covered and not cr.sick \
                and cr.viaggiato_turno!=s.turn:
                 dest=[i for i in s.creature_lanes(p,cr.name) if i!=cr.lane
                       and not s.eligible_blockers(opp,p,cr,i)]
@@ -3926,6 +4420,8 @@ class Game:
         att_pl, lane per lane (un bloccante ne ferma uno, il piu' grosso)."""
         total=0
         for i in range(3):
+            if att_pl.lanes[i].terrain=="Cava di cristalli":
+                continue  # creature in Cava non attaccano
             if def_pl.lanes[i].terrain=="Giardini superiori":
                 atks=sorted((c.atk for c in att_pl.lanes[i].creatures
                              if not c.covered and not c.suspended and c.atk>0
@@ -3965,6 +4461,7 @@ class Game:
         lethal=s.lethal_damage(p,opp)>=opp.life
         attackers=[]
         for i,ln in enumerate(p.lanes):
+            if ln.terrain=="Cava di cristalli": continue  # non possono attaccare
             for cr in ln.creatures:
                 if cr.covered or cr.sick or cr.suspended or cr.atk<=0 or cr.pacifizzata: continue
                 if cr.imprigionata or cextra(cr.name).get("solo_difesa"): continue
@@ -4019,6 +4516,15 @@ class Game:
                     p.effects["legge_imparziale_blocca"]+=1; continue
                 s.pay(p,{"Generico":tax}); p.effects["legge_imparziale_tassa"]+=tax
             p.effects["attacchi_dichiarati"]+=1
+            if cr.name=="Omino pazzo":
+                if s.rng.randint(1,6)%2==1:
+                    cands=[c for c in p.all_creatures() if not c.covered]
+                    if cands:
+                        vittima=s.rng.choice(cands)
+                        p.effects["pazzo_dado_dispari"]+=1
+                        s.damage_creature(p,vittima,1,"Omino pazzo (dado dispari)")
+                        if cr not in ln.creatures or s.winner is not None: continue
+                else: p.effects["pazzo_dado_pari"]+=1
             if s.has_sorpassare(cr) and not BAL["sorpassare_godot"]:
                 # Sorpassare: direttamente il giocatore, niente difensori,
                 # strutture o trappole di lane.
@@ -4061,7 +4567,7 @@ class Game:
                     b.temp_atk+=2; b.temp_hp+=2; b.maxhp+=2; b.hp+=2; b.vc_timer=1
                     opp.effects["vc_solo_buff"]+=1
                     b_atk,b_hp=b.atk,b.hp
-                first=cr.name=="Florucertola" or cr.doppio_colpo
+                first=cr.name=="Florucertola" or cr.doppio_colpo or cr.primo_colpo_dyn
                 if first:
                     s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
                     if b not in oln.creatures and cr.doppio_colpo and cr in ln.creatures \
@@ -4073,6 +4579,11 @@ class Game:
                         s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
                         if cr.doppio_colpo and cr in ln.creatures and b in oln.creatures:
                             s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
+                elif b.primo_colpo_dyn:
+                    # Primo colpo del difensore (Omino amore): colpisce prima
+                    s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
+                    if cr in ln.creatures:
+                        s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
                 else:
                     s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
                     s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)

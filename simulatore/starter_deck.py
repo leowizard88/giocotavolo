@@ -81,6 +81,20 @@ STARTER_V0 = {
   + ["Soldato di pietra"]*3 + ["Cannibale di pietra","Granaio"]),
 }
 
+# Starter Omini Leonardo 2026-12-20: multicolore dichiarato (non uno
+# starter-elemento): Terreni Sangue/Botanico/Mente/Luce/Meccanico,
+# identita' per lane, generiche ovunque. Terreno iniziale Ominopoli.
+# Stessa lista in simulatore.DECKS["omini"]; matchup in matchup_omini.py.
+STARTER_OMINI = (["Ominopoli","Monti dei miracoli","Luria","Città del risentimento",
+                  "Cava di cristalli","Praterie","Yorkweather City"]
+ + ["Casa di cura","Bordello immane"]
+ + ["Omino rosso"]*2 + ["Omino verde"]*2 + ["Omino blu"]*2
+ + ["Omino divertente","Omino nero","Omino pazzo","Omino del bene","Re omino","Omino di cristallo",
+    "Omino fantasma","Omino amore","Omino triste"]
+ + ["Regolatore MKULTRA","Macina omini","Stampante di omini","Duplicazione"]
+ + ["Affetto reciproco"]*2)
+INIZIO_OMINI = "Ominopoli"
+
 # Pool candidati per swap: identita' elemento o generiche (niente splash).
 def candidate_pool(el):
     out = []

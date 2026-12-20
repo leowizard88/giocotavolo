@@ -724,7 +724,7 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),200)  # 181 pool + 2 token (18 carte 15:11)
+        self.assertEqual(len(CARDS),231)  # 181 pool + 2 token (18 carte 15:11)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
@@ -732,7 +732,7 @@ class TestCarteNuove20261220(unittest.TestCase):
                   "Drago volante dei novi pensieri",
                   "Legge caldaica","Multa mentale",
                   "Levitazione","Pietra di Howller","Manipolazione",
-                  "Legge imparziale"):  # Sismocronimetro/Cristallo/Agorrare fuori dal mazzo (16 nuove)
+                  "Legge imparziale"):  # Sismocronimetro/Omino di cristallo/Agorrare fuori dal mazzo (16 nuove)
             self.assertIn(c,DECKS["mente"]["carte"],c)
     def test_camera_prismi_blocca_trappole(self):
         g=fresh("mente","botanico"); p,opp=g.players
@@ -909,7 +909,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
      "Testuggine temporale","Anziano","Architettare",
      "Stregone della solitudine","Endocanalizzatore"]
     def test_pool_tipi_costi_mazzi(self):
-        self.assertEqual(len(CARDS),200)
+        self.assertEqual(len(CARDS),231)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         from simulatore import ccost
         self.assertEqual(ctype("Pioggia"),"Incantesimo")
@@ -1025,7 +1025,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         for n in ("Pioggia","Serenità","Naturalizzare","Necrosi"):
             self.assertTrue(is_magia(n),n)
         self.assertFalse(is_magia("Maiale")); self.assertFalse(is_magia("Praterie"))
-        # Trigger giochi-una-Magia: Fantasma +1 permanente, Torre +1 Controllo
+        # Trigger giochi-una-Magia: Omino fantasma +1 permanente, Torre +1 Controllo
         g=fresh("mente","botanico"); p,opp=g.players
         set_terrain(g,p,"Agorà dell'agape",1)
         fant=add(g,p,"Fantasma della spazzatura"); torre=add_st(g,p,"Torre di controllo")
@@ -1173,7 +1173,7 @@ class TestAuditControlli(unittest.TestCase):
         # se invece muore il bloccante e Negania resta: lane aperta, valore >=0
         self.assertGreaterEqual(g.lookahead_trade(p,opp,cr,b,a_dies=False,b_dies=True),0)
     def test_bilanciamento_mente_tetti(self):
-        # Fantasma: tetto +3 incrementi, corpo 1/1
+        # Omino fantasma: tetto +3 incrementi, corpo 1/1
         g=fresh("mente","botanico"); p,opp=g.players
         fant=add(g,p,"Fantasma della spazzatura")
         for _ in range(5): g.magic_played(p,"Periodo")
@@ -1200,7 +1200,7 @@ class TestSangueBotanico28(unittest.TestCase):
      "Taglio viperico","Deformazione innaturale","Blob di liane",
      "Fantasma silvestre"]
     def test_pool_mazzi_costi(self):
-        self.assertEqual(len(CARDS),200)
+        self.assertEqual(len(CARDS),231)
         for c in self.NUOVE+["Zombie","Cristallo di mana"]:
             self.assertIn(c,CARDS,c)
         from simulatore import ccost
@@ -1365,7 +1365,7 @@ class TestSangueBotanico28(unittest.TestCase):
         add_st(g,p,"Sede del seme",1); p.vegetali=5
         add(g,p,"Florastasia Papvonka",0)  # Umano: -1 produzione
         self.assertEqual(g.lane_production(p.lanes[0]),{"Botanico":3})
-        # Blob muore -> Cristallo; Cristallo -> mana che sblocca
+        # Blob muore -> Omino di cristallo; Omino di cristallo -> mana che sblocca
         blob=add(g,p,"Blob di liane",1); g.kill_creature(p,blob,"test")
         self.assertEqual(p.cristalli,1)
         p.hand=["Negania dei Fiori"]; p.mana=Counter({"Botanico":2}); fix(g)
@@ -1407,7 +1407,7 @@ class TestCarte1511(unittest.TestCase):
      "Grande tundra piangente","Mecenate erbivoro","Malumaca",
      "Fauno performativo","Richiamo della natura"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),200)
+        self.assertEqual(len(CARDS),231)
         for c in self.NUOVE: self.assertIn(c,CARDS,c)
         from simulatore import ccost, CARDS as C2
         self.assertEqual(C2["Lande di cemento"][4],{"Generico":4})
@@ -1442,7 +1442,7 @@ class TestCarte1511(unittest.TestCase):
         prod=g.lane_production(p.lanes[1])
         self.assertEqual(sum(prod.values()),
                          sum(__import__("simulatore").CARDS[p.lanes[1].terrain][4].values())+2)
-        # Accumulatore: 3 counter -> Cristallo, -1 vita
+        # Accumulatore: 3 counter -> Omino di cristallo, -1 vita
         p.reliquie.append("Accumulatore"); fix(g); g.sync_relic_state(p)
         p.accumulo[0]=3; life=p.life
         g.activations(p,opp)
@@ -1457,7 +1457,7 @@ class TestCarte1511(unittest.TestCase):
         g=fresh("mente","botanico"); p,opp=g.players
         p.reliquie.append("Banca della memoria"); fix(g); g.sync_relic_state(p)
         soldato=add(g,p,"Soldato di pietra",1)
-        g.kill_creature(p,soldato,"test")  # generica muore: +1 counter, +Cristallo
+        g.kill_creature(p,soldato,"test")  # generica muore: +1 counter, +Omino di cristallo
         self.assertEqual(p.memoria[0]["counters"],1)
         self.assertEqual(p.cristalli,1)
         # prevenzione: danno letale a creatura di valore
@@ -1486,7 +1486,7 @@ class TestCarte1511(unittest.TestCase):
         self.assertEqual(p.life,life-2)
         self.assertTrue(any(c.name in ("Zombo","Becchino Benson")
                             for c in p.lanes[1].creatures))
-        # Malumaca senza capienza vegetali: Cristallo
+        # Malumaca senza capienza vegetali: Omino di cristallo
         cristalli=p.cristalli
         malumaca=add(g,p,"Malumaca",1); g.kill_creature(p,malumaca,"test")
         self.assertEqual(p.cristalli,cristalli+1); g.check()
@@ -1503,7 +1503,7 @@ class TestCarte1511(unittest.TestCase):
         add(g,p,"Fauno performativo",1)
         self.assertIsNone(opp.lanes[1].trap)
         self.assertIn("Vortice del terrore",opp.grave)
-        # Ciclo: Fauno in mano, Cristallo sblocca Negania
+        # Ciclo: Fauno in mano, Omino di cristallo sblocca Negania
         g2=fresh("botanico","sangue"); q,o2=g2.players
         q.hand=["Fauno performativo","Negania dei Fiori"]
         q.mana=Counter({"Botanico":2}); fix(g2)
@@ -1540,7 +1540,7 @@ class TestCarteNuoveSera20261220(unittest.TestCase):
      "Cataclisma divino","Tempesta mentale","Terremoto meccanico",
      "Valanga di sangue","Ritorno all'humus"]
     def test_pool_costi_mazzi(self):
-        self.assertEqual(len(CARDS),200)
+        self.assertEqual(len(CARDS),231)
         for c in self.NUOVE+["Bolla di sangue"]: self.assertIn(c,CARDS,c)
         from simulatore import ccost
         self.assertEqual(ccost("Severance"),{"Generico":2})  # nerf Leonardo: 2 generici
@@ -2107,5 +2107,304 @@ class TestDecisioniLeonardo20261220Sera(unittest.TestCase):
         self.assertIn("Struttura Meccanico",sim.CARD_TEXTS["Ingegnere"]["testo"])
         self.assertIn("scoperte",sim.GLOSSARIO["Coperto / scoperta"])
 
+
+class TestOmini20261220(unittest.TestCase):
+    """Omini Leonardo 2026-12-20: effetto per carta, glossario, starter."""
+    def test_pool_testi_glossario_starter(self):
+        import simulatore as sim
+        self.assertEqual(len(CARDS),231)
+        for name in ("Regolatore MKULTRA","Omino rosso","Omino verde","Omino blu",
+                     "Ominidi","Omino divertente","Omino nero","Omino del male","Omino del bene",
+                     "Re omino","Omino di cristallo","Omino fantasma","Macina omini","Coppia di omini",
+                     "Stampante di omini","Duplicazione","Ominopoli","Casa di cura","Omino pazzo",
+                     "Omino per bene","Affetto reciproco","Omino amore","Omino triste",
+                     "Omino di omini","Catapulta di omini","Bordello immane","Omino vampiro",
+                     "Omino obeso","Omino bianco","Cubo di carne"):
+            self.assertIn(name,CARDS); self.assertIn(name,sim.CARD_TEXTS)
+        for k in ("Indistruttibile","Salute","Comitato 3","Viaggiare",
+                  "Omino bianco","Cubo di carne","Omino"):
+            self.assertIn(k,sim.GLOSSARIO)
+        self.assertEqual(sim.CARD_TEXTS["Ominidi"]["stato"],"solo speciale")
+        self.assertEqual(sim.CARD_TEXTS["Omino bianco"]["stato"],"token/forma")
+        self.assertEqual(sim.CARD_TEXTS["Cubo di carne"]["stato"],"token/forma")
+        for forma in ("Ominidi","Omino bianco","Cubo di carne"):
+            self.assertTrue(validate_deck([forma]+["Maiale"]*29),forma)
+        deck=DECKS["omini"]["carte"]
+        self.assertEqual(validate_deck(deck),[])
+        self.assertEqual(DECKS["omini"]["inizio"],"Ominopoli")
+        terreni=[c for c in deck if ctype(c)=="Terreno"]
+        for c in deck:
+            if ctype(c)=="Creatura":
+                self.assertTrue(any(sim.identity_ok(c,t) for t in terreni),c)
+    def test_ominopoli_costo_produzione_aura_identita(self):
+        import simulatore as sim
+        g=fresh("omini","botanico"); p,opp=g.players
+        self.assertEqual(sim.CARDS["Ominopoli"][1],{"Generico":1,"Mente":1})
+        self.assertEqual(g.lane_production(p.lanes[1]),{"Mente":1})
+        blu=add(g,p,"Omino blu",lane=1); self.assertEqual(blu.atk,2)  # +1 aura
+        st=add_st(g,p,"Granaio",1); blu.covered=st; g.refresh_auras(p)
+        self.assertEqual(blu.atk,1)  # aura solo scoperte
+        self.assertTrue(sim.identity_ok("Omino blu","Ominopoli"))
+        self.assertFalse(sim.identity_ok("Omino rosso","Ominopoli"))
+        self.assertTrue(sim.identity_ok("Omino nero","Ominopoli"))  # generico
+        self.assertTrue(sim.identity_ok("Re omino","Ominopoli"))  # Mente in comune
+        g2=fresh(); q=g2.players[0]
+        q.hand=["Ominopoli"]; q.mana=Counter({"Generico":1,"Mente":1}); fix(g2)
+        g2.play_terrains(q,g2.players[1])
+        self.assertIn("Ominopoli",[ln.terrain for ln in q.lanes])
+        self.assertEqual(sum(q.mana.values()),0)
+    def test_mkultra_controllo_e_ritorno(self):
+        g=fresh("meccanico","botanico"); p,opp=g.players
+        set_terrain(g,p,"Campo agricolo",1)
+        preda=add(g,opp,"Grande uomo verdura",lane=1)
+        p.reliquie.append("Regolatore MKULTRA"); fix(g)
+        g.activations(p,opp)
+        self.assertIn(preda,p.lanes[1].creatures)
+        self.assertNotIn("Regolatore MKULTRA",p.reliquie)
+        g.play_turn(0)  # fine turno: torna al controllore
+        self.assertIn(preda,opp.all_creatures())
+    def test_trio_ominidi_e_danno_cristallo(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Viadotto qualunque",1)
+        for n in ("Omino rosso","Omino verde","Omino blu"): add(g,p,n,lane=1)
+        g.activations(p,opp)
+        ominidi=[c for c in p.all_creatures() if c.name=="Ominidi"]
+        self.assertEqual(len(ominidi),1); o=ominidi[0]
+        self.assertEqual((o.atk,o.maxhp),(3,3)); self.assertTrue(o.incorruttibile)
+        bersaglio=add(g,opp,"Grande uomo verdura",lane=1)
+        cristalli=p.cristalli
+        g.damage_creature(opp,bersaglio,3,"Ominidi",source_cr=o,source_owner=p)
+        self.assertEqual(p.cristalli,cristalli+1)
+        g.kill_creature(p,o,"test")  # Ossessione: torna 1/1
+        self.assertIn(o,p.all_creatures()); self.assertEqual((o.atk,o.maxhp),(1,1))
+        g.kill_creature(p,o,"test"); self.assertNotIn(o,p.all_creatures())
+    def test_divertente_tre_modi(self):
+        g=fresh("luce","botanico"); p,opp=g.players
+        set_terrain(g,p,"Foresta degli spiriti animali",1)
+        omino=add(g,p,"Omino fantasma",lane=1)
+        div=add(g,p,"Omino divertente",lane=1)  # ETB IA: indistruttibile
+        self.assertTrue(any(c.indistruttibile for c in p.all_creatures()))
+        g.damage_creature(p,omino,5,"test")
+        if omino.indistruttibile: self.assertIn(omino,p.all_creatures())
+        atk0=omino.atk; g.divertente_apply(p,div,"buff")
+        self.assertEqual(omino.atk,atk0+1)
+        p.grave.append("Omino nero"); fix(g)
+        out=g.divertente_apply(p,div,"rianima")
+        self.assertIsNotNone(out); self.assertEqual(out.name,"Omino nero")
+    def test_nero_tutora_e_male_bene(self):
+        g=fresh(); p,opp=g.players
+        p.deck[0]="Omino fantasma"
+        nero=add(g,p,"Omino nero",lane=1)
+        g.kill_creature(p,nero,"test")
+        self.assertTrue(any(c.name=="Omino fantasma" for c in p.all_creatures()))
+        g=fresh(); p,opp=g.players
+        p.deck[0]="Omino del bene"
+        male=add(g,p,"Omino del male",lane=1); self.assertTrue(male.incorruttibile)
+        g.kill_creature(p,male,"test")
+        bene=[c for c in p.all_creatures() if c.name=="Omino del bene"]
+        self.assertEqual(len(bene),1); self.assertTrue(bene[0].trascendenza)
+        p.deck[0]="Omino del male"
+        g.kill_creature(p,bene[0],"test")
+        self.assertTrue(any(c.name=="Omino del male" for c in p.all_creatures()))
+    def test_male_bene_mantenimento_vita(self):
+        g=fresh(); p,opp=g.players
+        add(g,p,"Omino del male",lane=1); vita=p.life
+        g.play_turn(0)
+        self.assertGreaterEqual(p.effects["mantenimento_vita_pagato"],1)
+        self.assertLess(p.life,vita+2)
+    def test_re_comitato_e_male(self):
+        g=fresh("luce","botanico"); p,opp=g.players
+        set_terrain(g,p,"Monti dei miracoli",1)
+        male=add(g,p,"Omino del male",lane=1)
+        p.hand=["Re omino"]; p.mana=Counter({"Luce":1,"Mente":1,"Generico":2}); fix(g)
+        g.play_creatures(p,opp)
+        self.assertIn("Re omino",p.hand)  # non giocabile con Omino del male in campo
+        g.kill_creature(p,male,"test")
+        comitato=[add(g,opp,"Maiale",lane=1) for _ in range(3)]
+        re=add(g,p,"Re omino",lane=1)
+        for c in comitato:
+            self.assertIn(c,p.lanes[1].creatures); self.assertTrue(c.comitato)
+        g.damage_creature(p,re,99,"test")  # Comitato: non va al cimitero
+        self.assertIn(re,p.all_creatures()); self.assertEqual(re.hp,1)
+        male2=add(g,p,"Omino del male",lane=1)  # Omino del male con Re in campo: cimitero
+        self.assertNotIn(male2,p.all_creatures())
+    def test_cristallo_sacrificio_su_omino_morto(self):
+        g=fresh(); p,opp=g.players
+        cristallo=add(g,p,"Omino di cristallo",lane=1)
+        rosso=add(g,p,"Omino rosso",lane=1)
+        p.hand=["Maiale"]; p.mana=Counter({"Botanico":1}); fix(g)
+        g.kill_creature(p,rosso,"test")
+        self.assertNotIn(cristallo,p.all_creatures())
+        self.assertEqual(p.cristalli,1)
+    def test_fantasma_viaggiare(self):
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Praterie",0); set_terrain(g,p,"Praterie",2)
+        fantasma=add(g,p,"Omino fantasma",lane=1)
+        add(g,opp,"Grande uomo verdura",lane=1)
+        g.activations(p,opp)
+        self.assertNotEqual(fantasma.lane,1)
+    def test_macina_cubo_e_stampante(self):
+        g=fresh(); p,opp=g.players
+        p.reliquie.append("Macina omini")
+        bianco=g.add_creature(p,"Omino bianco",1,token=True); fix(g)
+        self.assertEqual((bianco.atk,bianco.maxhp),(1,2))
+        g.activations(p,opp)
+        cubi=[c for c in p.all_creatures() if c.name=="Cubo di carne"]
+        self.assertEqual(len(cubi),1)
+        p.life=10; fix(g); g.activations(p,opp)
+        self.assertEqual(p.life,12)  # Cubo sacrificato: +2 vita
+        g=fresh(); p,opp=g.players
+        p.reliquie.append("Stampante di omini"); fix(g); vita=p.life
+        g.activations(p,opp)
+        self.assertEqual(p.life,vita-3)
+        self.assertTrue(any(c.name=="Omino bianco" for c in p.all_creatures()))
+        g.activations(p,opp)  # 1/turno per copia
+        self.assertEqual(p.life,vita-3)
+    def test_coppia_e_gigante_costi_aggiuntivi(self):
+        g=fresh(); p,opp=g.players
+        add(g,p,"Omino fantasma",lane=1); add(g,p,"Omino nero",lane=1)
+        p.hand=["Coppia di omini"]; p.mana=Counter({"Generico":2}); fix(g)
+        g.play_creatures(p,opp)
+        coppia=[c for c in p.all_creatures() if c.name=="Coppia di omini"]
+        self.assertEqual(len(coppia),1)
+        self.assertEqual((coppia[0].atk,coppia[0].maxhp),(1,3))  # somma sacrificati
+        g=fresh("mente","botanico"); p,opp=g.players
+        for _ in range(3): add(g,p,"Omino fantasma",lane=1)
+        p.hand=["Omino di omini"]; p.mana=Counter({"Mente":2,"Generico":3}); fix(g)
+        g.play_creatures(p,opp)
+        gigante=[c for c in p.all_creatures() if c.name=="Omino di omini"]
+        self.assertEqual(len(gigante),1)
+        self.assertEqual((gigante[0].atk,gigante[0].maxhp),(6,6))
+        self.assertTrue(g.has_sorpassare(gigante[0]))
+    def test_duplicazione_sospensione_e_copia(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        target=add(g,p,"Studioso generico",lane=1)
+        p.hand=["Duplicazione"]; p.mana=Counter({"Mente":2,"Generico":2}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(target.suspended,2)
+        self.assertEqual(len(g.duplicazioni),1)
+        g.duplicazioni[0][3]=1
+        g.play_turn(0)  # fine sospensione: copia token
+        copie=[c for c in p.all_creatures()
+               if c.name=="Studioso generico" and c.token]
+        self.assertEqual(len(copie),1)
+    def test_casa_di_cura_pazzo_per_bene_salute(self):
+        g=fresh(); p,opp=g.players
+        st=add_st(g,p,"Casa di cura",1)
+        pazzo=add(g,p,"Omino pazzo",lane=1); pazzo.hp=1
+        g.enter_structure(p,pazzo,st)
+        self.assertEqual(pazzo.name,"Omino per bene")
+        self.assertEqual(pazzo.maxhp,2)  # Omino per bene 3/2
+        g.play_turn(0)  # Salute: ripristina a fine turno
+        self.assertEqual(pazzo.hp,pazzo.maxhp)
+        omino=add(g,p,"Omino fantasma",lane=1); pazzo.covered=None; g.refresh_auras(p)
+        self.assertTrue(omino.trascendenza)  # aura Omino per bene in lane
+        vita=opp.life; g.combat(p,opp)
+        self.assertEqual(opp.life,vita)  # Omino per bene non attacca (Omino fantasma 0 atk)
+    def test_pazzo_dado_dispari(self):
+        seed=next(i for i in range(1000) if random.Random(i).randint(1,6)%2==1)
+        g=fresh(seed=seed); p,opp=g.players
+        pazzo=add(g,p,"Omino pazzo",lane=1)
+        g.rng=random.Random(seed)
+        g.combat(p,opp)
+        self.assertGreaterEqual(p.effects["pazzo_dado_dispari"],1)
+    def test_affetto_amore_triste(self):
+        g=fresh("luce","botanico"); p,opp=g.players
+        set_terrain(g,p,"Foresta degli spiriti animali",1)
+        maiale=add(g,p,"Maiale",lane=1); negania=add(g,p,"Negania dei Fiori",lane=1)
+        p.hand=["Affetto reciproco"]
+        p.mana=Counter({"Luce":1,"Mente":1,"Generico":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(negania.temp_atk,2)   # bersaglio +2/+2
+        self.assertEqual(maiale.temp_atk,1)    # stesso tipo Bestia +1/+1
+        g=fresh("luce","botanico"); p,opp=g.players
+        set_terrain(g,p,"Foresta degli spiriti animali",1)
+        add(g,p,"Omino amore",lane=1)
+        attaccante=add(g,p,"Omino verde",lane=1)
+        difensore=add(g,opp,"Piccolo uomo verdura",lane=1)
+        g.refresh_auras(p); self.assertTrue(attaccante.primo_colpo_dyn)
+        g.combat(p,opp)  # Primo colpo: difensore muore, niente risposta
+        self.assertNotIn(difensore,opp.all_creatures())
+        self.assertIn(attaccante,p.all_creatures())
+        g=fresh("mente","botanico"); p,opp=g.players
+        add(g,p,"Omino triste",lane=1); omino=add(g,p,"Omino fantasma",lane=1)
+        g.refresh_auras(p); self.assertEqual(omino.scudo,1)
+        g.damage_creature(p,omino,5,"test")
+        self.assertIn(omino,p.all_creatures()); self.assertEqual(omino.scudo,0)
+        g.refresh_auras(p); self.assertEqual(omino.scudo,0)  # non ricaricato
+    def test_catapulta_e_bordello(self):
+        g=fresh(); p,opp=g.players
+        st=add_st(g,p,"Catapulta di omini",1)
+        omino=add(g,p,"Omino fantasma",lane=1); g.enter_structure(p,omino,st)
+        vita=opp.life; self.assertTrue(g.catapulta_launch(p,omino))
+        self.assertEqual(opp.life,vita-2)
+        g=fresh(); p,opp=g.players
+        bordello=add_st(g,p,"Bordello immane",1)
+        a=add(g,p,"Omino fantasma",lane=1); b=add(g,p,"Omino nero",lane=1)
+        g.enter_structure(p,a,bordello); g.enter_structure(p,b,bordello)
+        c=add(g,p,"Omino di cristallo",lane=1)
+        with self.assertRaises(AssertionError):
+            g.enter_structure(p,c,bordello)  # capienza 2 piena
+        maiale=add(g,p,"Maiale",lane=1)
+        g2=fresh(); q=g2.players[0]; bordello2=add_st(g2,q,"Bordello immane",1)
+        m2=add(g2,q,"Maiale",lane=1)
+        with self.assertRaises(AssertionError):
+            g2.enter_structure(q,m2,bordello2)  # solo Omini
+        a.bordello_turni=1; b.bordello_turni=1; fix(g)
+        g.play_turn(0)  # 2 turni: escono + Omino bianco
+        self.assertIsNone(a.covered); self.assertIsNone(b.covered)
+        self.assertTrue(any(x.name=="Omino bianco" for x in p.all_creatures()))
+        g.check()
+    def test_vampiro_e_obeso(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        vampiro=add(g,p,"Omino vampiro",lane=1)
+        self.assertTrue(vampiro.incorruttibile); self.assertTrue(vampiro.drenaggio)
+        vita=p.life; g.combat(p,opp)
+        self.assertEqual(p.life,vita+2)  # Drenaggio sul danno diretto
+        g=fresh(); p,opp=g.players
+        obeso=add(g,p,"Omino obeso",lane=1); obeso.obeso_mana="Generico"; fix(g)
+        g.play_turn(0)
+        self.assertGreaterEqual(p.effects["obeso_mana_rientro"],1)
+        vita_opp=opp.life
+        g.kill_creature(p,obeso,"test")
+        self.assertEqual(opp.life,vita_opp-1)
+    def test_cava_di_cristalli(self):
+        import simulatore as sim
+        self.assertEqual(len(CARDS),231)
+        self.assertEqual(sim.CARDS["Cava di cristalli"][1],{})  # costo 0 dichiarato
+        self.assertEqual(sim.CARDS["Cava di cristalli"][5],2)   # 2 slot
+        self.assertEqual(sim.CARDS["Cava di cristalli"][4],{})  # niente mana
+        self.assertTrue(sim.identity_ok("Omino rosso","Cava di cristalli"))
+        self.assertTrue(sim.identity_ok("Paladino di Combrance","Cava di cristalli"))
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Cava di cristalli",1)
+        self.assertEqual(g.lane_production(p.lanes[1]),{})
+        attaccante=add(g,p,"Grande uomo verdura",lane=1)
+        vita=opp.life; g.combat(p,opp)
+        self.assertEqual(opp.life,vita)  # in Cava non attacca
+        # produzione: 1 cristallo, nessun bonus sulla propria produzione
+        cristalli=p.cristalli; g.play_turn(0)
+        self.assertGreaterEqual(p.effects["cava_cristalli_produzione"],1)
+        self.assertEqual(p.effects["cava_cristalli_bonus"],0)
+        # bonus: altro effetto che crea cristallo -> +1
+        g=fresh(); p,opp=g.players
+        set_terrain(g,p,"Cava di cristalli",0)
+        blob=add(g,p,"Blob di liane",lane=1)
+        g.kill_creature(p,blob,"test")  # Blob: crea Omino di cristallo -> Cava +1
+        self.assertEqual(p.cristalli,2)
+        self.assertEqual(p.effects["cava_cristalli_bonus"],1)
+        # leggendaria: singleton mazzo e unico in campo (globale)
+        self.assertTrue(sim.cextra("Cava di cristalli").get("leggendaria"))
+        self.assertTrue(validate_deck(["Cava di cristalli"]*2+["Maiale"]*28))
+        g=fresh(); p,opp=g.players
+        set_terrain(g,opp,"Cava di cristalli",0)
+        p.hand=["Cava di cristalli"]; fix(g)
+        g.play_terrains(p,opp)
+        self.assertIn("Cava di cristalli",p.hand)  # gia' una in campo
+        # senza Cava: nessun bonus
+        g=fresh(); p,opp=g.players
+        blob=add(g,p,"Blob di liane",lane=1)
+        g.kill_creature(p,blob,"test")
+        self.assertEqual(p.cristalli,1)
 
 if __name__=="__main__": unittest.main()

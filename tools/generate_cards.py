@@ -18,22 +18,19 @@ def slug(n):
     return re.sub("_+","_",out).strip("_")
 
 def parse_cards():
-    src=open(os.path.join(ROOT,"scripts/main.gd")).read()
-    cards=[]
-    for m in re.finditer(r'C\("([^"]+)","([^"]+)",\{([^}]*)\},"([^"]*)"(?:,(\d+),(\d+))?', src):
-        name,kind,cost_s,text,atk,hp=m.groups()
-        cost={}
-        for k,v in re.findall(r'"(\w+)":(\d+)',cost_s): cost[k]=int(v)
-        # production for terrains: look ahead in same line
-        line=src[m.start():src.find("\n",m.start())]
-        prod={}; slots=0
-        pm=re.search(r'\{((?:"\w+":\d+,?)*)\},(\d+)(?:,|\))',line)
-        if kind=="Terreno" and pm:
-            for k,v in re.findall(r'"(\w+)":(\d+)',pm.group(1)): prod[k]=int(v)
-            slots=int(pm.group(2))
-        cards.append(dict(name=name,kind=kind,cost=cost,text=text,
-                          atk=int(atk or 0),hp=int(hp or 0),prod=prod,slots=slots))
-    return cards
+    # Fonte unica: ../../carte-testi.json (231 voci: 228 pool Godot + token
+    # Zombie/Cristallo di mana/Bolla di sangue; Ominidi/Omino bianco/Cubo di
+    # carne sono nel pool Godot ma fuori mazzo). Testi, costi, statistiche e
+    # identita' (da costo/produzione) vengono da qui, non da main.gd.
+    import json
+    path=os.path.join(ROOT,"..","carte-testi.json")
+    if not os.path.exists(path):
+        path=os.path.join(ROOT,"carte-testi.json")
+    data=json.load(open(path,encoding="utf-8"))
+    return [dict(name=c["name"],kind=c["kind"],cost=dict(c["cost"]),
+                 text=c["testo"],atk=c["atk"],hp=c["hp"],
+                 prod=dict(c["produzione"]),slots=c["slot_struttura"],
+                 subtype=c.get("sottotipo","")) for c in data["carte"]]
 
 def identity(c):
     # Identita' come in gioco (main.gd): elementi del costo/produzione, Generico
@@ -1655,7 +1652,8 @@ def make_card(c):
     d.rectangle([36,120,476,430],outline=(70,58,44),width=4)
     tf=ImageFont.truetype(SERIF_R,25)
     type_ink=(46,34,16) if ids==["Luce"] else (255,252,244)
-    d.text((44,448),c["kind"]+(" \u00b7 %d slot Struttura"%c["slots"] if c["kind"]=="Terreno" else ""),
+    type_line=c["kind"]+((" \u00b7 "+c["subtype"]) if c.get("subtype") else "")+(" \u00b7 %d slot"%c["slots"] if c["kind"]=="Terreno" else "")
+    d.text((44,448),type_line,
            font=tf,fill=type_ink,stroke_width=0 if ids==["Luce"] else 2,stroke_fill=(30,24,18))
     x=468
     pips=[]
@@ -1669,36 +1667,29 @@ def make_card(c):
     while size>11:
         bf=ImageFont.truetype(SERIF_R,size)
         lines=wrap(d,c["text"],bf,396)
-        if len(lines)*(size+7)<=178: break
+        if len(lines)*(size+7)<=132: break  # niente overlap coi box atk/vita
         size-=1
     bf=ImageFont.truetype(SERIF_R,size)
     lines=wrap(d,c["text"],bf,396)
-    assert len(lines)*(size+7)<=186, (c["name"],len(lines),size)
+    assert len(lines)*(size+7)<=140, (c["name"],len(lines),size)
     y=500
     for ln in lines:
         tw=d.textlength(ln,font=bf)
         d.text(((W-tw)/2+8,y),ln,font=bf,fill=(52,46,38))
         y+=size+7
     if c["kind"]=="Creatura":
-        for i,val in enumerate([c["atk"],c["hp"]]):
+        vals=["*","*"] if c["name"]=="Coppia di omini" else [c["atk"],c["hp"]]
+        for i,val in enumerate(vals):
             x0=40+i*54
             d.rectangle([x0,640,x0+48,688],fill=(22,20,18))
             d.text((x0+24,664),str(val),font=ImageFont.truetype(SERIF,30),fill=(255,255,255),anchor="mm")
     return img
 
-TOKENS=[
-    dict(name="Zombie",kind="Creatura",cost={"Sangue":0},text="Token Zombie 1/1.",atk=1,hp=1,prod={},slots=0),
-    dict(name="Cristallo di mana",kind="Magia reliquia",cost={"Botanico":0},
-         text="Token reliquia. Attivata — Sacrifica questo token: aggiungi 1 mana di un elemento a tua scelta.",
-         atk=0,hp=0,prod={},slots=0),
-    dict(name="Bolla di sangue",kind="Magia oggetto",cost={"Sangue":0},
-         text="Token oggetto. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non occupa slot Struttura e non può essere attaccato.",
-         atk=0,hp=0,prod={},slots=0),
-]
+TOKENS=[]  # token inclusi in carte-testi.json (231 voci)
 
 def main():
     cards=parse_cards()
-    assert len(cards)==197, len(cards)
+    assert len(cards)==231, len(cards)  # 228 pool Godot + 3 token
     out=os.path.join(ROOT,"assets/cards"); os.makedirs(out,exist_ok=True)
     import sys
     only=set(sys.argv[1:])
@@ -1718,7 +1709,7 @@ def main():
     # audit duplicati: nomi, slug, file e illustrazioni tutti unici
     import hashlib
     names=[c["name"] for c in cards]; slugs=[slug(n) for n in names]
-    assert len(set(names))==len(names)==197 and len(set(slugs))==197
+    assert len(set(names))==len(names)==231 and len(set(slugs))==231
     if not only:
         hashes={}; illus={}
         for c in cards+TOKENS:
@@ -1726,13 +1717,13 @@ def main():
             hashes[c["name"]]=hashlib.sha256(open(path,"rb").read()).hexdigest()
             im=Image.open(path).crop((37,121,476,430))
             illus[c["name"]]=hashlib.sha256(im.tobytes()).hexdigest()
-        assert len(set(hashes.values()))==200, "facce duplicate (197 pool + 3 token)"
-        assert len(set(illus.values()))==200, "illustrazioni duplicate (197 pool + 3 token)"
+        assert len(set(hashes.values()))==231, "facce duplicate (231 voci)"
+        assert len(set(illus.values()))==231, "illustrazioni duplicate (231 voci)"
         extra=sorted(f for f in os.listdir(out) if f.endswith(".png") and f[:-4] not in set(slugs)|{slug(c["name"]) for c in TOKENS})
         assert not extra, ("png extra senza carta",extra)
         from collections import Counter
         print("palette audit:",dict(Counter("+".join(identity(c)) for c in cards)))
-        print("audit duplicati OK: 197 nomi/slug pool + 3 token, 200 facce/illustrazioni uniche, nessuna png extra")
+        print("audit duplicati OK: 231 nomi/slug, facce/illustrazioni uniche, nessuna png extra")
     print("generated",len(seen),"unique faces")
 
 

@@ -77,12 +77,12 @@ func show_lobby():
 	var info=Label.new(); info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; info.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	info.text="Crea una stanza e dai il codice all'amico, oppure entra col suo codice. Direttamente P2P, niente server e niente costi: il gioco prova ad aprire la porta sul router dell'host con UPnP automatico. Se UPnP non passa: port forwarding manuale UDP %d, oppure codice IPv6. Con CGNAT dell'operatore la connessione diretta puo' non passare proprio."%port
 	info.add_theme_font_size_override("font_size",24); info.add_theme_color_override("font_color",Color(0.9,0.88,0.8)); vb.add_child(info)
-	# selezione mazzo: salvato dal deckbuilder o uno dei 5 starter finali
+	# selezione mazzo: salvato dal deckbuilder o uno dei 6 starter finali (5 elementi + Omini)
 	var dl=Label.new(); dl.text="Il tuo mazzo:"; dl.add_theme_font_size_override("font_size",28); vb.add_child(dl)
 	deck_option=OptionButton.new(); deck_option.custom_minimum_size=Vector2(1000,64); deck_option.add_theme_font_size_override("font_size",28)
 	if game.custom_deck_names.size()==30: deck_option.add_item("Mazzo salvato dal deckbuilder (30 carte)",0)
-	var starter_ids={"Botanico":10,"Mente":11,"Sangue":12,"Luce":13,"Meccanico":14}
-	for e in ["Botanico","Mente","Sangue","Luce","Meccanico"]:
+	var starter_ids={"Botanico":10,"Mente":11,"Sangue":12,"Luce":13,"Meccanico":14,"Omini":15}
+	for e in ["Botanico","Mente","Sangue","Luce","Meccanico","Omini"]:
 		deck_option.add_item("Starter %s (30 carte, terreno %s)"%[e,game.STARTER_DECKS[e].terrain],starter_ids[e])
 	if game.STARTER_DECKS.has(game.chosen_starter):
 		for i in deck_option.item_count:
@@ -120,7 +120,7 @@ func set_status(s):
 func chosen_deck_names():
 	var id=deck_option.get_selected_id() if deck_option else 11
 	if id==0 and game.custom_deck_names.size()==30: return game.custom_deck_names.duplicate()
-	var starter_by_id={10:"Botanico",11:"Mente",12:"Sangue",13:"Luce",14:"Meccanico"}
+	var starter_by_id={10:"Botanico",11:"Mente",12:"Sangue",13:"Luce",14:"Meccanico",15:"Omini"}
 	if starter_by_id.has(id): return game.starter_deck_names(starter_by_id[id])
 	return game.starter_deck_names("Mente")
 
@@ -134,7 +134,7 @@ func refresh_terrain_options():
 			seen.append(n); terrain_option.add_item(n)
 	# preseleziona il terreno iniziale dello starter scelto
 	var id=deck_option.get_selected_id() if deck_option else 11
-	var starter_by_id={10:"Botanico",11:"Mente",12:"Sangue",13:"Luce",14:"Meccanico"}
+	var starter_by_id={10:"Botanico",11:"Mente",12:"Sangue",13:"Luce",14:"Meccanico",15:"Omini"}
 	if starter_by_id.has(id):
 		var want=game.STARTER_DECKS[starter_by_id[id]].terrain
 		for i in terrain_option.item_count:

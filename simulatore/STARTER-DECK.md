@@ -58,7 +58,7 @@ Generiche non-Terreno: 3. Splash: 0.
 ### Mente — terreno iniziale: Citta' del risentimento
 Terreni: Agora' dell'agape, Citta' del risentimento, Lago di ghiacciavite,
 Monti dei miracoli, Neroinina di Gulliver, Viadotto qualunque (generico). Strutture: Sala studi, Torre di controllo. Creature:
-Anziano, 2x Drago volante dei novi pensieri, 3x Fantamasma, 3x Fantasma della
+Anziano, 2x Drago volante dei novi pensieri, 3x Fantamasma, 3x Omino fantasma della
 spazzatura, Soldato di pietra (generica), Stregone della solitudine,
 2x Studioso generico. Magie: Bomba mentale, Endocanalizzatore, Inciampare,
 Manipolazione, Multa mentale, Pietra di Howller, Pietra di Pulsar (generica),
@@ -286,3 +286,48 @@ mediana 13 turni. Margine indicativo ±3 su 100. Dati:
 Buff prima/dopo (mazzo test con le 5 carte buffate vs starter Botanico,
 1000 partite, stessi semi): 34 → 40 vittorie su 100. Il confronto include
 anche globali-solo-scoperte e le altre regole nuove, non solo i buff.
+
+## Starter Omini — Leonardo 2026-12-20 (+ Cava di cristalli leggendaria)
+
+Sesto starter, multicolore dichiarato (non starter-elemento): Terreni
+Sangue/Botanico/Mente/Luce/Meccanico + generici, identità per lane (almeno
+un elemento in comune), generiche ovunque. Terreno iniziale: Ominopoli.
+Lista in `starter_deck.STARTER_OMINI` e `simulatore.DECKS["omini"]`
+(identiche), script `matchup_omini.py`, dati `starter-omini-dati.json`.
+Cava di cristalli è Terreno leggendario: singleton nel mazzo, unico in
+campo; costo 0 e identità generica sono interpretazioni dichiarate
+(costo/identità non detti da Leonardo).
+
+Terreni: Ominopoli (iniziale), Monti dei miracoli, Luria, Città del
+risentimento, Cava di cristalli, Praterie, Yorkweather City. Strutture:
+Casa di cura, Bordello immane. Creature: 2x Omino rosso, 2x Omino verde,
+2x Omino blu, Omino divertente, Omino nero, Omino pazzo, Omino del bene, Re omino,
+Omino di cristallo, Omino fantasma, Omino amore, Omino triste. Magie/reliquie: Regolatore MKULTRA,
+Macina omini, Stampante di omini, Duplicazione, 2x Affetto reciproco.
+
+Screen 400/pairing (2000 partite, semi 555000000+): lista iniziale con
+Omino del male+Omino del bene e senza Cava 55 su 100; Cava al posto di Yorkweather 58, di
+Caveau sinistro 55, di Praterie 56, di Città 56. Omino del male+Omino del bene a costo 0 sono
+il motore: toglierli entrambi scende a 37-40, togliere solo Omino del bene 43,
+solo Omino del male (dentro Omino pazzo) 50. Lista finale = Cava al posto di Caveau,
+Omino pazzo al posto di Omino del male.
+
+Validazione semi freschi 1000/pairing, posti scambiati, semi accoppiati,
+0 timeout, 0 crash (mirror incluso, mediana 16 turni, primo 49 su 100):
+
+| Avversario | Vittorie Omini su 1000 | su 100 | Mediana turni |
+|---|---:|---:|---:|
+| Botanico | 492 | 49 | 14 |
+| Mente | 501 | 50 | 13 |
+| Sangue | 470 | 47 | 15 |
+| Luce | 535 | 54 | 11 |
+| Meccanico | 510 | 51 | 12 |
+| **Totale** | **2508 su 5000** | **50** | — |
+
+Carte Omini quando giocate (5000 partite): Omino del bene 63 su 100 (2155 partite),
+Affetto reciproco 70 (1589), Re omino 66 (1300), Omino divertente 64
+(1521), Cava di cristalli 54 (1398), Stampante di omini 62 ma solo 115 partite,
+Regolatore MKULTRA mai giocato dall'IA (3 Meccanico con un solo Terreno
+Meccanico + cristalli: soglia IA o costo da rivedere con Leonardo, costi
+non cambiati). Casa di cura 42 e Bordello immane 47 quando giocati:
+strutture lente, non rotte.
