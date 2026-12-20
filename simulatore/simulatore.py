@@ -160,9 +160,9 @@ CARDS = {
  "Trasmigratore": C("Magia reliquia",{"Generico":1},0,0,{},"",False,{"reliquia":True}),
  # --- Carte nuove Leonardo 2026-12-20 12:56 (18 carte, pool 119) ---
  "Camera di prismi": C("Struttura",{"Mente":3,"Generico":2},0,0,{},0,"",False),
- "Fantasma della spazzatura": C("Creatura",{"Mente":2},2,1,{},"Fantasma",False),
+ "Fantasma della spazzatura": C("Creatura",{"Mente":2},1,1,{},"Fantasma",False),
  "Fantamasma": C("Creatura",{"Mente":2,"Generico":1},2,1,{},"Fantasma",False),
- "Legge caldaica": C("Magia normale",{"Mente":4,"Generico":1},0,0,{},"",False),
+ "Legge caldaica": C("Magia normale",{"Mente":5,"Generico":1},0,0,{},"",False),
  "Multa mentale": C("Magia reliquia",{"Mente":1,"Generico":3},0,0,{},"",False,{"reliquia":True}),
  "Cristallo di Botan": C("Magia oggetto",{"Mente":1},0,0,{},"",False),
  "Levitazione": C("Magia trappola",{"Mente":2},0,0,{},"",False),
@@ -172,10 +172,10 @@ CARDS = {
  "Agorà dell'agape": C("Terreno",{},0,0,{"Mente":2},2,"",False),
  "Drago volante dei novi pensieri": C("Creatura",{"Mente":3,"Generico":1},3,2,{},"Drago",False,{"trascendenza":True}),
  "Sismocronimetro alato": C("Creatura",{},0,1,{},"Congegno",False,{"trascendenza":True}),
- "Pietra di Howller": C("Magia reliquia",{"Mente":1},0,0,{},"",False,{"reliquia":True}),
+ "Pietra di Howller": C("Magia reliquia",{"Mente":2},0,0,{},"",False,{"reliquia":True}),
  "Banca di mana": C("Struttura",{"Generico":4},0,0,{},0,"",False),
- "Manipolazione": C("Magia rapida",{"Mente":3},0,0,{},"",False),
- "Legge imparziale": C("Magia reliquia",{"Generico":4},0,0,{},"",False,{"reliquia":True}),
+ "Manipolazione": C("Magia rapida",{"Mente":3,"Generico":1},0,0,{},"",False),
+ "Legge imparziale": C("Magia reliquia",{"Mente":2,"Generico":3},0,0,{},"",False,{"reliquia":True}),
  "Sfondacatrami": C("Magia normale",{"Mente":2,"Generico":1},0,0,{},"",False),
  # --- Carte nuove Leonardo 2026-12-20 (16 carte, pool 135) ---
  # Incantesimo: nuovo tipo, si attacca a un Terreno (lane) per N turni del
@@ -191,15 +191,15 @@ CARDS = {
  "Serenità": C("Incantesimo",{"Luce":1,"Generico":2},0,0,{},"",False,{"durata":4}),
  "Naturalizzare": C("Incantesimo",{"Botanico":1,"Generico":2},0,0,{},"",False,{"durata":3}),
  "Necrosi": C("Incantesimo",{"Sangue":1,"Generico":2},0,0,{},"",False,{"durata":3}),
- "Igiene mentale": C("Magia normale",{"Mente":2},0,0,{},"",False),
+ "Igiene mentale": C("Magia normale",{"Mente":2,"Generico":1},0,0,{},"",False),
  "Bisturi di mana": C("Magia oggetto",{"Mente":2},0,0,{},"",False),
- "Ansiolitico d'emergenza": C("Magia rapida",{"Mente":2},0,0,{},"",False),
+ "Ansiolitico d'emergenza": C("Magia rapida",{"Mente":2,"Generico":1},0,0,{},"",False),
  "Elisir abietto": C("Magia normale",{"Generico":3},0,0,{},"",False),
  "Testuggine temporale": C("Creatura",{"Mente":4},2,4,{},"Bestia",False,
    {"non_copribile":True,"incorruttibile":True}),
- "Anziano": C("Creatura",{"Mente":1},1,1,{},"Umano",False),
+ "Anziano": C("Creatura",{"Mente":1,"Generico":1},1,1,{},"Umano",False),
  "Architettare": C("Magia normale",{"Luce":2},0,0,{},"",False),
- "Stregone della solitudine": C("Creatura",{"Mente":2,"Generico":1},2,2,{},"Umano Stregone",False),
+ "Stregone della solitudine": C("Creatura",{"Mente":2,"Generico":1},2,1,{},"Umano Stregone",False),
  "Endocanalizzatore": C("Magia reliquia",{"Mente":2,"Generico":1},0,0,{},"",False,{"reliquia":True}),
 }
 def ctype(n): return CARDS[n][0]
@@ -405,6 +405,13 @@ BAL={
  "rosario_bonus":1,  # BAL Rosario +2/+2 -> +1/+1
  "bolle_token":1,  # BAL Bolle morte: 2 token Bollicine -> 1
  "negania_mana_per_lane":1,  # BAL Negania: max +1 mana per lane (non si cumula)
+ # Piano bilanciamento Mente 2026-12-20 (leve accettate da Leonardo):
+ "anziano_cap_turno":1,      # Osserva 1 solo alla prima pesca del turno (per copia)
+ "stregone_cap_turno":1,     # spostamento gratis 1 volta/turno (per copia)
+ "fantasma_cap":3,           # tetto incrementi attacco (0=nessun tetto)
+ "bisturi_sconto":1,"bisturi_cumulabile":0,         # sconto generico (era 2, cumulabile; ora 1, non cumulabile)
+ "multa_mantenimento_vita":1,# mantenimento Multa: 1 vita/turno o si distrugge
+ "endo_paga_alla_pesca":1,   # Endocanalizzatore: paga 1 Mente alla pesca (debito su produzione)
 }
 # Costi divergenti da ../carte-testi.json (bilanciamento approvato):
 # il test di coerenza li ammette solo se elencati qui. Da portare in
@@ -471,7 +478,7 @@ class Creature:
      "suspended","covered_turns","raff_turns","exp","double_temp","vc_timer","attacked_by","uid","stolen",
      "prione","ossessione","studia","studia_turns","studiato","dolore","rianimare","card_name",
      "trascendenza_dyn","atk_perm","base_atk_override","viaggiato_turno","vege_stolen",
-     "pacifizzata","furiosa","aura_hp_serenita")
+     "pacifizzata","furiosa","aura_hp_serenita","anziano_turno","stregone_turno")
     def __init__(s,name,lane,token=False,origin=None):
         _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.card_name=name  # carta originale: le trasformazioni rinominano name
@@ -485,6 +492,7 @@ class Creature:
         s.studiato=False; s.dolore=False; s.rianimare=False; s.trascendenza_dyn=False
         s.atk_perm=0; s.base_atk_override=None; s.viaggiato_turno=-1; s.vege_stolen=False
         s.pacifizzata=False; s.furiosa=False; s.aura_hp_serenita=0
+        s.anziano_turno=-1; s.stregone_turno=-1
     @property
     def atk(s):
         if s.base_atk_override is not None: base=s.base_atk_override
@@ -559,7 +567,9 @@ class Player:
         s.conoscenza_vista=[]  # ultime carte viste espandendo (solo registro)
         s.esilio=[]  # [(carta, turno in cui giocabile a costo zero)] Agorrare
         s.free_cast=[]  # nomi carte esiliate giocate a costo zero questo turno
-        s.bisturi_discount=0; s.bisturi_turn=-1  # Bisturi di mana: sconto fino a fine turno
+        s.bisturi_discount=0; s.bisturi_turn=-1  # legacy, non usato
+        s.bisturi_in_campo=0  # Bisturi resta in campo (testo/Godot): sconto continuo
+        s.endo_debt=0  # Endocanalizzatore pagato alla pesca, scalato dalla produzione
     def capacity(s):
         cap=0
         for ln in s.lanes:
@@ -605,7 +615,7 @@ class Player:
     def all_structures(s): return [st for ln in s.lanes for st in ln.structures]
     def has_bonosma(s): return any(c.name=="Bonosmaitropekia" and not c.suspended for c in s.all_creatures())
     def card_count(s):
-        n=len(s.deck)+len(s.hand)+len(s.grave)+len(s.reliquie)+len(s.esilio)
+        n=len(s.deck)+len(s.hand)+len(s.grave)+len(s.reliquie)+len(s.esilio)+s.bisturi_in_campo
         for ln in s.lanes:
             n+=(1 if ln.terrain else 0)+len(ln.structures)+(1 if ln.trap else 0)+len(ln.enchantments)
             n+=sum(1 for c in ln.creatures if not c.token)
@@ -694,10 +704,11 @@ class Game:
         marino (-1 generico a magie Mente), cumulativi, generico minimo 0."""
         if name in p.free_cast: return {}  # Agorrare: costo zero nel turno indicato
         cost=dict(ccost(name))
-        if is_magia(name) and name!="Bisturi di mana" \
-           and p.bisturi_turn==s.turn and p.bisturi_discount>0 and cost.get("Generico",0)>0:
-            # Bisturi di mana: Magie in mano -2 generico fino a fine turno
-            cost["Generico"]=max(0,cost["Generico"]-p.bisturi_discount)
+        if is_magia(name) and p.reliquie and p.bisturi_in_campo>0 and cost.get("Generico",0)>0:
+            # Bisturi di mana in campo + una reliquia: Magie in mano
+            # -1 generico continuo, NON cumulabile tra copie
+            _disc=BAL["bisturi_sconto"]*(p.bisturi_in_campo if BAL["bisturi_cumulabile"] else 1)
+            cost["Generico"]=max(0,cost["Generico"]-_disc)
             if cost["Generico"]==0: del cost["Generico"]
         if ctype(name)=="Magia reliquia" and cost.get("Generico",0)>0:
             # Fantamasma studiato: reliquie -1 generico ciascuna, cumulativo
@@ -733,7 +744,8 @@ class Game:
         counter, anche se poi annullata); non per riusi Monti."""
         for cr in p.all_creatures():
             if cr.name=="Fantasma della spazzatura" and not cr.suspended:
-                cr.atk_perm+=1; p.effects["fantasma_spazzatura"]+=1
+                if not BAL["fantasma_cap"] or cr.atk_perm<BAL["fantasma_cap"]:
+                    cr.atk_perm+=1; p.effects["fantasma_spazzatura"]+=1
             if cr.name=="Drago volante dei novi pensieri" and not cr.suspended:
                 cr.temp_atk+=1; cr.temp_hp+=1; cr.maxhp+=1; cr.hp+=1
                 p.effects["drago_novi_pensieri"]+=1
@@ -815,14 +827,28 @@ class Game:
         for cr in list(p.all_creatures()):
             if s.winner is not None: return
             if cr.name=="Anziano" and not cr.suspended and p.deck:
+                if BAL["anziano_cap_turno"] and cr.anziano_turno==s.turn: continue
+                cr.anziano_turno=s.turn
                 s.osserva(p,1); p.effects["anziano_osserva"]+=1
         for cr in list(p.all_creatures()):
             if s.winner is not None: return
             if cr.name=="Stregone della solitudine" and not cr.suspended:
+                if BAL["stregone_cap_turno"] and cr.stregone_turno==s.turn: continue
+                cr.stregone_turno=s.turn
                 s.stregone_move(p,opp)
         for _ in range(p.reliquie.count("Endocanalizzatore")):
             if s.winner is not None: return
-            if p.mana.get("Mente",0)<1: continue
+            # Peschi: paghi: danni. Se la produzione del turno non e' ancora
+            # avvenuta, il 1 Mente si scala dalla produzione di questo turno
+            # (debito), purche' un Terreno/reliquia produca Mente.
+            _debito=False
+            if p.mana.get("Mente",0)<1:
+                if not BAL["endo_paga_alla_pesca"]: continue
+                _prod_mente=sum(s.lane_production(ln).get("Mente",0)
+                                for ln in p.lanes if ln.terrain and ln.age>=1)
+                _prod_mente+=p.reliquie.count("Pietra di Howller")
+                if _prod_mente<=p.endo_debt: continue
+                _debito=True; p.mana["Mente"]=p.mana.get("Mente",0)+1
             if opp.life>2:
                 # non bruciare il Mente che rende giocabile una carta in mano
                 before={i for i,c in enumerate(p.hand) if ctype(c)!="Terreno"
@@ -831,8 +857,11 @@ class Game:
                 after={i for i,c in enumerate(p.hand) if ctype(c)!="Terreno"
                        and s.can_pay(p,s.card_cost(p,c))}
                 p.mana=saved
-                if before-after and p.mana.get("Mente",0)<3: continue
+                if before-after and p.mana.get("Mente",0)<3:
+                    if _debito: p.mana["Mente"]-=1
+                    continue
             p.mana["Mente"]-=1; p.effects["endocanalizzatore"]+=1
+            if _debito: p.endo_debt+=1; p.effects["endocanalizzatore_debito"]+=1
             s.damage_player(opp,2,"Endocanalizzatore")
     def stregone_move(s,p,opp):
         """Sposta la miglior coppia (creatura, struttura) nella stessa lane
@@ -1309,6 +1338,11 @@ class Game:
                         p.mana["Mente"]+=n_stud; p.effects["agora_produzione"]+=n_stud
                 if ln.terrain=="Promontorio Fatato" and p.mana.get("Botanico",0)>0 and p.vegetali<p.capacity():
                     p.mana["Botanico"]-=1; p.gain_veg(1,"Promontorio Fatato")
+        if p.endo_debt:
+            # Endocanalizzatore pagato alla pesca: scala dalla produzione
+            _take=min(p.endo_debt,p.mana.get("Mente",0))
+            p.mana["Mente"]=p.mana.get("Mente",0)-_take; p.endo_debt-=_take
+            if p.endo_debt: p.endo_debt=0  # produzione cambiata: debito condonato (dichiarato)
         # Mantenimenti (non pagati = permanente nel cimitero; assunzione README)
         for i,ln in enumerate(p.lanes):
             if ln.terrain=="Giardini superiori":
@@ -1329,6 +1363,14 @@ class Game:
                 else:
                     s.remove_terrain(p,i); p.effects["neroinina_persa"]+=1
         for r in list(p.reliquie):
+            if r=="Multa mentale" and BAL["multa_mantenimento_vita"]:
+                # Mantenimento 1 vita/turno (decisione Leonardo): IA paga
+                # se vita>4, altrimenti la Multa si distrugge.
+                if p.life>4:
+                    p.life-=BAL["multa_mantenimento_vita"]; p.effects["multa_mantenimento"]+=1
+                else:
+                    p.reliquie.remove(r); p.grave.append(r)
+                    p.effects["multa_distrutta_mantenimento"]+=1
             if r=="Globo della piramide":
                 # IA: paga solo se il blocco attacchi la favorisce
                 my_atk=sum(c.atk for c in p.all_creatures() if not c.covered)
@@ -2019,10 +2061,10 @@ class Game:
                         s.draw_card(p,card); s.gain_life(p,2,card)
                         p.effects["igiene_mentale"]+=1
             elif card=="Bisturi di mana":
-                saving=sum(min(2,ccost(c).get("Generico",0)) for c in p.hand
+                saving=sum(min(BAL["bisturi_sconto"],ccost(c).get("Generico",0)) for c in p.hand
                            if c!=card and is_magia(c))
-                if p.reliquie and not secondary and saving>=3:
-                    effect=lambda: None  # sconto in oggetto_effect (riuso Monti)
+                if p.reliquie and saving>=2:
+                    effect=lambda: None  # resta in campo: sconto continuo
             elif card=="Ansiolitico d'emergenza":
                 if p.reliquie:
                     t=s.spell_target(opp,lambda c:c.atk>=2 and not c.pacifizzata
@@ -2090,6 +2132,9 @@ class Game:
                         p.grave.append(card); continue  # nessun bersaglio legale: si risolve a vuoto
                 if cextra(card).get("reliquia") or kind=="Incantesimo":
                     effect()  # resta in campo (reliquia / sul Terreno)
+                elif card=="Bisturi di mana":
+                    p.bisturi_in_campo+=1; effect()  # resta in campo (testo)
+                    s.oggetto_effect(p,opp,card)
                 else:
                     p.grave.append(card); effect()
                     if kind in ("Magia oggetto","Magia oggetto reliquia"):
@@ -2177,9 +2222,7 @@ class Game:
         for _ in range(uses):
             if card=="Bisturi di mana":
                 if p.reliquie:
-                    # Magie in mano -2 generico fino a fine turno (il riuso
-                    # Monti cumula lo sconto, come ripete gli altri oggetti)
-                    p.bisturi_discount+=2; p.bisturi_turn=s.turn
+                    # sconto continuo in card_cost, non cumulabile
                     p.effects["bisturi_sconto"]+=1
             elif card=="Cristallo di Botan":
                 if len(p.hand)>=2:

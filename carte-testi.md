@@ -601,9 +601,9 @@ Struttura · 3 Mente, 2 Generico · stato: definitiva
 Innesco — Quando una creatura viene coperta da questa Struttura, diventa Depressa. Continuo — Finché una creatura Depressa è coperta da questa Struttura, l'avversario non può attivare Magie trappola.
 
 ### Fantasma della spazzatura
-Creatura · Fantasma · 2 Mente 2/1 · stato: definitiva
+Creatura · Fantasma · 2 Mente 1/1 · stato: definitiva
 
-Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente.
+Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente, fino a un massimo di +3 attacco da questa abilità.
 
 ### Fantamasma
 Creatura · Fantasma · 2 Mente, 1 Generico 2/1 · stato: definitiva
@@ -611,14 +611,14 @@ Creatura · Fantasma · 2 Mente, 1 Generico 2/1 · stato: definitiva
 Continuo — Se questa creatura ha completato uno Studio, ha Incorruttibile e le Magie reliquia che giochi costano 1 mana generico in meno. Lo sconto si cumula; il costo generico non scende sotto 0.
 
 ### Legge caldaica
-Magia normale · 4 Mente, 1 Generico · stato: definitiva
+Magia normale · 5 Mente, 1 Generico · stato: definitiva
 
 Osserva 3. Pesca tre carte.
 
 ### Multa mentale
 Magia reliquia · 1 Mente, 3 Generico · stato: definitiva
 
-Reliquia. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi colore. Se non lo fa, guadagni 1 vita.
+Reliquia. Mantenimento — All'inizio della tua fase Mantenimenti normali, paga 1 vita o distruggi questa carta. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi colore. Se non lo fa, guadagni 1 vita.
 
 ### Cristallo di Botan
 Magia oggetto · 1 Mente · stato: definitiva
@@ -661,7 +661,7 @@ Creatura · Congegno · — 0/1 · stato: definitiva
 Trascendenza.
 
 ### Pietra di Howller
-Magia reliquia · 1 Mente · stato: definitiva
+Magia reliquia · 2 Mente · stato: definitiva
 
 Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Mente.
 
@@ -671,12 +671,12 @@ Struttura · 4 Generico · stato: definitiva
 Continuo — Alla fine del tuo turno, conserva in questa Struttura fino a 3 mana non speso di qualsiasi colore invece di farlo bruciare; il resto brucia. Il mana conservato può essere speso in qualsiasi momento successivo e quello non speso si aggiunge alla tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, il mana conservato va perso.
 
 ### Manipolazione
-Magia rapida · 3 Mente · stato: definitiva
+Magia rapida · 3 Mente, 1 Generico · stato: definitiva
 
 Rapida, Counter — Annulla una Magia o una creatura avversaria mentre viene giocata: non si risolve né entra in campo e va al cimitero del proprietario.
 
 ### Legge imparziale
-Magia reliquia · 4 Generico · stato: definitiva
+Magia reliquia · 2 Mente, 3 Generico · stato: definitiva
 
 Reliquia. Continuo — Ogni giocatore deve pagare 1 mana generico per ogni creatura che dichiara attaccante. Chi non può pagare non può dichiarare quell'attaccante.
 
@@ -686,14 +686,14 @@ Magia normale · 2 Mente, 1 Generico · stato: definitiva
 Distruggi una Magia reliquia bersaglio.
 
 ### Anziano
-Creatura · Umano · 1 Mente 1/1 · stato: definitiva
+Creatura · Umano · 1 Mente, 1 Generico 1/1 · stato: definitiva
 
-Innesco — Ogni volta che peschi una carta, Osserva 1.
+Innesco — La prima volta che peschi una carta in ogni turno, Osserva 1.
 
 ### Stregone della solitudine
-Creatura · Umano Stregone · 2 Mente, 1 Generico 2/2 · stato: definitiva
+Creatura · Umano Stregone · 2 Mente, 1 Generico 2/1 · stato: definitiva
 
-Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — Ogni volta che peschi una carta, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola: non paghi il costo di spostamento e non usi lo spostamento del turno.
+Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola: non paghi il costo di spostamento e non usi lo spostamento del turno.
 
 ### Testuggine temporale
 Creatura · Bestia · 4 Mente 2/4 · stato: definitiva
@@ -706,21 +706,21 @@ Incantesimo · 1 Mente, 2 Generico · stato: definitiva
 Incantesimo su un Terreno bersaglio per 3 turni. Quando giochi questa carta, scegli un tipo di mana prodotto da quel Terreno. Continuo — Quel Terreno produce 1 mana in meno del tipo scelto, minimo 0. La produzione ridotta non cambia l'identità di mana del Terreno.
 
 ### Igiene mentale
-Magia normale · 2 Mente · stato: definitiva
+Magia normale · 2 Mente, 1 Generico · stato: definitiva
 
 Se controlli una Magia reliquia, pesca una carta e guadagni 2 vita.
 
 ### Bisturi di mana
 Magia oggetto · 2 Mente · stato: definitiva
 
-Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 2 mana generico in meno. Si cumula; il costo generico non scende sotto 0.
+Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 1 mana generico in meno. Non si cumula con altre copie di Bisturi di mana; il costo generico non scende sotto 0.
 
 ### Ansiolitico d'emergenza
-Magia rapida · 2 Mente · stato: definitiva
+Magia rapida · 2 Mente, 1 Generico · stato: definitiva
 
 Rapida — Se controlli una Magia reliquia, Pacifizza una creatura bersaglio.
 
 ### Endocanalizzatore
 Magia reliquia · 2 Mente, 1 Generico · stato: definitiva
 
-Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente. Se lo fai, infliggi 2 danni a un giocatore bersaglio.
+Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente. Se lo fai, infliggi 2 danni a un giocatore bersaglio. Se peschi prima della tua fase Produzioni, puoi pagare con il mana Mente che produrrai in quel turno: quel mana viene scalato dalle tue Produzioni.

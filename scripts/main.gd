@@ -199,10 +199,10 @@ func card_pool():
 	C("Inciampare","Magia normale",{"Mente":1,"Generico":3},"Manda al cimitero una creatura bersaglio. Non è danno: Incorruttibile la impedisce, Ossessione si applica normalmente."),
 	# --- Carte nuove Leonardo 2026-12-20 12:56 (18 carte, pool 119) ---
 	C("Camera di prismi","Struttura",{"Mente":3,"Generico":2},"Innesco — Quando una creatura viene coperta da questa Struttura, diventa Depressa. Continuo — Finché una creatura Depressa è coperta da questa Struttura, l'avversario non può attivare Magie trappola."),
-	C("Fantasma della spazzatura","Creatura",{"Mente":2},"Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente.",2,1,{},0,"Fantasma"),
+	C("Fantasma della spazzatura","Creatura",{"Mente":2},"Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente, fino a un massimo di +3 attacco da questa abilità.",1,1,{},0,"Fantasma"),
 	C("Fantamasma","Creatura",{"Mente":2,"Generico":1},"Continuo — Se questa creatura ha completato uno Studio, ha Incorruttibile e le Magie reliquia che giochi costano 1 mana generico in meno. Lo sconto si cumula; il costo generico non scende sotto 0.",2,1,{},0,"Fantasma"),
-	C("Legge caldaica","Magia normale",{"Mente":4,"Generico":1},"Osserva 3. Pesca tre carte."),
-	C("Multa mentale","Magia reliquia",{"Mente":1,"Generico":3},"Reliquia. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi colore. Se non lo fa, guadagni 1 vita."),
+	C("Legge caldaica","Magia normale",{"Mente":5,"Generico":1},"Osserva 3. Pesca tre carte."),
+	C("Multa mentale","Magia reliquia",{"Mente":1,"Generico":3},"Reliquia. Mantenimento — All'inizio della tua fase Mantenimenti normali, paga 1 vita o distruggi questa carta. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi colore. Se non lo fa, guadagni 1 vita."),
 	C("Cristallo di Botan","Magia oggetto",{"Mente":1},"Costo aggiuntivo: scarta due carte. Aggiungi 3 mana Mente."),
 	C("Levitazione","Magia trappola",{"Mente":2},"Trappola — Quando l'avversario gioca una Magia con un bersaglio, puoi rivelare questa carta. Se lo fai, questa carta va al cimitero e scegli un nuovo bersaglio legale per quella Magia."),
 	C("Agorrare","Magia trappola",{"Mente":1},"Trappola — Quando subisci danno diretto da un attacco, rivela questa carta: esilia una carta Magia dalla tua mano. Al tuo prossimo turno puoi giocare quella carta senza pagarne il costo di mana, rispettando le normali regole di tempo. Poi questa carta va al cimitero."),
@@ -211,28 +211,28 @@ func card_pool():
 	C("Agorà dell'agape","Terreno",{},"Continuo — Ogni creatura in questa lane che ha completato uno Studio fa produrre a questo Terreno 1 mana Mente aggiuntivo.",0,0,{"Mente":2},2),
 	C("Drago volante dei novi pensieri","Creatura",{"Mente":3,"Generico":1},"Trascendenza. Innesco — Ogni volta che giochi una Magia, questa creatura ha +1/+1 fino alla fine del turno.",3,2,{},0,"Drago"),
 	C("Sismocronimetro alato","Creatura",{},"Trascendenza.",0,1,{},0,"Congegno"),
-	C("Pietra di Howller","Magia reliquia",{"Mente":1},"Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Mente."),
+	C("Pietra di Howller","Magia reliquia",{"Mente":2},"Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Mente."),
 	C("Banca di mana","Struttura",{"Generico":4},"Continuo — Alla fine del tuo turno, conserva in questa Struttura fino a 3 mana non speso di qualsiasi colore invece di farlo bruciare; il resto brucia. Il mana conservato può essere speso in qualsiasi momento successivo e quello non speso si aggiunge alla tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, il mana conservato va perso."),
-	C("Manipolazione","Magia rapida",{"Mente":3},"Rapida, Counter — Annulla una Magia o una creatura avversaria mentre viene giocata: non si risolve né entra in campo e va al cimitero del proprietario."),
-	C("Legge imparziale","Magia reliquia",{"Generico":4},"Reliquia. Continuo — Ogni giocatore deve pagare 1 mana generico per ogni creatura che dichiara attaccante. Chi non può pagare non può dichiarare quell'attaccante."),
+	C("Manipolazione","Magia rapida",{"Mente":3,"Generico":1},"Rapida, Counter — Annulla una Magia o una creatura avversaria mentre viene giocata: non si risolve né entra in campo e va al cimitero del proprietario."),
+	C("Legge imparziale","Magia reliquia",{"Mente":2,"Generico":3},"Reliquia. Continuo — Ogni giocatore deve pagare 1 mana generico per ogni creatura che dichiara attaccante. Chi non può pagare non può dichiarare quell'attaccante."),
 	C("Sfondacatrami","Magia normale",{"Mente":2,"Generico":1},"Distruggi una Magia reliquia bersaglio."),
 	# --- Carte nuove Leonardo 2026-12-20 (16 carte, pool 135) ---
-	C("Ripristino creature","Magia normale",{"Luce":1,"Generico":2},"Tutte le tue creature recuperano tutta la vita."),
-	C("Ripristino strutture","Magia normale",{"Generico":4},"Tutte le tue Strutture vengono riparate: rimuovi tutti i colpi subiti."),
+	C("Ripristino creature","Magia normale",{"Luce":1,"Generico":2},"Cura tutte le creature che controlli, coperte o scoperte."),
+	C("Ripristino strutture","Magia normale",{"Generico":4},"Cura tutte le Strutture che controlli."),
 	C("Cannibale di pietra","Creatura",{"Generico":4},"Innesco — Quando questa creatura va al cimitero, distruggi una Magia reliquia bersaglio.",3,5,{},0,"Golem"),
-	C("Pioggia","Magia incantesimo",{"Mente":1,"Generico":2},"Incantesimo su un Terreno bersaglio (tuo o avversario) per 3 turni: quel Terreno produce 1 mana in meno di un tipo scelto quando lo giochi (minimo 0)."),
-	C("Serenità","Magia incantesimo",{"Luce":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 4 turni. Continuo — Le creature in questa lane hanno +2 vita massima."),
-	C("Naturalizzare","Magia incantesimo",{"Botanico":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 3 turni: quel Terreno produce 1 mana Botanico aggiuntivo."),
-	C("Necrosi","Magia incantesimo",{"Sangue":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 3 turni: all'inizio della fase Effetti continuativi del controllore di quel Terreno, ogni creatura in quel Terreno subisce 1 danno."),
-	C("Igiene mentale","Magia normale",{"Mente":2},"Puoi giocarla solo se controlli una Magia reliquia. Pesca una carta e guadagni 2 vita."),
-	C("Bisturi di mana","Magia oggetto",{"Mente":2},"Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le Magie nella tua mano costano 2 mana generico in meno (minimo 0 generico)."),
-	C("Ansiolitico d'emergenza","Magia rapida",{"Mente":2},"Rapida. Puoi giocarla solo se controlli una Magia reliquia. Pacifizza una creatura bersaglio: non può attaccare (resta Pacifizzata finché è in campo)."),
-	C("Elisir abietto","Magia normale",{"Generico":3},"Una creatura bersaglio diventa Furiosa: deve attaccare in ogni fase di combattimento del suo controllore, se può farlo (resta Furiosa finché è in campo; Furiosa non modifica attacco o vita)."),
-	C("Testuggine temporale","Creatura",{"Mente":4},"Non può essere coperta da una Struttura. Incorruttibile. Innesco — Ogni volta che subisce danno, pesca una carta.",2,4,{},0,"Bestia"),
-	C("Anziano","Creatura",{"Mente":1},"Innesco — Ogni volta che peschi una carta, Osserva 1.",1,1,{},0,"Umano"),
-	C("Architettare","Magia normale",{"Luce":2},"Metti nella tua mano una carta Struttura dal tuo cimitero."),
-	C("Stregone della solitudine","Creatura",{"Mente":2,"Generico":1},"All'evocazione pesca una carta (solo allora). Ogni volta che peschi, puoi spostare una tua creatura scoperta in una tua Struttura (coperta).",2,2,{},0,"Umano Stregone"),
-	C("Endocanalizzatore","Magia reliquia",{"Mente":2,"Generico":1},"Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente: infliggi 2 danni a un giocatore bersaglio."),
+	C("Pioggia","Incantesimo",{"Mente":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 3 turni. Quando giochi questa carta, scegli un tipo di mana prodotto da quel Terreno. Continuo — Quel Terreno produce 1 mana in meno del tipo scelto, minimo 0. La produzione ridotta non cambia l'identità di mana del Terreno."),
+	C("Serenità","Incantesimo",{"Luce":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 4 turni. Continuo — Le creature in questa lane hanno +2 vita massima."),
+	C("Naturalizzare","Incantesimo",{"Botanico":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 3 turni. Continuo — Questo Terreno produce 1 mana Botanico aggiuntivo. La produzione aggiuntiva non cambia l'identità di mana del Terreno."),
+	C("Necrosi","Incantesimo",{"Sangue":1,"Generico":2},"Incantesimo su un Terreno bersaglio per 3 turni. Innesco — All'inizio del turno del controllore di questo Terreno, ogni creatura in questa lane, coperta o scoperta, subisce 1 danno."),
+	C("Igiene mentale","Magia normale",{"Mente":2,"Generico":1},"Se controlli una Magia reliquia, pesca una carta e guadagni 2 vita."),
+	C("Bisturi di mana","Magia oggetto",{"Mente":2},"Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 1 mana generico in meno. Non si cumula con altre copie di Bisturi di mana; il costo generico non scende sotto 0."),
+	C("Ansiolitico d'emergenza","Magia rapida",{"Mente":2,"Generico":1},"Rapida — Se controlli una Magia reliquia, Pacifizza una creatura bersaglio."),
+	C("Elisir abietto","Magia normale",{"Generico":3},"Una creatura bersaglio diventa Furiosa."),
+	C("Testuggine temporale","Creatura",{"Mente":4},"Non può essere coperta da una Struttura. Incorruttibile. Innesco — Ogni volta che questa creatura subisce danno, pesca una carta, anche se quel danno la uccide.",2,4,{},0,"Bestia"),
+	C("Anziano","Creatura",{"Mente":1,"Generico":1},"Innesco — La prima volta che peschi una carta in ogni turno, Osserva 1.",1,1,{},0,"Umano"),
+	C("Architettare","Magia normale",{"Luce":2},"Riprendi in mano una carta Struttura bersaglio dal tuo cimitero."),
+	C("Stregone della solitudine","Creatura",{"Mente":2,"Generico":1},"Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola: non paghi il costo di spostamento e non usi lo spostamento del turno.",2,1,{},0,"Umano Stregone"),
+	C("Endocanalizzatore","Magia reliquia",{"Mente":2,"Generico":1},"Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente. Se lo fai, infliggi 2 danni a un giocatore bersaglio. Se peschi prima della tua fase Produzioni, puoi pagare con il mana Mente che produrrai in quel turno: quel mana viene scalato dalle tue Produzioni."),
 ]
 
 func identity(card):
@@ -2394,7 +2394,7 @@ func make_deck(side=1):
 	deck.shuffle(); return deck
 
 func new_player(side=1):
-	return {"life":22,"conoscenza":0,"deck":make_deck(side),"hand":[],"mana":{},"vegetali":0,"ingranaggi":0,"lanes":[null,null,null],"graveyard":[],"objects":[],"germoglia":0,"rinvigorisci":0,"objects_used":0,"monti_bonus":0,"convert_turn":-1,"conoscenza_look_turn":-1,"espansioni":0,"esilio":[]}
+	return {"life":22,"conoscenza":0,"deck":make_deck(side),"hand":[],"mana":{},"vegetali":0,"ingranaggi":0,"lanes":[null,null,null],"graveyard":[],"objects":[],"germoglia":0,"rinvigorisci":0,"objects_used":0,"monti_bonus":0,"convert_turn":-1,"endo_debt":0,"conoscenza_look_turn":-1,"espansioni":0,"esilio":[]}
 
 func new_game():
 	players=[new_player(0),new_player(1)]
@@ -2537,7 +2537,7 @@ func spawn_creature(side,lane,card,free=false):
 	var idx=st.creatures.size()
 	node.position=lane_pos(side,lane)+creature_slot_pos(side,idx)
 	add_child(node)
-	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false}
+	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0}
 	play_sfx("creature",-6.0)
 	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
 	log_msg("🐾 %s evoca %s in lane %d (%d/%d)"%[who(side),card.name,lane+1,eff_atk(cr),eff_max_hp(cr)])
@@ -3847,9 +3847,21 @@ func run_phase(side):
 			if o.card.name=="Pietra di legno" and side==1 and players[1].life>5:
 				# IA attiva Pietra di legno in Produzioni: +1 elemento, -1 vita
 				damage_player(1,1,"Pietra di legno"); choose_element_mana(side,1,"Pietra di legno",o.card)
+		if players[side].get("endo_debt",0)>0:
+			var take=min(players[side].endo_debt,players[side].mana.get("Mente",0))
+			players[side].mana["Mente"]=players[side].mana.get("Mente",0)-take
+			players[side].endo_debt-=take
+			log_msg("🔌 Endocanalizzatore: debito alla pesca saldato, -%d mana Mente dalle Produzioni"%take)
+			players[side].endo_debt=0
 	elif ph=="Mantenimenti normali":
 		log_msg("🧾 Mantenimenti normali verificati per "+who(side))
 		for o in players[side].objects.duplicate():
+			if o.card.name=="Multa mentale":
+				var mobj=o
+				upkeep_choice(side,o.card,"Paga 1 vita",
+					func(): damage_player(side,1,"mantenimento Multa mentale"); log_msg("🧾 Multa mentale mantenuta: -1 vita"),
+					func(): destroy_object(side,mobj,"mantenimento non pagato"),
+					players[side].life>4)
 			if o.card.name=="Globo della piramide":
 				var obj=o
 				upkeep_choice(side,o.card,"Paga 1 vita",
@@ -5776,7 +5788,7 @@ func resolve_magic_full(side,card,lane,target_side=-1):
 			"Bisturi di mana":
 				players[side].objects.append({"card":card,"node":null,"side":side,"lane":lane})
 				fx(Vector3(18.7,1.8,2.5 if side==0 else -2.5),Color(0.55,0.8,1),"halo","BISTURI")
-				log_msg("🔪 Bisturi di mana in campo per %s: con una reliquia, Magie in mano -2 generico"%who(side))
+				log_msg("🔪 Bisturi di mana in campo per %s: con una reliquia, Magie in mano -1 generico (non cumulabile)"%who(side))
 			"Ansiolitico d'emergenza":
 				if levitazione_target!=null and levitazione_target is Dictionary and levitazione_target.has("hp"):
 					var lcr=levitazione_target; levitazione_target=null
@@ -6431,12 +6443,27 @@ func stregone_offer(side):
 	show_choice("Stregone della solitudine: hai pescato, sposti una creatura in una Struttura?",opts)
 
 func endocanalizzatore_offer(side,obj):
+	# Peschi: paghi: danni. Se le Produzioni non sono ancora avvenute,
+	# il 1 Mente si scala dalla produzione di questo turno (debito),
+	# purche' un Terreno/reliquia produca Mente.
+	var debito=false
 	if players[side].mana.get("Mente",0)<1:
-		log_msg("🔌 Endocanalizzatore: hai pescato ma non hai 1 mana Mente da pagare"); return
+		var prod_mente=0
+		for lane in players[side].lanes:
+			if lane and lane.age>0: prod_mente+=lane.card.prod.get("Mente",0)
+		for o in players[side].objects:
+			if o.card.name=="Pietra di Howller": prod_mente+=1
+		if prod_mente<=players[side].get("endo_debt",0):
+			log_msg("🔌 Endocanalizzatore: hai pescato ma non hai 1 mana Mente da pagare"); return
+		debito=true
 	var do_it=func():
-		if players[side].mana.get("Mente",0)<1:
+		if debito:
+			players[side].endo_debt=players[side].get("endo_debt",0)+1
+			log_msg("🔌 Endocanalizzatore: 1 Mente pagato alla pesca, scalato dalle Produzioni di questo turno")
+		elif players[side].mana.get("Mente",0)<1:
 			log_msg("🔌 Endocanalizzatore: mana Mente non più disponibile"); return
-		pay(side,{"Mente":1})
+		else:
+			pay(side,{"Mente":1})
 		fx(node_pos_of(obj)+Vector3(0,1.8,0),Color(0.55,0.8,1),"burst","2 DANNI")
 		play_sfx("magic",-5.0)
 		log_msg("🔌 Endocanalizzatore: %s paga 1 Mente, 2 danni a %s"%[who(side),who(1-side)])
@@ -6456,13 +6483,15 @@ func draw_triggers(side,drawn):
 	# Anziano / Stregone / Endocanalizzatore: una volta per carta pescata
 	for i in drawn:
 		for cr in all_creatures(side).duplicate():
-			if cr.card.name=="Anziano" and cr.hp>0 and not cr.no_effects:
+			if cr.card.name=="Anziano" and cr.hp>0 and not cr.no_effects and cr.get("anziano_turn",-1)!=turn_num*2+turn_owner:
+				cr.anziano_turn=turn_num*2+turn_owner
 				fx(node_pos_of(cr)+Vector3(0,1.7,0),Color(0.62,0.85,1),"counter","OSSERVA 1")
 				log_msg("👴 Anziano: %s ha pescato, Osserva 1"%who(side))
 				osserva_choice(side,1,func(): pass)
 		var has_stregone=false
 		for cr in all_creatures(side):
-			if cr.card.name=="Stregone della solitudine" and cr.hp>0 and not cr.no_effects: has_stregone=true
+			if cr.card.name=="Stregone della solitudine" and cr.hp>0 and not cr.no_effects and cr.get("stregone_turn",-1)!=turn_num*2+turn_owner:
+				cr.stregone_turn=turn_num*2+turn_owner; has_stregone=true
 		if has_stregone:
 			log_msg("🧙 Stregone della solitudine: %s ha pescato, può spostare una creatura in una Struttura"%who(side))
 			stregone_offer(side)
@@ -6508,7 +6537,8 @@ func magic_played(side,card):
 	# Trigger "giochi una Magia" (anche trappola piazzata/counter/annullata;
 	# Incantesimo incluso via is_magia ai call site)
 	for cr in all_creatures(side):
-		if cr.card.name=="Fantasma della spazzatura" and cr.suspended<=0:
+		if cr.card.name=="Fantasma della spazzatura" and cr.suspended<=0 and cr.get("fantasma_inc",0)<3:
+			cr.fantasma_inc=cr.get("fantasma_inc",0)+1
 			cr.atk+=1; update_stat(cr)
 			fx(node_pos_of(cr)+Vector3(0,1.5,0),Color(0.65,0.8,1),"counter","+1 ATTACCO")
 			log_msg("👻 Fantasma della spazzatura: +1 attacco permanente (ora %d)"%eff_atk(cr))
@@ -6559,14 +6589,14 @@ func angelus_active(side):
 	return has_relic(side,"Angelus Novus")!=null
 func globo_active(): return has_relic(0,"Globo della piramide")!=null or has_relic(1,"Globo della piramide")!=null
 func eff_cost(side,card):
-	# Bisturi di mana: -2 generico alle Magie in mano se controlli una reliquia
+	# Bisturi di mana: -1 generico alle Magie in mano se controlli una reliquia, NON cumulabile
 	if is_magia(card) and count_relics(side)>0:
 		var bisturi=0
 		for o in players[side].objects:
 			if o.card.name=="Bisturi di mana": bisturi+=1
 		if bisturi>0 and card.cost.get("Generico",0)>0:
 			var bc=card.cost.duplicate()
-			bc["Generico"]=max(0,bc["Generico"]-2*bisturi)
+			bc["Generico"]=max(0,bc["Generico"]-1)  # tetto: copie extra non cumulano
 			if bc["Generico"]==0: bc.erase("Generico")
 			# poi eventuali sconti Mente sotto, partendo da bc
 			card=card.duplicate(); card.cost=bc
@@ -7436,7 +7466,7 @@ func run_new_cards_test():
 	test_assert(players[0].hand.size()==1 and players[0].life==22,"Igiene mentale con reliquia: pesca + 2 vita")
 	resolve_magic(0,find_card("Bisturi di mana"),0)
 	var eff=eff_cost(0,find_card("Ripristino creature"))
-	test_assert(eff.get("Generico",0)==0 and eff.get("Luce",0)==1,"Bisturi di mana con reliquia: Magia in mano -2 generico")
+	test_assert(eff.get("Generico",0)==1 and eff.get("Luce",0)==1,"Bisturi di mana con reliquia: Magia in mano -1 generico non cumulabile")
 	# Ansiolitico + Elisir con bersaglio cliccato
 	var ai_big=spawn_creature(1,1,find_card("Ingegnere"),true)
 	resolve_magic(0,find_card("Ansiolitico d'emergenza"),0)

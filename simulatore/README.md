@@ -585,3 +585,9 @@ Cannibale: bersaglio obbligatorio se esiste una reliquia (IA: avversaria
 più costosa, altrimenti propria meno costosa). Igiene/Bisturi/
 Ansiolitico senza reliquia non hanno effetto (IA non li gioca).
 Necrosi è nel pool/test ma nessun mazzo Mente/Luce produce Sangue.
+
+## Bilanciamento Mente 2026-12-20
+`bilanciamento_mente.py` ablazioni/fasi, `validazione_mente.py` matchup
+semi freschi. Esito: mente vs botanico 71 su 100, obiettivo 45-55 non
+raggiunto. Bisturi allineato a Godot/testi: resta in campo, sconto
+continuo -1 non cumulabile se controlli una reliquia.

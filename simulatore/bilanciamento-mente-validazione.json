@@ -1,0 +1,78 @@
+{
+ "partite_per_matchup": 2000,
+ "seme": 2026122100,
+ "matchup": [
+  {
+   "mazzo_a": "mente",
+   "mazzo_b": "botanico",
+   "vittorie_a": 1416,
+   "a_su_100": 71,
+   "timeout": 0,
+   "turni_mediana": 17,
+   "primo_su_100": 51
+  },
+  {
+   "mazzo_a": "mente",
+   "mazzo_b": "luce",
+   "vittorie_a": 1276,
+   "a_su_100": 64,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51
+  },
+  {
+   "mazzo_a": "mente",
+   "mazzo_b": "meccanico",
+   "vittorie_a": 1279,
+   "a_su_100": 64,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 52
+  },
+  {
+   "mazzo_a": "mente-aggro",
+   "mazzo_b": "mente-controllo",
+   "vittorie_a": 1530,
+   "a_su_100": 76,
+   "timeout": 0,
+   "turni_mediana": 17,
+   "primo_su_100": 49
+  },
+  {
+   "mazzo_a": "mente-aggro",
+   "mazzo_b": "botanico-aggro",
+   "vittorie_a": 1261,
+   "a_su_100": 63,
+   "timeout": 0,
+   "turni_mediana": 14,
+   "primo_su_100": 53
+  },
+  {
+   "mazzo_a": "mente",
+   "mazzo_b": "botanico-aggro",
+   "vittorie_a": 945,
+   "a_su_100": 47,
+   "timeout": 0,
+   "turni_mediana": 15,
+   "primo_su_100": 51
+  },
+  {
+   "mazzo_a": "mente",
+   "mazzo_b": "botanico-controllo",
+   "vittorie_a": 1463,
+   "a_su_100": 73,
+   "timeout": 0,
+   "turni_mediana": 18,
+   "primo_su_100": 52
+  },
+  {
+   "mazzo_a": "mente-controllo",
+   "mazzo_b": "botanico-controllo",
+   "vittorie_a": 1227,
+   "a_su_100": 61,
+   "timeout": 0,
+   "turni_mediana": 24,
+   "primo_su_100": 48
+  }
+ ]
+}

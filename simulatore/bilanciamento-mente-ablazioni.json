@@ -1,0 +1,681 @@
+{
+ "partite_per_scenario": 2000,
+ "seme": 2026122000,
+ "ablazioni_singole": [
+  {
+   "scenario": "solo_anziano_tetto",
+   "leve": [
+    "anziano_tetto"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1598,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 9769,
+    "fantasma_spazzatura": 2635,
+    "multa_vita": 1283,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 151,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4772,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5596
+   }
+  },
+  {
+   "scenario": "solo_stregone_tetto",
+   "leve": [
+    "stregone_tetto"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1600,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10850,
+    "fantasma_spazzatura": 2637,
+    "multa_vita": 1279,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 153,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4778,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5582
+   }
+  },
+  {
+   "scenario": "solo_fantasma_tetto3",
+   "leve": [
+    "fantasma_tetto3"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1599,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10871,
+    "fantasma_spazzatura": 2478,
+    "multa_vita": 1293,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 154,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4797,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5637
+   }
+  },
+  {
+   "scenario": "solo_pietra_costo",
+   "leve": [
+    "pietra_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1574,
+   "mente_su_100": 79,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 10970,
+    "fantasma_spazzatura": 2571,
+    "multa_vita": 1226,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 149,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 3346,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5138
+   }
+  },
+  {
+   "scenario": "solo_bisturi_sconto1",
+   "leve": [
+    "bisturi_sconto1"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1600,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10852,
+    "fantasma_spazzatura": 2641,
+    "multa_vita": 1279,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 153,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4780,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5580
+   }
+  },
+  {
+   "scenario": "solo_multa_mantenimento",
+   "leve": [
+    "multa_mantenimento"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1586,
+   "mente_su_100": 79,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 10817,
+    "fantasma_spazzatura": 2635,
+    "multa_vita": 1163,
+    "multa_pagata": 0,
+    "multa_mantenimento": 1059,
+    "endocanalizzatore": 148,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4713,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5399
+   }
+  },
+  {
+   "scenario": "solo_legge_costo",
+   "leve": [
+    "legge_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1597,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 10796,
+    "fantasma_spazzatura": 2642,
+    "multa_vita": 1452,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 162,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4751,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 3287
+   }
+  },
+  {
+   "scenario": "solo_endo_alla_pesca",
+   "leve": [
+    "endo_alla_pesca"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1632,
+   "mente_su_100": 82,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 10484,
+    "fantasma_spazzatura": 2468,
+    "multa_vita": 1082,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 1566,
+    "endocanalizzatore_debito": 1498,
+    "pietra_howller": 4462,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 4702
+   }
+  },
+  {
+   "scenario": "solo_manipolazione_costo",
+   "leve": [
+    "manipolazione_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1586,
+   "mente_su_100": 79,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 10813,
+    "fantasma_spazzatura": 2616,
+    "multa_vita": 1276,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 151,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4816,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5634
+   }
+  },
+  {
+   "scenario": "solo_igiene_costo",
+   "leve": [
+    "igiene_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1590,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10837,
+    "fantasma_spazzatura": 2568,
+    "multa_vita": 1277,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 115,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4796,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5475
+   }
+  },
+  {
+   "scenario": "solo_ansiolitico_costo",
+   "leve": [
+    "ansiolitico_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1594,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10835,
+    "fantasma_spazzatura": 2599,
+    "multa_vita": 1243,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 154,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4735,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5481
+   }
+  },
+  {
+   "scenario": "solo_caldaica_costo",
+   "leve": [
+    "caldaica_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1601,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10664,
+    "fantasma_spazzatura": 2606,
+    "multa_vita": 1324,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 154,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4803,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5748
+   }
+  },
+  {
+   "scenario": "solo_anziano_costo",
+   "leve": [
+    "anziano_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1556,
+   "mente_su_100": 78,
+   "timeout": 0,
+   "turni_mediana": 17,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 8669,
+    "fantasma_spazzatura": 2530,
+    "multa_vita": 1221,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 163,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 5132,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5356
+   }
+  },
+  {
+   "scenario": "solo_stregone_corpo21",
+   "leve": [
+    "stregone_corpo21"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1591,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10854,
+    "fantasma_spazzatura": 2643,
+    "multa_vita": 1286,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 155,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4802,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5651
+   }
+  },
+  {
+   "scenario": "solo_fantasma_corpo11",
+   "leve": [
+    "fantasma_corpo11"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1546,
+   "mente_su_100": 77,
+   "timeout": 0,
+   "turni_mediana": 17,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 11495,
+    "fantasma_spazzatura": 3063,
+    "multa_vita": 1446,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 171,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 5033,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 6414
+   }
+  },
+  {
+   "scenario": "solo_pietra_2mente",
+   "leve": [
+    "pietra_2mente"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1542,
+   "mente_su_100": 77,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 10962,
+    "fantasma_spazzatura": 2438,
+    "multa_vita": 1170,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 148,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 2490,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 4960
+   }
+  }
+ ],
+ "fasi": [
+  {
+   "scenario": "vecchio",
+   "leve": [],
+   "partite": 2000,
+   "mente_vittorie": 1600,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 10852,
+    "fantasma_spazzatura": 2641,
+    "multa_vita": 1279,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 153,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4780,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5580
+   }
+  },
+  {
+   "scenario": "fase1_motori_pesca",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1598,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 9768,
+    "fantasma_spazzatura": 2631,
+    "multa_vita": 1283,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 151,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4770,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5597
+   }
+  },
+  {
+   "scenario": "fase2_fantasma",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto",
+    "fantasma_tetto3"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1597,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 9786,
+    "fantasma_spazzatura": 2468,
+    "multa_vita": 1298,
+    "multa_pagata": 0,
+    "multa_mantenimento": 0,
+    "endocanalizzatore": 152,
+    "endocanalizzatore_debito": 0,
+    "pietra_howller": 4788,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 5654
+   }
+  },
+  {
+   "scenario": "fase3_reliquie_tasse_endo",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto",
+    "fantasma_tetto3",
+    "pietra_costo",
+    "bisturi_sconto1",
+    "multa_mantenimento",
+    "legge_costo",
+    "endo_alla_pesca"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1600,
+   "mente_su_100": 80,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 9462,
+    "fantasma_spazzatura": 2239,
+    "multa_vita": 1055,
+    "multa_pagata": 0,
+    "multa_mantenimento": 939,
+    "endocanalizzatore": 1598,
+    "endocanalizzatore_debito": 1536,
+    "pietra_howller": 2991,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 2156
+   }
+  },
+  {
+   "scenario": "fase4_priorita_media",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto",
+    "fantasma_tetto3",
+    "pietra_costo",
+    "bisturi_sconto1",
+    "multa_mantenimento",
+    "legge_costo",
+    "endo_alla_pesca",
+    "manipolazione_costo",
+    "igiene_costo",
+    "ansiolitico_costo",
+    "caldaica_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1569,
+   "mente_su_100": 78,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 9426,
+    "fantasma_spazzatura": 2125,
+    "multa_vita": 1072,
+    "multa_pagata": 0,
+    "multa_mantenimento": 954,
+    "endocanalizzatore": 1588,
+    "endocanalizzatore_debito": 1539,
+    "pietra_howller": 3050,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 2396
+   }
+  },
+  {
+   "scenario": "extra_anziano_costo",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto",
+    "fantasma_tetto3",
+    "pietra_costo",
+    "bisturi_sconto1",
+    "multa_mantenimento",
+    "legge_costo",
+    "endo_alla_pesca",
+    "manipolazione_costo",
+    "igiene_costo",
+    "ansiolitico_costo",
+    "caldaica_costo",
+    "anziano_costo"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1510,
+   "mente_su_100": 76,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 7184,
+    "fantasma_spazzatura": 2116,
+    "multa_vita": 1004,
+    "multa_pagata": 0,
+    "multa_mantenimento": 893,
+    "endocanalizzatore": 1552,
+    "endocanalizzatore_debito": 1508,
+    "pietra_howller": 2873,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 2234
+   }
+  },
+  {
+   "scenario": "extra_stregone_corpo",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto",
+    "fantasma_tetto3",
+    "pietra_costo",
+    "bisturi_sconto1",
+    "multa_mantenimento",
+    "legge_costo",
+    "endo_alla_pesca",
+    "manipolazione_costo",
+    "igiene_costo",
+    "ansiolitico_costo",
+    "caldaica_costo",
+    "anziano_costo",
+    "stregone_corpo21"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1502,
+   "mente_su_100": 75,
+   "timeout": 0,
+   "turni_mediana": 16,
+   "primo_su_100": 51,
+   "contatori": {
+    "anziano_osserva": 7173,
+    "fantasma_spazzatura": 2123,
+    "multa_vita": 979,
+    "multa_pagata": 0,
+    "multa_mantenimento": 866,
+    "endocanalizzatore": 1572,
+    "endocanalizzatore_debito": 1528,
+    "pietra_howller": 2888,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 2228
+   }
+  },
+  {
+   "scenario": "extra_fantasma_corpo",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto",
+    "fantasma_tetto3",
+    "pietra_costo",
+    "bisturi_sconto1",
+    "multa_mantenimento",
+    "legge_costo",
+    "endo_alla_pesca",
+    "manipolazione_costo",
+    "igiene_costo",
+    "ansiolitico_costo",
+    "caldaica_costo",
+    "anziano_costo",
+    "stregone_corpo21",
+    "fantasma_corpo11"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1437,
+   "mente_su_100": 72,
+   "timeout": 0,
+   "turni_mediana": 17,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 7553,
+    "fantasma_spazzatura": 2422,
+    "multa_vita": 1115,
+    "multa_pagata": 0,
+    "multa_mantenimento": 972,
+    "endocanalizzatore": 1697,
+    "endocanalizzatore_debito": 1649,
+    "pietra_howller": 3049,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 2650
+   }
+  },
+  {
+   "scenario": "extra_pietra_2mente",
+   "leve": [
+    "anziano_tetto",
+    "stregone_tetto",
+    "fantasma_tetto3",
+    "pietra_costo",
+    "bisturi_sconto1",
+    "multa_mantenimento",
+    "legge_costo",
+    "endo_alla_pesca",
+    "manipolazione_costo",
+    "igiene_costo",
+    "ansiolitico_costo",
+    "caldaica_costo",
+    "anziano_costo",
+    "stregone_corpo21",
+    "fantasma_corpo11",
+    "pietra_2mente"
+   ],
+   "partite": 2000,
+   "mente_vittorie": 1402,
+   "mente_su_100": 70,
+   "timeout": 0,
+   "turni_mediana": 17,
+   "primo_su_100": 50,
+   "contatori": {
+    "anziano_osserva": 7576,
+    "fantasma_spazzatura": 2310,
+    "multa_vita": 1057,
+    "multa_pagata": 0,
+    "multa_mantenimento": 919,
+    "endocanalizzatore": 1620,
+    "endocanalizzatore_debito": 1577,
+    "pietra_howller": 2194,
+    "bisturi_sconto": 0,
+    "legge_imparziale_tassa": 2457
+   }
+  }
+ ]
+}

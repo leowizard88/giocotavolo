@@ -420,3 +420,10 @@ forte; nessun nerf senza approvazione.
 - Mana: non scritto in HUD; pallini colorati per elemento con numero dentro (Botanico verde, Mente blu, Luce giallo/oro, Sangue rosso, Meccanico marrone, Generico grigio), spenti a 0.
 - Facce carta rigenerate (135, `tools/generate_cards.py`): sfondo/cornice per identita' di mana con la stessa palette (Meccanico marrone, generiche neutre/grigie, miste con gradiente multicolore), banner e box testo in tinta chiara leggibile, illustrazione unica invariata e ritagliata nella sua finestra. Audit nel generatore: 135 nomi/slug/facce/illustrazioni unici, nessuna png extra; distribuzione Botanico 35, Mente 49, Luce 7, Sangue 2, Meccanico 9, Generico 30, miste 3.
 - Verifica: screenshot `screenshot-ui-colori.png` 1920x1080 (`--screenshot-ui`, ventaglio verde/blu/oro/rosso/marrone/mista, reliquie a destra, pallini mana) verificato a vista; playable ALL PASS (con assert UI nuovi), carte-nuove/mente/defender/ai-turn PASS su Godot 4.3 headless/Xvfb. Non verificato: Godot 4.7/GPU/audio/partita manuale di Leonardo.
+
+## Bilanciamento Mente 2026-12-20
+Leve del piano applicate (tetti Anziano/Stregone/Fantasma, costi reliquie/
+tasse/priorità media, Multa mantenimento 1 vita, Endocanalizzatore paga
+alla pesca con debito sulle Produzioni, Bisturi -1 non cumulabile).
+Validazione simulatore: mente vs botanico 71 su 100, obiettivo 45-55
+NON raggiunto. Dettagli in PIANO-BILANCIAMENTO-MENTE.md nel repo.

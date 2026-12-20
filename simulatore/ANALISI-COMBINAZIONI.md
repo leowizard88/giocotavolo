@@ -193,3 +193,12 @@ pool 119).
 - IA euristica, non gioco ottimale umano: bersagli Incantesimi,
   pagamento Endocanalizzatore, uso Elisir/Bisturi sono euristiche
   dichiarate in README.
+
+## Bilanciamento Mente applicato 2026-12-20
+
+Ablazioni e fasi in `bilanciamento-mente-ablazioni.json` (2000/cella),
+validazione semi freschi in `bilanciamento-mente-validazione.json`,
+grafici `12-bilanciamento-mente-fasi.png` e
+`13-matchup-mente-dopo-bilanciamento.png`. Mente vs Botanico:
+80 -> 70 nelle ablazioni cumulative, 71 in validazione. Obiettivo
+45-55 NON raggiunto; vedi `../PIANO-BILANCIAMENTO-MENTE.md` esito.

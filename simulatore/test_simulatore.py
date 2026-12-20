@@ -749,7 +749,7 @@ class TestCarteNuove20261220(unittest.TestCase):
         torre=add_st(g,p,"Torre di controllo")
         p.hand=["Periodo"]; p.mana=Counter({"Mente":1,"Generico":1}); fix(g)
         g.play_spells(p,opp)
-        self.assertEqual(fant.atk,3)          # +1 permanente
+        self.assertEqual(fant.atk,2)          # corpo 1/1 +1 permanente
         self.assertEqual((drago.atk,drago.hp),(4,3))  # +1/+1 fino a fine turno
         self.assertEqual(torre.controllo,1)
         self.assertTrue(drago.trascendenza)
@@ -765,7 +765,7 @@ class TestCarteNuove20261220(unittest.TestCase):
         p.deck=["Maiale","Negania dei Fiori","Praterie"]+p.deck  # prime 3 in fondo lista? pop da fine
         p.deck=p.deck[3:]+["Praterie","Negania dei Fiori","Maiale"]
         fix(g); n=len(p.hand)
-        p.hand=["Legge caldaica"]; p.mana=Counter({"Mente":4,"Generico":1}); fix(g)
+        p.hand=["Legge caldaica"]; p.mana=Counter({"Mente":5,"Generico":1}); fix(g)
         g.play_spells(p,opp)
         self.assertEqual(len(p.hand),3)  # -1 +3 pescate
         self.assertEqual(p.effects["osserva"],1)
@@ -996,7 +996,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         p.hand=["Ansiolitico d'emergenza"]; p.mana=Counter({"Mente":2}); fix(g)
         g.play_spells(p,opp)  # senza reliquia: non si gioca
         self.assertIn("Ansiolitico d'emergenza",p.hand); self.assertFalse(atk.pacifizzata)
-        p.reliquie=["Endocanalizzatore"]; fix(g)
+        p.reliquie=["Endocanalizzatore"]; p.mana=Counter({"Mente":2,"Generico":1}); fix(g)
         g.play_spells(p,opp)
         self.assertTrue(atk.pacifizzata)
         life=p.life; g.combat(opp,p)
@@ -1078,7 +1078,8 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         self.assertEqual(opp.life,life-2)  # paga 1 Mente: 2 danni
         self.assertEqual(p.mana.get("Mente",0),1)
         p.mana=Counter(); g.draw_card(p,"test")
-        self.assertEqual(opp.life,life-2)  # senza Mente non paga
+        self.assertEqual(opp.life,life-4)  # paga alla pesca: debito su Produzioni
+        self.assertEqual(p.endo_debt,1)
         # letale: paga anche con 1 solo Mente
         opp.life=2; p.mana=Counter({"Mente":1})
         g.draw_card(p,"test")
@@ -1087,20 +1088,21 @@ class TestCarteNuove16_20261220(unittest.TestCase):
         g2=fresh("mente","botanico"); a,b=g2.players
         victim=add(g2,b,"Grande uomo verdura")
         a.reliquie=["Endocanalizzatore"]; fix(g2)
-        a.hand=["Igiene mentale"]; a.mana=Counter({"Mente":2}); life=a.life; fix(g2)
+        a.hand=["Igiene mentale"]; a.mana=Counter({"Mente":2,"Generico":1}); life=a.life; fix(g2)
         g2.play_spells(a,b)
         self.assertEqual(a.life,life+2); self.assertEqual(len(a.hand),1)  # pesca
         a.hand=["Bisturi di mana","Inciampare","Sfondacatrami"]
         a.mana=Counter({"Mente":3,"Generico":1}); fix(g2)
-        g2.play_spells(a,b)  # Bisturi prima: Inciampare 1M+1G invece di 1M+3G
-        self.assertNotIn(victim,b.lanes[1].creatures)
-        self.assertEqual(a.bisturi_discount,2)
+        g2.play_spells(a,b)  # Bisturi in campo: sconto continuo -1, non cumulabile
+        self.assertEqual(a.bisturi_in_campo,1)
         self.assertEqual(g2.card_cost(a,"Sfondacatrami"),{"Mente":2})
+        a.bisturi_in_campo=2
+        self.assertEqual(g2.card_cost(a,"Sfondacatrami"),{"Mente":2})  # non cumula
     def test_anziano_stregone_cannibale_architettare(self):
         g=fresh("mente","botanico"); p,opp=g.players
         add(g,p,"Anziano")
-        g.draw_card(p,"test")
-        self.assertEqual(p.effects["anziano_osserva"],1)  # quando peschi Osserva 1
+        g.draw_card(p,"test"); g.draw_card(p,"test")
+        self.assertEqual(p.effects["anziano_osserva"],1)  # tetto: prima pesca del turno
         # Stregone solo nel Terreno all'evocazione: pesca
         g2=fresh("mente","botanico"); a,b=g2.players
         a.hand=["Stregone della solitudine"]; a.mana=Counter({"Mente":2,"Generico":1}); fix(g2)
@@ -1161,6 +1163,15 @@ class TestAuditControlli(unittest.TestCase):
         self.assertLess(g.lookahead_trade(p,opp,cr,b,a_dies=True,b_dies=False),-10)
         # se invece muore il bloccante e Negania resta: lane aperta, valore >=0
         self.assertGreaterEqual(g.lookahead_trade(p,opp,cr,b,a_dies=False,b_dies=True),0)
+    def test_bilanciamento_mente_tetti(self):
+        # Fantasma: tetto +3 incrementi, corpo 1/1
+        g=fresh("mente","botanico"); p,opp=g.players
+        fant=add(g,p,"Fantasma della spazzatura")
+        for _ in range(5): g.magic_played(p,"Periodo")
+        self.assertEqual(fant.atk,4)  # 1+3, non 1+5
+        # Stregone 2/1, tetto spostamento 1/turno coperto da anziano_turno analogo
+        st=add(g,p,"Stregone della solitudine")
+        self.assertEqual((st.atk,st.hp),(2,1))
     def test_varianti_legali(self):
         for name in ("botanico-aggro","botanico-controllo","mente-aggro","mente-controllo",
                      "luce-aggro","luce-controllo","meccanico-aggro","meccanico-controllo",

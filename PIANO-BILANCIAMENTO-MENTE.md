@@ -339,3 +339,43 @@ Per ogni fase, prima di dichiararla riuscita:
    fascia diversa?
 5. Fase 5 (aggro contro controllo in tutto il gioco): la affrontiamo
    subito dopo, o prima si chiude Mente e si rigioca?
+
+## Esito applicazione 2026-12-20 (leve accettate da Leonardo)
+
+Decisioni: Multa mentale mantenimento 1 vita/turno (non paghi = distrutta);
+Endocanalizzatore semplice «peschi: paghi 1 Mente: 2 danni», pagamento
+possibile alla pesca anche prima delle Produzioni (scalato dalla produzione
+di quel turno); tetti per turno per Anziano/Stregone.
+
+Ablazioni 2000 partite ciascuna, mente vs botanico, posti scambiati
+(`simulatore/bilanciamento-mente-ablazioni.json`, grafico
+`simulatore/grafici-combinazioni/12-bilanciamento-mente-fasi.png`):
+vecchio 80, fase1 80, fase2 80, fase3 80, fase4 78, +Anziano costo 76,
++Stregone 2/1 75, +Fantasma 1/1 72, +Pietra 2 Mente 70 su 100.
+Singole leve: 0-3 punti ciascuna; Endocanalizzatore alla pesca da solo
++2 (attivazioni 153 -> 1598 su 2000 partite), cancella gran parte dei nerf.
+
+Validazione semi freschi 2000/matchup
+(`simulatore/bilanciamento-mente-validazione.json`, grafico 13):
+mente-botanico 71, mente-luce proxy 64, mente-meccanico proxy 64,
+mente-aggro/mente-controllo 76, mente-aggro/botanico-aggro 63,
+mente/botanico-aggro 47, mente/botanico-controllo 73,
+mente-controllo/botanico-controllo 61 su 100. Timeout 0.
+
+**Obiettivo 45-55 NON raggiunto** (71 contro Botanico). Come da piano,
+oltre la Fase 4 + fallback non si inventano nuove leve senza ridiscutere
+con Leonardo. Diagnosi residua: produzione terreni Mente (Agorà/Neroinina/
+Lago 2, Viadotto 2 generici) contro Botanico quasi tutto 1, creature Mente
+economiche con attacco contro Agricoltori 0 attacco, mazzo Botanico di
+riferimento debole (6 Strutture, 15 creature di cui molte 0 attacco).
+Prossime leve da decidere: produzione terreni Mente, compensazione
+Endocanalizzatore (1 danno o costo +1 generico), o rafforzare Botanico.
+
+Cambi applicati ovunque (simulatore, Godot, testi, facce, PDF):
+Anziano 1M -> 1M1G + Osserva solo prima pesca/turno; Stregone 2/2 -> 2/1 +
+spostamento solo prima pesca/turno; Fantasma 2/1 -> 1/1 + tetto +3;
+Pietra di Howller 1M -> 2M; Bisturi sconto 2 cumulabile -> 1 non
+cumulabile (simulatore allineato a continuo in campo come Godot/testi);
+Multa + mantenimento 1 vita; Legge imparziale 4G -> 2M3G;
+Manipolazione 3M -> 3M1G; Igiene 2M -> 2M1G; Ansiolitico 2M -> 2M1G;
+Legge caldaica 4M1G -> 5M1G; Endocanalizzatore pagamento alla pesca.

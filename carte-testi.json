@@ -1,5 +1,5 @@
 {
- "versione": "2026-12-20 carte nuove di Leonardo (16: Incantesimi, cure, sinergia reliquie Mente) — pool 135, fonte unica; Godot e simulatore da allineare alle 16 carte nuove",
+ "versione": "2026-12-20 carte nuove di Leonardo (16: Incantesimi, cure, sinergia reliquie Mente) — pool 135, fonte unica; Godot e simulatore da allineare alle 16 carte nuove + bilanciamento Mente 2026-12-20",
  "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi.",
  "proxy_pool": {
   "Luce": "POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) e, tra le altre carte, Angelus Novus, Rosario, Ripristino creature, Architettare, Serenità e Confinamento; mancano creature e Strutture Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.",
@@ -1845,13 +1845,13 @@
    "cost": {
     "Mente": 2
    },
-   "atk": 2,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Fantasma",
    "difensiva": false,
-   "testo": "Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente.",
+   "testo": "Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente, fino a un massimo di +3 attacco da questa abilità.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1876,7 +1876,7 @@
    "name": "Legge caldaica",
    "kind": "Magia normale",
    "cost": {
-    "Mente": 4,
+    "Mente": 5,
     "Generico": 1
    },
    "atk": 0,
@@ -1902,7 +1902,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Reliquia. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi colore. Se non lo fa, guadagni 1 vita.",
+   "testo": "Reliquia. Mantenimento — All'inizio della tua fase Mantenimenti normali, paga 1 vita o distruggi questa carta. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi colore. Se non lo fa, guadagni 1 vita.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2038,7 +2038,7 @@
    "name": "Pietra di Howller",
    "kind": "Magia reliquia",
    "cost": {
-    "Mente": 1
+    "Mente": 2
    },
    "atk": 0,
    "hp": 0,
@@ -2070,7 +2070,8 @@
    "name": "Manipolazione",
    "kind": "Magia rapida",
    "cost": {
-    "Mente": 3
+    "Mente": 3,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -2086,7 +2087,8 @@
    "name": "Legge imparziale",
    "kind": "Magia reliquia",
    "cost": {
-    "Generico": 4
+    "Mente": 2,
+    "Generico": 3
    },
    "atk": 0,
    "hp": 0,
@@ -2119,7 +2121,8 @@
    "name": "Anziano",
    "kind": "Creatura",
    "cost": {
-    "Mente": 1
+    "Mente": 1,
+    "Generico": 1
    },
    "atk": 1,
    "hp": 1,
@@ -2127,7 +2130,7 @@
    "slot_struttura": 0,
    "sottotipo": "Umano",
    "difensiva": false,
-   "testo": "Innesco — Ogni volta che peschi una carta, Osserva 1.",
+   "testo": "Innesco — La prima volta che peschi una carta in ogni turno, Osserva 1.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2139,12 +2142,12 @@
     "Generico": 1
    },
    "atk": 2,
-   "hp": 2,
+   "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Umano Stregone",
    "difensiva": false,
-   "testo": "Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — Ogni volta che peschi una carta, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola: non paghi il costo di spostamento e non usi lo spostamento del turno.",
+   "testo": "Innesco — Quando questa creatura entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta in una tua Struttura con spazio libero, in una lane legale per quella creatura, coprendola: non paghi il costo di spostamento e non usi lo spostamento del turno.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2185,7 +2188,8 @@
    "name": "Igiene mentale",
    "kind": "Magia normale",
    "cost": {
-    "Mente": 2
+    "Mente": 2,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -2209,7 +2213,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 2 mana generico in meno. Si cumula; il costo generico non scende sotto 0.",
+   "testo": "Resta in campo come Magia oggetto. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 1 mana generico in meno. Non si cumula con altre copie di Bisturi di mana; il costo generico non scende sotto 0.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2217,7 +2221,8 @@
    "name": "Ansiolitico d'emergenza",
    "kind": "Magia rapida",
    "cost": {
-    "Mente": 2
+    "Mente": 2,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -2242,7 +2247,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente. Se lo fai, infliggi 2 danni a un giocatore bersaglio.",
+   "testo": "Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente. Se lo fai, infliggi 2 danni a un giocatore bersaglio. Se peschi prima della tua fase Produzioni, puoi pagare con il mana Mente che produrrai in quel turno: quel mana viene scalato dalle tue Produzioni.",
    "alias": [],
    "stato": "definitiva"
   }
