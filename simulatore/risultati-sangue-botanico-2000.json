@@ -1,0 +1,5062 @@
+{
+ "sangue vs botanico": {
+  "partite": 2000,
+  "mazzo_primo_meta": "sangue",
+  "mazzo_secondo_meta": "botanico",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1006,
+  "vittorie_secondo": 994,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "sangue": 1798,
+   "botanico": 202
+  },
+  "vittorie_mazzo_da_primo": {
+   "sangue": 902,
+   "botanico": 104
+  },
+  "vittorie_mazzo_da_secondo": {
+   "botanico": 98,
+   "sangue": 896
+  },
+  "partite_per_mazzo": {
+   "sangue": 2000,
+   "botanico": 2000
+  },
+  "turni_media": 17.7,
+  "turni_mediana": 16,
+  "turni_massimo": 50,
+  "primo_vince_su_100": 50.3,
+  "intervallo_confidenza_95_su_100": [
+   48.1,
+   52.5
+  ],
+  "colpo_finale": [
+   [
+    "Zombo",
+    951
+   ],
+   [
+    "Cannibale di pietra",
+    721
+   ],
+   [
+    "Zombie",
+    126
+   ],
+   [
+    "Grande uomo verdura",
+    65
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    34
+   ],
+   [
+    "Negania dei Fiori",
+    30
+   ],
+   [
+    "Bonosmaitropekia",
+    24
+   ],
+   [
+    "Spinomostro",
+    22
+   ],
+   [
+    "Maiale",
+    19
+   ],
+   [
+    "Fantasma silvestre",
+    8
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Zombo",
+    4097
+   ],
+   [
+    "Muro di carne",
+    2901
+   ],
+   [
+    "Piccolo uomo verdura",
+    2872
+   ],
+   [
+    "Agricoltore solitario",
+    2832
+   ],
+   [
+    "Emorragia",
+    2383
+   ],
+   [
+    "Cannibale di pietra",
+    2044
+   ],
+   [
+    "Vortice del terrore",
+    1930
+   ],
+   [
+    "Maiale",
+    1902
+   ],
+   [
+    "Negania dei Fiori",
+    1804
+   ],
+   [
+    "Sacrificio del sangue",
+    1096
+   ],
+   [
+    "Rianimare",
+    1055
+   ],
+   [
+    "Taglio viperico",
+    1008
+   ],
+   [
+    "Granaio",
+    974
+   ],
+   [
+    "Blob di liane",
+    964
+   ],
+   [
+    "Caverna",
+    956
+   ],
+   [
+    "Necrosi",
+    932
+   ],
+   [
+    "Sede del seme",
+    907
+   ],
+   [
+    "Fantasma silvestre",
+    900
+   ],
+   [
+    "Pira di Zusan",
+    874
+   ],
+   [
+    "Pietra di Shekara",
+    854
+   ],
+   [
+    "Fontana della beatitudine",
+    844
+   ],
+   [
+    "Landa Laida",
+    796
+   ],
+   [
+    "Festa delle baccanti",
+    786
+   ],
+   [
+    "Pianura lancinante",
+    774
+   ],
+   [
+    "Clessidra vegetale",
+    764
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    761
+   ],
+   [
+    "Campi di fango",
+    750
+   ],
+   [
+    "Caveau sinistro",
+    693
+   ],
+   [
+    "Boschi di sempricerna",
+    689
+   ],
+   [
+    "Serra di Yuva",
+    684
+   ],
+   [
+    "Foresta degli spiriti animali",
+    662
+   ],
+   [
+    "Mercato",
+    631
+   ],
+   [
+    "Praterie",
+    621
+   ],
+   [
+    "Campi giurati",
+    605
+   ],
+   [
+    "Grande uomo verdura",
+    602
+   ],
+   [
+    "Lillà oscuro",
+    527
+   ],
+   [
+    "Spinomostro",
+    407
+   ],
+   [
+    "Paura",
+    361
+   ],
+   [
+    "Emomagia",
+    291
+   ],
+   [
+    "Crescita disumana",
+    226
+   ],
+   [
+    "Bonosmaitropekia",
+    154
+   ]
+  ],
+  "effetti": [
+   [
+    "pescate",
+    35468
+   ],
+   [
+    "attacchi_dichiarati",
+    32987
+   ],
+   [
+    "creature_morte",
+    10176
+   ],
+   [
+    "vegetali_prodotti",
+    5169
+   ],
+   [
+    "boschi_vegetale_perso",
+    3876
+   ],
+   [
+    "pietra_shekara",
+    3399
+   ],
+   [
+    "emorragia",
+    2358
+   ],
+   [
+    "necrosi_tick",
+    2272
+   ],
+   [
+    "attacchi_struttura",
+    2052
+   ],
+   [
+    "coperture",
+    1825
+   ],
+   [
+    "pianura_tick",
+    1676
+   ],
+   [
+    "reliquie_giocate",
+    1618
+   ],
+   [
+    "muro_carne_vita",
+    1494
+   ],
+   [
+    "zombo_token",
+    1402
+   ],
+   [
+    "emomagia",
+    1126
+   ],
+   [
+    "sacrificio_sangue",
+    1092
+   ],
+   [
+    "fiume_tick",
+    1021
+   ],
+   [
+    "rianimare_magia",
+    1012
+   ],
+   [
+    "incantesimo_Necrosi",
+    917
+   ],
+   [
+    "boschi_vegetale",
+    876
+   ],
+   [
+    "pira_esilio",
+    859
+   ],
+   [
+    "clessidra_cura",
+    846
+   ],
+   [
+    "clessidra_rinvigorisci",
+    764
+   ],
+   [
+    "incantesimo_scaduto",
+    670
+   ],
+   [
+    "strutture_distrutte",
+    651
+   ],
+   [
+    "fontana_entrata",
+    591
+   ],
+   [
+    "lilla_germoglia",
+    527
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    479
+   ],
+   [
+    "piccolo_sacrificato",
+    387
+   ],
+   [
+    "paura",
+    359
+   ],
+   [
+    "falciatore",
+    311
+   ],
+   [
+    "campi_fango",
+    270
+   ],
+   [
+    "blob_cristallo",
+    259
+   ],
+   [
+    "caveau_counter",
+    235
+   ],
+   [
+    "paura_limita",
+    229
+   ],
+   [
+    "crescita_disumana",
+    226
+   ],
+   [
+    "vortice_terrore",
+    205
+   ],
+   [
+    "taglio_vegetali",
+    179
+   ],
+   [
+    "bonosma_copia",
+    161
+   ],
+   [
+    "cristallo_mana",
+    143
+   ],
+   [
+    "piccolo_entra",
+    130
+   ],
+   [
+    "taglio_viperico",
+    129
+   ],
+   [
+    "counter",
+    129
+   ],
+   [
+    "limite_mano_scarto",
+    109
+   ],
+   [
+    "mercato_resurrezione",
+    101
+   ],
+   [
+    "fontana_distrutta",
+    100
+   ],
+   [
+    "caveau_danno",
+    100
+   ],
+   [
+    "sorpassare",
+    95
+   ],
+   [
+    "bonosma_piccolo",
+    72
+   ],
+   [
+    "sede_livelli",
+    53
+   ],
+   [
+    "taglio_pesca",
+    50
+   ],
+   [
+    "serra_token",
+    50
+   ],
+   [
+    "cannibale_reliquia",
+    44
+   ],
+   [
+    "mercato_cura",
+    31
+   ],
+   [
+    "landa_zombie",
+    22
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    7
+   ],
+   [
+    "mercato_mana",
+    4
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "sangue",
+    "carta": "Cannibale di pietra",
+    "partite_giocata": 1578,
+    "vittorie_su_100": 92.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Campi di fango",
+    "partite_giocata": 750,
+    "vittorie_su_100": 91.7
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Necrosi",
+    "partite_giocata": 932,
+    "vittorie_su_100": 90.6
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Zombo",
+    "partite_giocata": 1928,
+    "vittorie_su_100": 90.6
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emorragia",
+    "partite_giocata": 1546,
+    "vittorie_su_100": 89.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Muro di carne",
+    "partite_giocata": 1692,
+    "vittorie_su_100": 89.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Landa Laida",
+    "partite_giocata": 796,
+    "vittorie_su_100": 89.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pianura lancinante",
+    "partite_giocata": 774,
+    "vittorie_su_100": 89.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caveau sinistro",
+    "partite_giocata": 693,
+    "vittorie_su_100": 89.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Vortice del terrore",
+    "partite_giocata": 1479,
+    "vittorie_su_100": 88.6
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Festa delle baccanti",
+    "partite_giocata": 786,
+    "vittorie_su_100": 88.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Granaio",
+    "partite_giocata": 974,
+    "vittorie_su_100": 87.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Sacrificio del sangue",
+    "partite_giocata": 925,
+    "vittorie_su_100": 86.9
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pira di Zusan",
+    "partite_giocata": 874,
+    "vittorie_su_100": 86.3
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Rianimare",
+    "partite_giocata": 833,
+    "vittorie_su_100": 86.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caverna",
+    "partite_giocata": 956,
+    "vittorie_su_100": 85.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Paura",
+    "partite_giocata": 361,
+    "vittorie_su_100": 73.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emomagia",
+    "partite_giocata": 291,
+    "vittorie_su_100": 71.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 154,
+    "vittorie_su_100": 53.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Crescita disumana",
+    "partite_giocata": 226,
+    "vittorie_su_100": 41.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Grande uomo verdura",
+    "partite_giocata": 602,
+    "vittorie_su_100": 24.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 527,
+    "vittorie_su_100": 21.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Spinomostro",
+    "partite_giocata": 407,
+    "vittorie_su_100": 18.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 907,
+    "vittorie_su_100": 16.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 689,
+    "vittorie_su_100": 16.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Clessidra vegetale",
+    "partite_giocata": 764,
+    "vittorie_su_100": 16.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 761,
+    "vittorie_su_100": 14.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 900,
+    "vittorie_su_100": 13.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Pietra di Shekara",
+    "partite_giocata": 854,
+    "vittorie_su_100": 13.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 844,
+    "vittorie_su_100": 13.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Taglio viperico",
+    "partite_giocata": 879,
+    "vittorie_su_100": 12.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 1382,
+    "vittorie_su_100": 12.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Foresta degli spiriti animali",
+    "partite_giocata": 662,
+    "vittorie_su_100": 12.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Blob di liane",
+    "partite_giocata": 964,
+    "vittorie_su_100": 11.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1706,
+    "vittorie_su_100": 11.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 684,
+    "vittorie_su_100": 11.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Maiale",
+    "partite_giocata": 1438,
+    "vittorie_su_100": 10.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1710,
+    "vittorie_su_100": 10.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Mercato",
+    "partite_giocata": 631,
+    "vittorie_su_100": 7.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Campi giurati",
+    "partite_giocata": 605,
+    "vittorie_su_100": 7.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Praterie",
+    "partite_giocata": 621,
+    "vittorie_su_100": 6.9
+   }
+  ],
+  "sangue_vince_su_100": 89.9,
+  "intervallo_95_sangue": [
+   88.6,
+   91.2
+  ]
+ },
+ "sangue vs mente": {
+  "partite": 2000,
+  "mazzo_primo_meta": "sangue",
+  "mazzo_secondo_meta": "mente",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1007,
+  "vittorie_secondo": 993,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "sangue": 1635,
+   "mente": 365
+  },
+  "vittorie_mazzo_da_primo": {
+   "sangue": 821,
+   "mente": 186
+  },
+  "vittorie_mazzo_da_secondo": {
+   "mente": 179,
+   "sangue": 814
+  },
+  "partite_per_mazzo": {
+   "sangue": 2000,
+   "mente": 2000
+  },
+  "turni_media": 18.2,
+  "turni_mediana": 17,
+  "turni_massimo": 65,
+  "primo_vince_su_100": 50.3,
+  "intervallo_confidenza_95_su_100": [
+   48.2,
+   52.5
+  ],
+  "colpo_finale": [
+   [
+    "Zombo",
+    905
+   ],
+   [
+    "Cannibale di pietra",
+    590
+   ],
+   [
+    "Zombie",
+    144
+   ],
+   [
+    "Endocanalizzatore",
+    110
+   ],
+   [
+    "Fantasma della spazzatura",
+    85
+   ],
+   [
+    "Drago volante dei novi pensieri",
+    52
+   ],
+   [
+    "Fantamasma",
+    49
+   ],
+   [
+    "Studioso generico",
+    25
+   ],
+   [
+    "Stregone della solitudine",
+    19
+   ],
+   [
+    "Anziano",
+    11
+   ],
+   [
+    "mazzo finito",
+    8
+   ],
+   [
+    "Fossa Aberrante",
+    2
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Zombo",
+    4168
+   ],
+   [
+    "Muro di carne",
+    2934
+   ],
+   [
+    "Emorragia",
+    2652
+   ],
+   [
+    "Cannibale di pietra",
+    2047
+   ],
+   [
+    "Studioso generico",
+    1947
+   ],
+   [
+    "Vortice del terrore",
+    1943
+   ],
+   [
+    "Anziano",
+    1912
+   ],
+   [
+    "Fantamasma",
+    1807
+   ],
+   [
+    "Fantasma della spazzatura",
+    1788
+   ],
+   [
+    "Rianimare",
+    1335
+   ],
+   [
+    "Sacrificio del sangue",
+    1127
+   ],
+   [
+    "Granaio",
+    975
+   ],
+   [
+    "Caverna",
+    961
+   ],
+   [
+    "Sala studi",
+    917
+   ],
+   [
+    "Pira di Zusan",
+    893
+   ],
+   [
+    "Lago di ghiacciavite",
+    893
+   ],
+   [
+    "Viadotto qualunque",
+    892
+   ],
+   [
+    "Necrosi",
+    890
+   ],
+   [
+    "Agorà dell'agape",
+    883
+   ],
+   [
+    "Stregone della solitudine",
+    846
+   ],
+   [
+    "Cava di cristalloidi",
+    810
+   ],
+   [
+    "Landa Laida",
+    800
+   ],
+   [
+    "Festa delle baccanti",
+    785
+   ],
+   [
+    "Neroinina di Gulliver",
+    785
+   ],
+   [
+    "Pianura lancinante",
+    765
+   ],
+   [
+    "Drago volante dei novi pensieri",
+    762
+   ],
+   [
+    "Campi di fango",
+    754
+   ],
+   [
+    "Pioggia",
+    690
+   ],
+   [
+    "Caveau sinistro",
+    689
+   ],
+   [
+    "Levitazione",
+    681
+   ],
+   [
+    "Pietra di Howller",
+    662
+   ],
+   [
+    "Banca di mana",
+    641
+   ],
+   [
+    "Endocanalizzatore",
+    627
+   ],
+   [
+    "Manipolazione",
+    576
+   ],
+   [
+    "Torre di controllo",
+    561
+   ],
+   [
+    "Paura",
+    463
+   ],
+   [
+    "Camera di prismi",
+    442
+   ],
+   [
+    "Multa mentale",
+    410
+   ],
+   [
+    "Igiene mentale",
+    372
+   ],
+   [
+    "Emomagia",
+    349
+   ],
+   [
+    "Ansiolitico d'emergenza",
+    317
+   ],
+   [
+    "Legge imparziale",
+    279
+   ],
+   [
+    "Legge caldaica",
+    133
+   ]
+  ],
+  "effetti": [
+   [
+    "pescate",
+    38212
+   ],
+   [
+    "attacchi_dichiarati",
+    31117
+   ],
+   [
+    "creature_morte",
+    9361
+   ],
+   [
+    "osserva",
+    3633
+   ],
+   [
+    "anziano_osserva",
+    3500
+   ],
+   [
+    "banca_deposito",
+    3198
+   ],
+   [
+    "pietra_howller",
+    2706
+   ],
+   [
+    "banca_rientro",
+    2598
+   ],
+   [
+    "pianura_tick",
+    2525
+   ],
+   [
+    "emorragia",
+    2432
+   ],
+   [
+    "legge_imparziale_tassa",
+    2415
+   ],
+   [
+    "endocanalizzatore",
+    2200
+   ],
+   [
+    "necrosi_tick",
+    2152
+   ],
+   [
+    "endocanalizzatore_debito",
+    2102
+   ],
+   [
+    "reliquie_giocate",
+    1978
+   ],
+   [
+    "zombo_token",
+    1892
+   ],
+   [
+    "coperture",
+    1607
+   ],
+   [
+    "multa_vita",
+    1573
+   ],
+   [
+    "muro_carne_vita",
+    1570
+   ],
+   [
+    "emomagia",
+    1390
+   ],
+   [
+    "rianimare_magia",
+    1335
+   ],
+   [
+    "limite_mano_scarto",
+    1305
+   ],
+   [
+    "multa_mantenimento",
+    1270
+   ],
+   [
+    "fantasma_spazzatura",
+    1141
+   ],
+   [
+    "sacrificio_sangue",
+    1127
+   ],
+   [
+    "incantesimo_scaduto",
+    1062
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    1037
+   ],
+   [
+    "torre_controllo_counter",
+    1003
+   ],
+   [
+    "attacchi_struttura",
+    963
+   ],
+   [
+    "pira_esilio",
+    893
+   ],
+   [
+    "incantesimo_Necrosi",
+    890
+   ],
+   [
+    "stregone_solo_pesca",
+    824
+   ],
+   [
+    "neroinina_persa",
+    766
+   ],
+   [
+    "incantesimo_Pioggia",
+    690
+   ],
+   [
+    "studia_completata",
+    602
+   ],
+   [
+    "counter",
+    576
+   ],
+   [
+    "espandi_conoscenza",
+    530
+   ],
+   [
+    "drago_novi_pensieri",
+    474
+   ],
+   [
+    "paura",
+    463
+   ],
+   [
+    "strutture_distrutte",
+    452
+   ],
+   [
+    "fiume_tick",
+    427
+   ],
+   [
+    "agora_produzione",
+    378
+   ],
+   [
+    "igiene_mentale",
+    372
+   ],
+   [
+    "pacifizza",
+    317
+   ],
+   [
+    "levitazione",
+    308
+   ],
+   [
+    "paura_limita",
+    308
+   ],
+   [
+    "dolore",
+    255
+   ],
+   [
+    "legge_imparziale_blocca",
+    242
+   ],
+   [
+    "caveau_counter",
+    229
+   ],
+   [
+    "campi_fango",
+    226
+   ],
+   [
+    "caveau_danno",
+    199
+   ],
+   [
+    "multa_distrutta_mantenimento",
+    193
+   ],
+   [
+    "stregone_copertura",
+    178
+   ],
+   [
+    "legge_caldaica",
+    133
+   ],
+   [
+    "viaggiare",
+    131
+   ],
+   [
+    "levitazione_incantesimo",
+    88
+   ],
+   [
+    "banca_mana_perso",
+    78
+   ],
+   [
+    "cava_pesca",
+    67
+   ],
+   [
+    "vortice_terrore",
+    52
+   ],
+   [
+    "torre_ruba",
+    51
+   ],
+   [
+    "cannibale_reliquia",
+    49
+   ],
+   [
+    "landa_zombie",
+    37
+   ],
+   [
+    "fossa_aberrante",
+    16
+   ],
+   [
+    "neroinina_mantenimento",
+    8
+   ],
+   [
+    "cannibale_reliquia_propria",
+    5
+   ],
+   [
+    "incantesimo_terreno_perso",
+    2
+   ]
+  ],
+  "max_conoscenza_media": 0.38,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 70,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "sangue",
+    "carta": "Cannibale di pietra",
+    "partite_giocata": 1574,
+    "vittorie_su_100": 83.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Campi di fango",
+    "partite_giocata": 754,
+    "vittorie_su_100": 83.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Zombo",
+    "partite_giocata": 1932,
+    "vittorie_su_100": 82.3
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caveau sinistro",
+    "partite_giocata": 689,
+    "vittorie_su_100": 81.7
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Landa Laida",
+    "partite_giocata": 800,
+    "vittorie_su_100": 81.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Festa delle baccanti",
+    "partite_giocata": 785,
+    "vittorie_su_100": 80.9
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Muro di carne",
+    "partite_giocata": 1691,
+    "vittorie_su_100": 80.2
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emorragia",
+    "partite_giocata": 1626,
+    "vittorie_su_100": 80.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pianura lancinante",
+    "partite_giocata": 765,
+    "vittorie_su_100": 79.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Vortice del terrore",
+    "partite_giocata": 1467,
+    "vittorie_su_100": 78.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Necrosi",
+    "partite_giocata": 890,
+    "vittorie_su_100": 77.6
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Sacrificio del sangue",
+    "partite_giocata": 944,
+    "vittorie_su_100": 77.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Granaio",
+    "partite_giocata": 975,
+    "vittorie_su_100": 76.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caverna",
+    "partite_giocata": 961,
+    "vittorie_su_100": 74.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Rianimare",
+    "partite_giocata": 1050,
+    "vittorie_su_100": 73.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pira di Zusan",
+    "partite_giocata": 893,
+    "vittorie_su_100": 72.9
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Paura",
+    "partite_giocata": 463,
+    "vittorie_su_100": 58.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emomagia",
+    "partite_giocata": 349,
+    "vittorie_su_100": 58.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Legge caldaica",
+    "partite_giocata": 133,
+    "vittorie_su_100": 51.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Ansiolitico d'emergenza",
+    "partite_giocata": 317,
+    "vittorie_su_100": 45.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Igiene mentale",
+    "partite_giocata": 372,
+    "vittorie_su_100": 43.3
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Legge imparziale",
+    "partite_giocata": 279,
+    "vittorie_su_100": 40.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Multa mentale",
+    "partite_giocata": 410,
+    "vittorie_su_100": 38.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Endocanalizzatore",
+    "partite_giocata": 627,
+    "vittorie_su_100": 38.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Manipolazione",
+    "partite_giocata": 576,
+    "vittorie_su_100": 36.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Levitazione",
+    "partite_giocata": 681,
+    "vittorie_su_100": 34.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Camera di prismi",
+    "partite_giocata": 442,
+    "vittorie_su_100": 33.9
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Pietra di Howller",
+    "partite_giocata": 662,
+    "vittorie_su_100": 33.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Torre di controllo",
+    "partite_giocata": 561,
+    "vittorie_su_100": 33.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Banca di mana",
+    "partite_giocata": 641,
+    "vittorie_su_100": 33.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Drago volante dei novi pensieri",
+    "partite_giocata": 762,
+    "vittorie_su_100": 31.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Stregone della solitudine",
+    "partite_giocata": 846,
+    "vittorie_su_100": 28.4
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Pioggia",
+    "partite_giocata": 690,
+    "vittorie_su_100": 26.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Lago di ghiacciavite",
+    "partite_giocata": 893,
+    "vittorie_su_100": 26.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Fantasma della spazzatura",
+    "partite_giocata": 1339,
+    "vittorie_su_100": 24.4
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Sala studi",
+    "partite_giocata": 917,
+    "vittorie_su_100": 23.3
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Fantamasma",
+    "partite_giocata": 1355,
+    "vittorie_su_100": 22.9
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Agorà dell'agape",
+    "partite_giocata": 883,
+    "vittorie_su_100": 22.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Anziano",
+    "partite_giocata": 1401,
+    "vittorie_su_100": 21.9
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Studioso generico",
+    "partite_giocata": 1431,
+    "vittorie_su_100": 21.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Cava di cristalloidi",
+    "partite_giocata": 810,
+    "vittorie_su_100": 17.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Viadotto qualunque",
+    "partite_giocata": 892,
+    "vittorie_su_100": 16.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Neroinina di Gulliver",
+    "partite_giocata": 785,
+    "vittorie_su_100": 15.7
+   }
+  ],
+  "sangue_vince_su_100": 81.8,
+  "intervallo_95_sangue": [
+   80.1,
+   83.4
+  ]
+ },
+ "sangue vs luce": {
+  "partite": 2000,
+  "mazzo_primo_meta": "sangue",
+  "mazzo_secondo_meta": "luce",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 991,
+  "vittorie_secondo": 1009,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "sangue": 1849,
+   "luce": 151
+  },
+  "vittorie_mazzo_da_primo": {
+   "sangue": 920,
+   "luce": 71
+  },
+  "vittorie_mazzo_da_secondo": {
+   "luce": 80,
+   "sangue": 929
+  },
+  "partite_per_mazzo": {
+   "sangue": 2000,
+   "luce": 2000
+  },
+  "turni_media": 16.8,
+  "turni_mediana": 15,
+  "turni_massimo": 48,
+  "primo_vince_su_100": 49.5,
+  "intervallo_confidenza_95_su_100": [
+   47.4,
+   51.7
+  ],
+  "colpo_finale": [
+   [
+    "Zombo",
+    942
+   ],
+   [
+    "Cannibale di pietra",
+    825
+   ],
+   [
+    "Zombie",
+    149
+   ],
+   [
+    "Negania dei Fiori",
+    33
+   ],
+   [
+    "Maiale",
+    18
+   ],
+   [
+    "Florucertola",
+    15
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    15
+   ],
+   [
+    "mazzo finito",
+    3
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Zombo",
+    3975
+   ],
+   [
+    "Agricoltore solitario",
+    3072
+   ],
+   [
+    "Cannibale di pietra",
+    2957
+   ],
+   [
+    "Piccolo uomo verdura",
+    2945
+   ],
+   [
+    "Muro di carne",
+    2811
+   ],
+   [
+    "Emorragia",
+    2261
+   ],
+   [
+    "Maiale",
+    1948
+   ],
+   [
+    "Vortice del terrore",
+    1878
+   ],
+   [
+    "Granaio",
+    1843
+   ],
+   [
+    "Caverna",
+    1821
+   ],
+   [
+    "Negania dei Fiori",
+    1666
+   ],
+   [
+    "Rianimare",
+    1122
+   ],
+   [
+    "Sacrificio del sangue",
+    1038
+   ],
+   [
+    "Treno dei tulipani",
+    1005
+   ],
+   [
+    "Sede del seme",
+    932
+   ],
+   [
+    "Necrosi",
+    880
+   ],
+   [
+    "Serenità",
+    824
+   ],
+   [
+    "Pira di Zusan",
+    817
+   ],
+   [
+    "Landa Laida",
+    796
+   ],
+   [
+    "Naturalizzare",
+    787
+   ],
+   [
+    "Festa delle baccanti",
+    783
+   ],
+   [
+    "Pianura lancinante",
+    764
+   ],
+   [
+    "Campi di fango",
+    747
+   ],
+   [
+    "Florucertola",
+    741
+   ],
+   [
+    "Caveau sinistro",
+    683
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    646
+   ],
+   [
+    "Luria",
+    609
+   ],
+   [
+    "Monti dei miracoli",
+    607
+   ],
+   [
+    "Serra di Yuva",
+    605
+   ],
+   [
+    "Rovine proibite",
+    591
+   ],
+   [
+    "Campi giurati",
+    535
+   ],
+   [
+    "Campo agricolo",
+    507
+   ],
+   [
+    "Praterie",
+    488
+   ],
+   [
+    "Paura",
+    353
+   ],
+   [
+    "Ripristino creature",
+    338
+   ],
+   [
+    "Emomagia",
+    272
+   ],
+   [
+    "Lillà oscuro",
+    202
+   ],
+   [
+    "Architettare",
+    166
+   ]
+  ],
+  "effetti": [
+   [
+    "pescate",
+    36157
+   ],
+   [
+    "attacchi_dichiarati",
+    30037
+   ],
+   [
+    "creature_morte",
+    9517
+   ],
+   [
+    "vegetali_prodotti",
+    2809
+   ],
+   [
+    "rovine_pesca",
+    2582
+   ],
+   [
+    "pianura_tick",
+    2389
+   ],
+   [
+    "emorragia",
+    2261
+   ],
+   [
+    "necrosi_tick",
+    2125
+   ],
+   [
+    "rovine_malus",
+    2078
+   ],
+   [
+    "coperture",
+    2064
+   ],
+   [
+    "zombo_token",
+    1635
+   ],
+   [
+    "incantesimo_scaduto",
+    1601
+   ],
+   [
+    "muro_carne_vita",
+    1546
+   ],
+   [
+    "treno_scambio",
+    1526
+   ],
+   [
+    "ripristino_creature",
+    1443
+   ],
+   [
+    "rianimare_magia",
+    1122
+   ],
+   [
+    "emomagia",
+    1078
+   ],
+   [
+    "sacrificio_sangue",
+    1038
+   ],
+   [
+    "strutture_distrutte",
+    985
+   ],
+   [
+    "incantesimo_Necrosi",
+    880
+   ],
+   [
+    "incantesimo_Serenità",
+    824
+   ],
+   [
+    "pira_esilio",
+    817
+   ],
+   [
+    "piccolo_entra",
+    813
+   ],
+   [
+    "incantesimo_Naturalizzare",
+    787
+   ],
+   [
+    "fiume_tick",
+    772
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    600
+   ],
+   [
+    "limite_mano_scarto",
+    576
+   ],
+   [
+    "attacchi_struttura",
+    387
+   ],
+   [
+    "falciatore",
+    373
+   ],
+   [
+    "paura",
+    353
+   ],
+   [
+    "caveau_counter",
+    302
+   ],
+   [
+    "campi_fango",
+    243
+   ],
+   [
+    "paura_limita",
+    226
+   ],
+   [
+    "lilla_germoglia",
+    202
+   ],
+   [
+    "vortice_terrore",
+    199
+   ],
+   [
+    "architettare",
+    166
+   ],
+   [
+    "caveau_danno",
+    141
+   ],
+   [
+    "piccolo_sacrificato",
+    49
+   ],
+   [
+    "serra_token",
+    27
+   ],
+   [
+    "sede_livelli",
+    22
+   ],
+   [
+    "landa_zombie",
+    22
+   ],
+   [
+    "florucertola_pompa",
+    5
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "sangue",
+    "carta": "Cannibale di pietra",
+    "partite_giocata": 1521,
+    "vittorie_su_100": 94.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Necrosi",
+    "partite_giocata": 880,
+    "vittorie_su_100": 94.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Campi di fango",
+    "partite_giocata": 747,
+    "vittorie_su_100": 93.3
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Landa Laida",
+    "partite_giocata": 796,
+    "vittorie_su_100": 93.2
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Zombo",
+    "partite_giocata": 1921,
+    "vittorie_su_100": 93.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Muro di carne",
+    "partite_giocata": 1665,
+    "vittorie_su_100": 92.3
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Festa delle baccanti",
+    "partite_giocata": 783,
+    "vittorie_su_100": 92.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pianura lancinante",
+    "partite_giocata": 764,
+    "vittorie_su_100": 91.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emorragia",
+    "partite_giocata": 1502,
+    "vittorie_su_100": 91.7
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Rianimare",
+    "partite_giocata": 907,
+    "vittorie_su_100": 91.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Vortice del terrore",
+    "partite_giocata": 1448,
+    "vittorie_su_100": 91.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caveau sinistro",
+    "partite_giocata": 683,
+    "vittorie_su_100": 91.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Granaio",
+    "partite_giocata": 935,
+    "vittorie_su_100": 90.2
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pira di Zusan",
+    "partite_giocata": 817,
+    "vittorie_su_100": 90.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caverna",
+    "partite_giocata": 914,
+    "vittorie_su_100": 89.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Sacrificio del sangue",
+    "partite_giocata": 896,
+    "vittorie_su_100": 88.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emomagia",
+    "partite_giocata": 272,
+    "vittorie_su_100": 83.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Paura",
+    "partite_giocata": 353,
+    "vittorie_su_100": 78.5
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Cannibale di pietra",
+    "partite_giocata": 1009,
+    "vittorie_su_100": 13.2
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Florucertola",
+    "partite_giocata": 741,
+    "vittorie_su_100": 12.3
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 202,
+    "vittorie_su_100": 11.4
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 634,
+    "vittorie_su_100": 10.7
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Ripristino creature",
+    "partite_giocata": 338,
+    "vittorie_su_100": 10.7
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 1265,
+    "vittorie_su_100": 9.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Maiale",
+    "partite_giocata": 1451,
+    "vittorie_su_100": 9.0
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Sede del seme",
+    "partite_giocata": 907,
+    "vittorie_su_100": 9.0
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Granaio",
+    "partite_giocata": 908,
+    "vittorie_su_100": 8.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Praterie",
+    "partite_giocata": 488,
+    "vittorie_su_100": 8.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Naturalizzare",
+    "partite_giocata": 787,
+    "vittorie_su_100": 8.4
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Rovine proibite",
+    "partite_giocata": 591,
+    "vittorie_su_100": 8.3
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Serenità",
+    "partite_giocata": 824,
+    "vittorie_su_100": 8.3
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Campi giurati",
+    "partite_giocata": 535,
+    "vittorie_su_100": 8.2
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1730,
+    "vittorie_su_100": 8.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Caverna",
+    "partite_giocata": 907,
+    "vittorie_su_100": 7.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Treno dei tulipani",
+    "partite_giocata": 949,
+    "vittorie_su_100": 7.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 605,
+    "vittorie_su_100": 7.8
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1712,
+    "vittorie_su_100": 7.7
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Campo agricolo",
+    "partite_giocata": 507,
+    "vittorie_su_100": 7.3
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Monti dei miracoli",
+    "partite_giocata": 607,
+    "vittorie_su_100": 7.2
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Luria",
+    "partite_giocata": 609,
+    "vittorie_su_100": 6.4
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Architettare",
+    "partite_giocata": 166,
+    "vittorie_su_100": 6.0
+   }
+  ],
+  "sangue_vince_su_100": 92.5,
+  "intervallo_95_sangue": [
+   91.3,
+   93.6
+  ]
+ },
+ "sangue vs meccanico": {
+  "partite": 2000,
+  "mazzo_primo_meta": "sangue",
+  "mazzo_secondo_meta": "meccanico",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 979,
+  "vittorie_secondo": 1021,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "sangue": 1873,
+   "meccanico": 127
+  },
+  "vittorie_mazzo_da_primo": {
+   "sangue": 926,
+   "meccanico": 53
+  },
+  "vittorie_mazzo_da_secondo": {
+   "meccanico": 74,
+   "sangue": 947
+  },
+  "partite_per_mazzo": {
+   "sangue": 2000,
+   "meccanico": 2000
+  },
+  "turni_media": 20.2,
+  "turni_mediana": 18,
+  "turni_massimo": 69,
+  "primo_vince_su_100": 48.9,
+  "intervallo_confidenza_95_su_100": [
+   46.8,
+   51.1
+  ],
+  "colpo_finale": [
+   [
+    "Zombo",
+    909
+   ],
+   [
+    "Cannibale di pietra",
+    822
+   ],
+   [
+    "Zombie",
+    139
+   ],
+   [
+    "G.R. Imperfect Machine",
+    44
+   ],
+   [
+    "G.R. Evolving Machine 0.1",
+    31
+   ],
+   [
+    "V.C. 34 Il Vagabondo",
+    27
+   ],
+   [
+    "Ingegnere",
+    18
+   ],
+   [
+    "Maiale",
+    6
+   ],
+   [
+    "mazzo finito",
+    3
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    1
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Zombo",
+    4417
+   ],
+   [
+    "G.R. Imperfect Machine",
+    4163
+   ],
+   [
+    "Muro di carne",
+    3134
+   ],
+   [
+    "Ingegnere",
+    3110
+   ],
+   [
+    "Emorragia",
+    2903
+   ],
+   [
+    "Cannibale di pietra",
+    2275
+   ],
+   [
+    "Vortice del terrore",
+    2101
+   ],
+   [
+    "Granaio",
+    2088
+   ],
+   [
+    "Caverna",
+    2072
+   ],
+   [
+    "Agricoltore solitario",
+    1849
+   ],
+   [
+    "Rianimare",
+    1573
+   ],
+   [
+    "V.C. 34 Il Vagabondo",
+    1191
+   ],
+   [
+    "Olio per guarnizioni meccaniche",
+    1180
+   ],
+   [
+    "Sacrificio del sangue",
+    1150
+   ],
+   [
+    "Raffinamento BioTech",
+    1032
+   ],
+   [
+    "Fonderia BioTech",
+    1029
+   ],
+   [
+    "Pira di Zusan",
+    962
+   ],
+   [
+    "Maiale",
+    923
+   ],
+   [
+    "Piccolo uomo verdura",
+    913
+   ],
+   [
+    "Necrosi",
+    889
+   ],
+   [
+    "Sede del seme",
+    880
+   ],
+   [
+    "Landa Laida",
+    811
+   ],
+   [
+    "Festa delle baccanti",
+    795
+   ],
+   [
+    "Pianura lancinante",
+    778
+   ],
+   [
+    "Campi di fango",
+    767
+   ],
+   [
+    "Caveau sinistro",
+    700
+   ],
+   [
+    "Centrale di produzione R-13",
+    685
+   ],
+   [
+    "Big EB 7600",
+    675
+   ],
+   [
+    "Foresta degli spiriti animali",
+    662
+   ],
+   [
+    "Campi giurati",
+    632
+   ],
+   [
+    "Praterie",
+    630
+   ],
+   [
+    "Campo agricolo",
+    625
+   ],
+   [
+    "Paura",
+    280
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    260
+   ],
+   [
+    "Emomagia",
+    199
+   ],
+   [
+    "Semitrappola",
+    22
+   ]
+  ],
+  "effetti": [
+   [
+    "pescate",
+    40358
+   ],
+   [
+    "attacchi_dichiarati",
+    35497
+   ],
+   [
+    "creature_morte",
+    13540
+   ],
+   [
+    "attacchi_struttura",
+    4376
+   ],
+   [
+    "ingranaggi_prodotti",
+    4267
+   ],
+   [
+    "pianura_tick",
+    3650
+   ],
+   [
+    "fonderia",
+    3417
+   ],
+   [
+    "emorragia",
+    2903
+   ],
+   [
+    "zombo_token",
+    2477
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    2255
+   ],
+   [
+    "necrosi_tick",
+    2231
+   ],
+   [
+    "strutture_distrutte",
+    1688
+   ],
+   [
+    "muro_carne_vita",
+    1624
+   ],
+   [
+    "coperture",
+    1584
+   ],
+   [
+    "rianimare_magia",
+    1573
+   ],
+   [
+    "sacrificio_sangue",
+    1150
+   ],
+   [
+    "pira_esilio",
+    962
+   ],
+   [
+    "olio_robot",
+    945
+   ],
+   [
+    "incantesimo_Necrosi",
+    889
+   ],
+   [
+    "fiume_tick",
+    791
+   ],
+   [
+    "emomagia",
+    783
+   ],
+   [
+    "incantesimo_scaduto",
+    666
+   ],
+   [
+    "upgrade_G.R. Evolving Machine 0.1",
+    476
+   ],
+   [
+    "vegetali_prodotti",
+    474
+   ],
+   [
+    "limite_mano_scarto",
+    441
+   ],
+   [
+    "paura",
+    280
+   ],
+   [
+    "caveau_counter",
+    265
+   ],
+   [
+    "piccolo_entra",
+    254
+   ],
+   [
+    "vortice_terrore",
+    239
+   ],
+   [
+    "olio_ripara",
+    235
+   ],
+   [
+    "paura_limita",
+    211
+   ],
+   [
+    "vc_solo_buff",
+    203
+   ],
+   [
+    "caveau_danno",
+    184
+   ],
+   [
+    "big_eb_malus",
+    129
+   ],
+   [
+    "campi_fango",
+    101
+   ],
+   [
+    "falciatore",
+    65
+   ],
+   [
+    "raffinamento_counter",
+    53
+   ],
+   [
+    "gr_esperienza_counter",
+    50
+   ],
+   [
+    "landa_zombie",
+    34
+   ],
+   [
+    "semitrappola_attivata",
+    22
+   ],
+   [
+    "piccolo_sacrificato",
+    3
+   ],
+   [
+    "centrale_sacrifici",
+    2
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "sangue",
+    "carta": "Necrosi",
+    "partite_giocata": 889,
+    "vittorie_su_100": 96.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Landa Laida",
+    "partite_giocata": 811,
+    "vittorie_su_100": 95.9
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Cannibale di pietra",
+    "partite_giocata": 1678,
+    "vittorie_su_100": 95.2
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Rianimare",
+    "partite_giocata": 1200,
+    "vittorie_su_100": 95.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Zombo",
+    "partite_giocata": 1923,
+    "vittorie_su_100": 94.7
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Campi di fango",
+    "partite_giocata": 767,
+    "vittorie_su_100": 94.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Festa delle baccanti",
+    "partite_giocata": 795,
+    "vittorie_su_100": 94.1
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Muro di carne",
+    "partite_giocata": 1722,
+    "vittorie_su_100": 94.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Vortice del terrore",
+    "partite_giocata": 1541,
+    "vittorie_su_100": 93.8
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emorragia",
+    "partite_giocata": 1692,
+    "vittorie_su_100": 93.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Granaio",
+    "partite_giocata": 1042,
+    "vittorie_su_100": 93.3
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caverna",
+    "partite_giocata": 1028,
+    "vittorie_su_100": 92.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pira di Zusan",
+    "partite_giocata": 962,
+    "vittorie_su_100": 92.5
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Sacrificio del sangue",
+    "partite_giocata": 953,
+    "vittorie_su_100": 92.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Caveau sinistro",
+    "partite_giocata": 700,
+    "vittorie_su_100": 92.0
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Pianura lancinante",
+    "partite_giocata": 778,
+    "vittorie_su_100": 90.9
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Emomagia",
+    "partite_giocata": 199,
+    "vittorie_su_100": 84.4
+   },
+   {
+    "mazzo": "sangue",
+    "carta": "Paura",
+    "partite_giocata": 280,
+    "vittorie_su_100": 74.3
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Big EB 7600",
+    "partite_giocata": 675,
+    "vittorie_su_100": 13.0
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Olio per guarnizioni meccaniche",
+    "partite_giocata": 822,
+    "vittorie_su_100": 11.9
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "V.C. 34 Il Vagabondo",
+    "partite_giocata": 874,
+    "vittorie_su_100": 11.1
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Maiale",
+    "partite_giocata": 923,
+    "vittorie_su_100": 7.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Caverna",
+    "partite_giocata": 1044,
+    "vittorie_su_100": 7.2
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Raffinamento BioTech",
+    "partite_giocata": 1032,
+    "vittorie_su_100": 7.1
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Ingegnere",
+    "partite_giocata": 1764,
+    "vittorie_su_100": 6.9
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Fonderia BioTech",
+    "partite_giocata": 1029,
+    "vittorie_su_100": 6.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "G.R. Imperfect Machine",
+    "partite_giocata": 1874,
+    "vittorie_su_100": 6.7
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Granaio",
+    "partite_giocata": 1046,
+    "vittorie_su_100": 6.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 880,
+    "vittorie_su_100": 6.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1336,
+    "vittorie_su_100": 6.4
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 913,
+    "vittorie_su_100": 5.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Campi giurati",
+    "partite_giocata": 632,
+    "vittorie_su_100": 5.5
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Foresta degli spiriti animali",
+    "partite_giocata": 662,
+    "vittorie_su_100": 5.4
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Campo agricolo",
+    "partite_giocata": 625,
+    "vittorie_su_100": 4.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 260,
+    "vittorie_su_100": 4.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Praterie",
+    "partite_giocata": 630,
+    "vittorie_su_100": 4.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Centrale di produzione R-13",
+    "partite_giocata": 685,
+    "vittorie_su_100": 4.5
+   }
+  ],
+  "sangue_vince_su_100": 93.7,
+  "intervallo_95_sangue": [
+   92.6,
+   94.7
+  ]
+ },
+ "botanico vs mente": {
+  "partite": 2000,
+  "mazzo_primo_meta": "botanico",
+  "mazzo_secondo_meta": "mente",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1021,
+  "vittorie_secondo": 979,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "mente": 1291,
+   "botanico": 709
+  },
+  "vittorie_mazzo_da_primo": {
+   "botanico": 365,
+   "mente": 656
+  },
+  "vittorie_mazzo_da_secondo": {
+   "mente": 635,
+   "botanico": 344
+  },
+  "partite_per_mazzo": {
+   "botanico": 2000,
+   "mente": 2000
+  },
+  "turni_media": 17.3,
+  "turni_mediana": 16,
+  "turni_massimo": 45,
+  "primo_vince_su_100": 51.0,
+  "intervallo_confidenza_95_su_100": [
+   48.9,
+   53.2
+  ],
+  "colpo_finale": [
+   [
+    "Fantasma della spazzatura",
+    339
+   ],
+   [
+    "Fantamasma",
+    264
+   ],
+   [
+    "Negania dei Fiori",
+    215
+   ],
+   [
+    "Studioso generico",
+    184
+   ],
+   [
+    "Drago volante dei novi pensieri",
+    165
+   ],
+   [
+    "Grande uomo verdura",
+    145
+   ],
+   [
+    "Fantasma silvestre",
+    124
+   ],
+   [
+    "Anziano",
+    124
+   ],
+   [
+    "Maiale",
+    109
+   ],
+   [
+    "Endocanalizzatore",
+    109
+   ],
+   [
+    "Stregone della solitudine",
+    103
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    53
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Piccolo uomo verdura",
+    2838
+   ],
+   [
+    "Agricoltore solitario",
+    2787
+   ],
+   [
+    "Studioso generico",
+    1939
+   ],
+   [
+    "Maiale",
+    1875
+   ],
+   [
+    "Anziano",
+    1866
+   ],
+   [
+    "Fantamasma",
+    1827
+   ],
+   [
+    "Negania dei Fiori",
+    1795
+   ],
+   [
+    "Fantasma della spazzatura",
+    1763
+   ],
+   [
+    "Blob di liane",
+    971
+   ],
+   [
+    "Taglio viperico",
+    955
+   ],
+   [
+    "Lago di ghiacciavite",
+    933
+   ],
+   [
+    "Sede del seme",
+    915
+   ],
+   [
+    "Viadotto qualunque",
+    907
+   ],
+   [
+    "Fantasma silvestre",
+    898
+   ],
+   [
+    "Agorà dell'agape",
+    892
+   ],
+   [
+    "Sala studi",
+    874
+   ],
+   [
+    "Pietra di Shekara",
+    849
+   ],
+   [
+    "Stregone della solitudine",
+    847
+   ],
+   [
+    "Fontana della beatitudine",
+    842
+   ],
+   [
+    "Cava di cristalloidi",
+    827
+   ],
+   [
+    "Neroinina di Gulliver",
+    794
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    774
+   ],
+   [
+    "Clessidra vegetale",
+    774
+   ],
+   [
+    "Drago volante dei novi pensieri",
+    751
+   ],
+   [
+    "Boschi di sempricerna",
+    694
+   ],
+   [
+    "Serra di Yuva",
+    683
+   ],
+   [
+    "Foresta degli spiriti animali",
+    663
+   ],
+   [
+    "Grande uomo verdura",
+    658
+   ],
+   [
+    "Pietra di Howller",
+    650
+   ],
+   [
+    "Levitazione",
+    646
+   ],
+   [
+    "Pioggia",
+    638
+   ],
+   [
+    "Mercato",
+    637
+   ],
+   [
+    "Banca di mana",
+    622
+   ],
+   [
+    "Praterie",
+    619
+   ],
+   [
+    "Campi giurati",
+    606
+   ],
+   [
+    "Endocanalizzatore",
+    576
+   ],
+   [
+    "Manipolazione",
+    571
+   ],
+   [
+    "Torre di controllo",
+    517
+   ],
+   [
+    "Lillà oscuro",
+    499
+   ],
+   [
+    "Spinomostro",
+    415
+   ],
+   [
+    "Camera di prismi",
+    406
+   ],
+   [
+    "Crescita disumana",
+    393
+   ],
+   [
+    "Multa mentale",
+    385
+   ],
+   [
+    "Igiene mentale",
+    283
+   ],
+   [
+    "Legge imparziale",
+    221
+   ],
+   [
+    "Ansiolitico d'emergenza",
+    203
+   ],
+   [
+    "Bonosmaitropekia",
+    191
+   ],
+   [
+    "Legge caldaica",
+    73
+   ]
+  ],
+  "effetti": [
+   [
+    "attacchi_dichiarati",
+    41034
+   ],
+   [
+    "pescate",
+    36157
+   ],
+   [
+    "osserva",
+    7497
+   ],
+   [
+    "anziano_osserva",
+    7426
+   ],
+   [
+    "vegetali_prodotti",
+    6328
+   ],
+   [
+    "creature_morte",
+    4104
+   ],
+   [
+    "boschi_vegetale_perso",
+    3871
+   ],
+   [
+    "reliquie_giocate",
+    3322
+   ],
+   [
+    "coperture",
+    3256
+   ],
+   [
+    "pietra_shekara",
+    3137
+   ],
+   [
+    "attacchi_struttura",
+    2518
+   ],
+   [
+    "fantasma_spazzatura",
+    2302
+   ],
+   [
+    "legge_imparziale_tassa",
+    1961
+   ],
+   [
+    "pietra_howller",
+    1943
+   ],
+   [
+    "banca_deposito",
+    1671
+   ],
+   [
+    "limite_mano_scarto",
+    1468
+   ],
+   [
+    "banca_rientro",
+    1459
+   ],
+   [
+    "endocanalizzatore",
+    1430
+   ],
+   [
+    "endocanalizzatore_debito",
+    1383
+   ],
+   [
+    "espandi_conoscenza",
+    1340
+   ],
+   [
+    "studia_completata",
+    1140
+   ],
+   [
+    "clessidra_cura",
+    866
+   ],
+   [
+    "strutture_distrutte",
+    853
+   ],
+   [
+    "multa_vita",
+    829
+   ],
+   [
+    "neroinina_persa",
+    764
+   ],
+   [
+    "drago_novi_pensieri",
+    738
+   ],
+   [
+    "boschi_vegetale",
+    735
+   ],
+   [
+    "stregone_solo_pesca",
+    731
+   ],
+   [
+    "clessidra_rinvigorisci",
+    724
+   ],
+   [
+    "torre_controllo_counter",
+    707
+   ],
+   [
+    "multa_mantenimento",
+    695
+   ],
+   [
+    "fontana_entrata",
+    673
+   ],
+   [
+    "counter",
+    653
+   ],
+   [
+    "incantesimo_Pioggia",
+    620
+   ],
+   [
+    "falciatore",
+    550
+   ],
+   [
+    "piccolo_sacrificato",
+    526
+   ],
+   [
+    "legge_imparziale_blocca",
+    523
+   ],
+   [
+    "lilla_germoglia",
+    499
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    462
+   ],
+   [
+    "agora_produzione",
+    433
+   ],
+   [
+    "stregone_copertura",
+    376
+   ],
+   [
+    "incantesimo_scaduto",
+    345
+   ],
+   [
+    "piccolo_entra",
+    342
+   ],
+   [
+    "crescita_disumana",
+    316
+   ],
+   [
+    "viaggiare",
+    315
+   ],
+   [
+    "igiene_mentale",
+    276
+   ],
+   [
+    "pacifizza",
+    197
+   ],
+   [
+    "fontana_distrutta",
+    193
+   ],
+   [
+    "cava_pesca",
+    161
+   ],
+   [
+    "bonosma_copia",
+    149
+   ],
+   [
+    "dolore",
+    127
+   ],
+   [
+    "taglio_vegetali",
+    115
+   ],
+   [
+    "taglio_viperico",
+    88
+   ],
+   [
+    "sede_livelli",
+    85
+   ],
+   [
+    "levitazione",
+    77
+   ],
+   [
+    "multa_distrutta_mantenimento",
+    75
+   ],
+   [
+    "legge_caldaica",
+    71
+   ],
+   [
+    "neroinina_mantenimento",
+    67
+   ],
+   [
+    "mercato_resurrezione",
+    62
+   ],
+   [
+    "sorpassare",
+    53
+   ],
+   [
+    "serra_token",
+    47
+   ],
+   [
+    "blob_cristallo",
+    44
+   ],
+   [
+    "banca_mana_perso",
+    38
+   ],
+   [
+    "taglio_pesca",
+    25
+   ],
+   [
+    "mercato_cura",
+    21
+   ],
+   [
+    "cristallo_mana",
+    20
+   ],
+   [
+    "bonosma_piccolo",
+    19
+   ],
+   [
+    "fossa_aberrante",
+    18
+   ],
+   [
+    "torre_ruba",
+    14
+   ],
+   [
+    "mercato_mana",
+    9
+   ],
+   [
+    "counter_su_counter",
+    3
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    1
+   ]
+  ],
+  "max_conoscenza_media": 0.82,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 45,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "mente",
+    "carta": "Igiene mentale",
+    "partite_giocata": 283,
+    "vittorie_su_100": 81.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Endocanalizzatore",
+    "partite_giocata": 576,
+    "vittorie_su_100": 78.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Legge caldaica",
+    "partite_giocata": 73,
+    "vittorie_su_100": 78.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Multa mentale",
+    "partite_giocata": 385,
+    "vittorie_su_100": 77.4
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Ansiolitico d'emergenza",
+    "partite_giocata": 203,
+    "vittorie_su_100": 76.8
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Drago volante dei novi pensieri",
+    "partite_giocata": 751,
+    "vittorie_su_100": 76.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Manipolazione",
+    "partite_giocata": 571,
+    "vittorie_su_100": 75.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Pietra di Howller",
+    "partite_giocata": 650,
+    "vittorie_su_100": 75.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Torre di controllo",
+    "partite_giocata": 517,
+    "vittorie_su_100": 75.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Agorà dell'agape",
+    "partite_giocata": 892,
+    "vittorie_su_100": 74.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Banca di mana",
+    "partite_giocata": 622,
+    "vittorie_su_100": 73.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Lago di ghiacciavite",
+    "partite_giocata": 933,
+    "vittorie_su_100": 72.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Stregone della solitudine",
+    "partite_giocata": 847,
+    "vittorie_su_100": 72.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Levitazione",
+    "partite_giocata": 646,
+    "vittorie_su_100": 71.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Camera di prismi",
+    "partite_giocata": 406,
+    "vittorie_su_100": 71.2
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Fantasma della spazzatura",
+    "partite_giocata": 1375,
+    "vittorie_su_100": 71.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Fantamasma",
+    "partite_giocata": 1401,
+    "vittorie_su_100": 69.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Crescita disumana",
+    "partite_giocata": 393,
+    "vittorie_su_100": 68.7
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Legge imparziale",
+    "partite_giocata": 221,
+    "vittorie_su_100": 67.9
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Pioggia",
+    "partite_giocata": 638,
+    "vittorie_su_100": 67.9
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Studioso generico",
+    "partite_giocata": 1457,
+    "vittorie_su_100": 67.5
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Anziano",
+    "partite_giocata": 1406,
+    "vittorie_su_100": 67.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 191,
+    "vittorie_su_100": 66.0
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Sala studi",
+    "partite_giocata": 874,
+    "vittorie_su_100": 64.1
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Cava di cristalloidi",
+    "partite_giocata": 827,
+    "vittorie_su_100": 62.3
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Viadotto qualunque",
+    "partite_giocata": 907,
+    "vittorie_su_100": 61.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Grande uomo verdura",
+    "partite_giocata": 658,
+    "vittorie_su_100": 60.6
+   },
+   {
+    "mazzo": "mente",
+    "carta": "Neroinina di Gulliver",
+    "partite_giocata": 794,
+    "vittorie_su_100": 57.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 694,
+    "vittorie_su_100": 49.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Spinomostro",
+    "partite_giocata": 415,
+    "vittorie_su_100": 48.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 499,
+    "vittorie_su_100": 47.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 774,
+    "vittorie_su_100": 45.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 898,
+    "vittorie_su_100": 44.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 1398,
+    "vittorie_su_100": 43.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 915,
+    "vittorie_su_100": 42.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Clessidra vegetale",
+    "partite_giocata": 774,
+    "vittorie_su_100": 42.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Foresta degli spiriti animali",
+    "partite_giocata": 663,
+    "vittorie_su_100": 38.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 683,
+    "vittorie_su_100": 38.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Pietra di Shekara",
+    "partite_giocata": 849,
+    "vittorie_su_100": 37.7
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Maiale",
+    "partite_giocata": 1445,
+    "vittorie_su_100": 37.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 842,
+    "vittorie_su_100": 37.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Taglio viperico",
+    "partite_giocata": 867,
+    "vittorie_su_100": 36.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1708,
+    "vittorie_su_100": 35.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1712,
+    "vittorie_su_100": 34.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Blob di liane",
+    "partite_giocata": 971,
+    "vittorie_su_100": 34.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Praterie",
+    "partite_giocata": 619,
+    "vittorie_su_100": 30.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Mercato",
+    "partite_giocata": 637,
+    "vittorie_su_100": 30.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Campi giurati",
+    "partite_giocata": 606,
+    "vittorie_su_100": 25.9
+   }
+  ],
+  "botanico_vince_su_100": 35.4,
+  "intervallo_95_botanico": [
+   33.4,
+   37.5
+  ]
+ },
+ "botanico vs luce": {
+  "partite": 2000,
+  "mazzo_primo_meta": "botanico",
+  "mazzo_secondo_meta": "luce",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1016,
+  "vittorie_secondo": 984,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "botanico": 1070,
+   "luce": 930
+  },
+  "vittorie_mazzo_da_primo": {
+   "botanico": 543,
+   "luce": 473
+  },
+  "vittorie_mazzo_da_secondo": {
+   "luce": 457,
+   "botanico": 527
+  },
+  "partite_per_mazzo": {
+   "botanico": 2000,
+   "luce": 2000
+  },
+  "turni_media": 17.8,
+  "turni_mediana": 17,
+  "turni_massimo": 43,
+  "primo_vince_su_100": 50.8,
+  "intervallo_confidenza_95_su_100": [
+   48.6,
+   53.0
+  ],
+  "colpo_finale": [
+   [
+    "Negania dei Fiori",
+    600
+   ],
+   [
+    "Maiale",
+    296
+   ],
+   [
+    "Cannibale di pietra",
+    284
+   ],
+   [
+    "Grande uomo verdura",
+    208
+   ],
+   [
+    "Fantasma silvestre",
+    208
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    153
+   ],
+   [
+    "Florucertola",
+    151
+   ],
+   [
+    "Bonosmaitropekia",
+    54
+   ],
+   [
+    "Spinomostro",
+    28
+   ],
+   [
+    "Fontana della beatitudine",
+    18
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Agricoltore solitario",
+    6077
+   ],
+   [
+    "Piccolo uomo verdura",
+    6003
+   ],
+   [
+    "Maiale",
+    4055
+   ],
+   [
+    "Negania dei Fiori",
+    3731
+   ],
+   [
+    "Sede del seme",
+    2009
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    1585
+   ],
+   [
+    "Serra di Yuva",
+    1294
+   ],
+   [
+    "Campi giurati",
+    1147
+   ],
+   [
+    "Treno dei tulipani",
+    1141
+   ],
+   [
+    "Cannibale di pietra",
+    1123
+   ],
+   [
+    "Praterie",
+    1107
+   ],
+   [
+    "Serenità",
+    1042
+   ],
+   [
+    "Taglio viperico",
+    1009
+   ],
+   [
+    "Blob di liane",
+    984
+   ],
+   [
+    "Granaio",
+    973
+   ],
+   [
+    "Caverna",
+    971
+   ],
+   [
+    "Fantasma silvestre",
+    950
+   ],
+   [
+    "Lillà oscuro",
+    913
+   ],
+   [
+    "Pietra di Shekara",
+    891
+   ],
+   [
+    "Fontana della beatitudine",
+    885
+   ],
+   [
+    "Florucertola",
+    852
+   ],
+   [
+    "Naturalizzare",
+    833
+   ],
+   [
+    "Clessidra vegetale",
+    820
+   ],
+   [
+    "Grande uomo verdura",
+    728
+   ],
+   [
+    "Boschi di sempricerna",
+    695
+   ],
+   [
+    "Foresta degli spiriti animali",
+    670
+   ],
+   [
+    "Mercato",
+    639
+   ],
+   [
+    "Luria",
+    610
+   ],
+   [
+    "Monti dei miracoli",
+    606
+   ],
+   [
+    "Rovine proibite",
+    594
+   ],
+   [
+    "Campo agricolo",
+    507
+   ],
+   [
+    "Spinomostro",
+    453
+   ],
+   [
+    "Ripristino creature",
+    440
+   ],
+   [
+    "Crescita disumana",
+    440
+   ],
+   [
+    "Architettare",
+    315
+   ],
+   [
+    "Bonosmaitropekia",
+    296
+   ]
+  ],
+  "effetti": [
+   [
+    "attacchi_dichiarati",
+    39128
+   ],
+   [
+    "pescate",
+    38354
+   ],
+   [
+    "vegetali_prodotti",
+    12060
+   ],
+   [
+    "coperture",
+    4550
+   ],
+   [
+    "boschi_vegetale_perso",
+    3863
+   ],
+   [
+    "pietra_shekara",
+    3572
+   ],
+   [
+    "creature_morte",
+    3552
+   ],
+   [
+    "attacchi_struttura",
+    3545
+   ],
+   [
+    "ripristino_creature",
+    3132
+   ],
+   [
+    "rovine_pesca",
+    2813
+   ],
+   [
+    "piccolo_entra",
+    2101
+   ],
+   [
+    "rovine_malus",
+    2057
+   ],
+   [
+    "strutture_distrutte",
+    1851
+   ],
+   [
+    "reliquie_giocate",
+    1711
+   ],
+   [
+    "treno_scambio",
+    1458
+   ],
+   [
+    "incantesimo_scaduto",
+    1212
+   ],
+   [
+    "incantesimo_Serenità",
+    999
+   ],
+   [
+    "clessidra_cura",
+    991
+   ],
+   [
+    "falciatore",
+    910
+   ],
+   [
+    "lilla_germoglia",
+    895
+   ],
+   [
+    "fontana_entrata",
+    892
+   ],
+   [
+    "piccolo_sacrificato",
+    889
+   ],
+   [
+    "clessidra_rinvigorisci",
+    820
+   ],
+   [
+    "incantesimo_Naturalizzare",
+    811
+   ],
+   [
+    "boschi_vegetale",
+    784
+   ],
+   [
+    "limite_mano_scarto",
+    512
+   ],
+   [
+    "crescita_disumana",
+    440
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    320
+   ],
+   [
+    "architettare",
+    293
+   ],
+   [
+    "bonosma_copia",
+    227
+   ],
+   [
+    "sede_livelli",
+    159
+   ],
+   [
+    "taglio_vegetali",
+    151
+   ],
+   [
+    "fontana_distrutta",
+    120
+   ],
+   [
+    "serra_token",
+    118
+   ],
+   [
+    "taglio_viperico",
+    112
+   ],
+   [
+    "counter",
+    112
+   ],
+   [
+    "sorpassare",
+    84
+   ],
+   [
+    "mercato_resurrezione",
+    59
+   ],
+   [
+    "florucertola_pompa",
+    52
+   ],
+   [
+    "cannibale_reliquia",
+    42
+   ],
+   [
+    "taglio_pesca",
+    39
+   ],
+   [
+    "blob_cristallo",
+    37
+   ],
+   [
+    "bonosma_piccolo",
+    26
+   ],
+   [
+    "cristallo_mana",
+    25
+   ],
+   [
+    "cubo_pseudohumus",
+    17
+   ],
+   [
+    "serra_annulla",
+    17
+   ],
+   [
+    "mercato_cura",
+    17
+   ],
+   [
+    "mercato_mana",
+    15
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    9
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "botanico",
+    "carta": "Crescita disumana",
+    "partite_giocata": 440,
+    "vittorie_su_100": 96.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 296,
+    "vittorie_su_100": 78.7
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Grande uomo verdura",
+    "partite_giocata": 728,
+    "vittorie_su_100": 71.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Spinomostro",
+    "partite_giocata": 453,
+    "vittorie_su_100": 66.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 695,
+    "vittorie_su_100": 65.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 590,
+    "vittorie_su_100": 63.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Cannibale di pietra",
+    "partite_giocata": 1123,
+    "vittorie_su_100": 60.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Clessidra vegetale",
+    "partite_giocata": 820,
+    "vittorie_su_100": 60.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 952,
+    "vittorie_su_100": 60.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 950,
+    "vittorie_su_100": 60.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 1465,
+    "vittorie_su_100": 59.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Florucertola",
+    "partite_giocata": 852,
+    "vittorie_su_100": 59.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 839,
+    "vittorie_su_100": 57.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Foresta degli spiriti animali",
+    "partite_giocata": 670,
+    "vittorie_su_100": 56.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 885,
+    "vittorie_su_100": 56.3
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 1388,
+    "vittorie_su_100": 56.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Pietra di Shekara",
+    "partite_giocata": 891,
+    "vittorie_su_100": 55.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Maiale",
+    "partite_giocata": 1463,
+    "vittorie_su_100": 55.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Taglio viperico",
+    "partite_giocata": 897,
+    "vittorie_su_100": 55.4
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 323,
+    "vittorie_su_100": 55.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 689,
+    "vittorie_su_100": 54.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1725,
+    "vittorie_su_100": 53.7
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 605,
+    "vittorie_su_100": 53.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1715,
+    "vittorie_su_100": 52.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Campo agricolo",
+    "partite_giocata": 507,
+    "vittorie_su_100": 51.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 725,
+    "vittorie_su_100": 50.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Blob di liane",
+    "partite_giocata": 984,
+    "vittorie_su_100": 50.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Praterie",
+    "partite_giocata": 616,
+    "vittorie_su_100": 50.0
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Campi giurati",
+    "partite_giocata": 540,
+    "vittorie_su_100": 49.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Mercato",
+    "partite_giocata": 639,
+    "vittorie_su_100": 48.4
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Praterie",
+    "partite_giocata": 491,
+    "vittorie_su_100": 48.1
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Campi giurati",
+    "partite_giocata": 607,
+    "vittorie_su_100": 47.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Maiale",
+    "partite_giocata": 1566,
+    "vittorie_su_100": 47.8
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Sede del seme",
+    "partite_giocata": 982,
+    "vittorie_su_100": 47.7
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1785,
+    "vittorie_su_100": 45.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Ripristino creature",
+    "partite_giocata": 440,
+    "vittorie_su_100": 45.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1766,
+    "vittorie_su_100": 45.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Treno dei tulipani",
+    "partite_giocata": 1017,
+    "vittorie_su_100": 45.0
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Serenità",
+    "partite_giocata": 1042,
+    "vittorie_su_100": 44.0
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Caverna",
+    "partite_giocata": 971,
+    "vittorie_su_100": 43.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Naturalizzare",
+    "partite_giocata": 833,
+    "vittorie_su_100": 43.3
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Granaio",
+    "partite_giocata": 973,
+    "vittorie_su_100": 42.9
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Monti dei miracoli",
+    "partite_giocata": 606,
+    "vittorie_su_100": 42.1
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Rovine proibite",
+    "partite_giocata": 594,
+    "vittorie_su_100": 41.6
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Luria",
+    "partite_giocata": 610,
+    "vittorie_su_100": 41.5
+   },
+   {
+    "mazzo": "luce",
+    "carta": "Architettare",
+    "partite_giocata": 315,
+    "vittorie_su_100": 37.5
+   }
+  ],
+  "botanico_vince_su_100": 53.5,
+  "intervallo_95_botanico": [
+   51.3,
+   55.7
+  ]
+ },
+ "botanico vs meccanico": {
+  "partite": 2000,
+  "mazzo_primo_meta": "botanico",
+  "mazzo_secondo_meta": "meccanico",
+  "posti_scambiati": true,
+  "semi_accoppiati": true,
+  "vittorie_primo": 1035,
+  "vittorie_secondo": 965,
+  "timeout": 0,
+  "vittorie_per_mazzo": {
+   "meccanico": 941,
+   "botanico": 1059
+  },
+  "vittorie_mazzo_da_primo": {
+   "botanico": 547,
+   "meccanico": 488
+  },
+  "vittorie_mazzo_da_secondo": {
+   "meccanico": 453,
+   "botanico": 512
+  },
+  "partite_per_mazzo": {
+   "botanico": 2000,
+   "meccanico": 2000
+  },
+  "turni_media": 18.4,
+  "turni_mediana": 18,
+  "turni_massimo": 48,
+  "primo_vince_su_100": 51.7,
+  "intervallo_confidenza_95_su_100": [
+   49.6,
+   53.9
+  ],
+  "colpo_finale": [
+   [
+    "Negania dei Fiori",
+    301
+   ],
+   [
+    "G.R. Imperfect Machine",
+    300
+   ],
+   [
+    "G.R. Evolving Machine 0.1",
+    277
+   ],
+   [
+    "V.C. 34 Il Vagabondo",
+    237
+   ],
+   [
+    "Maiale",
+    224
+   ],
+   [
+    "Grande uomo verdura",
+    211
+   ],
+   [
+    "Fantasma silvestre",
+    191
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    88
+   ],
+   [
+    "Ingegnere",
+    72
+   ],
+   [
+    "Bonosmaitropekia",
+    49
+   ],
+   [
+    "Spinomostro",
+    30
+   ],
+   [
+    "Fontana della beatitudine",
+    20
+   ]
+  ],
+  "giocate_totali": [
+   [
+    "Agricoltore solitario",
+    4629
+   ],
+   [
+    "G.R. Imperfect Machine",
+    3990
+   ],
+   [
+    "Piccolo uomo verdura",
+    3801
+   ],
+   [
+    "Ingegnere",
+    2944
+   ],
+   [
+    "Maiale",
+    2830
+   ],
+   [
+    "Negania dei Fiori",
+    1922
+   ],
+   [
+    "Sede del seme",
+    1808
+   ],
+   [
+    "Olio per guarnizioni meccaniche",
+    1731
+   ],
+   [
+    "Foresta degli spiriti animali",
+    1337
+   ],
+   [
+    "Praterie",
+    1249
+   ],
+   [
+    "Campi giurati",
+    1243
+   ],
+   [
+    "Falciatore per disabilitazioni",
+    1166
+   ],
+   [
+    "V.C. 34 Il Vagabondo",
+    1157
+   ],
+   [
+    "Blob di liane",
+    1003
+   ],
+   [
+    "Fonderia BioTech",
+    1003
+   ],
+   [
+    "Caverna",
+    1001
+   ],
+   [
+    "Granaio",
+    999
+   ],
+   [
+    "Raffinamento BioTech",
+    992
+   ],
+   [
+    "Taglio viperico",
+    991
+   ],
+   [
+    "Fantasma silvestre",
+    965
+   ],
+   [
+    "Fontana della beatitudine",
+    931
+   ],
+   [
+    "Pietra di Shekara",
+    925
+   ],
+   [
+    "Clessidra vegetale",
+    879
+   ],
+   [
+    "Grande uomo verdura",
+    769
+   ],
+   [
+    "Boschi di sempricerna",
+    696
+   ],
+   [
+    "Serra di Yuva",
+    690
+   ],
+   [
+    "Big EB 7600",
+    681
+   ],
+   [
+    "Centrale di produzione R-13",
+    681
+   ],
+   [
+    "Mercato",
+    637
+   ],
+   [
+    "Lillà oscuro",
+    625
+   ],
+   [
+    "Campo agricolo",
+    623
+   ],
+   [
+    "Spinomostro",
+    473
+   ],
+   [
+    "Crescita disumana",
+    458
+   ],
+   [
+    "Bonosmaitropekia",
+    236
+   ],
+   [
+    "Semitrappola",
+    41
+   ]
+  ],
+  "effetti": [
+   [
+    "attacchi_dichiarati",
+    43414
+   ],
+   [
+    "pescate",
+    36723
+   ],
+   [
+    "vegetali_prodotti",
+    7779
+   ],
+   [
+    "ingranaggi_prodotti",
+    6840
+   ],
+   [
+    "creature_morte",
+    5326
+   ],
+   [
+    "fonderia",
+    4548
+   ],
+   [
+    "boschi_vegetale_perso",
+    3981
+   ],
+   [
+    "coperture",
+    3949
+   ],
+   [
+    "pietra_shekara",
+    3910
+   ],
+   [
+    "attacchi_struttura",
+    3296
+   ],
+   [
+    "reliquie_giocate",
+    1804
+   ],
+   [
+    "olio_robot",
+    1643
+   ],
+   [
+    "upgrade_G.R. Evolving Machine 0.1",
+    1118
+   ],
+   [
+    "strutture_distrutte",
+    1084
+   ],
+   [
+    "clessidra_rinvigorisci",
+    879
+   ],
+   [
+    "boschi_vegetale",
+    839
+   ],
+   [
+    "fontana_entrata",
+    802
+   ],
+   [
+    "piccolo_sacrificato",
+    641
+   ],
+   [
+    "piccolo_entra",
+    635
+   ],
+   [
+    "lilla_germoglia",
+    625
+   ],
+   [
+    "falciatore",
+    600
+   ],
+   [
+    "clessidra_cura",
+    551
+   ],
+   [
+    "attacchi_rifiutati_scambio",
+    526
+   ],
+   [
+    "crescita_disumana",
+    458
+   ],
+   [
+    "gr_esperienza_counter",
+    343
+   ],
+   [
+    "limite_mano_scarto",
+    239
+   ],
+   [
+    "fontana_distrutta",
+    232
+   ],
+   [
+    "bonosma_copia",
+    229
+   ],
+   [
+    "raffinamento_counter",
+    210
+   ],
+   [
+    "big_eb_malus",
+    207
+   ],
+   [
+    "sede_livelli",
+    117
+   ],
+   [
+    "sorpassare",
+    101
+   ],
+   [
+    "mercato_resurrezione",
+    96
+   ],
+   [
+    "taglio_vegetali",
+    82
+   ],
+   [
+    "serra_token",
+    73
+   ],
+   [
+    "blob_cristallo",
+    72
+   ],
+   [
+    "bonosma_piccolo",
+    71
+   ],
+   [
+    "taglio_viperico",
+    61
+   ],
+   [
+    "counter",
+    61
+   ],
+   [
+    "mercato_cura",
+    50
+   ],
+   [
+    "cristallo_mana",
+    41
+   ],
+   [
+    "semitrappola_attivata",
+    33
+   ],
+   [
+    "olio_ripara",
+    30
+   ],
+   [
+    "vc_solo_buff",
+    24
+   ],
+   [
+    "taglio_pesca",
+    21
+   ],
+   [
+    "mercato_mana",
+    16
+   ],
+   [
+    "fantasma_silvestre_cristallo",
+    2
+   ],
+   [
+    "centrale_sacrifici",
+    1
+   ],
+   [
+    "serra_annulla",
+    1
+   ],
+   [
+    "cubo_pseudohumus",
+    1
+   ]
+  ],
+  "max_conoscenza_media": 0,
+  "max_conoscenza_p90": 0,
+  "max_conoscenza_massimo": 0,
+  "carta_vittorie_quando_giocata": [
+   {
+    "mazzo": "botanico",
+    "carta": "Crescita disumana",
+    "partite_giocata": 458,
+    "vittorie_su_100": 91.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Bonosmaitropekia",
+    "partite_giocata": 236,
+    "vittorie_su_100": 86.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Grande uomo verdura",
+    "partite_giocata": 769,
+    "vittorie_su_100": 74.0
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Big EB 7600",
+    "partite_giocata": 681,
+    "vittorie_su_100": 67.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Spinomostro",
+    "partite_giocata": 473,
+    "vittorie_su_100": 66.4
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Boschi di sempricerna",
+    "partite_giocata": 696,
+    "vittorie_su_100": 64.9
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "V.C. 34 Il Vagabondo",
+    "partite_giocata": 889,
+    "vittorie_su_100": 62.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fantasma silvestre",
+    "partite_giocata": 965,
+    "vittorie_su_100": 61.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Negania dei Fiori",
+    "partite_giocata": 1489,
+    "vittorie_su_100": 60.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Lillà oscuro",
+    "partite_giocata": 625,
+    "vittorie_su_100": 60.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 889,
+    "vittorie_su_100": 58.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 963,
+    "vittorie_su_100": 58.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Foresta degli spiriti animali",
+    "partite_giocata": 670,
+    "vittorie_su_100": 57.6
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Fontana della beatitudine",
+    "partite_giocata": 931,
+    "vittorie_su_100": 57.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Clessidra vegetale",
+    "partite_giocata": 879,
+    "vittorie_su_100": 57.2
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Serra di Yuva",
+    "partite_giocata": 690,
+    "vittorie_su_100": 57.0
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Pietra di Shekara",
+    "partite_giocata": 925,
+    "vittorie_su_100": 56.9
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Olio per guarnizioni meccaniche",
+    "partite_giocata": 1131,
+    "vittorie_su_100": 56.7
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Maiale",
+    "partite_giocata": 1480,
+    "vittorie_su_100": 55.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Taglio viperico",
+    "partite_giocata": 930,
+    "vittorie_su_100": 53.8
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1737,
+    "vittorie_su_100": 53.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 1719,
+    "vittorie_su_100": 52.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Fonderia BioTech",
+    "partite_giocata": 1003,
+    "vittorie_su_100": 51.9
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Blob di liane",
+    "partite_giocata": 1003,
+    "vittorie_su_100": 50.5
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Mercato",
+    "partite_giocata": 637,
+    "vittorie_su_100": 49.3
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Caverna",
+    "partite_giocata": 1001,
+    "vittorie_su_100": 48.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Raffinamento BioTech",
+    "partite_giocata": 992,
+    "vittorie_su_100": 48.6
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Sede del seme",
+    "partite_giocata": 845,
+    "vittorie_su_100": 48.5
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "G.R. Imperfect Machine",
+    "partite_giocata": 1889,
+    "vittorie_su_100": 48.2
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Centrale di produzione R-13",
+    "partite_giocata": 681,
+    "vittorie_su_100": 47.4
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Maiale",
+    "partite_giocata": 874,
+    "vittorie_su_100": 47.4
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Granaio",
+    "partite_giocata": 999,
+    "vittorie_su_100": 46.8
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Ingegnere",
+    "partite_giocata": 1753,
+    "vittorie_su_100": 46.7
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Semitrappola",
+    "partite_giocata": 41,
+    "vittorie_su_100": 46.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Praterie",
+    "partite_giocata": 619,
+    "vittorie_su_100": 46.2
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Foresta degli spiriti animali",
+    "partite_giocata": 667,
+    "vittorie_su_100": 44.5
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Agricoltore solitario",
+    "partite_giocata": 1297,
+    "vittorie_su_100": 44.3
+   },
+   {
+    "mazzo": "botanico",
+    "carta": "Campi giurati",
+    "partite_giocata": 608,
+    "vittorie_su_100": 43.1
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Falciatore per disabilitazioni",
+    "partite_giocata": 277,
+    "vittorie_su_100": 43.0
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Piccolo uomo verdura",
+    "partite_giocata": 866,
+    "vittorie_su_100": 43.0
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Campo agricolo",
+    "partite_giocata": 623,
+    "vittorie_su_100": 42.1
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Praterie",
+    "partite_giocata": 630,
+    "vittorie_su_100": 41.7
+   },
+   {
+    "mazzo": "meccanico",
+    "carta": "Campi giurati",
+    "partite_giocata": 635,
+    "vittorie_su_100": 38.7
+   }
+  ],
+  "botanico_vince_su_100": 52.9,
+  "intervallo_95_botanico": [
+   50.8,
+   55.1
+  ]
+ }
+}

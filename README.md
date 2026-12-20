@@ -427,3 +427,43 @@ tasse/priorità media, Multa mantenimento 1 vita, Endocanalizzatore paga
 alla pesca con debito sulle Produzioni, Bisturi -1 non cumulabile).
 Validazione simulatore: mente vs botanico 71 su 100, obiettivo 45-55
 NON raggiunto. Dettagli in PIANO-BILANCIAMENTO-MENTE.md nel repo.
+
+## Carte Sangue/Botanico 2026-12-20 (28 carte, pool 135 -> 163)
+Dettate da Leonardo, implementate complete in Godot (effetti, modello 3D
+unico, faccia unica, animazioni/suoni/textbox secondo regole UI esistenti:
+niente nomi/statistiche creature in campo, reliquie a destra come carte).
+Fontana della beatitudine completa (aggiornamento Leonardo): creatura entra
+nella Struttura = +1 vita; Struttura distrutta = avversario -5 vita.
+Facce rigenerate: 163 pool + 2 token (Zombie, Cristallo di mana) = 165
+facce/illustrazioni uniche, audit duplicati OK in tools/generate_cards.py.
+Fasce: Sangue rosso, Botanico verde, Psicoemorragia rosso/blu, Fontana
+generica grigia. Mazzi predefiniti NON cambiati (nuove carte in pool e
+deckbuilder).
+Verifiche (Godot 4.3 headless/Xvfb qui, Leonardo usa 4.7):
+--test-sangue PASS (147 assert: pool/facce/modelli 28+2 token ed effetti),
+--test-playable ALL PASS (39), --test-carte-nuove PASS (93),
+--test-mente PASS (116), --test-defender PASS (30), --test-ai-turn PASS (4).
+Screenshot 1920x1080 verificato a vista: screenshot-sangue.png
+(--screenshot-sangue).
+Interpretazioni da confermare con Leonardo (dichiarate, non regole sue):
+- Furtivo = puo' essere difeso solo da creature Furtive.
+- Sorpassare = danno in eccesso in combattimento al giocatore avversario.
+- Pira di Zusan: "esilia una carta" = carta a scelta dal cimitero avversario.
+- Token Cristallo di mana = token reliquia a destra; attivata: sacrifica,
+  +1 mana di un elemento a scelta.
+- Contratto vampirico: nessuna reliquia Sangue esiste ancora nel pool, la
+  carta va a vuoto finche' Leonardo non ne detta una (ricerca testata con
+  reliquia Sangue iniettata nel mazzo).
+- Campi di fango: imprigionata permanente finche' resta in campo (nodo sul
+  Terreno avversario, controllo resta dell'attaccante; non attacca, non
+  difende, non si sposta/copre).
+- Paura giocata nel proprio turno limita il prossimo turno avversario.
+- Emomagia: vita pari alla vita attuale della creatura sacrificata.
+- Rianimare: dal proprio cimitero, costo totale <=3, nella lane giocata.
+- Taglio viperico: solo su Magie risolte (non piazzamenti), finestra prima
+  di Necronegoziare; con 0 vegetali resta coperta.
+- Fiume di sangue Marino e normale: ospita Marine anche senza identita'
+  Sangue e non-Marine con identita' Sangue.
+- Boschi di sempricerna: +1 vegetale soggetto a capacita' vegetali.
+Limiti: non verificato su Godot 4.7/GPU/audio/partita manuale; simulatore e
+carte-testi.json non toccati da questa parte (lavoro parallelo).

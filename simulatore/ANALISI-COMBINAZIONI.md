@@ -202,3 +202,108 @@ grafici `12-bilanciamento-mente-fasi.png` e
 `13-matchup-mente-dopo-bilanciamento.png`. Mente vs Botanico:
 80 -> 70 nelle ablazioni cumulative, 71 in validazione. Obiettivo
 45-55 NON raggiunto; vedi `../PIANO-BILANCIAMENTO-MENTE.md` esito.
+
+## Carte Sangue/Botanico 2026-12-20 (28 carte + 2 token, pool 165)
+
+28 carte di Leonardo implementate in simulatore e fonte testi
+(`../carte-testi.json` / `../carte-testi.md`, glossario Sorpassare,
+Furtivo, Macina, Imprigionata, Contatore Sangue, Cristallo di mana),
+più token Zombie 1/1 e Cristallo di mana: pool 135 -> 165 voci.
+Fontana della beatitudine completa: creatura entra nella Fontana
++1 vita al controllore, Fontana distrutta avversario -5 vita.
+Godot non toccato (Parte B). Test: 106 verdi.
+Mazzo `sangue` nuovo (inizio Fiume di sangue, 6 Terreni Sangue,
+Granaio/Caverna, Zombo x4, Muro di carne x3, Cannibale di pietra x2,
+Sacrificio x2, Emorragia x3, Rianimare x2, Emomagia, Paura, Pira,
+Necrosi, Vortice x2) e mazzo `botanico` aggiornato (Boschi, Fontana,
+Blob, Fantasma silvestre, Spinomostro, Taglio, Clessidra, Pietra di
+Shekara, Crescita; Lapide animale e Deformazione innaturale fuori dal
+mazzo, in pool/test). Matchup: 2000 partite ciascuno, posti scambiati,
+semi accoppiati base 20261220, timeout 0 in tutti. Dati:
+`risultati-sangue-botanico-2000.json`, script
+`matchup_sangue_botanico.py`. Numeri interi, vittorie su 100.
+
+| Matchup | Vittorie primo mazzo su 100 | Mediana turni |
+|---|---|---|
+| sangue vs botanico | 90 | 16 |
+| sangue vs mente | 82 | 17 |
+| sangue vs luce (proxy) | 92 | 15 |
+| sangue vs meccanico (proxy) | 94 | 18 |
+| botanico vs mente | 35 | 16 |
+| botanico vs luce (proxy) | 54 | 17 |
+| botanico vs meccanico (proxy) | 53 | 18 |
+
+Grafici: `grafici-combinazioni/14-matchup-sangue-botanico.png`,
+`15-giocate-sangue-botanico.png` (Fiume escluso dal grafico giocate:
+terreno iniziale, non contato come giocata).
+
+### Problemi misurati (nessun nerf applicato senza approvazione)
+
+- Sangue fuori scala: 90 su 100 contro Botanico, 82 contro Mente,
+  92 contro Luce proxy, 94 contro Meccanico proxy. Cause nei numeri:
+  Terreni Sangue producono 2-4 mana (Fiume 2, Festa/Landa/Campi 2,
+  Pianura 4) contro 1 dei Terreni Botanico; Zombo 2/1 a 1 Sangue
+  giocato 16657 volte nei 4 matchup Sangue (8000 partite), token
+  Zombie alla morte 7406, colpo finale Zombo 3707 e Zombie 558 su
+  14000 partite totali; Emorragia (3 danni a 1 Sangue) giocata 10199
+  volte, 9954 danni-effetto; Muro di carne 0/4 a 2 Sangue giocato
+  11780 volte e +2 vita alla morte per 6234 vita totale; Rianimare
+  riporta 5042 creature costo 3 o meno; Sacrificio del sangue 4411
+  giocate. Il tick Fiume/Pianura (3011 + 10240 danni) non basta a
+  compensare: gli Zombie sono immuni al Fiume e il mazzo gioca
+  creature economiche sacrificabili.
+- Pool Sangue parziale: solo 2 tipi di creatura Sangue (Zombo, Muro
+  di carne) e nessuna reliquia con Sangue nel costo, quindi Contratto
+  vampirico ha 0 bersagli nel pool e Psicoemorragia richiede Mente
+  che i Terreni Sangue non producono: entrambe 0 giocate, fuori dal
+  mazzo Sangue, in pool/test. Macina quindi 0 volte nei matchup.
+- Botanico aggiornato: 35 su 100 contro Mente (Mente resta forte),
+  54 contro Luce proxy e 53 contro Meccanico proxy. Fontana giocata
+  3502 volte nei 4 matchup Botanico, 2958 entrate (+1 vita ciascuna)
+  e 645 distruzioni (-5 vita avversaria ciascuna): motore vita
+  enorme ma non basta contro Sangue/Mente. Boschi di sempricerna:
+  vegetale ottenuto 3234 volte, perso 15591 volte (capacità vegetali
+  0 o piena senza Sede del seme in campo: la regola capacità base 0
+  mangia quasi tutto il bonus). Taglio viperico piazzato 3963 volte
+  ma countera solo 390 volte (vegetali scarsi al momento della Magia
+  avversaria), 135 pesche con pagamento 2. Spinomostro giocato 1748
+  volte, Sorpassare attivato 333 volte: mantenimento 3 vegetali lo
+  uccide spesso prima di attaccare. Pietra di Shekara produce 14018
+  mana Botanico totali; Clessidra cura 3254 volte (+2 vita) e dà
+  Rinvigorisci 3187 volte. Blob crea 412 Cristalli, Fantasma
+  silvestre 19 (pagamento 2 vegetali quasi mai conveniente per
+  l'IA), Cristallo speso per mana 229 volte.
+- Vortice del terrore piazzato 7852 volte, attivato 695; Campi di
+  fango imprigiona 840 creature; Paura giocata 1457 volte, limita
+  gli attaccanti 974 volte; Caveau accumula 1031 Contatori Sangue e
+  ne spende 624 in danno; Landa Laida crea 115 token Zombie da
+  strutture distrutte; Emomagia giocata 1111 volte per 4377 vita
+  guadagnata; Pira esilia 3531 carte da cimiteri.
+- Luce e Meccanico restano proxy dichiarati, non mazzi puri.
+- IA euristica, non gioco ottimale umano: rapide giocate nelle fasi
+  proprie (Paura vale per il prossimo turno avversario, buff solo
+  pre-combattimento), bersagli e sacrifici euristici dichiarati in
+  README.
+
+### Ambiguità interpretate (da confermare)
+
+Fiume di sangue Marino e normale ospita Marino di qualsiasi identità
+e non-Marino Sangue/generiche; tick Fiume/Pianura 1 danno a inizio
+turno del controllore, anche creature coperte (come Necrosi), Zombie
+immuni solo al Fiume. Festa delle baccanti non bersagliabile solo
+dagli Incantesimi (unico bersaglio Terreno nel gioco). Landa Laida
+-1 difesa minimo 1. Vortice si innesca se una creatura difensiva
+muore in quella lane durante l'attacco. Rianimare dal proprio
+cimitero, costo totale 3 o meno. Emomagia vita attuale del
+sacrificato. Pira esilia una carta da un cimitero. Paura limita il
+prossimo turno avversario a 1 attaccante. Campi di fango: Umano o
+Bestia costo totale 3 o meno sopravvissuto all'attacco resta
+Imprigionata (nel simulatore flag sulla creatura del controllore:
+non attacca, difende, sposta o copre). Boschi: Umano presente anche
+coperto, -1 produzione; vegetale solo senza Strutture in lane e
+soggetto a capacità vegetali. Clessidra attivabile più volte.
+Crescita/Deformazione +3 attacco fino a fine turno, Deformazione
+vita attuale a 1. Sorpassare ignora difensori, Strutture e trappole
+di lane, anche Giardini superiori. Furtivo attacca in ogni lane,
+difende solo contro la lane davanti. Macina non fa perdere vita a
+mazzo finito. Contratto cerca reliquia con Sangue nel costo.

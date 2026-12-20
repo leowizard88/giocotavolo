@@ -591,3 +591,55 @@ Necrosi è nel pool/test ma nessun mazzo Mente/Luce produce Sangue.
 semi freschi. Esito: mente vs botanico 71 su 100, obiettivo 45-55 non
 raggiunto. Bisturi allineato a Godot/testi: resta in campo, sconto
 continuo -1 non cumulabile se controlli una reliquia.
+
+## Carte Sangue/Botanico 2026-12-20 (28 carte + 2 token, pool 165)
+
+Implementate in simulatore e fonte testi (`../carte-testi.json`,
+`../carte-testi.md` rigenerato dalla fonte senza toccare Godot):
+Fiume di sangue (Terreno Marino e normale, 2 Sangue 2 slot, tick
+1 danno ai non-Zombie), Caveau sinistro (Contatori Sangue), Pianura
+lancinante (4 Sangue 1 slot, tick a tutti), Festa delle baccanti
+(non bersaglio di Incantesimi), Landa Laida (-1 difesa strutture,
+token Zombie), Campi di fango (Imprigionata), Sacrificio del sangue,
+Muro di carne (solo difendere, +2 vita alla morte), Vortice del
+terrore, Rianimare (Magia), Zombo (token Zombie alla morte),
+Emomagia, Emorragia, Psicoemorragia (Macina 2), Pira di Zusan
+(esilia da cimitero), Paura (1 attaccante il prossimo turno
+avversario), Contratto vampirico (tutor reliquia Sangue: 0 bersagli
+nel pool), Boschi di sempricerna (4 Botanico, vegetale senza
+Strutture, -1 con Umano), Clessidra vegetale (Rinvigorisci
+all'entrata, 2 vegetali +2 vita), Crescita disumana, Lapide animale,
+Pietra di Shekara, Spinomostro (Incorruttibile, Sorpassare,
+mantenimento 3 vegetali), Fontana della beatitudine (entrata in
+Struttura +1 vita, distrutta avversario -5 vita), Taglio viperico
+(counter pagando vegetali), Deformazione innaturale, Blob di liane
+e Fantasma silvestre (Furtivo; token Cristallo di mana). Glossario
+fonte testi: Sorpassare, Furtivo, Macina, Imprigionata, Contatore
+Sangue, Cristallo di mana. Mazzi `sangue` nuovo e `botanico`
+aggiornato (liste e fuori-mazzo in ANALISI-COMBINAZIONI.md, sezione
+"Carte Sangue/Botanico"). Test: 106 verdi. Matchup 2000 ciascuno:
+Sangue 90/82/92/94 su 100 contro Botanico/Mente/Luce proxy/
+Meccanico proxy, Botanico 35/54/53 contro Mente/Luce/Meccanico;
+nessun nerf applicato senza approvazione.
+
+Ambiguità interpretate (da confermare): tick Fiume/Pianura a inizio
+turno del controllore anche su coperte, Zombie immuni solo al Fiume;
+Fiume ospita Marino di qualsiasi identità e non-Marino
+Sangue/generiche; Festa blocca solo Incantesimi su quel Terreno;
+Landa -1 difesa minimo 1; Vortice solo se muore una creatura
+difensiva in quella lane durante l'attacco; Rianimare dal proprio
+cimitero costo totale 3 o meno; Emomagia vita attuale; Pira esilia
+da un cimitero (nel simulatore esilio permanente, non giocabile);
+Paura sul prossimo turno avversario (rapide giocate nelle fasi
+proprie, limite IA noto; buff Crescita/Deformazione solo
+pre-combattimento, +3 attacco fino a fine turno, Deformazione vita
+attuale 1); Imprigionata nel simulatore è un flag sulla creatura
+del controllore (non attacca/difende/sposta/copre, abilità attivate
+non modellate oltre i controlli esistenti); Boschi Umano anche
+coperto, vegetale soggetto a capacità; Clessidra ripetibile;
+Sorpassare ignora difensori/Strutture/trappole di lane e Giardini
+superiori; Furtivo difende solo dalla lane davanti; Macina senza
+perdita vita a mazzo finito; Contratto reliquia con Sangue nel
+costo; Cristallo di mana contatore token sul giocatore, speso
+dall'IA solo se sblocca una giocata; Taglio countera qualsiasi
+Magia se ha vegetali (2 se vegetali 4 o più, per pescare).

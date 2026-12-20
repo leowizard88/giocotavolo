@@ -717,7 +717,7 @@ class TestCarteNuove20261220(unittest.TestCase):
      "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
      "Sfondacatrami"]
     def test_pool_119_e_mazzo_mente(self):
-        self.assertEqual(len(CARDS),135)  # 119 + 16 carte nuove 2026-12-20
+        self.assertEqual(len(CARDS),165)  # 135 + 28 Sangue/Botanico + 2 token
         for c in self.NUOVE: self.assertIn(c,CARDS)
         self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
         for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
@@ -903,7 +903,7 @@ class TestCarteNuove16_20261220(unittest.TestCase):
      "Testuggine temporale","Anziano","Architettare",
      "Stregone della solitudine","Endocanalizzatore"]
     def test_pool_tipi_costi_mazzi(self):
-        self.assertEqual(len(CARDS),135)
+        self.assertEqual(len(CARDS),165)
         for c in self.NUOVE: self.assertIn(c,CARDS)
         from simulatore import ccost
         self.assertEqual(ctype("Pioggia"),"Incantesimo")
@@ -1177,3 +1177,209 @@ class TestAuditControlli(unittest.TestCase):
                      "luce-aggro","luce-controllo","meccanico-aggro","meccanico-controllo",
                      "controllo-forte","controllo-debole"):
             self.assertEqual(validate_deck(DECKS[name]["carte"]),[],name)
+
+
+class TestSangueBotanico28(unittest.TestCase):
+    """28 carte Sangue/Botanico Leonardo 2026-12-20 + 2 token, pool 165."""
+    NUOVE=["Fiume di sangue","Caveau sinistro","Pianura lancinante",
+     "Festa delle baccanti","Landa Laida","Sacrificio del sangue",
+     "Muro di carne","Vortice del terrore","Rianimare","Zombo","Emomagia",
+     "Emorragia","Psicoemorragia","Pira di Zusan","Paura",
+     "Contratto vampirico","Campi di fango","Boschi di sempricerna",
+     "Clessidra vegetale","Crescita disumana","Lapide animale",
+     "Pietra di Shekara","Spinomostro","Fontana della beatitudine",
+     "Taglio viperico","Deformazione innaturale","Blob di liane",
+     "Fantasma silvestre"]
+    def test_pool_mazzi_costi(self):
+        self.assertEqual(len(CARDS),165)
+        for c in self.NUOVE+["Zombie","Cristallo di mana"]:
+            self.assertIn(c,CARDS,c)
+        from simulatore import ccost
+        self.assertEqual(ccost("Spinomostro"),{"Botanico":4,"Generico":2})
+        self.assertEqual(ccost("Fontana della beatitudine"),{"Generico":3})
+        self.assertEqual(ccost("Psicoemorragia"),{"Sangue":1,"Mente":1})
+        for name in ("sangue","botanico"):
+            self.assertEqual(validate_deck(DECKS[name]["carte"]),[],name)
+            self.assertEqual(len(DECKS[name]["carte"]),30)
+        # Contratto/Psicoemorragia fuori dal mazzo Sangue: nessun bersaglio
+        # reliquia Sangue nel pool, nessuna produzione Mente Sangue.
+        self.assertNotIn("Contratto vampirico",DECKS["sangue"]["carte"])
+        self.assertFalse(any(ctype(c)=="Magia reliquia" and "Sangue" in ccost(c)
+                             for c in CARDS))
+    def test_terreni_tick_e_fiume_marino(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        zombo=add(g,p,"Zombo",1); muro=add(g,p,"Muro di carne",1)
+        drago=add(g,p,"Drago marino",1)  # Marino non-Sangue sul Fiume: legale
+        g.check()
+        g.play_turn(0)  # tick Fiume: non-Zombie -1
+        self.assertEqual(zombo.hp,1); self.assertEqual(muro.hp,3)
+        set_terrain(g,p,"Pianura lancinante",1)
+        g.play_turn(0)  # Pianura: tutti -1, Zombo muore -> token Zombie
+        self.assertNotIn(zombo,p.lanes[1].creatures)
+        self.assertTrue(any(c.name=="Zombie" for c in p.lanes[1].creatures))
+        g.check()
+    def test_caveau_landa_fontana(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        set_terrain(g,p,"Caveau sinistro",1)
+        zombo=add(g,p,"Zombo",1); g.kill_creature(p,zombo,"test")
+        self.assertEqual(p.lanes[1].sangue_counters,1)
+        victim=add(g,opp,"Florucertola",1)
+        g.activations(p,opp)  # spendi counter: 1 danno, uccide
+        self.assertNotIn(victim,opp.lanes[1].creatures)
+        self.assertEqual(p.lanes[1].sangue_counters,0)
+        # Landa Laida: -1 difesa, struttura distrutta -> token Zombie
+        set_terrain(g,p,"Landa Laida",0)
+        st=add_st(g,p,"Granaio",0); self.assertEqual(st.maxhits,1)
+        g.hit_structure(p,st,"test")
+        self.assertNotIn(st,p.lanes[0].structures)
+        self.assertTrue(any(c.name=="Zombie" for c in p.lanes[0].creatures))
+        # Fontana: entrata +1 vita, distruzione avversario -5 vita
+        fontana=add_st(g,p,"Fontana della beatitudine",1)
+        cr=add(g,p,"Muro di carne",1); life=p.life
+        g.enter_structure(p,cr,fontana); self.assertEqual(p.life,life+1)
+        opp_life=opp.life
+        g.destroy_structure(p,fontana)
+        self.assertEqual(opp.life,opp_life-5); g.check()
+    def test_magie_sangue(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        victim=add(g,opp,"Negania dei Fiori",1)
+        p.hand=["Emorragia"]; p.mana=Counter({"Sangue":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertNotIn(victim,opp.lanes[1].creatures)
+        # Psicoemorragia: -3 e Macina 2
+        victim2=add(g,opp,"Grande uomo verdura",1); deck0=len(opp.deck)
+        p.hand=["Psicoemorragia"]; p.mana=Counter({"Sangue":1,"Mente":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(victim2.hp,1); self.assertEqual(len(opp.deck),deck0-2)
+        # Rianimare: creatura costo<=3 dal cimitero
+        p.grave.append("Zombo"); fix(g)
+        p.hand=["Rianimare"]; p.mana=Counter({"Sangue":2,"Generico":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertTrue(any(c.name=="Zombo" for c in p.lanes[1].creatures))
+        # Emomagia: sacrifica Muro 0/4, +4 vita (e +2 alla morte del Muro)
+        muro=add(g,p,"Muro di carne",1); p.life=10
+        p.hand=["Emomagia"]; p.mana=Counter({"Sangue":3}); fix(g)
+        g.play_spells(p,opp)
+        self.assertNotIn(muro,p.lanes[1].creatures); self.assertEqual(p.life,16)
+        # Pira: sacrifica, esilia carta dal cimitero avversario
+        tok=add(g,p,"Zombie",1); opp.grave=["Negania dei Fiori"]; fix(g)
+        p.hand=["Pira di Zusan"]; p.mana=Counter({"Sangue":4}); fix(g)
+        g.play_spells(p,opp)
+        self.assertNotIn("Negania dei Fiori",opp.grave)
+        self.assertTrue(any(c=="Negania dei Fiori" for c,t in opp.esilio))
+        g.check()
+    def test_sacrificio_e_contratto(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        p.hand=["Sacrificio del sangue","Cannibale di pietra"]
+        p.mana=Counter({"Sangue":2}); life=p.life; fix(g)
+        g.play_spells(p,opp)  # -2 vita, +3 Sangue: sblocca Cannibale
+        self.assertEqual(p.life,life-2); self.assertEqual(p.mana["Sangue"],4)
+        # Contratto senza reliquia Sangue nel mazzo: IA non lo gioca
+        p.hand=["Contratto vampirico"]; p.mana=Counter({"Sangue":2}); fix(g)
+        g.play_spells(p,opp); self.assertIn("Contratto vampirico",p.hand)
+    def test_vortice_fango_paura(self):
+        g=fresh("botanico","sangue"); p,opp=g.players
+        set_terrain(g,opp,"Campi di fango",1)
+        opp.lanes[1].trap="Vortice del terrore"; fix(g)
+        blocker=add(g,opp,"Muro di carne",1); blocker.hp=1
+        atk=add(g,p,"Negania dei Fiori",1); atk.sick=False
+        g.combat(p,opp)  # bloccante muore -> Vortice uccide attaccante
+        self.assertNotIn(blocker,opp.lanes[1].creatures)
+        self.assertNotIn(atk,p.lanes[1].creatures)
+        # Fango senza trappola: Bestia costo<=3 sopravvissuta imprigionata
+        g2=fresh("botanico","sangue"); a,b=g2.players
+        set_terrain(g2,b,"Campi di fango",1)
+        maiale=add(g2,a,"Maiale",1); maiale.sick=False
+        g2.combat(a,b)
+        self.assertTrue(maiale.imprigionata)
+        life=b.life; g2.combat(a,b); self.assertEqual(b.life,life)
+        # Paura: un solo attaccante nel turno avversario
+        g3=fresh("sangue","botanico"); x,y=g3.players
+        for _ in range(2):
+            c=add(g3,y,"Negania dei Fiori",1); c.sick=False
+        x.hand=["Paura"]; x.mana=Counter({"Sangue":1,"Generico":1}); fix(g3)
+        g3.turn=4; g3.play_spells(x,y)
+        self.assertEqual(y.paura_turn,5)
+        g3.turn=5; life=x.life; g3.combat(y,x)
+        self.assertEqual(x.life,life-2)  # un solo Negania attacca
+    def test_sorpassare_furtivo(self):
+        g=fresh("botanico","sangue"); p,opp=g.players
+        add(g,opp,"Muro di carne",1)
+        spino=add(g,p,"Spinomostro",1); spino.sick=False
+        self.assertTrue(spino.incorruttibile)
+        life=opp.life; g.combat(p,opp)
+        self.assertEqual(opp.life,life-6)  # Sorpassare: niente difensore
+        # Furtivo attacca lane libera, difende solo davanti
+        g2=fresh("botanico","sangue"); a,b=g2.players
+        add(g2,b,"Muro di carne",1)
+        fant=add(g2,a,"Fantasma silvestre",1); fant.sick=False
+        self.assertEqual(g2.attack_lane(a,b,fant,1),0)
+        life=b.life; g2.combat(a,b); self.assertEqual(b.life,life-2)
+        # difensore Furtivo: attaccante da altra lane non lo incontra
+        g3=fresh("sangue","botanico"); x,y=g3.players
+        set_terrain(g3,y,"Praterie",0)
+        fant2=add(g3,y,"Fantasma silvestre",0)
+        arciere=add(g3,x,"Arciere di mais",1)
+        self.assertNotIn(fant2,g3.eligible_blockers(y,x,arciere,0))
+        self.assertIn(fant2,g3.eligible_blockers(y,x,add(g3,x,"Zombo",0),0))
+    def test_reliquie_botanico_e_taglio(self):
+        g=fresh("botanico","sangue"); p,opp=g.players
+        add_st(g,p,"Sede del seme",1); p.vegetali=6
+        p.hand=["Clessidra vegetale","Pietra di Shekara"]
+        p.mana=Counter({"Botanico":4,"Generico":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(p.rinvigorisci,1)
+        self.assertIn("Pietra di Shekara",p.reliquie)
+        p.life=10; p.vegetali=2; g.activations(p,opp)  # Clessidra: 2 veg -> +2 vita
+        self.assertEqual(p.life,12)
+        # Lapide animale: Bestia muore +1 vita
+        p.reliquie.append("Lapide animale"); fix(g)
+        maiale=add(g,p,"Maiale",1); life=p.life
+        g.kill_creature(p,maiale,"test"); self.assertEqual(p.life,life+1)
+        # Taglio viperico countera una Magia avversaria pagando vegetali
+        p.lanes[1].trap="Taglio viperico"; p.vegetali=5; fix(g)
+        opp.hand=["Emorragia"]; opp.mana=Counter({"Sangue":1})
+        victim=add(g,p,"Negania dei Fiori",1); fix(g)
+        g.play_spells(opp,p)
+        self.assertIn(victim,p.lanes[1].creatures)
+        self.assertIn("Emorragia",opp.grave)
+        self.assertEqual(p.effects["taglio_viperico"],1)
+        g.check()
+    def test_boschi_blob_cristallo_buff(self):
+        g=fresh("botanico","sangue"); p,opp=g.players
+        set_terrain(g,p,"Boschi di sempricerna",0)
+        self.assertEqual(g.lane_production(p.lanes[0]),{"Botanico":4})
+        add_st(g,p,"Sede del seme",1); p.vegetali=5
+        add(g,p,"Florastasia Papvonka",0)  # Umano: -1 produzione
+        self.assertEqual(g.lane_production(p.lanes[0]),{"Botanico":3})
+        # Blob muore -> Cristallo; Cristallo -> mana che sblocca
+        blob=add(g,p,"Blob di liane",1); g.kill_creature(p,blob,"test")
+        self.assertEqual(p.cristalli,1)
+        p.hand=["Negania dei Fiori"]; p.mana=Counter({"Botanico":2}); fix(g)
+        g.activations(p,opp)
+        self.assertEqual(p.cristalli,0); self.assertEqual(sum(p.mana.values()),3)
+        # Crescita +3/+3 pre-combattimento per uccidere bloccante
+        atk=add(g,p,"Maiale",1); atk.sick=False
+        blocker=add(g,opp,"Muro di carne",1)
+        p.hand=["Crescita disumana"]; p.mana=Counter({"Botanico":2}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual((atk.atk,atk.hp),(4,4))
+        # Deformazione su avversaria: +3 attacco, vita diventa 1
+        p.hand=["Deformazione innaturale"]; p.mana=Counter({"Botanico":2}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(blocker.hp,1)
+        g.check()
+    def test_festa_non_bersaglio_incantesimi(self):
+        g=fresh("mente","sangue"); p,opp=g.players
+        set_terrain(g,opp,"Festa delle baccanti",1)
+        add(g,opp,"Zombo",1); add(g,opp,"Muro di carne",1)
+        p.hand=["Necrosi"]; p.mana=Counter({"Sangue":1,"Generico":2}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(opp.lanes[1].enchantments,[])
+        self.assertIn("Necrosi",p.hand)
+    def test_partite_sangue_botanico_invarianti(self):
+        for a,b in [("sangue","botanico"),("sangue","mente"),("sangue","luce"),
+                    ("sangue","meccanico"),("botanico","mente"),
+                    ("botanico","luce"),("botanico","meccanico")]:
+            g=play_game(31,deck_a=a,deck_b=b); g.check()
+            self.assertEqual(sum(p.card_count() for p in g.players),60,(a,b))

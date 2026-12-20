@@ -1,9 +1,10 @@
 {
- "versione": "2026-12-20 carte nuove di Leonardo (16: Incantesimi, cure, sinergia reliquie Mente) — pool 135, fonte unica; Godot e simulatore da allineare alle 16 carte nuove + bilanciamento Mente 2026-12-20",
+ "versione": "2026-12-20 carte Sangue/Botanico di Leonardo (28 carte + 2 token: Zombie, Cristallo di mana) — pool 165 voci, fonte unica; Godot da allineare (Parte B)",
  "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi.",
  "proxy_pool": {
   "Luce": "POOL INCOMPLETO — PROXY: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli) e, tra le altre carte, Angelus Novus, Rosario, Ripristino creature, Architettare, Serenità e Confinamento; mancano creature e Strutture Luce proprie sufficienti per un mazzo puro. I mazzi 'Luce' di gioco e simulatore sono proxy con splash Botanico, marcati come tali. Nessuna carta Luce è stata inventata.",
-  "Meccanico": "POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 1 Magia; un mazzo puro da 30 è impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata."
+  "Meccanico": "POOL INCOMPLETO — PROXY PARZIALE: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 1 Magia; un mazzo puro da 30 è impossibile senza splash. I mazzi 'Meccanico' sono splash dichiarati. Nessuna carta Meccanico è stata inventata.",
+  "Sangue": "POOL PARZIALE: Sangue ha 7 Terreni propri (con Purghe di Porcupine e Necrosi già nel pool), ma solo 2 tipi di creatura Sangue (Zombo, Muro di carne) e nessuna Magia reliquia con Sangue nel costo: Contratto vampirico non ha bersagli nel pool attuale e Psicoemorragia richiede mana Mente che i Terreni Sangue non producono. Il mazzo Sangue del simulatore è Sangue + generiche dichiarate; nessuna carta Sangue è stata inventata."
  },
  "glossario": {
   "Identità di mana": "Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.",
@@ -23,7 +24,7 @@
   "Furiosa": "Una creatura Furiosa deve attaccare in ogni fase di combattimento del suo controllore, se può farlo. Resta Furiosa finché resta in campo. Furiosa non modifica attacco o vita.",
   "Studia": "Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.",
   "Dolore": "Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.",
-  "Rianimare": "Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale.",
+  "Rianimare": "Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale. Da non confondere con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore.",
   "Ossessione": "Quando questa creatura va al cimitero, torna invece in campo scoperta nella stessa lane con attacco e vita massima dimezzati, arrotondati per difetto, minimo 1, senza counter e con malessere da evocazione. Se muore mentre è 1/1, va al cimitero definitivamente.",
   "Marino": "Una creatura Marina può stare su un Terreno Marino anche se l'identità di mana non coincide. Un Terreno Marino (Lago di ghiacciavite, Fossa Aberrante) ospita solo creature Marine: le altre non possono entrarvi né restarvi. Marino non dà bonus di statistiche.",
   "Conoscenza / Espandi la conoscenza": "La conoscenza è un contatore del giocatore, parte da 0 e non ha capacità massima. «Espandi la conoscenza» significa: ottieni conoscenza pari a 1 più il numero di espansioni che hai già fatto in questa partita (prima espansione +1, seconda +2, terza +3, e così via: dopo sei espansioni hai ottenuto 21 conoscenze in totale, prima di eventuali spese). Espandere non costa vita. In qualunque momento, una volta per turno, puoi pagare X vita per guardare le prime X carte del tuo mazzo, dove X è un numero da 1 alla tua conoscenza attuale; la conoscenza non si spende per questo. La conoscenza si spende solo dove una carta lo dice (Cava di cristalloidi, Neroinina di Gulliver). A 20 o più, il Lago di ghiacciavite si trasforma in Fossa Aberrante.",
@@ -43,7 +44,13 @@
   "Studiato": "Una creatura ha completato uno Studio quando è rimasta coperta da Sala studi o Biblioliblioteca per 2 turni di studio. Lo stato di studiata è permanente finché resta in campo, anche se poi viene coperta da un'altra Struttura; se lascia il campo, lo perde. Gli effetti di Fantamasma e Agorà dell'agape valgono per le creature studiate in campo.",
   "Limite di mano": "Alla fine del tuo turno, se hai più di 6 carte in mano, scarta carte a tua scelta finché ne restano 6. Vale per entrambi i giocatori, in ogni turno.",
   "Danno diretto": "Danno inflitto a un giocatore da una creatura attaccante non difesa (o difeso solo in parte secondo le regole di combattimento). Agorrare si innesca su questo danno, non su danni da effetti di carte.",
-  "Cura": "Curare una creatura: rimuovere tutti i danni da essa, riportandola alla sua vita massima; non aumenta la vita massima e non rianima creature al cimitero. Curare una Struttura: rimuovere tutti i colpi subiti. Le cure a un giocatore fanno guadagnare vita come scritto sulla carta."
+  "Cura": "Curare una creatura: rimuovere tutti i danni da essa, riportandola alla sua vita massima; non aumenta la vita massima e non rianima creature al cimitero. Curare una Struttura: rimuovere tutti i colpi subiti. Le cure a un giocatore fanno guadagnare vita come scritto sulla carta.",
+  "Sorpassare": "Questa creatura attacca direttamente il giocatore avversario: non può essere difesa da creature e non attacca Strutture. Le Magie trappola della lane attaccata non si innescano per il suo attacco.",
+  "Furtivo": "Questa creatura può attaccare in qualunque lane avversaria, non solo in quella davanti a lei. Può ricevere attacchi (essere scelta come difensore) solo da creature nella lane davanti a lei.",
+  "Macina X": "Metti le prime X carte del mazzo di quel giocatore nel suo cimitero. Se il mazzo ha meno di X carte, Macina quelle che restano: Macinare non fa perdere vita per mazzo finito.",
+  "Imprigionata": "Una creatura Imprigionata resta in campo nella lane in cui è imprigionata, ma non può attaccare, difendere, spostarsi né entrare o uscire da una Struttura, e le sue abilità attivate non possono essere usate. Può essere bersaglio di Magie e subire danni ed effetti.",
+  "Contatore Sangue": "Contatore che si accumula su Caveau sinistro: 1 per ogni creatura che va al cimitero in quella lane. Rimuovendone 1, infliggi 1 danno a una creatura bersaglio. Se il Terreno lascia il campo, i Contatori Sangue su di esso vanno persi.",
+  "Cristallo di mana": "Token oggetto creato da Blob di liane e Fantasma silvestre. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato."
  },
  "carte": [
   {
@@ -2250,6 +2257,488 @@
    "testo": "Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente. Se lo fai, infliggi 2 danni a un giocatore bersaglio. Se peschi prima della tua fase Produzioni, puoi pagare con il mana Mente che produrrai in quel turno: quel mana viene scalato dalle tue Produzioni.",
    "alias": [],
    "stato": "definitiva"
+  },
+  {
+   "name": "Fiume di sangue",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — All'inizio del tuo turno, ogni creatura non Zombie in questa lane subisce 1 danno.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Caveau sinistro",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 1
+   },
+   "slot_struttura": 3,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Innesco — Ogni volta che una creatura in questa lane va al cimitero, metti un Contatore Sangue su questo Terreno. Attivata — Rimuovi un Contatore Sangue da questo Terreno: infliggi 1 danno a una creatura bersaglio.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Pianura lancinante",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 4
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Innesco — All'inizio del tuo turno, ogni creatura in questa lane subisce 1 danno.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Festa delle baccanti",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 2
+   },
+   "slot_struttura": 3,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Continuo — Questo Terreno non può essere bersaglio di Incantesimi.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Landa Laida",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Continuo — Le Strutture in questa lane hanno 1 punto difesa in meno, minimo 1. Innesco — Ogni volta che una Struttura in questa lane viene distrutta, crea in questa lane un token creatura Zombie 1/1.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Sacrificio del sangue",
+   "kind": "Magia normale",
+   "cost": {
+    "Sangue": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Perdi 2 vita. Aggiungi 3 mana Sangue.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Muro di carne",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 2
+   },
+   "atk": 0,
+   "hp": 4,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Muro",
+   "difensiva": false,
+   "testo": "Può solo difendere: non può attaccare. Innesco — Quando questa creatura va al cimitero, guadagni 2 vita.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Vortice del terrore",
+   "kind": "Magia trappola",
+   "cost": {
+    "Sangue": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Trappola — Quando una creatura in questa lane va al cimitero durante un attacco contro questa lane, rivela questa carta: la creatura attaccante va al cimitero. Poi questa carta va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Rianimare",
+   "kind": "Magia normale",
+   "cost": {
+    "Sangue": 2,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Zombo",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 1
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Zombie",
+   "difensiva": false,
+   "testo": "Innesco — Quando questa creatura va al cimitero, crea nella sua lane un token creatura Zombie 1/1.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Emomagia",
+   "kind": "Magia normale",
+   "cost": {
+    "Sangue": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Costo aggiuntivo: sacrifica una creatura. Guadagni vita pari alla vita attuale della creatura sacrificata.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Emorragia",
+   "kind": "Magia rapida",
+   "cost": {
+    "Sangue": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rapida — Infliggi 3 danni a una creatura bersaglio.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Psicoemorragia",
+   "kind": "Magia rapida",
+   "cost": {
+    "Sangue": 1,
+    "Mente": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rapida — Infliggi 3 danni a una creatura bersaglio. Il controllore di quella creatura Macina 2.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Pira di Zusan",
+   "kind": "Magia normale",
+   "cost": {
+    "Sangue": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Costo aggiuntivo: sacrifica una creatura. Esilia una carta bersaglio da un cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Paura",
+   "kind": "Magia rapida",
+   "cost": {
+    "Sangue": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rapida — Nel prossimo turno dell'avversario, l'avversario può dichiarare al massimo una creatura attaccante.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Contratto vampirico",
+   "kind": "Magia normale",
+   "cost": {
+    "Sangue": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Cerca nel tuo mazzo una Magia reliquia con Sangue nel costo, rivelala e mettila nella tua mano. Poi rimischia il mazzo.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Campi di fango",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 2
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Innesco — Dopo che una creatura Umano o Bestia con costo totale 3 o inferiore ha attaccato questa lane e ha inflitto o subito il danno da combattimento, se è ancora in campo si sposta in questa lane e resta Imprigionata nel fango.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Boschi di sempricerna",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 4
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Continuo — Se in questa lane non ci sono Strutture, all'inizio della tua fase Produzioni ottieni anche 1 vegetale. Continuo — Se in questa lane c'è una creatura Umano, questo Terreno produce 1 mana Botanico in meno.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Clessidra vegetale",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Botanico": 2,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Innesco — Quando questa carta entra in campo, ottieni Rinvigorisci. Attivata — Paga 2 vegetali: guadagni 2 vita.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Crescita disumana",
+   "kind": "Magia rapida",
+   "cost": {
+    "Botanico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rapida — Una creatura bersaglio ha +3/+3 fino alla fine del turno.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Lapide animale",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Botanico": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Innesco — Ogni volta che una Bestia che controlli va al cimitero, guadagni 1 vita.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Pietra di Shekara",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Botanico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Botanico. Se hai 10 o più vegetali, aggiungi invece 2 mana Botanico.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Spinomostro",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 4,
+    "Generico": 2
+   },
+   "atk": 6,
+   "hp": 6,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bestia",
+   "difensiva": false,
+   "testo": "Incorruttibile. Sorpassare. Mantenimento: paga 3 vegetali, altrimenti questa creatura va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Fontana della beatitudine",
+   "kind": "Struttura",
+   "cost": {
+    "Generico": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Innesco — Ogni volta che una creatura entra in questa Struttura, guadagni 1 vita. Innesco — Quando questa Struttura viene distrutta, l'avversario perde 5 vita.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Taglio viperico",
+   "kind": "Magia trappola",
+   "cost": {
+    "Botanico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Trappola — Quando l'avversario gioca una Magia, puoi rivelare questa carta e pagare 1 vegetale: annulla quella Magia. Se paghi invece 2 vegetali, annulla quella Magia e pesca una carta. Poi questa carta va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Deformazione innaturale",
+   "kind": "Magia rapida",
+   "cost": {
+    "Botanico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rapida — Una creatura bersaglio ha +3 attacco fino alla fine del turno e la sua vita attuale diventa 1.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Blob di liane",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 2
+   },
+   "atk": 0,
+   "hp": 4,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Muro",
+   "difensiva": false,
+   "testo": "Innesco — Quando questa creatura va al cimitero, crea un token Cristallo di mana.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Fantasma silvestre",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 1,
+    "Generico": 2
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Furtivo. Innesco — Quando questa creatura va al cimitero, puoi pagare 2 vegetali. Se lo fai, crea un token Cristallo di mana.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Zombie",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Zombie",
+   "difensiva": false,
+   "testo": "Token creatura Zombie 1/1. Nessuna abilità.",
+   "alias": [],
+   "stato": "token/forma"
+  },
+  {
+   "name": "Cristallo di mana",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Token oggetto. Attivata — Sacrifica questo token: aggiungi 1 mana di un colore a tua scelta. Non occupa slot e non può essere attaccato.",
+   "alias": [],
+   "stato": "token/forma"
   }
  ]
 }
