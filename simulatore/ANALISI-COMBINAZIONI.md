@@ -307,3 +307,78 @@ vita attuale a 1. Sorpassare ignora difensori, Strutture e trappole
 di lane, anche Giardini superiori. Furtivo attacca in ogni lane,
 difende solo contro la lane davanti. Macina non fa perdere vita a
 mazzo finito. Contratto cerca reliquia con Sangue nel costo.
+
+## Perché Sangue è forte? Ablazioni 2026-12-20
+
+Verifica richiesta da Leonardo («mi sembra strano che sangue sia cosi
+forte»). Script `ablazioni_sangue.py`, dati `ablazioni-sangue.json`,
+grafici `16-ablazioni-sangue-media.png` e
+`17-ablazioni-sangue-dettaglio.png`. Ogni scenario: Sangue contro
+Botanico/Mente/Luce proxy/Meccanico proxy, 2000 partite per matchup,
+posti scambiati, semi accoppiati freschi (base 2026122100, diversi dai
+matchup precedenti). Timeout 0 ovunque. Nessun nerf applicato: patch
+temporanee nel processo di ablazione. Vittorie Sangue su 100.
+
+| Scenario | Botanico | Mente | Luce proxy | Meccanico proxy | Media | Delta |
+|---|---|---|---|---|---|---|
+| 1 Baseline | 90 | 81 | 91 | 94 | 89 | 0 |
+| 2 Terreni Sangue cap 1 | 77 | 60 | 81 | 86 | 76 | -13 |
+| 3 Senza Zombo/token Zombie | 77 | 62 | 80 | 81 | 75 | -14 |
+| 4 Senza Emorragia | 81 | 72 | 86 | 87 | 82 | -7 |
+| 5 Senza Muro/Rianimare | 93 | 87 | 94 | 94 | 92 | +3 |
+| 6 Interpretazioni Godot | 90 | 81 | 91 | 94 | 89 | 0 |
+| 7 Avversari ottimizzati | 79 | 69 | 66 | 79 | 73 | -16 |
+
+Dettagli scenari: 2 = produzione Sangue di ogni Terreno cappata a 1
+(Fiume/Festa/Landa/Campi 2->1, Pianura 4->1; tick invariati).
+3 = Zombo x4 sostituiti da Cannibale x2, Muro x1, Paura x1 e token
+Zombie disattivati anche da Landa Laida. 4 = Emorragia x3 sostituita
+da Sacrificio x2 ed Emomagia x1; Psicoemorragia non è nel mazzo Sangue
+(richiede Mente), quindi non misurabile qui. 5 = Muro x3 e Rianimare x2
+sostituiti da Cannibale x2, Paura x2, Vortice x1. 6 = Furtivo difeso
+solo da Furtive e Sorpassare danno in eccesso, come in Godot; tick
+Fiume/Pianura già identico in simulatore e Godot. 7 = miglior
+candidato anti-Sangue per elemento tra mazzi esistenti e varianti
+anti-Sangue, scelto con 1000 partite su semi di selezione e validato
+con 2000 su semi freschi: Botanico controllo-forte, Mente
+mente-anti-sangue (rimozioni/counter), Luce luce-anti-sangue (cure,
+Serenità, Cannibale), Meccanico meccanico-anti-sangue (Cannibale,
+Olio). In selezione Sangue faceva 81/69/68/81 contro gli scelti;
+in validazione 79/69/66/79: niente crollo da overfitting ai semi.
+
+### Lettura
+
+- Sangue è davvero forte nel simulatore, non un artefatto di un
+  singolo fattore: togliendo un pezzo alla volta resta tra 75 e 82
+  di media (scenari 2-4), e anche contro avversari ottimizzati
+  resta a 73 di media, 66-79 per matchup.
+- I due fattori più grossi valgono circa 13-14 punti ciascuno:
+  produzione Terreni Sangue 2-4 (cap a 1: -13, contro Mente -21) e
+  pacchetto Zombo/token (senza: -14). Sono sovrapposti, non
+  sommabili: i Terreni pagano gli Zombo e gli Zombo sfruttano il
+  mana extra, quindi insieme non valgono 27 punti.
+- Emorragia vale circa 7 punti di media nonostante i sostituti
+  (Sacrificio/Emomagia) non siano vuoti.
+- Sorpresa: Muro di carne e Rianimare NON spiegano la forza. Senza,
+  con sostituti più aggressivi (Cannibale/Paura/Vortice), Sangue
+  sale a 92 di media e le partite si accorciano (mediana 13-15
+  turni contro 16-18): nel mazzo IA attuale Muro/Rianimare sono
+  carte lente che occupano slot; un umano potrebbe usarle meglio.
+- Le interpretazioni divergenti Furtivo/Sorpassare non gonfiano
+  Sangue: scenario Godot identico alla baseline (89, delta 0 in
+  ogni matchup). Spinomostro/Fantasma silvestre sono Botanico e
+  compaiono solo nel matchup Botanico; il tick terreni è già
+  allineato.
+- Il simulatore gonfia in parte tramite i mazzi di riferimento:
+  avversari ottimizzati tolgono 16 punti di media (89 -> 73), più
+  di ogni singola ablazione sulle carte Sangue. Luce/Meccanico
+  restano proxy con splash Botanico, quindi 91/94 baseline
+  misurano proxy deboli, non elementi veri. Resta però 66-79 anche
+  dopo l'ottimizzazione tra candidati: il segnale «Sangue forte»
+  non sparisce.
+- Limiti: IA euristica identica ai due lati, niente bluff, rapide
+  nelle fasi proprie; candidati avversari limitati (4-5 per
+  elemento, nessuna ricerca evolutiva dedicata anti-Sangue);
+  sostituti negli scenari 3-5 dichiarati sopra, quindi il delta
+  misura rimozione+sostituti, non la carta nel vuoto; margine con
+  2000 partite circa 2 punti su 100 per matchup.

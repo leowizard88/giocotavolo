@@ -475,6 +475,10 @@ BAL={
  "bisturi_sconto":1,"bisturi_cumulabile":0,         # sconto generico (era 2, cumulabile; ora 1, non cumulabile)
  "multa_mantenimento_vita":1,# mantenimento Multa: 1 vita/turno o si distrugge
  "endo_paga_alla_pesca":1,   # Endocanalizzatore: paga 1 Mente alla pesca (debito su produzione)
+ # Solo ablazioni diagnostiche (default 0 = regole/testi attuali, nessun nerf):
+ "niente_token_zombie":0,    # 1: Zombo/Landa non creano token Zombie
+ "furtivo_godot":0,          # 1: Furtivo difeso solo da Furtive (come Godot)
+ "sorpassare_godot":0,       # 1: Sorpassare = danno in eccesso (come Godot)
 }
 # Costi divergenti da ../carte-testi.json (bilanciamento approvato):
 # il test di coerenza li ammette solo se elencati qui. Da portare in
@@ -1219,7 +1223,7 @@ class Game:
             ln.sangue_counters+=1; owner.effects["caveau_counter"]+=1
         if cr.name=="Muro di carne":
             owner.effects["muro_carne_vita"]+=2; s.gain_life(owner,2,cr.name)
-        if cr.name=="Zombo":
+        if cr.name=="Zombo" and not BAL["niente_token_zombie"]:
             if s.add_creature(owner,"Zombie",cr.lane,token=True) is not None:
                 owner.effects["zombo_token"]+=1
         if cr.name=="Blob di liane":
@@ -1302,7 +1306,7 @@ class Game:
             opp=s.players[1-owner.idx]
             owner.effects["fontana_distrutta"]+=1
             s.damage_player(opp,5,"Fontana della beatitudine")
-        if ln.terrain=="Landa Laida" and s.winner is None:
+        if ln.terrain=="Landa Laida" and s.winner is None and not BAL["niente_token_zombie"]:
             if s.add_creature(owner,"Zombie",st.lane,token=True) is not None:
                 owner.effects["landa_zombie"]+=1
         owner.clamp_resources(); owner.effects["strutture_distrutte"]+=1
@@ -1624,7 +1628,7 @@ class Game:
                 for cr in ln.creatures:
                     if cr.covered or cr.sick or cr.suspended or cr.atk<=0 or cr.pacifizzata: continue
                     if cr.imprigionata or cextra(cr.name).get("solo_difesa"): continue
-                    if cextra(cr.name).get("sorpassare"):
+                    if cextra(cr.name).get("sorpassare") and not BAL["sorpassare_godot"]:
                         total+=cr.atk; continue
                     j=s.attack_lane(p,opp,cr,i) if hasattr(s,"attack_lane") else i
                     if opp.lanes[j].terrain=="Giardini superiori" and not cr.trascendenza: continue
@@ -1641,8 +1645,11 @@ class Game:
         for c in defender.lanes[lane].creatures:
             if c.covered or c.suspended or c.imprigionata: continue
             if attacker.trascendenza and not c.trascendenza: continue
-            # Furtivo difensore: riceve attacchi solo dalla lane davanti
-            if cextra(c.name).get("furtivo") and attacker.lane!=lane: continue
+            if BAL["furtivo_godot"]:
+                # Godot: Furtivo puo' essere difeso solo da creature Furtive
+                if cextra(attacker.name).get("furtivo") and not cextra(c.name).get("furtivo"): continue
+            elif cextra(c.name).get("furtivo") and attacker.lane!=lane: continue
+            # Furtivo difensore (testo Leonardo): attacchi solo dalla lane davanti
             out.append(c)
         return out
     def best_blocker(s,defender,attacker,lane):
@@ -2920,7 +2927,7 @@ class Game:
     def attack_lane(s,p,opp,cr,i):
         """Arciere di mais: attacca lane destra/sinistra, non centro; dal
         centro avversario si puo' attaccare l'Arciere in lane laterale."""
-        if cextra(cr.name).get("furtivo"):
+        if cextra(cr.name).get("furtivo") and not BAL["furtivo_godot"]:
             lanes=[j for j in range(3)
                    if opp.lanes[j].terrain!="Giardini superiori" or cr.trascendenza]
             if not lanes: return i
@@ -2984,8 +2991,8 @@ class Game:
                 if cr.covered or cr.sick or cr.suspended or cr.atk<=0 or cr.pacifizzata: continue
                 if cr.imprigionata or cextra(cr.name).get("solo_difesa"): continue
                 if opp.lanes[i].terrain=="Giardini superiori" and not cr.trascendenza \
-                   and not cextra(cr.name).get("sorpassare") \
-                   and not cextra(cr.name).get("furtivo"): continue
+                   and not (cextra(cr.name).get("sorpassare") and not BAL["sorpassare_godot"]) \
+                   and not (cextra(cr.name).get("furtivo") and not BAL["furtivo_godot"]): continue
                 attackers.append((i,cr))
         attackers.sort(key=lambda x:-x[1].atk)
         if p.paura_turn==s.turn and len(attackers)>1:
@@ -3032,7 +3039,7 @@ class Game:
                     p.effects["legge_imparziale_blocca"]+=1; continue
                 s.pay(p,{"Generico":tax}); p.effects["legge_imparziale_tassa"]+=tax
             p.effects["attacchi_dichiarati"]+=1
-            if cextra(cr.name).get("sorpassare"):
+            if cextra(cr.name).get("sorpassare") and not BAL["sorpassare_godot"]:
                 # Sorpassare: direttamente il giocatore, niente difensori,
                 # strutture o trappole di lane.
                 p.effects["sorpassare"]+=1
@@ -3063,6 +3070,7 @@ class Game:
                     cr.prione=True; opp.effects["prione_contatto"]+=1
                 eff_atk,eff_hp=s.effective_stats(cr,b)
                 b_atk,b_hp=s.effective_stats(b,cr)
+                _b_hp_before=b.hp
                 cr.attacked_by.add(b.uid); b.attacked_by.add(cr.uid)
                 if b.name=="V.C. 34 Il Vagabondo" and len(oln.creatures)==1 and b.vc_timer==0:
                     b.temp_atk+=2; b.temp_hp+=2; b.maxhp+=2; b.hp+=2; b.vc_timer=2
@@ -3078,6 +3086,10 @@ class Game:
                 else:
                     s.damage_creature(opp,b,eff_atk,cr.name,source_cr=cr,source_owner=p)
                     s.damage_creature(p,cr,b_atk,b.name,source_cr=b,source_owner=opp)
+                if BAL["sorpassare_godot"] and cextra(cr.name).get("sorpassare") \
+                   and b not in oln.creatures and eff_atk>_b_hp_before and s.winner is None:
+                    p.effects["sorpassare_eccesso"]+=eff_atk-_b_hp_before
+                    s.damage_player(opp,eff_atk-_b_hp_before,"Spinomostro Sorpassare")
                 if cr in ln.creatures: s.gain_exp(p,cr)
                 if b in oln.creatures: s.gain_exp(opp,b)
             elif oln.structures and not lethal:

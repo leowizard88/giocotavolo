@@ -1,0 +1,1176 @@
+{
+ "partite_per_matchup": 2000,
+ "seme_validazione": 2026122100,
+ "semi": "freschi, accoppiati, posti scambiati",
+ "scenari": {
+  "1_baseline": {
+   "descrizione": "Sangue attuale",
+   "matchup": {
+    "botanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "botanico",
+     "partite": 2000,
+     "vittorie_a": 1793,
+     "a_su_100": 90,
+     "timeout": 0,
+     "turni_mediana": 17,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1420,
+      "landa_zombie": 34,
+      "fiume_tick": 1218,
+      "pianura_tick": 1664,
+      "sorpassare": 82,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 107,
+      "sacrificio_sangue": 1071,
+      "muro_carne_vita": 1608,
+      "vortice_terrore": 203,
+      "campi_fango": 299,
+      "creature_morte": 10383
+     },
+     "giocate": {
+      "Zombo": 4122,
+      "Emorragia": 2391,
+      "Muro di carne": 2943,
+      "Rianimare": 1123,
+      "Pianura lancinante": 791,
+      "Fiume di sangue": 0,
+      "Spinomostro": 440,
+      "Fantasma silvestre": 923
+     }
+    },
+    "mente": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "mente",
+     "partite": 2000,
+     "vittorie_a": 1615,
+     "a_su_100": 81,
+     "timeout": 0,
+     "turni_mediana": 17,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1787,
+      "landa_zombie": 52,
+      "fiume_tick": 477,
+      "pianura_tick": 2500,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 242,
+      "sacrificio_sangue": 1109,
+      "muro_carne_vita": 1768,
+      "vortice_terrore": 46,
+      "campi_fango": 242,
+      "creature_morte": 9125
+     },
+     "giocate": {
+      "Zombo": 4105,
+      "Emorragia": 2629,
+      "Muro di carne": 2959,
+      "Rianimare": 1385,
+      "Pianura lancinante": 789,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "luce": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "luce",
+     "partite": 2000,
+     "vittorie_a": 1823,
+     "a_su_100": 91,
+     "timeout": 0,
+     "turni_mediana": 16,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1626,
+      "landa_zombie": 24,
+      "fiume_tick": 747,
+      "pianura_tick": 2566,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 125,
+      "sacrificio_sangue": 1038,
+      "muro_carne_vita": 1780,
+      "vortice_terrore": 208,
+      "campi_fango": 257,
+      "creature_morte": 9690
+     },
+     "giocate": {
+      "Zombo": 3981,
+      "Emorragia": 2306,
+      "Muro di carne": 2877,
+      "Rianimare": 1169,
+      "Pianura lancinante": 784,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "meccanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "meccanico",
+     "partite": 2000,
+     "vittorie_a": 1888,
+     "a_su_100": 94,
+     "timeout": 0,
+     "turni_mediana": 18,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 2350,
+      "landa_zombie": 34,
+      "fiume_tick": 1163,
+      "pianura_tick": 3027,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 197,
+      "sacrificio_sangue": 1113,
+      "muro_carne_vita": 1826,
+      "vortice_terrore": 258,
+      "campi_fango": 105,
+      "creature_morte": 13226
+     },
+     "giocate": {
+      "Zombo": 4390,
+      "Emorragia": 2872,
+      "Muro di carne": 3156,
+      "Rianimare": 1559,
+      "Pianura lancinante": 794,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    }
+   },
+   "delta_vs_baseline": {
+    "botanico": 0,
+    "mente": 0,
+    "luce": 0,
+    "meccanico": 0
+   },
+   "media_su_100": 89
+  },
+  "2_terreni_cap1": {
+   "descrizione": "Produzione Terreni Sangue cappata a 1",
+   "matchup": {
+    "botanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "botanico",
+     "partite": 2000,
+     "vittorie_a": 1541,
+     "a_su_100": 77,
+     "timeout": 0,
+     "turni_mediana": 19,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 995,
+      "landa_zombie": 70,
+      "fiume_tick": 770,
+      "pianura_tick": 815,
+      "sorpassare": 106,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 138,
+      "sacrificio_sangue": 2049,
+      "muro_carne_vita": 1838,
+      "vortice_terrore": 298,
+      "campi_fango": 445,
+      "creature_morte": 10688
+     },
+     "giocate": {
+      "Zombo": 4594,
+      "Emorragia": 2592,
+      "Muro di carne": 3212,
+      "Rianimare": 879,
+      "Pianura lancinante": 771,
+      "Fiume di sangue": 0,
+      "Spinomostro": 530,
+      "Fantasma silvestre": 1036
+     }
+    },
+    "mente": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "mente",
+     "partite": 2000,
+     "vittorie_a": 1190,
+     "a_su_100": 60,
+     "timeout": 0,
+     "turni_mediana": 19,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 1368,
+      "landa_zombie": 84,
+      "fiume_tick": 355,
+      "pianura_tick": 1205,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 239,
+      "sacrificio_sangue": 2011,
+      "muro_carne_vita": 1578,
+      "vortice_terrore": 96,
+      "campi_fango": 421,
+      "creature_morte": 8416
+     },
+     "giocate": {
+      "Zombo": 4399,
+      "Emorragia": 2768,
+      "Muro di carne": 3114,
+      "Rianimare": 989,
+      "Pianura lancinante": 768,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "luce": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "luce",
+     "partite": 2000,
+     "vittorie_a": 1621,
+     "a_su_100": 81,
+     "timeout": 0,
+     "turni_mediana": 18,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1321,
+      "landa_zombie": 62,
+      "fiume_tick": 506,
+      "pianura_tick": 1341,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 145,
+      "sacrificio_sangue": 1970,
+      "muro_carne_vita": 1918,
+      "vortice_terrore": 275,
+      "campi_fango": 346,
+      "creature_morte": 9668
+     },
+     "giocate": {
+      "Zombo": 4390,
+      "Emorragia": 2470,
+      "Muro di carne": 3102,
+      "Rianimare": 946,
+      "Pianura lancinante": 764,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "meccanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "meccanico",
+     "partite": 2000,
+     "vittorie_a": 1712,
+     "a_su_100": 86,
+     "timeout": 0,
+     "turni_mediana": 23,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 2259,
+      "landa_zombie": 51,
+      "fiume_tick": 700,
+      "pianura_tick": 1869,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 204,
+      "sacrificio_sangue": 2356,
+      "muro_carne_vita": 2050,
+      "vortice_terrore": 337,
+      "campi_fango": 146,
+      "creature_morte": 14284
+     },
+     "giocate": {
+      "Zombo": 5035,
+      "Emorragia": 3267,
+      "Muro di carne": 3533,
+      "Rianimare": 1581,
+      "Pianura lancinante": 776,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    }
+   },
+   "delta_vs_baseline": {
+    "botanico": -13,
+    "mente": -21,
+    "luce": -10,
+    "meccanico": -8
+   },
+   "media_su_100": 76
+  },
+  "3_senza_zombo_token": {
+   "descrizione": "Senza Zombo e senza token Zombie",
+   "matchup": {
+    "botanico": {
+     "mazzo_a": "sangue-senza-zombo",
+     "mazzo_b": "botanico",
+     "partite": 2000,
+     "vittorie_a": 1541,
+     "a_su_100": 77,
+     "timeout": 0,
+     "turni_mediana": 18,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 0,
+      "landa_zombie": 0,
+      "fiume_tick": 905,
+      "pianura_tick": 3757,
+      "sorpassare": 156,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 126,
+      "sacrificio_sangue": 1279,
+      "muro_carne_vita": 3414,
+      "vortice_terrore": 94,
+      "campi_fango": 124,
+      "creature_morte": 8140
+     },
+     "giocate": {
+      "Zombo": 0,
+      "Emorragia": 2603,
+      "Muro di carne": 4040,
+      "Rianimare": 940,
+      "Pianura lancinante": 791,
+      "Fiume di sangue": 0,
+      "Spinomostro": 462,
+      "Fantasma silvestre": 977
+     }
+    },
+    "mente": {
+     "mazzo_a": "sangue-senza-zombo",
+     "mazzo_b": "mente",
+     "partite": 2000,
+     "vittorie_a": 1238,
+     "a_su_100": 62,
+     "timeout": 0,
+     "turni_mediana": 19,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 0,
+      "landa_zombie": 0,
+      "fiume_tick": 220,
+      "pianura_tick": 4658,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 352,
+      "sacrificio_sangue": 1376,
+      "muro_carne_vita": 3670,
+      "vortice_terrore": 28,
+      "campi_fango": 104,
+      "creature_morte": 7140
+     },
+     "giocate": {
+      "Zombo": 0,
+      "Emorragia": 2912,
+      "Muro di carne": 4164,
+      "Rianimare": 1164,
+      "Pianura lancinante": 795,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "luce": {
+     "mazzo_a": "sangue-senza-zombo",
+     "mazzo_b": "luce",
+     "partite": 2000,
+     "vittorie_a": 1594,
+     "a_su_100": 80,
+     "timeout": 0,
+     "turni_mediana": 17,
+     "primo_su_100": 52,
+     "effetti": {
+      "zombo_token": 0,
+      "landa_zombie": 0,
+      "fiume_tick": 960,
+      "pianura_tick": 4224,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 181,
+      "sacrificio_sangue": 1258,
+      "muro_carne_vita": 3566,
+      "vortice_terrore": 64,
+      "campi_fango": 163,
+      "creature_morte": 7329
+     },
+     "giocate": {
+      "Zombo": 0,
+      "Emorragia": 2560,
+      "Muro di carne": 3977,
+      "Rianimare": 961,
+      "Pianura lancinante": 791,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "meccanico": {
+     "mazzo_a": "sangue-senza-zombo",
+     "mazzo_b": "meccanico",
+     "partite": 2000,
+     "vittorie_a": 1617,
+     "a_su_100": 81,
+     "timeout": 0,
+     "turni_mediana": 18,
+     "primo_su_100": 51,
+     "effetti": {
+      "zombo_token": 0,
+      "landa_zombie": 0,
+      "fiume_tick": 829,
+      "pianura_tick": 5565,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 208,
+      "sacrificio_sangue": 1310,
+      "muro_carne_vita": 3650,
+      "vortice_terrore": 58,
+      "campi_fango": 101,
+      "creature_morte": 8116
+     },
+     "giocate": {
+      "Zombo": 0,
+      "Emorragia": 2930,
+      "Muro di carne": 4100,
+      "Rianimare": 1014,
+      "Pianura lancinante": 797,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    }
+   },
+   "delta_vs_baseline": {
+    "botanico": -13,
+    "mente": -19,
+    "luce": -11,
+    "meccanico": -13
+   },
+   "media_su_100": 75
+  },
+  "4_senza_emorragia": {
+   "descrizione": "Senza Emorragia (Psicoemorragia fuori mazzo)",
+   "matchup": {
+    "botanico": {
+     "mazzo_a": "sangue-senza-emorragia",
+     "mazzo_b": "botanico",
+     "partite": 2000,
+     "vittorie_a": 1627,
+     "a_su_100": 81,
+     "timeout": 0,
+     "turni_mediana": 17,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 1490,
+      "landa_zombie": 29,
+      "fiume_tick": 1101,
+      "pianura_tick": 1734,
+      "sorpassare": 87,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 260,
+      "sacrificio_sangue": 2129,
+      "muro_carne_vita": 2516,
+      "vortice_terrore": 230,
+      "campi_fango": 337,
+      "creature_morte": 9633
+     },
+     "giocate": {
+      "Zombo": 4050,
+      "Emorragia": 0,
+      "Muro di carne": 2926,
+      "Rianimare": 1174,
+      "Pianura lancinante": 789,
+      "Fiume di sangue": 0,
+      "Spinomostro": 478,
+      "Fantasma silvestre": 933
+     }
+    },
+    "mente": {
+     "mazzo_a": "sangue-senza-emorragia",
+     "mazzo_b": "mente",
+     "partite": 2000,
+     "vittorie_a": 1431,
+     "a_su_100": 72,
+     "timeout": 0,
+     "turni_mediana": 16,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 1824,
+      "landa_zombie": 67,
+      "fiume_tick": 420,
+      "pianura_tick": 2339,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 347,
+      "sacrificio_sangue": 2146,
+      "muro_carne_vita": 2460,
+      "vortice_terrore": 71,
+      "campi_fango": 290,
+      "creature_morte": 8186
+     },
+     "giocate": {
+      "Zombo": 3968,
+      "Emorragia": 0,
+      "Muro di carne": 2896,
+      "Rianimare": 1366,
+      "Pianura lancinante": 786,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "luce": {
+     "mazzo_a": "sangue-senza-emorragia",
+     "mazzo_b": "luce",
+     "partite": 2000,
+     "vittorie_a": 1714,
+     "a_su_100": 86,
+     "timeout": 0,
+     "turni_mediana": 16,
+     "primo_su_100": 48,
+     "effetti": {
+      "zombo_token": 1593,
+      "landa_zombie": 37,
+      "fiume_tick": 639,
+      "pianura_tick": 2502,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 226,
+      "sacrificio_sangue": 2024,
+      "muro_carne_vita": 2348,
+      "vortice_terrore": 226,
+      "campi_fango": 314,
+      "creature_morte": 8674
+     },
+     "giocate": {
+      "Zombo": 3949,
+      "Emorragia": 0,
+      "Muro di carne": 2843,
+      "Rianimare": 1165,
+      "Pianura lancinante": 786,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "meccanico": {
+     "mazzo_a": "sangue-senza-emorragia",
+     "mazzo_b": "meccanico",
+     "partite": 2000,
+     "vittorie_a": 1744,
+     "a_su_100": 87,
+     "timeout": 0,
+     "turni_mediana": 18,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 2635,
+      "landa_zombie": 36,
+      "fiume_tick": 1001,
+      "pianura_tick": 3267,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 280,
+      "sacrificio_sangue": 2209,
+      "muro_carne_vita": 2414,
+      "vortice_terrore": 311,
+      "campi_fango": 98,
+      "creature_morte": 12794
+     },
+     "giocate": {
+      "Zombo": 4365,
+      "Emorragia": 0,
+      "Muro di carne": 3167,
+      "Rianimare": 1642,
+      "Pianura lancinante": 795,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    }
+   },
+   "delta_vs_baseline": {
+    "botanico": -9,
+    "mente": -9,
+    "luce": -5,
+    "meccanico": -7
+   },
+   "media_su_100": 82
+  },
+  "5_senza_muro_rianimare": {
+   "descrizione": "Senza Muro di carne e Rianimare",
+   "matchup": {
+    "botanico": {
+     "mazzo_a": "sangue-senza-muro-rianimare",
+     "mazzo_b": "botanico",
+     "partite": 2000,
+     "vittorie_a": 1866,
+     "a_su_100": 93,
+     "timeout": 0,
+     "turni_mediana": 14,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 886,
+      "landa_zombie": 34,
+      "fiume_tick": 883,
+      "pianura_tick": 717,
+      "sorpassare": 38,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 12,
+      "sacrificio_sangue": 1063,
+      "muro_carne_vita": 0,
+      "vortice_terrore": 70,
+      "campi_fango": 244,
+      "creature_morte": 7422
+     },
+     "giocate": {
+      "Zombo": 3607,
+      "Emorragia": 2097,
+      "Muro di carne": 0,
+      "Rianimare": 0,
+      "Pianura lancinante": 778,
+      "Fiume di sangue": 0,
+      "Spinomostro": 352,
+      "Fantasma silvestre": 803
+     }
+    },
+    "mente": {
+     "mazzo_a": "sangue-senza-muro-rianimare",
+     "mazzo_b": "mente",
+     "partite": 2000,
+     "vittorie_a": 1745,
+     "a_su_100": 87,
+     "timeout": 0,
+     "turni_mediana": 14,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 1068,
+      "landa_zombie": 46,
+      "fiume_tick": 442,
+      "pianura_tick": 1005,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 42,
+      "sacrificio_sangue": 1124,
+      "muro_carne_vita": 0,
+      "vortice_terrore": 1,
+      "campi_fango": 167,
+      "creature_morte": 6248
+     },
+     "giocate": {
+      "Zombo": 3653,
+      "Emorragia": 2363,
+      "Muro di carne": 0,
+      "Rianimare": 0,
+      "Pianura lancinante": 779,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "luce": {
+     "mazzo_a": "sangue-senza-muro-rianimare",
+     "mazzo_b": "luce",
+     "partite": 2000,
+     "vittorie_a": 1872,
+     "a_su_100": 94,
+     "timeout": 0,
+     "turni_mediana": 13,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 998,
+      "landa_zombie": 31,
+      "fiume_tick": 571,
+      "pianura_tick": 1335,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 28,
+      "sacrificio_sangue": 1032,
+      "muro_carne_vita": 0,
+      "vortice_terrore": 56,
+      "campi_fango": 215,
+      "creature_morte": 6766
+     },
+     "giocate": {
+      "Zombo": 3520,
+      "Emorragia": 2018,
+      "Muro di carne": 0,
+      "Rianimare": 0,
+      "Pianura lancinante": 772,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "meccanico": {
+     "mazzo_a": "sangue-senza-muro-rianimare",
+     "mazzo_b": "meccanico",
+     "partite": 2000,
+     "vittorie_a": 1889,
+     "a_su_100": 94,
+     "timeout": 0,
+     "turni_mediana": 15,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1515,
+      "landa_zombie": 25,
+      "fiume_tick": 808,
+      "pianura_tick": 1473,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 59,
+      "sacrificio_sangue": 1122,
+      "muro_carne_vita": 0,
+      "vortice_terrore": 117,
+      "campi_fango": 73,
+      "creature_morte": 9504
+     },
+     "giocate": {
+      "Zombo": 3788,
+      "Emorragia": 2538,
+      "Muro di carne": 0,
+      "Rianimare": 0,
+      "Pianura lancinante": 785,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    }
+   },
+   "delta_vs_baseline": {
+    "botanico": 3,
+    "mente": 6,
+    "luce": 3,
+    "meccanico": 0
+   },
+   "media_su_100": 92
+  },
+  "6_interpretazioni_godot": {
+   "descrizione": "Furtivo/Sorpassare come Godot, tick identico",
+   "matchup": {
+    "botanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "botanico",
+     "partite": 2000,
+     "vittorie_a": 1791,
+     "a_su_100": 90,
+     "timeout": 0,
+     "turni_mediana": 17,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1466,
+      "landa_zombie": 53,
+      "fiume_tick": 1271,
+      "pianura_tick": 1632,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 34,
+      "caveau_danno": 110,
+      "sacrificio_sangue": 1075,
+      "muro_carne_vita": 1642,
+      "vortice_terrore": 216,
+      "campi_fango": 309,
+      "creature_morte": 10655
+     },
+     "giocate": {
+      "Zombo": 4169,
+      "Emorragia": 2409,
+      "Muro di carne": 2962,
+      "Rianimare": 1140,
+      "Pianura lancinante": 792,
+      "Fiume di sangue": 0,
+      "Spinomostro": 447,
+      "Fantasma silvestre": 924
+     }
+    },
+    "mente": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "mente",
+     "partite": 2000,
+     "vittorie_a": 1615,
+     "a_su_100": 81,
+     "timeout": 0,
+     "turni_mediana": 17,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1787,
+      "landa_zombie": 52,
+      "fiume_tick": 477,
+      "pianura_tick": 2500,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 242,
+      "sacrificio_sangue": 1109,
+      "muro_carne_vita": 1768,
+      "vortice_terrore": 46,
+      "campi_fango": 242,
+      "creature_morte": 9125
+     },
+     "giocate": {
+      "Zombo": 4105,
+      "Emorragia": 2629,
+      "Muro di carne": 2959,
+      "Rianimare": 1385,
+      "Pianura lancinante": 789,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "luce": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "luce",
+     "partite": 2000,
+     "vittorie_a": 1823,
+     "a_su_100": 91,
+     "timeout": 0,
+     "turni_mediana": 16,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 1626,
+      "landa_zombie": 24,
+      "fiume_tick": 747,
+      "pianura_tick": 2566,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 125,
+      "sacrificio_sangue": 1038,
+      "muro_carne_vita": 1780,
+      "vortice_terrore": 208,
+      "campi_fango": 257,
+      "creature_morte": 9690
+     },
+     "giocate": {
+      "Zombo": 3981,
+      "Emorragia": 2306,
+      "Muro di carne": 2877,
+      "Rianimare": 1169,
+      "Pianura lancinante": 784,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "meccanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "meccanico",
+     "partite": 2000,
+     "vittorie_a": 1888,
+     "a_su_100": 94,
+     "timeout": 0,
+     "turni_mediana": 18,
+     "primo_su_100": 50,
+     "effetti": {
+      "zombo_token": 2350,
+      "landa_zombie": 34,
+      "fiume_tick": 1163,
+      "pianura_tick": 3027,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 197,
+      "sacrificio_sangue": 1113,
+      "muro_carne_vita": 1826,
+      "vortice_terrore": 258,
+      "campi_fango": 105,
+      "creature_morte": 13226
+     },
+     "giocate": {
+      "Zombo": 4390,
+      "Emorragia": 2872,
+      "Muro di carne": 3156,
+      "Rianimare": 1559,
+      "Pianura lancinante": 794,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    }
+   },
+   "delta_vs_baseline": {
+    "botanico": 0,
+    "mente": 0,
+    "luce": 0,
+    "meccanico": 0
+   },
+   "media_su_100": 89
+  },
+  "7_avversari_ottimizzati": {
+   "descrizione": "Miglior candidato anti-Sangue per elemento (selezione 1000 partite, validazione 2000 semi freschi)",
+   "scelti": {
+    "botanico": "controllo-forte",
+    "mente": "mente-anti-sangue",
+    "luce": "luce-anti-sangue",
+    "meccanico": "meccanico-anti-sangue"
+   },
+   "matchup": {
+    "botanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "controllo-forte",
+     "partite": 2000,
+     "vittorie_a": 1579,
+     "a_su_100": 79,
+     "timeout": 0,
+     "turni_mediana": 16,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 1392,
+      "landa_zombie": 52,
+      "fiume_tick": 606,
+      "pianura_tick": 1779,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 119,
+      "sacrificio_sangue": 1046,
+      "muro_carne_vita": 1846,
+      "vortice_terrore": 197,
+      "campi_fango": 462,
+      "creature_morte": 7763
+     },
+     "giocate": {
+      "Zombo": 3863,
+      "Emorragia": 2103,
+      "Muro di carne": 2820,
+      "Rianimare": 1087,
+      "Pianura lancinante": 787,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "mente": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "mente-anti-sangue",
+     "partite": 2000,
+     "vittorie_a": 1380,
+     "a_su_100": 69,
+     "timeout": 0,
+     "turni_mediana": 23,
+     "primo_su_100": 48,
+     "effetti": {
+      "zombo_token": 2014,
+      "landa_zombie": 62,
+      "fiume_tick": 341,
+      "pianura_tick": 2748,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 251,
+      "sacrificio_sangue": 1298,
+      "muro_carne_vita": 3102,
+      "vortice_terrore": 98,
+      "campi_fango": 135,
+      "creature_morte": 8687
+     },
+     "giocate": {
+      "Zombo": 5188,
+      "Emorragia": 2664,
+      "Muro di carne": 3674,
+      "Rianimare": 2274,
+      "Pianura lancinante": 803,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "luce": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "luce-anti-sangue",
+     "partite": 2000,
+     "vittorie_a": 1315,
+     "a_su_100": 66,
+     "timeout": 0,
+     "turni_mediana": 15,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 1717,
+      "landa_zombie": 42,
+      "fiume_tick": 708,
+      "pianura_tick": 2066,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 201,
+      "sacrificio_sangue": 977,
+      "muro_carne_vita": 2348,
+      "vortice_terrore": 323,
+      "campi_fango": 417,
+      "creature_morte": 10239
+     },
+     "giocate": {
+      "Zombo": 3741,
+      "Emorragia": 2083,
+      "Muro di carne": 2774,
+      "Rianimare": 1199,
+      "Pianura lancinante": 784,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    },
+    "meccanico": {
+     "mazzo_a": "sangue",
+     "mazzo_b": "meccanico-anti-sangue",
+     "partite": 2000,
+     "vittorie_a": 1579,
+     "a_su_100": 79,
+     "timeout": 0,
+     "turni_mediana": 17,
+     "primo_su_100": 49,
+     "effetti": {
+      "zombo_token": 2322,
+      "landa_zombie": 47,
+      "fiume_tick": 690,
+      "pianura_tick": 2229,
+      "sorpassare": 0,
+      "sorpassare_eccesso": 0,
+      "caveau_danno": 286,
+      "sacrificio_sangue": 1045,
+      "muro_carne_vita": 2386,
+      "vortice_terrore": 400,
+      "campi_fango": 259,
+      "creature_morte": 13420
+     },
+     "giocate": {
+      "Zombo": 4027,
+      "Emorragia": 2731,
+      "Muro di carne": 2968,
+      "Rianimare": 1454,
+      "Pianura lancinante": 792,
+      "Fiume di sangue": 0,
+      "Spinomostro": 0,
+      "Fantasma silvestre": 0
+     }
+    }
+   },
+   "delta_vs_baseline": {
+    "botanico": -11,
+    "mente": -12,
+    "luce": -25,
+    "meccanico": -15
+   },
+   "media_su_100": 73
+  }
+ },
+ "selezione_avversari": {
+  "botanico": [
+   {
+    "candidato": "botanico",
+    "partite": 1000,
+    "sangue_su_100": 89,
+    "timeout": 0
+   },
+   {
+    "candidato": "botanico-aggro",
+    "partite": 1000,
+    "sangue_su_100": 82,
+    "timeout": 0
+   },
+   {
+    "candidato": "botanico-controllo",
+    "partite": 1000,
+    "sangue_su_100": 92,
+    "timeout": 0
+   },
+   {
+    "candidato": "controllo-forte",
+    "partite": 1000,
+    "sangue_su_100": 81,
+    "timeout": 0
+   },
+   {
+    "candidato": "botanico-anti-sangue",
+    "partite": 1000,
+    "sangue_su_100": 83,
+    "timeout": 0
+   }
+  ],
+  "mente": [
+   {
+    "candidato": "mente",
+    "partite": 1000,
+    "sangue_su_100": 81,
+    "timeout": 0
+   },
+   {
+    "candidato": "mente-aggro",
+    "partite": 1000,
+    "sangue_su_100": 78,
+    "timeout": 0
+   },
+   {
+    "candidato": "mente-controllo",
+    "partite": 1000,
+    "sangue_su_100": 84,
+    "timeout": 0
+   },
+   {
+    "candidato": "mente-anti-sangue",
+    "partite": 1000,
+    "sangue_su_100": 69,
+    "timeout": 0
+   },
+   {
+    "candidato": "mente-anti-sangue-aggro",
+    "partite": 1000,
+    "sangue_su_100": 72,
+    "timeout": 0
+   }
+  ],
+  "luce": [
+   {
+    "candidato": "luce",
+    "partite": 1000,
+    "sangue_su_100": 93,
+    "timeout": 0
+   },
+   {
+    "candidato": "luce-aggro",
+    "partite": 1000,
+    "sangue_su_100": 75,
+    "timeout": 0
+   },
+   {
+    "candidato": "luce-controllo",
+    "partite": 1000,
+    "sangue_su_100": 93,
+    "timeout": 0
+   },
+   {
+    "candidato": "luce-anti-sangue",
+    "partite": 1000,
+    "sangue_su_100": 68,
+    "timeout": 0
+   }
+  ],
+  "meccanico": [
+   {
+    "candidato": "meccanico",
+    "partite": 1000,
+    "sangue_su_100": 93,
+    "timeout": 0
+   },
+   {
+    "candidato": "meccanico-aggro",
+    "partite": 1000,
+    "sangue_su_100": 89,
+    "timeout": 0
+   },
+   {
+    "candidato": "meccanico-controllo",
+    "partite": 1000,
+    "sangue_su_100": 96,
+    "timeout": 0
+   },
+   {
+    "candidato": "meccanico-anti-sangue",
+    "partite": 1000,
+    "sangue_su_100": 81,
+    "timeout": 0
+   }
+  ]
+ },
+ "delta_media_vs_baseline": {
+  "1_baseline": 0,
+  "2_terreni_cap1": -13,
+  "3_senza_zombo_token": -14,
+  "4_senza_emorragia": -7,
+  "5_senza_muro_rianimare": 3,
+  "6_interpretazioni_godot": 0,
+  "7_avversari_ottimizzati": -16
+ }
+}

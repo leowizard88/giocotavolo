@@ -643,3 +643,20 @@ perdita vita a mazzo finito; Contratto reliquia con Sangue nel
 costo; Cristallo di mana contatore token sul giocatore, speso
 dall'IA solo se sblocca una giocata; Taglio countera qualsiasi
 Magia se ha vegetali (2 se vegetali 4 o più, per pescare).
+
+## Ablazioni Sangue 2026-12-20
+
+`ablazioni_sangue.py` verifica perché Sangue vince 81-94 su 100:
+7 scenari (baseline, Terreni Sangue cap 1, senza Zombo/token, senza
+Emorragia, senza Muro/Rianimare, interpretazioni Furtivo/Sorpassare
+come Godot, avversari ottimizzati anti-Sangue), 2000 partite per
+matchup contro Botanico/Mente/Luce proxy/Meccanico proxy, posti
+scambiati, semi freschi. Medie Sangue su 100: baseline 89, terreni
+cap 1 76 (-13), senza Zombo/token 75 (-14), senza Emorragia 82 (-7),
+senza Muro/Rianimare 92 (+3: carte lente nel mazzo IA, sostituti più
+aggressivi), interpretazioni Godot 89 (delta 0: non gonfiano),
+avversari ottimizzati 73 (-16: i mazzi di riferimento gonfiano, ma
+Sangue resta forte). Dati `ablazioni-sangue.json`, grafici 16/17,
+dettaglio in ANALISI-COMBINAZIONI.md. Nessun nerf applicato; flag
+diagnostici in BAL (`niente_token_zombie`, `furtivo_godot`,
+`sorpassare_godot`, default 0). Test: 106 verdi.
