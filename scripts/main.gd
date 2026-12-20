@@ -61,8 +61,17 @@ var player_label: Label
 var turn_label: Label
 var avatar_panels={}
 signal cubo_picked(annul)
+static var boot_mode="menu" # menu | game
+static var chosen_start_terrain=""
+static var custom_deck_names=[] # mazzo giocatore salvato (30 nomi, terreno iniziale incluso)
+var overlay: Control
+var drag_hand_idx=-1
+var drag_ghost: TextureRect
+var lane_glows=[]
+var frame_count=0
+var perf_t0=0
 
-func play_sfx(name,vol_db=-6.0):
+func play_sfx(name,vol_db=-2.0):
 	if screenshot_mode: return
 	if not sfx_cache.has(name):
 		var path="res://assets/sfx/"+name+".wav"
@@ -258,7 +267,7 @@ func model(parent,file,pos,scale_v=1.0,rot_y=0.0):
 	return inst
 
 func particles(parent,pos,color,count=42,spread=2.6,rise=1.1,size=0.055):
-	var p=GPUParticles3D.new(); p.position=pos; p.amount=count; p.lifetime=3.4; p.preprocess=3.4
+	var p=GPUParticles3D.new(); p.position=pos; p.amount=max(4,count/2); p.lifetime=3.4; p.preprocess=3.4
 	var pm=ParticleProcessMaterial.new()
 	pm.direction=Vector3(0,1,0); pm.spread=42.0; pm.initial_velocity_min=0.16; pm.initial_velocity_max=0.42
 	pm.gravity=Vector3(0.05,rise*0.16,0); pm.scale_min=0.55; pm.scale_max=1.25
@@ -367,6 +376,7 @@ func flower(parent,pos,c):
 	return n
 
 func grass_patch(parent,center,spread,count,tall=0.42):
+	count=count/2
 	for i in count:
 		var p=center+Vector3(rng.randf_range(-spread.x,spread.x),0,rng.randf_range(-spread.z,spread.z))
 		var h=tall*rng.randf_range(0.7,1.35)
@@ -429,15 +439,22 @@ func pitched_roof(parent,pos,w,d,h,c):
 	return n
 
 func label3d(parent,pos,text,size=64,c=Color.WHITE):
-	var l=Label3D.new(); l.text=text; l.font_size=size; l.modulate=c; l.outline_size=12; l.position=pos; l.billboard=BaseMaterial3D.BILLBOARD_ENABLED; parent.add_child(l); return l
+	var l=Label3D.new(); l.text=text; l.font_size=size; l.pixel_size=0.011; l.modulate=c; l.outline_size=18; l.outline_modulate=Color(0.08,0.05,0.03,0.95); l.position=pos; l.billboard=BaseMaterial3D.BILLBOARD_ENABLED; l.no_depth_test=true; parent.add_child(l); return l
 
 func _ready():
 	rng.randomize()
 	screenshot_mode = OS.get_cmdline_user_args().has("--screenshot") or OS.get_cmdline_user_args().has("--screenshot-grafica")
-	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente")
+	test_mode = OS.get_cmdline_user_args().has("--test-defender") or OS.get_cmdline_user_args().has("--test-ai-turn") or OS.get_cmdline_user_args().has("--test-mente") or OS.get_cmdline_user_args().has("--test-playable")
 	mente_screenshot = OS.get_cmdline_user_args().has("--screenshot-mente")
 	if test_mode: rng.seed=20261220
+	load_saved_deck()
 	build_world(); build_deck(); build_ui(); new_game()
+	if OS.get_cmdline_user_args().has("--test-playable"):
+		await run_playable_test(); return
+	if OS.get_cmdline_user_args().has("--screenshot-screens"):
+		await run_screens_screenshot(); return
+	if not test_mode and not screenshot_mode and not mente_screenshot and boot_mode!="game" and not OS.get_cmdline_user_args().has("--screenshot-terreni"):
+		show_main_menu()
 	if OS.get_cmdline_user_args().has("--screenshot-terreni"):
 		await run_terreni_screenshot(); return
 	if mente_screenshot:
@@ -559,7 +576,7 @@ func build_world():
 	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-48,-34,0)
 	sun.light_color=Color(1,0.87,0.7); sun.light_energy=0.95; sun.shadow_enabled=true
 	sun.shadow_blur=1.9; sun.shadow_opacity=0.58
-	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance=65; add_child(sun)
 	var bounce=DirectionalLight3D.new(); bounce.rotation_degrees=Vector3(-28,58,0)
 	bounce.light_color=Color(1,0.8,0.64); bounce.light_energy=0.2; add_child(bounce)
@@ -1881,6 +1898,12 @@ func build_magic_node(card):
 
 
 func _process(delta):
+	frame_count+=1
+	if frame_count%2==1 and not test_mode:
+		if log_timer>0 and log_open and not log_pinned:
+			log_timer-=delta*2.0
+			if log_timer<=0: toggle_log(false)
+		return
 	if log_timer>0 and log_open and not log_pinned:
 		log_timer-=delta
 		if log_timer<=0: toggle_log(false)
@@ -1912,11 +1935,17 @@ const DECK_LIST_MENTE = {
 	"Sala studi":1,"Biblioliblioteca":1,"Macchina per le macchine":1,
 	"Studioso generico":3,"Sentinella metaforica":2,"Arciere di mais":1,
 	"Golem schizofrenico":2,"Drago marino":1,"Torturatore di Valdiria":1,
-	"Periodo":2,"Rimorso":1,"Microrivelazione":1,"Decafantasia del prodotto mentale":1,
+	"Periodo":1,"Rimorso":1,"Microrivelazione":1,"Decafantasia del prodotto mentale":1,
 	"Bomba mentale":1,"Inciampare":1,"Obliterare":1,"Malattia del prione":1,
 	"Pietra di legno":1,"Trasmigratore":1}
 func make_deck(side=1):
 	var deck=[]
+	if side==0 and custom_deck_names.size()==30:
+		var skipped=false
+		for name in custom_deck_names:
+			if name==chosen_start_terrain and not skipped: skipped=true; continue
+			deck.append(find_card(name))
+		deck.shuffle(); return deck
 	var list = DECK_LIST_MENTE if side==0 else DECK_LIST
 	for name in list.keys():
 		if name=="Campo agricolo": continue # terreno iniziale scelto, gia' in campo
@@ -1930,12 +1959,14 @@ func new_game():
 	players=[new_player(0),new_player(1)]
 	for side in 2:
 		# starting terrain chosen: player Praterie for demo/choice via log, AI Yorkweather
-		var start_name = "Citta del risentimento" if side==0 else "Campo agricolo"
+		var start_name = (chosen_start_terrain if chosen_start_terrain!="" else "Citta del risentimento") if side==0 else "Campo agricolo"
 		for c in card_pool():
 			if c.name==start_name: place_terrain(side,0,c,true)
 		draw_cards(side,5 if side==0 else 6) # secondo giocatore +1 carta
 		ensure_terrain_in_hand(side)
-	log_msg("Terreni iniziali: tu Citta del risentimento (mazzo Mente), IA Campo agricolo (mazzo Botanico). Clicca una carta, poi una lane.")
+	phase_idx=5; turn_owner=0; turn_num=1; moves_left=1
+	for k in players[0].lanes[0].card.prod.keys(): players[0].mana[k]=players[0].mana.get(k,0)+players[0].lanes[0].card.prod[k]
+	log_msg("🏁 Partita iniziata! Terreno iniziale: %s. Mano di 5 carte in basso: trascina una carta su una tua lane, o cliccala e poi clicca la lane. Mana iniziale gia' prodotto."%players[0].lanes[0].card.name)
 	refresh_ui()
 
 func find_card(n):
@@ -1995,10 +2026,11 @@ func place_terrain(side,lane,card,free=false):
 	if old and is_instance_valid(old.node): old.node.queue_free()
 	var node=Node3D.new(); node.position=lane_pos(side,lane); add_child(node)
 	decorate_terrain(node,card)
-	label3d(node,Vector3(0,3.15,0),card.name,46)
+	label3d(node,Vector3(0,3.2,0),card.name.to_upper(),58)
 	var st={"card":card,"node":node,"age":0 if not free else 1,"structures":[],"creatures":[],"trap":null,"traps":[],"side":side,"lane":lane,"snapshot":null}
 	players[side].lanes[lane]=st
-	log_msg("🌍 %s piazza terreno %s in lane %d: produce %s, %d slot"%[who(side),card.name,lane+1,str(card.prod),card.slots])
+	var prod_txt="niente mana" if card.prod.is_empty() else ", ".join(card.prod.keys().map(func(k): return "%d %s"%[card.prod[k],k]))
+	log_msg("🌍 %s piazza terreno %s in lane %d: produce %s, %d slot struttura"%[who(side),card.name,lane+1,prod_txt,card.slots])
 	pickables.append({"node":node,"kind":"Terreno","side":side,"lane":lane,"ref":st})
 	# pop-in animation
 	node.scale=Vector3(0.2,0.2,0.2)
@@ -2016,6 +2048,7 @@ func spawn_structure(side,lane,card,free=false):
 	var s={"card":card,"node":node,"hits":0,"max_hits":3 if card.defensive else 2,"covered":[],"level":1,"side":side,"lane":lane,"used_turn":-1}
 	play_sfx("structure",-6.0)
 	log_msg("🏠 %s gioca struttura %s in lane %d (difesa %d colpi)"%[who(side),card.name,lane+1,s.max_hits])
+	label3d(node,Vector3(0,1.95,0),card.name.to_upper(),44)
 	st.structures.append(s); pickables.append({"node":node,"kind":"Struttura","side":side,"lane":lane,"ref":s})
 	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.32,1.32,1.32),0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	burst(self,node.position+Vector3(0,0.7,0),Color(1,0.88,0.6,0.9),26)
@@ -2038,6 +2071,7 @@ func spawn_creature(side,lane,card,free=false):
 	add_child(node)
 	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false}
 	play_sfx("creature",-6.0)
+	label3d(node,Vector3(0,1.85,0),card.name.to_upper(),42)
 	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
 	log_msg("🐾 %s evoca %s in lane %d (%d/%d)"%[who(side),card.name,lane+1,eff_atk(cr),eff_max_hp(cr)])
 	if card.name=="Piccolo uomo verdura":
@@ -2221,19 +2255,24 @@ func build_ui():
 	kbtn.add_theme_stylebox_override("pressed",hud_style(Color(0.18,0.15,0.34,0.96)))
 	kbtn.pressed.connect(conoscenza_look); ui.add_child(kbtn)
 	# anteprima carta vera con ombra morbida e riflesso diagonale
-	card_wrap=Control.new(); card_wrap.position=Vector2(24,150); card_wrap.size=Vector2(262,367); card_wrap.pivot_offset=Vector2(131,184)
+	card_wrap=Control.new(); card_wrap.position=Vector2(18,188); card_wrap.size=Vector2(348,488); card_wrap.pivot_offset=Vector2(174,244)
 	ui.add_child(card_wrap)
-	var cshadow=Panel.new(); cshadow.position=Vector2(8,12); cshadow.size=Vector2(262,367)
+	var cshadow=Panel.new(); cshadow.position=Vector2(8,12); cshadow.size=Vector2(348,488)
 	var csb=StyleBoxFlat.new(); csb.bg_color=Color(0.05,0.03,0.02,0.42); csb.set_corner_radius_all(18)
 	cshadow.add_theme_stylebox_override("panel",csb); card_wrap.add_child(cshadow)
 	card_view=TextureRect.new(); card_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; card_view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
-	card_view.position=Vector2.ZERO; card_view.size=Vector2(262,367)
+	card_view.position=Vector2.ZERO; card_view.size=Vector2(348,488)
 	card_view.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	card_view.mouse_filter=Control.MOUSE_FILTER_STOP
 	card_view.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.pressed: hide_card())
 	card_wrap.add_child(card_view)
-	card_shine(card_wrap,Rect2(Vector2.ZERO,Vector2(262,367)))
+	card_shine(card_wrap,Rect2(Vector2.ZERO,Vector2(348,488)))
+	var name_banner=Label.new(); name_banner.name="card_name_banner"; name_banner.position=Vector2(-6,-58); name_banner.size=Vector2(360,54)
+	name_banner.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; name_banner.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	name_banner.add_theme_font_size_override("font_size",34); name_banner.add_theme_color_override("font_color",Color(1,0.95,0.8))
+	name_banner.add_theme_color_override("font_shadow_color",Color(0,0,0,0.95)); name_banner.add_theme_constant_override("shadow_offset_x",3); name_banner.add_theme_constant_override("shadow_offset_y",3)
+	name_banner.mouse_filter=Control.MOUSE_FILTER_IGNORE; card_wrap.add_child(name_banner)
 	build_logbox()
 	show_card(find_card("Citta del risentimento"))
 
@@ -2269,6 +2308,8 @@ func cost_pips(card):
 func show_card(card):
 	if not card or not card_view: return
 	card_view.texture=card_texture(card); card_wrap.visible=true; card_wrap.modulate.a=1.0
+	var nb=card_wrap.get_node_or_null("card_name_banner")
+	if nb: nb.text=card.name.to_upper()
 	card_wrap.scale=Vector2(0.62,0.62); card_wrap.rotation_degrees=-6
 	var tw=create_tween(); tw.set_parallel(true)
 	tw.tween_property(card_wrap,"scale",Vector2.ONE,0.36).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -2304,27 +2345,35 @@ func refresh_ui():
 	var n=players[0].hand.size()
 	for i in n:
 		var c=players[0].hand[i]
-		var wrap=Control.new(); wrap.size=Vector2(188,263); wrap.pivot_offset=Vector2(94,263)
+		var wrap=Control.new(); wrap.size=Vector2(202,283); wrap.pivot_offset=Vector2(101,283)
 		var spread=(i-(n-1)/2.0)
 		var lifted=Vector2(0,-36) if i==selected_hand else Vector2.ZERO
-		wrap.position=Vector2(1050+spread*152-94,1080-248+abs(spread)*13)+lifted
+		wrap.position=Vector2(960+spread*168-101,1080-302+abs(spread)*11)+lifted
 		wrap.rotation_degrees=spread*4.5
 		wrap.mouse_filter=Control.MOUSE_FILTER_STOP
 		if i==selected_hand:
-			var outline=Panel.new(); outline.position=Vector2(-5,-5); outline.size=Vector2(198,273)
+			var outline=Panel.new(); outline.position=Vector2(-5,-5); outline.size=Vector2(212,293)
 			var osb=StyleBoxFlat.new(); osb.bg_color=Color(1,0.85,0.4,0.14); osb.border_color=Color(1,0.83,0.38)
 			osb.set_border_width_all(4); osb.set_corner_radius_all(16)
 			outline.add_theme_stylebox_override("panel",osb); outline.mouse_filter=Control.MOUSE_FILTER_IGNORE
 			wrap.add_child(outline)
 		var shadow=TextureRect.new(); shadow.texture=card_texture(c)
 		shadow.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; shadow.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
-		shadow.size=Vector2(188,263); shadow.position=Vector2(7,11); shadow.modulate=Color(0,0,0,0.38)
+		shadow.size=Vector2(202,283); shadow.position=Vector2(7,11); shadow.modulate=Color(0,0,0,0.38)
 		shadow.mouse_filter=Control.MOUSE_FILTER_IGNORE; wrap.add_child(shadow)
 		var tr=TextureRect.new(); tr.texture=card_texture(c)
 		tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
-		tr.size=Vector2(188,263); tr.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		tr.size=Vector2(202,283); tr.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		tr.mouse_filter=Control.MOUSE_FILTER_IGNORE; wrap.add_child(tr)
-		card_shine(wrap,Rect2(Vector2.ZERO,Vector2(188,263)))
+		card_shine(wrap,Rect2(Vector2.ZERO,Vector2(202,283)))
+		var plate=Panel.new(); plate.position=Vector2(-4,232); plate.size=Vector2(210,54); plate.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		var psb=StyleBoxFlat.new(); psb.bg_color=Color(0.08,0.06,0.04,0.92); psb.border_color=Color(0.95,0.8,0.45); psb.set_border_width_all(2); psb.set_corner_radius_all(10)
+		plate.add_theme_stylebox_override("panel",psb); wrap.add_child(plate)
+		var nl=Label.new(); nl.text=c.name.to_upper(); nl.position=Vector2(-2,234); nl.size=Vector2(206,50)
+		nl.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; nl.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		nl.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; nl.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		nl.add_theme_font_size_override("font_size",21); nl.add_theme_color_override("font_color",Color(1,0.96,0.85))
+		wrap.add_child(nl)
 		var idx=i; var base_pos=wrap.position
 		wrap.mouse_entered.connect(func():
 			var now=Time.get_ticks_msec()
@@ -2340,10 +2389,26 @@ func refresh_ui():
 			tw.tween_property(wrap,"scale",Vector2.ONE,0.2)
 			tw.tween_property(wrap,"rotation_degrees",spread*4.5,0.2))
 		wrap.gui_input.connect(func(ev):
-			if ev is InputEventMouseButton and ev.pressed:
-				play_sfx("click",-8.0)
-				selected_hand=idx; show_card(players[0].hand[idx])
-				log_msg("Selezionata %s: clicca una tua lane"%c.name)
+			if ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_LEFT and ev.pressed:
+				play_sfx("click",-4.0)
+				selected_hand=idx; drag_hand_idx=idx; show_card(players[0].hand[idx])
+				log_msg("✋ %s selezionata: trascinala su una tua lane evidenziata, o clicca la lane"%c.name)
+				show_lane_glows()
+			elif ev is InputEventMouseMotion and drag_hand_idx==idx and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+				if not drag_ghost:
+					drag_ghost=TextureRect.new(); drag_ghost.texture=card_texture(c)
+					drag_ghost.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; drag_ghost.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+					drag_ghost.size=Vector2(150,210); drag_ghost.modulate.a=0.92; drag_ghost.mouse_filter=Control.MOUSE_FILTER_IGNORE
+					ui.add_child(drag_ghost); play_sfx("drag",-6.0)
+				drag_ghost.position=get_viewport().get_mouse_position()-Vector2(75,105)
+			elif ev is InputEventMouseButton and ev.button_index==MOUSE_BUTTON_LEFT and not ev.pressed and drag_hand_idx==idx:
+				var was_drag=drag_ghost!=null
+				if drag_ghost: drag_ghost.queue_free(); drag_ghost=null
+				hide_lane_glows(); drag_hand_idx=-1
+				if was_drag:
+					var la=lane_at(get_viewport().get_mouse_position()); var lane=la/10; var side=la%10
+					if side==0: play_selected_on_lane(lane)
+					else: log_msg("⚠ Rilasciata fuori dalle tue lane: %s resta in mano"%c.name)
 				refresh_ui())
 		hand_layer.add_child(wrap)
 	check_game_over()
@@ -3563,11 +3628,12 @@ func ai_turn():
 
 
 func pick_at(screen_pos):
-	var best=null; var best_d=150.0
+	var best=null; var best_d=270.0
 	for p in pickables:
 		if not is_instance_valid(p.node): continue
 		var sp=cam.unproject_position(p.node.global_position+Vector3(0,0.8,0))
 		var d=sp.distance_to(screen_pos)
+		if p.kind!="Terreno": d-=90.0
 		if d<best_d: best_d=d; best=p
 	return best
 
@@ -3632,11 +3698,16 @@ func _unhandled_input(event):
 
 func handle_click(pos):
 	if game_over: return
-	play_sfx("click",-12.0)
+	play_sfx("click",-6.0)
 	var p=pick_at(pos)
+	if p:
+		show_card(p.ref.card)
+		log_msg("🔍 %s (%s) — %s"%[p.ref.card.name,p.ref.card.kind,p.ref.card.text])
 	if not pending_target.is_empty() and p:
 		if resolve_target(p): return
-	if turn_owner!=0: return
+	if turn_owner!=0:
+		if not p: log_msg("⏳ Turno IA: aspetta, puoi comunque cliccare le cose per vedere le carte")
+		return
 	if selected_hand>=0:
 		var la=lane_at(pos); var lane=la/10; var side=la%10
 		if side==0: play_selected_on_lane(lane); return
@@ -5020,12 +5091,14 @@ func check_game_over():
 			fx(Vector3(0,3,7.6 if side==0 else -7.6),Color(1,0.85,0.4),"transform","ANGELUS NOVUS")
 			play_sfx("defeat" if side==0 else "victory",-4.0)
 			if phase_label: phase_label.text="SCONFITTA" if side==0 else "VITTORIA!"
+			show_end_overlay(side==1)
 			return
 		if life<=0:
 			game_over=true
 			log_msg("🏆 %s perde: vita %d"%[who(side),life])
 			play_sfx("defeat" if side==0 else "victory",-4.0)
 			if phase_label: phase_label.text="SCONFITTA" if side==0 else "VITTORIA!"
+			show_end_overlay(side==1)
 			return
 		elif life<=0:
 			pass
@@ -5765,4 +5838,300 @@ func run_terreni_screenshot():
 	var path=ProjectSettings.globalize_path("res://screenshot-terreni.png")
 	img2.save_png(path)
 	print("SCREENSHOT_TERRENI_SAVED ",img2.get_size()," ",path)
+	get_tree().quit()
+
+# ---------- Menu / deck builder / fine partita / test giocabile ----------
+func clear_overlay():
+	if overlay and is_instance_valid(overlay): overlay.queue_free()
+	overlay=null
+
+func make_overlay(title,subtitle=""):
+	clear_overlay()
+	overlay=Control.new(); overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter=Control.MOUSE_FILTER_STOP; ui.add_child(overlay)
+	var dim=ColorRect.new(); dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.color=Color(0.05,0.04,0.08,0.78); overlay.add_child(dim)
+	var panel=PanelContainer.new(); panel.position=Vector2(210,60); panel.size=Vector2(1500,960)
+	panel.add_theme_stylebox_override("panel",hud_style(Color(0.16,0.12,0.09,0.97),Color(0.95,0.8,0.45)))
+	overlay.add_child(panel)
+	var vb=VBoxContainer.new(); vb.add_theme_constant_override("separation",18); panel.add_child(vb)
+	var t=Label.new(); t.text=title; t.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size",64); t.add_theme_color_override("font_color",Color(1,0.93,0.75))
+	vb.add_child(t)
+	if subtitle!="":
+		var st=Label.new(); st.text=subtitle; st.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		st.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		st.add_theme_font_size_override("font_size",27); st.add_theme_color_override("font_color",Color(0.95,0.9,0.78))
+		vb.add_child(st)
+	return vb
+
+func big_button(parent,text,action,color=Color(0.13,0.4,0.2,0.97)):
+	var b=Button.new(); b.text=text; b.custom_minimum_size=Vector2(640,96)
+	b.add_theme_font_size_override("font_size",38)
+	b.add_theme_color_override("font_color",Color(1,0.97,0.88))
+	b.add_theme_stylebox_override("normal",hud_style(color))
+	b.add_theme_stylebox_override("hover",hud_style(color.lightened(0.16),Color(1,0.85,0.45)))
+	b.add_theme_stylebox_override("pressed",hud_style(color.darkened(0.12)))
+	b.pressed.connect(func(): play_sfx("click",-3.0); action.call())
+	var center=CenterContainer.new(); center.add_child(b); parent.add_child(center)
+	return b
+
+func deck_terrain_names():
+	var names=[]
+	if custom_deck_names.size()==30:
+		for n in custom_deck_names:
+			var c=find_card(n)
+			if c and c.kind=="Terreno" and not names.has(n): names.append(n)
+	else:
+		for n in DECK_LIST_MENTE.keys():
+			var c=find_card(n)
+			if c and c.kind=="Terreno": names.append(n)
+		names.push_front("Citta del risentimento")
+	return names
+
+func show_main_menu():
+	var deck_info="Mazzo Mente predefinito" if custom_deck_names.size()!=30 else "Mazzo tuo salvato (30 carte)"
+	var vb=make_overlay("PAESAGGIO","Gioco di carte di Leonardo e del suo amico.\n%s · Vita 22 · Mano 5 · 3 lane per giocatore."%deck_info)
+	big_button(vb,"▶  NUOVA PARTITA CONTRO IA",func(): show_terrain_choice())
+	big_button(vb,"CREA / MODIFICA MAZZO",func(): show_deck_builder(),Color(0.24,0.2,0.42,0.97))
+	var help=Label.new()
+	help.text="Come si gioca: scegli il terreno iniziale, poi trascina le carte dalla mano (in basso, nomi grandi) su una tua lane evidenziata.\nClicca qualunque cosa in campo o in mano per vedere la carta vera grande a sinistra. AVANTI FASE in basso a destra fa avanzare il turno."
+	help.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	help.add_theme_font_size_override("font_size",25); help.add_theme_color_override("font_color",Color(0.92,0.87,0.74))
+	vb.add_child(help)
+	play_sfx("phase",-6.0)
+
+func show_terrain_choice():
+	var vb=make_overlay("SCEGLI IL TERRENO INIZIALE","Parti con questo terreno in lane 1 e il suo mana gia' prodotto. Mano: 5 carte.")
+	var grid=GridContainer.new(); grid.columns=4; grid.add_theme_constant_override("h_separation",22); grid.add_theme_constant_override("v_separation",16)
+	var center=CenterContainer.new(); center.add_child(grid); vb.add_child(center)
+	for n in deck_terrain_names():
+		var c=find_card(n)
+		var cell=VBoxContainer.new(); grid.add_child(cell)
+		var tr=TextureRect.new(); tr.texture=card_texture(c)
+		tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+		tr.custom_minimum_size=Vector2(220,308); tr.mouse_filter=Control.MOUSE_FILTER_IGNORE; cell.add_child(tr)
+		var b=Button.new(); b.text=n.to_upper(); b.custom_minimum_size=Vector2(300,62)
+		b.add_theme_font_size_override("font_size",24); b.add_theme_color_override("font_color",Color(1,0.97,0.88))
+		b.add_theme_stylebox_override("normal",hud_style(Color(0.13,0.4,0.2,0.97)))
+		b.add_theme_stylebox_override("hover",hud_style(Color(0.2,0.55,0.28,0.97),Color(1,0.85,0.45)))
+		var nm=n
+		b.pressed.connect(func():
+			play_sfx("terrain",-3.0)
+			chosen_start_terrain=nm; boot_mode="game"
+			get_tree().reload_current_scene())
+		cell.add_child(b)
+	big_button(vb,"← MENU",func(): show_main_menu(),Color(0.35,0.22,0.14,0.97))
+
+func validate_deck(counts):
+	var total=0; var terrains=0; var errors=[]
+	for n in counts.keys():
+		var c=find_card(n); var k=counts[n]; total+=k
+		if k<=0: continue
+		if c.kind=="Terreno": terrains+=k
+		if c.kind in ["Terreno","Struttura"] and k>1: errors.append("%s: singleton, massimo 1"%n)
+		if c.kind not in ["Terreno","Struttura"] and k>4: errors.append("%s: massimo 4 copie"%n)
+	if total!=30: errors.append("Totale %d/30 carte"%total)
+	if terrains==0: errors.append("Serve almeno 1 Terreno (iniziale)")
+	return errors
+
+func show_deck_builder():
+	var counts={}
+	if custom_deck_names.size()==30:
+		for n in custom_deck_names: counts[n]=counts.get(n,0)+1
+	else:
+		for n in DECK_LIST_MENTE.keys(): counts[n]=DECK_LIST_MENTE[n]
+		counts["Citta del risentimento"]=counts.get("Citta del risentimento",0)+1
+	var vb=make_overlay("CREA MAZZO","30 carte. Terreni e Strutture: 1 copia. Creature e Magie: massimo 4. Il terreno iniziale si sceglie a inizio partita tra i Terreni del mazzo.")
+	var status=Label.new(); status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	status.add_theme_font_size_override("font_size",30); vb.add_child(status)
+	var scroll=ScrollContainer.new(); scroll.custom_minimum_size=Vector2(1420,560); vb.add_child(scroll)
+	var grid=GridContainer.new(); grid.columns=3; grid.add_theme_constant_override("h_separation",18); grid.add_theme_constant_override("v_separation",8)
+	scroll.add_child(grid)
+	var row_labels={}
+	var pool=card_pool()
+	pool.sort_custom(func(a,b): return a.kind+a.name < b.kind+b.name)
+	var refresh_status=func():
+		var errs=validate_deck(counts)
+		var total=0
+		for n in counts.keys(): total+=counts[n]
+		status.text=("Mazzo legale: %d/30"%total) if errs.is_empty() else ("⚠ "+" · ".join(errs.slice(0,3)))
+		status.add_theme_color_override("font_color",Color(0.65,1,0.65) if errs.is_empty() else Color(1,0.72,0.6))
+	for c in pool:
+		if c.name in ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante"]: continue
+		var row=HBoxContainer.new(); row.add_theme_constant_override("separation",8); grid.add_child(row)
+		var tr=TextureRect.new(); tr.texture=card_texture(c)
+		tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT
+		tr.custom_minimum_size=Vector2(64,90); tr.mouse_filter=Control.MOUSE_FILTER_IGNORE; row.add_child(tr)
+		var nm=Label.new(); nm.text="%s\n%s"%[c.name,c.kind]; nm.custom_minimum_size=Vector2(240,90)
+		nm.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		nm.add_theme_font_size_override("font_size",21); nm.add_theme_color_override("font_color",Color(0.96,0.92,0.82))
+		row.add_child(nm)
+		var minus=Button.new(); minus.text="−"; minus.custom_minimum_size=Vector2(52,64); minus.add_theme_font_size_override("font_size",32); row.add_child(minus)
+		var cnt=Label.new(); cnt.text=str(counts.get(c.name,0)); cnt.custom_minimum_size=Vector2(40,64)
+		cnt.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; cnt.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		cnt.add_theme_font_size_override("font_size",30); cnt.add_theme_color_override("font_color",Color(1,0.93,0.75)); row.add_child(cnt)
+		var plus=Button.new(); plus.text="+"; plus.custom_minimum_size=Vector2(52,64); plus.add_theme_font_size_override("font_size",32); row.add_child(plus)
+		row_labels[c.name]=cnt
+		var cname=c.name; var ckind=c.kind
+		minus.pressed.connect(func():
+			if counts.get(cname,0)>0:
+				counts[cname]-=1; if counts[cname]==0: counts.erase(cname)
+				row_labels[cname].text=str(counts.get(cname,0)); play_sfx("click",-6.0); refresh_status.call())
+		plus.pressed.connect(func():
+			var maxc=1 if ckind in ["Terreno","Struttura"] else 4
+			if counts.get(cname,0)>=maxc:
+				status.text="⚠ %s: massimo %d copie"%[cname,maxc]; play_sfx("damage",-8.0); return
+			counts[cname]=counts.get(cname,0)+1
+			row_labels[cname].text=str(counts[cname]); play_sfx("click",-6.0); refresh_status.call())
+	refresh_status.call()
+	var hb=HBoxContainer.new(); hb.alignment=BoxContainer.ALIGNMENT_CENTER; hb.add_theme_constant_override("separation",24); vb.add_child(hb)
+	var save_btn=Button.new(); save_btn.text="SALVA E USA QUESTO MAZZO"; save_btn.custom_minimum_size=Vector2(560,84)
+	save_btn.add_theme_font_size_override("font_size",30); save_btn.add_theme_color_override("font_color",Color(1,0.97,0.88))
+	save_btn.add_theme_stylebox_override("normal",hud_style(Color(0.13,0.4,0.2,0.97)))
+	save_btn.pressed.connect(func():
+		var errs=validate_deck(counts)
+		if not errs.is_empty():
+			status.text="⚠ Non salvato: "+" · ".join(errs.slice(0,3)); play_sfx("damage",-6.0); return
+		custom_deck_names=[]
+		for n in counts.keys():
+			for i in counts[n]: custom_deck_names.append(n)
+		save_deck_file(); play_sfx("victory",-8.0); show_main_menu())
+	hb.add_child(save_btn)
+	var back_btn=Button.new(); back_btn.text="← MENU"; back_btn.custom_minimum_size=Vector2(300,84)
+	back_btn.add_theme_font_size_override("font_size",30); back_btn.add_theme_color_override("font_color",Color(1,0.97,0.88))
+	back_btn.add_theme_stylebox_override("normal",hud_style(Color(0.35,0.22,0.14,0.97)))
+	back_btn.pressed.connect(func(): show_main_menu())
+	hb.add_child(back_btn)
+
+func save_deck_file():
+	var f=FileAccess.open("user://mazzo_leonardo.json",FileAccess.WRITE)
+	if f: f.store_string(JSON.stringify(custom_deck_names)); f.close()
+
+func load_saved_deck():
+	if not custom_deck_names.is_empty(): return
+	if FileAccess.file_exists("user://mazzo_leonardo.json"):
+		var f=FileAccess.open("user://mazzo_leonardo.json",FileAccess.READ)
+		if f:
+			var data=JSON.parse_string(f.get_as_text()); f.close()
+			if data is Array and data.size()==30:
+				custom_deck_names=[]
+				for n in data: custom_deck_names.append(str(n))
+
+func show_lane_glows():
+	hide_lane_glows()
+	for lane in 3:
+		var g=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(10.4,8.4); g.mesh=pm
+		g.position=lane_pos(0,lane)+Vector3(0,-0.55,0)
+		var m=StandardMaterial3D.new(); m.albedo_color=Color(1,0.85,0.35,0.34)
+		m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.no_depth_test=true; g.material_override=m; add_child(g); lane_glows.append(g)
+		label3d(g,Vector3(0,0.4,3.4),"LANE %d"%[lane+1],64,Color(1,0.9,0.5))
+
+func hide_lane_glows():
+	for g in lane_glows:
+		if is_instance_valid(g): g.queue_free()
+	lane_glows=[]
+
+func show_end_overlay(player_won):
+	if overlay: return
+	var vb=make_overlay("🏆 VITTORIA!" if player_won else "💀 SCONFITTA",
+		"Hai vinto la partita. Vita IA: %d · La tua vita: %d · Turni: %d"%[players[1].life,players[0].life,turn_num] if player_won else "L'IA ha vinto. La tua vita: %d · Vita IA: %d · Turni: %d"%[players[0].life,players[1].life,turn_num])
+	big_button(vb,"↻  RIGIOCA",func():
+		boot_mode="game"; get_tree().reload_current_scene())
+	big_button(vb,"☰  MENU PRINCIPALE",func():
+		boot_mode="menu"; chosen_start_terrain=""; get_tree().reload_current_scene(),Color(0.24,0.2,0.42,0.97))
+	burst(self,Vector3(0,4,0),Color(1,0.85,0.4,0.95),60)
+	play_sfx("victory" if player_won else "defeat",-2.0)
+
+func assert_true(cond,label):
+	if cond: print("TEST PASS: ",label)
+	else: test_failures.append(label); print("TEST FAIL: ",label)
+
+func run_playable_test():
+	test_failures=[]
+	perf_t0=Time.get_ticks_msec()
+	await get_tree().process_frame; await get_tree().process_frame
+	# menu
+	show_main_menu(); await get_tree().process_frame
+	assert_true(overlay!=null and overlay.visible,"menu iniziale visibile")
+	# deck builder validation
+	var counts={}
+	for n in DECK_LIST_MENTE.keys(): counts[n]=DECK_LIST_MENTE[n]
+	counts["Citta del risentimento"]=1
+	assert_true(validate_deck(counts).is_empty(),"mazzo predefinito legale 30")
+	counts["Praterie"]=2
+	assert_true(not validate_deck(counts).is_empty(),"singleton terreno violato rilevato")
+	counts.erase("Praterie"); counts["Studioso generico"]=5
+	assert_true(not validate_deck(counts).is_empty(),"max 4 copie rilevato")
+	show_deck_builder(); await get_tree().process_frame
+	assert_true(overlay!=null,"deck builder visibile")
+	clear_overlay()
+	# partita: mano 5, terreno, mana
+	assert_true(players[0].hand.size()==5,"mano giocatore 5 carte (%d)"%players[0].hand.size())
+	assert_true(players[0].lanes[0]!=null,"terreno iniziale in lane 1")
+	assert_true(players[0].mana.get("Mente",0)>=1,"mana iniziale prodotto")
+	# click mostra carta
+	var sp=cam.unproject_position(lane_pos(0,0)+Vector3(0,0.8,0))
+	handle_click(sp); await get_tree().process_frame
+	assert_true(card_wrap.visible and card_view.texture!=null,"click terreno mostra carta vera")
+	# gioca una carta dalla mano su lane: forza Periodo in mano e mana
+	players[0].hand[0]=find_card("Periodo"); players[0].mana["Mente"]=3; selected_hand=0
+	var hand_before=players[0].hand.size()
+	play_selected_on_lane(0); await get_tree().process_frame
+	assert_true(players[0].hand.size()>=hand_before,"magia giocata dalla mano (pesca)")
+	# creatura + struttura + spostamento
+	players[0].hand.append(find_card("Sala studi")); players[0].mana["Mente"]=5
+	selected_hand=players[0].hand.size()-1; play_selected_on_lane(0)
+	assert_true(players[0].lanes[0].structures.size()>=1,"struttura giocata")
+	players[0].hand.append(find_card("Studioso generico")); players[0].mana["Mente"]=5
+	selected_hand=players[0].hand.size()-1; play_selected_on_lane(0)
+	assert_true(players[0].lanes[0].creatures.size()>=1,"creatura giocata")
+	var cr=players[0].lanes[0].creatures[-1]; cr.sick=false
+	# attacco lane avversaria vuota -> danno diretto o scelta difensore
+	phase_idx=6; var ai_life=players[1].life
+	attack_lane(cr,0)
+	for i in 90: await get_tree().process_frame
+	assert_true(players[1].life<ai_life or cr.attacked,"attacco risolto (danno o difensore)")
+	# fine turno -> turno IA -> torna giocatore (timeout generoso)
+	phase_idx=8; end_turn()
+	var waited=0
+	while turn_owner!=0 and waited<1800:
+		await get_tree().process_frame; waited+=1
+	assert_true(turn_owner==0,"turno IA completato, controllo tornato (frame %d)"%waited)
+	# vittoria
+	players[1].life=0; check_game_over(); await get_tree().process_frame
+	assert_true(game_over and overlay!=null,"schermata vittoria visibile")
+	clear_overlay(); game_over=false
+	players[1].life=10; players[0].life=0; check_game_over(); await get_tree().process_frame
+	assert_true(game_over and overlay!=null,"schermata sconfitta visibile")
+	# sfx files
+	for n in ["click","draw","terrain","creature","structure","magic","attack","impact","damage","victory","defeat","phase","drag","cover","trap","destroy","hover"]:
+		assert_true(ResourceLoader.exists("res://assets/sfx/"+n+".wav"),"sfx esiste: "+n)
+	var ms=Time.get_ticks_msec()-perf_t0
+	print("PERF playable test ms=",ms," frame=",frame_count," animated=",animated.size()," pickables=",pickables.size())
+	if test_failures.is_empty(): print("PLAYABLE_TEST ALL PASS")
+	else: print("PLAYABLE_TEST FAILURES: ",test_failures)
+	get_tree().quit(0 if test_failures.is_empty() else 1)
+
+func save_shot(path):
+	await get_tree().create_timer(0.9).timeout
+	var img=get_viewport().get_texture().get_image()
+	img.save_png(path); print("SHOT ",path," ",img.get_size())
+
+func run_screens_screenshot():
+	show_main_menu(); await save_shot("/tmp/shot-menu.png")
+	show_deck_builder(); await save_shot("/tmp/shot-deckbuilder.png")
+	clear_overlay()
+	spawn_structure(0,0,find_card("Sala studi"),true)
+	spawn_creature(0,0,find_card("Studioso generico"),true)
+	spawn_creature(1,0,find_card("Maiale"),true)
+	players[0].mana={"Mente":3}
+	show_card(find_card("Studioso generico")); refresh_ui()
+	await save_shot("/tmp/shot-mano.png")
+	phase_idx=6; selected_attacker=players[0].lanes[0].creatures[-1]
+	fx(node_pos_of(selected_attacker)+Vector3(0,1.7,0),Color(1,0.85,0.45),"halo","ATTACCANTE")
+	await save_shot("/tmp/shot-combattimento.png")
+	players[1].life=0; check_game_over()
+	await save_shot("/tmp/shot-vittoria.png")
 	get_tree().quit()

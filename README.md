@@ -6,7 +6,11 @@ Rifatto da capo con le novità di Leonardo. Solo carte di Leonardo, niente carte
 Godot 4.7: Importa / Apri la cartella del progetto (quella con `project.godot`), poi Play (F6/F5). Fullscreen 1920x1080.
 
 ## Controlli
-- Clicca una carta in mano (ventaglio in basso, hover ingrandisce), poi clicca una tua lane per giocarla.
+- All'apertura: MENU con NUOVA PARTITA CONTRO IA oppure CREA / MODIFICA MAZZO (30 carte, Terreni/Strutture singleton, altre max 4 copie, salvataggio e uso in partita). Nuova partita: scegli il terreno iniziale tra i Terreni del mazzo, mano di 5 carte, mana iniziale gia' prodotto.
+- Trascina una carta dalla mano (in basso al centro, nomi grandi sulle targhette, hover ingrandisce) su una tua lane evidenziata in oro, oppure cliccala e poi clicca la lane. Mosse illegali spiegate nel Registro.
+- Clicca qualunque cosa piazzata o in mano, anche nel turno IA: carta vera grande a sinistra col nome in alto.
+- Vittoria/sconfitta: schermata dedicata con RIGIOCA e MENU PRINCIPALE.
+- Test giocabilita': `godot --headless --path . -- --test-playable` (menu, deck builder, mano, click, gioca magia/struttura/creatura, attacco, turno IA, vittoria, sconfitta, sfx). Screenshot schermate: `--screenshot-screens`.
 - Trascina una tua creatura dentro una tua struttura per coprirla (1 spostamento in Fase principale).
 - In Fase di combattimento: clicca una tua creatura, poi una lane avversaria per attaccare (animazione di lancio). Clicca una struttura avversaria per colpirla: strutture giù con 2 colpi, difensive con 3.
 - Clicca qualunque cosa piazzata: pannello carta a sinistra con fascia laterale dei colori identità.
