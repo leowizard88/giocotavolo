@@ -73,3 +73,52 @@ Colpo finale più frequente: Negania dei Fiori 29564, Maiale 19204, Cavalier Arb
 - Le percentuali dei singoli pairing finali hanno margine di errore: 80 partite per coppia, circa più o meno 11 su 100 al 95%. Le medie su tutto il round-robin (2480 partite a mazzo) sono molto più strette, circa più o meno 2.
 - Grafici in `grafici-combinazioni/`, dati grezzi in `combinazioni-dati.json`, codice in `combinazioni.py`.
 
+
+## Carte nuove Mente 2026-12-20 (18 carte, pool 119)
+
+Matchup principali: 2000 partite ciascuno, posti scambiati, semi accoppiati
+20261220–20261228. Timeout 0 in tutti. Numeri interi, vittorie su 100.
+
+| Matchup | Vittorie primo mazzo su 100 | Mediana turni |
+|---|---|---|
+| mente vs botanico | 74 | 17 |
+| mente vs luce (proxy) | 73 | 16 |
+| mente vs meccanico (proxy) | 67 | 17 |
+| mente vs mente | 50 (mirror) | 16 |
+| mente-aggro vs mente-controllo | 75 | 19 |
+| mente-aggro vs botanico-aggro | 66 | 14 |
+| mente-controllo vs botanico-controllo | 65 | 28 |
+| mente vs botanico-aggro | 53 | 15 |
+| mente vs botanico-controllo | 76 | 19 |
+
+Grafici: `grafici-combinazioni/08-matchup-carte-nuove-mente.png`,
+`09-effetti-carte-nuove-mente.png` (i grafici 1–7 sono del pool 101).
+
+### Problemi misurati (nessun nerf applicato senza approvazione)
+
+- Mente troppo forte: 74 su 100 contro Botanico, 76 contro Botanico
+  controllo. Solo Botanico aggro la tiene a 53.
+- Aggro domina controllo anche dentro Mente: 75 su 100.
+- Multa mentale: contro mazzi senza Banca di mana il pagamento non avviene
+  mai (0 pagamenti in 2000 partite mente vs botanico, 2545 guadagni vita):
+  a inizio turno la riserva mana è vuota perché il mana brucia a fine turno.
+  Come scritta è quasi sempre +1 vita per carta pescata dall'avversario.
+- Legge imparziale: 6906 tasse pagate e 705 attaccanti bloccati in 2000
+  partite mente vs botanico; l'IA riserva mana per la tassa, un umano
+  potrebbe gestirla meglio o peggio.
+- Pietra di Howller: 4993 produzioni in 2000 partite (rampa Mente costante).
+- Fantasma della spazzatura: 2356 incrementi attacco in 2000 partite;
+  crescita permanente senza tetto.
+- Torre di controllo ruba raramente nel mazzo principale (11 furti in 2000
+  partite mente vs botanico), più spesso in controllo (152 in 2000 contro
+  Botanico controllo).
+- Levitazione si attiva solo contro mazzi con Magie con bersaglio
+  (222 in mente vs mente, 0 contro Botanico/Luce/Meccanico in 2000 partite).
+- Manipolazione countera 547 volte in 2000 partite mente vs botanico
+  (serve mana conservato o Banca: il mana brucia a fine turno).
+- Osservare il noumeno e Sfondacatrami non sono nel mazzo Mente principale:
+  giocati solo nelle varianti controllo (16 e 482 in mente-aggro vs
+  mente-controllo).
+- Luce e Meccanico restano proxy dichiarati, non mazzi puri.
+- IA euristica, non gioco ottimale umano: scelte Osserva, Levitazione,
+  Cristallo, Multa, Camera, Torre e Agorrare sono euristiche dichiarate.

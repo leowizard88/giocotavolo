@@ -509,3 +509,19 @@ con splash; win% quando giocata è correlazione con selezione; campione
 486 mazzi su spazio astronomico; equivalenza Godot non verificata e valori
 non ancora portati in testi/Godot/PDF.
 
+
+## Carte nuove Mente 2026-12-20 (pool 119)
+
+18 carte di Leonardo implementate: Camera di prismi, Fantasma della
+spazzatura, Fantamasma, Legge caldaica (Osserva 3), Multa mentale,
+Cristallo di Botan, Levitazione (redirect), Agorrare (esilio, costo zero
+prossimo turno), Torre di controllo (counter Controllo, furto), Osservare
+il noumeno, Agorà dell'agape, Drago volante dei novi pensieri,
+Sismocronimetro alato, Pietra di Howller, Banca di mana (max 3 tra turni),
+Manipolazione (counter Magia/Creatura), Legge imparziale (tassa
+attaccanti), Sfondacatrami. Limite mano 6 a fine turno per entrambi.
+Mazzo `mente` aggiornato (30 carte, identico a Godot), varianti
+`mente-aggro` e `mente-controllo` aggiornate. Test: 84, tutti PASS.
+Matchup 2000 partite e problemi: vedi ANALISI-COMBINAZIONI.md, sezione
+"Carte nuove Mente 2026-12-20". Mente vince 74 su 100 contro Botanico:
+troppo forte, nessun nerf applicato senza approvazione di Leonardo.

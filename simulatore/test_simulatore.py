@@ -348,7 +348,7 @@ class TestMente(unittest.TestCase):
         g=fresh("botanico","mente"); p,opp=g.players
         set_terrain(g,opp,"Viadotto qualunque",0)  # pool counter: Citta' 1 + Viadotto 2
         opp.hand=["Obliterare"]; fix(g)
-        p.hand=["Grande uomo verdura"]; p.mana=Counter({"Botanico":1,"Generico":3}); fix(g)
+        p.hand=["Grande uomo verdura"]; p.mana=Counter({"Botanico":1,"Generico":4}); fix(g)  # costo 1B+4G
         g.play_creatures(p,opp)
         self.assertFalse(any(c.name=="Grande uomo verdura" for c in p.all_creatures()))
         self.assertIn("Obliterare",opp.grave)
@@ -706,6 +706,190 @@ class TestMarinoLagoFossa(unittest.TestCase):
         with self.assertRaises(AssertionError):
             g.check()
 
+
+
+class TestCarteNuove20261220(unittest.TestCase):
+    """18 carte Leonardo 2026-12-20 12:56, pool 119."""
+    NUOVE=["Camera di prismi","Fantasma della spazzatura","Fantamasma",
+     "Legge caldaica","Multa mentale","Cristallo di Botan","Levitazione",
+     "Agorrare","Torre di controllo","Osservare il noumeno","Agorà dell'agape",
+     "Drago volante dei novi pensieri","Sismocronimetro alato",
+     "Pietra di Howller","Banca di mana","Manipolazione","Legge imparziale",
+     "Sfondacatrami"]
+    def test_pool_119_e_mazzo_mente(self):
+        self.assertEqual(len(CARDS),119)
+        for c in self.NUOVE: self.assertIn(c,CARDS)
+        self.assertEqual(validate_deck(DECKS["mente"]["carte"]),[])
+        for c in ("Agorà dell'agape","Camera di prismi","Torre di controllo",
+                  "Banca di mana","Fantasma della spazzatura","Fantamasma",
+                  "Drago volante dei novi pensieri","Sismocronimetro alato",
+                  "Legge caldaica","Multa mentale","Cristallo di Botan",
+                  "Levitazione","Agorrare","Pietra di Howller","Manipolazione",
+                  "Legge imparziale"):
+            self.assertIn(c,DECKS["mente"]["carte"],c)
+    def test_camera_prismi_blocca_trappole(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        # Camera dell'attaccante (opp): il difensore p non attiva trappole
+        st=add_st(g,opp,"Camera di prismi")
+        cr=add(g,opp,"Maiale"); cr.covered=st; cr.depresso=True
+        atk=add(g,opp,"Negania dei Fiori"); atk.sick=False
+        p.lanes[1].trap="Semitrappola"; fix(g)
+        self.assertTrue(g.trap_blocked(p))
+        g.combat(opp,p)
+        self.assertEqual(p.lanes[1].trap,"Semitrappola")  # non attivata, resta
+        self.assertIn(atk,opp.lanes[1].creatures)
+        # senza depressa la trappola si attiva
+        cr.depresso=False
+        g.combat(opp,p)
+        self.assertIsNone(p.lanes[1].trap)
+    def test_trigger_giochi_magia(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        fant=add(g,p,"Fantasma della spazzatura")
+        drago=add(g,p,"Drago volante dei novi pensieri")
+        torre=add_st(g,p,"Torre di controllo")
+        p.hand=["Periodo"]; p.mana=Counter({"Mente":1,"Generico":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(fant.atk,3)          # +1 permanente
+        self.assertEqual((drago.atk,drago.hp),(4,3))  # +1/+1 fino a fine turno
+        self.assertEqual(torre.controllo,1)
+        self.assertTrue(drago.trascendenza)
+    def test_fantamasma_studiato(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        fant=add(g,p,"Fantamasma"); fant.studiato=True; fant.incorruttibile=True
+        self.assertEqual(g.card_cost(p,"Multa mentale"),{"Mente":1,"Generico":2})
+        self.assertIsNone(g.spell_target(p))
+        fant2=add(g,p,"Fantamasma"); fant2.studiato=True
+        self.assertEqual(g.card_cost(p,"Multa mentale"),{"Mente":1,"Generico":1})
+    def test_legge_caldaica_osserva(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.deck=["Maiale","Negania dei Fiori","Praterie"]+p.deck  # prime 3 in fondo lista? pop da fine
+        p.deck=p.deck[3:]+["Praterie","Negania dei Fiori","Maiale"]
+        fix(g); n=len(p.hand)
+        p.hand=["Legge caldaica"]; p.mana=Counter({"Mente":4,"Generico":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(len(p.hand),3)  # -1 +3 pescate
+        self.assertEqual(p.effects["osserva"],1)
+    def test_multa_mentale(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.reliquie=["Multa mentale"]; fix(g); life=p.life
+        opp.mana=Counter()
+        g.draw_card(opp,"test")
+        self.assertEqual(p.life,life+1)  # non puo' pagare: +1 vita
+        opp.mana=Counter({"Botanico":3})
+        g.draw_card(opp,"test")
+        self.assertEqual(p.life,life+1)  # paga 1 mana
+        self.assertEqual(sum(opp.mana.values()),2)
+    def test_cristallo_botan(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.hand=["Cristallo di Botan","Maiale","Piccolo uomo verdura","Legge caldaica"]
+        p.mana=Counter({"Mente":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(p.mana.get("Mente",0),3)  # -1 costo +3
+        self.assertEqual(len(p.hand),1)            # scartate 2, resta Legge caldaica
+    def test_levitazione_redirect(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        vittima=add(g,opp,"Grande uomo verdura")
+        proprio=add(g,p,"Golem schizofrenico")
+        opp.lanes[1].trap="Levitazione"; fix(g)
+        p.hand=["Inciampare"]; p.mana=Counter({"Mente":1,"Generico":3}); fix(g)
+        g.play_spells(p,opp)
+        self.assertIn(vittima,opp.lanes[1].creatures)   # bersaglio cambiato
+        self.assertNotIn(proprio,p.lanes[1].creatures)  # muore la propria
+        self.assertIn("Levitazione",opp.grave)
+    def test_agorrare_esilio_costo_zero(self):
+        g=fresh("botanico","mente"); p,opp=g.players
+        atk=add(g,p,"Negania dei Fiori"); atk.sick=False
+        opp.lanes[1].trap="Agorrare"; opp.hand=["Legge caldaica","Maiale"]; fix(g)
+        g.turn=5
+        g.face_damage(p,opp,atk,1)
+        self.assertEqual(opp.esilio,[("Legge caldaica",6)])
+        self.assertNotIn("Legge caldaica",opp.hand)
+        g.turn=6; opp.mana=Counter()
+        g.play_exiled(opp,p)
+        self.assertEqual(opp.esilio,[])
+        self.assertEqual(len(opp.hand),4)  # Maiale + 3 pescate, costo zero
+    def test_torre_controllo_ruba(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        torre=add_st(g,p,"Torre di controllo"); torre.controllo=5
+        preda=add(g,opp,"Grande uomo verdura")
+        g.activations(p,opp)
+        self.assertEqual(torre.controllo,0)
+        self.assertIn(preda,p.lanes[torre.lane].creatures)
+        self.assertTrue(preda.stolen); self.assertFalse(preda.vege_stolen)
+        # Torre non ospita: cover_move non la usa
+        cr=add(g,p,"Studioso generico"); p.mana=Counter({"Generico":1}); p.moved=False
+        g.cover_move(p,opp)
+        self.assertIsNone(cr.covered)
+    def test_osservare_e_limite_mano(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.hand=["Osservare il noumeno"]; p.mana=Counter({"Mente":7}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(len(p.hand),6)  # -1 +6
+        p.hand+=["Maiale","Maiale"]; fix(g)
+        g.play_turn(0)
+        self.assertLessEqual(len(p.hand),6)
+    def test_agora_produzione_studiate(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        set_terrain(g,p,"Agorà dell'agape",1)
+        cr=add(g,p,"Studioso generico"); cr.studiato=True
+        cr2=add(g,p,"Sentinella metaforica")
+        g.play_turn(0)
+        # Citta lane centrale sostituita da Agora: 2 base +1 studiata
+        self.assertGreaterEqual(p.effects["agora_produzione"],1)
+    def test_pietra_howller_e_sismocronimetro(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        p.reliquie=["Pietra di Howller"]; fix(g)
+        sismo=add(g,p,"Sismocronimetro alato")
+        self.assertTrue(sismo.trascendenza); self.assertEqual(sismo.atk,0)
+        g.play_turn(0)
+        self.assertGreaterEqual(p.effects["pietra_howller"],1)
+    def test_banca_mana(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        banca=add_st(g,p,"Banca di mana")
+        p.hand=[]; fix(g)
+        g.play_turn(0)  # produzione Citta 1 Mente non spesa -> in Banca
+        self.assertEqual(sum(banca.banca.values()),1)
+        g.destroy_structure(p,banca)
+        self.assertEqual(sum(banca.banca.values()),0)  # perso alla distruzione
+        self.assertGreaterEqual(p.effects["banca_mana_perso"],1)
+    def test_manipolazione_counter(self):
+        g=fresh("botanico","mente"); p,opp=g.players
+        set_terrain(g,opp,"Neroinina di Gulliver",0)
+        set_terrain(g,opp,"Cava di cristalloidi",2)  # pool: 1+2+1=4 Mente
+        opp.hand=["Manipolazione"]; fix(g)
+        p.hand=["Grande uomo verdura"]; p.mana=Counter({"Botanico":1,"Generico":4}); fix(g)
+        g.play_creatures(p,opp)
+        self.assertFalse(any(c.name=="Grande uomo verdura" for c in p.all_creatures()))
+        self.assertIn("Manipolazione",opp.grave)
+        # anche su Magia
+        g2=fresh("botanico","mente"); a,b=g2.players
+        set_terrain(g2,b,"Neroinina di Gulliver",0); set_terrain(g2,b,"Cava di cristalloidi",2)
+        b.hand=["Manipolazione"]; fix(g2)
+        a.hand=["Lillà oscuro"]; a.mana=Counter({"Botanico":4}); fix(g2)
+        g2.play_spells(a,b)
+        self.assertEqual(a.germoglia_count,0)
+    def test_legge_imparziale_tassa(self):
+        g=fresh("botanico","mente"); p,opp=g.players
+        opp.reliquie=["Legge imparziale"]; fix(g)
+        atk=add(g,p,"Negania dei Fiori"); atk.sick=False
+        life=opp.life; p.mana=Counter()
+        g.combat(p,opp)
+        self.assertEqual(opp.life,life)  # senza mana non dichiara
+        p.mana=Counter({"Generico":1})
+        g.combat(p,opp)
+        self.assertEqual(opp.life,life-2)  # paga 1 e attacca
+        self.assertEqual(sum(p.mana.values()),0)
+    def test_sfondacatrami(self):
+        g=fresh("mente","botanico"); p,opp=g.players
+        opp.reliquie=["Globo della piramide"]; fix(g)
+        p.hand=["Sfondacatrami"]; p.mana=Counter({"Mente":2,"Generico":1}); fix(g)
+        g.play_spells(p,opp)
+        self.assertEqual(opp.reliquie,[])
+        self.assertIn("Globo della piramide",opp.grave)
+    def test_partite_mente_nuove_invarianti(self):
+        for a,b in [("mente","botanico"),("mente","mente"),("mente-aggro","mente-controllo")]:
+            g=play_game(23,deck_a=a,deck_b=b); g.check()
+            self.assertEqual(sum(p.card_count() for p in g.players),60)
 
 if __name__=="__main__": unittest.main()
 

@@ -21,7 +21,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Sospendi X turni** — La creatura si scopre, non attacca, non difende e le sue abilità attivate non possono essere usate per X turni del suo controllore. I contatori calano all'inizio del turno del controllore.
 - **Infetta** — All'inizio del turno del controllore subisce 1 danno.
 - **Prione** — All'inizio del turno del controllore perde 1 attacco in modo permanente e subisce 1 danno. Quando infligge danno da combattimento a una creatura o lo subisce da una creatura, anche quella creatura contrae il Prione.
-- **Depressa** — Non può uscire dalla Struttura se non pagando il suo costo di evocazione (costo di mana della carta). Pagato il costo, esce e smette di essere Depressa. Se la Struttura viene distrutta, si scopre e smette di essere Depressa.
+- **Depressa** — Non può uscire dalla Struttura se non pagando il suo costo di evocazione (costo di mana della carta). Pagato il costo, esce e smette di essere Depressa. Se la Struttura viene distrutta, si scopre e smette di essere Depressa. Camera di prismi rende Depressa la creatura coperta: finché una creatura Depressa è coperta da Camera di prismi, l'avversario del suo controllore non può attivare Magie trappola (può comunque piazzarle coperte).
 - **Studia** — Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.
 - **Dolore** — Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.
 - **Rianimare** — Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale.
@@ -37,6 +37,12 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Sigilla** — Vedi Purghe di Porcupine: rievocazione pagando 2 mana Sangue e sacrificando una creatura.
 - **Upgrade** — Pagando il costo in ingranaggi indicato, la creatura diventa la forma successiva, conservando lane, copertura, counter e danni. Le forme ottenibili solo tramite Upgrade non possono stare nel mazzo.
 - **Mantenimento** — Speciale: si paga nella fase Mantenimenti speciali. Normale: nella fase Mantenimenti normali. Puoi scegliere di non pagare: in quel caso il permanente va al cimitero (per i Terreni: viene distrutto).
+- **Osserva X** — Guarda le prime X carte del tuo mazzo. Puoi mettere un qualsiasi numero di quelle carte in fondo al mazzo, nell'ordine che vuoi; le altre restano in cima nell'ordine in cui erano. Poi l'effetto prosegue (per Legge caldaica: pesca tre carte).
+- **Esilio** — Zona fuori dal gioco: una carta esiliata non è in mano, nel mazzo né nel cimitero, e gli effetti che riguardano il cimitero non la riguardano. Con Agorrare, la carta Magia esiliata può essere giocata senza pagarne il costo di mana solo durante il tuo prossimo turno, rispettando le normali regole di tempo; se non la giochi in quel turno, resta esiliata.
+- **Counter Controllo** — Counter che si accumula su Torre di controllo: 1 per ogni Magia che giochi. Rimuovendone 5 in fase principale o secondaria, prendi il controllo di una creatura avversaria bersaglio e la sposti scoperta nel Terreno in cui si trova la Torre. Torre di controllo non può coprire creature.
+- **Studiato** — Una creatura ha completato uno Studio quando è rimasta coperta da Sala studi o Biblioliblioteca per 2 turni di studio. Lo stato di studiata è permanente finché resta in campo, anche se poi viene coperta da un'altra Struttura; se lascia il campo, lo perde. Gli effetti di Fantamasma e Agorà dell'agape valgono per le creature studiate in campo.
+- **Limite di mano** — Alla fine del tuo turno, se hai più di 6 carte in mano, scarta carte a tua scelta finché ne restano 6. Vale per entrambi i giocatori, in ogni turno.
+- **Danno diretto** — Danno inflitto a un giocatore da una creatura attaccante non difesa (o difeso solo in parte secondo le regole di combattimento). Agorrare si innesca su questo danno, non su danni da effetti di carte.
 
 ## Carte
 
@@ -544,3 +550,93 @@ Cerca nel tuo mazzo una carta Terreno, rivelala e mettila nella tua mano. Poi me
 Magia normale · 1 Mente, 3 Generico · stato: definitiva
 
 Manda al cimitero una creatura bersaglio. Non è danno: Incorruttibile la impedisce, Ossessione si applica normalmente.
+
+### Camera di prismi
+Struttura · 3 Mente, 2 Generico · stato: definitiva
+
+Innesco — Quando una creatura viene coperta da questa Struttura, diventa Depressa. Continuo — Finché una creatura Depressa è coperta da questa Struttura, l'avversario non può attivare Magie trappola.
+
+### Fantasma della spazzatura
+Creatura · Fantasma · 2 Mente 2/1 · stato: definitiva
+
+Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente.
+
+### Fantamasma
+Creatura · Fantasma · 2 Mente, 1 Generico 2/1 · stato: definitiva
+
+Continuo — Se questa creatura ha completato uno Studio, ha Incorruttibile e le Magie reliquia che giochi costano 1 mana generico in meno. Lo sconto si cumula; il costo generico non scende sotto 0.
+
+### Legge caldaica
+Magia normale · 4 Mente, 1 Generico · stato: definitiva
+
+Osserva 3. Pesca tre carte.
+
+### Multa mentale
+Magia reliquia · 1 Mente, 3 Generico · stato: definitiva
+
+Reliquia. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi colore. Se non lo fa, guadagni 1 vita.
+
+### Cristallo di Botan
+Magia oggetto · 1 Mente · stato: definitiva
+
+Costo aggiuntivo: scarta due carte. Aggiungi 3 mana Mente.
+
+### Levitazione
+Magia trappola · 2 Mente · stato: definitiva
+
+Trappola — Quando l'avversario gioca una Magia con un bersaglio, puoi rivelare questa carta. Se lo fai, questa carta va al cimitero e scegli un nuovo bersaglio legale per quella Magia.
+
+### Agorrare
+Magia trappola · 1 Mente · stato: definitiva
+
+Trappola — Quando subisci danno diretto da un attacco, rivela questa carta: esilia una carta Magia dalla tua mano. Al tuo prossimo turno puoi giocare quella carta senza pagarne il costo di mana, rispettando le normali regole di tempo. Poi questa carta va al cimitero.
+
+### Torre di controllo
+Struttura · 3 Mente, 1 Generico · stato: definitiva
+
+Questa Struttura non può coprire creature. Innesco — Ogni volta che giochi una Magia, metti un counter Controllo su questa Struttura. Attivata (fase principale o secondaria) — Rimuovi 5 counter Controllo da questa Struttura: prendi il controllo di una creatura avversaria bersaglio e spostala scoperta nel Terreno in cui si trova questa Struttura.
+
+### Osservare il noumeno
+Magia normale · 7 Mente · stato: definitiva
+
+Pesca sei carte. Guarda la mano dell'avversario.
+
+### Agorà dell'agape
+Terreno · produce 2 Mente, 2 slot Struttura · stato: definitiva
+
+Continuo — Ogni creatura in questa lane che ha completato uno Studio fa produrre a questo Terreno 1 mana Mente aggiuntivo.
+
+### Drago volante dei novi pensieri
+Creatura · Drago · 3 Mente, 1 Generico 3/2 · stato: definitiva
+
+Trascendenza. Innesco — Ogni volta che giochi una Magia, questa creatura ha +1/+1 fino alla fine del turno.
+
+### Sismocronimetro alato
+Creatura · Congegno · — 0/1 · stato: definitiva
+
+Trascendenza.
+
+### Pietra di Howller
+Magia reliquia · 1 Mente · stato: definitiva
+
+Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Mente.
+
+### Banca di mana
+Struttura · 4 Generico · stato: definitiva
+
+Continuo — Alla fine del tuo turno, conserva in questa Struttura fino a 3 mana non speso di qualsiasi colore invece di farlo bruciare; il resto brucia. Il mana conservato può essere speso in qualsiasi momento successivo e quello non speso si aggiunge alla tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, il mana conservato va perso.
+
+### Manipolazione
+Magia rapida · 3 Mente · stato: definitiva
+
+Rapida, Counter — Annulla una Magia o una creatura avversaria mentre viene giocata: non si risolve né entra in campo e va al cimitero del proprietario.
+
+### Legge imparziale
+Magia reliquia · 4 Generico · stato: definitiva
+
+Reliquia. Continuo — Ogni giocatore deve pagare 1 mana generico per ogni creatura che dichiara attaccante. Chi non può pagare non può dichiarare quell'attaccante.
+
+### Sfondacatrami
+Magia normale · 2 Mente, 1 Generico · stato: definitiva
+
+Distruggi una Magia reliquia bersaglio.

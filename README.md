@@ -365,3 +365,26 @@ Validazione simulatore (numeri riportati dal bilanciamento): mazzo vincitore
 90 su 100. **Obiettivo di equilibrio non raggiunto**: il vincitore resta a
 67 e l'aggro resta favorito 65/35 contro il controllo; questi numeri sono
 lo stato misurato, non un pareggio ottenuto. NON pushato da questo compito.
+
+## Carte nuove Mente 2026-12-20 (pool 119)
+
+18 carte di Leonardo implementate in Godot e simulatore con modelli 3D
+unici, facce uniche con fascia identità (Mente blu, generiche/miste
+corrette), testi in fonte unica `carte-testi.json`, glossario aggiornato
+(Osserva, Esilio, Controllo, Studiato, Limite di mano, Danno diretto),
+PDF regole aggiornato (44 pagine, appendice normativa).
+Meccaniche: Depressa in Camera di prismi blocca attivazione trappole
+avversarie, trigger giochi-Magia (Fantasma permanente, Drago volante
+temporaneo, Torre counter Controllo), Studiato/Fantamasma, Osserva 3 con
+scelta, reliquie (Multa, Pietra di Howller, Legge imparziale), Levitazione
+redirect dopo i counter, Agorrare esilio a costo zero il prossimo turno,
+Torre ruba creatura con 5 Controllo e non copre creature, Banca di mana
+max 3 tra turni, tassa attaccanti, Sfondacatrami, Manipolazione counter
+Magia/Creatura, limite mano 6.
+Test locali Godot 4.3 headless: playable ALL PASS, mente PASS (5 run su 6,
+1 segfault intermittente dummy rendering), defender PASS, ai-turn PASS.
+Screenshot `screenshot-mente.png` 1920x1080 verificato a vista (etichette
+modelli sovrapposte in lane affollate: limite noto).
+Non verificato: Godot 4.7/GPU/audio/partita manuale di Leonardo.
+Bilanciamento: Mente 74 su 100 contro Botanico nel simulatore, troppo
+forte; nessun nerf senza approvazione.

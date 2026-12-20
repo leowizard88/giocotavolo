@@ -11,7 +11,9 @@ SERIF="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SERIF_R="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
 
 def slug(n):
-    out="".join(c if c.isalnum() else "_" for c in n.lower())
+    import unicodedata
+    n=unicodedata.normalize("NFKD",n.lower()).encode("ascii","ignore").decode()
+    out="".join(c if c.isalnum() else "_" for c in n)
     return re.sub("_+","_",out).strip("_")
 
 def parse_cards():
@@ -150,7 +152,186 @@ def motif(d,name,rng):
             d.ellipse([cx+dx-r,cy+dy-r*0.6,cx+dx+r,cy+dy+r*0.6],fill=(255,255,255))
     hills(d)
     cx,gy=256,398
-    if "maiale" in n and "parassita" not in n:
+    # --- carte nuove Leonardo 2026-12-20: motivi propri ---
+    if name=="Camera di prismi":
+        d.rectangle([cx-130,gy-230,cx+130,gy],fill=(185,220,250),outline=(90,140,210),width=6)
+        for i,c in enumerate([(120,180,255),(250,150,190),(140,240,190),(255,225,120)]):
+            x=cx-105+i*70
+            d.polygon([(x,gy-300),(x-26,gy-225),(x+26,gy-225)],fill=c,outline=(255,255,255),width=3)
+        d.line([(cx-190,gy-285),(cx,gy-140)],fill=(255,250,220),width=7)
+        for i,c in enumerate([(240,110,110),(120,230,150),(130,170,255)]):
+            d.line([(cx,gy-140),(cx+190,gy-205+i*55)],fill=c,width=6)
+        d.ellipse([cx-42,gy-150,cx+42,gy-45],fill=(90,110,170))
+        d.ellipse([cx-16,gy-118,cx-4,gy-104],fill=(255,255,255)); d.ellipse([cx+6,gy-118,cx+18,gy-104],fill=(255,255,255))
+    elif name=="Fantasma della spazzatura":
+        d.ellipse([cx-105,gy-235,cx+105,gy-15],fill=(45,50,66),outline=(25,28,40),width=5)
+        d.rectangle([cx-40,gy-258,cx+40,gy-228],fill=(120,125,140))
+        for dx in (-38,38):
+            d.ellipse([cx+dx-24,gy-185,cx+dx+24,gy-140],fill=(245,248,255))
+            d.ellipse([cx+dx-8,gy-172,cx+dx+8,gy-154],fill=(30,40,80))
+        d.arc([cx-35,gy-120,cx+35,gy-70],15,165,fill=(200,220,255),width=6)
+        for i,c in enumerate([(220,90,85),(115,190,230),(245,210,90),(140,220,150),(240,150,200)]):
+            x=cx-150+i*68
+            d.rectangle([x,gy-52,x+34,gy],fill=c,outline=(90,90,100),width=3)
+            d.ellipse([x,gy-60,x+34,gy-44],fill=(225,228,235))
+    elif name=="Fantamasma":
+        d.ellipse([cx-95,gy-250,cx+95,gy-55],fill=(225,238,255),outline=(150,185,240),width=5)
+        for i in range(5):
+            x=cx-80+i*40
+            d.ellipse([x-24,gy-85,x+24,gy-28],fill=(225,238,255))
+        for dx in (-40,40):
+            d.ellipse([cx+dx-30,gy-205,cx+dx+30,gy-150],outline=(70,90,140),width=6)
+            d.ellipse([cx+dx-8,gy-186,cx+dx+8,gy-168],fill=(35,55,110))
+        d.line([(cx-10,gy-178),(cx+10,gy-178)],fill=(70,90,140),width=5)
+        d.rectangle([cx+88,gy-165,cx+150,gy-45],fill=(245,235,205),outline=(190,165,110),width=4)
+        for i in range(4): d.line([(cx+98,gy-140+i*24),(cx+140,gy-140+i*24)],fill=(150,130,90),width=3)
+        d.ellipse([cx-20,gy-300,cx+20,gy-262],fill=(140,200,255))
+    elif name=="Legge caldaica":
+        d.rectangle([cx-95,gy-265,cx+95,gy-20],fill=(105,125,215),outline=(65,85,165),width=6)
+        for i in range(6):
+            d.line([(cx-62,gy-225+i*32),(cx+62,gy-225+i*32)],fill=(255,235,160),width=6)
+        d.ellipse([cx-34,gy-325,cx+34,gy-258],fill=(140,200,255),outline=(255,255,255),width=4)
+        for i in range(3):
+            x=cx-150+i*105
+            d.rectangle([x,gy-58,x+62,gy],fill=(250,248,240),outline=(170,175,190),width=3)
+    elif name=="Multa mentale":
+        d.polygon([(cx-80,gy-270),(cx+85,gy-245),(cx+70,gy-25),(cx-90,gy-45)],fill=(250,248,240),outline=(175,178,190),width=5)
+        for i in range(5):
+            d.line([(cx-52,gy-218+i*30),(cx+52,gy-208+i*30)],fill=(115,122,148),width=5)
+        d.ellipse([cx+18,gy-105,cx+88,gy-38],fill=(228,90,85))
+        d.line([(cx+34,gy-72),(cx+72,gy-72)],fill=(255,248,238),width=8)
+        d.ellipse([cx-165,gy-72,cx-105,gy-12],fill=(255,217,102),outline=(205,165,60),width=4)
+        d.text((cx-142,gy-58),"1",fill=(150,110,30))
+    elif name=="Cristallo di Botan":
+        d.polygon([(cx,gy-300),(cx-62,gy-120),(cx-30,gy),(cx+34,gy),(cx+66,gy-125)],fill=(115,190,255),outline=(235,248,255),width=5)
+        d.polygon([(cx,gy-300),(cx-62,gy-120),(cx,gy-95)],fill=(165,220,255))
+        for sx in (-1,1):
+            x=cx+sx*105
+            d.polygon([(x,gy-185),(x-38,gy-70),(x-16,gy),(x+20,gy),(x+40,gy-75)],fill=(150,210,255),outline=(235,248,255),width=4)
+        d.ellipse([cx-26,gy-185,cx+26,gy-132],fill=(225,245,255))
+        for i in range(8):
+            x=cx-170+i*48; d.line([(x,gy-255+(i%3)*28),(x+14,gy-238+(i%3)*28)],fill=(255,255,255),width=4)
+    elif name=="Levitazione":
+        d.ellipse([cx-58,gy-285,cx+58,gy-172],fill=(210,230,255),outline=(255,255,255),width=4)
+        for i in range(3):
+            r=105-i*20; y=gy-95-i*48
+            d.ellipse([cx-r,y-26,cx+r,y+26],outline=(140,200,255),width=7)
+        d.line([(cx-165,gy-60),(cx-45,gy-180),(cx+95,gy-225)],fill=(140,200,255),width=7)
+        d.polygon([(cx+95,gy-225),(cx+62,gy-198),(cx+118,gy-192)],fill=(140,200,255))
+        d.rectangle([cx-150,gy-38,cx-82,gy],fill=(250,248,240),outline=(170,175,190),width=3)
+    elif name=="Agorrare":
+        d.ellipse([cx-118,gy-285,cx+118,gy-50],fill=(40,55,125),outline=(140,200,255),width=8)
+        d.ellipse([cx-78,gy-245,cx+78,gy-90],fill=(90,140,235))
+        d.rectangle([cx-34,gy-225,cx+38,gy-118],fill=(250,248,240),outline=(170,175,190),width=3)
+        for i in range(8):
+            import math as _m
+            a=i*_m.pi/4
+            d.line([(cx+_m.cos(a)*128,gy-168+_m.sin(a)*128),(cx+_m.cos(a)*158,gy-168+_m.sin(a)*158)],fill=(140,200,255),width=6)
+    elif name=="Torre di controllo":
+        d.rectangle([cx-62,gy-235,cx+62,gy],fill=(130,148,185),outline=(90,105,145),width=5)
+        d.rectangle([cx-88,gy-262,cx+88,gy-222],fill=(100,120,168))
+        d.ellipse([cx-62,gy-360,cx+62,gy-240],fill=(245,248,255),outline=(160,185,225),width=4)
+        d.ellipse([cx-30,gy-332,cx+30,gy-270],fill=(75,140,245))
+        d.ellipse([cx-13,gy-316,cx+13,gy-288],fill=(20,30,75))
+        d.line([(cx,gy-360),(cx,gy-405)],fill=(150,165,195),width=6)
+        d.ellipse([cx-13,gy-422,cx+13,gy-396],fill=(242,102,97))
+        for i in range(5):
+            x=cx-72+i*36
+            d.ellipse([x-12,gy-205,x+12,gy-182],fill=(140,200,255))
+        for i in range(3):
+            d.rectangle([cx-30,gy-150+i*48,cx+30,gy-122+i*48],fill=(255,225,128))
+    elif name=="Osservare il noumeno":
+        d.ellipse([cx-105,gy-320,cx+105,gy-130],fill=(245,248,255),outline=(170,200,240),width=5)
+        d.ellipse([cx-52,gy-282,cx+52,gy-180],fill=(100,160,250))
+        d.ellipse([cx-25,gy-258,cx+25,gy-208],fill=(20,30,80))
+        d.ellipse([cx-8,gy-268,cx+10,gy-250],fill=(255,255,255))
+        for i in range(6):
+            x=cx-178+i*62
+            d.rectangle([x,gy-72,x+46,gy-4],fill=(250,248,240),outline=(170,175,190),width=3)
+            d.line([(x+9,gy-52),(x+37,gy-52)],fill=(150,165,200),width=3)
+    elif name=="Agorà dell'agape":
+        d.ellipse([cx-185,gy-55,cx+185,gy+22],fill=(235,222,185),outline=(190,170,130),width=5)
+        for i in range(7):
+            x=cx-150+i*50
+            d.rectangle([x-11,gy-215,x+11,gy-38],fill=(248,244,232),outline=(200,188,160),width=3)
+            d.ellipse([x-17,gy-238,x+17,gy-208],fill=(225,210,180))
+        d.rectangle([cx-178,gy-262,cx+178,gy-232],fill=(225,210,180),outline=(190,170,130),width=4)
+        d.ellipse([cx-52,gy-180,cx+2,gy-122],fill=(250,140,158))
+        d.ellipse([cx-2,gy-180,cx+52,gy-122],fill=(250,140,158))
+        d.polygon([(cx-48,gy-142),(cx+48,gy-142),(cx,gy-62)],fill=(245,125,145))
+        flowers(d,rng,14)
+    elif name=="Drago volante dei novi pensieri":
+        d.ellipse([cx-115,gy-190,cx+80,gy-70],fill=(100,160,245),outline=(70,120,210),width=5)
+        d.ellipse([cx+62,gy-225,cx+158,gy-130],fill=(115,175,255))
+        d.polygon([(cx+145,gy-185),(cx+205,gy-158),(cx+142,gy-135)],fill=(130,190,255))
+        d.ellipse([cx+102,gy-198,cx+120,gy-180],fill=(25,40,100))
+        for sx in (-1,1):
+            d.polygon([(cx-20,gy-175),(cx-95,gy-300 if sx<0 else gy-285),(cx+45,gy-205)],fill=(250,242,220),outline=(210,195,165),width=4)
+        d.line([(cx-105,gy-125),(cx-195,gy-195)],fill=(100,160,245),width=18)
+        d.polygon([(cx-195,gy-195),(cx-228,gy-158),(cx-178,gy-150)],fill=(140,200,255))
+        for i in range(3):
+            r=17+i*11; x=cx+150+i*42; y=gy-262-i*38
+            d.ellipse([x-r,y-r,x+r,y+r],fill=(232,244,255),outline=(170,205,250),width=3)
+    elif name=="Sismocronimetro alato":
+        d.ellipse([cx-92,gy-262,cx+92,gy-78],fill=(250,248,240),outline=(215,180,100),width=9)
+        import math as _m
+        for i in range(12):
+            a=i*_m.pi/6
+            d.ellipse([cx+_m.cos(a)*66-5,gy-170+_m.sin(a)*66-5,cx+_m.cos(a)*66+5,gy-170+_m.sin(a)*66+5],fill=(75,82,102))
+        d.line([(cx,gy-170),(cx+42,gy-212)],fill=(65,72,95),width=8)
+        d.line([(cx,gy-170),(cx-20,gy-118)],fill=(218,90,85),width=7)
+        for sx in (-1,1):
+            d.polygon([(cx+sx*82,gy-215),(cx+sx*205,gy-285),(cx+sx*185,gy-180),(cx+sx*88,gy-165)],fill=(200,210,230),outline=(150,165,195),width=4)
+        d.ellipse([cx-30,gy-335,cx+30,gy-278],outline=(215,180,100),width=8)
+        d.line([(cx-170,gy-38),(cx-90,gy-62),(cx-30,gy-30),(cx+35,gy-78),(cx+95,gy-36),(cx+175,gy-58)],fill=(218,90,85),width=6)
+    elif name=="Pietra di Howller":
+        d.polygon([(cx-110,gy),(cx-88,gy-150),(cx-25,gy-215),(cx+62,gy-195),(cx+112,gy-95),(cx+88,gy)],fill=(135,140,155),outline=(95,100,118),width=5)
+        for dx in (-38,38):
+            d.ellipse([cx+dx-16,gy-150,cx+dx+16,gy-118],fill=(140,200,255))
+        d.polygon([(cx,gy-315),(cx-42,gy-205),(cx+42,gy-205)],fill=(115,190,255),outline=(235,248,255),width=4)
+        d.arc([cx-42,gy-105,cx+42,gy-45],15,165,fill=(80,86,105),width=7)
+        for i in range(6):
+            x=cx-165+i*62; d.line([(x,gy-255+(i%2)*30),(x+16,gy-238+(i%2)*30)],fill=(255,255,255),width=4)
+    elif name=="Banca di mana":
+        d.rectangle([cx-145,gy-225,cx+145,gy],fill=(175,170,155),outline=(130,125,110),width=6)
+        d.rectangle([cx-165,gy-262,cx+165,gy-218],fill=(140,134,118))
+        for sx in (-1,1):
+            d.rectangle([cx+sx*122-16,gy-218,cx+sx*122+16,gy],fill=(235,228,210),outline=(190,180,155),width=3)
+        d.ellipse([cx-78,gy-205,cx+78,gy-48],fill=(198,185,140),outline=(150,138,100),width=7)
+        d.ellipse([cx-42,gy-170,cx+42,gy-85],outline=(245,210,102),width=9)
+        for i,c in enumerate([(140,200,255),(155,242,165),(255,217,102)]):
+            x=cx-118+i*82
+            d.rectangle([x,gy-34,x+62,gy-4],fill=c,outline=(255,255,255),width=3)
+        d.ellipse([cx-28,gy-330,cx+28,gy-274],fill=(140,200,255))
+    elif name=="Manipolazione":
+        for sx in (-1,1):
+            d.ellipse([cx+sx*105-52,gy-255,cx+sx*105+52,gy-105],fill=(210,220,245),outline=(150,170,215),width=5)
+            for f in range(3):
+                d.line([(cx+sx*62,gy-150+f*22),(cx+sx*22,gy-122+f*26)],fill=(210,220,245),width=13)
+        d.ellipse([cx-58,gy-225,cx+58,gy-110],fill=(140,200,255),outline=(235,248,255),width=4)
+        d.ellipse([cx-24,gy-192,cx+24,gy-145],fill=(225,245,255))
+        for i in range(5):
+            d.line([(cx,gy-168),(cx-120+i*60,gy-305)],fill=(140,200,255),width=5)
+    elif name=="Legge imparziale":
+        d.line([(cx,gy),(cx,gy-300)],fill=(198,173,108),width=12)
+        d.line([(cx-165,gy-278),(cx+165,gy-278)],fill=(198,173,108),width=10)
+        d.ellipse([cx-24,gy-345,cx+24,gy-298],fill=(255,225,128),outline=(205,165,60),width=4)
+        for sx in (-1,1):
+            d.line([(cx+sx*165,gy-278),(cx+sx*118,gy-188)],fill=(165,148,108),width=5)
+            d.line([(cx+sx*165,gy-278),(cx+sx*212,gy-188)],fill=(165,148,108),width=5)
+            d.ellipse([cx+sx*165-72,gy-202,cx+sx*165+72,gy-158],fill=(235,205,115),outline=(190,155,70),width=4)
+            d.ellipse([cx+sx*165-30,gy-232,cx+sx*165+30,gy-176],fill=(255,217,102),outline=(205,165,60),width=3)
+        d.ellipse([cx-78,gy-28,cx+78,gy+8],fill=(178,158,108))
+    elif name=="Sfondacatrami":
+        d.line([(cx-145,gy-35),(cx+62,gy-235)],fill=(140,102,66),width=20)
+        d.polygon([(cx+35,gy-285),(cx+150,gy-225),(cx+105,gy-145),(cx-5,gy-200)],fill=(108,112,128),outline=(75,80,95),width=5)
+        d.ellipse([cx-175,gy-78,cx+25,gy+8],fill=(36,36,46))
+        for i in range(5):
+            x=cx-140+i*42
+            d.ellipse([x-17,gy-98-(i%2)*18,x+17,gy-64-(i%2)*18],fill=(52,52,66))
+        d.rectangle([cx+92,gy-118,cx+168,gy-28],fill=(245,238,220),outline=(190,175,140),width=4)
+        d.line([(cx+108,gy-88),(cx+152,gy-88)],fill=(200,120,90),width=5)
+    elif "maiale" in n and "parassita" not in n:
         d.ellipse([cx-105,gy-128,cx+105,gy-18],fill=(248,178,195),outline=(200,120,140),width=4)
         d.ellipse([cx+62,gy-142,cx+138,gy-58],fill=(250,190,205),outline=(200,120,140),width=4)
         d.ellipse([cx+112,gy-112,cx+146,gy-76],fill=(244,150,175))
@@ -874,7 +1055,7 @@ def make_card(c):
 
 def main():
     cards=parse_cards()
-    assert len(cards)==101, len(cards)
+    assert len(cards)==119, len(cards)
     out=os.path.join(ROOT,"assets/cards"); os.makedirs(out,exist_ok=True)
     seen={}
     for c in cards:
