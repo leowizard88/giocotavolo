@@ -1,8 +1,8 @@
 {
- "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci",
+ "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci + carte Luce Akranos Leonardo 2026-12-20: 8 carte (Akranos impazzirà, Akranos sovrano dei cieli, Laghetto celeste, Grande tempio di Akranos, Guerriero disonesto, Guerriero divergente, Riposo cura completa, Sangue del martire) — pool 239 voci",
  "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi. Formato: mazzo 30, vita 22, mano 5, primo pesca, limite mano 6. Capienza Struttura 1, entrare/uscire niente mana solo spostamento, creatura coperta non bersagliabile e immune agli effetti globali (solo le scoperte ne sono colpite). Foresta degli spiriti animali resta nel pool ma i suoi effetti sono inerti finché non esisteranno creature Animale/Spirito Luce: nessuna carta è stata inventata. Omini: nomi canonici completi di Leonardo ovunque (Omino del male, Omino del bene, Omino di cristallo, Omino fantasma, Coppia di omini, Omino amore, Omino triste, Omino pazzo, Omino per bene, Omino vampiro, Omino obeso, Re omino, Omino di omini, Macina omini, Stampante di omini, Catapulta di omini, Bordello immane, Affetto reciproco); tutte le creature del gruppo hanno tipo Omino. Ominopoli costa 1 Generico + 1 Mente e produce 1 Mente (produzione non detta: interpretazione dichiarata). Cubo di carne 0/1 (statistiche non dette: interpretazione dichiarata). Cava di cristalli: costo e identità non detti; interpretazione dichiarata costo 0 come gli altri Terreni (salvo Ominopoli) e identità generica (qualsiasi creatura può stare in quella lane, salvo Terreni Marino); il cristallo si crea in fase Produzioni e il bonus vale solo per effetti diversi dalla Cava stessa, +1 per evento di creazione. Cava di cristalli è Terreno leggendario: singleton nel mazzo e unico in campo (globale).",
  "proxy_pool": {
-  "Luce": "POOL INCOMPLETO — PROXY DICHIARATO: Luce ha 4 Terreni propri (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli), 3 creature proprie (Angelus Novus, Paladino di Combrance, Urlatore onesto) e nessuna Struttura Luce propria. Foresta degli spiriti animali è inerte negli effetti finché mancano creature Animale/Spirito Luce. Lo starter Luce usa carte generiche per completare le 30, dichiarato in STARTER-DECK.md. Nessuna carta Luce è stata inventata.",
+  "Luce": "POOL LUCE AMPLIATO 2026-12-20 (carte Akranos di Leonardo): 6 Terreni Luce (Luria, Rovine proibite, Foresta degli spiriti animali, Monti dei miracoli, Laghetto celeste, Grande tempio di Akranos), creature Luce Angelus Novus, Paladino di Combrance, Urlatore onesto, Akranos sovrano dei cieli, Guerriero disonesto (Luce/Sangue), Guerriero divergente (Luce/Meccanico); magie Akranos impazzirà, Riposo, Sangue del martire. Restano assenti Struttura Luce propria e creature Animale/Spirito Luce (Foresta degli spiriti animali inerte negli effetti). Lo starter Luce usa ancora qualche carta generica, dichiarato in STARTER-DECK.md. Nessuna carta Luce è stata inventata.",
   "Meccanico": "POOL INCOMPLETO — PROXY DICHIARATO: Meccanico ha 3 Terreni, 2 Strutture, 3 creature distinte (più forme Upgrade e Rottami) e 2 Magie (Olio per guarnizioni, Terremoto meccanico); un mazzo puro da 30 resta impossibile senza carte generiche. Lo starter Meccanico usa carte generiche, dichiarato in STARTER-DECK.md. Nessuna carta Meccanico è stata inventata.",
   "Sangue": "POOL AGGIORNATO: Sangue ha anche 2 Magie reliquia con Sangue nel costo (Amuleto spinato, Statua di sangue), 3 Strutture (Villa Morte, Castello soffrire, Prigioni di Saegan), il Terreno Necropoli, Fumatore incallito e Valanga di sangue (ora 4 Sangue + 2 generici). Nessuna carta Sangue è stata inventata.",
   "Omini": "Gruppo multicolore: costi con Sangue, Botanico, Mente, Luce, Meccanico e generici; uno starter Omini legale usa Terreni di più elementi e identità per lane (almeno un elemento in comune, generiche ovunque)."
@@ -66,7 +66,9 @@
   "Viaggiare": "Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Definizione già usata da Studioso generico, ora nel glossario per Omino fantasma.",
   "Omino bianco": "Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).",
   "Cubo di carne": "Token creatura 0/1 creato da Macina omini. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non è una carta del mazzo.",
-  "Omino": "Tipo di creatura delle carte Omini di Leonardo (2026-12-20). Gli effetti che riguardano gli Omini riguardano le creature con tipo Omino, token Omino bianco e Ominidi inclusi; le aure valgono solo per gli Omini scoperti."
+  "Omino": "Tipo di creatura delle carte Omini di Leonardo (2026-12-20). Gli effetti che riguardano gli Omini riguardano le creature con tipo Omino, token Omino bianco e Ominidi inclusi; le aure valgono solo per gli Omini scoperti.",
+  "Aperto / Aperta": "Un Terreno Aperto (o Aperta) non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.",
+  "Mantenimento cumulativo": "Mantenimento che cresce a ogni tuo turno in cui il permanente resta in campo: Akranos sovrano dei cieli costa 1 Luce il primo turno, 2 il secondo, 4 il terzo, raddoppiando ogni turno. Puoi scegliere di non pagare: in quel caso va al cimitero."
  },
  "carte": [
   {
@@ -3822,6 +3824,137 @@
    "sottotipo": "Leggendaria",
    "difensiva": false,
    "testo": "Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Akranos impazzirà",
+   "kind": "Magia rapida",
+   "cost": {
+    "Luce": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rapida — Una creatura leggendaria bersaglio è Indistruttibile fino alla fine del turno.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Akranos sovrano dei cieli",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 3,
+    "Generico": 3
+   },
+   "atk": 6,
+   "hp": 6,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Dio Leggendaria",
+   "difensiva": false,
+   "testo": "Leggendaria. Mantenimento cumulativo: 1 Luce il primo turno, 2 Luce il secondo, 4 Luce il terzo, e così via raddoppiando (se non paghi, va al cimitero). Viaggiare. Innesco — Quando Akranos attacca, gli altri attaccanti con identità Luce hanno +1/+1 fino alla fine del turno. Innesco — Quando Akranos muore, guadagni 6 vita.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Laghetto celeste",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 3
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Aperto — Non può avere una carta Magia trappola. Continuo — Può ospitare creature Marine di qualsiasi identità di mana (le creature non Marine devono comunque condividere un elemento con questo Terreno).",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Grande tempio di Akranos",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 4
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Aperto — Non può avere una carta Magia trappola. Continuo — Le carte non leggendarie su questo Terreno non possono entrare nelle Strutture.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Guerriero disonesto",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Sangue": 1
+   },
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Guerriero",
+   "difensiva": false,
+   "testo": "Primo colpo. Entra in campo con un counter Scudo.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Guerriero divergente",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Meccanico": 1
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Costrutto Guerriero",
+   "difensiva": false,
+   "testo": "Entra in campo con un counter Scudo. Innesco — Quando il Guerriero divergente muore, un Guerriero bersaglio prende un counter +1/+1.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Riposo",
+   "kind": "Magia normale",
+   "cost": {
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Cura completamente una creatura bersaglio: rimuovi tutto il danno da essa, riportandola alla sua vita massima.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Sangue del martire",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Luce": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Innesco — Nella tua fase Produzioni, produci 2 mana Luce se controlli una creatura leggendaria, altrimenti 1 mana Luce.",
    "alias": [],
    "stato": "definitiva"
   }
