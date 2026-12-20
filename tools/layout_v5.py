@@ -29,6 +29,37 @@ _OMINI_ORIG = ["Ominidi", "Omino divertente", "Omino nero", "Omino del male",
                "Omino di omini", "Omino vampiro", "Omino obeso", "Omino bianco"]
 ZOOM = {"Severance": 0.88, **{n: 0.72 for n in _OMINI_ORIG}}
 FOCUS = {"Severance": (500, 430), **{n: (500, 600) for n in _OMINI_ORIG}}
+# Override manuali audit visivo 2026-12-20: tagliati/decentrati nonostante salienza
+ZOOM.update({"Gigante severo": 0.80, "Fauno performativo": 0.82,
+  "Centrale di produzione R-13": 0.85, "Bolla di sangue": 0.78,
+  "Contratto vampirico": 0.72, "Piedistallo promateriale": 0.85,
+  "Architettare": 1.15, "Sismocronimetro alato": 1.10,
+  "Stregone della solitudine": 1.35, "Paladino di Combrance": 1.0,
+  "Studioso generico": 1.20, "Ominopoli": 1.10, "Manipolazione": 1.10,
+  "Pioggia": 1.10, "Cittadella d'argento": 1.25, "Inciampare": 1.15,
+  "Malumaca": 1.10, "Drago volante dei novi pensieri": 1.05,
+  "Cataclisma divino": 0.90, "Cristallo di mana": 0.90})
+FOCUS.update({"Gigante severo": (500, 380), "Fauno performativo": (500, 420),
+  "Centrale di produzione R-13": (500, 400), "Ingegnere": (430, 700),
+  "Yorkweather City": (500, 650), "Bolla di sangue": (450, 450),
+  "Fossa Aberrante": (500, 620), "Contratto vampirico": (500, 500),
+  "Piedistallo promateriale": (500, 550), "Fumatore incallito": (430, 600),
+  "Architettare": (500, 300), "Sismocronimetro alato": (500, 300),
+  "Neroinina di Gulliver": (600, 350), "Rosario": (620, 500),
+  "Naturalizzare": (350, 500), "Omino blu": (620, 500),
+  "Manipolazione": (650, 700), "Pioggia": (500, 750),
+  "Cittadella d'argento": (520, 680), "Camera di prismi": (580, 550),
+  "Fantasma della spazzatura": (580, 650),
+  "Decafantasia del prodotto mentale": (600, 500), "Inciampare": (500, 400),
+  "Sala studi": (500, 650), "Periodo": (500, 600),
+  "Drago volante dei novi pensieri": (600, 350), "Caveau sinistro": (500, 650),
+  "Pianura lancinante": (500, 700), "Lande di cemento": (500, 650),
+  "Banca della memoria": (600, 600), "Grande tundra piangente": (500, 650),
+  "Malumaca": (500, 650), "Richiamo della natura": (500, 600),
+  "Valanga di sangue": (500, 550), "Cataclisma divino": (500, 600),
+  "Cristallo di mana": (500, 600), "Cava di cristalli": (400, 600),
+  "Stregone della solitudine": (500, 800), "Paladino di Combrance": (380, 900),
+  "Studioso generico": (500, 650)})
 
 
 def F(p, s): return ImageFont.truetype(p, s)
