@@ -117,6 +117,7 @@ var selected_attacker = null
 var drag_creature = null
 var drag_start = Vector2.ZERO
 var dragging = false
+var drag_lift_tween = null
 var animated = [] # {node, base_y, speed, phase, sway}
 var pickables = [] # {node, kind, side, lane, ref}
 var players = []
@@ -4870,7 +4871,7 @@ func refresh_keyword_box(card,ref=null):
 	if not sources.is_empty():
 		var mod_txt="[b][color=#7a1f1f]Modificatori[/color][/b]"
 		for source in sources: mod_txt+="\n• "+source
-		txt=mod_txt if txt=="" else txt+"\n\n"+mod_txt
+		txt=mod_txt if txt=="" else mod_txt+"\n\n"+txt
 	if txt=="":
 		keyword_panel.visible=false
 		if card_wrap: card_wrap.position=Vector2(18,188)
@@ -5484,20 +5485,22 @@ func build_ui():
 	# Niente box attacco/vita: se un valore cambia, il numero modificato
 	# copre direttamente quello stampato nelle pillole della carta.
 	preview_atk_label=Label.new(); preview_atk_label.name="preview_atk_label"
-	preview_atk_label.position=Vector2(55,266); preview_atk_label.size=Vector2(58,38)
+	preview_atk_label.position=Vector2(67,238); preview_atk_label.size=Vector2(42,36)
 	preview_atk_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	preview_atk_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	preview_atk_label.add_theme_font_size_override("font_size",30)
+	var atk_sb=StyleBoxFlat.new(); atk_sb.bg_color=Color(0.09,0.07,0.05,1); atk_sb.set_corner_radius_all(6); preview_atk_label.add_theme_stylebox_override("normal",atk_sb)
 	preview_atk_label.add_theme_color_override("font_shadow_color",Color(0,0,0,1))
 	preview_atk_label.add_theme_constant_override("shadow_offset_x",2)
 	preview_atk_label.add_theme_constant_override("shadow_offset_y",2)
 	preview_atk_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	preview_atk_label.visible=false; card_wrap.add_child(preview_atk_label)
 	preview_hp_label=Label.new(); preview_hp_label.name="preview_hp_label"
-	preview_hp_label.position=Vector2(200,266); preview_hp_label.size=Vector2(58,38)
+	preview_hp_label.position=Vector2(212,238); preview_hp_label.size=Vector2(42,36)
 	preview_hp_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	preview_hp_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	preview_hp_label.add_theme_font_size_override("font_size",30)
+	var hp_sb=StyleBoxFlat.new(); hp_sb.bg_color=Color(0.09,0.07,0.05,1); hp_sb.set_corner_radius_all(6); preview_hp_label.add_theme_stylebox_override("normal",hp_sb)
 	preview_hp_label.add_theme_color_override("font_shadow_color",Color(0,0,0,1))
 	preview_hp_label.add_theme_constant_override("shadow_offset_x",2)
 	preview_hp_label.add_theme_constant_override("shadow_offset_y",2)
@@ -6828,9 +6831,10 @@ func ai_attack_with(cr,lane):
 				for d in defs:
 					fx(node_pos_of(d)+Vector3(0,1.7,0),Color(0.65,0.9,1),"halo","DIFENSORE?")
 					if is_instance_valid(d.node):
-						scales[d]=d.node.scale
+						scales[d]=creature_base_scale(d)
+						d.node.scale=scales[d]
 						var dtw=create_tween()
-						dtw.tween_property(d.node,"scale",d.node.scale*1.14,0.22)
+						dtw.tween_property(d.node,"scale",scales[d]*1.14,0.22)
 				var opts=[]
 				for d in defs:
 					var dd=d
@@ -8135,6 +8139,39 @@ func lane_at(screen_pos):
 	if best_d>470.0: return -1 # click lontano da ogni lane: nessuna lane scelta a caso
 	return best
 
+func creature_base_scale(cr):
+	if cr.covered_by: return Vector3.ONE*1.05
+	if cr.card.name=="Piccolo uomo verdura": return Vector3.ONE*1.18
+	if cr.card.name=="Grande uomo verdura": return Vector3.ONE*1.62
+	return Vector3.ONE*1.34
+
+func creature_home_position(cr):
+	if cr.covered_by and is_instance_valid(cr.covered_by.node):
+		return cr.covered_by.node.position+Vector3(0,0.25,0.9 if cr.side==0 else -0.9)
+	var st=players[cr.side].lanes[cr.lane]
+	var idx=st.creatures.find(cr) if st else 0
+	return lane_pos(cr.side,cr.lane)+creature_slot_pos(cr.side,max(idx,0))
+
+func reset_creature_visual(cr):
+	# Scala e posizione canoniche: nessun click puo' accumulare ingrandimenti.
+	if drag_lift_tween and drag_lift_tween.is_valid(): drag_lift_tween.kill()
+	drag_lift_tween=null
+	if cr and is_instance_valid(cr.node):
+		cr.node.scale=creature_base_scale(cr)
+		cr.node.position=creature_home_position(cr)
+		cr.node.rotation=Vector3.ZERO
+
+func begin_drag_creature(cr):
+	drag_creature=cr
+	play_sfx("drag",-10.0)
+	reset_creature_visual(cr)
+	var base=creature_base_scale(cr)
+	var home=creature_home_position(cr)
+	drag_lift_tween=create_tween(); drag_lift_tween.set_parallel(true)
+	drag_lift_tween.tween_property(cr.node,"position:y",home.y+0.55,0.16)
+	drag_lift_tween.tween_property(cr.node,"scale",base*1.07,0.16)
+	fx(node_pos_of(cr)+Vector3(0,0.3,0),Color(1,0.88,0.5),"halo")
+
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 		if card_wrap and card_wrap.visible: hide_card(); get_viewport().set_input_as_handled(); return
@@ -8148,11 +8185,7 @@ func _unhandled_input(event):
 			drag_start=event.position; dragging=false
 			var p=pick_at(event.position)
 			if p and p.kind=="Creatura" and p.side==0:
-				drag_creature=p.ref; play_sfx("drag",-10.0)
-				var ltw=create_tween(); ltw.set_parallel(true)
-				ltw.tween_property(drag_creature.node,"position:y",drag_creature.node.position.y+0.55,0.16)
-				ltw.tween_property(drag_creature.node,"scale",drag_creature.node.scale*1.07,0.16)
-				fx(node_pos_of(drag_creature)+Vector3(0,0.3,0),Color(1,0.88,0.5),"halo")
+				begin_drag_creature(p.ref)
 			else:
 				drag_creature=null
 		else:
@@ -8162,16 +8195,17 @@ func _unhandled_input(event):
 				if p and p.kind=="Struttura" and p.side==0 and p.ref.card.name=="Torre di controllo":
 					log_msg("⚠ Torre di controllo non puo' coprire creature")
 					var hst=players[0].lanes[drag_creature.lane]
-					drag_creature.node.position=lane_pos(0,drag_creature.lane)+creature_slot_pos(0,max(hst.creatures.find(drag_creature),0))
+					reset_creature_visual(drag_creature)
 					drag_creature=null; dragging=false; refresh_ui(); return
 				if p and p.kind=="Struttura" and p.side==0 and drag_creature.card.name=="Testuggine temporale":
 					log_msg("🐢 Testuggine temporale non può essere coperta da una Struttura")
 					var tst=players[0].lanes[drag_creature.lane]
-					drag_creature.node.position=lane_pos(0,drag_creature.lane)+creature_slot_pos(0,max(tst.creatures.find(drag_creature),0))
+					reset_creature_visual(drag_creature)
 					drag_creature=null; dragging=false; refresh_ui(); return
 				if mp_mode and not mp_is_host and p and p.kind=="Struttura" and p.side==0:
 					var hst2=players[0].lanes[drag_creature.lane]
 					mp.client_intent({"type":"cover","from_lane":drag_creature.lane,"idx":hst2.creatures.find(drag_creature),"lane":p.lane,"struct_idx":players[0].lanes[p.lane].structures.find(p.ref)})
+					reset_creature_visual(drag_creature)
 					drag_creature=null; dragging=false; return
 				var cover_ok=p and p.kind=="Struttura" and p.side==0 and can_cover(drag_creature,p.ref)
 				if cover_ok and (turn_owner!=0 or not (phase_idx in [5,7])):
@@ -8184,16 +8218,24 @@ func _unhandled_input(event):
 					log_msg("⚠ %s è piena: capienza %d%s"%( [p.ref.card.name,structure_capacity(p.ref)," (Bordello immane: 2 Omini)" if p.ref.card.name=="Bordello immane" else " (una sola creatura)"])); cover_ok=false
 				# entrare in Struttura: niente mana, solo l'azione di spostamento
 				if cover_ok:
+					if drag_lift_tween and drag_lift_tween.is_valid(): drag_lift_tween.kill()
+					drag_lift_tween=null
 					moves_left-=1
 					do_cover(drag_creature,p.ref,"spostamento del turno, niente mana")
 				else:
 					var st=players[0].lanes[drag_creature.lane]
 					var idx=st.creatures.find(drag_creature)
 					var home=lane_pos(0,drag_creature.lane)+creature_slot_pos(0,max(idx,0))
+					if drag_lift_tween and drag_lift_tween.is_valid(): drag_lift_tween.kill()
+					drag_lift_tween=null
 					var rtw=create_tween(); rtw.set_parallel(true)
 					rtw.tween_property(drag_creature.node,"position",home,0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+					rtw.tween_property(drag_creature.node,"scale",creature_base_scale(drag_creature),0.32)
 					rtw.tween_property(drag_creature.node,"rotation",Vector3.ZERO,0.32)
 				drag_creature=null; dragging=false; refresh_ui(); return
+			if drag_creature and not dragging:
+				reset_creature_visual(drag_creature)
+				drag_creature=null
 			handle_click(event.position)
 	elif event is InputEventMouseMotion and drag_creature and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if event.position.distance_to(drag_start)>18:
@@ -11756,7 +11798,8 @@ func check_game_over():
 func highlight_ref(ref):
 	if ref is Dictionary and ref.has("node") and is_instance_valid(ref.node):
 		fx(node_pos_of(ref)+Vector3(0,1.7,0),Color(0.55,0.75,1),"halo","SCELTA")
-		var base=ref.node.scale
+		var base=creature_base_scale(ref) if ref.has("card") and ref.card.kind=="Creatura" else ref.node.scale
+		ref.node.scale=base
 		var tw=create_tween(); tw.tween_property(ref.node,"scale",base*1.16,0.22)
 		tw.tween_property(ref.node,"scale",base,0.3)
 func discard_random(side,source=""):
@@ -12121,6 +12164,8 @@ func run_stats_screenshot():
 	var cr=spawn_creature(0,1,find_card("Omino del bene"),true)
 	players[0].hand=[find_card("Omino verde"),find_card("Stampante di omini")]
 	refresh_ui(); show_card(cr.card,cr)
+	hint_closed=true; hint_panel.visible=false; hint_close_btn.visible=false; hint_open_btn.visible=true
+	if log_panel: log_panel.visible=false
 	await get_tree().create_timer(1.2).timeout
 	clear_overlay()
 	var img=get_viewport().get_texture().get_image()
@@ -13460,7 +13505,7 @@ func db_import_text(txt):
 		elif parts.size()==2 and parts[0].is_valid_int():
 			qty=int(parts[0]); nm=parts[1].strip_edges()
 		var c=find_card(nm)
-		if c==null: unknown.append(nm)
+		if c==null or nm in NOT_IN_DECK: unknown.append(nm+" (forma/token/speciale, fuori mazzo)" if nm in NOT_IN_DECK else nm)
 		else: counts[nm]=counts.get(nm,0)+qty
 	return {"counts":counts,"unknown":unknown}
 
@@ -14003,8 +14048,11 @@ func load_saved_deck():
 		if f:
 			var data=JSON.parse_string(f.get_as_text()); f.close()
 			if data is Array and data.size()==30:
-				custom_deck_names=[]
-				for n in data: custom_deck_names.append(str(n))
+				var counts={}
+				for n in data: counts[str(n)]=counts.get(str(n),0)+1
+				if validate_deck(counts).is_empty():
+					custom_deck_names=[]
+					for n in data: custom_deck_names.append(str(n))
 
 func show_lane_glows():
 	hide_lane_glows()
@@ -14078,6 +14126,10 @@ func run_playable_test():
 		assert_true(validate_deck(db_preset(el)).is_empty(),"predefinito legale: "+el)
 	var imp=db_import_text("2x Maiale\n1x Praterie\nCarta Inventata")
 	assert_true(imp.counts.get("Maiale",0)==2 and imp.unknown.size()==1,"import lista con sconosciuta segnalata")
+	var imp2=db_import_text("1x G.R. Perfect Machine\n1x Ominidi\n1x Zombie")
+	assert_true(imp2.counts.is_empty() and imp2.unknown.size()==3,"import rifiuta solo-Upgrade/speciali/token")
+	for n in NOT_IN_DECK:
+		assert_true(not validate_deck({n:1}).is_empty() and not db_filtered_pool().any(func(c): return c.name==n),"fuori mazzo e deckbuilder: "+n)
 	assert_true(db_export_text({"Maiale":2}).contains("2x Maiale"),"export lista testo")
 	db.f_element="Sangue"; assert_true(db_filtered_pool().size()>5,"filtro elemento Sangue")
 	db.f_element="Tutti"; db.search="zombo"; assert_true(db_filtered_pool().size()>=1,"ricerca testo")
@@ -14115,6 +14167,14 @@ func run_playable_test():
 	selected_hand=players[0].hand.size()-1; play_selected_on_lane(0)
 	assert_true(players[0].lanes[0].creatures.size()>=1,"creatura giocata")
 	var cr=players[0].lanes[0].creatures[-1]; cr.sick=false
+	# click ripetuti sul modello: scala/posizione sempre canoniche, niente accumulo
+	var base_scale=creature_base_scale(cr); var base_pos=creature_home_position(cr)
+	for i in 20:
+		begin_drag_creature(cr)
+		reset_creature_visual(cr); drag_creature=null; dragging=false
+	await get_tree().create_timer(0.25).timeout
+	assert_true(cr.node.scale.is_equal_approx(base_scale),"20 click modello: scala base invariata %s" % str(cr.node.scale))
+	assert_true(cr.node.position.is_equal_approx(base_pos),"20 click modello: posizione base invariata %s" % str(cr.node.position))
 	# attacco lane avversaria vuota -> danno diretto o scelta difensore
 	phase_idx=6; var ai_life=players[1].life
 	attack_lane(cr,0)
