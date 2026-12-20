@@ -200,9 +200,11 @@ class TestBotanicoNuove(unittest.TestCase):
 class TestLuceMeccanico(unittest.TestCase):
     def test_luria_e_rovine(self):
         g=fresh("luce","luce"); p=g.players[0]
-        set_terrain(g,p,"Luria",0); st=add_st(g,p,"Granaio",0)
-        for _ in range(3):
-            cr=add(g,p,"Fiore di pietra",lane=0); cr.covered=st  # identita neutra: nessuna creatura Luce nel pool
+        set_terrain(g,p,"Luria",0); set_terrain(g,p,"Praterie",1)
+        # capienza 1: 3 coperte = 3 Strutture distinte
+        for lane,stname in ((0,"Granaio"),(0,"Caverna"),(1,"Fontana della beatitudine")):
+            st=add_st(g,p,stname,lane)
+            cr=add(g,p,"Fiore di pietra",lane=lane); cr.covered=st
         p.life=10; g.play_turn(0); self.assertGreaterEqual(p.life,11)
         g2=fresh("luce","luce"); p2=g2.players[0]
         set_terrain(g2,p2,"Rovine proibite",0)
@@ -275,9 +277,12 @@ class TestLuceMeccanico(unittest.TestCase):
         self.assertEqual(robot.name,"G.R. Perfect Machine"); self.assertTrue(robot.doppio_colpo)
         ing=add(g,p,"Ingegnere"); rot=add(g,p,"Rottami")
         fond=[st for st in p.all_structures() if st.name=="Fonderia BioTech"][0]
-        ing.covered=fond; rot.covered=fond  # testo: coperti dalla stessa Fonderia
+        # Capienza 1 (Leonardo 2026-12-20): Ingegnere e Rottami non possono
+        # stare coperti dalla stessa Fonderia, quindi l'Upgrade Mk II come
+        # scritto nel testo e' irraggiungibile finche' il testo non cambia.
+        ing.covered=fond
         p.ingranaggi=5; g.activations(p,opp)
-        self.assertEqual(ing.name,"Ingegnere Mk II")
+        self.assertEqual(ing.name,"Ingegnere")
 
 class TestIAForte(unittest.TestCase):
     def test_lethal_falciatore(self):
@@ -593,14 +598,14 @@ class TestMente(unittest.TestCase):
         a.hand=[]; b.hand=["Necronegoziare"]; a.life=b.life=10; fix(g3)
         self.assertTrue(g3.try_counter(a,"Carnificazione"))
         self.assertEqual((a.life,b.life),(14,10))
-        # Capienza 2 + Macchina 1/turno
+        # Capienza 1 + Macchina 1/turno (regola Leonardo 2026-12-20)
         g4=fresh("mente","botanico"); a,b=g4.players
         st=add_st(g4,a,"Macchina per le macchine")
         for _ in range(3):
             cr=add(g4,a,"Studioso generico")
         a.mana=Counter({"Generico":3}); fix(g4)
         g4.cover_move(a,b)
-        self.assertLessEqual(sum(1 for c in a.all_creatures() if c.covered is st),2)
+        self.assertLessEqual(sum(1 for c in a.all_creatures() if c.covered is st),1)
         a.hand=["Periodo","Rimorso"]
         self.assertIsNotNone(g4.macchina_look(a,b))
         self.assertIsNone(g4.macchina_look(a,b))
@@ -1707,9 +1712,11 @@ class TestAuditQualita20261220(unittest.TestCase):
         self.assertEqual(cr.maxhp,2); self.assertEqual(cr.hp,1)  # massima, non cura
     def test_luria_coperte_in_altre_lane_e_rovine_lane_vuota(self):
         g=fresh("luce","luce"); p=g.players[0]
-        set_terrain(g,p,"Luria",0); set_terrain(g,p,"Praterie",1); st=add_st(g,p,"Granaio",1)
-        for _ in range(3):
-            cr=add(g,p,"Fiore di pietra",lane=1); cr.covered=st
+        set_terrain(g,p,"Luria",0); set_terrain(g,p,"Praterie",1)
+        set_terrain(g,p,"Campi giurati",2)
+        for lane,stname in ((1,"Granaio"),(1,"Caverna"),(2,"Fontana della beatitudine")):
+            st=add_st(g,p,stname,lane)
+            cr=add(g,p,"Fiore di pietra",lane=lane); cr.covered=st
         p.life=10; g.play_turn(0); self.assertGreaterEqual(p.life,11)
         g2=fresh("luce","luce"); p2=g2.players[0]
         set_terrain(g2,p2,"Rovine proibite",0); p2.life=10
@@ -1848,5 +1855,184 @@ class TestAuditQualita20261220(unittest.TestCase):
         cr2=add(g2,a,"Negania dei Fiori"); cr2.infected=True; cr2.suspended=2
         hp=cr2.hp; g2.play_turn(0)
         self.assertLess(cr2.hp,hp)  # Infetta tick anche da sospesa
+
+
+class TestStruttureCapienza1(unittest.TestCase):
+    """Regola Leonardo 2026-12-20: entrare/uscire da una Struttura non
+    richiede mana, solo l'azione spostamento; capienza 1 creatura."""
+    def test_entrata_gratis_solo_spostamento(self):
+        g=fresh(); p,opp=g.players
+        st=add_st(g,p,"Sede del seme")
+        cr=add(g,p,"Agricoltore solitario")
+        p.mana=Counter()  # zero mana: deve entrare lo stesso
+        g.cover_move(p,opp)
+        self.assertIs(cr.covered,st); self.assertTrue(p.moved)
+        self.assertEqual(sum(p.mana.values()),0)
+    def test_capienza_una_sola_creatura(self):
+        g=fresh(); p,opp=g.players
+        st=add_st(g,p,"Sede del seme")
+        a=add(g,p,"Agricoltore solitario"); a.covered=st
+        b=add(g,p,"Agricoltore solitario")
+        g.cover_move(p,opp)
+        self.assertIsNone(b.covered)  # struttura piena: niente seconda
+        g.check()  # invariante capienza 1
+        with self.assertRaises(AssertionError):
+            g.enter_structure(p,b,st)
+    def test_uscita_villa_morte_senza_mana(self):
+        g=fresh("sangue","botanico"); p,opp=g.players
+        st=add_st(g,p,"Villa Morte")
+        cr=add(g,p,"Becchino Benson"); cr.covered=st; cr.covered_turns=3
+        maxhp=cr.maxhp; p.mana=Counter()
+        g.cover_move(p,opp)
+        self.assertIsNone(cr.covered); self.assertTrue(cr.patto)
+        self.assertEqual(cr.maxhp,maxhp-1); self.assertTrue(p.moved)
+    def test_stregone_rispetta_capienza_1(self):
+        g=fresh("mente","mente"); p,opp=g.players
+        st=add_st(g,p,"Sala studi")
+        a=add(g,p,"Studioso generico"); a.covered=st
+        b=add(g,p,"Studioso generico")
+        self.assertFalse(g.stregone_move(p,opp))
+        self.assertIsNone(b.covered)
+
+
+class TestCoperteNonBersagliabili(unittest.TestCase):
+    """Regola Leonardo 2026-12-20: creature nelle Strutture non possono
+    essere bersaglio di nulla; effetti non mirati restano come da testo."""
+    def _coperta(self,g,p,name="Grande uomo verdura",stname="Granaio",lane=1):
+        st=add_st(g,p,stname,lane); cr=add(g,p,name,lane=lane); cr.covered=st
+        return cr,st
+    def test_falciatore_torre_vegefabbrica_parassita(self):
+        # Falciatore non spara alla coperta
+        g=fresh(); p,opp=g.players
+        add_st(g,p,"Falciatore per disabilitazioni"); add_st(g,p,"Sede del seme")
+        cr,_=self._coperta(g,opp); cr.hp=1; p.vegetali=3; fix(g)
+        g.activations(p,opp); self.assertIn(cr,opp.all_creatures())
+        # Torre non ruba la coperta
+        g=fresh("mente","botanico"); p,opp=g.players
+        st=add_st(g,p,"Torre di controllo"); st.controllo=5
+        cr,_=self._coperta(g,opp); fix(g)
+        g.activations(p,opp); self.assertIn(cr,opp.all_creatures())
+        self.assertEqual(st.controllo,5)
+        # Vegefabbrica non ruba la coperta
+        g=fresh(); p,opp=g.players
+        st=add_st(g,p,"Vegefabbrica di vegetorture"); add_st(g,p,"Sede del seme")
+        fodder=add(g,p,"Piccolo uomo verdura"); fodder.covered=st
+        cr,_=self._coperta(g,opp); p.vegetali=5; fix(g)
+        g.activations(p,opp); self.assertIn(cr,opp.all_creatures())
+        # Parassita non si estende alla coperta
+        g=fresh(); p,opp=g.players
+        add_st(g,p,"Sede del seme")
+        inf=add(g,opp,"Maiale"); inf.infected=True
+        cr,_=self._coperta(g,opp); p.vegetali=5; fix(g)
+        g.activations(p,opp); self.assertFalse(cr.infected)
+    def test_spell_target_e_mercato(self):
+        g=fresh(); p,opp=g.players
+        cr,_=self._coperta(g,opp)
+        self.assertIsNone(g.spell_target(opp))
+        # cura mirata Mercato non sulla propria coperta
+        set_terrain(g,p,"Mercato",1); add_st(g,p,"Sede del seme")
+        mio,_=self._coperta(g,p,"Grande uomo verdura","Caverna")
+        mio.hp=1; p.vegetali=5; fix(g)
+        g.activations(p,opp); self.assertEqual(mio.hp,1)
+    def test_effetti_non_mirati_restano(self):
+        # Ripristino creature (massa) cura anche la coperta
+        g=fresh("luce","botanico"); p,opp=g.players
+        cr,_=self._coperta(g,p); cr.hp=1
+        p.hand=["Ripristino creature"]; p.mana=Counter({"Luce":1,"Generico":2}); fix(g)
+        g.play_spells(p,opp); self.assertEqual(cr.hp,cr.maxhp)
+        # Necrosi (area sul Terreno) colpisce anche la coperta
+        g=fresh("sangue","botanico"); p,opp=g.players
+        cr,_=self._coperta(g,p,"Becchino Benson"); hp=cr.hp
+        p.lanes[1].enchantments.append({"name":"Necrosi","turns":3,"owner":1}); fix(g)
+        g.play_turn(0); self.assertLess(cr.hp,hp)
+
+class TestVerificaFinale20261220(unittest.TestCase):
+    """Verifica finale: Bombospino, Ripristino, formato, starter."""
+    def test_bombospino_eccesso_si_distrugge(self):
+        g=fresh(); p,opp=g.players
+        bombo=add(g,p,"Bombospino")
+        p.vegetali=5; p.gain_veg(1,"test")  # tentato 6 > capacita' 5
+        self.assertNotIn(bombo,p.all_creatures())
+        self.assertIn("Bombospino",p.grave); self.assertEqual(p.vegetali,0)
+        # senza overflow tentato resta contenitore
+        g=fresh(); p,opp=g.players
+        bombo=add(g,p,"Bombospino"); p.vegetali=4; p.gain_veg(1,"test")
+        self.assertIn(bombo,p.all_creatures()); self.assertEqual(p.vegetali,5)
+        # con Sede: capacita' 15, overflow distrugge Bombospino, restano 10
+        g=fresh(); p,opp=g.players
+        add_st(g,p,"Sede del seme"); bombo=add(g,p,"Bombospino")
+        p.vegetali=15; p.gain_veg(1,"test")
+        self.assertNotIn(bombo,p.all_creatures()); self.assertEqual(p.vegetali,10)
+    def test_ripristino_paesaggio_snapshot(self):
+        g=fresh(); p,opp=g.players
+        st=add_st(g,p,"Granaio"); cr=add(g,p,"Grande uomo verdura")
+        cr.covered=st; cr.hp=2; cr.counters=1
+        p.lanes[1].trap="Semitrappola"; fix(g)
+        p.snapshot_lanes=[g.snapshot_lane(p,i) for i in range(3)]
+        # dopo lo snapshot: creatura e struttura muoiono, entra altro
+        g.kill_creature(p,cr,"test"); g.destroy_structure(p,st)
+        extra=add(g,p,"Maiale"); fix(g)
+        self.assertTrue(g.ripristino_lane(p,1))
+        names=[c.name for c in p.lanes[1].creatures]
+        self.assertIn("Grande uomo verdura",names); self.assertNotIn("Maiale",names)
+        self.assertIn("Maiale",p.grave)
+        restored=[c for c in p.lanes[1].creatures if c.name=="Grande uomo verdura"][0]
+        self.assertEqual(restored.hp,2)          # stato snapshot
+        self.assertEqual(restored.counters,0)    # counter non ripristinati (rievocata)
+        self.assertIsNotNone(restored.covered)   # copertura ripristinata, capienza 1
+        self.assertEqual(restored.covered.name,"Granaio")
+        self.assertEqual(p.lanes[1].trap,"Semitrappola")  # trappola non ripristinata/toccata
+        fix(g); g.check()
+    def test_ripristino_senza_snapshot_e_ia(self):
+        g=fresh(); p,opp=g.players
+        self.assertFalse(g.ripristino_lane(p,1))  # nessun turno precedente
+        # IA lo gioca se lo snapshot vale molto piu' della lane attuale
+        cr=add(g,p,"Grande uomo verdura"); add(g,p,"Negania dei Fiori")
+        p.snapshot_lanes=[g.snapshot_lane(p,i) for i in range(3)]
+        for c in list(p.lanes[1].creatures): g.kill_creature(p,c,"test")
+        p.hand=["Ripristino del Paesaggio"]; p.mana=Counter({"Generico":3}); fix(g)
+        g.play_spells(p,opp)
+        self.assertIn("Grande uomo verdura",[c.name for c in p.all_creatures()])
+        fix(g); g.check()
+    def test_formato_mazzo30_vita22_mano5_primo_pesca_limite6(self):
+        g=Game(11,deck_a="botanico",deck_b="mente")
+        self.assertEqual((g.deck_size,g.life0,g.hand0,g.limite_mano),(30,22,5,6))
+        self.assertEqual([p.life for p in g.players],[22,22])
+        self.assertEqual(len(g.players[0].hand),5)
+        self.assertEqual(len(g.players[1].hand),6)  # secondo +1
+        self.assertTrue(all(any(ctype(c)=="Terreno" for c in p.hand) for p in g.players))
+        deck0=len(g.players[0].deck); g.play_turn(0)  # primo pesca
+        self.assertLess(len(g.players[0].deck),deck0)
+        # limite mano 6 a fine turno
+        g=fresh(); p,opp=g.players
+        p.hand=["Maiale"]*9; fix(g); g.play_turn(0)
+        self.assertLessEqual(len(p.hand),6)
+    def test_forme_token_non_in_mazzo(self):
+        for forma in ("Aberrazione filiforme","Fiore di pietra","Rottami",
+                      "Bollicine d'erba","Poltiglia di carne","Cubo di pseudohumus",
+                      "Zombie","Cristallo di mana","Bolla di sangue",
+                      "G.R. Perfect Machine","Ingegnere Mk II","Fossa Aberrante"):
+            self.assertTrue(validate_deck([forma]+["Maiale"]*29),forma)
+    def test_starter_legali(self):
+        import starter_deck as SD
+        from collections import Counter as Cnt
+        # liste finali da starter-deck-liste.txt (fonte delle liste consegnate)
+        import re
+        import os
+        with open(os.path.join(os.path.dirname(__file__),"starter-deck-liste.txt"),encoding="utf-8") as f:
+            txt=f.read()
+        blocks=re.split(r"# Starter (\w+) — terreno iniziale: (.+)",txt)[1:]
+        self.assertEqual(len(blocks),15)  # 5 x (elemento, inizio, corpo)
+        for el,inizio,body in zip(blocks[0::3],blocks[1::3],blocks[2::3]):
+            cards=[]
+            for line in body.strip().splitlines():
+                m=re.match(r"(\d+)x (.+)",line.strip())
+                if m: cards += [m.group(2)]*int(m.group(1))
+            self.assertEqual(len(cards),30,el)
+            self.assertEqual(validate_deck(cards),[],el)
+            self.assertIn(inizio,cards,el)
+            self.assertTrue(SD.constraints_ok(cards,el),el)
+            self.assertEqual(SD.splash_count(cards,el),0,el)
+
 
 if __name__=="__main__": unittest.main()

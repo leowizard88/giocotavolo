@@ -93,8 +93,8 @@ CARDS = {
  # --- Token / trasformazioni (non nei mazzi) ---
  "Rottami": C("Creatura",{},0,1,{},"Token",False,{"token":True}),
  "Bollicine d'erba": C("Creatura",{},0,1,{},"Token Mistica",False,{"token":True}),
- "Aberrazione filiforme": C("Creatura",{},0,1,{},"Aberrazione",False,{"mantenimento_vegetali":1}),
- "Fiore di pietra": C("Creatura",{},1,1,{},"Vegetale Pietra",False),
+ "Aberrazione filiforme": C("Creatura",{},0,1,{},"Aberrazione",False,{"mantenimento_vegetali":1,"token":True}),
+ "Fiore di pietra": C("Creatura",{},1,1,{},"Vegetale Pietra",False,{"token":True}),
  # --- Magie ---
  "Semitrappola": C("Magia trappola",{"Botanico":3},0,0,{},"",False),
  "Parassita del maiale": C("Magia normale",{"Botanico":1},0,0,{},"",False),
@@ -668,8 +668,9 @@ class Creature:
     def doppio_colpo(s): return s.double_temp or bool(cextra(s.name).get("doppio_colpo"))
 
 class Structure:
-    __slots__=("name","lane","hits","level","defense_bonus","controllo","banca","landa_malus")
+    __slots__=("name","lane","hits","level","defense_bonus","controllo","banca","landa_malus","uid")
     def __init__(s,name,lane):
+        _uid[0]+=1; s.uid=_uid[0]
         s.name=name; s.lane=lane; s.hits=0; s.level=1; s.defense_bonus=0
         s.controllo=0; s.banca=Counter(); s.landa_malus=0  # Controllo/Banca; Landa Laida -1 difesa
     @property
@@ -757,6 +758,7 @@ class Player:
         s.bolle=0         # token Bolla di sangue (Amuleto spinato)
         s.life_lost_turn=-1; s.life_lost_amount=0  # vita persa in questo turno
         s.statua_turn=-1; s.statua_usi=0; s.prigioni_turn=-1; s.prigioni_usi=0
+        s.snapshot_lanes=[None,None,None]  # Ripristino del Paesaggio: fine turno proprio
     def capacity(s):
         cap=0
         for ln in s.lanes:
@@ -784,9 +786,26 @@ class Player:
         n+=s.rinvigorisci
         if any(cr.covered is not None and cr.covered.name=="Tempio del sacrificio del girasole"
                for cr in s.all_creatures()): n+=1
-        before=s.vegetali; s.vegetali=min(s.capacity(),s.vegetali+n)
+        # Bombospino (testo): se i vegetali superano la capacita' totale
+        # a causa sua, si distrugge e perdi l'eccesso. Interpretazione
+        # dichiarata (verifica finale 2026-12-20): conta il guadagno
+        # tentato oltre la capacita' totale (incluso il suo +5), prima
+        # del clamp; si distrugge UNA copia, poi l'eccesso si perde con
+        # la nuova capacita'. Senza overflow tentato resta un contenitore.
+        attempted=s.vegetali+n; cap=s.capacity()
+        before=s.vegetali; s.vegetali=min(cap,attempted)
         if s.vegetali>before: s.effects["vegetali_prodotti"]+=s.vegetali-before
         s._sync_florastasia()
+        if attempted>cap and s.game is not None and not getattr(s,"_bombospino_attivo",False):
+            bombo=[cr for cr in s.all_creatures() if cr.name=="Bombospino"]
+            if bombo:
+                s._bombospino_attivo=True
+                try:
+                    s.effects["bombospino_eccesso"]+=1
+                    s.game.kill_creature(s,bombo[0],"Bombospino: vegetali oltre capacita'",destroy=True)
+                finally:
+                    s._bombospino_attivo=False
+                s.clamp_resources()
     def spend_veg(s,n):
         assert s.vegetali>=n, "vegetali insufficienti"
         s.vegetali-=n; s._sync_florastasia()
@@ -1771,6 +1790,111 @@ class Game:
                 s.kill_creature(pl,c,"Valanga di sangue",destroy=True)
                 if s.winner is not None: return
             s.remove_terrain(pl,i)  # strutture/trappola/incantesimi/relocate
+    # --- Ripristino del Paesaggio: snapshot di lane ---
+    def snapshot_lane(s,p,i):
+        """Stato di Terreno/Strutture/creature a fine turno proprio.
+        Trappole, reliquie e counter NON nello snapshot (testo)."""
+        ln=p.lanes[i]
+        structs=[]
+        for st in ln.structures:
+            structs.append({"uid":st.uid,"name":st.name,"hits":st.hits,
+                "level":st.level,"defense_bonus":st.defense_bonus,
+                "controllo":st.controllo,"banca":Counter(st.banca),
+                "landa_malus":st.landa_malus})
+        creatures=[]
+        for cr in ln.creatures:
+            state={k:getattr(cr,k) for k in Creature.__slots__
+                   if k not in ("covered","owner","lane","uid","counters","attacked_by")}
+            state["attacked_by"]=set(cr.attacked_by)
+            creatures.append({"uid":cr.uid,"state":state,
+                "covered_uid":cr.covered.uid if cr.covered else None})
+        return {"terrain":ln.terrain,"age":ln.age,
+                "structures":structs,"creatures":creatures}
+    def snapshot_value(s,snap):
+        if not snap: return -99
+        v=2*sum(CARDS[snap["terrain"]][4].values())+CARDS[snap["terrain"]][5] if snap["terrain"] else 0
+        v+=sum(structure_value(Structure(x["name"],0)) for x in snap["structures"])
+        for x in snap["creatures"]:
+            st=x["state"]; v+=2*CARDS[st["name"]][2]+st["hp"]+ENGINE_VALUE.get(st["name"],0)
+        return v
+    def ripristino_lane(s,p,i):
+        """Riporta una lane allo snapshot di fine turno precedente.
+        Interpretazioni dichiarate: le carte attuali non nello snapshot
+        vanno al cimitero (token spariscono); le carte dello snapshot
+        tornano solo se sono in questa lane o nel cimitero/mano/mazzo
+        del proprietario (niente duplicazioni se sono altrove/rubate);
+        counter attuali restano sulle creature sopravvissute, 0 sulle
+        rievocate; trappola/incantesimi/contatori di lane restano;
+        nessun innesco di entrata (ritorno di stato, non entrata)."""
+        snap=p.snapshot_lanes[i]
+        if snap is None: return False
+        ln=p.lanes[i]
+        snap_cr={x["uid"] for x in snap["creatures"]}
+        snap_st={x["uid"] for x in snap["structures"]}
+        # contenuti attuali fuori snapshot -> cimitero
+        for cr in list(ln.creatures):
+            if cr.uid not in snap_cr:
+                ln.creatures.remove(cr)
+                if not cr.token: p.grave.append(cr.card_name)
+        for st in list(ln.structures):
+            if st.uid not in snap_st:
+                ln.structures.remove(st); p.grave.append(st.name)
+                for cr in ln.creatures:
+                    if cr.covered is st: cr.covered=None; cr.covered_turns=0
+        if ln.terrain and ln.terrain!=snap["terrain"]:
+            p.grave.append(ln.terrain); ln.terrain=None
+        # Terreno dello snapshot
+        if snap["terrain"] and ln.terrain!=snap["terrain"]:
+            for zone in (p.grave,p.hand,p.deck):
+                if snap["terrain"] in zone:
+                    zone.remove(snap["terrain"]); ln.terrain=snap["terrain"]; break
+            else:
+                return False  # Terreno altrove: niente duplicazione
+        ln.age=snap["age"]
+        if not snap["terrain"]:
+            # lane vuota nello snapshot: trappola/incantesimi non possono
+            # restare senza Terreno (invariante), vanno al cimitero
+            if ln.trap: p.grave.append(ln.trap); ln.trap=None
+            for ench in ln.enchantments:
+                s.players[ench["owner"]].grave.append(ench["name"])
+            ln.enchantments=[]; ln.trap_tokens=0
+            p.effects["ripristino_paesaggio"]+=1; s.refresh_auras(p); return True
+        # Strutture dello snapshot
+        restored_st={}
+        for x in snap["structures"]:
+            st=next((y for y in ln.structures if y.uid==x["uid"]),None)
+            if st is None:
+                for zone in (p.grave,p.hand,p.deck):
+                    if x["name"] in zone:
+                        zone.remove(x["name"]); st=Structure(x["name"],i); st.uid=x["uid"]; break
+                if st is None: continue
+                ln.structures.append(st)
+            st.lane=i; st.hits=x["hits"]; st.level=x["level"]
+            st.defense_bonus=x["defense_bonus"]; st.controllo=x["controllo"]
+            st.banca=Counter(x["banca"]); st.landa_malus=x["landa_malus"]
+            restored_st[x["uid"]]=st
+        # Creature dello snapshot
+        for x in snap["creatures"]:
+            cr=next((y for y in ln.creatures if y.uid==x["uid"]),None)
+            counters=cr.counters if cr is not None else 0
+            if cr is None:
+                card=x["state"]["card_name"]
+                if x["state"]["token"]:
+                    cr=Creature(x["state"]["name"],i,token=True,origin=p.idx); cr.uid=x["uid"]
+                else:
+                    for zone in (p.grave,p.hand,p.deck):
+                        if card in zone:
+                            zone.remove(card); cr=Creature(card,i,origin=p.idx); cr.uid=x["uid"]; break
+                    if cr is None: continue
+                ln.creatures.append(cr)
+            for k,v in x["state"].items(): setattr(cr,k,set(v) if k=="attacked_by" else v)
+            cr.counters=counters; cr.lane=i; cr.owner=p
+            cr.covered=restored_st.get(x["covered_uid"]) if x["covered_uid"] else None
+            cr.temp_atk=0; cr.temp_hp=0; cr.aura_atk=0; cr.aura_hp=0; cr.aura_hp_serenita=0
+            if cr.hp<=0: cr.hp=1
+        p.effects["ripristino_paesaggio"]+=1
+        p.clamp_resources(); s.refresh_auras(p); s.refresh_auras(s.players[1-p.idx])
+        return True
     # --- fasi ---
     def play_turn(s,idx):
         p,opp=s.players[idx],s.players[1-idx]; s.current=idx
@@ -2073,7 +2197,10 @@ class Game:
             for cr in list(pl.all_creatures()):
                 if cr.hp<=0: s.kill_creature(pl,cr,"effetto temporaneo scaduto")
         for ln in p.lanes: ln.age+=1
-        s.refresh_auras(p); s.check()
+        s.refresh_auras(p)
+        # Ripristino del Paesaggio: snapshot a fine del turno proprio
+        p.snapshot_lanes=[s.snapshot_lane(p,i) for i in range(3)]
+        s.check()
     # ================= IA FORTE =================
     # Principi documentati in README: lethal check prima di tutto; niente
     # scambi perdenti salvo lethal/struttura/esperienza; difensore che
@@ -2681,8 +2808,11 @@ class Game:
                         for pl in s.players:
                             pl.clamp_resources(); s.enforce_marino(pl)
             elif card=="Ripristino del Paesaggio":
-                # Simulatore: nessuno snapshot di lane; IA non lo gioca (README).
-                effect=None
+                lanes=[i for i in range(3) if p.snapshot_lanes[i] is not None]
+                if lanes:
+                    i=max(lanes,key=lambda j:s.snapshot_value(p.snapshot_lanes[j])-s.lane_value(p,j))
+                    if s.snapshot_value(p.snapshot_lanes[i])-s.lane_value(p,i)>=4:
+                        def effect(i=i): s.ripristino_lane(p,i)
             elif card=="Mangiapietrame":
                 if p.life>6 and p.deck:
                     def effect():

@@ -447,7 +447,7 @@ Verifiche (Godot 4.3 headless/Xvfb qui, Leonardo usa 4.7):
 Screenshot 1920x1080 verificato a vista: screenshot-sangue.png
 (--screenshot-sangue).
 Interpretazioni da confermare con Leonardo (dichiarate, non regole sue):
-- Furtivo = puo' essere difeso solo da creature Furtive.
+- Furtivo = attacca in qualunque lane avversaria (difensori normali nella lane attaccata); come difensore puo' essere scelta solo contro attacchi dalla lane davanti a lei (glossario).
 - Sorpassare = danno in eccesso in combattimento al giocatore avversario.
 - Pira di Zusan: "esilia una carta" = carta a scelta dal cimitero avversario.
 - Token Cristallo di mana = token reliquia a destra; attivata: sacrifica,

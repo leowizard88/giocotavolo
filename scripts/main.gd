@@ -5,7 +5,7 @@ const EL_COLORS = {"Sangue": Color(0.85,0.15,0.2), "Luce": Color(1,0.85,0.2), "M
 const KEYWORD_DEFS = {
 	"Identità di mana": "Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.",
 	"Coperto / scoperta": "Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). Ogni Struttura ospita una sola creatura (capienza 1). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Gli effetti non mirati la colpiscono solo se il testo lo dice (es. «coperte o scoperte»). Se la Struttura viene distrutta, la creatura coperta si scopre nella stessa lane.",
-	"Difensiva": "Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.",
+	"Difensiva": "Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo (punto difesa) è un singolo evento di danno di qualsiasi entità.",
 	"Trascendenza": "Può attaccare creature con o senza Trascendenza. Non può essere attaccata né scelta come difensore contro creature senza Trascendenza. Solo creature con Trascendenza possono attaccare la lane dei Giardini superiori.",
 	"Incorruttibile": "Non può essere bersaglio di Magie o abilità avversarie. Può comunque essere attaccata, subire danni da combattimento ed effetti che non bersagliano.",
 	"Rinvigorisci": "Ogni volta che ottieni vegetali da un effetto, ne ottieni 1 aggiuntivo per ciascun Rinvigorisci che hai. Permanente e cumulativo.",
@@ -22,7 +22,7 @@ const KEYWORD_DEFS = {
 	"Dolore": "Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.",
 	"Rianimare": "Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale. Da non confondere con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore.",
 	"Ossessione": "Quando questa creatura va al cimitero, torna invece in campo scoperta nella stessa lane con attacco e vita massima dimezzati, arrotondati per difetto, minimo 1, senza counter e con malessere da evocazione. Se muore mentre è 1/1, va al cimitero definitivamente.",
-	"Marino": "Una creatura Marina può stare su un Terreno Marino anche se l'identità di mana non coincide. Un Terreno Marino (Lago di ghiacciavite, Fossa Aberrante) ospita solo creature Marine: le altre non possono entrarvi né restarvi. Marino non dà bonus di statistiche.",
+	"Marino": "Una creatura Marina può stare su un Terreno Marino anche se l'identità di mana non coincide. Un Terreno Marino (Lago di ghiacciavite, Fossa Aberrante) ospita solo creature Marine: le altre non possono entrarvi né restarvi. Eccezione: Fiume di sangue è Marino e normale, ospita Marine e non Marine. Marino non dà bonus di statistiche.",
 	"Conoscenza / Espandi la conoscenza": "La conoscenza è un contatore del giocatore, parte da 0 e non ha capacità massima. «Espandi la conoscenza» significa: ottieni conoscenza pari a 1 più il numero di espansioni che hai già fatto in questa partita (prima espansione +1, seconda +2, terza +3, e così via: dopo sei espansioni hai ottenuto 21 conoscenze in totale, prima di eventuali spese). Espandere non costa vita. In qualunque momento, una volta per turno, puoi pagare X vita per guardare le prime X carte del tuo mazzo, dove X è un numero da 1 alla tua conoscenza attuale; la conoscenza non si spende per questo. La conoscenza si spende solo dove una carta lo dice (Cava di cristalloidi, Neroinina di Gulliver). A 20 o più, il Lago di ghiacciavite si trasforma in Fossa Aberrante.",
 	"Ostruisci": "Guarda la mano di un giocatore avversario e scegli una carta: quel giocatore la scarta.",
 	"Counter": "Annullare una carta mentre viene giocata, prima che entri in campo o si risolva. Vedi Pila di risposta.",
@@ -57,18 +57,29 @@ const KEYWORD_DEFS = {
 	"Mazzo vuoto / pescare": "Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.",
 	"Magia normale": "Magia che si gioca in fase principale o secondaria del proprio turno; dopo la risoluzione va al cimitero.",
 	"Magia rapida": "Magia che si può giocare anche in risposta a una carta o abilità annunciata e fuori dalla propria fase principale, secondo la Pila di risposta. Non si può giocare in risposta a una Magia trappola rivelata.",
-	"Magia trappola": "Magia che si piazza coperta su un proprio Terreno pagandone il costo (massimo 1 per Terreno, mai su un Terreno Aperto). Si rivela quando si verifica la sua condizione, poi va al cimitero.",
-	"Magia oggetto": "Magia che resta in campo come oggetto sul tavolo, fuori dai Terreni: non occupa slot Struttura e non può essere attaccata.",
+	"Magia trappola": "Magia che si piazza coperta su un proprio Terreno pagandone il costo (massimo 1 per Terreno, mai su un Terreno Aperto). Si rivela quando si verifica la sua condizione, poi va al cimitero, salvo Trappola permanente (resta in campo) e token Cubo di pseudohumus (nessun limite al numero di token).",
+	"Magia oggetto": "Magia che si gioca come oggetto sul tavolo, fuori dai Terreni: non occupa slot Struttura e non può essere attaccata. Alcune restano in campo, altre si risolvono e vanno al cimitero: vale il testo della carta.",
 	"Terreno": "Carta che forma una lane: produce il mana indicato in fase Produzioni e ha gli slot Struttura indicati. Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità di mana, salvo eccezioni scritte.",
-	"Struttura": "Carta che sta su un Terreno occupando uno slot Struttura. Si distrugge con 2 colpi (3 se Difensiva) e può coprire fino a 2 creature.",
+	"Struttura": "Carta che sta su un Terreno occupando uno slot Struttura. Si distrugge con 2 colpi (3 se Difensiva) e può coprire una sola creatura (capienza 1): la creatura coperta non è bersaglio di nulla.",
 	"Innesco": "Abilità che si attiva da sola quando succede quanto scritto sulla carta.",
 	"Attivata": "Abilità che il controllore può usare pagando il costo scritto prima dei due punti, nei tempi indicati sulla carta.",
 	"Continuo": "Abilità sempre attiva finché la carta resta in campo e la condizione scritta è vera.",
 	"Costo aggiuntivo": "Costo in più da pagare, oltre al mana, per giocare la carta: se non puoi pagarlo non puoi giocarla.",
 	"Token": "Pedina creata da un effetto: non è una carta del mazzo. Se lascerebbe il campo per mano, mazzo o cimitero, scompare invece.",
 	"Vegetali": "Risorsa botanica: si ottiene da effetti e Terreni, si spende per abilità. Senza un contenitore (Sede del seme, Bombospino, Cubo d'erba) la capacità è 0 e l'eccedenza si perde.",
-	"Ingranaggi": "Risorsa meccanica: si ottiene da Fonderia e Raffinamento BioTech e si spende per Upgrade e abilità. Senza contenitori la capacità è 0 e l'eccedenza si perde.",
+	"Ingranaggi": "Risorsa meccanica: la Fonderia BioTech li produce e contiene (10), il Raffinamento BioTech li contiene soltanto (20). Si spendono per Upgrade e abilità. Senza contenitori la capacità è 0 e l'eccedenza si perde.",
 	"Mana": "Risorsa per pagare i costi: i Terreni lo producono in fase Produzioni, il mana non speso brucia a fine turno. Il mana generico si può pagare con mana di qualsiasi elemento.",
+	"Viaggiare": "Abilità attivata di Studioso generico, una volta per turno: si sposta scoperta in un'altra tua lane legale (identità di mana e Marino rispettati), come scritto sulla carta.",
+	"Trappola permanente": "Magia trappola che, rivelata, resta in campo invece di andare al cimitero e continua a innescarsi come scritto sulla carta.",
+	"Risposta": "Etichetta del token Cubo di pseudohumus: si rivela in risposta a un'abilità attivata o innescata avversaria per annullarla. Non annulla attacchi né carte giocate.",
+	"Counter +1/+1": "Segnalino su una creatura: +1 attacco e +1 vita massima finché resta su di lei. Da non confondere con Counter (annullare una carta).",
+	"Counter Accumulo": "Segnalino su Accumulatore: 1 a inizio turno del controllore per copia; rimuovendone 3, crea un token Cristallo di mana e perdi 1 vita, come scritto sulla carta.",
+	"Counter Memoria": "Segnalino su Banca della memoria: capacità di mana conservato e scudo (previeni 1 danno rimuovendone 1), come scritto sulla carta.",
+	"Arciere di mais": "Regola di lane speciale: dalla lane laterale attacca solo la propria lane; dal centro attacca una laterale; mai il centro. Un attaccante avversario dal centro può deviare su un Arciere laterale scoperto.",
+	"Malessere da evocazione": "La creatura appena entrata in campo non può attaccare nel turno in cui entra, salvo effetti che dicono diversamente.",
+	"Lane legale": "Lane in cui la creatura può stare: Terreno presente, identità di mana compatibile e regole Marino rispettate.",
+	"Costo totale": "Somma di tutti i pallini del costo di una carta (elementali + generici). Sinonimo: costo convertito.",
+	"Esperienza": "Percentuale sulle G.R. Evolving Machine: sale in combattimento; a 100 la creatura può fare Upgrade alla forma successiva pagando gli ingranaggi scritti.",
 }
 const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzioni","Mantenimenti normali","Principale","Combattimento","Secondaria","Finale"]
 var rng = RandomNumberGenerator.new()
@@ -3517,32 +3528,38 @@ func card_keywords(card,ref=null):
 		["Sospendi X turni",["sospendi","sospesa","sospeso"]],["Infetta",["infetta"]],
 		["Prione",["prione"]],["Depressa",["depressa"]],
 		["Pacifizza / Pacifizzata",["pacifizz"]],["Furiosa",["furiosa","furioso"]],
-		["Studia",["studia","studiando","sala studi","biblioliblioteca"]],
+		["Studia",["studia","studiando","sala studi","biblioliblioteca","completato uno studio"]],
 		["Dolore",["dolore"]],["Rianimare",["rianimare"]],["Ossessione",["ossessione"]],
 		["Marino",["marino","marina"]],
-		["Conoscenza / Espandi la conoscenza",["conoscenza"]],
-		["Ostruisci",["ostruisci"]],["Counter",["counter —","annulla una","annulla la"]],
+		["Conoscenza / Espandi la conoscenza",["conoscenz","espandi"]],
+		["Ostruisci",["ostruisci"]],["Counter",["counter —","annulla"]],
 		["Leggendaria",["leggendaria"]],["Solace",["solace"]],["Sigilla",["sigilla"]],
 		["Upgrade",["upgrade"]],["Mantenimento",["mantenimento"]],["Osserva X",["osserva"]],
 		["Esilio",["esilio","esilia","esiliata","esiliato"]],
 		["Counter Controllo",["counter controllo","torre di controllo"]],
-		["Studiato",["studiato","studiata"]],["Danno diretto",["danno diretto"]],
+		["Studiato",["studiato","studiata","completato uno studio","completato lo studio"]],["Danno diretto",["danno diretto"]],
 		["Cura",["cura ","curare","guarisci"]],["Sorpassare",["sorpassare"]],
 		["Furtivo",["furtivo","furtiva"]],["Macina X",["macina"]],
 		["Imprigionata",["imprigionat"]],["Contatore Sangue",["contatore sangue","contatori sangue","caveau sinistro"]],
 		["Cristallo di mana",["cristallo di mana"]],["Aperta",["aperta","aperto"]],
-		["Letale",["letale"]],["Ciclo 1",["ciclo"]],
+		["Letale",["letale.","letale —"]],["Ciclo 1",["ciclo 1"]],
 		["Drenaggio",["drenaggio"]],["Patto di sangue",["patto di sangue"]],
 		["Scudo",["scudo"]],["Bolla di sangue",["bolla di sangue"]],
-		["Coperto / scoperta",["coperta","coperto","coprire","scoperta","scoperto"]],
+		["Coperto / scoperta",["coperta","coperto","coprire","copre","coprendola","scoperta","scoperto"]],
 		["Identità di mana",["identità"]],
 		["Reliquia",["reliquia"]],["Incantesimo",["incantesimo"]],
 		["Magia normale",["magia normale"]],["Magia rapida",["magia rapida"]],
 		["Magia trappola",["magia trappola"]],["Magia oggetto",["magia oggetto"]],
-		["Terreno",["terreno"]],["Struttura",["struttura"]],
+		["Struttura",["slot struttura","coperta da questa struttura","strutture in questa lane"]],
 		["Innesco",["innesco"]],["Attivata",["attivata"]],["Continuo",["continuo"]],
 		["Costo aggiuntivo",["costo aggiuntivo"]],["Token",["token"]],
-		["Vegetali",["vegetali"]],["Ingranaggi",["ingranaggi"]],["Mana",["mana"]],
+		["Vegetali",["vegetali"]],["Ingranaggi",["ingranaggi"]],
+		["Viaggiare",["viaggiare"]],["Trappola permanente",["trappola permanente"]],
+		["Risposta",["risposta —"]],["Counter +1/+1",["counter +1/+1"]],
+		["Counter Accumulo",["counter accumulo","accumulatore"]],
+		["Counter Memoria",["counter memoria","banca della memoria"]],
+		["Arciere di mais",["arciere di mais"]],["Lane legale",["lane legale"]],
+		["Costo totale",["costo totale","costo convertito"]],["Esperienza",["esperienza"]],
 	]
 	for p in pats:
 		for pat in p[1]:
@@ -3550,7 +3567,10 @@ func card_keywords(card,ref=null):
 				if not out.has(p[0]): out.append(p[0])
 				break
 	if card.kind=="Struttura" and card.get("defensive",false) and not out.has("Difensiva"): out.append("Difensiva")
-	if "Macina X" in out and not out.has("Mazzo vuoto / pescare"): out.append("Mazzo vuoto / pescare")
+	if card.kind=="Terreno" and not out.has("Terreno"): out.append("Terreno")
+	if card.kind=="Struttura" and not out.has("Struttura"): out.append("Struttura")
+	if "pesca" in hay and not out.has("Limite di mano"): out.append("Limite di mano")
+	if ("Macina X" in out or "pesca" in hay or card.name=="Porta sul futuro") and not out.has("Mazzo vuoto / pescare"): out.append("Mazzo vuoto / pescare")
 	if ("Magia rapida" in out or "Counter" in out) and not out.has("Pila di risposta"): out.append("Pila di risposta")
 	# stati acquisiti in campo (ref creatura/oggetto): keyword anche se non scritte sulla carta
 	if ref!=null and ref is Dictionary:
@@ -4788,6 +4808,7 @@ func eligible_defenders(attacker,def_side,lane):
 		if has_sorpassare(attacker): return out # Sorpassare: attacca direttamente il giocatore
 		for d in st.creatures:
 			if d.covered_by or d.hp<=0 or d.suspended>0 or d.get("fango",false) or d.get("imprigionato",false): continue
+			if is_furtivo(d) and attacker.lane!=lane: continue # Furtivo: scelta come difensore solo contro attacchi dalla lane davanti a lei
 			if has_transcendence(d) and not has_transcendence(attacker): continue
 			out.append(d)
 	return out
@@ -7513,7 +7534,7 @@ func activation_menu(p):
 		if ref.clone_until>=turn_num and players[actor].vegetali>=3:
 			opts.append({"label":"Clona (3 🌿)","icon":"🐸","card":ref.card,"action":func(): spend_veg(actor,3,func():
 				var clone=spawn_creature(0,ref.lane,find_card(ref.card.name),true)
-				if clone: fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
+				if clone: clone.token=true; fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
 				log_msg("🐸 Casa fungo: %s clonata"%ref.card.name),"Casa fungo clone")})
 		if name=="Studioso generico" and ref.traveled_turn!=turn_num:
 			opts.append({"label":"Viaggiare: altra lane","icon":"🧭","card":ref.card,"action":func():
@@ -8737,7 +8758,7 @@ func ai_activate():
 			var c=cr
 			spend_veg(1,3,func():
 				var clone=spawn_creature(1,c.lane,find_card(c.card.name),true)
-				if clone: fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
+				if clone: clone.token=true; fx(node_pos_of(clone)+Vector3(0,1.4,0),Color(0.62,1,0.62),"transform","CLONE!")
 				log_msg("🐸 IA Casa fungo: %s clonata"%c.card.name),"Casa fungo IA")
 			break
 	# Vegefabbrica: ruba solo bersagli preziosi sacrificando un espendibile
@@ -10471,7 +10492,7 @@ func run_new_cards_test():
 	# Stregone: evocazione pesca -> sposta creatura in struttura
 	var studioso=spawn_creature(0,0,find_card("Studioso generico"),true)
 	players[0].hand=[]; players[0].deck=[find_card("Periodo"),find_card("Rimorso"),find_card("Periodo")]
-	var stregone=spawn_creature(0,0,find_card("Stregone della solitudine"),false)
+	var stregone=spawn_creature(0,2,find_card("Stregone della solitudine"),false) # solo in lane 3: pesca (testo aggiornato)
 	await get_tree().create_timer(0.15).timeout
 	test_assert(players[0].hand.size()==1,"Stregone: pesca all'evocazione")
 	test_assert(test_press_choice("Studioso generico → Sala studi"),"Stregone: scelta spostamento in Struttura presentata")
@@ -10646,7 +10667,9 @@ func run_sangue_test():
 	test_assert(players[0].lanes[0].creatures.any(func(cr): return cr.card.name=="Zombie"),"Zombo ucciso dal Vortice lascia token Zombie")
 	# Furtivo + Sorpassare + Incorruttibile
 	var fantasma=spawn_creature(0,2,find_card("Fantasma silvestre"),true)
-	test_assert(eligible_defenders(fantasma,1,1).is_empty(),"Furtivo: difeso solo da creature Furtive (token Zombie non blocca)")
+	test_assert(not eligible_defenders(fantasma,1,1).is_empty(),"Furtivo attacca altra lane: difensori normali li' possono bloccare (token Zombie blocca)")
+	var atk_altra_lane=players[1].lanes[1].creatures.filter(func(cr): return cr.card.name=="Zombie")[0]
+	test_assert(not eligible_defenders(atk_altra_lane,0,2).has(fantasma),"Furtivo difensore: scelta solo contro attacchi dalla lane davanti a lei")
 	var spino=spawn_creature(0,2,find_card("Spinomostro"),true)
 	test_assert(is_incorruptible(spino) and eff_atk(spino)==6 and spino.hp==6,"Spinomostro 6/6 Incorruttibile")
 	var token_ia=players[1].lanes[1].creatures.filter(func(cr): return cr.card.name=="Zombie")[0]
@@ -11112,7 +11135,7 @@ func db_cost(c):
 
 func db_rarity(c):
 	var tx=c.text.to_lower()
-	if tx.contains("leggendari") or c.name in ["Angelus Novus","Florastasia Papvonka","Lillà oscuro","Bonosmaitropekia"]: return "Leggendaria"
+	if tx.contains("leggendari") or c.name in ["Angelus Novus","Florastasia Papvonka","Lilla oscuro"]: return "Leggendaria"
 	if c.kind=="Terreno":
 		var p=0
 		for k in c.prod.keys(): p+=c.prod[k]
@@ -11121,12 +11144,8 @@ func db_rarity(c):
 	return "Epica" if t>=7 else ("Rara" if t>=4 else "Comune")
 
 func db_keywords(c):
-	var known=["Trascendenza","Incorruttibile","Rinvigorisci","Germoglia","Marino","Studia","Ossessione","Dolore","Viaggiare","Ostruisci","Depressa","Prione","Aperta","Letale","Ciclo","Sorpassare","Furtivo","Pacifizzata","Furiosa","Solace","Upgrade","Reliquia","Trappola","Rapida","Incantesimo","Osserva","Macina","Esilio","Counter","Pesca","Vegetali","Ingranaggi","Conoscenza","Zombie","Token","Difensiva","Drenaggio","Scudo","Patto di sangue","Imprigionata","Bolla di sangue"]
-	var out=[]
-	var hay=(c.name+" "+c.kind+" "+c.subtype+" "+c.text).to_lower()
-	for k in known:
-		if hay.contains(k.to_lower()): out.append(k)
-	return out
+	# stesso rilevamento del box keyword: un solo universo di nomi
+	return card_keywords(c)
 
 func db_clear(parent):
 	# rimozione immediata: queue_free da solo lascia celle fantasma nella
@@ -11352,7 +11371,7 @@ func db_import_text(txt):
 func db_filtered_pool():
 	var out=[]
 	for c in card_pool():
-		if c.name in ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante"]: continue
+		if c.name in ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante","G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2","G.R. Perfect Machine","Ingegnere Mk II","Bollicine d'erba","Fiore di pietra","Poltiglia di carne"]: continue # forme/token/solo-Upgrade fuori dal mazzo (pool 186)
 		if db.search!="" and not (c.name+" "+c.kind+" "+c.subtype+" "+c.text).to_lower().contains(db.search.to_lower()): continue
 		if db.f_element!="Tutti" and not identity(c).has(db.f_element): continue
 		if db.f_type!="Tutti" and c.kind!=db.f_type: continue
@@ -11672,7 +11691,7 @@ func show_deck_builder():
 		db_refresh_pool(),Color(0.24,0.2,0.42,0.97),20)
 	db.ui.view_btn=view_btn
 	var filters2=db_flow(left_box,8)
-	var kw=["Tutte","Trascendenza","Incorruttibile","Rinvigorisci","Marino","Studia","Reliquia","Trappola","Rapida","Pesca","Vegetali","Zombie","Token","Aperta","Letale","Ciclo","Sorpassare","Furtivo","Upgrade","Difensiva"]
+	var kw=["Tutte"]; kw.append_array(KEYWORD_DEFS.keys()) # filtro = voci del box keyword
 	db_option(filters2,kw,Vector2.ZERO,Vector2(210,46),func(v): db.f_keyword=v; db_refresh_pool())
 	db_option(filters2,["Tutte","Comune","Rara","Epica","Leggendaria"],Vector2.ZERO,Vector2(180,46),func(v): db.f_rarity=v; db_refresh_pool())
 	var ord_l=db_label(filters2,"Ordina:",19,Color(0.93,0.87,0.73))
@@ -12170,6 +12189,15 @@ func run_audit_test():
 	chosen_starter="Luce"; chosen_start_terrain=STARTER_DECKS["Luce"].terrain
 	assert_true(player_deck_names().size()==30 and deck_terrain_names().has("Foresta degli spiriti animali"),"audit: selezione starter Luce, terreni dal mazzo starter")
 	chosen_starter=""; chosen_start_terrain=""
+	# 20 verifica finale/chiarezza: deckbuilder 186, box keyword senza falsi positivi
+	db={"search":"","f_element":"Tutti","f_type":"Tutti","f_cost":"Tutti","f_rarity":"Tutte","f_keyword":"Tutte","only_deck":false,"counts":{},"sort_by":"Nome"}
+	assert_true(db_filtered_pool().size()==186 and db_pool_total()==186,"verifica finale: deckbuilder 186 carte giocabili (forme/token/solo-Upgrade escluse)")
+	assert_true(KEYWORD_DEFS["Struttura"].contains("capienza 1") and not KEYWORD_DEFS["Struttura"].contains("fino a 2"),"chiarezza: box Struttura capienza 1")
+	assert_true(not card_keywords(find_card("Angelus Novus")).has("Letale") and card_keywords(find_card("Ragno delle fogne")).has("Letale"),"chiarezza: Letale solo keyword vera, non danno letale")
+	assert_true(card_keywords(find_card("Fantamasma")).has("Studiato") and card_keywords(find_card("Studioso generico")).has("Viaggiare"),"chiarezza: Studiato/Viaggiare nel box")
+	assert_true(card_keywords(find_card("Taglio viperico")).has("Counter") and card_keywords(find_card("Cava di cristalloidi")).has("Conoscenza / Espandi la conoscenza"),"chiarezza: Counter/Conoscenza rilevati")
+	assert_true(card_keywords(find_card("Arciere di mais")).has("Arciere di mais") and card_keywords(find_card("Periodo")).has("Limite di mano"),"chiarezza: Arciere/Limite di mano nel box")
+	assert_true(db_keywords(find_card("Studioso generico"))==card_keywords(find_card("Studioso generico")),"chiarezza: deckbuilder keyword = box keyword")
 	if test_failures.is_empty(): print("AUDIT_TEST ALL PASS")
 	else: print("AUDIT_TEST FAILURES: ",test_failures)
 	get_tree().quit(0 if test_failures.is_empty() else 1)
@@ -12192,6 +12220,7 @@ func run_audit_screenshot():
 	if log_panel: log_panel.visible=false
 	hide_card(); show_lane_glows(); refresh_ui()
 	await save_shot(root+"screenshot-audit-ui.png")
+	await save_shot(root+"screenshot-verifica-finale.png")
 	selected_hand=-1; hide_lane_glows()
 	start_target("emorragia",null,"Emorragia: scegli la creatura bersaglio (3 danni)")
 	refresh_ui()
