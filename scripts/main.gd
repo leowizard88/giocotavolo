@@ -29,6 +29,22 @@ var players = []
 var game_over = false
 var screenshot_mode = false
 var mat_cache = {}
+var sfx_players=[]
+var sfx_cache={}
+var sfx_idx=0
+var last_hover_sfx=0
+
+func play_sfx(name,vol_db=-6.0):
+	if screenshot_mode: return
+	if not sfx_cache.has(name):
+		var path="res://assets/sfx/"+name+".wav"
+		if not ResourceLoader.exists(path): return
+		sfx_cache[name]=load(path)
+	if sfx_players.is_empty():
+		for i in 10:
+			var ap=AudioStreamPlayer.new(); ap.bus="Master"; add_child(ap); sfx_players.append(ap)
+	var ap=sfx_players[sfx_idx]; sfx_idx=(sfx_idx+1)%sfx_players.size()
+	ap.stream=sfx_cache[name]; ap.volume_db=vol_db; ap.pitch_scale=randf_range(0.985,1.015); ap.play()
 
 func C(name, kind, cost, text, atk=0, hp=0, prod={}, slots=0, subtype="", defensive=false):
 	return {"name":name,"kind":kind,"cost":cost,"text":text,"atk":atk,"hp":hp,"prod":prod,"slots":slots,"subtype":subtype,"defensive":defensive}
@@ -94,11 +110,26 @@ func identity(card):
 	if ids.is_empty(): ids=["Generico"]
 	return ids
 
+var toon_shader=null
 func mat(c, rough=0.72):
-	var key=str(c)+":"+str(rough)
+	var key="toon"+str(c)+":"+str(rough)
 	if mat_cache.has(key): return mat_cache[key]
-	var m=StandardMaterial3D.new(); m.albedo_color=c; m.roughness=rough
-	m.metallic=0.04; m.specular_mode=BaseMaterial3D.SPECULAR_SCHLICK_GGX
+	if toon_shader==null:
+		toon_shader=Shader.new()
+		toon_shader.code="shader_type spatial; render_mode diffuse_toon, specular_toon; uniform vec4 albedo : source_color; uniform float rough = 0.72; void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = rough; SPECULAR = 0.32; float fres = pow(1.0 - dot(NORMAL, VIEW), 3.0); EMISSION = albedo.rgb * fres * 0.34; }"
+	var m=ShaderMaterial.new(); m.shader=toon_shader
+	m.set_shader_parameter("albedo",c); m.set_shader_parameter("rough",rough)
+	mat_cache[key]=m; return m
+
+var grass_shader=null
+func grass_mat(c):
+	var key="grass"+str(c)
+	if mat_cache.has(key): return mat_cache[key]
+	if grass_shader==null:
+		grass_shader=Shader.new()
+		grass_shader.code="shader_type spatial; render_mode diffuse_toon, specular_disabled, cull_disabled; uniform vec4 albedo : source_color; void vertex(){ float sway = sin(TIME*2.1 + VERTEX.x*1.7 + VERTEX.z*2.3) * 0.09 * max(VERTEX.y,0.0); VERTEX.x += sway; VERTEX.z += sway*0.55; } void fragment(){ ALBEDO = albedo.rgb; ROUGHNESS = 0.9; float fres = pow(1.0 - dot(NORMAL, VIEW), 2.0); EMISSION = albedo.rgb * fres * 0.22; }"
+	var m=ShaderMaterial.new(); m.shader=grass_shader
+	m.set_shader_parameter("albedo",c)
 	mat_cache[key]=m; return m
 
 func glow_mat(c, energy=1.6):
@@ -127,10 +158,16 @@ func model(parent,file,pos,scale_v=1.0,rot_y=0.0):
 	inst.position=pos; inst.rotation.y=rot_y
 	inst.scale=Vector3.ONE*scale_v if scale_v is float else scale_v
 	parent.add_child(inst)
-	if file.begins_with("tree_") or file.begins_with("plant_"):
+	if not file.begins_with("pig") and not file.begins_with("robot"):
 		for mi in inst.find_children("*","MeshInstance3D",true,false):
-			var mm=StandardMaterial3D.new(); mm.albedo_color=Color(0.16,0.48,0.22); mm.roughness=0.9
-			mi.material_override=mm
+			for si in mi.mesh.get_surface_count():
+				var src=mi.mesh.surface_get_material(si)
+				if src is StandardMaterial3D:
+					var mm=src.duplicate()
+					mm.metallic=0.0; mm.roughness=0.88
+					var c=mm.albedo_color
+					if c.g>c.b and c.g>c.r: mm.albedo_color=Color(c.r*0.5,c.g*0.8,c.b*0.42,c.a)
+					mi.set_surface_override_material(si,mm)
 	var ap=inst.find_child("AnimationPlayer",true,false)
 	if ap:
 		for a in ap.get_animation_list():
@@ -150,9 +187,28 @@ func particles(parent,pos,color,count=42,spread=2.6,rise=1.1,size=0.055):
 	m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	q.material=m; p.draw_pass_1=q; parent.add_child(p); return p
 
+func falling_particles(parent,pos,color,count=36,spread=3.2,size=0.07):
+	var p=GPUParticles3D.new(); p.position=pos; p.amount=count; p.lifetime=4.2; p.preprocess=4.2
+	var pm=ParticleProcessMaterial.new()
+	pm.direction=Vector3(0.25,-1,0); pm.spread=26.0; pm.initial_velocity_min=0.22; pm.initial_velocity_max=0.5
+	pm.gravity=Vector3(0.14,-0.24,0); pm.scale_min=0.6; pm.scale_max=1.35
+	pm.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX; pm.emission_box_extents=Vector3(spread,0.3,spread*0.72)
+	pm.angular_velocity_min=-120.0; pm.angular_velocity_max=120.0
+	p.process_material=pm
+	var q=QuadMesh.new(); q.size=Vector2(size,size*0.72)
+	var m=StandardMaterial3D.new(); m.albedo_color=color; m.emission_enabled=true; m.emission=color; m.emission_energy_multiplier=0.85
+	m.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES; m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	q.material=m; p.draw_pass_1=q; parent.add_child(p); return p
+
+func burst(parent,pos,color,count=30):
+	var p=particles(parent,pos,color,count,0.55,1.35,0.075)
+	p.one_shot=true; p.explosiveness=0.92; p.lifetime=1.15; p.preprocess=0.0; p.restart()
+	return p
+
 func water_mat():
 	var sh=Shader.new()
-	sh.code="shader_type spatial; render_mode blend_mix, depth_prepass_alpha, cull_disabled; uniform vec4 deep: source_color = vec4(0.05,0.32,0.55,0.86); uniform vec4 shallow: source_color = vec4(0.35,0.78,0.92,0.72); void vertex(){ VERTEX.y += sin(VERTEX.x*2.1+TIME*1.7)*0.025 + cos(VERTEX.z*3.0+TIME*1.3)*0.02; } void fragment(){ float w = sin(UV.x*90.0+TIME*2.2)*sin(UV.y*70.0-TIME*1.6); ALBEDO = mix(deep.rgb, shallow.rgb, 0.5+0.5*w); ALPHA = mix(deep.a, shallow.a, 0.5+0.5*w); ROUGHNESS = 0.08; METALLIC = 0.25; SPECULAR = 0.9; NORMAL_MAP = vec3(0.5+0.18*sin(UV.x*120.0+TIME*2.0), 0.5+0.18*cos(UV.y*110.0-TIME*1.7), 1.0); }"
+	sh.code="shader_type spatial; render_mode blend_mix, depth_prepass_alpha, cull_disabled; uniform vec4 deep: source_color = vec4(0.05,0.32,0.55,0.86); uniform vec4 shallow: source_color = vec4(0.35,0.78,0.92,0.72); void vertex(){ VERTEX.y += sin(VERTEX.x*2.1+TIME*1.7)*0.025 + cos(VERTEX.z*3.0+TIME*1.3)*0.02; } void fragment(){ float w = sin(UV.x*90.0+TIME*2.2)*sin(UV.y*70.0-TIME*1.6); ALBEDO = mix(deep.rgb, shallow.rgb, 0.5+0.5*w); float foam = smoothstep(0.86,0.99,sin(UV.x*160.0+TIME*2.6)*sin(UV.y*130.0-TIME*2.0)); ALBEDO = mix(ALBEDO, vec3(1.0), foam*0.55); ALPHA = mix(deep.a, shallow.a, 0.5+0.5*w); ROUGHNESS = 0.08; METALLIC = 0.25; SPECULAR = 0.9; NORMAL_MAP = vec3(0.5+0.18*sin(UV.x*120.0+TIME*2.0), 0.5+0.18*cos(UV.y*110.0-TIME*1.7), 1.0); }"
 	var m=ShaderMaterial.new(); m.shader=sh; return m
 
 func add_mesh(parent,mesh,pos,c,rot=Vector3.ZERO,scale_v=Vector3.ONE,material=null):
@@ -231,7 +287,8 @@ func grass_patch(parent,center,spread,count,tall=0.42):
 	for i in count:
 		var p=center+Vector3(rng.randf_range(-spread.x,spread.x),0,rng.randf_range(-spread.z,spread.z))
 		var h=tall*rng.randf_range(0.7,1.35)
-		var blade=cone(parent,p+Vector3(0,h/2,0),0.045,h,Color(0.3,0.62,0.3).lightened(rng.randf_range(0,0.16)),Vector3(rng.randf_range(-.22,.22),0,rng.randf_range(-.22,.22)))
+		var blade=cone(parent,p+Vector3(0,h/2,0),0.065,h,Color.WHITE,Vector3(rng.randf_range(-.22,.22),0,rng.randf_range(-.22,.22)))
+		blade.material_override=grass_mat(Color(0.14,0.52,0.2).lightened(rng.randf_range(0,0.14)))
 		if i%4==0: animated.append({"node":blade,"base":blade.position,"speed":1.9,"phase":rng.randf()*6,"sway":0.03})
 
 func cloud(parent,pos,s=1.0):
@@ -266,7 +323,8 @@ func gear(parent,pos,r,c=Color(0.72,0.58,0.3)):
 func smoke(parent,pos):
 	for i in 5:
 		var p=pos+Vector3(i*0.13,i*0.34,0)
-		var s=sphere(parent,p,0.22+i*0.07,Color(0.94,0.94,0.96),Vector3(1.15,0.78,1),glass_mat(Color(0.94,0.94,0.96)))
+		var sm=StandardMaterial3D.new(); sm.albedo_color=Color(0.96,0.96,0.98,0.2); sm.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; sm.roughness=1.0; sm.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		var s=sphere(parent,p,0.17+i*0.055,Color(0.94,0.94,0.96),Vector3(1.15,0.78,1),sm)
 		animated.append({"node":s,"base":p,"speed":0.75+i*0.12,"phase":i*1.2,"sway":0.16})
 
 func window_glow(parent,pos,size=Vector2(0.3,0.42),rot_y=0.0):
@@ -303,41 +361,42 @@ func _ready():
 
 func build_world():
 	var sun=DirectionalLight3D.new(); sun.rotation_degrees=Vector3(-52,-32,0)
-	sun.light_color=Color(1,0.93,0.82); sun.light_energy=0.82; sun.shadow_enabled=true
+	sun.light_color=Color(1,0.9,0.76); sun.light_energy=0.9; sun.shadow_enabled=true
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance=60; add_child(sun)
 	var fill=DirectionalLight3D.new(); fill.rotation_degrees=Vector3(-35,55,0)
 	fill.light_color=Color(0.72,0.84,1); fill.light_energy=0.14; add_child(fill)
 	var env=WorldEnvironment.new(); var e=Environment.new()
-	var sky=Sky.new(); var sm=ProceduralSkyMaterial.new()
-	sm.sky_top_color=Color(0.12,0.38,0.82); sm.sky_horizon_color=Color(0.78,0.9,0.98)
-	sm.ground_bottom_color=Color(0.32,0.5,0.34); sm.ground_horizon_color=Color(0.72,0.86,0.9)
-	sm.sun_angle_max=18; sky.sky_material=sm
-	e.background_mode=Environment.BG_COLOR; e.background_color=Color(0.36,0.64,0.92); e.sky=sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(0.72,0.82,0.95); e.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
-	e.ambient_light_energy=0.38; e.tonemap_mode=Environment.TONE_MAPPER_ACES; e.tonemap_exposure=0.92; e.tonemap_white=1.05
-	e.adjustment_enabled=true; e.adjustment_saturation=1.22; e.adjustment_contrast=1.06
-	e.fog_enabled=true; e.fog_light_color=Color(0.78,0.88,0.96); e.fog_density=0.0022; e.fog_sky_affect=0.0; e.fog_light_energy=0.4
+	var sky=Sky.new(); var sky_sh=Shader.new()
+	sky_sh.code="shader_type sky; void sky(){ float h = clamp(EYEDIR.y, -0.12, 1.0); vec3 col = mix(vec3(0.78,0.88,1.0), vec3(0.32,0.66,0.98), smoothstep(-0.04,0.3,h)); col = mix(col, vec3(0.16,0.42,0.9), smoothstep(0.45,1.0,h)); float sun_d = max(dot(normalize(EYEDIR), normalize(vec3(-0.45,0.62,-0.64))),0.0); col += vec3(1.0,0.82,0.5)*pow(sun_d,180.0)*1.6 + vec3(1.0,0.78,0.52)*pow(sun_d,7.0)*0.34; vec2 cuv = EYEDIR.xz/(abs(EYEDIR.y)+0.28); float cl = sin(cuv.x*1.35+TIME*0.035)*sin(cuv.y*1.7-TIME*0.022)+sin((cuv.x+cuv.y)*2.6+TIME*0.05)*0.55; float cloud = smoothstep(0.82,1.38,cl)*smoothstep(0.03,0.3,h); col = mix(col, vec3(1.0,0.99,0.97), cloud*0.72); COLOR = col; }"
+	var sm=ShaderMaterial.new(); sm.shader=sky_sh; sky.sky_material=sm
+	e.background_mode=Environment.BG_SKY; e.sky=sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(0.72,0.82,0.95); e.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
+	e.ambient_light_energy=0.24; e.tonemap_mode=Environment.TONE_MAPPER_ACES; e.tonemap_exposure=0.92; e.tonemap_white=1.05
+	e.adjustment_enabled=true; e.adjustment_saturation=1.38; e.adjustment_contrast=1.05; e.adjustment_brightness=1.03
+	e.fog_enabled=true; e.fog_light_color=Color(0.98,0.84,0.78); e.fog_density=0.0009; e.fog_sky_affect=0.0; e.fog_light_energy=0.4
 	e.glow_enabled=false; e.glow_intensity=0.28; e.glow_strength=0.72; e.glow_bloom=0.08
 	env.environment=e; add_child(env)
-	cam=Camera3D.new(); cam.position=Vector3(0,15.2,18.2); cam.fov=56; add_child(cam); cam.look_at(Vector3(0,0,-0.9))
+	cam=Camera3D.new(); cam.position=Vector3(0,17.2,21.2); cam.fov=55; add_child(cam); cam.look_at(Vector3(0,0,-1.1))
 	# broad sculpted ground with rounded rim
-	var ground=rbox(self,Vector3(0,-0.42,0),Vector3(35,0.65,19.5),Color.WHITE)
+	var ground=rbox(self,Vector3(0,-0.42,0),Vector3(43,0.65,24.5),Color.WHITE)
 	for ch in ground.get_children(): ch.material_override=pbr_mat("grass001",Color(0.55,0.72,0.5),16.0)
-	particles(self,Vector3(0,0.7,0),Color(1,0.92,0.62,0.75),130,15.0,0.75,0.045)
-	for i in 46:
-		var x=-17+i*0.76
-		sphere(self,Vector3(x,-0.18,9.55),0.42,Color(0.38,0.62,0.34),Vector3(1.25,0.55,0.8))
-		sphere(self,Vector3(x,-0.18,-9.55),0.42,Color(0.32,0.55,0.32),Vector3(1.25,0.55,0.8))
+	particles(self,Vector3(0,0.8,0),Color(1,0.92,0.62,0.8),170,19.0,0.8,0.05)
+	falling_particles(self,Vector3(0,4.6,0),Color(1,0.78,0.88,0.85),80,18.0,0.075)
+	particles(self,Vector3(0,0.35,0),Color(0.65,0.9,1,0.8),70,17.0,1.15,0.045)
+	for i in 60:
+		var x=-22.5+i*0.76
+		sphere(self,Vector3(x,-0.18,12.7),0.42,Color(0.38,0.62,0.34),Vector3(1.25,0.55,0.8))
+		sphere(self,Vector3(x,-0.18,-12.7),0.42,Color(0.32,0.55,0.32),Vector3(1.25,0.55,0.8))
 	# layered smooth hills, background trees, clouds
-	for i in 11:
-		var x=-18+i*3.7; var h=1.5+sin(i*1.7)*0.55
-		sphere(self,Vector3(x,-0.55,-12.2),3.0,Color(0.3,0.55,0.36).lightened(0.035*(i%3)),Vector3(1.45,h/2.2,0.85))
-		sphere(self,Vector3(x+1.1,-0.2,-11.2),1.7,Color(0.36,0.62,0.38),Vector3(1.3,0.72,0.8))
-		if i%2==0: tree(self,Vector3(x+0.6,0.55,-10.9),0.95)
-	for i in 6: cloud(self,Vector3(-15+i*6,7.4+(i%2)*1.1,-13),1.25)
+	for i in 13:
+		var x=-23+i*3.9; var h=1.7+sin(i*1.7)*0.6
+		sphere(self,Vector3(x,-0.55,-15.6),3.4,Color(0.24,0.52,0.32).lightened(0.04*(i%3)),Vector3(1.5,h/2.2,0.9))
+		sphere(self,Vector3(x+1.2,-0.2,-14.3),1.9,Color(0.3,0.6,0.36),Vector3(1.35,0.75,0.85))
+		if i%2==0: tree(self,Vector3(x+0.6,0.6,-13.9),1.1)
+	for i in 7: cloud(self,Vector3(-19+i*6.4,8.8+(i%2)*1.3,-16),1.45)
 	# winding river: overlapping smooth discs + banks + sparkles
-	for i in 34:
-		var x=-16.5+i; var z=sin(i*0.42)*0.42
+	for i in 45:
+		var x=-22+i; var z=sin(i*0.42)*0.42
 		disc(self,Vector3(x,0.0,z),0.82,0.1,Color(0.3,0.62,0.86))
 		disc(self,Vector3(x,0.06,z),0.66,0.08,Color(0.45,0.76,0.94))
 		if i%3==0:
@@ -345,21 +404,26 @@ func build_world():
 			animated.append({"node":sp,"base":sp.position,"speed":2.4,"phase":i,"sway":0.18})
 		rock(self,Vector3(x,0.08,z+0.86),0.17,Color(0.62,0.6,0.55))
 		rock(self,Vector3(x+0.4,0.08,z-0.86),0.15,Color(0.58,0.57,0.52))
-	var river=MeshInstance3D.new(); var rpm=PlaneMesh.new(); rpm.size=Vector2(34,1.55); rpm.subdivide_width=96; rpm.subdivide_depth=8
+	var river=MeshInstance3D.new(); var rpm=PlaneMesh.new(); rpm.size=Vector2(45,1.9); rpm.subdivide_width=96; rpm.subdivide_depth=8
 	river.mesh=rpm; river.position=Vector3(0,0.14,0); river.material_override=water_mat(); add_child(river)
 	for side in 2:
 		for lane in 3:
-			var z = 4.1 if side==0 else -4.1
-			var center=Vector3(-8.6+lane*8.6,0,z)
-			var lg=rbox(self,center+Vector3(0,-0.02,0),Vector3(8.05,0.34,6.45),Color.WHITE)
+			var z = 5.4 if side==0 else -5.4
+			var center=Vector3(-11.4+lane*11.4,0,z)
+			var lg=rbox(self,center+Vector3(0,-0.02,0),Vector3(10.7,0.34,8.6),Color.WHITE)
 			for ch in lg.get_children(): ch.material_override=pbr_mat("grass001",Color(0.62,0.8,0.55),5.0)
-			grass_patch(self,center+Vector3(0,0.16,0),Vector3(3.75,0,2.9),54,0.38)
-			for i in 9:
-				flower(self,center+Vector3(rng.randf_range(-3.6,3.6),0.16,rng.randf_range(-2.8,2.8)),[Color(1,0.55,0.65),Color(1,0.86,0.35),Color(0.95,0.95,1)][i%3])
+			grass_patch(self,center+Vector3(0,0.16,0),Vector3(5.0,0,3.9),30,0.4)
+			for i in 7:
+				flower(self,center+Vector3(rng.randf_range(-4.8,4.8),0.16,rng.randf_range(-3.7,3.7)),[Color(1,0.55,0.65),Color(1,0.86,0.35),Color(0.95,0.95,1)][i%3])
 			butterfly(self,center+Vector3(rng.randf_range(-2.5,2.5),1.25,rng.randf_range(-2,2)),Color(0.95,0.62,0.85))
+			tree(self,center+Vector3(-4.7,0.15,-3.5),0.95)
+			tree(self,center+Vector3(4.8,0.15,3.6),0.8)
+			rock(self,center+Vector3(4.6,0.2,-3.4),0.42)
+			model(self,"plant_bushDetailed.glb",center+Vector3(-4.6,0.15,3.6),1.7,rng.randf()*6.28)
+			falling_particles(self,center+Vector3(0,3.4,0),Color(1,0.82,0.9,0.75),16,4.6,0.065)
 
 func build_deck():
-	deck_node=Node3D.new(); deck_node.position=Vector3(14.1,0.12,6.1); deck_node.rotation.y=0.38; add_child(deck_node)
+	deck_node=Node3D.new(); deck_node.position=Vector3(17.4,0.12,7.9); deck_node.scale=Vector3.ONE*1.35; deck_node.rotation.y=0.38; add_child(deck_node)
 	rbox(deck_node,Vector3(0,0.05,0),Vector3(1.75,0.12,2.45),Color(0.36,0.24,0.16))
 	for i in 18:
 		var c=rbox(deck_node,Vector3(sin(i*1.7)*0.018,0.14+i*0.052,cos(i*1.3)*0.018),Vector3(1.55,0.045,2.2),Color(0.94,0.9,0.82))
@@ -375,7 +439,7 @@ func build_deck():
 	label3d(deck_node,Vector3(0,1.72,0),"MAZZO",44)
 	animated.append({"node":deck_node,"base":deck_node.position,"speed":1.05,"phase":0,"sway":0.045})
 
-func lane_pos(side,lane): return Vector3(-8.6+lane*8.6, 0.15, 4.1 if side==0 else -4.1)
+func lane_pos(side,lane): return Vector3(-11.4+lane*11.4, 0.15, 5.4 if side==0 else -5.4)
 
 func decorate_terrain(node, card):
 	var name=card.name
@@ -386,13 +450,16 @@ func decorate_terrain(node, card):
 	elif name.contains("Campo") or name.contains("Campi"): ground_c=Color(0.68,0.58,0.32)
 	elif name.contains("Mercato"): ground_c=Color(0.8,0.68,0.46)
 	elif name.contains("Serra") or name.contains("Giardini"): ground_c=Color(0.4,0.74,0.42)
-	var tg=rbox(node,Vector3(0,0.03,0),Vector3(8.05,0.36,6.45),Color.WHITE)
+	var tg=rbox(node,Vector3(0,0.03,0),Vector3(10.7,0.36,8.6),Color.WHITE)
 	var tex="grass001"
 	if name.contains("Caverna") or name.contains("Purghe") or name.contains("Rovine"): tex="rock023"
 	elif name.contains("Campo") or name.contains("Campi") or name.contains("Mercato"): tex="ground037"
 	elif name.contains("Yorkweather") or name.contains("Centrale") or name.contains("Big EB"): tex="metal032"
 	for ch in tg.get_children(): ch.material_override=pbr_mat(tex,ground_c.lightened(0.55),5.0)
-	particles(node,Vector3(0,0.65,0),Color(1,0.9,0.58,0.7),34,3.4,0.9,0.04)
+	var el0=identity(card)[0]
+	particles(node,Vector3(0,0.8,0),Color(EL_COLORS[el0].r,EL_COLORS[el0].g,EL_COLORS[el0].b,0.85),52,4.6,1.0,0.055)
+	falling_particles(node,Vector3(0,3.8,0),Color(1,0.8,0.9,0.8) if el0 in ["Botanico","Luce"] else Color(0.75,0.85,1,0.75),30,4.4,0.07)
+	unique_landmark(node,card)
 	# stepping-stone path + wooden fences with rails
 	for i in 9:
 		var z=-2.75+i*0.68
@@ -409,10 +476,10 @@ func decorate_terrain(node, card):
 		for i in 6:
 			tree(node,Vector3(-3.0+i*1.18,0.18,-2.15+(i%2)*0.42),0.92+(i%3)*0.13,Color(0.23,0.54,0.29).lightened(0.04*(i%3)))
 		tree(node,Vector3(3.15,0.18,2.25),0.78,Color(0.3,0.62,0.32))
-		grass_patch(node,Vector3(0,0.2,0.7),Vector3(3.7,0,2.25),90,0.48)
-		for i in 34:
-			flower(node,Vector3(rng.randf_range(-3.7,3.7),0.2,rng.randf_range(-2.7,2.7)),[Color(1,0.52,0.64),Color(1,0.86,0.32),Color(0.96,0.96,1),Color(0.72,0.58,0.98)][i%4])
-		for i in 3: cloud(node,Vector3(-2.4+i*2.4,3.65,-1.7),0.82)
+		grass_patch(node,Vector3(0,0.2,0.7),Vector3(4.9,0,3.1),58,0.56)
+		for i in 20:
+			flower(node,Vector3(rng.randf_range(-4.9,4.9),0.2,rng.randf_range(-3.6,3.6)),[Color(1,0.52,0.64),Color(1,0.86,0.32),Color(0.96,0.96,1),Color(0.72,0.58,0.98)][i%4])
+		for i in 3: cloud(node,Vector3(-2.4+i*2.4,4.7,-1.7),0.66)
 		for i in 3: butterfly(node,Vector3(-2.2+i*2.1,1.35,0.9-i*0.5),[Color(0.96,0.62,0.85),Color(0.55,0.78,1),Color(1,0.82,0.35)][i])
 		# little pond with reeds
 		disc(node,Vector3(-2.85,0.24,2.15),0.72,0.08,Color(0.42,0.74,0.9))
@@ -491,9 +558,21 @@ func build_creature_node(card):
 	if card.name.contains("Maiale"):
 		model(n,"pig.glb",Vector3(0,0.02,0),0.82,PI/2)
 		particles(n,Vector3(0,1.25,0),Color(1,0.72,0.82,0.8),16,0.7,0.7,0.04)
-	elif card.subtype.contains("Robot") or card.subtype.contains("Ingegnere"):
-		model(n,"robot.glb",Vector3(0,0.02,0),0.92,0.0)
-		particles(n,Vector3(0,1.7,0),Color(0.45,0.9,1,0.8),18,0.75,0.8,0.04)
+	elif card.name.contains("Vagabondo"):
+		model(n,"robot.glb",Vector3(0,0.02,0),0.98,0.0)
+		particles(n,Vector3(0,1.8,0),Color(1,0.85,0.45,0.85),22,0.85,0.85,0.045)
+	elif card.name.contains("Imperfect"):
+		# G.R. Imperfect Machine: piccolo robot procedurale unico, antenna rotta
+		rbox(n,Vector3(0,0.78,0),Vector3(0.92,1.05,0.72),Color(0.72,0.74,0.78))
+		rbox(n,Vector3(0,1.62,0),Vector3(0.78,0.62,0.66),Color(0.8,0.82,0.86))
+		for dx in [-0.18,0.18]: sphere(n,Vector3(dx,1.7,0.36),0.09,Color(1,0.42,0.38),Vector3.ONE,glow_mat(Color(1,0.4,0.36),1.6))
+		beam(n,Vector3(0,1.95,0),Vector3(0.34,2.42,0),0.035,Color(0.45,0.47,0.52))
+		sphere(n,Vector3(0.38,2.48,0),0.1,Color(1,0.42,0.38),Vector3.ONE,glow_mat(Color(1,0.4,0.36),1.8))
+		gear(n,Vector3(0,0.82,0.42),0.3)
+		for sx in [-1,1]:
+			capsule(n,Vector3(sx*0.62,0.82,0),0.13,0.72,Color(0.62,0.65,0.7),Vector3(0,0,sx*0.3))
+			capsule(n,Vector3(sx*0.26,0.18,0),0.15,0.36,Color(0.55,0.58,0.64))
+		particles(n,Vector3(0,1.6,0),Color(1,0.62,0.4,0.85),20,0.8,0.9,0.04)
 	elif card.subtype.contains("Vegetale") or card.name.contains("verdura") or card.name.contains("Arbusto") or card.name.contains("Florucertola") or card.name.contains("Negania") or card.name.contains("Bombospino"):
 		var green=Color(0.36,0.68,0.32); var green_d=Color(0.25,0.52,0.27)
 		capsule(n,Vector3(0,0.72,0),0.2,1.25,green_d)
@@ -531,7 +610,10 @@ func build_creature_node(card):
 		for sx in [-1,1]: capsule(n,Vector3(sx*0.62,1.05,0.08),0.11,0.62,Color.WHITE,Vector3(0,0,sx*0.75)).material_override=ghost
 	else:
 		# detailed humanoid / beast
-		var cloth=main_c.lightened(0.18); var skin=Color(0.96,0.8,0.65)
+		var cloth=main_c.darkened(0.08) if ids[0]!="Generico" else Color(0.55,0.42,0.3)
+		if card.name=="Ingegnere": cloth=Color(0.3,0.52,0.82)
+		elif card.name=="Agricoltore solitario": cloth=Color(0.38,0.68,0.36)
+		var skin=Color(0.96,0.8,0.65)
 		capsule(n,Vector3(0,0.98,0),0.43,1.32,cloth)
 		torus(n,Vector3(0,0.78,0),0.34,0.46,Color(0.48,0.34,0.2),Vector3(PI/2,0,0))
 		sphere(n,Vector3(0,1.88,0),0.39,skin)
@@ -554,6 +636,7 @@ func build_creature_node(card):
 		# backpack / satchel
 		rbox(n,Vector3(0,1.05,-0.48),Vector3(0.58,0.72,0.28),Color(0.58,0.42,0.28))
 		_leaf(n,Vector3(0.12,1.52,-0.52),0.18,Color(0.4,0.72,0.36),Vector3(0,0,0.5))
+	unique_creature_accessory(n,card)
 	label3d(n,Vector3(0,3.05,0),card.name,42)
 	var stat=label3d(n,Vector3(0,0.2,0.92),"%d / %d"%[card.atk,card.hp],64,Color(1,0.95,0.6))
 	n.set_meta("stat_label",stat)
@@ -638,7 +721,249 @@ func build_structure_node(card):
 		window_glow(n,Vector3(0.62,1.25,0.52),Vector2(0.28,0.4))
 		for i in 5: rock(n,Vector3(-0.95+i*0.48,0.16,0.92),0.2,Color(0.62,0.6,0.55))
 		grass_patch(n,Vector3(0,0.08,1.0),Vector3(1.0,0,0.28),24,0.34)
+	unique_structure_accessory(n,card)
 	label3d(n,Vector3(0,3.35,0),card.name,40)
+	return n
+
+
+# ---------- modelli unici per carta (nessuna coppia condivide modello) ----------
+func unique_landmark(node,card):
+	var n=Node3D.new(); n.position=Vector3(4.15,0.18,-3.15); node.add_child(n)
+	match card.name:
+		"Praterie":
+			disc(n,Vector3(0,0.1,0),0.85,0.12,Color(0.5,0.8,0.95))
+			for i in 6: flower(n,Vector3(cos(i*1.05)*0.95,0.24,sin(i*1.05)*0.95),[Color(1,0.6,0.75),Color(1,0.88,0.4)][i%2])
+		"Campo agricolo":
+			cyl(n,Vector3(0,0.55,0),0.09,1.1,Color(0.5,0.36,0.22))
+			sphere(n,Vector3(0,1.35,0),0.42,Color(0.95,0.78,0.42))
+			disc(n,Vector3(0,1.68,0),0.62,0.08,Color(0.92,0.74,0.36))
+		"Campi giurati":
+			for i in 3:
+				cyl(n,Vector3(-0.7+i*0.7,0.85,0),0.05,1.7,Color(0.5,0.36,0.22))
+				var f=rbox(n,Vector3(-0.38+i*0.7,1.48,0),Vector3(0.62,0.36,0.04),[Color(0.35,0.75,0.42),Color(1,0.84,0.35),Color(0.96,0.55,0.65)][i])
+				animated.append({"node":f,"base":f.position,"speed":3.2,"phase":i,"sway":0.07})
+		"Serra di Yuva":
+			sphere(n,Vector3(0,0.75,0),0.85,Color.WHITE,Vector3(1,0.9,1),glass_mat(Color(0.72,0.96,0.88)))
+			tree(n,Vector3(0,0.1,0),0.55)
+		"Mercato":
+			rbox(n,Vector3(0,0.45,0),Vector3(1.7,0.9,1.1),Color(0.94,0.86,0.72))
+			for i in 5: cone(n,Vector3(-0.72+i*0.36,1.18,0),0.24,0.55,Color(0.92,0.38,0.38) if i%2 else Color(1,0.97,0.9))
+			for i in 5: sphere(n,Vector3(-0.6+i*0.3,0.98,0.42),0.14,[Color(0.94,0.38,0.38),Color(1,0.72,0.3),Color(0.5,0.82,0.45)][i%3])
+		"Giardini superiori":
+			for i in 3:
+				disc(n,Vector3(0,0.18+i*0.34,0),1.05-i*0.26,0.3,Color(0.42,0.74,0.42).lightened(i*0.06))
+				for j in 6: flower(n,Vector3(cos(j*1.05)*(0.95-i*0.26),0.42+i*0.34,sin(j*1.05)*(0.95-i*0.26)),Color(1,0.68,0.82))
+		"Promontorio Fatato":
+			rock(n,Vector3(0,0.5,0),1.05)
+			tree(n,Vector3(0,0.85,0),0.8)
+			particles(n,Vector3(0,1.9,0),Color(0.72,0.95,1,0.95),30,0.9,0.8,0.05)
+		"Purghe di Porcupine":
+			for i in 11:
+				var a=i*0.57
+				cone(n,Vector3(cos(a)*0.62,0.55,sin(a)*0.62),0.07,1.15,Color(0.36,0.28,0.26),Vector3(sin(a)*0.5,0,-cos(a)*0.5))
+			sphere(n,Vector3(0,0.42,0),0.55,Color(0.48,0.38,0.34),Vector3(1.15,0.75,1))
+		"Luria (Citta)":
+			sphere(n,Vector3(0,1.15,0),0.72,Color(0.95,0.72,0.36),Vector3(1,0.8,1))
+			cyl(n,Vector3(0,0.45,0),0.62,0.9,Color(0.97,0.93,0.84),Vector3.ZERO,0.55)
+			sphere(n,Vector3(0,1.95,0),0.16,Color(1,0.88,0.45),Vector3.ONE,glow_mat(Color(1,0.86,0.42),1.8))
+		"Rovine proibite":
+			for i in 3:
+				var col=cyl(n,Vector3(-0.7+i*0.7,0.65,0),0.24,1.3-i*0.28,Color(0.86,0.83,0.76),Vector3(0,0,(i-1)*0.09))
+				disc(n,Vector3(-0.7+i*0.7,1.36-i*0.28,0),0.32,0.14,Color(0.78,0.75,0.68))
+			particles(n,Vector3(0,1.5,0),Color(1,0.84,0.45,0.9),24,1.0,0.7,0.05)
+		"Foresta degli spiriti animali":
+			pine_landmark(n)
+			var ghost=sphere(n,Vector3(0.75,1.15,0.3),0.42,Color.WHITE,Vector3(1,1.2,1),glass_mat(Color(0.8,0.94,1)))
+			animated.append({"node":ghost,"base":ghost.position,"speed":1.5,"phase":0,"sway":0.18})
+		"Monti dei miracoli":
+			cone(n,Vector3(0,1.05,0),1.05,2.1,Color(0.68,0.74,0.9))
+			cone(n,Vector3(0,1.92,0),0.42,0.75,Color(1,1,1))
+			particles(n,Vector3(0,2.35,0),Color(1,0.9,0.55,0.95),30,0.7,0.7,0.05)
+		"Yorkweather City":
+			rbox(n,Vector3(0,0.95,0),Vector3(0.85,1.9,0.85),Color(0.82,0.86,0.94))
+			disc(n,Vector3(0,1.62,0.46),0.34,0.07,Color(1,0.94,0.78))
+			beam(n,Vector3(0,1.62,0.52),Vector3(0.2,1.78,0.52),0.03,Color(0.3,0.3,0.36))
+			beam(n,Vector3(0,1.62,0.52),Vector3(-0.14,1.44,0.52),0.03,Color(0.3,0.3,0.36))
+			cone(n,Vector3(0,2.25,0),0.62,0.72,Color(0.42,0.48,0.62))
+		"Centrale di produzione R-13":
+			gear(n,Vector3(0,0.95,0),0.72)
+			cyl(n,Vector3(0.85,0.85,-0.3),0.2,1.7,Color(0.58,0.62,0.7),Vector3.ZERO,0.16)
+			smoke(n,Vector3(0.85,1.85,-0.3))
+		"Big EB 7600":
+			rbox(n,Vector3(0,0.72,0),Vector3(1.9,1.44,1.2),Color(0.66,0.7,0.78))
+			for i in 3: gear(n,Vector3(-0.6+i*0.6,0.72,0.66),0.27)
+			label3d(n,Vector3(0,1.72,0),"EB 7600",44,Color(1,0.92,0.66))
+		_:
+			flower(n,Vector3.ZERO,Color(1,0.7,0.85))
+	return n
+
+func pine_landmark(n):
+	for i in 3:
+		var x=-0.75+i*0.75
+		cyl(n,Vector3(x,0.3,0),0.09,0.6,Color(0.45,0.32,0.2))
+		cone(n,Vector3(x,1.15,0),0.58,1.7,Color(0.2,0.52,0.34))
+		cone(n,Vector3(x,1.75,0),0.42,1.25,Color(0.24,0.58,0.38))
+
+func unique_creature_accessory(n,card):
+	match card.name:
+		"Maiale":
+			# fiocco rosa unico
+			for sx in [-1,1]: sphere(n,Vector3(0.32+sx*0.16,1.62,0.28),0.14,Color(0.96,0.45,0.66),Vector3(1.25,0.7,0.7))
+			sphere(n,Vector3(0.32,1.62,0.34),0.09,Color(0.9,0.3,0.52))
+		"Agricoltore solitario":
+			beam(n,Vector3(0.78,0.25,0.25),Vector3(1.12,1.15,0.25),0.04,Color(0.5,0.36,0.22))
+			box(n,Vector3(1.18,1.22,0.25),Vector3(0.34,0.07,0.2),Color(0.72,0.76,0.82))
+			sphere(n,Vector3(-0.72,0.32,0.42),0.3,Color(0.92,0.76,0.4),Vector3(1,0.72,1))
+		"Botanico zombie":
+			rbox(n,Vector3(-0.78,0.95,0.42),Vector3(0.5,0.68,0.14),Color(0.62,0.24,0.26))
+			box(n,Vector3(-0.78,0.95,0.5),Vector3(0.06,0.62,0.03),Color(0.95,0.9,0.78))
+			particles(n,Vector3(0,2.2,0),Color(0.65,1,0.6,0.85),18,0.7,0.7,0.045)
+		"Piccolo uomo verdura":
+			n.scale=Vector3.ONE*0.78
+			flower(n,Vector3(0.62,0.55,0.5),Color(1,0.62,0.78))
+		"Grande uomo verdura":
+			n.scale=Vector3.ONE*1.22
+			for i in 5: sphere(n,Vector3(-0.6+i*0.3,2.42,0.18),0.13,Color(1,0.84,0.35))
+		"Cavalier Arbusto":
+			var shield=rbox(n,Vector3(0.82,1.05,0.42),Vector3(0.14,1.05,0.78),Color(0.78,0.84,0.92))
+			flower(n,Vector3(0.92,1.15,0.42),Color(0.4,0.78,0.45))
+			beam(n,Vector3(-0.82,0.7,0.42),Vector3(-1.18,1.95,0.42),0.045,Color(0.86,0.9,0.96))
+			cone(n,Vector3(0,2.62,0),0.16,0.62,Color(0.95,0.45,0.5))
+		"Bombospino":
+			for i in 5: sphere(n,Vector3(-0.55+i*0.28,2.28,0.1),0.14,Color(0.62,0.44,0.28))
+		"Florucertola":
+			for i in 5: cone(n,Vector3(-0.62+i*0.3,2.18,0),0.13,0.44,Color(0.96,0.62,0.78))
+			beam(n,Vector3(-0.55,0.45,-0.3),Vector3(-1.35,0.22,-0.65),0.1,Color(0.42,0.72,0.42))
+		"Negania dei Fiori":
+			for i in 7:
+				var a=i*0.9
+				flower(n,Vector3(cos(a)*0.72,2.3+sin(a)*0.16,sin(a)*0.72),Color(0.96,0.6,0.82))
+			beam(n,Vector3(0.3,0.5,-0.3),Vector3(1.15,0.85,-0.7),0.11,Color(0.4,0.72,0.48))
+			sphere(n,Vector3(1.28,0.92,-0.75),0.3,Color(0.48,0.8,0.55),Vector3(1.25,0.85,1))
+		"Draghetto del frutteto":
+			for sx in [-1,1]:
+				var wing=sphere(n,Vector3(sx*0.92,1.72,-0.28),0.62,Color(0.98,0.76,0.84),Vector3(1.25,0.72,0.16),glass_mat(Color(0.98,0.76,0.84)))
+				wing.rotation.z=sx*0.5
+				cone(n,Vector3(sx*0.3,2.62,0),0.11,0.48,Color(0.98,0.94,0.82),Vector3(0,0,-sx*0.25))
+			for i in 4: sphere(n,Vector3(-0.72,0.42+i*0.3,0.48),0.13,Color(0.94,0.36,0.36))
+		"V.C. 34 Il Vagabondo":
+			rbox(n,Vector3(0,1.35,-0.62),Vector3(0.78,0.95,0.4),Color(0.78,0.42,0.34))
+			disc(n,Vector3(0,2.62,0),0.62,0.08,Color(0.95,0.78,0.4))
+			cone(n,Vector3(0,2.88,0),0.46,0.5,Color(0.95,0.78,0.4))
+			beam(n,Vector3(0.88,0.25,0.3),Vector3(1.05,1.9,0.3),0.045,Color(0.5,0.36,0.22))
+		"Ingegnere":
+			# casco giallo + chiave inglese, umanoide unico (niente robot condiviso)
+			sphere(n,Vector3(0,2.24,0),0.44,Color(0.98,0.8,0.28),Vector3(1,0.62,1))
+			disc(n,Vector3(0,2.16,0),0.58,0.07,Color(0.95,0.74,0.24))
+			beam(n,Vector3(-0.78,0.62,0.42),Vector3(-1.18,1.32,0.42),0.055,Color(0.72,0.76,0.82))
+			torus(n,Vector3(-1.24,1.42,0.42),0.13,0.22,Color(0.72,0.76,0.82))
+			gear(n,Vector3(0.86,0.55,0.45),0.3)
+	return n
+
+func unique_structure_accessory(n,card):
+	match card.name:
+		"Granaio":
+			particles(n,Vector3(0,2.9,0),Color(1,0.88,0.5,0.85),18,1.0,0.7,0.045)
+		"Casa fungo":
+			for i in 6: flower(n,Vector3(-1.0+i*0.4,0.18,1.05),Color(1,0.66,0.78))
+		"Caverna":
+			# arco roccioso unico davanti alla torre generica: copre e distingue
+			for i in 7:
+				var a=PI*i/6
+				rock(n,Vector3(cos(a)*1.05,0.35+sin(a)*1.55,0.95),0.52)
+			sphere(n,Vector3(0,0.85,0.9),0.72,Color(0.08,0.08,0.12),Vector3(1,1.18,0.4))
+			for i in 4:
+				var cr=cone(n,Vector3(-0.95+i*0.62,0.42,1.15),0.13,0.62,Color(0.62,0.86,1))
+				cr.material_override=glow_mat(Color(0.55,0.85,1),0.9)
+		"Sede del seme":
+			sphere(n,Vector3(0,1.0,0.55),0.46,Color(0.62,0.44,0.28),Vector3(0.85,1.2,0.85))
+			beam(n,Vector3(0,1.42,0.55),Vector3(0,1.95,0.55),0.05,Color(0.42,0.74,0.42))
+			flower(n,Vector3(0,2.08,0.55),Color(0.96,0.62,0.82))
+		"Falciatore per disabilitazioni":
+			particles(n,Vector3(1.2,2.1,0.7),Color(0.85,0.95,1,0.9),20,0.6,0.7,0.045)
+		"Triste castello di Caroto":
+			# castello-carota arancione: torri laterali a carota
+			for sx in [-1,1]:
+				cone(n,Vector3(sx*1.05,1.05,0.25),0.52,2.1,Color(0.95,0.55,0.28),Vector3(PI,0,0))
+				for i in 5: _leaf(n,Vector3(sx*1.05+cos(i*1.26)*0.28,2.28,0.25+sin(i*1.26)*0.28),0.2,Color(0.4,0.76,0.4),Vector3(0.4,i*1.26,0.5))
+			particles(n,Vector3(0,3.2,0),Color(0.72,0.82,1,0.8),16,0.9,0.5,0.045)
+		"Fonderia BioTech":
+			particles(n,Vector3(0,2.6,0.6),Color(1,0.66,0.34,0.95),30,0.9,1.1,0.05)
+		"Raffinamento BioTech":
+			for i in 3:
+				var tube=cyl(n,Vector3(-0.72+i*0.72,2.15,0.35),0.24,0.95,Color.WHITE,Vector3.ZERO,0.2)
+				tube.material_override=glass_mat(Color(0.72,0.92,1))
+				sphere(n,Vector3(-0.72+i*0.72,1.95,0.35),0.18,Color(0.5,0.9,0.62),Vector3.ONE,glow_mat(Color(0.45,0.92,0.58),1.2))
+	return n
+
+func build_magic_node(card):
+	var n=Node3D.new()
+	disc(n,Vector3(0,0.04,0),0.62,0.04,Color(0.2,0.32,0.2))
+	var el=EL_COLORS[identity(card)[0]]
+	match card.name:
+		"Semitrappola":
+			sphere(n,Vector3(0,0.62,0),0.62,Color(0.52,0.8,0.42),Vector3(1.15,0.82,1))
+			for i in 8: cone(n,Vector3(-0.52+i*0.15,1.08,0.34),0.07,0.4,Color(1,0.98,0.9))
+			beam(n,Vector3(0,1.08,0),Vector3(0,1.62,0),0.045,Color(0.4,0.72,0.4))
+			flower(n,Vector3(0,1.78,0),Color(1,0.88,0.42))
+		"Confinamento":
+			for i in 6:
+				var a=i*TAU/6
+				beam(n,Vector3(cos(a)*0.58,0.05,sin(a)*0.58),Vector3(cos(a)*0.58,1.65,sin(a)*0.58),0.04,Color(0.42,0.46,0.56))
+			torus(n,Vector3(0,1.68,0),0.48,0.62,Color(0.42,0.46,0.56),Vector3(PI/2,0,0))
+			sphere(n,Vector3(0,0.92,0.62),0.2,Color(0.95,0.8,0.36),Vector3.ONE,glow_mat(Color(1,0.84,0.4),1.2))
+		"Rosario":
+			for i in 18:
+				var a=i*TAU/18
+				sphere(n,Vector3(cos(a)*0.62,1.05+sin(a)*0.62,0),0.11,Color(0.92,0.44,0.34))
+			beam(n,Vector3(0,0.42,0),Vector3(0,-0.05,0),0.04,Color(0.78,0.62,0.34))
+			beam(n,Vector3(-0.22,0.22,0),Vector3(0.22,0.22,0),0.04,Color(0.78,0.62,0.34))
+		"Olio per guarnizioni":
+			rbox(n,Vector3(0,0.72,0),Vector3(0.78,1.25,0.62),Color(0.74,0.8,0.88))
+			beam(n,Vector3(0.18,1.35,0),Vector3(0.78,1.82,0),0.07,Color(0.6,0.66,0.76))
+			sphere(n,Vector3(0.84,1.9,0),0.13,Color(1,0.82,0.34),Vector3.ONE,glow_mat(Color(1,0.82,0.36),1.4))
+			gear(n,Vector3(0,0.72,0.36),0.3)
+		"Sacca di Poter":
+			sphere(n,Vector3(0,0.72,0),0.68,Color(0.7,0.52,0.34),Vector3(1,1.08,1))
+			torus(n,Vector3(0,1.42,0),0.24,0.36,Color(0.92,0.78,0.44),Vector3(PI/2,0,0))
+			flower(n,Vector3(0,0.82,0.62),Color(0.66,0.96,0.74))
+		"Florealizzazione":
+			sphere(n,Vector3(0,0.95,0),0.55,Color(0.8,0.8,0.84),Vector3(1,1.08,1))
+			for i in 8:
+				var a=i*TAU/8
+				flower(n,Vector3(cos(a)*0.66,0.95+sin(a)*0.6,0.32),Color(0.96,0.62,0.82))
+		"Aggrovigliare":
+			for i in 5:
+				var t=torus(n,Vector3(0,0.35+i*0.3,0),0.42+i*0.07,0.56+i*0.07,Color(0.36,0.72,0.4),Vector3(PI/2+i*0.22,0,i*0.4))
+				animated.append({"node":t,"base":t.position,"speed":1.8,"phase":i,"sway":0.05})
+			flower(n,Vector3(0.62,1.72,0.3),Color(0.96,0.66,0.84))
+		"Parassita del maiale":
+			for i in 6:
+				sphere(n,Vector3(-0.65+i*0.26,0.62+sin(i*1.2)*0.22,0),0.2,Color(0.58,0.84,0.46))
+			sphere(n,Vector3(0.82,0.92,0),0.26,Color(0.66,0.9,0.52))
+			for dx in [-0.09,0.09]: sphere(n,Vector3(0.98,1.02,dx),0.045,Color(0.2,0.3,0.2))
+		"Ripristino del Paesaggio":
+			for i in 3:
+				var t=torus(n,Vector3(0,1.05,0),0.34+i*0.24,0.46+i*0.24,[Color(0.55,0.82,1),Color(0.58,0.88,0.58),Color(1,0.88,0.5)][i])
+				animated.append({"node":t,"base":t.position,"speed":0,"phase":0,"sway":0,"spin":0.7+i*0.3})
+			tree(n,Vector3(0,0.05,0),0.62)
+		"Carnificazione":
+			sphere(n,Vector3(0,0.78,0),0.72,Color(0.94,0.6,0.62),Vector3(1.18,0.86,1))
+			for i in 7: sphere(n,Vector3(rng.randf_range(-0.55,0.55),rng.randf_range(0.5,1.15),0.55),0.18,Color(0.98,0.74,0.76))
+			for dx in [-0.26,0.26]: sphere(n,Vector3(dx,0.95,0.66),0.07,Color(0.48,0.2,0.24))
+		"Lilla oscuro":
+			tree(n,Vector3(0,0.05,0),0.92,Color(0.66,0.52,0.9))
+			particles(n,Vector3(0,2.0,0),Color(0.82,0.66,1,0.95),34,1.0,0.8,0.055)
+		"Cubo convertitore verde":
+			var cube=rbox(n,Vector3(0,0.92,0),Vector3(1.05,1.05,1.05),Color(0.42,0.86,0.54))
+			cube.rotation=Vector3(0.5,0.7,0.2)
+			gear(n,Vector3(0,0.92,0.62),0.34,Color(0.92,0.98,0.9))
+			animated.append({"node":cube,"base":cube.position,"speed":1.4,"phase":0,"sway":0.1,"spin":0.55})
+		_:
+			sphere(n,Vector3(0,1.0,0),0.5,el,Vector3.ONE,glow_mat(el,1.3))
+	particles(n,Vector3(0,1.25,0),Color(el.r,el.g,el.b,0.9),26,0.85,0.9,0.05)
+	label3d(n,Vector3(0,2.45,0),card.name,38)
+	animated.append({"node":n,"base":Vector3.ZERO,"speed":1.7,"phase":rng.randf()*6,"sway":0.06,"bob_only":true})
 	return n
 
 
@@ -686,6 +1011,7 @@ func find_card(n):
 	return null
 
 func draw_cards(side,n):
+	if side==0 and n>0: play_sfx("draw")
 	for i in n:
 		if players[side].deck.is_empty(): players[side].life-=1; log_msg("Mazzo finito: -1 vita")
 		else: players[side].hand.append(players[side].deck.pop_back())
@@ -707,18 +1033,21 @@ func place_terrain(side,lane,card,free=false):
 	pickables.append({"node":node,"kind":"Terreno","side":side,"lane":lane,"ref":st})
 	# pop-in animation
 	node.scale=Vector3(0.2,0.2,0.2)
-	var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE,0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.34,1.12,1.36),0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	burst(self,node.position+Vector3(0,1.2,0),Color(1,0.88,0.6,0.95),44)
+	play_sfx("terrain",-5.0)
 	return st
 
 func spawn_structure(side,lane,card,free=false):
 	var st=players[side].lanes[lane]; if not st: return null
 	if st.structures.size()>=st.card.slots: log_msg("Nessuno slot struttura libero"); return null
 	var node=build_structure_node(card)
-	node.position=lane_pos(side,lane)+Vector3(-2.6+st.structures.size()*2.4,0.15,-1.7 if side==0 else 1.7)
+	node.position=lane_pos(side,lane)+Vector3(-3.6+st.structures.size()*3.3,0.15,-2.4 if side==0 else 2.4)
 	add_child(node)
 	var s={"card":card,"node":node,"hits":0,"max_hits":3 if card.defensive else 2,"covered":[]}
+	play_sfx("structure",-6.0)
 	st.structures.append(s); pickables.append({"node":node,"kind":"Struttura","side":side,"lane":lane,"ref":s})
-	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.3,1.3,1.3),0.45).set_trans(Tween.TRANS_BACK)
+	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.55,1.55,1.55),0.45).set_trans(Tween.TRANS_BACK)
 	return s
 
 func spawn_creature(side,lane,card,free=false):
@@ -728,11 +1057,15 @@ func spawn_creature(side,lane,card,free=false):
 	if not ok: log_msg("Identita' di mana non compresa nel terreno"); return null
 	var node=build_creature_node(card)
 	var idx=st.creatures.size()
-	node.position=lane_pos(side,lane)+Vector3(-1.8+idx*1.7,0.15,0.7 if side==0 else -0.7)
+	node.position=lane_pos(side,lane)+Vector3(-2.7+idx*2.5,0.15,1.15 if side==0 else -1.15)
 	add_child(node)
 	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane}
+	play_sfx("creature",-6.0)
 	st.creatures.append(cr); pickables.append({"node":node,"kind":"Creatura","side":side,"lane":lane,"ref":cr})
-	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3(1.3,1.3,1.3),0.45).set_trans(Tween.TRANS_BACK)
+	var target_s=1.55
+	if card.name=="Piccolo uomo verdura": target_s=1.18
+	elif card.name=="Grande uomo verdura": target_s=1.9
+	node.scale=Vector3(0.3,0.3,0.3); var tw=create_tween(); tw.tween_property(node,"scale",Vector3.ONE*target_s,0.45).set_trans(Tween.TRANS_BACK)
 	return cr
 
 func can_pay(side,cost):
@@ -787,6 +1120,9 @@ func floating_label(pos,size=30):
 
 func build_ui():
 	ui=CanvasLayer.new(); add_child(ui)
+	var vig=ColorRect.new(); vig.set_anchors_preset(Control.PRESET_FULL_RECT); vig.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var vsh=Shader.new(); vsh.code="shader_type canvas_item; void fragment(){ vec2 uv = UV - 0.5; float d = length(uv*vec2(1.25,1.0)); float v = smoothstep(0.52,0.92,d); COLOR = vec4(0.16,0.1,0.22, v*0.34); }"
+	var vm=ShaderMaterial.new(); vm.shader=vsh; vig.material=vm; ui.add_child(vig)
 	life_label=floating_label(Vector2(28,16),36)
 	phase_label=floating_label(Vector2(1280,14),38)
 	mana_label=floating_label(Vector2(28,64),29)
@@ -848,6 +1184,8 @@ func refresh_ui():
 		tr.mouse_filter=Control.MOUSE_FILTER_STOP
 		var idx=i; var base_pos=tr.position
 		tr.mouse_entered.connect(func():
+			var now=Time.get_ticks_msec()
+			if now-last_hover_sfx>140: last_hover_sfx=now; play_sfx("hover",-14.0)
 			tr.z_index=50; var tw=create_tween(); tw.set_parallel(true)
 			tw.tween_property(tr,"position",base_pos+Vector2(0,-95),0.18)
 			tw.tween_property(tr,"scale",Vector2(1.28,1.28),0.18)
@@ -860,9 +1198,11 @@ func refresh_ui():
 			tw.tween_property(tr,"rotation_degrees",spread*5,0.18))
 		tr.gui_input.connect(func(ev):
 			if ev is InputEventMouseButton and ev.pressed:
+				play_sfx("click",-8.0)
 				selected_hand=idx; show_card(players[0].hand[idx]); log_msg("Selezionata %s: clicca una tua lane"%c.name))
 		hand_layer.add_child(tr)
 	if players[0].life<=0 or players[1].life<=0:
+		if not game_over: play_sfx("victory" if players[1].life<=0 else "defeat",-4.0)
 		game_over=true; phase_label.text="VITTORIA!" if players[1].life<=0 else "SCONFITTA"
 
 func play_selected_on_lane(lane):
@@ -883,11 +1223,17 @@ func play_selected_on_lane(lane):
 	elif card.kind=="Magia trappola":
 		var st=players[0].lanes[lane]
 		if st and st.trap==null:
-			st.trap=card; var n=box(self,lane_pos(0,lane)+Vector3(2.2,0.5,1.8),Vector3(0.9,0.12,1.3),Color(0.15,0.12,0.2)); n.rotation.y=0.4; done=true
+			st.trap=card; var n=build_magic_node(card); n.position=lane_pos(0,lane)+Vector3(3.4,0.15,2.6); add_child(n); done=true
 		else: log_msg("Massimo 1 trappola per terreno")
 	elif card.kind.begins_with("Magia"):
 		done=true; resolve_magic(0,card,lane)
+		var mn=build_magic_node(card); mn.position=lane_pos(0,lane)+Vector3(3.4,0.15,2.6); add_child(mn)
+		burst(self,mn.position+Vector3(0,1.3,0),Color(EL_COLORS[identity(card)[0]].r,EL_COLORS[identity(card)[0]].g,EL_COLORS[identity(card)[0]].b,0.95),40)
+		if card.kind!="Magia oggetto":
+			var mtw=create_tween(); mtw.tween_interval(1.6); mtw.tween_property(mn,"scale",Vector3(0.01,0.01,0.01),0.4); mtw.tween_callback(mn.queue_free)
 	if done:
+		if card.kind.begins_with("Magia trappola"): play_sfx("trap")
+		elif card.kind.begins_with("Magia"): play_sfx("magic")
 		pay(0,card.cost); players[0].hand.remove_at(selected_hand); selected_hand=-1
 		log_msg("Giocata "+card.name); refresh_ui()
 
@@ -919,10 +1265,12 @@ func check_deaths():
 			if not lane: continue
 			for cr in lane.creatures.duplicate():
 				if cr.hp<=0:
+					play_sfx("damage")
 					if cr.card.name=="Grande uomo verdura": gain_res(side,"vegetali",5)
 					lane.creatures.erase(cr); cr.node.queue_free(); log_msg(cr.card.name+" va al cimitero")
 			for s in lane.structures.duplicate():
 				if s.hits>=s.max_hits:
+					play_sfx("destroy",-4.0)
 					lane.structures.erase(s); s.node.queue_free(); log_msg(s.card.name+" distrutta")
 	refresh_ui()
 
@@ -931,6 +1279,9 @@ func attack_lane(cr,lane):
 	if cr.attacked: log_msg("Ha gia' attaccato"); return
 	if cr.covered_by: log_msg("Creatura coperta non attacca"); return
 	cr.attacked=true
+	play_sfx("attack")
+	burst(self,cr.node.position+Vector3(0,1.2,0),Color(1,0.86,0.5,0.95),30)
+	particles(cr.node,Vector3(0,1.0,0),Color(1,0.8,0.45,0.9),26,0.5,0.5,0.06)
 	var start=cr.node.position
 	var target=lane_pos(1,lane)+Vector3(0,0.4,0)
 	var tw=create_tween()
@@ -939,9 +1290,12 @@ func attack_lane(cr,lane):
 	tw.tween_property(cr.node,"position",start,0.38).set_trans(Tween.TRANS_QUAD)
 
 func resolve_attack(cr,lane):
+	play_sfx("impact",-5.0)
+	burst(self,lane_pos(1,lane)+Vector3(0,1.3,0),Color(1,0.62,0.42,0.95),42)
 	var st=players[1].lanes[lane]
 	# trap trigger, cannot respond with quick magic
 	if st and st.trap:
+		play_sfx("trap",-4.0)
 		log_msg("Trappola rivelata: "+st.trap.name+" (niente Magie rapide in risposta)")
 		if st.trap.name=="Semitrappola": cr.hp-=cr.hp
 		else: cr.sick=true
@@ -950,6 +1304,7 @@ func resolve_attack(cr,lane):
 	if st:
 		for d in st.creatures: if not d.covered_by: defenders.append(d)
 	if defenders.is_empty():
+		play_sfx("damage")
 		players[1].life-=cr.atk; log_msg("%s colpisce direttamente per %d"%[cr.card.name,cr.atk])
 	else:
 		var d=defenders[0]; d.hp-=cr.atk; cr.hp-=d.atk
@@ -959,6 +1314,7 @@ func resolve_attack(cr,lane):
 
 func advance_phase():
 	if game_over: return
+	play_sfx("phase",-8.0)
 	if turn_owner==1: return
 	phase_idx+=1
 	if phase_idx>=PHASES.size():
@@ -1071,7 +1427,7 @@ func _unhandled_input(event):
 			drag_start=event.position; dragging=false
 			var p=pick_at(event.position)
 			if p and p.kind=="Creatura" and p.side==0:
-				drag_creature=p.ref
+				drag_creature=p.ref; play_sfx("drag",-10.0)
 			else:
 				drag_creature=null
 		else:
@@ -1081,12 +1437,12 @@ func _unhandled_input(event):
 				if p and p.kind=="Struttura" and p.side==0 and moves_left>0:
 					drag_creature.covered_by=p.ref; p.ref.covered.append(drag_creature)
 					drag_creature.node.position=p.node.position+Vector3(0,0.25,0.9)
-					drag_creature.node.scale=Vector3(0.72,0.72,0.72); moves_left-=1
+					drag_creature.node.scale=Vector3(1.05,1.05,1.05); moves_left-=1; play_sfx("cover")
 					log_msg(drag_creature.card.name+" coperta in "+p.ref.card.name)
 				else:
 					var st=players[0].lanes[drag_creature.lane]
 					var idx=st.creatures.find(drag_creature)
-					drag_creature.node.position=lane_pos(0,drag_creature.lane)+Vector3(-1.8+idx*1.7,0.15,0.7)
+					drag_creature.node.position=lane_pos(0,drag_creature.lane)+Vector3(-2.7+idx*2.5,0.15,1.15)
 				drag_creature=null; dragging=false; refresh_ui(); return
 			handle_click(event.position)
 	elif event is InputEventMouseMotion and drag_creature and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -1095,10 +1451,11 @@ func _unhandled_input(event):
 			var from=cam.project_ray_origin(event.position); var dir=cam.project_ray_normal(event.position)
 			if abs(dir.y)>0.001:
 				var t=(0.6-from.y)/dir.y; var pos=from+dir*t
-				drag_creature.node.position=Vector3(clamp(pos.x,-13,13),0.6,clamp(pos.z,-7.5,7.5))
+				drag_creature.node.position=Vector3(clamp(pos.x,-17,17),0.6,clamp(pos.z,-10,10))
 
 func handle_click(pos):
 	if turn_owner!=0 or game_over: return
+	play_sfx("click",-12.0)
 	var p=pick_at(pos)
 	if selected_hand>=0:
 		var la=lane_at(pos); var lane=la/10; var side=la%10
@@ -1109,6 +1466,7 @@ func handle_click(pos):
 			selected_attacker=p.ref; log_msg("Attaccante: "+p.ref.card.name+". Clicca una lane avversaria")
 			return
 		if p.kind=="Struttura" and p.side==1 and selected_attacker and phase_idx==6:
+			play_sfx("impact")
 			selected_attacker.attacked=true; p.ref.hits+=1
 			log_msg("Colpo alla struttura %s (%d/%d)"%[p.ref.card.name,p.ref.hits,p.ref.max_hits])
 			selected_attacker=null; check_deaths(); return

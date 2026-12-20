@@ -32,3 +32,61 @@ Geometrie ad alta suddivisione e superfici morbide (sfere/cilindri/coni 40 segme
 - Texture PBR ambientCG (CC0): Grass001, Ground037, Rock023, Wood028, Metal032 (color/normal/roughness).
 - Acqua con shader animato, particelle polline/scintille, fog leggera, tonemap ACES. Glow disattivato in renderer compatibility perché bruciava lo sfondo.
 - Limite: Kenney/Quaternius restano stylized low-poly con materiali piatti; le illustrazioni carta sono generate per tipo/elemento.
+
+## Aggiornamento favola, modelli unici, SFX
+Terreni/lane più grossi e ariosi (lane 10.7x8.6, centri a 11.4, elementi distanziati, densità props ridotta). Shader: cielo gradiente con sole e nuvole morbide in movimento, materiali toon con rim light, erba che ondeggia al vento, acqua con schiuma animata, fog rosata, vignettatura leggera, colori saturi da favola (glow resta spento in renderer compatibility perché sbiancava). Particelle: polline, petali al vento, scintille per elemento, spore, fumo morbido, burst su trasformazione terreno/attacco/impatto/magia, scia attacco.
+Ogni carta ha modello 3D unico e faccia con illustrazione unica (48/48, generate da `tools/generate_cards.py`, nessun hash duplicato). Le Magie hanno un modello unico in campo quando giocate; le trappole restano visibili come modello unico sul terreno.
+
+| Carta | Tipo | Modello 3D unico | Grafica faccia |
+|---|---|---|---|
+| Praterie | Terreno | prateria animata + laghetto fiorito | faccia unica `assets/cards/praterie.png` |
+| Campo agricolo | Terreno | filari di grano + spaventapasseri | faccia unica `assets/cards/campo_agricolo.png` |
+| Campi giurati | Terreno | bandiere giurate su pali | faccia unica `assets/cards/campi_giurati.png` |
+| Serra di Yuva | Terreno | cupola di vetro con albero interno | faccia unica `assets/cards/serra_di_yuva.png` |
+| Mercato | Terreno | tre bancarelle a strisce | faccia unica `assets/cards/mercato.png` |
+| Giardini superiori | Terreno | terrazze fiorite a gradoni | faccia unica `assets/cards/giardini_superiori.png` |
+| Promontorio Fatato | Terreno | collina con albero e scintille fatate | faccia unica `assets/cards/promontorio_fatato.png` |
+| Purghe di Porcupine | Terreno | campo di aculei con porcospino | faccia unica `assets/cards/purghe_di_porcupine.png` |
+| Luria (Citta) | Terreno | città con cupola dorata | faccia unica `assets/cards/luria_citta.png` |
+| Rovine proibite | Terreno | colonne rotte luminose | faccia unica `assets/cards/rovine_proibite.png` |
+| Foresta degli spiriti animali | Terreno | pini + spirito traslucido | faccia unica `assets/cards/foresta_degli_spiriti_animali.png` |
+| Monti dei miracoli | Terreno | montagna innevata con scintille | faccia unica `assets/cards/monti_dei_miracoli.png` |
+| Yorkweather City | Terreno | città con torre dell'orologio | faccia unica `assets/cards/yorkweather_city.png` |
+| Centrale di produzione R-13 | Terreno | ingranaggio gigante + ciminiere | faccia unica `assets/cards/centrale_di_produzione_r_13.png` |
+| Big EB 7600 | Terreno | fabbrica EB 7600 a tre ingranaggi | faccia unica `assets/cards/big_eb_7600.png` |
+| Granaio | Struttura | granaio con bandiera e balle di fieno | faccia unica `assets/cards/granaio.png` |
+| Caverna | Struttura | arco roccioso con cristalli | faccia unica `assets/cards/caverna.png` |
+| Sede del seme | Struttura | cupola serra con seme germogliante | faccia unica `assets/cards/sede_del_seme.png` |
+| Falciatore per disabilitazioni | Struttura | torre con falce rotante | faccia unica `assets/cards/falciatore_per_disabilitazioni.png` |
+| Casa fungo | Struttura | casa con cappello di fungo maculato | faccia unica `assets/cards/casa_fungo.png` |
+| Triste castello di Caroto | Struttura | castello con torri-carota | faccia unica `assets/cards/triste_castello_di_caroto.png` |
+| Fonderia BioTech | Struttura | fonderia con forno e scintille | faccia unica `assets/cards/fonderia_biotech.png` |
+| Raffinamento BioTech | Struttura | vasche di vetro con sfere verdi | faccia unica `assets/cards/raffinamento_biotech.png` |
+| Maiale | Creatura | maiale Quaternius animato con fiocco rosa | faccia unica `assets/cards/maiale.png` |
+| Agricoltore solitario | Creatura | umanoide con zappa e covone | faccia unica `assets/cards/agricoltore_solitario.png` |
+| Botanico zombie | Creatura | zombie verde con libro rosso | faccia unica `assets/cards/botanico_zombie.png` |
+| Piccolo uomo verdura | Creatura | uomo verdura piccolo con fiore | faccia unica `assets/cards/piccolo_uomo_verdura.png` |
+| Florucertola | Creatura | lucertola con cresta fiorita e coda | faccia unica `assets/cards/florucertola.png` |
+| Negania dei Fiori | Creatura | serpente floreale a segmenti | faccia unica `assets/cards/negania_dei_fiori.png` |
+| Grande uomo verdura | Creatura | uomo verdura gigante con corona dorata | faccia unica `assets/cards/grande_uomo_verdura.png` |
+| Cavalier Arbusto | Creatura | arbusto con scudo, spada e pennacchio | faccia unica `assets/cards/cavalier_arbusto.png` |
+| Bombospino | Creatura | sfera spinosa con semi | faccia unica `assets/cards/bombospino.png` |
+| Draghetto del frutteto | Creatura | draghetto con ali rosa e frutti | faccia unica `assets/cards/draghetto_del_frutteto.png` |
+| V.C. 34 Il Vagabondo | Creatura | robot con zaino, cappello e bastone | faccia unica `assets/cards/v_c_34_il_vagabondo.png` |
+| G.R. Imperfect Machine | Creatura | robot procedurale con antenna rotta | faccia unica `assets/cards/g_r_imperfect_machine.png` |
+| Ingegnere | Creatura | umanoide blu con casco giallo e chiave inglese | faccia unica `assets/cards/ingegnere.png` |
+| Semitrappola | Magia trappola | bocca-seme dentata | faccia unica `assets/cards/semitrappola.png` |
+| Confinamento | Magia trappola | gabbia con lucchetto dorato | faccia unica `assets/cards/confinamento.png` |
+| Rosario | Magia rapida | corona di grani rossi con croce | faccia unica `assets/cards/rosario.png` |
+| Olio per guarnizioni | Magia rapida | oliatore con ingranaggio | faccia unica `assets/cards/olio_per_guarnizioni.png` |
+| Sacca di Poter | Magia rapida | sacca di cuoio con fiore | faccia unica `assets/cards/sacca_di_poter.png` |
+| Florealizzazione | Magia normale | fiore di pietra | faccia unica `assets/cards/florealizzazione.png` |
+| Aggrovigliare | Magia normale | anelli di liane rotanti | faccia unica `assets/cards/aggrovigliare.png` |
+| Parassita del maiale | Magia normale | verme parassita verde segmentato | faccia unica `assets/cards/parassita_del_maiale.png` |
+| Ripristino del Paesaggio | Magia normale | anelli concentrici con albero | faccia unica `assets/cards/ripristino_del_paesaggio.png` |
+| Carnificazione | Magia normale | blob di carne con occhi | faccia unica `assets/cards/carnificazione.png` |
+| Lilla oscuro | Magia oggetto | albero di lillà viola con particelle | faccia unica `assets/cards/lilla_oscuro.png` |
+| Cubo convertitore verde | Magia oggetto | cubo verde rotante con ingranaggio | faccia unica `assets/cards/cubo_convertitore_verde.png` |
+
+## Effetti sonori (niente glitch)
+17 SFX generati proceduralmente da `tools/generate_sfx.py` in `assets/sfx/` (sintesi morbida pentatonica, inviluppi dolci, fade, picco max 0.68, zero clipping, DC ~0, volumi bilanciati, pool di 10 player con pitch quasi identico): hover, click, pesca, trasformazione terreno, creatura, struttura, drag, copertura, attacco, impatto, danno, distruzione struttura, magia, trappola, cambio fase, vittoria, sconfitta. Nessun campione esterno, nessuna licenza da citare.
