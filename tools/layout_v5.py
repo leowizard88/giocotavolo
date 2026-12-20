@@ -20,8 +20,15 @@ EL = {"Sangue": (146, 45, 54), "Luce": (196, 148, 40), "Meccanico": (128, 84, 48
 CATCOL = {"Terreno": (67, 116, 65), "Struttura": (151, 112, 55), "Magia": (105, 83, 145),
           "Reliquia": (146, 45, 54), "Creatura": (58, 112, 82), "Token": (92, 63, 45)}
 # Zoom speciali: soggetto intero, meno zoommato (richiesta Leonardo).
-ZOOM = {"Severance": 0.88}
-FOCUS = {"Severance": (500, 430)}
+# Omini ripristinati dalle facce originali (crop orizzontale): zoom a
+# larghezza carta, scena intera, niente rifacimento illustrazioni.
+_OMINI_ORIG = ["Ominidi", "Omino divertente", "Omino nero", "Omino del male",
+               "Omino del bene", "Re omino", "Omino di cristallo",
+               "Omino fantasma", "Coppia di omini", "Omino pazzo",
+               "Omino per bene", "Omino amore", "Omino triste",
+               "Omino di omini", "Omino vampiro", "Omino obeso", "Omino bianco"]
+ZOOM = {"Severance": 0.88, **{n: 0.72 for n in _OMINI_ORIG}}
+FOCUS = {"Severance": (500, 430), **{n: (500, 600) for n in _OMINI_ORIG}}
 
 
 def F(p, s): return ImageFont.truetype(p, s)
@@ -37,15 +44,52 @@ def category(c):
     return c["kind"]  # Terreno / Struttura / Creatura
 
 
+def auto_focus(src):
+    """Centro di salienza del soggetto (per mille).
+
+    Molte illustrazioni Redon hanno il soggetto nel terzo basso: con la
+    focale fissa (500,420) finiva sotto indicatori/pannello testo e la
+    finestra visibile restava cielo vuoto (Agricoltore, Fontana).
+    Salienza = gradiente + scarto dal fondo sfocato + saturazione.
+    """
+    try:
+        import numpy as np
+        from PIL import ImageFilter
+        small = src.resize((192, 256)).filter(ImageFilter.GaussianBlur(2))
+        a = np.asarray(small, dtype=float)
+        gray = a.mean(axis=2)
+        sat = a.max(axis=2) - a.min(axis=2)
+        grad = (np.abs(np.diff(gray, axis=1, prepend=gray[:, :1])) +
+                np.abs(np.diff(gray, axis=0, prepend=gray[:1, :])))
+        bg = np.asarray(small.filter(ImageFilter.GaussianBlur(18)), dtype=float)
+        dev = np.abs(a - bg).mean(axis=2)
+        w = grad * 2 + dev * 1.5 + sat * 0.15
+        w = np.maximum(w - np.percentile(w, 70), 0) ** 2
+        yy, xx = np.mgrid[0:256, 0:192]
+        tot = w.sum()
+        if tot <= 0:
+            return 500, 420
+        cx = float((w * xx).sum() / tot / 191 * 1000)
+        cy = float((w * yy).sum() / tot / 255 * 1000)
+        # x smorzata: la salienza laterale (spine, sfondo) sposta troppo
+        fx = 500 + (cx - 500) * 0.55
+        return max(370, min(630, fx)), max(320, min(845, cy))
+    except Exception:
+        return 500, 420
+
+
 def focal_art(path, name):
     """Illustrazione a tutto campo, soggetto centrato, nessun blur:
     fuori sorgente si replicano i pixel di bordo (come v5)."""
     src = Image.open(path).convert("RGB")
-    scale = ZOOM.get(name, max(W / src.width, H / src.height))
+    fx, fy = FOCUS.get(name, auto_focus(src))
+    cover = max(W / src.width, H / src.height)
+    # soggetto molto basso/alto: zoom ridotto, resta intero nella finestra
+    factor = 0.86 if (fy > 620 or fy < 350) else 0.94
+    scale = ZOOM.get(name, cover * factor)
     fg = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
-    fx, fy = FOCUS.get(name, (500, 420))
     x = round(375 - fx / 1000 * fg.width)
-    y = round(430 - fy / 1000 * fg.height)
+    y = round(415 - fy / 1000 * fg.height)
     canvas = Image.new("RGB", (W, H))
     flip = fg.transpose(Image.FLIP_LEFT_RIGHT)
     if x > 0:
