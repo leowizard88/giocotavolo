@@ -1,0 +1,187 @@
+{
+  "partite": 10000,
+  "vittorie_primo": 4650,
+  "vittorie_secondo": 5350,
+  "timeout": 0,
+  "turni_media": 22,
+  "turni_mediana": 20,
+  "turni_massimo": 116,
+  "primo_vince_su_100": 46,
+  "intervallo_confidenza_95_su_100": [
+    46,
+    47
+  ],
+  "colpo_finale": [
+    [
+      "Negania dei Fiori",
+      2940
+    ],
+    [
+      "Maiale",
+      1752
+    ],
+    [
+      "Grande uomo verdura",
+      1365
+    ],
+    [
+      "Cavalier Arbusto",
+      1267
+    ],
+    [
+      "Florucertola",
+      1122
+    ],
+    [
+      "Bombospino",
+      865
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      676
+    ],
+    [
+      "mazzo finito",
+      13
+    ]
+  ],
+  "giocate_totali": [
+    [
+      "Piccolo uomo verdura",
+      30973
+    ],
+    [
+      "Maiale",
+      29928
+    ],
+    [
+      "Agricoltore solitario",
+      28123
+    ],
+    [
+      "Negania dei Fiori",
+      17004
+    ],
+    [
+      "Bombospino",
+      15372
+    ],
+    [
+      "Cavalier Arbusto",
+      10512
+    ],
+    [
+      "Caverna",
+      7819
+    ],
+    [
+      "Granaio",
+      7685
+    ],
+    [
+      "Parassita del maiale",
+      7519
+    ],
+    [
+      "Sede del seme",
+      7072
+    ],
+    [
+      "Florucertola",
+      7071
+    ],
+    [
+      "Semitrappola",
+      6056
+    ],
+    [
+      "Falciatore per disabilitazioni",
+      5618
+    ],
+    [
+      "Purghe di Porcupine",
+      5589
+    ],
+    [
+      "Mercato",
+      5532
+    ],
+    [
+      "Serra di Yuva",
+      5513
+    ],
+    [
+      "Praterie",
+      5512
+    ],
+    [
+      "Campi giurati",
+      5510
+    ],
+    [
+      "Foresta degli spiriti animali",
+      5499
+    ],
+    [
+      "Promontorio Fatato",
+      5435
+    ],
+    [
+      "Casa fungo",
+      5427
+    ],
+    [
+      "Grande uomo verdura",
+      4733
+    ],
+    [
+      "Triste castello di Caroto",
+      4556
+    ],
+    [
+      "Sacca di Poter",
+      558
+    ]
+  ],
+  "mai_giocate": [
+    "Campo agricolo"
+  ],
+  "effetti": [
+    [
+      "vegetali_prodotti",
+      90211
+    ],
+    [
+      "creature_morte",
+      44284
+    ],
+    [
+      "falciatore",
+      13788
+    ],
+    [
+      "infezioni",
+      7519
+    ],
+    [
+      "strutture_distrutte",
+      5516
+    ],
+    [
+      "semitrappola_attivata",
+      3996
+    ],
+    [
+      "mercato_resurrezione",
+      901
+    ],
+    [
+      "florucertola_pompa",
+      875
+    ],
+    [
+      "sede_livelli",
+      191
+    ]
+  ]
+}
