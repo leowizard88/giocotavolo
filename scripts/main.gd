@@ -5328,10 +5328,10 @@ func playability_reason(card):
 	if card.name=="Re omino" and all_creatures(0).any(func(cr): return cr.card.name=="Omino del male"): return "controlli Omino del male: Re non giocabile"
 	if card.name=="Coppia di omini" and omini_in_campo(0).size()<2: return "costo aggiuntivo: sacrifica 2 Omini (ne hai %d)"%omini_in_campo(0).size()
 	if card.name=="Omino di omini" and omini_in_campo(0).size()<3: return "costo aggiuntivo: sacrifica 3 Omini (ne hai %d)"%omini_in_campo(0).size()
-	if card.name=="Akranos impazzirà" and all_creatures(actor).filter(func(cr): return not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower())).is_empty() and all_creatures(1-actor).filter(func(cr): return not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower())).is_empty():
-		log_msg("⚠ Akranos impazzirà: nessuna creatura leggendaria scoperta bersaglio in campo"); return
-	if card.name=="Riposo" and all_creatures(actor).is_empty() and all_creatures(1-actor).is_empty():
-		log_msg("⚠ Riposo: nessuna creatura bersaglio in campo"); return
+	if card.name=="Akranos impazzirà" and all_creatures(0).filter(func(cr): return not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower())).is_empty() and all_creatures(1).filter(func(cr): return not cr.covered_by and ("Leggendaria" in cr.card.subtype or "leggendaria" in cr.card.text.to_lower())).is_empty():
+		return "nessuna creatura leggendaria scoperta bersaglio"
+	if card.name=="Riposo" and all_creatures(0).filter(func(cr): return not cr.covered_by).is_empty() and all_creatures(1).filter(func(cr): return not cr.covered_by).is_empty():
+		return "nessuna creatura scoperta bersaglio"
 	if card.name=="Duplicazione" and all_creatures(0).filter(func(cr): return not cr.covered_by and cost_total(cr.card)<=3).is_empty(): return "serve una tua creatura scoperta costo totale 3 o inferiore"
 	if card.name=="Affetto reciproco" and all_creatures(0).filter(func(cr): return not cr.covered_by).is_empty() and all_creatures(1).filter(func(cr): return not cr.covered_by and not is_incorruptible(cr)).is_empty(): return "nessuna creatura scoperta bersaglio"
 	if "Leggendaria" in card.subtype or "leggendaria" in card.text.to_lower():
