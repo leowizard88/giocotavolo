@@ -1252,3 +1252,251 @@ def _plasmic():
         o.dati.setdefault("attivate_extra", []).append(
             Attivata("copia", effetto, una_volta_per_turno=True, valida=valida, costo_fn=costo))
     return EffettiCarta(entra=entra)
+
+
+# ==== Lotto D3 =====================================================================================
+
+import copy  # noqa: E402
+
+from ..regole import mana as _mana  # noqa: E402
+
+
+@carta("Purghe di Porcupine")
+def _purghe():
+    def attacco(p, t, ev):
+        g, i = _lane_di(p, t)
+        cr = ev.dati["attaccante"]
+        if g is not None and cr.controllore != g and ev.dati["lane"] == i:
+            infliggi_danno(p, t, cr, 1)
+
+    def sigilla(p, t, ev):
+        g, i = _lane_di(p, t)
+        cr = ev.dati["creatura"]
+        if g is None or cr.controllore != g or cr.lane != i or cr.token or cr.carta not in p.giocatori[g].cimitero:
+            return
+        if not keyword._puo_pagare_costo(p, g, {"Sangue": 2}):
+            return
+        vittime = [c for c in p.creature(g) if c is not cr]
+        if not vittime or (p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, t)):
+            return
+        keyword.sigilla(p, g, cr.carta, i, abilita.scegli(p, g, "sacrifica", vittime))
+    return EffettiCarta(inneschi={"attacco_dichiarato": attacco, "creatura_al_cimitero": sigilla})
+
+
+def _snapshot_fine_turno(p, ev):
+    g = ev.dati["giocatore"]
+    gio = p.giocatori[g]
+    if not any(c.nome == "Ripristino del Paesaggio" for c in (*gio.mano, *gio.mazzo)):
+        return                                              # nessuno strumento per usarlo: non si registra
+    p.effetti.setdefault("snapshot_lane", {})[g] = [_copia_lane(p, ln) for ln in gio.lane]
+
+
+def _fornitore_snapshot(p, evento):
+    return [(evento.dati["giocatore"], _snapshot_fine_turno)] if evento.tipo == "fine_turno" else []
+
+
+if _fornitore_snapshot not in FORNITORI:
+    FORNITORI.append(_fornitore_snapshot)
+
+
+def _toglie_carta(gio, carta_def):
+    for zona in (gio.cimitero, gio.esilio, gio.mano, gio.mazzo):
+        if carta_def in zona:
+            zona.remove(carta_def)
+            return True
+    return False
+
+
+def _oggetti_lane(ln):
+    return [o for o in (ln.terreno, *ln.strutture, *ln.creature, *ln.trappole, *ln.incantesimi) if o is not None]
+
+
+def _e_token(o):
+    return bool(getattr(o, "token", False) or o.dati.get("token", False))
+
+
+def _copia_lane(p, ln):
+    carte = p.carte
+    p.carte = None
+    try:
+        return copy.deepcopy(ln)
+    finally:
+        p.carte = carte
+
+
+@carta("Ripristino del Paesaggio")
+def _ripristino():
+    def effetto(p, voce):
+        g = voce.g
+        gio = p.giocatori[g]
+        istantanea = p.effetti.get("snapshot_lane", {}).get(g)
+        if istantanea is None:
+            return
+        i = abilita.scegli(p, g, "lane", [0, 1, 2])
+        ora, prima = gio.lane[i], istantanea[i]
+        uid_prima = {o.uid for o in _oggetti_lane(prima)}
+        uid_ora = {o.uid for o in _oggetti_lane(ora)}
+        for o in _oggetti_lane(ora):
+            if o.uid not in uid_prima and not _e_token(o):
+                gio.cimitero.append(o.carta)                # ciò che non c'era va al cimitero (i token scompaiono)
+        nuova = _copia_lane(p, prima)
+        for o in _oggetti_lane(nuova):
+            if o.uid not in uid_ora and not _e_token(o):
+                _toglie_carta(gio, o.carta)                 # la carta torna dalla zona in cui è finita
+        gio.lane[i] = nuova
+        for o in (*nuova.creature, *nuova.strutture):
+            o.lane = i
+        emetti(p, Evento("lane_ripristinata", {"giocatore": g, "lane": i}))
+    return EffettiCarta(effetto=effetto)
+
+
+def _nuovi_bersagli(p, voce, originale):
+    if isinstance(originale, CreaturaInCampo):
+        return [c for c in p.creature() if c is not originale and c.coperta_da is None]
+    if isinstance(originale, int):
+        return [x for x in (0, 1) if x != originale]
+    if hasattr(originale, "colpi"):
+        return [s for s in p.strutture() if s is not originale]
+    return []
+
+
+@carta("Levitazione")
+def _levitazione():
+    def scatta(p, t, ev):
+        g = t.controllore
+        voce = ev.dati["voce"]
+        if not t.coperta or ev.dati["giocatore"] == g or not voce.bersagli:
+            return
+        opzioni = _nuovi_bersagli(p, voce, voce.bersagli[0])
+        if not opzioni:
+            return
+
+        def effetto(p):
+            voce.bersagli = [abilita.scegli(p, g, "nuovo_bersaglio", opzioni)]
+        rivela_trappola(p, g, t, effetto, facoltativa=True)
+    return EffettiCarta(inneschi={"magia_giocata": scatta})
+
+
+@carta("Agorrare")
+def _agorrare():
+    def scatta(p, t, ev):
+        g = t.controllore
+        if ev.dati["giocatore"] != g or not t.coperta:
+            return
+        magie = [c for c in p.giocatori[g].mano if c.tipo.startswith("Magia")]
+        if not magie:
+            return
+
+        def effetto(p):
+            c = abilita.scegli(p, g, "agorrare", magie)
+            p.giocatori[g].mano.remove(c)
+            p.giocatori[g].esilio.append(c)
+            p.effetti.setdefault("gratis_da_esilio", {}).setdefault(g, []).append((c, p.turno + 1))
+        rivela_trappola(p, g, t, effetto)
+    return EffettiCarta(inneschi={"danno_diretto": scatta})
+
+
+def _banca_leggi(p, g):
+    tot = {}
+    for s in p.strutture(g):
+        if s.carta.nome == "Banca di mana":
+            for k, v in s.dati.get("conservato", {}).items():
+                tot[k] = tot.get(k, 0) + v
+    return tot
+
+
+def _banca_consuma(p, g, quanto):
+    """Toglie dalla conservazione il mana indicato ({colore: n}); restituisce quanto non ha trovato."""
+    resto = 0
+    for k, n in quanto.items():
+        for s in p.strutture(g):
+            if s.carta.nome == "Banca di mana":
+                cons = s.dati.get("conservato", {})
+                usa = min(n, cons.get(k, 0))
+                if usa:
+                    cons[k] -= usa
+                    n -= usa
+                    if not cons[k]:
+                        del cons[k]
+        resto += n
+    return resto
+
+
+if (_banca_leggi, _banca_consuma) not in _mana.RISERVE_EXTRA:
+    _mana.RISERVE_EXTRA.append((_banca_leggi, _banca_consuma))
+
+
+@carta("Banca di mana")
+def _banca():
+    def conserva(p, s, ev):
+        g = s.controllore
+        if p.giocatore_di_turno != g:
+            return
+        cons = s.dati.setdefault("conservato", {})
+        libero = 3 - sum(cons.values())
+        pool = p.giocatori[g].mana
+        for k in sorted(pool, key=lambda k: -pool[k]):
+            presi = min(libero, pool[k])
+            if presi > 0:
+                cons[k] = cons.get(k, 0) + presi
+                pool[k] -= presi
+                libero -= presi
+        for k in [k for k, v in pool.items() if not v]:
+            del pool[k]
+
+    def restituisci(p, s, ev):
+        if ev.dati["fase"] == "produzioni" and ev.dati["giocatore"] == s.controllore:
+            aggiungi_mana(p, s.controllore, s.dati.get("conservato", {}))
+            s.dati["conservato"] = {}
+    return EffettiCarta(inneschi={"prima_di_bruciare": conserva, "inizio_fase": restituisci})
+
+
+@carta("Prototipo Biolib Mk Ultra: Insuccesso")
+def _prototipo():
+    def attacca(p, cr, ev):
+        if ev.dati["attaccante"] is not cr or ev.dati["secondo"]:
+            return
+        g = cr.controllore
+        if p.rng.randint(1, 6) % 2 == 0:
+            if campo.cambia_controllo(p, cr, 1 - g):
+                ev.dati["attacco"].annullato = True
+            return
+        if p.rng.randint(1, 6) % 2 == 0:
+            cr.dati.setdefault("keyword_turno", set()).add("Drenaggio")
+        else:
+            cr.dati.setdefault("keyword_turno", set()).add("Riflesso")
+
+    def danno(p, cr, ev):
+        if ev.dati["fonte"] is cr and "Riflesso" in cr.dati.get("keyword_turno", ()):
+            perdi_vita(p, cr.controllore, ev.dati["quantita"])
+    return EffettiCarta(inneschi={"attacco_dichiarato": attacca, "danno_diretto": danno})
+
+
+@carta("Sito Test Mine Radnite")
+def _sito():
+    def prione(p, t, ev):
+        cr = ev.dati["creatura"]
+        g, i = _lane_di(p, t)
+        if g is not None and cr.controllore == g and cr.lane == i:
+            cr.stati.add("Prione")
+
+    def attacco(p, t, ev):
+        cr = ev.dati["attaccante"]
+        da = p.giocatori[cr.controllore].lane[cr.lane].terreno is t
+        verso = p.giocatori[1 - cr.controllore].lane[ev.dati["lane"]].terreno is t
+        if not (da or verso):
+            return
+        tolti = min(p.rng.randint(1, 6), t.counter.get("Mina", 0))
+        if tolti:
+            t.counter["Mina"] -= tolti
+        t.dati.setdefault("pendenti", []).append((cr.uid, tolti))
+
+    def fine(p, t, ev):
+        for uid, tolti in t.dati.pop("pendenti", []):
+            cr = p.trova(uid)
+            if isinstance(cr, CreaturaInCampo):
+                infliggi_danno(p, t, cr, 2 * tolti)
+                cr.stati.add("Prione")
+    return EffettiCarta(entra=lambda p, t: t.counter.__setitem__("Mina", 6),
+                        inneschi={"creatura_entrata": prione, "attacco_dichiarato": attacco,
+                                  "fine_combattimento": fine})

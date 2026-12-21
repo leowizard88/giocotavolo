@@ -936,3 +936,117 @@ def test_plasmic_diventa_copia_di_un_altra_creatura_scoperta_pagando_costo_piu_2
     p.turno += 1; mana(p, 0, Botanico=1, Generico=6)
     abilita.usa_attivata(p, 0, pl, "copia", bersagli=[crea(p, 0, 2, "Maiale")]); risolvi_cima(p)
     assert pl.carta.nome == "Maiale"
+
+
+# ---- Lotto D3 --------------------------------------------------------------------------------
+
+def test_purghe_di_porcupine_1_danno_agli_attaccanti_avversari_prima_della_difesa():
+    p = base(); terreno_nuovo(p, 1, 0, "Purghe di Porcupine")
+    a = crea(p, 0, 0, "Grande uomo verdura"); p.fase = "combattimento"
+    svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
+    assert a.danno >= 1
+
+
+def test_purghe_di_porcupine_sigilla_la_creatura_che_muore_in_questa_lane():
+    p = base(); terreno_nuovo(p, 0, 0, "Purghe di Porcupine")
+    morta = crea(p, 0, 0, "Zombo"); altra = crea(p, 0, 1, "Grande uomo verdura")
+    mana(p, 0, Sangue=2)
+    keyword.manda_al_cimitero(p, morta)
+    assert [c.carta.nome for c in p.giocatori[0].lane[0].creature] == ["Zombo", "Zombie"]
+    assert altra not in p.creature() and not p.giocatori[0].mana
+
+
+def test_purghe_di_porcupine_non_sigilla_senza_mana_o_per_altre_lane():
+    p = base(); terreno_nuovo(p, 0, 0, "Purghe di Porcupine")
+    morta = crea(p, 0, 1, "Zombo"); crea(p, 0, 2, "Maiale"); mana(p, 0, Sangue=2)
+    keyword.manda_al_cimitero(p, morta)
+    assert not any(c.carta.nome == "Zombo" for c in p.giocatori[0].lane[1].creature)
+
+
+def test_ripristino_del_paesaggio_riporta_la_lane_allo_stato_di_fine_turno_precedente():
+    p = base(); principale(p)
+    p.giocatori[0].mano.append(CARTE["Ripristino del Paesaggio"])
+    s = struttura(p, 0, 0, "Granaio"); c = crea(p, 0, 0, "Grande uomo verdura"); c.attacco_perm = 2
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    keyword.manda_al_cimitero(p, c); campo.colpisci_struttura(p, s, None)
+    nuova = crea(p, 0, 0, "Maiale"); c.attacco_perm = 5
+    mana(p, 0, Generico=3)
+    p.scegli = lambda p, g, tema, opzioni: 0 if tema == "lane" else opzioni[0]
+    gioca(p, 0, "Ripristino del Paesaggio")
+    nomi = [x.carta.nome for x in p.giocatori[0].lane[0].creature]
+    assert nomi == ["Grande uomo verdura"] and p.giocatori[0].lane[0].creature[0].attacco_perm == 2
+    assert nuova not in p.creature() and CARTE["Maiale"] in p.giocatori[0].cimitero
+    assert CARTE["Grande uomo verdura"] not in p.giocatori[0].cimitero
+    assert p.giocatori[0].lane[0].strutture[0].colpi == 0
+
+
+def test_levitazione_cambia_il_bersaglio_di_una_magia_avversaria():
+    p = base()
+    t = trappola(p, 1, "Levitazione")
+    a = crea(p, 0, 0, "Maiale"); b = crea(p, 0, 1, "Maiale")
+    voce = gioca_pagata(p, 0, "Elisir abietto", [a])
+    assert t not in p.giocatori[1].lane[0].trappole and voce.bersagli == [b]
+    risolvi_cima(p)
+    assert "Furiosa" in b.stati and "Furiosa" not in a.stati
+
+
+def test_levitazione_non_scatta_per_le_proprie_magie_o_senza_bersaglio():
+    p = base()
+    t = trappola(p, 1, "Levitazione")
+    gioca_pagata(p, 0, "Periodo")
+    assert t in p.giocatori[1].lane[0].trappole
+
+
+def test_agorrare_esilia_una_magia_e_si_gioca_gratis_al_prossimo_turno():
+    p = base(); mano(p, 1, "Periodo", "Maiale"); mazzo(p, 1, "Maiale")
+    t = trappola(p, 1, "Agorrare")
+    a = crea(p, 0, 0, "Grande uomo verdura"); p.fase = "combattimento"
+    svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
+    assert CARTE["Periodo"] in p.giocatori[1].esilio and CARTE["Periodo"] not in p.giocatori[1].mano
+    p.turno += 1; p.giocatore_di_turno, p.fase = 1, "principale"
+    abilita.gioca_gratis_da_esilio(p, 1, CARTE["Periodo"]); risolvi_cima(p)
+    assert CARTE["Periodo"] in p.giocatori[1].cimitero and len(p.giocatori[1].mano) == 2
+
+
+def test_banca_di_mana_conserva_fino_a_3_mana_spendibili_poi_e_restituiti():
+    p = base()
+    s = struttura(p, 0, 0, "Banca di mana")
+    mana(p, 0, Botanico=2, Sangue=2)
+    p.giocatore_di_turno = 0
+    emetti(p, Evento("prima_di_bruciare", {}))
+    assert sum(p.giocatori[0].mana.values()) == 1 and sum(s.dati["conservato"].values()) == 3
+    p.giocatori[0].mana.clear()
+    from paesaggio.regole.mana import puo_pagare, paga
+    assert puo_pagare(p, 0, {"Botanico": 1, "Generico": 1})
+    paga(p, 0, {"Botanico": 1, "Generico": 1})
+    assert sum(s.dati["conservato"].values()) == 1
+    emetti(p, Evento("inizio_fase", {"fase": "produzioni", "giocatore": 0}))
+    assert sum(p.giocatori[0].mana.values()) == 1 and not s.dati["conservato"]
+
+
+def test_prototipo_pari_passa_all_avversario_e_annulla_l_attacco():
+    p = base(); terreno_nuovo(p, 0, 0, "Frutteto del tutto")
+    pr = crea(p, 0, 0, "Prototipo Biolib Mk Ultra: Insuccesso"); p.fase = "combattimento"
+    p.rng.randint = lambda a, b: 2
+    svolgi_combattimento(p, [DichiarazioneAttacco(pr.uid, 0)], {})
+    assert pr.controllore == 1 and pr.mal_evocazione and p.giocatori[1].vita == 22
+
+
+def test_prototipo_dispari_poi_pari_ha_drenaggio_e_dispari_dispari_riflette_il_danno():
+    for dadi, drenaggio, riflesso in (([3, 2], True, False), ([3, 3], False, True)):
+        p = base(); pr = crea(p, 0, 0, "Prototipo Biolib Mk Ultra: Insuccesso"); p.fase = "combattimento"
+        it = iter(dadi); p.rng.randint = lambda a, b: next(it)
+        svolgi_combattimento(p, [DichiarazioneAttacco(pr.uid, 0)], {})
+        assert p.giocatori[1].vita == 22 - 5
+        assert (p.giocatori[0].vita == 22 + 5) is drenaggio and (p.giocatori[0].vita == 22 - 5) is riflesso
+
+
+def test_sito_test_mine_radnite_prione_alle_evocate_6_mine_e_danno_a_fine_combattimento():
+    p = base(); sito = terreno_nuovo(p, 1, 0, "Sito Test Mine Radnite")
+    assert sito.counter["Mina"] == 6
+    nem = crea(p, 1, 0, "Maiale")
+    assert "Prione" in nem.stati
+    a = crea(p, 0, 0, "Grande uomo verdura"); p.fase = "combattimento"
+    p.rng.randint = lambda x, y: 4
+    svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
+    assert sito.counter["Mina"] == 2 and a.danno >= 8 and "Prione" in a.stati

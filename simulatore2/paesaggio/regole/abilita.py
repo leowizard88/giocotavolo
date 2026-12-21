@@ -160,3 +160,22 @@ def usa_solace(p, g, carta, nome):
         raise AzioneIllegale(f"6.4: non puoi pagare il costo di {nome}")
     keyword._paga_costo(p, g, att.costo)
     return keyword.solace(p, g, carta, lambda p, voce: att.effetto(p, carta, voce, None))
+
+
+def gioca_gratis_da_esilio(p, g, carta, bersagli=(), lane=None):
+    """Una carta esiliata con il permesso di giocarla senza pagarne il costo di mana nel turno `turno`
+    (p.effetti["gratis_da_esilio"][g]); rispetta le normali regole di tempo."""
+    permessi = p.effetti.get("gratis_da_esilio", {}).get(g, [])
+    voce_permesso = next((x for x in permessi if x[0] == carta and x[1] == p.turno), None)
+    if voce_permesso is None or carta not in p.giocatori[g].esilio:
+        raise AzioneIllegale(f"6.2: {carta.nome} non si può giocare gratis dall'esilio ora")
+    p.giocatori[g].esilio.remove(carta)
+    p.giocatori[g].mano.append(carta)
+    permessi.remove(voce_permesso)
+    try:
+        return gioca_magia(p, g, carta, bersagli=bersagli, pagamento={"costo": {}}, lane=lane)
+    except Exception:
+        p.giocatori[g].mano.remove(carta)
+        p.giocatori[g].esilio.append(carta)
+        permessi.append(voce_permesso)
+        raise

@@ -31,15 +31,38 @@ def _piano(pool, costo, riduzione):
     return {k: v for k, v in resto.items() if v}
 
 
+# Regola 3.6: mana conservato fuori dalla riserva ma spendibile (Banca di mana). Coppie di funzioni:
+# leggi(p, g) -> dict del mana disponibile; consuma(p, g, dict) -> toglie quel mana dalla conservazione.
+RISERVE_EXTRA = []
+
+
+def _disponibile(p, g):
+    pool = dict(p.giocatori[g].mana)
+    for leggi, _ in RISERVE_EXTRA:
+        for k, v in leggi(p, g).items():
+            pool[k] = pool.get(k, 0) + v
+    return pool
+
+
 def puo_pagare(p, g, costo, riduzione=0):
-    return _piano(p.giocatori[g].mana, costo, riduzione) is not None
+    return _piano(_disponibile(p, g), costo, riduzione) is not None
 
 
 def paga(p, g, costo, riduzione=0):
-    nuovo = _piano(p.giocatori[g].mana, costo, riduzione)
+    disponibile = _disponibile(p, g)
+    nuovo = _piano(disponibile, costo, riduzione)
     if nuovo is None:
         raise AzioneIllegale(f"3.2: il giocatore {g} non può pagare {costo}")
-    p.giocatori[g].mana = nuovo
+    pool = p.giocatori[g].mana
+    for k, v in disponibile.items():
+        usato = v - nuovo.get(k, 0)
+        dalla_riserva = max(0, usato - pool.get(k, 0))      # prima si spende la riserva vera e propria
+        pool[k] = pool.get(k, 0) - (usato - dalla_riserva)
+        if not pool[k]:
+            del pool[k]
+        if dalla_riserva:
+            for _, consuma in RISERVE_EXTRA:
+                dalla_riserva = consuma(p, g, {k: dalla_riserva})
 
 
 def brucia_mana(p):
