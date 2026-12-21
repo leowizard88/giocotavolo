@@ -107,6 +107,7 @@ class Partita:
     inneschi_extra: list = field(default_factory=list)
     ordina_inneschi: object = None
     scegli_scarti: object = None
+    scegli_lane: object = None     # 4.5, 4.19: scelta della lane da parte del controllore
 
     @classmethod
     def nuova(cls, formato, carte, seme):

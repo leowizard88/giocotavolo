@@ -1,0 +1,296 @@
+"""Sezione 4: Terreni, Strutture, creature e copertura."""
+from ..errori import AzioneIllegale
+from ..eventi import Evento, emetti
+from .mana import paga
+from .turno import usa_spostamento
+
+FASI_PRINCIPALI = ("principale", "secondaria")
+
+
+def _proprio_turno(p, g, regola):
+    if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI:
+        raise AzioneIllegale(f"{regola}: solo nella fase Principale o Secondaria del proprio turno")
+
+
+def _scegli_lane(p, g, carta, legali):
+    """La scelta spetta al controllore (4.5, 4.19). Senza un decisore, la prima lane."""
+    if p.scegli_lane is not None:
+        return p.scegli_lane(p, g, carta, list(legali))
+    return legali[0]
+
+
+def _togli_dalla_mano(p, g, carta):
+    mano = p.giocatori[g].mano
+    if carta in mano:
+        mano.remove(carta)
+
+
+def _al_cimitero(p, oggetto):
+    """Una carta in campo (Terreno, Struttura, trappola, Incantesimo) va al cimitero del proprietario.
+    I token scompaiono (4.22)."""
+    if not oggetto.dati.get("token"):
+        p.giocatori[oggetto.proprietario].cimitero.append(oggetto.carta)
+
+
+# ---- Terreni ---------------------------------------------------------------
+
+def _controlla_terreno_giocabile(p, g, carta):
+    if carta.tipo != "Terreno":
+        raise AzioneIllegale(f"4.2: {carta.nome} non è un Terreno")
+    _proprio_turno(p, g, "4.2")
+    if p.giocatori[g].terreno_giocato:
+        raise AzioneIllegale(f"4.2: il giocatore {g} ha già giocato un Terreno in questo turno")
+
+
+def gioca_terreno(p, g, carta, lane):
+    """Regole 4.1 e 4.2. Il Terreno si gioca a costo 0; produce dal turno dopo (4.3)."""
+    _controlla_terreno_giocabile(p, g, carta)
+    if p.giocatori[g].lane[lane].terreno is not None:
+        raise AzioneIllegale(f"4.1: la lane {lane + 1} ha già un Terreno")
+    _togli_dalla_mano(p, g, carta)
+    t = p.metti_terreno(g, lane, carta)
+    t.dati["entrato_turno"] = p.turno
+    p.giocatori[g].terreno_giocato = True
+    emetti(p, Evento("terreno_giocato", {"giocatore": g, "lane": lane, "terreno": t}))
+    return t
+
+
+def sostituisci_terreno(p, g, carta, lane):
+    """Regola 4.4."""
+    _controlla_terreno_giocabile(p, g, carta)
+    ln = p.giocatori[g].lane[lane]
+    if ln.terreno is None:
+        raise AzioneIllegale(f"4.4: la lane {lane + 1} non ha un Terreno da sostituire")
+    if ln.strutture or ln.creature or ln.trappole:
+        raise AzioneIllegale(f"4.4: la lane {lane + 1} ha Strutture, creature o Magie trappola")
+    _togli_dalla_mano(p, g, carta)
+    vecchio = ln.terreno
+    for inc in ln.incantesimi:
+        _al_cimitero(p, inc)
+    ln.incantesimi = []
+    _al_cimitero(p, vecchio)
+    ln.counter, ln.fede = {}, None
+    t = p.metti_terreno(g, lane, carta)
+    t.dati["entrato_turno"] = p.turno
+    p.giocatori[g].terreno_giocato = True
+    emetti(p, Evento("terreno_sostituito", {"giocatore": g, "lane": lane, "vecchio": vecchio, "terreno": t}))
+    return t
+
+
+def rimuovi_terreno(p, g, lane):
+    """Regola 4.5, nell'ordine scritto: Strutture, trappole e Incantesimi al cimitero; creature coperte
+    scoperte; ogni creatura in un'altra lane legale scelta dal controllore, o al cimitero; counter e Fede persi."""
+    ln = p.giocatori[g].lane[lane]
+    terreno = ln.terreno
+    if terreno is None:
+        raise AzioneIllegale(f"4.5: la lane {lane + 1} non ha un Terreno")
+    for s in ln.strutture:
+        _al_cimitero(p, s)
+    for o in (*ln.trappole, *ln.incantesimi):
+        _al_cimitero(p, o)
+    ln.strutture, ln.trappole, ln.incantesimi = [], [], []
+    for cr in ln.creature:
+        cr.coperta_da = None
+    _al_cimitero(p, terreno)
+    ln.terreno = None
+    ln.counter, ln.fede = {}, None
+    for cr in list(ln.creature):
+        legali = lane_legali(p, cr.controllore, cr.carta)
+        if not legali:
+            _muori(p, cr)
+            continue
+        nuova = _scegli_lane(p, cr.controllore, cr.carta, legali)
+        ln.creature.remove(cr)
+        p.giocatori[cr.controllore].lane[nuova].creature.append(cr)
+        cr.lane = nuova
+    emetti(p, Evento("terreno_rimosso", {"giocatore": g, "lane": lane, "terreno": terreno}))
+
+
+# ---- Strutture -------------------------------------------------------------
+
+def gioca_struttura(p, g, carta, lane):
+    """Regole 4.6 e 4.7."""
+    if carta.tipo != "Struttura":
+        raise AzioneIllegale(f"4.7: {carta.nome} non è una Struttura")
+    _proprio_turno(p, g, "4.7")
+    ln = p.giocatori[g].lane[lane]
+    if ln.terreno is None:
+        raise AzioneIllegale(f"4.7: la lane {lane + 1} non ha un Terreno")
+    if len(ln.strutture) >= ln.terreno.carta.slot:
+        raise AzioneIllegale(f"4.6: la lane {lane + 1} non ha slot Struttura liberi")
+    paga(p, g, carta.costo)
+    _togli_dalla_mano(p, g, carta)
+    s = p.metti_struttura(g, lane, carta)
+    emetti(p, Evento("struttura_giocata", {"giocatore": g, "lane": lane, "struttura": s}))
+    return s
+
+
+def colpi_necessari(s):
+    """Regole 4.8 e 4.9: 2 colpi, 3 per una Struttura Difensiva, almeno 1."""
+    base = 3 if s.carta.difensiva else 2
+    return max(1, base + s.colpi_extra)
+
+
+def colpisci_struttura(p, s, fonte):
+    """Regola 4.8: un colpo è un singolo evento di danno, di qualsiasi entità e fonte."""
+    s.colpi += 1
+    emetti(p, Evento("struttura_colpita", {"struttura": s, "fonte": fonte}))
+    if s.colpi >= colpi_necessari(s):
+        _cade(p, s)
+
+
+def cura_struttura(p, s):
+    """Regola 4.9: curare toglie tutti i colpi subiti."""
+    s.colpi = 0
+
+
+def _cade(p, s):
+    """Regola 4.10."""
+    ln = p.giocatori[s.controllore].lane[s.lane]
+    if s not in ln.strutture:
+        return
+    ln.strutture.remove(s)
+    for cr in s.coperte:
+        cr.coperta_da = None
+    s.coperte = []
+    _al_cimitero(p, s)
+    emetti(p, Evento("struttura_caduta", {"struttura": s}))
+
+
+# ---- Creature --------------------------------------------------------------
+
+def lane_legali(p, g, carta):
+    """Regola 4.13: la lane deve avere un Terreno e condividere un elemento con la creatura;
+    una creatura generica sta in qualunque lane con un Terreno."""
+    legali = []
+    for i, ln in enumerate(p.giocatori[g].lane):
+        if ln.terreno is None:
+            continue
+        if not carta.identita or carta.identita & ln.terreno.carta.identita:
+            legali.append(i)
+    return legali
+
+
+def gioca_creatura(p, g, carta, lane):
+    """Regole 4.12-4.15."""
+    if carta.tipo != "Creatura":
+        raise AzioneIllegale(f"4.13: {carta.nome} non è una creatura")
+    _proprio_turno(p, g, "4.13")
+    if lane not in lane_legali(p, g, carta):
+        raise AzioneIllegale(f"4.13: la lane {lane + 1} non è legale per {carta.nome}")
+    paga(p, g, carta.costo)
+    _togli_dalla_mano(p, g, carta)
+    cr = p.metti_creatura(g, lane, carta)   # scoperta (4.14), con mal d'evocazione (4.15)
+    emetti(p, Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr}))
+    return cr
+
+
+def attacco(cr):
+    """Regola 4.17: l'attacco non scende sotto 0."""
+    return max(0, cr.carta.attacco + cr.attacco_perm + cr.attacco_temp)
+
+
+def vita_massima(cr):
+    return cr.carta.vita + cr.vita_perm + cr.vita_temp
+
+
+def cura_creatura(p, cr, n):
+    """Regola 4.16: curare toglie danno senza superare la vita massima."""
+    cr.danno = max(0, cr.danno - n)
+
+
+def controlla_morti(p):
+    """Regola 4.17: vita 0 o meno va al cimitero; si ripete finché ce ne sono.
+    Regola 4.9: una Struttura che ha già subito i colpi ora necessari cade."""
+    while True:
+        for s in list(p.strutture()):
+            if s.colpi >= colpi_necessari(s):
+                _cade(p, s)
+        morte = next((cr for cr in p.creature() if vita_massima(cr) - cr.danno <= 0), None)
+        if morte is None:
+            return
+        _muori(p, morte)
+
+
+def _muori(p, cr):
+    """Regole 4.17 e 4.22: i token vanno al cimitero il tempo di far scattare gli effetti, poi scompaiono."""
+    ln = p.giocatori[cr.controllore].lane[cr.lane]
+    if cr.coperta_da is not None:
+        s = p.trova(cr.coperta_da)
+        if s is not None and cr in s.coperte:
+            s.coperte.remove(cr)
+        cr.coperta_da = None
+    if cr in ln.creature:
+        ln.creature.remove(cr)
+    if not cr.token:
+        p.giocatori[cr.proprietario].cimitero.append(cr.carta)
+    emetti(p, Evento("creatura_al_cimitero", {"creatura": cr}))   # un token scompare dopo gli effetti
+
+
+def cambia_controllo(p, cr, nuovo):
+    """Regola 4.19. Restituisce False se il nuovo controllore non ha nessun Terreno: il cambio non avviene."""
+    if cr.controllore == nuovo:
+        return True
+    legali = lane_legali(p, nuovo, cr.carta)
+    if not legali:
+        legali = [i for i, ln in enumerate(p.giocatori[nuovo].lane) if ln.terreno is not None]
+    if not legali:
+        return False
+    nuova = _scegli_lane(p, nuovo, cr.carta, legali)
+    _scopri(p, cr)
+    p.giocatori[cr.controllore].lane[cr.lane].creature.remove(cr)
+    p.giocatori[nuovo].lane[nuova].creature.append(cr)
+    cr.controllore, cr.lane = nuovo, nuova
+    cr.mal_evocazione = True
+    emetti(p, Evento("cambio_controllo", {"creatura": cr, "controllore": nuovo}))
+    return True
+
+
+# ---- Copertura -------------------------------------------------------------
+
+def _scopri(p, cr):
+    if cr.coperta_da is None:
+        return
+    s = p.trova(cr.coperta_da)
+    if s is not None and cr in s.coperte:
+        s.coperte.remove(cr)
+    cr.coperta_da = None
+
+
+def copri(p, g, cr, s):
+    """Regole 4.11 e 4.20: costa lo spostamento del turno e nessun mana."""
+    _proprio_turno(p, g, "4.20")
+    if cr.controllore != g or s.controllore != g:
+        raise AzioneIllegale("4.20: solo una propria creatura in una propria Struttura")
+    if cr.coperta_da is not None:
+        raise AzioneIllegale(f"4.20: {cr.carta.nome} è già coperta")
+    if cr.lane != s.lane:
+        raise AzioneIllegale("4.20: la creatura e la Struttura devono stare nella stessa lane")
+    if len(s.coperte) >= s.capienza:
+        raise AzioneIllegale(f"4.11: {s.carta.nome} copre già {len(s.coperte)} creature")
+    usa_spostamento(p, g)
+    s.coperte.append(cr)
+    cr.coperta_da = s.uid
+    emetti(p, Evento("creatura_coperta", {"creatura": cr, "struttura": s}))
+
+
+def scopri(p, g, cr):
+    """Regola 4.20: uscire scoperta nella stessa lane."""
+    _proprio_turno(p, g, "4.20")
+    if cr.controllore != g:
+        raise AzioneIllegale("4.20: solo una propria creatura")
+    if cr.coperta_da is None:
+        raise AzioneIllegale(f"4.20: {cr.carta.nome} non è coperta")
+    usa_spostamento(p, g)
+    _scopri(p, cr)
+    emetti(p, Evento("creatura_scoperta", {"creatura": cr}))
+
+
+def creature_scoperte(p, g=None):
+    """Regola 4.21: gli effetti globali e le aure colpiscono solo le creature scoperte."""
+    return [cr for cr in p.creature(g) if cr.coperta_da is None]
+
+
+def bersagliabile(cr):
+    """Regola 4.21."""
+    return cr.coperta_da is None
