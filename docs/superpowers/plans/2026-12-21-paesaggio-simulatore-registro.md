@@ -29,3 +29,8 @@ Task 8: nota: funzioni dell'effetto, non ancora collegate alla pila né alle azi
 Task 8: nota: restano alle carte: Monastero di W.B. (RESTRIZIONI_LANE), mantenimento alternativo del Frassino dell'impiccato, "non può usare Upgrade" di Serie S.Z., Cava di cristalli; Furiosa non è obbligata se nessuna lane è attaccabile (caso non gestito, nessuna carta lo provoca oggi)
 Task 8: nota: una creatura non marina che resta su un Terreno marino dopo che la creatura perde Marino non viene espulsa (7.20 "né restarvi"); nessuna carta lo causa oggi
 Task 8: complete (commit 1e623ac; tests: pytest -q -> 282 passed)
+Task 9: Ruling: effetti_di(nome, carte) risolve gli alias e considera implementate le creature con soli testi di keyword (le 5 della sezione "creature senza abilità"); verifica_mazzo è separata da valida_mazzo, che non guarda l'implementazione
+Task 9: Ruling: gli effetti continui (8.1) si ricalcolano da zero dopo ogni evento (DOPO_EVENTO) e scrivono cr.dati["aura_attacco"/"aura_vita"/"keyword_aura"]; una creatura coperta non li riceve né li dà
+Task 9: Ruling: il limite di ricorsione di Python sale a 8000 in eventi.py, perché 500 eventi nidificati lo superano; senza, il ciclo non arriva a essere registrato
+Task 9: nota: gli inneschi restano risolti subito in emetti e non dalla pila (6.6); il Cubo di pseudohumus è da gestire nel Task 11-16 con una funzione che annuncia, se la carta lo richiede; entra/muore sono agganciati solo alle creature (creatura_entrata, creatura_al_cimitero), le altre carte usano inneschi su eventi propri
+Task 9: complete (commit 68d4566; tests: pytest -q -> 297 passed)
