@@ -1,0 +1,70 @@
+"""Caricamento delle carte da carte-testi.json (fonte dei dati)."""
+import json
+import os
+from dataclasses import dataclass, field
+
+ELEMENTI = ("Sangue", "Luce", "Meccanico", "Mente", "Botanico")
+GENERICO = "Generico"
+
+
+@dataclass(frozen=True)
+class CartaDef:
+    nome: str
+    tipo: str
+    costo: dict = field(hash=False)
+    attacco: int
+    vita: int
+    produzione: dict = field(hash=False)
+    slot: int
+    sottotipi: tuple
+    difensiva: bool
+    testo: str
+    stato: str
+    alias: tuple
+
+    @property
+    def costo_totale(self):
+        """Regola 3.4."""
+        return sum(self.costo.values())
+
+    @property
+    def identita(self):
+        """Regola 3.9: elementi del costo; per un Terreno, elementi prodotti."""
+        fonte = self.produzione if self.tipo == "Terreno" else self.costo
+        return frozenset(k for k, v in fonte.items() if k in ELEMENTI and v > 0)
+
+    @property
+    def leggendaria(self):
+        return "Leggendaria" in self.sottotipi or self.testo.startswith("Leggendaria")
+
+    @property
+    def fuori_mazzo(self):
+        """Regola 1.5."""
+        return self.stato != "definitiva"
+
+
+def percorso_carte_predefinito():
+    qui = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(qui, "..", "..", "carte-testi.json")
+
+
+def carica_carte(percorso):
+    with open(percorso, encoding="utf-8") as f:
+        grezze = json.load(f)["carte"]
+    carte = {}
+    for c in grezze:
+        costo = dict(c.get("cost") or {})
+        if c["kind"] == "Terreno":
+            costo = {}  # Regola 4.2: i Terreni si giocano a costo 0, Ominopoli compreso.
+        d = CartaDef(
+            nome=c["name"], tipo=c["kind"], costo=costo,
+            attacco=int(c.get("atk") or 0), vita=int(c.get("hp") or 0),
+            produzione=dict(c.get("produzione") or {}), slot=int(c.get("slot_struttura") or 0),
+            sottotipi=tuple((c.get("sottotipo") or "").split()), difensiva=bool(c.get("difensiva")),
+            testo=c.get("testo") or "", stato=c.get("stato") or "definitiva",
+            alias=tuple(c.get("alias") or ()),
+        )
+        carte[d.nome] = d
+        for a in d.alias:
+            carte[a] = d
+    return carte
