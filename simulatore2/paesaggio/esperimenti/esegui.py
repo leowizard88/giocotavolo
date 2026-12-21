@@ -43,6 +43,7 @@ class Riassunto:
     dati_carte: dict = field(default_factory=dict)
     etichetta: object = None
     registro: list = None
+    conflitto: tuple = None
 
 
 def gioca(compito):
@@ -50,7 +51,7 @@ def gioca(compito):
     with (compito.contesto() if compito.contesto else contextlib.nullcontext()):
         e = gioca_partita(compito.formato, carte, compito.mazzi, compito.seme, ia=compito.ia)
     return Riassunto(e.vincitore, e.motivo, e.turni, e.primo, compito.seme, misure_partita(e), e.dati_carte,
-                     compito.etichetta)
+                     compito.etichetta, conflitto=e.conflitto)
 
 
 def esegui(compiti, processi=4):

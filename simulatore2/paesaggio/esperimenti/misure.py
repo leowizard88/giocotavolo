@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 SOGLIA_RIMONTA = 8          # vita di svantaggio a metà partita
+TURNI_STALLO = 10           # turni di fila senza variazione di vita di nessuno dei due
 QUARTO_TURNO = 4
 MAX_TERRENI_ROVINATA = 1
 
@@ -33,6 +34,20 @@ def _fine(motivo):
     return "turni"
 
 
+def _stallo(reg):
+    """True se per TURNI_STALLO turni di fila la vita dei due giocatori non cambia."""
+    corsa, prima = 0, [22, 22] if not reg else None
+    for t in reg:
+        if prima is not None and t["vita"] == prima:
+            corsa += 1
+            if corsa >= TURNI_STALLO:
+                return True
+        else:
+            corsa = 0
+        prima = t["vita"]
+    return False
+
+
 def misure_partita(esito):
     """Misure di una partita dal suo registro (vedi `Registro` per lo schema dei turni)."""
     reg = esito.registro
@@ -57,6 +72,7 @@ def misure_partita(esito):
         "interazione": sum(1 for t in reg if any(v["tipo"] == "difesa" for v in t["voci"])),
         "fine": _fine(esito.motivo),
         "vincitore": esito.vincitore,
+        "stallo": _stallo(reg),
     }
 
 
@@ -82,6 +98,7 @@ def aggrega(lista):
         "rimonte_pct": 100.0 * sum(rim) / len(rim) if rim else None,
         "rimonte_campione": len(rim),
         "interazione_media": sum(m["interazione"] for m in lista) / n,
+        "stallo_pct": 100.0 * sum(1 for m in lista if m.get("stallo")) / n,
         "fine": {k: 100.0 * v / n for k, v in sorted(fine.items())},
     }
 

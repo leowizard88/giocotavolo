@@ -129,3 +129,92 @@ def test_statistiche_carte_conta_mani_e_giocate():
     assert s["Maiale"].partite_in_mano == 3 and s["Maiale"].partite_giocata == 1
     assert s["Maiale"].scatti_per_keyword == {"Furtivo": 3}
     assert s["Mercato"].partite_in_mano == 2 and s["Mercato"].partite_giocata == 1
+
+
+# ---- Task 21: diagnosi e rapporto ---------------------------------------------------------------------------
+
+def _carta_finta(nome, att, vita, costo):
+    base = CARTE["Maiale"]
+    return dataclasses.replace(base, nome=nome, attacco=att, vita=vita, costo=costo, testo="", alias=())
+
+
+def _mazzo_con(carta, copie=4, base="Mente"):
+    nomi, terreno = mazzo_starter(base)
+    sostituiti = 0
+    for i, n in enumerate(nomi):
+        if CARTE[n].tipo == "Creatura" and sostituiti < copie:
+            nomi[i] = carta
+            sostituiti += 1
+    return nomi, terreno
+
+
+def test_diagnosi_carta_rotta():
+    from paesaggio.esperimenti.diagnosi import DatiDiagnosi, ab_carta, diagnosi
+    carte = dict(CARTE)
+    carte["Gigante finto"] = _carta_finta("Gigante finto", 10, 10, {"Generico": 1})
+    mazzo = _mazzo_con("Gigante finto")
+    ab = ab_carta("Gigante finto", mazzo, [mazzo_starter("Sangue")], carte, 20, IARapida, processi=1)
+    seg = diagnosi(DatiDiagnosi(esiti=[], ab_carte={"Gigante finto": [ab]}))
+    rotte = [s for s in seg if s.tipo == "rotta" and s.oggetto == "Gigante finto"]
+    assert rotte and rotte[0].numeri["differenza"] >= 10
+
+
+def test_diagnosi_carta_inefficace():
+    from paesaggio.esperimenti.diagnosi import AbCarta, DatiDiagnosi, diagnosi
+    ab = AbCarta(mazzo="Mente", perc_con=51.0, perc_neutra=50.0, differenza=1.0, margine=3.0, partite=1000)
+    seg = diagnosi(DatiDiagnosi(esiti=[], ab_carte={"Carta pari": [ab]}))
+    assert [s.tipo for s in seg if s.oggetto == "Carta pari"] == ["inefficace"]
+
+
+def test_diagnosi_carta_inutile():
+    from paesaggio.esperimenti.diagnosi import DatiDiagnosi, diagnosi
+    carte = dict(CARTE)
+    carte["Carta impossibile"] = _carta_finta("Carta impossibile", 1, 1, {"Generico": 50})
+    mazzo = _mazzo_con("Carta impossibile", copie=4)
+    from paesaggio.esperimenti.esegui import Compito, esegui
+    compiti = [Compito(FormatoPartita(), (mazzo, mazzo_starter("Sangue")), s, IARapida, carte=carte) for s in range(8)]
+    seg = diagnosi(DatiDiagnosi(esiti=esegui(compiti, 1), min_in_mano=5, carte=carte))
+    inutili = [s for s in seg if s.tipo == "inutile" and s.oggetto == "Carta impossibile"]
+    assert inutili and inutili[0].seme_esempio is not None
+
+
+def test_diagnosi_conflitto(monkeypatch):
+    from paesaggio.errori import ConflittoRegole
+    from paesaggio.esperimenti.diagnosi import DatiDiagnosi, diagnosi
+    from paesaggio.esperimenti.esegui import Compito, esegui
+    import paesaggio.regole.turno as turno
+
+    def rotto(p, g):
+        raise ConflittoRegole(("3.1", "4.3"), "due regole impongono esiti incompatibili", seme=p.seme)
+    monkeypatch.setattr(turno, "produci", rotto)
+    esiti = esegui([Compito(FormatoPartita(), (mazzo_starter("Mente"), mazzo_starter("Sangue")), 9, IARapida)], 1)
+    seg = [s for s in diagnosi(DatiDiagnosi(esiti=esiti)) if s.tipo == "contraddittoria"]
+    assert seg and seg[0].regole == ("3.1", "4.3") and seg[0].seme_esempio == 9
+
+
+def test_diagnosi_lenta():
+    from paesaggio.esperimenti.diagnosi import DatiDiagnosi, diagnosi
+    lenta = {"partite": 10, "durata_mediana": 20, "stallo_pct": 0.0}
+    seg = diagnosi(DatiDiagnosi(esiti=[], configurazioni={"formato lungo": lenta}))
+    assert any(s.tipo == "lenta" and s.oggetto == "formato lungo" for s in seg)
+
+
+def test_rapporto_json_e_html(tmp_path):
+    import json
+    from paesaggio.esperimenti.diagnosi import Segnalazione
+    from paesaggio.esperimenti.rapporto import scrivi_rapporto
+    segn = [Segnalazione("inefficace", "Carta pari", {"differenza": 1.0}, 3, ()),
+            Segnalazione("contraddittoria", "3.1 e 4.3", {}, 9, ("3.1", "4.3"))]
+    scrivi_rapporto({"misure": {"partite": 2}}, segn, str(tmp_path))
+    dati = json.loads((tmp_path / "rapporto.json").read_text(encoding="utf-8"))
+    assert [s["tipo"] for s in dati["segnalazioni"]] == ["contraddittoria", "inefficace"]     # per gravità
+    html = (tmp_path / "rapporto.html").read_text(encoding="utf-8")
+    assert "Carta pari" in html and "3.1" in html and "seme 9" in html
+
+
+def test_partita_singola_da_riga_di_comando(capsys):
+    from paesaggio.__main__ import main
+    assert main(["partita", "--seme", "3"]) == 0
+    fuori = capsys.readouterr().out
+    assert "Turno 1" in fuori and "regola" in fuori
+    assert "Vincitore" in fuori or "Pareggio" in fuori

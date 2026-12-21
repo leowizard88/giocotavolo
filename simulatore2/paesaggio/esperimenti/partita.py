@@ -26,6 +26,7 @@ class EsitoPartita:
     misure: dict = field(default_factory=dict)
     rifiuti: int = 0           # azioni scartate dal motore
     primo: int = 0             # chi ha cominciato
+    conflitto: tuple = None    # (seme, regole, descrizione) se il motore ha sollevato un ConflittoRegole
     dati_carte: dict = field(default_factory=dict)   # mani, carte giocate e keyword in gioco, per le statistiche
 
     def testo_registro(self):
@@ -195,6 +196,7 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
         p.esito = Esito(None, f"ciclo infinito: {e}")
     except ConflittoRegole as e:
         p.esito = Esito(None, f"conflitto tra regole: {e}")
+        esito.conflitto = (e.seme if e.seme is not None else seme, e.regole, e.descrizione)
     if p.esito is None:
         p.esito = Esito(None, f"limite di {formato.max_turni} turni")
     esito.vincitore, esito.motivo, esito.turni = p.esito.vincitore, p.esito.motivo, p.turno
@@ -205,3 +207,8 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
     esito.misure = {"vita": [g.vita for g in p.giocatori], "mazzo": [len(g.mazzo) for g in p.giocatori]}
     esito.partita = p
     return esito
+
+
+def fabbrica_casuale(seme, g, mazzo_avversario):
+    """Fabbrica per `gioca_partita(ia=...)` e per gli esperimenti: l'IA casuale."""
+    return IACasuale(seme, g)

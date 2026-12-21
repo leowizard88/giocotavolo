@@ -41,6 +41,7 @@ class Registro:
         self.mani = [set(), set()]
         self.giocate = [set(), set()]
         self.scatti = {}
+        self.regole = {}
 
     def inizia(self, p):
         """Le carte della mano di partenza contano come viste."""
@@ -49,7 +50,7 @@ class Registro:
 
     def dati_carte(self):
         return {"mani": [sorted(m) for m in self.mani], "giocate": [sorted(m) for m in self.giocate],
-                "scatti": dict(sorted(self.scatti.items()))}
+                "scatti": dict(sorted(self.scatti.items())), "regole": dict(sorted(self.regole.items()))}
 
     def chiudi(self, p):
         if self.turni:
@@ -75,6 +76,7 @@ class Registro:
 
     def voce(self, p, tipo, regola, giocatore=None, **dati):
         t = self.turno(p)
+        self.regole[regola] = self.regole.get(regola, 0) + 1
         v = {"tipo": tipo, "regola": regola, "fase": p.fase, "giocatore": giocatore}
         v.update({k: d for k, d in dati.items() if d is not None})
         t["voci"].append(v)
