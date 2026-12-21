@@ -49,6 +49,13 @@ def _estrai(rng, lista, valori):
     return sorted(lista, key=lambda c: (chiave[c.nome], c.nome))
 
 
+def _iniziale_di_valore(gruppo, terreni, valori):
+    """Il Terreno proprio con il valore più alto come iniziale (voci "iniziale:nome" di `valori`)."""
+    propri = [c for c in terreni if gruppo == GENERICO or gruppo in c.identita]
+    return max(propri, key=lambda c: (valori.get("iniziale:" + c.nome, 0.0),
+                                      sum(n for e, n in c.produzione.items() if gruppo in (e, GENERICO)), c.nome)).nome
+
+
 def mazzo_casuale(gruppo, carte, rng, n=30, valori=None):
     """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4). Con
     `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie."""
@@ -61,7 +68,10 @@ def mazzo_casuale(gruppo, carte, rng, n=30, valori=None):
     else:
         scelti = _estrai(rng, terreni, valori)[:k]
     nomi = [c.nome for c in scelti]
-    iniziale = terreno_iniziale(gruppo, nomi, carte)
+    # senza valori il Terreno iniziale è estratto tra i propri: se fosse sempre il più ricco, il suo effetto non si
+    # potrebbe separare dal valore della carta
+    iniziale = (rng.choice([c.nome for c in scelti if gruppo == GENERICO or gruppo in c.identita]) if valori is None
+                else _iniziale_di_valore(gruppo, scelti, valori))
     creature = [c for c in altre if c.tipo == "Creatura"]
     resto = [c for c in altre if c.tipo != "Creatura"]
     creature, resto = _estrai(rng, creature, valori), _estrai(rng, resto, valori)
@@ -150,8 +160,9 @@ class ValoreCarta:
     mazzi: int            # mazzi in cui compare
 
 
-def valori_carte(partite, gruppo):
-    """I ValoreCarta di un gruppo, dal più forte, tenendo conto di chi inizia e del gruppo avversario."""
+def _regressione_gruppo(partite, gruppo):
+    """({variabile: (punti, margine)}, {variabile: mazzi}, {variabile: copie}) per i mazzi del gruppo: "c:nome" le
+    copie nel mazzo, "i:nome" il Terreno iniziale, più chi inizia e il gruppo avversario."""
     righe, presenze, copie = [], {}, {}
     for p in partite:
         if p["vincitore"] is None:
@@ -162,17 +173,63 @@ def valori_carte(partite, gruppo):
             x = {}
             for n in p["mazzi"][s]:
                 x["c:" + n] = x.get("c:" + n, 0) + 1
+            if "iniziali" in p:
+                x["i:" + p["iniziali"][s]] = 1
             for k, v in x.items():
                 presenze[k] = presenze.get(k, 0) + 1
                 copie[k] = copie.get(k, 0) + v
             x["primo"] = 1 if p["primo"] == s else -1
             x["contro " + p["gruppi"][1 - s]] = 1
             righe.append((x, 1 if p["vincitore"] == s else 0))
-    r = regressione(righe)
-    carte = [k for k in r if k.startswith("c:")]
-    media = sum(r[k][0] * copie[k] for k in carte) / sum(copie[k] for k in carte)
-    out = [ValoreCarta(gruppo, k[2:], r[k][0] - media, r[k][1], presenze[k]) for k in carte]
-    return sorted(out, key=lambda v: -v.punti)
+    return regressione(righe), presenze, copie
+
+
+def _valori(r, gruppo, prefisso):
+    punti, presenze, copie = r
+    chiavi = [k for k in punti if k.startswith(prefisso)]
+    if not chiavi:
+        return []
+    media = sum(punti[k][0] * copie[k] for k in chiavi) / sum(copie[k] for k in chiavi)
+    return sorted((ValoreCarta(gruppo, k[len(prefisso):], punti[k][0] - media, punti[k][1], presenze[k])
+                   for k in chiavi), key=lambda v: -v.punti)
+
+
+def valori_carte(partite, gruppo):
+    """I ValoreCarta di un gruppo, dal più forte, a parità di Terreno iniziale, di chi inizia e di avversario."""
+    return _valori(_regressione_gruppo(partite, gruppo), gruppo, "c:")
+
+
+def valori_iniziali(partite, gruppo):
+    """Quanto vale ogni Terreno come iniziale, in più del suo valore nel mazzo, rispetto alla media del gruppo."""
+    return _valori(_regressione_gruppo(partite, gruppo), gruppo, "i:")
+
+
+def tutti_i_valori(partite, gruppo):
+    """(valori_carte, valori_iniziali) con una sola regressione."""
+    r = _regressione_gruppo(partite, gruppo)
+    return _valori(r, gruppo, "c:"), _valori(r, gruppo, "i:")
+
+
+def restringi(valori):
+    """Stima empirica di Bayes: con centinaia di carte molti valori alti sono rumore. Ogni valore è moltiplicato per
+    t2 / (t2 + s2), dove s2 è la varianza della stima e t2 quella vera, stimata dai valori stessi."""
+    if not valori:
+        return []
+    s2 = [(v.margine / 1.96) ** 2 for v in valori]
+    pesi = [1 / x if x else 1e9 for x in s2]
+    t2 = max(0.0, sum(w * (v.punti ** 2 - x) for w, v, x in zip(pesi, valori, s2)) / sum(pesi))
+    return [ValoreCarta(v.gruppo, v.nome, v.punti * t2 / (t2 + x) if t2 + x else v.punti, v.margine, v.mazzi)
+            for v, x in zip(valori, s2)]
+
+
+def valori_competitivi(partite, gruppi=GRUPPI):
+    """{gruppo: {nome: punti, "iniziale:nome": punti}} da passare a `mazzo_casuale` e `gioca_casuali`."""
+    out = {}
+    for g in gruppi:
+        carte, inizi = tutti_i_valori(partite, g)
+        out[g] = {v.nome: v.punti for v in restringi(carte)}
+        out[g] |= {"iniziale:" + v.nome: v.punti for v in restringi(inizi)}
+    return out
 
 
 def mazzo_migliore(valori, gruppo, carte, terreni=7, creature=12, n=30):

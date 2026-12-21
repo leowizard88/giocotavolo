@@ -78,3 +78,52 @@ def test_mazzo_pesato_preferisce_le_carte_di_valore():
     for m in mazzi:
         valida_mazzo(m, CARTE, FormatoPartita())
     assert sum(forte in m for m in mazzi) > 55 and sum(debole in m for m in mazzi) < 5
+
+
+def test_il_terreno_iniziale_dei_mazzi_casuali_e_estratto_tra_i_propri():
+    from collections import defaultdict
+    visti = defaultdict(set)
+    for s in range(150):
+        for g in ("Meccanico", "Generico"):
+            nomi, iniziale = mazzo_casuale(g, CARTE, random.Random(s))
+            assert iniziale in nomi and CARTE[iniziale].tipo == "Terreno"
+            assert g == "Generico" or g in CARTE[iniziale].identita
+            visti[g].add(iniziale)
+    propri = {c.nome for c in candidati("Meccanico", CARTE)[0] if "Meccanico" in c.identita}
+    assert visti["Meccanico"] == propri                            # non sempre quello che produce di più
+
+
+def test_i_valori_separano_carta_nel_mazzo_e_terreno_iniziale():
+    """Un Terreno che aiuta solo se è quello iniziale vale 0 nel mazzo e molto come iniziale."""
+    from paesaggio.esperimenti.casuali import valori_carte, valori_iniziali
+    rng = random.Random(9)
+    partite = []
+    for _ in range(3000):
+        mazzi = [rng.sample(["T1", "T2", "T3", "T4"], 2) + ["C1", "C2"] for _ in (0, 1)]
+        iniziali = [rng.choice(m[:2]) for m in mazzi]
+        f = [0.3 * (i == "T1") for i in iniziali]
+        partite.append({"gruppi": ["Luce", "Luce"], "mazzi": mazzi, "iniziali": iniziali, "primo": 0,
+                        "vincitore": 0 if rng.random() < 0.5 + f[0] - f[1] else 1})
+    carte = {v.nome: v.punti for v in valori_carte(partite, "Luce")}
+    inizi = {v.nome: v.punti for v in valori_iniziali(partite, "Luce")}
+    assert abs(carte["T1"] - carte["T2"]) < 8
+    assert inizi["T1"] - inizi["T2"] > 20
+
+
+def test_restringi_avvicina_a_zero_i_valori_incerti():
+    from paesaggio.esperimenti.casuali import ValoreCarta, restringi
+    veri = [ValoreCarta("Luce", f"a{i}", p, 1.0, 50) for i, p in enumerate((6.0, -6.0, 5.0, -5.0, 0.0))]
+    incerto = ValoreCarta("Luce", "b", 6.0, 12.0, 5)
+    r = {v.nome: v.punti for v in restringi(veri + [incerto])}
+    assert 5.5 < r["a0"] <= 6.0 and 0 < r["b"] < 4.0
+    solo_rumore = [ValoreCarta("Luce", f"c{i}", p, 4.0, 50) for i, p in enumerate((1.0, -1.0, 1.5, -1.5))]
+    assert all(v.punti == 0 for v in restringi(solo_rumore))
+
+
+def test_valori_per_mazzi_competitivi():
+    from paesaggio.esperimenti.casuali import valori_competitivi
+    partite = gioca_casuali(60, seme=8, processi=1)
+    v = valori_competitivi(partite)
+    assert set(v) == set(GRUPPI) and all(any(k.startswith("iniziale:") for k in v[g]) for g in GRUPPI)
+    righe = gioca_casuali(3, seme=9, processi=1, valori=v)
+    assert len(righe) == 3
