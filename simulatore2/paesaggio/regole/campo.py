@@ -1,7 +1,7 @@
 """Sezione 4: Terreni, Strutture, creature e copertura."""
 from ..errori import AzioneIllegale
 from ..eventi import Evento, emetti
-from .mana import paga
+from .mana import paga, puo_pagare
 from .turno import usa_spostamento
 
 FASI_PRINCIPALI = ("principale", "secondaria")
@@ -38,6 +38,8 @@ def _controlla_terreno_giocabile(p, g, carta):
     if carta.tipo != "Terreno":
         raise AzioneIllegale(f"4.2: {carta.nome} non è un Terreno")
     _proprio_turno(p, g, "4.2")
+    from . import keyword as kw
+    kw.controlla_leggendaria(p, g, carta)
     if p.giocatori[g].terreno_giocato:
         raise AzioneIllegale(f"4.2: il giocatore {g} ha già giocato un Terreno in questo turno")
 
@@ -120,7 +122,9 @@ def gioca_struttura(p, g, carta, lane):
 
 
 def controlla_struttura(p, g, carta, lane):
-    """Regole 4.6 e 4.7: un proprio Terreno con almeno uno slot libero."""
+    """Regole 4.6, 4.7 e 7.16: un proprio Terreno con almeno uno slot libero."""
+    from . import keyword as kw
+    kw.controlla_leggendaria(p, g, carta)
     ln = p.giocatori[g].lane[lane]
     if ln.terreno is None:
         raise AzioneIllegale(f"4.7: la lane {lane + 1} non ha un Terreno")
@@ -162,8 +166,8 @@ def _cade(p, s):
     from . import keyword as kw
     kw.nota_distruzione(p, s.controllore, s.lane)
     ln.strutture.remove(s)
-    for cr in s.coperte:
-        cr.coperta_da = None
+    for cr in list(s.coperte):
+        scopri_forzata(p, cr)                          # 7.3, 7.25, 7.36: si scopre senza altri effetti
     s.coperte = []
     al_cimitero(p, s)
     emetti(p, Evento("struttura_caduta", {"struttura": s}))
@@ -172,13 +176,19 @@ def _cade(p, s):
 # ---- Creature --------------------------------------------------------------
 
 def lane_legali(p, g, carta):
-    """Regola 4.13: la lane deve avere un Terreno e condividere un elemento con la creatura;
+    """Regole 4.13 e 7.20: la lane deve avere un Terreno e condividere un elemento con la creatura;
     una creatura generica sta in qualunque lane con un Terreno."""
     legali = []
     for i, ln in enumerate(p.giocatori[g].lane):
         if ln.terreno is None:
             continue
-        if not carta.identita or carta.identita & ln.terreno.carta.identita:
+        t = ln.terreno.carta
+        if t.terreno_marino and not t.terreno_anche_normale:      # 7.20: ospita solo creature Marine
+            if "Marino" in carta.keyword_stampate:
+                legali.append(i)
+        elif "Marino" in carta.keyword_stampate and t.terreno_marino:
+            legali.append(i)
+        elif not carta.identita or carta.identita & t.identita:
             legali.append(i)
     return legali
 
@@ -195,9 +205,13 @@ def gioca_creatura(p, g, carta, lane):
 
 
 def controlla_lane_creatura(p, g, carta, lane):
-    """Regola 4.13."""
+    """Regole 4.13, 7.16 e 7.20."""
+    from . import keyword as kw
+    kw.controlla_leggendaria(p, g, carta)
     if lane not in lane_legali(p, g, carta):
-        raise AzioneIllegale(f"4.13: la lane {lane + 1} non è legale per {carta.nome}")
+        t = p.giocatori[g].lane[lane].terreno
+        regola = "7.20" if t is not None and t.carta.terreno_marino else "4.13"
+        raise AzioneIllegale(f"{regola}: la lane {lane + 1} non è legale per {carta.nome}")
 
 
 def entra_creatura(p, g, carta, lane):
@@ -292,6 +306,10 @@ def cambia_controllo(p, cr, nuovo):
 # ---- Copertura -------------------------------------------------------------
 
 def scopri_forzata(p, cr):
+    """Regole 7.3, 7.25, 7.36: un'uscita non voluta (la Struttura cade, un effetto) non costa nulla e non
+    lascia Depressa, né paga il Patto di sangue, né dà Studiata."""
+    cr.stati.discard("Depressa")
+    cr.dati.pop("turni_coperta", None)
     if cr.coperta_da is None:
         return
     s = p.trova(cr.coperta_da)
@@ -316,6 +334,7 @@ def copri(p, g, cr, s):
     usa_spostamento(p, g)
     s.coperte.append(cr)
     cr.coperta_da = s.uid
+    cr.dati["turni_coperta"] = 0
     emetti(p, Evento("creatura_coperta", {"creatura": cr, "struttura": s}))
 
 
@@ -328,8 +347,26 @@ def scopri(p, g, cr):
         raise AzioneIllegale(f"4.20: {cr.carta.nome} non è coperta")
     if "Imprigionata" in cr.stati:
         raise AzioneIllegale(f"7.12: {cr.carta.nome} è Imprigionata e non esce da una Struttura")
+    s = p.trova(cr.coperta_da)
+    passati = cr.dati.get("turni_coperta", 0)
+    patto, studia = s.dati.get("patto"), s.dati.get("studia")
+    if patto and passati < 3:
+        raise AzioneIllegale(f"7.25: {cr.carta.nome} non esce dal patto prima di 3 turni coperta ({passati})")
+    if studia and passati < 2:
+        raise AzioneIllegale(f"7.36: {cr.carta.nome} non esce prima di 2 turni di studio ({passati})")
+    depressa = "Depressa" in cr.stati
+    if depressa and not puo_pagare(p, g, cr.carta.costo):
+        raise AzioneIllegale(f"7.3: {cr.carta.nome} è Depressa: per uscire deve pagare di nuovo il costo")
     usa_spostamento(p, g)
+    if depressa:
+        paga(p, g, cr.carta.costo)
     scopri_forzata(p, cr)
+    if patto:                                      # 7.25: vita massima -1 (minimo 1), la vita attuale non cresce
+        if vita_massima(cr) > 1:
+            cr.vita_perm -= 1
+            cr.danno = max(0, cr.danno - 1)
+    if studia:                                     # 7.36
+        cr.stati.add("Studiata")
     emetti(p, Evento("creatura_scoperta", {"creatura": cr}))
 
 

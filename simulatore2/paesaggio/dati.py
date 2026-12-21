@@ -9,7 +9,7 @@ GENERICO = "Generico"
 
 # Regola 7: keyword che una carta stampa come frase a sé ("Letale.", "Trascendenza, Doppio colpo.").
 KEYWORD_STAMPABILI = frozenset({"Comitato 3", "Dolore", "Doppio colpo", "Drenaggio", "Furiosa", "Furtivo",
-                                "Incorruttibile", "Indistruttibile", "Letale", "Marino", "Ossessione",
+                                "Incorruttibile", "Indistruttibile", "Leggendaria", "Letale", "Marino", "Ossessione",
                                 "Pacifizzata", "Primo colpo", "Sorpassare", "Trascendenza", "Viaggiare"})
 STATI_STAMPABILI = frozenset({"Furiosa", "Pacifizzata"})   # keyword che sono anche stati della creatura
 

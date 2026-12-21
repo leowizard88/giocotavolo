@@ -22,6 +22,8 @@ def valida_mazzo(nomi, carte, formato):
         if c.fuori_mazzo:
             raise AzioneIllegale(f"1.5: {nome} non può stare nel mazzo")
         if c.leggendaria:
+            if n > 1:
+                raise AzioneIllegale(f"1.4 e 7.16: {n} copie di {nome}, una Leggendaria ha al massimo 1 copia")
             massimo = 1
         elif c.tipo in ("Terreno", "Struttura"):
             massimo = 1

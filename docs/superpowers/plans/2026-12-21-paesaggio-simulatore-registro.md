@@ -20,3 +20,12 @@ Task 7: nota: restano fuori, e sono del Task 8 e delle carte: 5.5 (limiti agli a
 Task 7: complete (commit 80a5f62; tests: pytest -q -> 170 passed)
 Task 8: Ruling: 7.6 Doppio colpo — il secondo attacco si svolge dopo tutti i primi scambi (Leo, risposta diretta): ondata di secondi attacchi con nuovi 5.7-5.12 — costo se sbagliato: ordine dei danni e difensori disponibili del secondo attacco
 Task 8: Ruling: 7.25 e 7.36 — il turno in cui la creatura entra nella Struttura conta tra i turni "passati coperta" (Leo, risposta diretta; opposta alla convenzione di 6.13) — costo se sbagliato: Villa Morte, Sala studi e Biblioliblioteca sfalsate di un turno
+Task 8: Ruling: 7.22 Osserva — le carte messe in fondo vanno una dopo l'altra, quindi la prima scelta resta sopra le successive; il testo dice solo "nell'ordine scelto" — costo se sbagliato: l'ordine delle carte in fondo al mazzo, che conta solo a mazzo quasi finito
+Task 8: Ruling: 7.16 la Leggendaria si controlla per nome fra Terreni, Strutture, creature, Incantesimi e zona destra del giocatore; il mazzo ne ammette una copia; l'unicità in tutto il campo (Cava di cristalli) resta alla carta
+Task 8: Ruling: 7.19 il mantenimento è in dati["mantenimento"] = {costo, tipo, cumulativo}; costi in vita, vegetali, ingranaggi, conoscenza o mana; si può scegliere di non pagare con p.sceglie_pagare — costo se sbagliato: nessuno, è un'interfaccia
+Task 8: Ruling: 7.8 la Fede conta solo le distruzioni avvenute dall'inizio del turno del proprietario del Terreno (le distruzioni nel turno avversario non contano) — costo se sbagliato: la Fede dei Predicatori sale un turno prima o dopo
+Task 8: Ruling: 7.21 Ossessione che torna in campo non conta come distruzione per la Fede; l'esilio non la fa scattare
+Task 8: nota: funzioni dell'effetto, non ancora collegate alla pila né alle azioni: viaggia, risveglio, sigilla, upgrade; il Task 17 deve annunciarle come abilità
+Task 8: nota: restano alle carte: Monastero di W.B. (RESTRIZIONI_LANE), mantenimento alternativo del Frassino dell'impiccato, "non può usare Upgrade" di Serie S.Z., Cava di cristalli; Furiosa non è obbligata se nessuna lane è attaccabile (caso non gestito, nessuna carta lo provoca oggi)
+Task 8: nota: una creatura non marina che resta su un Terreno marino dopo che la creatura perde Marino non viene espulsa (7.20 "né restarvi"); nessuna carta lo causa oggi
+Task 8: complete (commit PLACEHOLDER; tests: pytest -q -> 282 passed)
