@@ -602,11 +602,6 @@ def _giardini():
     return EffettiCarta(entra=entra, continui=[Modificatore(piu3, solo_scoperte=False)])
 
 
-def _giardini_restrizione(p, g, cr, d):
-    t = p.giocatori[1 - g].lane[d.lane].terreno
-    return t is not None and t.carta.nome == "Giardini superiori" and not keyword.ha_keyword(cr, "Trascendenza")
-
-
 @carta("Promontorio Fatato")
 def _promontorio():
     def converti(p, t, ev):
@@ -835,8 +830,6 @@ def _per_bene_restrizione(p, g, cr, d):
 
 if _per_bene_restrizione not in combattimento.RESTRIZIONI_ATTACCO:
     combattimento.RESTRIZIONI_ATTACCO.append(_per_bene_restrizione)
-if _giardini_restrizione not in combattimento.RESTRIZIONI_ATTACCO:
-    combattimento.RESTRIZIONI_ATTACCO.append(_giardini_restrizione)
 
 
 @carta("Omino per bene")
