@@ -194,6 +194,21 @@ ZOOM.update({"Serie R.Z. Modello d'assalto base": 0.80,
              "Predicatore": 0.85})
 
 
+# Rifacimento Redon grezzo 15 carte 2026-12-21: soggetti centrati meta' alta
+FOCUS.update({"Kit di disassemblaggio": (500, 430), "Mina a elettroni Zap": (500, 380),
+  "Stazione ferroviaria adiacente": (500, 500), "Monastero di W.B.": (500, 480),
+  "Sito Test Mine Radnite": (500, 620), "Fante luriano": (500, 520),
+  "Volontario Esperimento BioLib": (500, 450), "Serie S.Z. Modello di supporto tecnico": (500, 420),
+  "W.B. Monaco d'alluminio": (500, 480), "Axis 001, Macchina di Carne": (500, 500),
+  "Cavaliere di Dyo": (500, 500), "Cavaliere di Kryo": (500, 460)})
+ZOOM.update({"Kit di disassemblaggio": 0.92, "Mina a elettroni Zap": 0.88,
+  "Stazione ferroviaria adiacente": 0.92, "Monastero di W.B.": 0.92,
+  "Sito Test Mine Radnite": 0.88, "Fante luriano": 0.92,
+  "Volontario Esperimento BioLib": 0.92, "Serie S.Z. Modello di supporto tecnico": 0.90,
+  "W.B. Monaco d'alluminio": 0.92, "Axis 001, Macchina di Carne": 0.92,
+  "Cavaliere di Dyo": 0.92, "Cavaliere di Kryo": 0.92})
+
+
 
 def identity(c):
     ids = [k for k in c["cost"] if k != "Generico"]
