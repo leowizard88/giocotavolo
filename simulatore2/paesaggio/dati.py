@@ -51,6 +51,12 @@ class CartaDef:
         return frozenset(x.split()[0] if x == "Comitato 3" else x for x in trovate)
 
     @property
+    def ciclo(self):
+        """Regola 6.19: X di "Ciclo X", 0 se la carta non ha Ciclo."""
+        m = re.search(r"\bCiclo (\d+)\b", self.testo)
+        return int(m.group(1)) if m else 0
+
+    @property
     def solo_keyword(self):
         """Un testo fatto solo di keyword: la carta gioca con le statistiche e con le regole della sezione 7."""
         if not self.testo.strip():

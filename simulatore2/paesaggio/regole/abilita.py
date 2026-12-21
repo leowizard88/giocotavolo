@@ -1,5 +1,6 @@
 """Livello che collega le carte al motore: giocare Magie, usare abilità attivate, token oggetto."""
 from ..carte.registro import effetti_di
+from ..carte.token import CRISTALLO_DI_MANA
 from ..errori import AzioneIllegale
 from ..eventi import Evento, emetti
 from ..stato import CartaInCampo, CreaturaInCampo
@@ -57,7 +58,11 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
         raise AzioneIllegale(f"6.4: {nome} è già stata usata in questo turno")
     if not keyword._puo_pagare_costo(p, g, att.costo):
         raise AzioneIllegale(f"6.4: non puoi pagare il costo di {nome}")
+    if att.counter and oggetto.counter.get(att.counter, 0) < 1:
+        raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha counter {att.counter}")
     keyword._paga_costo(p, g, att.costo)
+    if att.counter:
+        oggetto.counter[att.counter] -= 1
     if att.una_volta_per_turno:
         p.usi_turno.add((p.turno, chiave))
     if att.sacrifica:
@@ -72,4 +77,28 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     if att.di_mana:
         risolvi(p, None)
         return None
-    return annuncia(p, g, oggetto.carta, bersagli=bersagli, effetto=risolvi, abilita=True)
+    return annuncia(p, g, oggetto.carta, bersagli=bersagli, effetto=risolvi, abilita=True, fonte=oggetto)
+
+
+def scegli(p, g, tema, opzioni):
+    """Una scelta del giocatore dentro un effetto: p.scegli(p, g, tema, opzioni), altrimenti la prima."""
+    opzioni = list(opzioni)
+    return p.scegli(p, g, tema, opzioni) if p.scegli is not None else opzioni[0]
+
+
+def ciclo(p, g, carta):
+    """Regola 6.19: invece di giocare la carta, nella fase Principale o Secondaria del proprio turno, la si
+    scarta e si creano X token Cristallo di mana. La carta va al cimitero."""
+    n = carta.ciclo
+    if not n:
+        raise AzioneIllegale(f"6.19: {carta.nome} non ha Ciclo")
+    if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI:
+        raise AzioneIllegale("6.19: Ciclo si usa nella fase Principale o Secondaria del proprio turno")
+    mano = p.giocatori[g].mano
+    if carta not in mano:
+        raise AzioneIllegale(f"6.19: {carta.nome} non è nella tua mano")
+    mano.remove(carta)
+    p.giocatori[g].cimitero.append(carta)
+    for _ in range(n):
+        crea_token_oggetto(p, g, p.carte[CRISTALLO_DI_MANA])
+    emetti(p, Evento("ciclo", {"giocatore": g, "carta": carta}))

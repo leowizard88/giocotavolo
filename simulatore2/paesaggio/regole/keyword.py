@@ -32,6 +32,12 @@ def infliggi_danno(p, fonte, cr, n, combattimento=False):
     """Regole 4.16, 7.5, 7.7, 7.17, 7.27, 7.31. Restituisce il danno inflitto (0 se prevenuto)."""
     if n <= 0:
         return 0
+    prevenuto = min(n, cr.dati.get("previeni", 0))         # danno prevenuto da un effetto di carta
+    if prevenuto:
+        cr.dati["previeni"] -= prevenuto
+        n -= prevenuto
+        if n <= 0:
+            return 0
     if cr.counter.get("Scudo", 0) > 0:                     # 7.31: si previene tutto il danno
         _togli_counter(cr, "Scudo")
         emetti(p, Evento("scudo_consumato", {"creatura": cr}))
@@ -174,6 +180,8 @@ def _inizio_turno(p, evento):
 def _fine_turno(p, evento):
     """Regole 7.8 (Fede), 7.25 e 7.36 (turni coperta), 7.30 (Salute): alla fine del turno del controllore."""
     g = evento.dati["giocatore"]
+    for cr in p.creature():
+        cr.dati.pop("previeni", None)                      # la prevenzione dura fino alla fine del turno
     for cr in p.creature(g):
         if cr.coperta_da is None:
             continue

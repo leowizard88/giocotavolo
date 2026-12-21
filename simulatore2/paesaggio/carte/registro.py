@@ -24,6 +24,7 @@ class Attivata:
     rapida: bool = False               # "in qualunque momento": anche fuori dal proprio turno
     di_mana: bool = False              # 6.3: aggiunge mana, non passa dalla pila
     sacrifica: bool = False            # il costo include sacrificare la fonte
+    counter: str = None                # il costo include togliere un counter di questo nome dalla fonte
 
 
 @dataclass
@@ -133,7 +134,7 @@ def _fornitore_carte(p, evento):
         if e is None:
             continue
         f = e.inneschi.get(tipo)
-        if f is not None and not _e_trappola_coperta(o):
+        if f is not None:                                 # una trappola coperta ascolta, poi decide se rivelarsi
             risultato.append((o.controllore, _lega(f, o)))
     cr = evento.dati.get("creatura")
     if cr is not None and tipo in ("creatura_entrata", "creatura_al_cimitero"):
@@ -141,6 +142,12 @@ def _fornitore_carte(p, evento):
         f = None if e is None else (e.entra if tipo == "creatura_entrata" else e.muore)
         if f is not None:
             risultato.append((cr.controllore, lambda p, ev, f=f, cr=cr: f(p, cr)))
+    st = evento.dati.get("struttura")
+    if st is not None and tipo in ("struttura_giocata", "struttura_caduta"):
+        e = _EFFETTI.get(st.carta.nome)
+        f = None if e is None else (e.entra if tipo == "struttura_giocata" else e.muore)
+        if f is not None:
+            risultato.append((st.controllore, lambda p, ev, f=f, st=st: f(p, st)))
     ogg = evento.dati.get("oggetto")
     if ogg is not None and tipo == "oggetto_entrato":
         e = _EFFETTI.get(ogg.carta.nome)

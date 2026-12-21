@@ -28,7 +28,7 @@ class VocePila:
 
 
 def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=False, chiave_turno=None,
-             persiste=True, lane=None):
+             persiste=True, lane=None, fonte=None):
     """Regole 6.2-6.4 e 6.6: si annuncia la carta o l'abilità e si pagano subito tutti i costi.
     pagamento: {"costo": {...}, "riduzione": n, "vita": n}. effetto(p, voce) agisce sui voce.validi."""
     tipo = "abilita" if abilita else TIPO_VOCE.get(carta.tipo)
@@ -36,6 +36,9 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
         raise AzioneIllegale(f"6.2: {carta.nome} ({carta.tipo}) non passa dalla pila")
     if p.trappola_in_risoluzione:
         raise AzioneIllegale("6.7: nessuno può rispondere a una Magia trappola rivelata")
+    if not abilita:
+        from .keyword import controlla_leggendaria
+        controlla_leggendaria(p, g, carta)                 # 7.16: vale per ogni carta Leggendaria
     if tipo not in ("abilita", "rapida"):
         if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI or p.pila:
             raise AzioneIllegale(f"6.2: {carta.nome} si gioca solo nella fase Principale o Secondaria "
@@ -64,12 +67,13 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
     mano = p.giocatori[g].mano
     if not abilita and carta in mano:
         mano.remove(carta)
-    voce = VocePila(g, carta, tipo, list(bersagli), effetto, persiste)
+    voce = VocePila(g, carta, tipo, list(bersagli), effetto, persiste, dati={"fonte_oggetto": fonte})
     p.pila.append(voce)
     if tipo in SONO_MAGIE:
         emetti(p, Evento("magia_giocata", {"giocatore": g, "carta": carta, "voce": voce}))
     elif tipo == "abilita":
-        emetti(p, Evento("abilita_attivata", {"giocatore": g, "fonte": carta, "voce": voce}))
+        emetti(p, Evento("abilita_attivata", {"giocatore": g, "fonte": carta, "voce": voce,
+                                                       "fonte_oggetto": fonte}))
     return voce
 
 

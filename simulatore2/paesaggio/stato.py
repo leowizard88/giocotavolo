@@ -110,6 +110,7 @@ class Partita:
     scegli_lane: object = None     # 4.5, 4.19: scelta della lane da parte del controllore
     rispondi: object = None        # 6.6: rispondi(p, g) -> True se il giocatore ha annunciato una risposta
     sceglie_rivelare: object = None   # 6.16: sceglie_rivelare(p, g, trappola) -> bool, per "puoi rivelare"
+    scegli: object = None          # scegli(p, g, tema, opzioni) -> una delle opzioni (le carte con scelte); default la prima
     sceglie_pagare: object = None  # 7.19: sceglie_pagare(p, g, oggetto) -> bool, per il mantenimento
     ultimi_eventi: list = field(default_factory=list)   # per diagnosticare i cicli
     cicli: list = field(default_factory=list)           # catene infinite registrate (seme, turno, eventi)
