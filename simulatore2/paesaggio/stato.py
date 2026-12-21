@@ -144,6 +144,7 @@ class Partita:
 
     def metti_creatura(self, g, lane, carta, token=False):
         cr = self.nuova_creatura(g, lane, carta, token)
+        cr.stati |= carta.stati_stampati          # Pacifizzata, Furiosa stampate (7.9, 7.24)
         self.giocatori[g].lane[lane].creature.append(cr)
         return cr
 

@@ -159,6 +159,8 @@ def _cade(p, s):
     ln = p.giocatori[s.controllore].lane[s.lane]
     if s not in ln.strutture:
         return
+    from . import keyword as kw
+    kw.nota_distruzione(p, s.controllore, s.lane)
     ln.strutture.remove(s)
     for cr in s.coperte:
         cr.coperta_da = None
@@ -220,20 +222,30 @@ def cura_creatura(p, cr, n):
 
 
 def controlla_morti(p):
-    """Regola 4.17: vita 0 o meno va al cimitero; si ripete finché ce ne sono.
-    Regola 4.9: una Struttura che ha già subito i colpi ora necessari cade."""
+    """Regola 4.17: vita 0 o meno va al cimitero, salvo le protezioni della sezione 7 (Indistruttibile,
+    Comitato); si ripete finché ce ne sono. Regola 4.9: una Struttura che ha già subito i colpi
+    ora necessari cade."""
+    from . import keyword as kw
+    esaminate = set()
     while True:
         for s in list(p.strutture()):
             if s.colpi >= colpi_necessari(s):
                 _cade(p, s)
-        morte = next((cr for cr in p.creature() if vita_massima(cr) - cr.danno <= 0), None)
+        morte = next((cr for cr in p.creature()
+                      if cr.uid not in esaminate and vita_massima(cr) - cr.danno <= 0), None)
         if morte is None:
             return
-        _muori(p, morte)
+        esaminate.add(morte.uid)
+        kw.vita_zero(p, morte)
 
 
 def _muori(p, cr):
-    """Regole 4.17 e 4.22: i token vanno al cimitero il tempo di far scattare gli effetti, poi scompaiono."""
+    """Regole 4.17 e 4.22: i token vanno al cimitero il tempo di far scattare gli effetti, poi scompaiono.
+    Qualunque via verso il cimitero passa di qui, quindi vale la sostituzione di Ossessione (7.21)."""
+    from . import keyword as kw
+    if kw.ossessione_ritorna(p, cr):
+        return
+    kw.nota_distruzione(p, cr.controllore, cr.lane)
     ln = p.giocatori[cr.controllore].lane[cr.lane]
     if cr.coperta_da is not None:
         s = p.trova(cr.coperta_da)
@@ -247,6 +259,17 @@ def _muori(p, cr):
     emetti(p, Evento("creatura_al_cimitero", {"creatura": cr}))   # un token scompare dopo gli effetti
 
 
+def esilia(p, cr):
+    """Regola 6.18: la carta esce dal gioco senza passare dal cimitero (non scatta Ossessione, 7.21)."""
+    ln = p.giocatori[cr.controllore].lane[cr.lane]
+    scopri_forzata(p, cr)
+    if cr in ln.creature:
+        ln.creature.remove(cr)
+    if not cr.token:
+        p.giocatori[cr.proprietario].esilio.append(cr.carta)
+    emetti(p, Evento("creatura_esiliata", {"creatura": cr}))
+
+
 def cambia_controllo(p, cr, nuovo):
     """Regola 4.19. Restituisce False se il nuovo controllore non ha nessun Terreno: il cambio non avviene."""
     if cr.controllore == nuovo:
@@ -257,7 +280,7 @@ def cambia_controllo(p, cr, nuovo):
     if not legali:
         return False
     nuova = _scegli_lane(p, nuovo, cr.carta, legali)
-    _scopri(p, cr)
+    scopri_forzata(p, cr)
     p.giocatori[cr.controllore].lane[cr.lane].creature.remove(cr)
     p.giocatori[nuovo].lane[nuova].creature.append(cr)
     cr.controllore, cr.lane = nuovo, nuova
@@ -268,7 +291,7 @@ def cambia_controllo(p, cr, nuovo):
 
 # ---- Copertura -------------------------------------------------------------
 
-def _scopri(p, cr):
+def scopri_forzata(p, cr):
     if cr.coperta_da is None:
         return
     s = p.trova(cr.coperta_da)
@@ -282,6 +305,8 @@ def copri(p, g, cr, s):
     _proprio_turno(p, g, "4.20")
     if cr.controllore != g or s.controllore != g:
         raise AzioneIllegale("4.20: solo una propria creatura in una propria Struttura")
+    if "Imprigionata" in cr.stati:
+        raise AzioneIllegale(f"7.12: {cr.carta.nome} è Imprigionata e non entra in una Struttura")
     if cr.coperta_da is not None:
         raise AzioneIllegale(f"4.20: {cr.carta.nome} è già coperta")
     if cr.lane != s.lane:
@@ -301,8 +326,10 @@ def scopri(p, g, cr):
         raise AzioneIllegale("4.20: solo una propria creatura")
     if cr.coperta_da is None:
         raise AzioneIllegale(f"4.20: {cr.carta.nome} non è coperta")
+    if "Imprigionata" in cr.stati:
+        raise AzioneIllegale(f"7.12: {cr.carta.nome} è Imprigionata e non esce da una Struttura")
     usa_spostamento(p, g)
-    _scopri(p, cr)
+    scopri_forzata(p, cr)
     emetti(p, Evento("creatura_scoperta", {"creatura": cr}))
 
 

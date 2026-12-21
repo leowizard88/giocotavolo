@@ -7,6 +7,12 @@ from dataclasses import dataclass, field
 ELEMENTI = ("Sangue", "Luce", "Meccanico", "Mente", "Botanico")
 GENERICO = "Generico"
 
+# Regola 7: keyword che una carta stampa come frase a sé ("Letale.", "Trascendenza, Doppio colpo.").
+KEYWORD_STAMPABILI = frozenset({"Comitato 3", "Dolore", "Doppio colpo", "Drenaggio", "Furiosa", "Furtivo",
+                                "Incorruttibile", "Indistruttibile", "Letale", "Marino", "Ossessione",
+                                "Pacifizzata", "Primo colpo", "Sorpassare", "Trascendenza", "Viaggiare"})
+STATI_STAMPABILI = frozenset({"Furiosa", "Pacifizzata"})   # keyword che sono anche stati della creatura
+
 
 @dataclass(frozen=True)
 class CartaDef:
@@ -33,6 +39,29 @@ class CartaDef:
         """Regola 3.9: elementi del costo; per un Terreno, elementi prodotti."""
         fonte = self.produzione if self.tipo == "Terreno" else self.costo
         return frozenset(k for k, v in fonte.items() if k in ELEMENTI and v > 0)
+
+    @property
+    def keyword_stampate(self):
+        """Regola 7: le keyword stampate sulla carta (frasi fatte solo di nomi di keyword)."""
+        trovate = set()
+        for frase in re.split(r"\.\s+|\.$", self.testo):
+            parti = [x.strip() for x in frase.split(",")]
+            if parti and all(x in KEYWORD_STAMPABILI for x in parti):
+                trovate.update(parti)
+        return frozenset(x.split()[0] if x == "Comitato 3" else x for x in trovate)
+
+    @property
+    def stati_stampati(self):
+        return self.keyword_stampate & STATI_STAMPABILI
+
+    @property
+    def terreno_marino(self):
+        """Regola 7.20."""
+        return self.tipo == "Terreno" and "Terreno Marino" in self.testo
+
+    @property
+    def terreno_anche_normale(self):
+        return self.terreno_marino and "Marino e normale" in self.testo
 
     @property
     def durata(self):

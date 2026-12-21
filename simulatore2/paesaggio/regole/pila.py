@@ -95,7 +95,8 @@ def bersaglio_valido(p, bersaglio, fonte):
     if isinstance(bersaglio, CreaturaInCampo):
         if bersaglio.coperta_da is not None:
             return False
-        if "Incorruttibile" in bersaglio.keyword and fonte.g != bersaglio.controllore:
+        from .keyword import ha_keyword
+        if ha_keyword(bersaglio, "Incorruttibile") and fonte.g != bersaglio.controllore:
             return False
     return True
 
