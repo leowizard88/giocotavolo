@@ -25,6 +25,8 @@ class EsitoPartita:
     registro: list = field(default_factory=list)
     misure: dict = field(default_factory=dict)
     rifiuti: int = 0           # azioni scartate dal motore
+    primo: int = 0             # chi ha cominciato
+    dati_carte: dict = field(default_factory=dict)   # mani, carte giocate e keyword in gioco, per le statistiche
 
     def testo_registro(self):
         r = Registro()
@@ -126,7 +128,8 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
         ia = tuple(ia(seme, g, list(mazzi[1 - g][0])) for g in (0, 1))
     p = prepara(formato, carte, mazzi, seme)
     reg = Registro()
-    esito = EsitoPartita(None, "", 0)
+    reg.inizia(p)
+    esito = EsitoPartita(None, "", 0, primo=p.primo)
 
     def osservatore(pp, ev):
         if registra:
@@ -195,7 +198,9 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
     if p.esito is None:
         p.esito = Esito(None, f"limite di {formato.max_turni} turni")
     esito.vincitore, esito.motivo, esito.turni = p.esito.vincitore, p.esito.motivo, p.turno
+    reg.chiudi(p)
     esito.registro = reg.turni
+    esito.dati_carte = reg.dati_carte()
     esito.hash_registro = reg.hash()
     esito.misure = {"vita": [g.vita for g in p.giocatori], "mazzo": [len(g.mazzo) for g in p.giocatori]}
     esito.partita = p

@@ -33,13 +33,45 @@ def nome(x):
 
 
 class Registro:
+    """Schema di ogni turno: turno, giocatore, fasi, voci, vita (di entrambi, aggiornata a ogni evento), terreni (di chi
+    gioca, a inizio turno) e vuoto (True se in Fase Principale ha carte non Terreno in mano e nessuna è giocabile)."""
+
     def __init__(self):
         self.turni = []
+        self.mani = [set(), set()]
+        self.giocate = [set(), set()]
+        self.scatti = {}
+
+    def inizia(self, p):
+        """Le carte della mano di partenza contano come viste."""
+        for g in (0, 1):
+            self.mani[g].update(c.nome for c in p.giocatori[g].mano)
+
+    def dati_carte(self):
+        return {"mani": [sorted(m) for m in self.mani], "giocate": [sorted(m) for m in self.giocate],
+                "scatti": dict(sorted(self.scatti.items()))}
+
+    def chiudi(self, p):
+        if self.turni:
+            self.turni[-1]["vita"] = [g.vita for g in p.giocatori]
 
     def turno(self, p):
         if not self.turni or self.turni[-1]["turno"] != p.turno:
-            self.turni.append({"turno": p.turno, "giocatore": p.giocatore_di_turno, "fasi": [], "voci": []})
+            g = p.giocatore_di_turno
+            self.turni.append({"turno": p.turno, "giocatore": g, "fasi": [], "voci": [],
+                               "vita": [x.vita for x in p.giocatori],
+                               "terreni": sum(1 for ln in p.giocatori[g].lane if ln.terreno is not None),
+                               "vuoto": False})
         return self.turni[-1]
+
+    def _scatti(self, cr):
+        from .regole.keyword import ha_keyword
+        for kw in ("Dolore", "Doppio colpo", "Drenaggio", "Furiosa", "Furtivo", "Incorruttibile", "Indistruttibile",
+                   "Letale", "Marino", "Ossessione", "Pacifizzata", "Primo colpo", "Sorpassare", "Trascendenza",
+                   "Viaggiare", "Comitato"):
+            if ha_keyword(cr, kw):
+                k = (cr.carta.nome, kw)
+                self.scatti[k] = self.scatti.get(k, 0) + 1
 
     def voce(self, p, tipo, regola, giocatore=None, **dati):
         t = self.turno(p)
@@ -52,7 +84,18 @@ class Registro:
         if ev.tipo == "inizio_fase":
             t = self.turno(p)
             t["fasi"].append(d["fase"])
+            if d["fase"] == "principale":
+                from .azioni import azioni_legali
+                g = p.giocatore_di_turno
+                con_carte = any(c.tipo != "Terreno" for c in p.giocatori[g].mano)
+                t["vuoto"] = con_carte and not any(a.tipo in ("gioca", "trappola", "incantesimo")
+                                                   for a in azioni_legali(p, g))
             return
+        if ev.tipo == "carta_pescata":
+            self.mani[d["giocatore"]].add(d["carta"].nome)
+        if ev.tipo in ("creatura_entrata", "attacco_dichiarato", "difensore_scelto"):
+            self._scatti(d.get("creatura") or d.get("attaccante") or d.get("difensore"))
+        self.turno(p)["vita"] = [x.vita for x in p.giocatori]
         if ev.tipo not in EVENTI:
             return
         tipo, regola = EVENTI[ev.tipo]
@@ -82,6 +125,8 @@ class Registro:
         """L'azione scelta da g (anche quando il motore la rifiuta: esito = il numero di regola che l'ha vietata)."""
         if az.tipo == "passa":
             return
+        if az.carta and az.tipo in ("gioca", "terreno", "trappola", "incantesimo", "esilio"):
+            self.giocate[g].add(az.carta)
         self.voce(p, "gioca" if az.tipo in ("gioca", "terreno", "trappola", "incantesimo", "esilio") else az.tipo,
                   REGOLA.get(az.tipo, "6.2"), giocatore=g, carta=az.carta or (az.nome if az.uid is None else None),
                   lane=az.lane, abilita=az.nome if az.uid is not None else None, uid=az.uid,

@@ -222,7 +222,7 @@ def _stregone():
             return
         opzioni = [None]
         for c in p.creature(g):
-            if c.coperta_da is not None:
+            if c.coperta_da is not None or "Imprigionata" in c.stati:      # 7.12: non entra in una Struttura
                 continue
             for s in p.strutture(g):
                 if len(s.coperte) < s.capienza and (s.lane == c.lane or s.lane in campo.lane_legali(p, g, c.carta)):
