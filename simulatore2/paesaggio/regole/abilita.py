@@ -142,3 +142,19 @@ def ciclo(p, g, carta):
     p.giocatori[g].cimitero.append(carta)
     crea_cristalli(p, g, n, "ciclo")
     emetti(p, Evento("ciclo", {"giocatore": g, "carta": carta}))
+
+
+def usa_solace(p, g, carta, nome):
+    """Regola 7.33: un'attivata con Solace si usa dal cimitero, pagando il costo; passa dalla pila."""
+    e = effetti_di(carta.nome, p.carte)
+    att = next((a for a in e.attivate if a.nome == nome and a.dal_cimitero), None)
+    if att is None:
+        raise AzioneIllegale(f"7.33: {carta.nome} non ha l'abilità Solace {nome}")
+    if carta not in p.giocatori[g].cimitero:
+        raise AzioneIllegale(f"7.33: {carta.nome} deve stare nel tuo cimitero per usare Solace")
+    if p.giocatore_di_turno != g or p.fase not in att.fasi:
+        raise AzioneIllegale(f"6.4: {nome} si usa nelle fasi {', '.join(att.fasi)} del proprio turno")
+    if not keyword._puo_pagare_costo(p, g, att.costo):
+        raise AzioneIllegale(f"6.4: non puoi pagare il costo di {nome}")
+    keyword._paga_costo(p, g, att.costo)
+    return keyword.solace(p, g, carta, lambda p, voce: att.effetto(p, carta, voce, None))

@@ -2,7 +2,7 @@
 I costi, le statistiche e la produzione si leggono dai dati, non si ricopiano qui."""
 from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
-from ..regole import abilita, campo, keyword
+from ..regole import abilita, campo, keyword, mana
 from ..stato import CreaturaInCampo
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, aggiungi_vegetali, guadagna_vita
@@ -553,3 +553,175 @@ def _richiamo():
             cr.attacco_temp += 3
             cr.vita_temp += 3
     return EffettiCarta(effetto=effetto, costo_alternativo={"vegetali": 4})
+
+
+# ---- Lotto A2 ------------------------------------------------------------------------------------
+
+ABERRAZIONE = "Aberrazione filiforme"
+FIORE = "Fiore di pietra"
+
+
+@carta("Arciere di mais")
+def _arciere():
+    return EffettiCarta()                                  # le restrizioni d'attacco sono regole di combattimento
+
+
+@carta("Grande tundra piangente")
+def _tundra():
+    return EffettiCarta()                                  # "Aperta": il dato senza_trappole la rende un Terreno Aperto
+
+
+def _casa_fungo_restrizione(p, cr, s):
+    return s.carta.nome != "Casa fungo" or "Bestia" in cr.carta.sottotipi
+
+
+if _casa_fungo_restrizione not in campo.RESTRIZIONI_COPERTURA:
+    campo.RESTRIZIONI_COPERTURA.append(_casa_fungo_restrizione)
+
+
+@carta("Casa fungo")
+def _casa_fungo():
+    def copia(p, cr, voce, scelte):
+        campo.entra_creatura(p, cr.controllore, cr.carta, cr.lane, token=True)
+
+    def uscita(p, s, ev):
+        cr = ev.dati["creatura"]
+        if ev.dati["struttura"] is s and "Bestia" in cr.carta.sottotipi:
+            cr.dati.setdefault("attivate_turno", []).append(
+                Attivata("copia", copia, costo={"vegetali": 2}, rapida=True))
+    return EffettiCarta(inneschi={"creatura_uscita": uscita})
+
+
+@carta("Triste castello di Caroto")
+def _castello():
+    def coperta(p, s, ev):
+        if ev.dati["struttura"] is s:
+            ev.dati["creatura"].stati.add("Depressa")
+
+    def uscita(p, s, ev):
+        if ev.dati["struttura"] is s:
+            ev.dati["creatura"].keyword.add("Incorruttibile")
+            keyword.ottieni_rinvigorisci(p, s.controllore)
+    return EffettiCarta(inneschi={"creatura_coperta": coperta, "creatura_uscita": uscita})
+
+
+def _cavalier_protegge(p, s):
+    ln = p.giocatori[s.controllore].lane[s.lane]
+    for cav in ln.creature:
+        if cav.carta.nome == "Cavalier Arbusto":
+            if p.sceglie_pagare is None or p.sceglie_pagare(p, s.controllore, cav):
+                keyword.sacrifica(p, cav)
+                return True
+    return False
+
+
+if _cavalier_protegge not in campo.PREVENZIONI_STRUTTURA:
+    campo.PREVENZIONI_STRUTTURA.append(_cavalier_protegge)
+
+
+@carta("Cavalier Arbusto")
+def _cavalier():
+    def solace(p, carta, voce, scelte):
+        g = voce.g
+        cimitero = p.giocatori[g].cimitero
+        legali = campo.lane_legali(p, g, carta)
+        if carta not in cimitero or not legali:
+            return
+        cimitero.remove(carta)
+        campo.entra_creatura(p, g, carta, campo._scegli_lane(p, g, carta, legali))
+    return EffettiCarta(attivate=[Attivata("solace", solace, costo={"vegetali": 4}, dal_cimitero=True)])
+
+
+def _frassino_mantenimento(p, g, o):
+    if not isinstance(o, CreaturaInCampo) or o.controllore != g:
+        return None
+    ln = p.giocatori[g].lane[o.lane]
+    return {"vegetali": 1} if any(s.carta.nome == "Frassino dell'impiccato" for s in ln.strutture) else None
+
+
+if _frassino_mantenimento not in keyword.MANTENIMENTI_ALTERNATIVI:
+    keyword.MANTENIMENTI_ALTERNATIVI.append(_frassino_mantenimento)
+
+
+@carta("Frassino dell'impiccato")
+def _frassino():
+    def inizio(p, s, ev):
+        if ev.dati["giocatore"] != s.controllore:
+            return
+        cr = s.coperte[0] if s.coperte else None
+        if cr is not None and cr.dati.get("turni_coperta", 0) > 3 and p.rng.randint(1, 6) >= 5:
+            keyword.trasforma(p, cr, p.carte[ABERRAZIONE])
+        else:
+            aggiungi_vegetali(p, s.controllore, 1)
+    return EffettiCarta(inneschi={"inizio_turno": inizio})
+
+
+@carta(ABERRAZIONE)
+def _aberrazione():
+    return EffettiCarta()
+
+
+def _tempio_extra(p, g):
+    return sum(1 for s in p.strutture() if s.controllore == g and s.carta.nome == "Tempio del sacrificio del girasole"
+               and s.coperte)
+
+
+if _tempio_extra not in mana.VEGETALI_EXTRA:
+    mana.VEGETALI_EXTRA.append(_tempio_extra)
+
+
+@carta("Tempio del sacrificio del girasole")
+def _tempio():
+    def inizio(p, s, ev):
+        if ev.dati["giocatore"] == s.controllore:
+            for cr in list(s.coperte):
+                infliggi_danno(p, s, cr, 1)
+    return EffettiCarta(inneschi={"inizio_turno": inizio})
+
+
+def _bono_copia(p, g, att, costo):
+    return costo.get("vegetali", 0) > 0 and any(
+        cr.carta.nome == "Bonosmaitropekia" and cr.coperta_da is None for cr in p.creature(g))
+
+
+if _bono_copia not in abilita.COPIE_ATTIVATE:
+    abilita.COPIE_ATTIVATE.append(_bono_copia)
+
+
+@carta("Bonosmaitropekia")
+def _bonosmaitropekia():
+    def costo(p, g, c, extra, voce):
+        if voce is None:
+            return p.giocatori[g].vegetali >= 3
+        keyword._paga_costo(p, g, {"vegetali": 3})
+        return True
+
+    def muore(p, cr):
+        campo.entra_creatura(p, cr.controllore, p.carte["Piccolo uomo verdura"], cr.lane, token=True)
+    return EffettiCarta(muore=muore, costo_aggiuntivo=costo)
+
+
+@carta("Florealizzazione")
+def _florealizzazione():
+    def effetto(p, voce):
+        for cr in voce.validi:
+            keyword.trasforma(p, cr, p.carte[FIORE])
+            cr.keyword.clear()
+            for chiave in ("mantenimento", "attivate_extra", "attivate_turno", "keyword_turno"):
+                cr.dati.pop(chiave, None)
+    return EffettiCarta(effetto=effetto)
+
+
+@carta(FIORE)
+def _fiore():
+    return EffettiCarta()
+
+
+@carta("Naturalizzare")
+def _naturalizzare():
+    def piu(p, inc, ev):
+        for gio in p.giocatori:
+            for ln in gio.lane:
+                if inc in ln.incantesimi and ev.dati["terreno"] is ln.terreno:
+                    ev.dati["mana"]["Botanico"] = ev.dati["mana"].get("Botanico", 0) + 1
+    return EffettiCarta(inneschi={"produzione_terreno": piu})

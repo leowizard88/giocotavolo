@@ -96,3 +96,10 @@ Task 16: Ruling: Sacca di Poter cura la seconda creatura solo se il vegetale in 
 Task 16: Ruling: Deformazione innaturale porta la vita attuale a 1 impostando il danno a vita massima meno 1 (non è un danno inflitto, quindi nessun innesco di danno).
 Task 16: Ruling: Cubo convertitore verde resta fino al prossimo fine turno; la sua abilità è di mana (si risolve subito).
 Task 16: Ruling: Richiamo della natura con il costo alternativo paga solo 4 vegetali e nessun mana; il bonus +3/+3 va alle creature scoperte di chi la gioca al momento della risoluzione.
+
+Task 16 lotto A2 (Botanico): Arciere di mais, Grande tundra piangente, Casa fungo, Triste castello di Caroto, Cavalier Arbusto, Frassino dell'impiccato (+ Aberrazione filiforme), Tempio del sacrificio del girasole, Bonosmaitropekia, Florealizzazione (+ Fiore di pietra), Naturalizzare.
+Task 16: Ruling: nuovo evento `creatura_uscita` (emesso da `scopri_forzata`, quindi per ogni uscita da una Struttura, volontaria o forzata); Casa fungo e Triste castello lo usano per "esce".
+Task 16: Ruling: Solace si usa con `abilita.usa_solace` (carta nel cimitero, fase principale o secondaria, costo pagato all'annuncio, effetto dalla pila); Task 17 lo espone come azione.
+Task 16: Ruling: Frassino dell'impiccato dà 1 vegetale a ogni inizio turno anche senza creatura coperta ("negli altri casi"); la creatura coperta da più di 3 turni si trasforma solo con 5 o 6 sul d6 (p.rng).
+Task 16: Ruling: Cavalier Arbusto sacrifica se stesso per prevenire la distruzione quando è in campo nella lane della Struttura (anche coperto), a meno che p.sceglie_pagare rifiuti.
+Task 16: Ruling: Florealizzazione toglie le keyword, il mantenimento e le abilità temporanee; i counter restano. Bonosmaitropekia copia automaticamente ogni attivata pagata con vegetali finché è scoperta.

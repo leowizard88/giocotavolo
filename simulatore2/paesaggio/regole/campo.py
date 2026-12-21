@@ -334,6 +334,8 @@ def scopri_forzata(p, cr):
     if s is not None and cr in s.coperte:
         s.coperte.remove(cr)
     cr.coperta_da = None
+    if s is not None:
+        emetti(p, Evento("creatura_uscita", {"creatura": cr, "struttura": s}))   # uscita, volontaria o forzata
 
 
 def copri(p, g, cr, s, gratis=False):
