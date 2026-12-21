@@ -58,11 +58,11 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
         raise AzioneIllegale(f"6.4: {nome} è già stata usata in questo turno")
     if not keyword._puo_pagare_costo(p, g, att.costo):
         raise AzioneIllegale(f"6.4: non puoi pagare il costo di {nome}")
-    if att.counter and oggetto.counter.get(att.counter, 0) < 1:
-        raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha counter {att.counter}")
+    if att.counter and oggetto.counter.get(att.counter, 0) < att.counter_n:
+        raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha {att.counter_n} counter {att.counter}")
     keyword._paga_costo(p, g, att.costo)
     if att.counter:
-        oggetto.counter[att.counter] -= 1
+        oggetto.counter[att.counter] -= att.counter_n
     if att.una_volta_per_turno:
         p.usi_turno.add((p.turno, chiave))
     if att.sacrifica:

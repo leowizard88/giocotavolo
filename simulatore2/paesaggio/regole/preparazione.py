@@ -3,6 +3,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from ..errori import AzioneIllegale
+from ..eventi import Evento, emetti
 from ..stato import Partita
 
 
@@ -79,7 +80,11 @@ def deve_pescare(p, g):
     return True
 
 
-def pesca(p, g, n=1):
+# Funzioni (p) -> Esito|None dalle carte che cambiano le condizioni di vittoria (regola 1.2).
+CONDIZIONI_TESTO = []
+
+
+def pesca(p, g, n=1, origine=None):
     """Pesca n carte dalla cima del mazzo (ultima posizione). Regola 1.11."""
     gio = p.giocatori[g]
     pescate = []
@@ -91,6 +96,7 @@ def pesca(p, g, n=1):
         c = gio.mazzo.pop()
         gio.mano.append(c)
         pescate.append(c)
+        emetti(p, Evento("carta_pescata", {"giocatore": g, "carta": c, "origine": origine}))
     return pescate
 
 
@@ -108,6 +114,11 @@ def controlla_fine(p):
     """Regole 1.10 e 1.12. Le eccezioni delle carte (1.13) si aggiungono con gli effetti."""
     if p.esito is not None:
         return p.esito
+    for condizione in CONDIZIONI_TESTO:                    # 1.2: il testo della carta vince sulla regola
+        esito = condizione(p)
+        if esito is not None:
+            p.esito = esito
+            return esito
     morti = [g.idx for g in p.giocatori if g.vita <= 0]
     if len(morti) == 2:
         p.esito = Esito(None, "1.12: entrambi a 0 vita nello stesso momento")

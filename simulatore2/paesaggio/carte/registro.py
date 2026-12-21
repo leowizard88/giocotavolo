@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from ..errori import CartaNonImplementata
 from ..eventi import DOPO_EVENTO, FORNITORI
+from ..regole.preparazione import CONDIZIONI_TESTO
 
 _EFFETTI = {}          # nome registrato -> EffettiCarta
 
@@ -24,6 +25,7 @@ class Attivata:
     rapida: bool = False               # "in qualunque momento": anche fuori dal proprio turno
     di_mana: bool = False              # 6.3: aggiunge mana, non passa dalla pila
     sacrifica: bool = False            # il costo include sacrificare la fonte
+    counter_n: int = 1                 # quanti counter si tolgono
     counter: str = None                # il costo include togliere un counter di questo nome dalla fonte
 
 
@@ -46,6 +48,8 @@ class EffettiCarta:
     mantenimento: object = None                           # dict {costo, tipo, cumulativo} per 7.19
     condizione_gioco: object = None                       # (p, g) -> bool
     costo_aggiuntivo: object = None                       # (p, g, carta) -> costo extra
+    riduzione_costo: object = None                        # (p, oggetto, g, carta) -> mana generico in meno
+    vittoria: object = None                               # (p, oggetto) -> Esito|None, regola 1.2
 
 
 def carta(nome):
@@ -148,11 +152,13 @@ def _fornitore_carte(p, evento):
         f = None if e is None else (e.entra if tipo == "struttura_giocata" else e.muore)
         if f is not None:
             risultato.append((st.controllore, lambda p, ev, f=f, st=st: f(p, st)))
-    ogg = evento.dati.get("oggetto")
-    if ogg is not None and tipo == "oggetto_entrato":
-        e = _EFFETTI.get(ogg.carta.nome)
-        if e is not None and e.entra is not None:
-            risultato.append((ogg.controllore, lambda p, ev, f=e.entra, o=ogg: f(p, o)))
+    for chiave, evento_entrata in (("oggetto", "oggetto_entrato"), ("terreno", "terreno_giocato"),
+                                   ("terreno", "terreno_sostituito")):
+        ogg = evento.dati.get(chiave)
+        if ogg is not None and tipo == evento_entrata:
+            e = _EFFETTI.get(ogg.carta.nome)
+            if e is not None and e.entra is not None:
+                risultato.append((ogg.controllore, lambda p, ev, f=e.entra, o=ogg: f(p, o)))
     return risultato
 
 
@@ -167,6 +173,28 @@ def _lega(f, oggetto):
 
 if _fornitore_carte not in FORNITORI:
     FORNITORI.append(_fornitore_carte)
+
+
+def riduzione_costo(p, g, carta):
+    """Mana generico in meno per la carta che g sta giocando, dalle carte in campo (si cumula)."""
+    tot = 0
+    for o in _oggetti_in_campo(p):
+        e = _EFFETTI.get(o.carta.nome)
+        if e is not None and e.riduzione_costo is not None and o.controllore == g \
+                and getattr(o, "coperta_da", None) is None:
+            tot += e.riduzione_costo(p, o, g, carta)
+    return tot
+
+
+def _vittoria_da_testo(p):
+    """Regola 1.2: una carta in campo può cambiare le condizioni di vittoria."""
+    for o in _oggetti_in_campo(p):
+        e = _EFFETTI.get(o.carta.nome)
+        if e is not None and e.vittoria is not None:
+            esito = e.vittoria(p, o)
+            if esito is not None:
+                return esito
+    return None
 
 
 def ricalcola_continui(p):
@@ -193,6 +221,9 @@ def ricalcola_continui(p):
                 cr.dati["aura_vita"] += r.get("vita", 0)
                 cr.dati["keyword_aura"] |= set(r.get("keyword", ()))
 
+
+if _vittoria_da_testo not in CONDIZIONI_TESTO:
+    CONDIZIONI_TESTO.append(_vittoria_da_testo)
 
 if ricalcola_continui not in DOPO_EVENTO:
     DOPO_EVENTO.append(ricalcola_continui)

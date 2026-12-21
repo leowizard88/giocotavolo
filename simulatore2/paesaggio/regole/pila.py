@@ -59,7 +59,11 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
     vita = pag.get("vita", 0)
     if vita > p.giocatori[g].vita:
         raise AzioneIllegale(f"3.8: il giocatore {g} non può pagare {vita} vita")
-    paga(p, g, pag.get("costo", {} if abilita else carta.costo), pag.get("riduzione", 0))
+    riduzione = pag.get("riduzione", 0)
+    if not abilita:
+        from ..carte.registro import riduzione_costo
+        riduzione += riduzione_costo(p, g, carta)          # carte che riducono il costo (per esempio uno sconto)
+    paga(p, g, pag.get("costo", {} if abilita else carta.costo), riduzione)
     if vita:
         paga_vita(p, g, vita)
     if chiave_turno is not None:
@@ -115,7 +119,8 @@ def risolvi_cima(p):
         voce.validi = [b for b in voce.bersagli if bersaglio_valido(p, b, voce)]
         eseguita = not voce.bersagli or bool(voce.validi)
         if eseguita and voce.effetto is not None:
-            voce.effetto(p, voce)
+            for _ in range(1 + voce.dati.get("ripeti", 0)):  # una carta può risolversi più volte (Monti)
+                voce.effetto(p, voce)
     if voce.tipo != "abilita":
         if not eseguita:                                   # annullata o senza bersagli validi (6.8, 6.9)
             gio.cimitero.append(voce.carta)

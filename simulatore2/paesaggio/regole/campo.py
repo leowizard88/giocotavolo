@@ -188,6 +188,8 @@ def lane_legali(p, g, carta):
                 legali.append(i)
         elif "Marino" in carta.keyword_stampate and t.terreno_marino:
             legali.append(i)
+        elif t.ospita_tutti:
+            legali.append(i)
         elif not carta.identita or carta.identita & t.identita:
             legali.append(i)
     return legali
@@ -285,11 +287,11 @@ def esilia(p, cr):
     emetti(p, Evento("creatura_esiliata", {"creatura": cr}))
 
 
-def cambia_controllo(p, cr, nuovo):
+def cambia_controllo(p, cr, nuovo, lane=None):
     """Regola 4.19. Restituisce False se il nuovo controllore non ha nessun Terreno: il cambio non avviene."""
     if cr.controllore == nuovo:
         return True
-    legali = lane_legali(p, nuovo, cr.carta)
+    legali = [lane] if lane is not None else lane_legali(p, nuovo, cr.carta)
     if not legali:
         legali = [i for i, ln in enumerate(p.giocatori[nuovo].lane) if ln.terreno is not None]
     if not legali:
@@ -319,7 +321,7 @@ def scopri_forzata(p, cr):
     cr.coperta_da = None
 
 
-def copri(p, g, cr, s):
+def copri(p, g, cr, s, gratis=False):
     """Regole 4.11 e 4.20: costa lo spostamento del turno e nessun mana."""
     _proprio_turno(p, g, "4.20")
     if cr.controllore != g or s.controllore != g:
@@ -332,7 +334,8 @@ def copri(p, g, cr, s):
         raise AzioneIllegale("4.20: la creatura e la Struttura devono stare nella stessa lane")
     if len(s.coperte) >= s.capienza:
         raise AzioneIllegale(f"4.11: {s.carta.nome} copre già {len(s.coperte)} creature")
-    usa_spostamento(p, g)
+    if not gratis:
+        usa_spostamento(p, g)
     s.coperte.append(cr)
     cr.coperta_da = s.uid
     cr.dati["turni_coperta"] = 0
@@ -368,7 +371,7 @@ def scopri(p, g, cr):
             cr.danno = max(0, cr.danno - 1)
     if studia:                                     # 7.36
         cr.stati.add("Studiata")
-    emetti(p, Evento("creatura_scoperta", {"creatura": cr}))
+    emetti(p, Evento("creatura_scoperta", {"creatura": cr, "struttura": s, "studio": bool(studia)}))
 
 
 def creature_scoperte(p, g=None):

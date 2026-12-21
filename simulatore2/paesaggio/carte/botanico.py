@@ -1,0 +1,371 @@
+"""Starter Botanico (Task 10): gli effetti delle carte, scritti sul testo di carte-testi.json.
+I costi, le statistiche e la produzione si leggono dai dati, non si ricopiano qui."""
+from ..dati import ELEMENTI
+from ..eventi import Evento, emetti
+from ..regole import abilita, campo, keyword
+from ..stato import CreaturaInCampo
+from ..regole.keyword import infliggi_danno
+from ..regole.mana import aggiungi_mana, aggiungi_vegetali
+from ..regole.pila import annulla, piazza_trappola, rivela_trappola
+from ..regole.preparazione import controlla_fine, pesca
+from .registro import Attivata, EffettiCarta, Modificatore, carta
+
+
+def _pos(p, terreno):
+    """(giocatore, lane) di un Terreno in campo."""
+    for g in (0, 1):
+        for i, ln in enumerate(p.giocatori[g].lane):
+            if ln.terreno is terreno:
+                return g, i
+    return None, None
+
+
+def _lane_del_terreno(p, t):
+    g, i = _pos(p, t)
+    return None if g is None else p.giocatori[g].lane[i]
+
+
+def _ha_sottotipo(ln, sottotipo):
+    return any(sottotipo in c.carta.sottotipi for c in ln.creature)
+
+
+def _inizio_produzioni(ev, g):
+    return ev.dati["fase"] == "produzioni" and ev.dati["giocatore"] == g
+
+
+def _tuo_terreno(p, t, ev):
+    return ev.dati["terreno"] is t
+
+
+# ---- Terreni ---------------------------------------------------------------------
+
+@carta("Boschi di sempricerna")
+def _boschi():
+    def vegetale(p, t, ev):
+        if _inizio_produzioni(ev, t.controllore) and not _lane_del_terreno(p, t).strutture:
+            aggiungi_vegetali(p, t.controllore, 1)
+
+    def meno_mana(p, t, ev):
+        if _tuo_terreno(p, t, ev) and _ha_sottotipo(_lane_del_terreno(p, t), "Umano"):
+            ev.dati["mana"]["Botanico"] = max(0, ev.dati["mana"].get("Botanico", 0) - 1)
+    return EffettiCarta(inneschi={"inizio_fase": vegetale, "produzione_terreno": meno_mana})
+
+
+@carta("Campi giurati")
+def _campi_giurati():
+    def piu_uno(p, t, ev):
+        if _tuo_terreno(p, t, ev) and _ha_sottotipo(_lane_del_terreno(p, t), "Agricoltore"):
+            ev.dati["mana"]["Botanico"] = ev.dati["mana"].get("Botanico", 0) + 1
+    return EffettiCarta(inneschi={"produzione_terreno": piu_uno})
+
+
+@carta("Campo agricolo")
+def _campo_agricolo():
+    def vegetale(p, t, ev):
+        if _inizio_produzioni(ev, t.controllore) and _ha_sottotipo(_lane_del_terreno(p, t), "Agricoltore"):
+            aggiungi_vegetali(p, t.controllore, 1)
+    return EffettiCarta(inneschi={"inizio_fase": vegetale})
+
+
+@carta("Mercato")
+def _mercato():
+    def cura(p, t, voce, scelte):
+        for b in voce.validi:
+            campo.cura_creatura(p, b, 1)
+
+    def mana(p, t, voce, scelte):
+        aggiungi_mana(p, t.controllore, {"Botanico": 1})
+
+    def rimetti(p, t, voce, scelte):
+        g, i = _pos(p, t)
+        c = scelte
+        cimitero = p.giocatori[g].cimitero
+        if c in cimitero and "Agricoltore" in c.sottotipi and c.costo_totale <= 4 \
+                and i in campo.lane_legali(p, g, c):
+            cimitero.remove(c)
+            campo.entra_creatura(p, g, c, i)
+    return EffettiCarta(attivate=[Attivata("cura", cura, costo={"vegetali": 1}),
+                                  Attivata("mana", mana, costo={"vegetali": 1}, di_mana=True),
+                                  Attivata("rimetti", rimetti, costo={"vegetali": 2})])
+
+
+@carta("Praterie")
+def _praterie():
+    def vita(p, t, cr):
+        g, i = _pos(p, t)
+        ln = p.giocatori[g].lane[i]
+        if cr.controllore == g and cr.lane == i and len(ln.strutture) >= t.carta.slot:
+            return {"vita": 1}
+    return EffettiCarta(continui=[Modificatore(vita)])
+
+
+@carta("Serra di Yuva")
+def _serra():
+    def cubo(p, t, ev):
+        g, i = _pos(p, t)
+        if ev.dati["giocatore"] != g or ev.dati["lane"] != i:
+            return
+        costo = {"vegetali": 1, "Botanico": 1}
+        if not keyword._puo_pagare_costo(p, g, costo):
+            return
+        if p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, t):
+            return
+        keyword._paga_costo(p, g, costo)
+        piazza_trappola(p, g, p.carte[CUBO], i, token=True)
+    return EffettiCarta(inneschi={"creatura_entrata": cubo})
+
+
+# ---- Strutture -------------------------------------------------------------------------
+
+@carta("Falciatore per disabilitazioni")
+def _falciatore():
+    def colpo(n):
+        def effetto(p, s, voce, scelte):
+            if isinstance(scelte, tuple) and scelte[0] == "giocatore" and n == 3:
+                bers = p.giocatori[scelte[1]]
+                bers.vita -= n
+                emetti(p, Evento("danno_diretto", {"fonte": s, "giocatore": scelte[1], "quantita": n}))
+                emetti(p, Evento("vita_persa", {"giocatore": scelte[1], "quantita": n, "pagata": False}))
+                controlla_fine(p)
+                return
+            for b in voce.validi:
+                infliggi_danno(p, s, b, n)
+            campo.controlla_morti(p)
+        return effetto
+    return EffettiCarta(attivate=[Attivata(f"danno{n}", colpo(n), costo={"vegetali": n}, rapida=True)
+                                  for n in (1, 2, 3)])
+
+
+@carta("Fontana della beatitudine")
+def _fontana():
+    def vita(p, s, ev):
+        if ev.dati["struttura"] is s:
+            p.giocatori[s.controllore].vita += 1
+
+    def distrutta(p, s):
+        avv = p.giocatori[1 - s.controllore]
+        avv.vita -= 5
+        emetti(p, Evento("vita_persa", {"giocatore": 1 - s.controllore, "quantita": 5, "pagata": False}))
+        controlla_fine(p)
+    return EffettiCarta(inneschi={"creatura_coperta": vita}, muore=distrutta)
+
+
+@carta("Sede del seme")
+def _sede():
+    def livello(n, capienza):
+        def effetto(p, s, voce, scelte):
+            s.capacita["vegetali"] = capienza
+            s.dati["livello"] = max(s.dati.get("livello", 1), n)
+        return effetto
+
+    def da(n):
+        return lambda p, s: s.dati.get("livello", 1) < n
+
+    def entra(p, s):
+        s.capacita["vegetali"] = 10
+        s.dati["livello"] = 1
+    return EffettiCarta(
+        entra=entra,
+        attivate=[Attivata("livello2", livello(2, 20), costo={"Botanico": 4}, condizione=da(2)),
+                  Attivata("livello3", livello(3, 30), costo={"Botanico": 7}, condizione=da(3))])
+
+
+# ---- Creature --------------------------------------------------------------------------
+
+@carta("Agricoltore solitario")
+def _agricoltore():
+    def vegetale(p, cr, ev):
+        if ev.dati["giocatore"] == cr.controllore and cr.coperta_da is not None:
+            aggiungi_vegetali(p, cr.controllore, 1)
+    return EffettiCarta(inneschi={"inizio_turno": vegetale})
+
+
+def _cristallo(p, g):
+    abilita.crea_token_oggetto(p, g, p.carte[CRISTALLO])
+
+
+@carta("Blob di liane")
+def _blob():
+    return EffettiCarta(muore=lambda p, cr: _cristallo(p, cr.controllore))
+
+
+@carta("Fantasma silvestre")
+def _fantasma():
+    def muore(p, cr):
+        g = cr.controllore
+        if keyword._puo_pagare_costo(p, g, {"vegetali": 2}) and \
+                (p.sceglie_pagare is None or p.sceglie_pagare(p, g, cr)):
+            keyword._paga_costo(p, g, {"vegetali": 2})
+            _cristallo(p, g)
+    return EffettiCarta(muore=muore)
+
+
+@carta("Fauno performativo")
+def _fauno():
+    def entra(p, cr):
+        g = cr.controllore
+        opzioni = [(gi, t) for gi in (1 - g, g) for ln in p.giocatori[gi].lane for t in ln.trappole]
+        if not opzioni:
+            return
+        gi, t = abilita.scegli(p, g, "trappola", opzioni)
+        for ln in p.giocatori[gi].lane:
+            if t in ln.trappole:
+                ln.trappole.remove(t)
+        campo.al_cimitero(p, t)
+        emetti(p, Evento("trappola_distrutta", {"trappola": t}))
+    return EffettiCarta(entra=entra)
+
+
+@carta("Maiale")
+def _maiale():
+    return EffettiCarta()
+
+
+@carta("Malumaca")
+def _malumaca():
+    def muore(p, cr):
+        g = cr.controllore
+        if abilita.scegli(p, g, "malumaca", ["cristallo", "vegetale"]) == "cristallo":
+            _cristallo(p, g)
+        else:
+            aggiungi_vegetali(p, g, 1)
+    return EffettiCarta(muore=muore)
+
+
+@carta("Mecenate erbivoro")
+def _mecenate():
+    def piu(p, m, cr):
+        if cr is not m and cr.controllore == m.controllore and cr.lane == m.lane \
+                and "Botanico" in cr.carta.identita:
+            return {"attacco": 1, "vita": 1}
+    return EffettiCarta(continui=[Modificatore(piu)])
+
+
+@carta("Negania dei Fiori")
+def _negania():
+    def mana(p, cr, ev):
+        t = ev.dati["terreno"]
+        if cr.coperta_da is not None or ev.dati["giocatore"] != cr.controllore or ev.dati["lane"] != cr.lane:
+            return
+        if set(k for k, v in t.carta.produzione.items() if v) != {"Botanico"} or ev.dati.get("negania"):
+            return
+        ev.dati["mana"]["Botanico"] = ev.dati["mana"].get("Botanico", 0) + 1
+        ev.dati["negania"] = True            # massimo +1 per lane
+    return EffettiCarta(inneschi={"produzione_terreno": mana})
+
+
+@carta("Piccolo uomo verdura")
+def _piccolo_uomo():
+    def entra(p, cr):
+        ln = p.giocatori[cr.controllore].lane[cr.lane]
+        if any("Agricoltore" in c.carta.sottotipi for c in ln.creature if c is not cr):
+            aggiungi_vegetali(p, cr.controllore, 1)
+    return EffettiCarta(
+        entra=entra,
+        attivate=[Attivata("sacrifica", lambda p, cr, v, s: aggiungi_vegetali(p, cr.controllore, 1),
+                           sacrifica=True, rapida=True)])
+
+
+# ---- Magie ----------------------------------------------------------------------------------
+
+@carta("Banca della memoria")
+def _banca():
+    def conta(p, b, ev):
+        cr = ev.dati["creatura"]
+        if cr.controllore == b.controllore and not cr.carta.identita:
+            b.counter["Memoria"] = b.counter.get("Memoria", 0) + 1
+
+    def conserva(p, b, ev):
+        if p.giocatore_di_turno != b.controllore:
+            return
+        pool = p.giocatori[b.controllore].mana
+        libero = b.counter.get("Memoria", 0) - b.dati.get("conservato", 0)
+        presi = max(0, min(libero, pool.get("Generico", 0)))
+        if presi:
+            pool["Generico"] -= presi
+            b.dati["conservato"] = b.dati.get("conservato", 0) + presi
+
+    def restituisci(p, b, ev):
+        if _inizio_produzioni(ev, b.controllore) and b.dati.get("conservato"):
+            aggiungi_mana(p, b.controllore, {"Generico": b.dati["conservato"]})
+            b.dati["conservato"] = 0
+
+    def previeni(p, b, voce, scelte):
+        for cr in voce.validi:
+            cr.dati["previeni"] = cr.dati.get("previeni", 0) + 1
+    return EffettiCarta(
+        inneschi={"creatura_al_cimitero": conta, "prima_di_bruciare": conserva, "inizio_fase": restituisci},
+        attivate=[Attivata("previeni", previeni, counter="Memoria", rapida=True)])
+
+
+@carta("Cubo d'erba")
+def _cubo_erba():
+    return EffettiCarta(entra=lambda p, o: o.capacita.update(vegetali=4))
+
+
+@carta("Lilla oscuro")
+def _lilla():
+    def entra(p, o):
+        keyword.germoglia(p, o.controllore)
+        keyword.ottieni_rinvigorisci(p, o.controllore)
+    return EffettiCarta(entra=entra)
+
+
+@carta("Ritorno all'humus")
+def _ritorno():
+    def effetto(p, voce):
+        for gio in p.giocatori:
+            for o in list(gio.zona_destra):
+                if o.carta.tipo == "Magia reliquia":
+                    abilita.sacrifica_oggetto(p, o)
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Taglio viperico")
+def _taglio():
+    def annulla_magia(p, t, ev):
+        g = t.controllore
+        if ev.dati["giocatore"] == g or not t.coperta:
+            return
+        opzioni = [n for n in (2, 1) if p.giocatori[g].vegetali >= n]
+        if not opzioni:
+            return
+
+        def effetto(p):
+            n = abilita.scegli(p, g, "vegetali", opzioni)
+            keyword._paga_costo(p, g, {"vegetali": n})
+            annulla(p, ev.dati["voce"])
+            if n == 2:
+                pesca(p, g)
+        rivela_trappola(p, g, t, effetto, facoltativa=True)
+    return EffettiCarta(inneschi={"magia_giocata": annulla_magia})
+
+
+# ---- Token --------------------------------------------------------------------------------------
+
+CRISTALLO = "Cristallo di mana"
+CUBO = "Cubo di pseudohumus"
+
+
+@carta(CRISTALLO)
+def _cristallo_token():
+    def mana(p, o, voce, scelte):
+        colore = scelte or abilita.scegli(p, o.controllore, "colore", ELEMENTI)
+        aggiungi_mana(p, o.controllore, {colore: 1})
+    return EffettiCarta(attivate=[Attivata("mana", mana, di_mana=True, rapida=True, sacrifica=True)])
+
+
+@carta(CUBO)
+def _cubo_pseudohumus():
+    def risposta(p, t, ev):
+        g = t.controllore
+        if ev.dati["giocatore"] == g or not t.coperta:
+            return
+        if not isinstance(ev.dati.get("fonte_oggetto"), CreaturaInCampo):
+            return
+
+        def effetto(p):
+            annulla(p, ev.dati["voce"])
+            aggiungi_vegetali(p, g, 1)
+        rivela_trappola(p, g, t, effetto, facoltativa=True)
+    return EffettiCarta(inneschi={"abilita_attivata": risposta})

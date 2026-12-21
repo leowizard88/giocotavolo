@@ -182,6 +182,7 @@ def _fine_turno(p, evento):
     g = evento.dati["giocatore"]
     for cr in p.creature():
         cr.dati.pop("previeni", None)                      # la prevenzione dura fino alla fine del turno
+        cr.attacco_temp = cr.vita_temp = 0                 # "fino alla fine del turno"
     for cr in p.creature(g):
         if cr.coperta_da is None:
             continue
