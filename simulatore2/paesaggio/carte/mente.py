@@ -2,7 +2,7 @@
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
 from ..regole.keyword import infliggi_danno
-from ..regole.mana import aggiungi_mana, espandi_conoscenza, paga
+from ..regole.mana import aggiungi_mana, espandi_conoscenza, guadagna_vita, paga
 from ..regole.pila import annulla, SONO_MAGIE
 from ..regole.preparazione import Esito, controlla_fine, pesca
 from ..stato import CreaturaInCampo
@@ -330,7 +330,7 @@ def _multa():
         if paga_lui:
             pool[colore] -= 1
         else:
-            p.giocatori[o.controllore].vita += 1
+            guadagna_vita(p, o.controllore, 1, o)
     return EffettiCarta(entra=entra, inneschi={"carta_pescata": pesca_avversario})
 
 

@@ -59,6 +59,40 @@ def paga_vita(p, g, n):
     controlla_fine(p)
 
 
+# Funzioni (p, g, fonte) -> bool: una carta in campo che trasforma le cure di g in perdite di vita (regola 1.2).
+CURE_INVERTITE = []
+
+
+def identita_di(fonte):
+    """Identità di mana (3.9) di una carta o di un oggetto in campo; vuota se la fonte non è una carta."""
+    carta = getattr(fonte, "carta", fonte)
+    return getattr(carta, "identita", frozenset())
+
+
+def perdi_vita(p, g, n, controlla=True):
+    """Regola 1.10: perdere vita per un effetto o per un danno. Segnala "vita_persa" (non pagata)."""
+    if n <= 0:
+        return
+    p.giocatori[g].vita -= n
+    emetti(p, Evento("vita_persa", {"giocatore": g, "quantita": n, "pagata": False}))
+    if controlla:
+        controlla_fine(p)
+
+
+def guadagna_vita(p, g, n, fonte=None, controlla=True):
+    """Regola 1.2: guadagnare vita. Se una carta in campo inverte le cure da questa fonte (Angelus Novus per
+    le carte Luce), il giocatore perde invece altrettanta vita."""
+    if n <= 0:
+        return
+    if any(f(p, g, fonte) for f in CURE_INVERTITE):
+        perdi_vita(p, g, n, controlla)
+        return
+    p.giocatori[g].vita += n
+    emetti(p, Evento("vita_guadagnata", {"giocatore": g, "quantita": n, "fonte": fonte}))
+    if controlla:
+        controlla_fine(p)
+
+
 def _aggiungi_risorsa(p, g, risorsa, n):
     gio = p.giocatori[g]
     cap = p.capacita(g, risorsa)

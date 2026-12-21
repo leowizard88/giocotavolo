@@ -5,6 +5,7 @@ from ..errori import AzioneIllegale
 from ..eventi import Evento, emetti
 from .campo import attacco, colpisci_struttura, controlla_morti
 from .keyword import infliggi_danno
+from .mana import guadagna_vita
 from .pila import finestra_azioni
 from .preparazione import controlla_fine
 
@@ -228,6 +229,6 @@ def _non_difeso(p, g, cr, d):
         gio = p.giocatori[1 - g]
         gio.vita -= n
         if _ha(cr, "Drenaggio"):                           # 7.7: vale anche per il danno diretto
-            p.giocatori[g].vita += n
+            guadagna_vita(p, g, n, cr, controlla=False)
         emetti(p, Evento("danno_diretto", {"fonte": cr, "giocatore": 1 - g, "quantita": n}))
         emetti(p, Evento("vita_persa", {"giocatore": 1 - g, "quantita": n, "pagata": False}))

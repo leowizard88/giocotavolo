@@ -5,7 +5,7 @@ from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
 from ..stato import CreaturaInCampo
 from ..regole.keyword import infliggi_danno
-from ..regole.mana import aggiungi_mana, aggiungi_vegetali
+from ..regole.mana import aggiungi_mana, aggiungi_vegetali, guadagna_vita
 from ..regole.pila import annulla, piazza_trappola, rivela_trappola
 from ..regole.preparazione import controlla_fine, pesca
 from .registro import Attivata, EffettiCarta, Modificatore, carta
@@ -140,7 +140,7 @@ def _falciatore():
 def _fontana():
     def vita(p, s, ev):
         if ev.dati["struttura"] is s:
-            p.giocatori[s.controllore].vita += 1
+            guadagna_vita(p, s.controllore, 1, s)
 
     def distrutta(p, s):
         avv = p.giocatori[1 - s.controllore]

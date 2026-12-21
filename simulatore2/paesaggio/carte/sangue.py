@@ -2,7 +2,7 @@
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
 from ..regole.keyword import infliggi_danno
-from ..regole.mana import aggiungi_mana, paga_vita
+from ..regole.mana import aggiungi_mana, guadagna_vita, paga_vita
 from ..regole.pila import rivela_trappola
 from ..regole.preparazione import controlla_fine
 from ..stato import CreaturaInCampo
@@ -219,7 +219,7 @@ def _fumatore():
 @carta("Muro di carne")
 def _muro():
     def muore(p, cr):
-        p.giocatori[cr.controllore].vita += 2
+        guadagna_vita(p, cr.controllore, 2, cr)
     return EffettiCarta(entra=lambda p, cr: cr.keyword.add("Solo difendere"), muore=muore)
 
 
@@ -266,7 +266,7 @@ def _emomagia():
         return True
 
     def effetto(p, voce):
-        p.giocatori[voce.g].vita += max(0, voce.dati.get("vita_sacrificata", 0))
+        guadagna_vita(p, voce.g, max(0, voce.dati.get("vita_sacrificata", 0)), voce.carta)
     return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo)
 
 

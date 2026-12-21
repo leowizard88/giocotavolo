@@ -4,7 +4,7 @@ from ..eventi import FORNITORI, Evento, emetti
 from ..stato import CreaturaInCampo
 from . import campo
 from .campo import FASI_PRINCIPALI, attacco, vita_massima
-from .mana import paga, paga_vita, puo_pagare
+from .mana import guadagna_vita, paga, paga_vita, puo_pagare
 from .preparazione import pesca
 
 # Regola 7.2: restrizioni di lane che le carte (per esempio un Terreno che ospita una sola creatura scoperta)
@@ -17,7 +17,7 @@ STATI_CHE_BLOCCANO_ABILITA = frozenset({"Imprigionata", "Sospesa"})   # 7.12, 7.
 def ha_keyword(cr, nome):
     """Una keyword stampata, acquisita o data da un'aura (cr.dati["keyword_aura"], aggiornato dalle carte)."""
     return (nome in cr.carta.keyword_stampate or nome in cr.keyword
-            or nome in cr.dati.get("keyword_aura", ()))
+            or nome in cr.dati.get("keyword_aura", ()) or nome in cr.dati.get("keyword_turno", ()))
 
 
 def _togli_counter(cr, nome):
@@ -49,7 +49,7 @@ def infliggi_danno(p, fonte, cr, n, combattimento=False):
         pesca(p, cr.controllore)
     if isinstance(fonte, CreaturaInCampo):
         if ha_keyword(fonte, "Drenaggio"):                 # 7.7: per intero, senza sommarsi
-            p.giocatori[fonte.controllore].vita += n
+            guadagna_vita(p, fonte.controllore, n, fonte, controlla=False)
         if combattimento and ("Prione" in fonte.stati or "Prione" in cr.stati):   # 7.27
             fonte.stati.add("Prione")
             cr.stati.add("Prione")
@@ -182,6 +182,7 @@ def _fine_turno(p, evento):
     g = evento.dati["giocatore"]
     for cr in p.creature():
         cr.dati.pop("previeni", None)                      # la prevenzione dura fino alla fine del turno
+        cr.dati.pop("keyword_turno", None)                 # così le keyword date "fino alla fine del turno"
         cr.attacco_temp = cr.vita_temp = 0                 # "fino alla fine del turno"
     for cr in p.creature(g):
         if cr.coperta_da is None:

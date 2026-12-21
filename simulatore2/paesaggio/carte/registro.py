@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from ..errori import CartaNonImplementata
 from ..eventi import DOPO_EVENTO, FORNITORI
+from ..regole.mana import CURE_INVERTITE
 from ..regole.preparazione import CONDIZIONI_TESTO
 
 _EFFETTI = {}          # nome registrato -> EffettiCarta
@@ -55,6 +56,7 @@ class EffettiCarta:
     non_bersaglio_di: tuple = ()                          # tipi di carta che non possono prendere questa come bersaglio
     riduzione_costo: object = None                        # (p, oggetto, g, carta) -> mana generico in meno
     vittoria: object = None                               # (p, oggetto) -> Esito|None, regola 1.2
+    cure_invertite: object = None                         # (p, oggetto, g, fonte) -> bool, regola 1.2
 
 
 def carta(nome):
@@ -232,6 +234,18 @@ def ricalcola_continui(p):
                 cr.dati["aura_vita"] += r.get("vita", 0)
                 cr.dati["keyword_aura"] |= set(r.get("keyword", ()))
 
+
+def _cure_invertite(p, g, fonte):
+    """Regola 1.2: una carta in campo può trasformare in perdite le cure di g da certe fonti."""
+    for o in _oggetti_in_campo(p):
+        e = _EFFETTI.get(o.carta.nome)
+        if e is not None and e.cure_invertite is not None and e.cure_invertite(p, o, g, fonte):
+            return True
+    return False
+
+
+if _cure_invertite not in CURE_INVERTITE:
+    CURE_INVERTITE.append(_cure_invertite)
 
 if _vittoria_da_testo not in CONDIZIONI_TESTO:
     CONDIZIONI_TESTO.append(_vittoria_da_testo)
