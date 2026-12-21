@@ -1,7 +1,72 @@
 """Stato della partita. Le regole stanno in regole/, gli effetti delle carte in carte/."""
 import copy
 import random
+import types
 from dataclasses import dataclass, field
+
+from .config import FormatoPartita
+from .dati import CartaDef
+
+
+_ATOMI = frozenset({type(None), int, float, bool, str, bytes, complex, type, range, types.FunctionType,
+                    types.BuiltinFunctionType, CartaDef, FormatoPartita})     # le ultime due sono immutabili
+
+
+_SEMPLICI = set()            # tipi già riconosciuti: il loro stato è tutto nel __dict__
+
+
+def _semplice(t):
+    ok = (t.__reduce_ex__ is object.__reduce_ex__ and t.__reduce__ is object.__reduce__
+          and not issubclass(t, (list, dict, set, tuple, frozenset))
+          and not any(hasattr(t, a) for a in ("__deepcopy__", "__slots__", "__setstate__", "__getnewargs__"))
+          and getattr(t, "__getstate__", None) is object.__getstate__ and t.__new__ is object.__new__)
+    if ok:
+        _SEMPLICI.add(t)
+    return ok
+
+
+def copia_profonda(o, memo):
+    """Come copy.deepcopy per gli oggetti dello stato, ma molto più veloce: conserva i riferimenti condivisi e i
+    cicli. I tipi che non conosce passano a copy.deepcopy con lo stesso memo."""
+    t = type(o)
+    if t in _ATOMI:
+        return o
+    i = id(o)
+    if i in memo:
+        return memo[i]
+    if t is list:
+        c = memo[i] = []
+        for x in o:
+            c.append(x if type(x) in _ATOMI else copia_profonda(x, memo))
+        return c
+    if t is dict:
+        c = memo[i] = {}
+        for k, v in o.items():
+            c[k if type(k) in _ATOMI else copia_profonda(k, memo)] = v if type(v) in _ATOMI else copia_profonda(v, memo)
+        return c
+    if t is tuple:
+        nuovi = [copia_profonda(x, memo) for x in o]
+        if i in memo:                                       # un ciclo passa da questa tupla
+            return memo[i]
+        c = memo[i] = o if all(a is b for a, b in zip(nuovi, o)) else tuple(nuovi)
+        return c
+    if t is set:
+        c = memo[i] = {copia_profonda(x, memo) for x in o}
+        return c
+    if t is random.Random:
+        c = memo[i] = random.Random()
+        c.setstate(o.getstate())
+        return c
+    if t is types.MethodType:
+        c = memo[i] = types.MethodType(o.__func__, copia_profonda(o.__self__, memo))
+        return c
+    if t in _SEMPLICI or _semplice(t):
+        c = memo[i] = t.__new__(t)
+        stato = c.__dict__
+        for k, v in o.__dict__.items():
+            stato[k] = v if type(v) in _ATOMI else copia_profonda(v, memo)
+        return c
+    return copy.deepcopy(o, memo)
 
 
 @dataclass
@@ -131,9 +196,8 @@ class Partita:
     def copia(self):
         carte = self.carte
         self.carte = None
-        memo = {id(d): d for d in carte.values()}      # le definizioni delle carte non cambiano: si condividono
         try:
-            c = copy.deepcopy(self, memo)
+            c = copia_profonda(self, {})         # le definizioni delle carte non cambiano: si condividono
         finally:
             self.carte = carte
         c.carte = carte

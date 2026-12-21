@@ -4,6 +4,7 @@ Le azioni sono dati immutabili (hashable): `azioni_legali` le elenca, `applica` 
 funzioni delle regole. L'elenco è un'ipotesi ragionevole (carte in mano pagabili, lane legali, bersagli
 plausibili dal testo); l'ultima parola spetta sempre al motore, che solleva AzioneIllegale se la
 regola vieta l'azione. Chi gioca la partita (esperimenti/partita.py) scarta l'azione rifiutata."""
+import functools
 import re
 from dataclasses import dataclass
 
@@ -71,6 +72,7 @@ def _carta_in(zona, nome):
 
 # ---- bersagli plausibili, dal testo -------------------------------------------------------------
 
+@functools.lru_cache(maxsize=None)
 def _tipi_bersaglio(testo):
     """Che cosa può essere bersaglio, leggendo il testo: insieme di 'creatura', 'giocatore', 'struttura',
     'terreno', 'oggetto', 'voce'. Vuoto se la carta non ha bersagli."""

@@ -14,6 +14,7 @@ from .vista import vista_di
 
 EPSILON = 1e-9
 CANDIDATI_MAX = 8          # limite tecnico: gesti diversi provati per decisione
+VARIANTI_MAX = 3           # altre varianti (lane, bersagli) provate per il gesto migliore
 
 
 def _valore(cr):
@@ -142,6 +143,13 @@ class IARapida(IACasuale):
             v = self.valore_dopo(p, a)
             if v is not None and v > vmax + EPSILON:
                 migliore, vmax = a, v
+        if migliore is not PASSA and p.fase != "combattimento":     # lo stesso gesto, altrove o su altri bersagli
+            altre = [a for a in legali if a.tipo != "passa" and a.gruppo() == migliore.gruppo() and a != migliore]
+            self.rng.shuffle(altre)
+            for a in altre[:VARIANTI_MAX]:
+                v = self.valore_dopo(p, a)
+                if v is not None and v > vmax + EPSILON:
+                    migliore, vmax = a, v
         return migliore
 
     def difende(self, p, attacchi):

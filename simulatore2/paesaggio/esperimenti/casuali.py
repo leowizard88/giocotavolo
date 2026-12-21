@@ -2,6 +2,7 @@
 
 Si giocano molte partite tra mazzi casuali di un solo elemento; poi una regressione lineare stima quanti punti di
 vittoria vale una copia di ogni carta, a parità del resto del mazzo."""
+import math
 import random
 from dataclasses import dataclass
 
@@ -14,6 +15,7 @@ from .formato import _massimo_copie
 GENERICO = "Generico"
 GRUPPI = ELEMENTI + (GENERICO,)
 TERRENI = (5, 9)
+TEMPERATURA = 1.0            # punti di valore che moltiplicano per e la probabilità di entrare in un mazzo competitivo
 MIN_CREATURE = 10
 
 
@@ -37,46 +39,62 @@ def terreno_iniziale(gruppo, nomi, carte, rng=None):
     return max((n for n in nomi if carte[n].tipo == "Terreno"), key=utile)
 
 
-def mazzo_casuale(gruppo, carte, rng, n=30):
-    """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4)."""
+def _estrai(rng, lista, valori):
+    """La lista in ordine casuale; con `valori` una carta di valore alto esce prima più spesso (peso esponenziale)."""
+    lista = list(lista)
+    if valori is None:
+        rng.shuffle(lista)
+        return lista
+    chiave = {c.nome: -math.log(1.0 - rng.random()) / math.exp(valori.get(c.nome, 0.0) / TEMPERATURA) for c in lista}
+    return sorted(lista, key=lambda c: (chiave[c.nome], c.nome))
+
+
+def mazzo_casuale(gruppo, carte, rng, n=30, valori=None):
+    """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4). Con
+    `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie."""
     terreni, altre = candidati(gruppo, carte)
     k = rng.randint(TERRENI[0], min(TERRENI[1], len(terreni)))
     if gruppo != GENERICO:
         propri = [c for c in terreni if gruppo in c.identita]
-        primo = rng.choice(propri)
-        scelti = [primo] + rng.sample([c for c in terreni if c is not primo], k - 1)
+        primo = _estrai(rng, propri, valori)[0]
+        scelti = [primo] + _estrai(rng, [c for c in terreni if c is not primo], valori)[:k - 1]
     else:
-        scelti = rng.sample(terreni, k)
+        scelti = _estrai(rng, terreni, valori)[:k]
     nomi = [c.nome for c in scelti]
     iniziale = terreno_iniziale(gruppo, nomi, carte)
     creature = [c for c in altre if c.tipo == "Creatura"]
     resto = [c for c in altre if c.tipo != "Creatura"]
-    rng.shuffle(creature)
-    rng.shuffle(resto)
+    creature, resto = _estrai(rng, creature, valori), _estrai(rng, resto, valori)
     n_creature = rng.randint(MIN_CREATURE, min(n - k, 20))
+    minimo = 1 if valori is None else 3
     for lista, limite in ((creature, k + n_creature), (resto, n), (creature, n)):
         for c in lista:
             if len(nomi) >= limite:
                 break
             if c.nome not in nomi:
-                nomi += [c.nome] * min(rng.randint(1, _massimo_copie(c)), limite - len(nomi))
+                nomi += [c.nome] * min(rng.randint(minimo if _massimo_copie(c) > 1 else 1, _massimo_copie(c)),
+                                         limite - len(nomi))
     return nomi, iniziale
 
 
-def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI):
+def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI, valori=None,
+                    contesto=None):
+    """`valori`: {gruppo: {nome: punti}} per mazzi competitivi; `contesto`: regole cambiate (vedi Compito)."""
     pool = carte or carte_predefinite()
     out = []
     for i in range(partite):
         rng = random.Random(f"casuali {seme} {i}")
         g = (rng.choice(gruppi), rng.choice(gruppi))
-        mazzi = tuple(mazzo_casuale(x, pool, rng) for x in g)
-        out.append(Compito(formato or FormatoPartita(), mazzi, seme * 1_000_003 + i, ia, carte=carte, etichetta=g))
+        mazzi = tuple(mazzo_casuale(x, pool, rng, valori=valori and valori[x]) for x in g)
+        out.append(Compito(formato or FormatoPartita(), mazzi, seme * 1_000_003 + i, ia, carte=carte, contesto=contesto,
+                           etichetta=g))
     return out
 
 
-def gioca_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI, processi=4):
+def gioca_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI, processi=4,
+                  valori=None, contesto=None):
     """Una riga per partita: gruppi, mazzi, vincitore, primo, misure, carte viste in mano e carte giocate."""
-    compiti = compiti_casuali(partite, seme, carte, formato, ia, gruppi)
+    compiti = compiti_casuali(partite, seme, carte, formato, ia, gruppi, valori, contesto)
     return [{"gruppi": list(c.etichetta), "mazzi": [list(m[0]) for m in c.mazzi], "iniziali": [m[1] for m in c.mazzi],
              "vincitore": e.vincitore, "primo": e.primo, "misure": e.misure,
              "mani": [sorted(set(m)) for m in e.dati_carte.get("mani", ((), ()))],
@@ -155,3 +173,21 @@ def valori_carte(partite, gruppo):
     media = sum(r[k][0] * copie[k] for k in carte) / sum(copie[k] for k in carte)
     out = [ValoreCarta(gruppo, k[2:], r[k][0] - media, r[k][1], presenze[k]) for k in carte]
     return sorted(out, key=lambda v: -v.punti)
+
+
+def mazzo_migliore(valori, gruppo, carte, terreni=7, creature=12, n=30):
+    """(nomi, Terreno iniziale): il mazzo con le carte di valore più alto, con almeno `creature` creature."""
+    ordine = sorted(valori, key=lambda v: (-v.punti, v.nome))
+    elenco_t = [v.nome for v in ordine if carte[v.nome].tipo == "Terreno"]
+    nomi = elenco_t[:terreni]
+    if gruppo != GENERICO and not any(gruppo in carte[x].identita for x in nomi):
+        nomi[-1] = next(x for x in elenco_t if gruppo in carte[x].identita)
+    altre = [v.nome for v in ordine if carte[v.nome].tipo != "Terreno"]
+
+    def riempi(elenco, limite):
+        for x in elenco:
+            while len(nomi) < limite and nomi.count(x) < _massimo_copie(carte[x]):
+                nomi.append(x)
+    riempi([x for x in altre if carte[x].tipo == "Creatura"], terreni + creature)
+    riempi(altre, n)
+    return nomi, terreno_iniziale(gruppo, nomi, carte)

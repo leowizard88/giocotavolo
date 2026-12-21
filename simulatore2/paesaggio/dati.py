@@ -3,6 +3,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
+from functools import cached_property
 
 ELEMENTI = ("Sangue", "Luce", "Meccanico", "Mente", "Botanico")
 GENERICO = "Generico"
@@ -29,18 +30,18 @@ class CartaDef:
     stato: str
     alias: tuple
 
-    @property
+    @cached_property
     def costo_totale(self):
         """Regola 3.4."""
         return sum(self.costo.values())
 
-    @property
+    @cached_property
     def identita(self):
         """Regola 3.9: elementi del costo; per un Terreno, elementi prodotti."""
         fonte = self.produzione if self.tipo == "Terreno" else self.costo
         return frozenset(k for k, v in fonte.items() if k in ELEMENTI and v > 0)
 
-    @property
+    @cached_property
     def keyword_stampate(self):
         """Regola 7: le keyword stampate sulla carta (frasi fatte solo di nomi di keyword)."""
         trovate = set()
@@ -50,13 +51,13 @@ class CartaDef:
                 trovate.update(parti)
         return frozenset(x.split()[0] if x == "Comitato 3" else x for x in trovate)
 
-    @property
+    @cached_property
     def ciclo(self):
         """Regola 6.19: X di "Ciclo X", 0 se la carta non ha Ciclo."""
         m = re.search(r"\bCiclo (\d+)\b", self.testo)
         return int(m.group(1)) if m else 0
 
-    @property
+    @cached_property
     def solo_keyword(self):
         """Un testo fatto solo di keyword: la carta gioca con le statistiche e con le regole della sezione 7."""
         if not self.testo.strip():
@@ -64,41 +65,41 @@ class CartaDef:
         frasi = [f for f in re.split(r"\.\s+|\.$", self.testo) if f.strip()]
         return bool(frasi) and all(all(x.strip() in KEYWORD_STAMPABILI for x in f.split(",")) for f in frasi)
 
-    @property
+    @cached_property
     def stati_stampati(self):
         return self.keyword_stampate & STATI_STAMPABILI
 
-    @property
+    @cached_property
     def terreno_marino(self):
         """Regola 7.20."""
         return self.tipo == "Terreno" and "Terreno Marino" in self.testo
 
-    @property
+    @cached_property
     def ospita_tutti(self):
         """Un Terreno che ospita creature di qualsiasi identità di mana (Viadotto qualunque)."""
         return self.tipo == "Terreno" and "qualsiasi identità di mana" in self.testo \
             and "creature Marine di qualsiasi identità" not in self.testo
 
-    @property
+    @cached_property
     def terreno_anche_normale(self):
         return self.terreno_marino and "Marino e normale" in self.testo
 
-    @property
+    @cached_property
     def durata(self):
         """Regola 6.13: il numero di turni scritto sulla carta (Incantesimo)."""
         m = re.search(r"per (\d+) turni", self.testo) if self.tipo == "Incantesimo" else None
         return int(m.group(1)) if m else None
 
-    @property
+    @cached_property
     def senza_trappole(self):
         """Regola 6.14: un Terreno Aperto non può avere Magie trappola."""
         return self.tipo == "Terreno" and "Non può avere una carta Magia trappola" in self.testo
 
-    @property
+    @cached_property
     def leggendaria(self):
         return "Leggendaria" in self.sottotipi or self.testo.startswith("Leggendaria")
 
-    @property
+    @cached_property
     def fuori_mazzo(self):
         """Regola 1.5."""
         return self.stato != "definitiva"

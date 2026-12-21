@@ -205,3 +205,39 @@ def test_mc_batte_rapida():
     from paesaggio.esperimenti.sfida import sfida_mc_rapida
     vittorie_mc, giocate = sfida_mc_rapida(200, continuazioni=int(os.environ.get("PAESAGGIO_CONT", "4")))
     assert vittorie_mc / giocate >= 0.55
+
+
+# ---- Task 24: il Terreno vale per quanto produce, e il gesto scelto prova più varianti ----
+
+
+def test_valuta_un_terreno_per_quanto_produce():
+    valori = []
+    for nome in ("Praterie", "Serra di Yuva", "Boschi di sempricerna"):          # 1, 2 e 4 mana
+        p = scena()
+        p.giocatori[0].lane[0].terreno.carta = CARTE[nome]
+        valori.append(valuta(vista_di(p, 0)))
+    assert valori[0] < valori[1] < valori[2]
+
+
+def test_valuta_preferisce_il_mana_che_la_mano_richiede():
+    valori = []
+    for nome in ("Festa delle baccanti", "Serra di Yuva"):                       # 2 Sangue, 2 Botanico
+        p = scena()
+        p.giocatori[0].mano = [CARTE["Zombo"]]
+        for i in range(3):
+            p.giocatori[0].lane[i].terreno.carta = CARTE["Viadotto qualunque"]
+        p.giocatori[0].lane[0].terreno.carta = CARTE[nome]
+        valori.append(valuta(vista_di(p, 0)))
+    assert valori[0] > valori[1]
+
+
+def test_ia_sceglie_il_terreno_che_produce_di_piu():
+    scelti = []
+    for s in range(6):
+        p = scena()
+        p.fase = "principale"
+        p.giocatori[0].lane[2].terreno = None
+        p.giocatori[0].mano = [CARTE["Praterie"], CARTE["Grande tundra piangente"], CARTE["Mecenate erbivoro"]]
+        az = IARapida(s, 0, None).agisce(p, 0, [a for a in azioni_legali(p, 0) if a.tipo in ("terreno", "passa")])
+        scelti.append(az.carta)
+    assert scelti == ["Grande tundra piangente"] * 6

@@ -30,6 +30,7 @@ class VistaStruttura:
 @dataclass(frozen=True)
 class VistaLane:
     terreno: object                         # nome o None
+    produzione: tuple = ()                  # coppie (elemento, quantità) stampate sul Terreno
     strutture: tuple = ()
     creature: tuple = ()
     creature_coperte: int = 0               # solo per l'avversario: quante, non quali
@@ -53,6 +54,7 @@ class VistaGiocatore:
     lane: tuple
     zona_destra: tuple
     mano: tuple = ()                        # solo per chi guarda: i nomi delle proprie carte in mano
+    elementi_mano: tuple = ()               # solo per chi guarda: gli elementi che le carte in mano richiedono
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,7 @@ def _lane(p, ln, mia):
     creature = tuple(_creatura(p, c) for c in ln.creature if mia or c.coperta_da is None)
     return VistaLane(
         terreno=ln.terreno.carta.nome if ln.terreno is not None else None,
+        produzione=tuple(sorted(ln.terreno.carta.produzione.items())) if ln.terreno is not None else (),
         strutture=tuple(VistaStruttura(s.uid, s.carta.nome, max(0, campo.colpi_necessari(s, p) - s.colpi),
                                        len(s.coperte), s.capienza) for s in ln.strutture),
         creature=creature,
@@ -102,7 +105,8 @@ def _giocatore(p, gio, mia):
         vegetali=gio.vegetali, ingranaggi=gio.ingranaggi, conoscenza=gio.conoscenza,
         lane=tuple(_lane(p, ln, mia) for ln in gio.lane),
         zona_destra=tuple(o.carta.nome for o in gio.zona_destra),
-        mano=tuple(c.nome for c in gio.mano) if mia else ())
+        mano=tuple(c.nome for c in gio.mano) if mia else (),
+        elementi_mano=tuple(sorted({e for c in gio.mano if c.tipo != "Terreno" for e in c.identita})) if mia else ())
 
 
 def vista_di(p, g):

@@ -56,3 +56,25 @@ def test_gioca_casuali_piccolo():
     e = gioca_casuali(6, seme=1, processi=1)
     assert len(e) == 6 and all(len(x["mazzi"]) == 2 and x["vincitore"] in (0, 1, None) for x in e)
     assert e == gioca_casuali(6, seme=1, processi=1)
+
+
+def test_mazzo_migliore_prende_le_carte_di_valore_piu_alto():
+    from paesaggio.esperimenti.casuali import ValoreCarta, mazzo_migliore
+    terreni, altre = candidati("Sangue", CARTE)
+    valori = [ValoreCarta("Sangue", c.nome, float(i), 1.0, 100) for i, c in enumerate(terreni + altre)]
+    nomi, iniziale = mazzo_migliore(valori, "Sangue", CARTE, terreni=7, creature=12)
+    valida_mazzo(nomi, CARTE, FormatoPartita())
+    assert sum(CARTE[n].tipo == "Terreno" for n in nomi) == 7
+    assert sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 12
+    assert terreni[-1].nome in nomi and "Sangue" in CARTE[iniziale].identita
+
+
+def test_mazzo_pesato_preferisce_le_carte_di_valore():
+    terreni, altre = candidati("Mente", CARTE)
+    forte = next(c.nome for c in altre if c.tipo == "Creatura" and not c.leggendaria)
+    debole = next(c.nome for c in reversed(altre) if c.tipo == "Creatura" and not c.leggendaria)
+    valori = {c.nome: 0.0 for c in terreni + altre} | {forte: 6.0, debole: -6.0}
+    mazzi = [mazzo_casuale("Mente", CARTE, random.Random(s), valori=valori)[0] for s in range(60)]
+    for m in mazzi:
+        valida_mazzo(m, CARTE, FormatoPartita())
+    assert sum(forte in m for m in mazzi) > 55 and sum(debole in m for m in mazzi) < 5
