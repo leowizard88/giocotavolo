@@ -17,3 +17,7 @@ class ConflittoRegole(Exception):
         self.regole = tuple(regole)
         self.descrizione = descrizione
         self.seme = seme
+
+
+class CicloInfinito(Exception):
+    """Troppi eventi in un turno: catena di effetti che non termina."""

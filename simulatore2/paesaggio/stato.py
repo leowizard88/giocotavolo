@@ -104,6 +104,9 @@ class Partita:
     prossimo_uid: int = 1
     eventi_turno: int = 0
     esito: object = None
+    inneschi_extra: list = field(default_factory=list)
+    ordina_inneschi: object = None
+    scegli_scarti: object = None
 
     @classmethod
     def nuova(cls, formato, carte, seme):

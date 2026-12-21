@@ -1,0 +1,109 @@
+"""Sezione 3: mana, risorse; regola 4.3 (produzione)."""
+from ..dati import GENERICO
+from ..errori import AzioneIllegale
+from ..eventi import Evento, emetti
+from .preparazione import controlla_fine
+
+
+def aggiungi_mana(p, g, mana):
+    pool = p.giocatori[g].mana
+    for k, v in mana.items():
+        if v:
+            pool[k] = pool.get(k, 0) + v
+
+
+def _piano(pool, costo, riduzione):
+    """Regole 3.2, 3.3, 3.5. Restituisce il pool dopo il pagamento, o None."""
+    resto = dict(pool)
+    for k, v in costo.items():
+        if k == GENERICO:
+            continue
+        if resto.get(k, 0) < v:
+            return None
+        resto[k] -= v
+    generico = max(0, costo.get(GENERICO, 0) - riduzione)
+    for k in [GENERICO] + sorted((k for k in resto if k != GENERICO), key=lambda k: -resto[k]):
+        usa = min(generico, resto.get(k, 0))
+        resto[k] = resto.get(k, 0) - usa
+        generico -= usa
+    if generico > 0:
+        return None
+    return {k: v for k, v in resto.items() if v}
+
+
+def puo_pagare(p, g, costo, riduzione=0):
+    return _piano(p.giocatori[g].mana, costo, riduzione) is not None
+
+
+def paga(p, g, costo, riduzione=0):
+    nuovo = _piano(p.giocatori[g].mana, costo, riduzione)
+    if nuovo is None:
+        raise AzioneIllegale(f"3.2: il giocatore {g} non può pagare {costo}")
+    p.giocatori[g].mana = nuovo
+
+
+def brucia_mana(p):
+    """Regola 3.6: alla fine di ogni turno, per entrambi; prima si lasciano agire gli effetti che conservano mana."""
+    emetti(p, Evento("prima_di_bruciare", {}))
+    for gio in p.giocatori:
+        gio.mana = {}
+
+
+def paga_vita(p, g, n):
+    """Regola 3.8."""
+    gio = p.giocatori[g]
+    if n > gio.vita:
+        raise AzioneIllegale(f"3.8: il giocatore {g} ha {gio.vita} vita e non può pagarne {n}")
+    gio.vita -= n
+    emetti(p, Evento("vita_persa", {"giocatore": g, "quantita": n, "pagata": True}))
+    controlla_fine(p)
+
+
+def _aggiungi_risorsa(p, g, risorsa, n):
+    gio = p.giocatori[g]
+    cap = p.capacita(g, risorsa)
+    totale = getattr(gio, risorsa) + n
+    if totale > cap:
+        emetti(p, Evento(f"eccesso_{risorsa}", {"giocatore": g, "eccesso": totale - cap}))
+    setattr(gio, risorsa, min(cap, totale))
+
+
+def aggiungi_vegetali(p, g, n, da_effetto=True):
+    """Regole 3.10 e 7.28 (Rinvigorisci)."""
+    if n <= 0:
+        return
+    if da_effetto:
+        n += p.giocatori[g].rinvigorisci
+    _aggiungi_risorsa(p, g, "vegetali", n)
+
+
+def aggiungi_ingranaggi(p, g, n):
+    """Regola 3.11."""
+    if n > 0:
+        _aggiungi_risorsa(p, g, "ingranaggi", n)
+
+
+def rispetta_capacita(p, g):
+    """Regola 3.12."""
+    gio = p.giocatori[g]
+    gio.vegetali = min(gio.vegetali, p.capacita(g, "vegetali"))
+    gio.ingranaggi = min(gio.ingranaggi, p.capacita(g, "ingranaggi"))
+
+
+def espandi_conoscenza(p, g):
+    """Regola 3.13."""
+    gio = p.giocatori[g]
+    gio.espansioni += 1
+    gio.conoscenza += gio.espansioni
+    emetti(p, Evento("espandi", {"giocatore": g}))
+
+
+def produci(p, g):
+    """Regola 4.3: producono i Terreni già in campo all'inizio del turno."""
+    for i, ln in enumerate(p.giocatori[g].lane):
+        t = ln.terreno
+        if t is None or t.dati.get("entrato_turno", -1) >= p.turno:
+            continue
+        e = emetti(p, Evento("produzione_terreno",
+                             {"giocatore": g, "lane": i, "terreno": t, "mana": dict(t.carta.produzione)}))
+        aggiungi_mana(p, g, e.dati["mana"])
