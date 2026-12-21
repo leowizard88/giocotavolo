@@ -206,6 +206,14 @@ _PER_EVENTO = {"inizio_turno": _inizio_turno, "fine_turno": _fine_turno,
                "mantenimento_speciale": lambda p, e: _mantenimenti(p, e.dati["giocatore"], "speciale")}
 
 
+def _vita_persa(p, evento):
+    """Per le carte che chiedono "se hai perso vita in questo turno"."""
+    p.usi_turno.add((p.turno, ("persa", evento.dati["giocatore"])))
+
+
+_PER_EVENTO["vita_persa"] = _vita_persa
+
+
 def _fornitore_turno(p, evento):
     f = _PER_EVENTO.get(evento.tipo)
     return [(evento.dati["giocatore"], f)] if f else []

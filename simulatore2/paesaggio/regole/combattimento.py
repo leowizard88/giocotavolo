@@ -24,7 +24,8 @@ class DichiarazioneAttacco:
 def attaccanti_possibili(p, g):
     """Regola 5.2: scoperta, senza mal d'evocazione, non Sospesa, Imprigionata o Pacifizzata."""
     return [cr for cr in p.creature(g)
-            if cr.coperta_da is None and not cr.mal_evocazione and not (cr.stati & NON_ATTACCANO)]
+            if cr.coperta_da is None and not cr.mal_evocazione and not (cr.stati & NON_ATTACCANO)
+            and not _ha(cr, "Solo difendere")]
 
 
 def _ha(cr, nome):
@@ -93,15 +94,21 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
     for cr in possibili.values():                          # 7.9: Furiosa attacca se può
         if _ha(cr, "Furiosa") and cr.uid not in visti:
             raise AzioneIllegale(f"7.9: {cr.carta.nome} è Furiosa e deve attaccare")
+    limite = min((n for (t, gi), n in p.limiti_attacco.items() if t == p.turno and gi == g), default=None)
+    if limite is not None and len(dichiarazioni) > limite:
+        raise AzioneIllegale(f"5.5: un effetto limita gli attaccanti a {limite}")
     uids = [d.attaccante_uid for d in dichiarazioni]
     if ordine is None:
         ordine = list(uids)
     elif sorted(ordine) != sorted(uids):
         raise AzioneIllegale("5.10: l'ordine dei danni deve elencare tutti e soli gli attaccanti")
     p.usi_turno.add((p.turno, "combattimento"))
+    p.attacchi_in_corso = [(d.attaccante_uid, d.lane) for d in dichiarazioni]
+    p.scambi = []
     try:
         _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine)
     finally:
+        p.attacchi_in_corso = []
         for cr in p.creature():
             cr.ha_difeso = False
 
@@ -122,7 +129,7 @@ def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
             secondi.append(DichiarazioneAttacco(d.attaccante_uid, d.lane, bers, d.annullato))
         if not _ondata(p, g, secondi, possibili, scelte_difesa, [d.attaccante_uid for d in secondi], 1):
             return
-    emetti(p, Evento("fine_combattimento", {"giocatore": g}))   # passo 6 (5.13)
+    emetti(p, Evento("fine_combattimento", {"giocatore": g, "scambi": list(p.scambi)}))   # passo 6 (5.13)
 
 
 def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
@@ -180,8 +187,12 @@ def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
             dif = difese[uid]
             if p.trova(dif.uid) is dif and dif.coperta_da is None:
                 _scambio(p, cr, dif)
+                if attacco(cr) > 0 or attacco(dif) > 0:
+                    p.scambi.append((cr, d.lane))
         else:
             _non_difeso(p, g, cr, d)
+            if attacco(cr) > 0 and d.bersaglio == "giocatore":
+                p.scambi.append((cr, d.lane))
         controlla_morti(p)                                 # 5.12
         if controlla_fine(p) is not None:
             return False

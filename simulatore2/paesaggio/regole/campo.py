@@ -216,9 +216,9 @@ def controlla_lane_creatura(p, g, carta, lane):
         raise AzioneIllegale(f"{regola}: la lane {lane + 1} non è legale per {carta.nome}")
 
 
-def entra_creatura(p, g, carta, lane):
-    """Regole 4.14 e 4.15: entra scoperta, con mal d'evocazione. Il costo è già pagato."""
-    cr = p.metti_creatura(g, lane, carta)
+def entra_creatura(p, g, carta, lane, token=False):
+    """Regole 4.14, 4.15 e 4.22: entra scoperta, con mal d'evocazione. Il costo è già pagato."""
+    cr = p.metti_creatura(g, lane, carta, token=token)
     emetti(p, Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr}))
     return cr
 

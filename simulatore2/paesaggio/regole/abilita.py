@@ -9,10 +9,16 @@ from .campo import FASI_PRINCIPALI
 from .pila import annuncia
 
 
-def gioca_magia(p, g, carta, bersagli=(), pagamento=None):
-    """Regole 6.1-6.12: annuncia la Magia con l'effetto registrato. Solleva CartaNonImplementata."""
+def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None):
+    """Regole 6.1-6.12: annuncia la Magia con l'effetto registrato. Solleva CartaNonImplementata.
+    extra: la scelta per un costo aggiuntivo della carta (per esempio la creatura da sacrificare)."""
     e = effetti_di(carta.nome, p.carte)
-    return annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto)
+    if e.costo_aggiuntivo is not None and not e.costo_aggiuntivo(p, g, carta, extra, None):
+        raise AzioneIllegale(f"6.2: il costo aggiuntivo di {carta.nome} non è pagabile")
+    voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto)
+    if e.costo_aggiuntivo is not None:
+        e.costo_aggiuntivo(p, g, carta, extra, voce)
+    return voce
 
 
 def crea_token_oggetto(p, g, carta):
@@ -42,7 +48,7 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     att = next((a for a in e.attivate if a.nome == nome), None)
     if att is None:
         raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha l'abilità {nome}")
-    if oggetto.controllore != g:
+    if oggetto.controllore != g and not att.avversario:
         raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non è tua")
     if isinstance(oggetto, CreaturaInCampo):
         if "Imprigionata" in oggetto.stati:
@@ -53,14 +59,24 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
         raise AzioneIllegale(f"6.4: {nome} si usa nelle fasi {', '.join(att.fasi)} del proprio turno")
     if att.condizione is not None and not att.condizione(p, oggetto):
         raise AzioneIllegale(f"6.4: la condizione di {nome} non è soddisfatta")
+    if att.valida is not None and not att.valida(p, g, oggetto, list(bersagli), scelte):
+        raise AzioneIllegale(f"6.4: la scelta per {nome} non è valida")
     chiave = (oggetto.uid, nome)
     if att.una_volta_per_turno and (p.turno, chiave) in p.usi_turno:
         raise AzioneIllegale(f"6.4: {nome} è già stata usata in questo turno")
-    if not keyword._puo_pagare_costo(p, g, att.costo):
+    costo = dict(att.costo)
+    if att.costo_fn is not None:
+        for k, v in att.costo_fn(p, g, oggetto, bersagli).items():
+            costo[k] = costo.get(k, 0) + v
+    if not keyword._puo_pagare_costo(p, g, costo):
         raise AzioneIllegale(f"6.4: non puoi pagare il costo di {nome}")
+    if att.costo_extra is not None and not att.costo_extra(p, g, oggetto, scelte, False):
+        raise AzioneIllegale(f"6.4: il costo speciale di {nome} non è pagabile")
     if att.counter and oggetto.counter.get(att.counter, 0) < att.counter_n:
         raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha {att.counter_n} counter {att.counter}")
-    keyword._paga_costo(p, g, att.costo)
+    keyword._paga_costo(p, g, costo)
+    if att.costo_extra is not None:
+        att.costo_extra(p, g, oggetto, scelte, True)
     if att.counter:
         oggetto.counter[att.counter] -= att.counter_n
     if att.una_volta_per_turno:

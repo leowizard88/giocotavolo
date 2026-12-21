@@ -192,6 +192,9 @@ def gioca_incantesimo(p, g, carta, terreno, pagamento=None):
         raise AzioneIllegale(f"6.13: {carta.nome} non è un Incantesimo con una durata")
     if terreno is None or _lane_di(p, terreno) is None:
         raise AzioneIllegale("6.13: un Incantesimo si gioca su un Terreno bersaglio")
+    from ..carte.registro import protegge_da
+    if protegge_da(p, terreno, "Incantesimo"):
+        raise AzioneIllegale(f"6.13: {terreno.carta.nome} non può essere bersaglio di Incantesimi")
 
     def piazza(p, voce):
         trovato = _lane_di(p, terreno)

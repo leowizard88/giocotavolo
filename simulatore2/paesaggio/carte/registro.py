@@ -24,6 +24,10 @@ class Attivata:
     una_volta_per_turno: bool = False
     rapida: bool = False               # "in qualunque momento": anche fuori dal proprio turno
     di_mana: bool = False              # 6.3: aggiunge mana, non passa dalla pila
+    valida: object = None              # (p, g, oggetto, bersagli, scelte) -> bool, controlli sulla scelta
+    avversario: bool = False           # la può usare anche chi non controlla la fonte (per esempio liberare)
+    costo_fn: object = None            # (p, g, oggetto, bersagli) -> costo dinamico in più (dict)
+    costo_extra: object = None         # (p, g, oggetto, scelte, esegui) -> costo speciale (sacrifici); False = controlla
     sacrifica: bool = False            # il costo include sacrificare la fonte
     counter_n: int = 1                 # quanti counter si tolgono
     counter: str = None                # il costo include togliere un counter di questo nome dalla fonte
@@ -48,6 +52,7 @@ class EffettiCarta:
     mantenimento: object = None                           # dict {costo, tipo, cumulativo} per 7.19
     condizione_gioco: object = None                       # (p, g) -> bool
     costo_aggiuntivo: object = None                       # (p, g, carta) -> costo extra
+    non_bersaglio_di: tuple = ()                          # tipi di carta che non possono prendere questa come bersaglio
     riduzione_costo: object = None                        # (p, oggetto, g, carta) -> mana generico in meno
     vittoria: object = None                               # (p, oggetto) -> Esito|None, regola 1.2
 
@@ -173,6 +178,12 @@ def _lega(f, oggetto):
 
 if _fornitore_carte not in FORNITORI:
     FORNITORI.append(_fornitore_carte)
+
+
+def protegge_da(p, oggetto, tipo_carta):
+    """Un Terreno o una carta che non può essere bersaglio di carte di quel tipo."""
+    e = _EFFETTI.get(oggetto.carta.nome)
+    return e is not None and tipo_carta in e.non_bersaglio_di
 
 
 def riduzione_costo(p, g, carta):
