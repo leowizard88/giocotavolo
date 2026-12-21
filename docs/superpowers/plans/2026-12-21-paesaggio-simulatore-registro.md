@@ -14,3 +14,7 @@ Task 6: Ruling: piazzare una trappola non richiede pila vuota (6.14 non lo dice,
 Task 6: nota: gli Inneschi (6.6) oggi scattano subito in emetti (2.3) e non passano dalla pila; serve per il Cubo di pseudohumus, da riprendere nel Task 9 prima delle carte
 Task 6: nota: Terreni e Strutture non-Terreno passano dalla pila solo se il chiamante usa annuncia (Task 17 deve usarla per creature, Strutture e Magie)
 Task 6: complete (commit c27ac62; tests: pytest -q -> 134 passed)
+Task 7: Ruling: gli stati delle creature in cr.stati usano i nomi della regola, "Sospesa", "Imprigionata", "Pacifizzata"; il Task 8 deve usare gli stessi — costo se sbagliato: un rename in combattimento.py
+Task 7: Ruling: il passo 4 (5.9) usa finestra_azioni, aggiunta in pila.py: entrambi possono giocare rapide e abilità anche a pila vuota, comincia il giocatore di turno — costo se sbagliato: l'IA ha una sola occasione in meno prima del danno
+Task 7: nota: 5.5 (limiti agli attacchi), 5.3 (eccezioni alla lane: Furtivo, Sorpassare), restrizioni di difesa di Trascendenza e Furtivo, Furiosa obbligata e ordine imposto da carte (Florucertola) non ci sono ancora: sono del Task 8 e delle carte; svolgi_combattimento li rifiuta o ignora senza dirlo? No: rifiuta una lane diversa da quella di fronte (5.3) e non conosce le keyword
+Task 7: complete (commit 80a5f62; tests: pytest -q -> 170 passed)
