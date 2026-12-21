@@ -73,7 +73,8 @@ def test_campi_di_fango_imprigiona_chi_attacca_e_ha_danno_di_combattimento():
 def test_campi_di_fango_chi_attacca_da_un_altra_lane_si_sposta_nella_lane_del_fango():
     p = base()
     terreno(p, 1, 2, "Campi di fango")
-    att = crea(p, 0, 0, "Fantasma silvestre")                      # Furtivo: attacca la lane 3 partendo dalla 1
+    att = crea(p, 0, 0, "Maiale")                                  # Bestia, costo 2
+    att.keyword.add("Furtivo")                                     # Furtivo: attacca la lane 3 partendo dalla 1
     p.fase = "combattimento"
     svolgi_combattimento(p, [DichiarazioneAttacco(att.uid, 2)], {})
     assert att.controllore == 0 and att.lane == 2 and "Imprigionata" in att.stati
