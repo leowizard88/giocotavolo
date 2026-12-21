@@ -1,4 +1,6 @@
 """Livello che collega le carte al motore: giocare Magie, usare abilità attivate, token oggetto."""
+import copy
+
 from ..carte.registro import effetti_di
 from ..carte.token import CRISTALLO_DI_MANA
 from ..errori import AzioneIllegale
@@ -111,8 +113,13 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
         else:
             sacrifica_oggetto(p, oggetto)
 
+    uid = oggetto.uid
+    ultimo = copy.deepcopy(oggetto, {id(oggetto.carta): oggetto.carta})   # ultima informazione se lascia il campo
+
     def risolvi(p, voce):
-        att.effetto(p, oggetto, voce, scelte)
+        # L'oggetto si ritrova per uid: una copia della partita (simulazioni, ripristini) non deve toccare
+        # l'oggetto di un'altra copia. Se ha lasciato il campo si usa l'ultima informazione.
+        att.effetto(p, p.trova(uid) or ultimo, voce, scelte)
 
     if att.di_mana:
         risolvi(p, None)

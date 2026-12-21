@@ -27,9 +27,8 @@ def _scarti_predefiniti(mano, n):
     return list(range(len(mano) - n, len(mano)))
 
 
-def gioca_turno(p, azioni_fase):
-    """Regola 2.2. azioni_fase(p, fase) svolge le decisioni dei giocatori nelle fasi Principale,
-    Combattimento e Secondaria."""
+def inizia_turno(p):
+    """Regola 2.2: prepara il turno (spostamento, Terreno giocato, mal d'evocazione)."""
     if p.turno == 0:
         p.turno = 1
     g = p.giocatore_di_turno
@@ -39,30 +38,57 @@ def gioca_turno(p, azioni_fase):
     gio.terreno_giocato = False
     for cr in p.creature(g):
         cr.mal_evocazione = False  # 4.15
+
+
+def svolgi_fase(p, fase, azioni_fase):
+    """Regola 2.2: una fase del turno. azioni_fase(p, fase) svolge le decisioni nelle fasi Principale,
+    Combattimento e Secondaria."""
+    g = p.giocatore_di_turno
+    p.fase = fase
+    emetti(p, Evento("inizio_fase", {"fase": fase, "giocatore": g}))
+    if fase == "pesca":
+        if deve_pescare(p, g):
+            pesca(p, g)
+    elif fase == "inizio":
+        emetti(p, Evento("inizio_turno", {"giocatore": g}))
+    elif fase == "mantenimenti_speciali":
+        emetti(p, Evento("mantenimento_speciale", {"giocatore": g}))
+    elif fase == "produzioni":
+        produci(p, g)
+        emetti(p, Evento("produzioni", {"giocatore": g}))
+    elif fase == "mantenimenti_normali":
+        emetti(p, Evento("mantenimento_normale", {"giocatore": g}))
+    elif fase in ("principale", "combattimento", "secondaria"):
+        azioni_fase(p, fase)
+    elif fase == "finale":
+        emetti(p, Evento("fine_turno", {"giocatore": g}))
+        applica_limite_mano(p, g, p.scegli_scarti or _scarti_predefiniti)
+        brucia_mana(p)
+    controlla_fine(p)
+
+
+def chiudi_turno(p):
+    """Regola 2.2: passa il turno all'altro giocatore se la partita continua."""
+    if p.esito is None:
+        p.turno += 1
+        p.giocatore_di_turno = 1 - p.giocatore_di_turno
+
+
+def gioca_turno(p, azioni_fase):
+    """Regola 2.2. azioni_fase(p, fase) svolge le decisioni dei giocatori nelle fasi Principale,
+    Combattimento e Secondaria."""
+    inizia_turno(p)
     for fase in FASI:
         if p.esito is not None:
             break
-        p.fase = fase
-        emetti(p, Evento("inizio_fase", {"fase": fase, "giocatore": g}))
-        if fase == "pesca":
-            if deve_pescare(p, g):
-                pesca(p, g)
-        elif fase == "inizio":
-            emetti(p, Evento("inizio_turno", {"giocatore": g}))
-        elif fase == "mantenimenti_speciali":
-            emetti(p, Evento("mantenimento_speciale", {"giocatore": g}))
-        elif fase == "produzioni":
-            produci(p, g)
-            emetti(p, Evento("produzioni", {"giocatore": g}))
-        elif fase == "mantenimenti_normali":
-            emetti(p, Evento("mantenimento_normale", {"giocatore": g}))
-        elif fase in ("principale", "combattimento", "secondaria"):
-            azioni_fase(p, fase)
-        elif fase == "finale":
-            emetti(p, Evento("fine_turno", {"giocatore": g}))
-            applica_limite_mano(p, g, p.scegli_scarti or _scarti_predefiniti)
-            brucia_mana(p)
-        controlla_fine(p)
-    if p.esito is None:
-        p.turno += 1
-        p.giocatore_di_turno = 1 - g
+        svolgi_fase(p, fase, azioni_fase)
+    chiudi_turno(p)
+
+
+def prosegui_turno(p, azioni_fase):
+    """Come gioca_turno, ma dalla fase successiva a quella in corso (per le simulazioni a metà turno)."""
+    for fase in FASI[FASI.index(p.fase) + 1:]:
+        if p.esito is not None:
+            break
+        svolgi_fase(p, fase, azioni_fase)
+    chiudi_turno(p)

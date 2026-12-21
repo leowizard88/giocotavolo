@@ -199,12 +199,12 @@ def gioca_incantesimo(p, g, carta, terreno, pagamento=None):
         raise AzioneIllegale(f"6.13: {terreno.carta.nome} non può essere bersaglio di Incantesimi")
 
     def piazza(p, voce):
-        trovato = _lane_di(p, terreno)
+        trovato = _lane_di(p, voce.validi[0])              # il Terreno bersaglio, ritrovato in questa partita
         _, ln = trovato
         inc = CartaInCampo(carta, p.uid(), g, g, coperta=False, counter={"turni": carta.durata},
                            dati={"turno_giocato": p.turno})
         ln.incantesimi.append(inc)
-        emetti(p, Evento("incantesimo_piazzato", {"incantesimo": inc, "terreno": terreno}))
+        emetti(p, Evento("incantesimo_piazzato", {"incantesimo": inc, "terreno": voce.validi[0]}))
 
     return annuncia(p, g, carta, bersagli=[terreno], pagamento=pagamento, effetto=piazza)
 

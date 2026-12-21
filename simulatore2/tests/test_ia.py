@@ -32,6 +32,8 @@ def scena(vita_avversario=22):
     for g in (0, 1):
         for lane in range(3):
             p.metti_terreno(g, lane, CARTE["Praterie"])
+    for gio in p.giocatori:
+        gio.mazzo = [CARTE["Praterie"]] * 10
     p.turno, p.giocatore_di_turno, p.fase = 1, 0, "combattimento"
     p.giocatori[1].vita = vita_avversario
     return p
@@ -139,3 +141,67 @@ def test_velocita_rapida():
     medio = (time.time() - t) / n
     print(f"tempo medio per partita con IARapida: {medio:.2f} s")
     assert medio < 0.5
+
+
+# ---- Task 19: IA Monte Carlo --------------------------------------------------------------------
+
+def test_mc_non_bara():
+    from paesaggio.ia.montecarlo import IAMonteCarlo
+    p1 = prepara(FORMATO, CARTE, mazzi_per(4), 4)
+    p1.turno, p1.fase, p1.giocatore_di_turno = 1, "principale", 0
+    p2 = p1.copia()
+    av2 = p2.giocatori[1]            # stessa vista, ma mano e mazzo avversari diversi
+    av2.mano, av2.mazzo = list(reversed(av2.mazzo[:len(av2.mano)])), av2.mazzo[len(av2.mano):] + av2.mano
+    p2.giocatori[0].mazzo.reverse()
+    assert vista_di(p1, 0) == vista_di(p2, 0)
+    mazzo_avv = mazzi_per(4)[1][0]
+    scelte = []
+    for p in (p1, p2):
+        ia = IAMonteCarlo(7, 0, mazzo_avv, continuazioni=3, profondita_turni=1)
+        scelte.append(ia.agisce(p, 0, azioni_legali(p, 0)))
+    assert scelte[0] == scelte[1]
+
+
+def test_mc_prende_il_letale_e_non_regala():
+    from paesaggio.ia.montecarlo import IAMonteCarlo
+    p = scena(vita_avversario=3)
+    creatura(p, 0, 1, 3, 3)
+    assert IAMonteCarlo(1, 0, None, continuazioni=2).agisce(p, 0, azioni_legali(p, 0)).tipo == "attacco"
+    q = scena()
+    creatura(q, 0, 1, 1, 1)
+    creatura(q, 1, 1, 3, 3)
+    assert IAMonteCarlo(1, 0, None, continuazioni=2).agisce(q, 0, azioni_legali(q, 0)).tipo == "passa"
+
+
+def test_partita_con_mc_finisce_ed_e_riproducibile():
+    from paesaggio.ia.montecarlo import IAMonteCarlo
+
+    def fabbrica(seme, g, mazzo_avversario):
+        return IAMonteCarlo(seme, g, mazzo_avversario, continuazioni=2, profondita_turni=1) if g == 0 \
+            else IARapida(seme, g, mazzo_avversario)
+    a = gioca_partita(FORMATO, CARTE, mazzi_per(5), 5, ia=fabbrica)
+    b = gioca_partita(FORMATO, CARTE, mazzi_per(5), 5, ia=fabbrica)
+    assert a.motivo and a.hash_registro == b.hash_registro
+
+
+def test_velocita_mc():
+    import time
+    from paesaggio.ia.montecarlo import IAMonteCarlo
+
+    def fabbrica(seme, g, mazzo_avversario):
+        return IAMonteCarlo(seme, g, mazzo_avversario, continuazioni=8, profondita_turni=1)
+    t = time.time()
+    e = gioca_partita(FORMATO, CARTE, mazzi_per(1), 1, ia=fabbrica)
+    print(f"tempo per una partita con 8 continuazioni (entrambi MC): {time.time() - t:.1f} s, {e.turni} turni")
+    assert e.motivo
+
+
+def test_mc_batte_rapida():
+    """200 partite speculari: lenta, si esegue con PAESAGGIO_LENTI=1 (il risultato va nel registro dei lavori)."""
+    import os
+    import pytest
+    if not os.environ.get("PAESAGGIO_LENTI"):
+        pytest.skip("test lento: PAESAGGIO_LENTI=1")
+    from paesaggio.esperimenti.sfida import sfida_mc_rapida
+    vittorie_mc, giocate = sfida_mc_rapida(200, continuazioni=int(os.environ.get("PAESAGGIO_CONT", "4")))
+    assert vittorie_mc / giocate >= 0.55

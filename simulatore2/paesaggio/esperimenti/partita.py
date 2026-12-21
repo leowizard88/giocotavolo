@@ -106,6 +106,17 @@ def _ripristina(p, copia):
     p.__dict__.update(copia.__dict__)
 
 
+def prova(p, azione, g, difesa=None, risolvi=True):
+    """Applica l'azione su una copia di sicurezza: se le regole la vietano ripristina lo stato e restituisce False."""
+    copia = p.copia()
+    try:
+        applica(p, azione, g=g, difesa=difesa, risolvi=risolvi)
+    except AzioneIllegale:
+        _ripristina(p, copia)
+        return False
+    return True
+
+
 def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla=None):
     """Gioca una partita intera. controlla(p), se data, è chiamata dopo ogni evento (per le invarianti).
     Restituisce un EsitoPartita; un ciclo infinito o un conflitto tra regole terminano la partita con il motivo."""

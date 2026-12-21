@@ -554,6 +554,8 @@ def viaggia(p, g, cr, lane):
         raise AzioneIllegale(f"7.39: la lane {lane + 1} non è una lane legale diversa")
     p.usi_turno.add(chiave)
     campo.scopri_forzata(p, cr)
+    if cr not in p.giocatori[g].lane[cr.lane].creature:      # uscendo dalla Struttura un innesco l'ha tolta o spostata
+        return
     p.giocatori[g].lane[cr.lane].creature.remove(cr)
     p.giocatori[g].lane[lane].creature.append(cr)
     cr.lane = lane
