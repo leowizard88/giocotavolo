@@ -1,0 +1,156 @@
+"""Sezione 5: combattimento."""
+from dataclasses import dataclass
+
+from ..errori import AzioneIllegale
+from ..eventi import Evento, emetti
+from .campo import attacco, colpisci_struttura, controlla_morti
+from .pila import finestra_azioni
+from .preparazione import controlla_fine
+
+NON_ATTACCANO = frozenset({"Pacifizzata", "Sospesa", "Imprigionata"})   # 5.2
+NON_DIFENDONO = frozenset({"Sospesa", "Imprigionata"})                  # 5.8
+
+
+@dataclass
+class DichiarazioneAttacco:
+    """Regola 5.6: un attaccante, la lane che attacca e il bersaglio ("giocatore" o l'uid di una Struttura)."""
+    attaccante_uid: int
+    lane: int
+    bersaglio: object = "giocatore"
+    annullato: bool = False
+
+
+def attaccanti_possibili(p, g):
+    """Regola 5.2: scoperta, senza mal d'evocazione, non Sospesa, Imprigionata o Pacifizzata."""
+    return [cr for cr in p.creature(g)
+            if cr.coperta_da is None and not cr.mal_evocazione and not (cr.stati & NON_ATTACCANO)]
+
+
+def difensori_possibili(p, dichiarazione):
+    """Regola 5.8: scoperta, nella lane attaccata, non Sospesa né Imprigionata, non ha già difeso."""
+    cr = p.trova(dichiarazione.attaccante_uid)
+    avversario = p.giocatori[1 - cr.controllore]
+    return [c for c in avversario.lane[dichiarazione.lane].creature
+            if c.coperta_da is None and not (c.stati & NON_DIFENDONO) and not c.ha_difeso]
+
+
+def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
+    """Regole 5.1-5.14. scelte_difesa: dizionario {uid attaccante: difensore} oppure funzione
+    (p, attacchi) -> dizionario, chiamata dopo gli effetti dell'attacco. ordine: gli uid degli attaccanti
+    nell'ordine scelto dal giocatore di turno per i danni (5.10)."""
+    g = p.giocatore_di_turno if g is None else g
+    if g != p.giocatore_di_turno or p.fase != "combattimento":
+        raise AzioneIllegale("5.1: si combatte solo nella fase Combattimento del proprio turno")
+    if (p.turno, "combattimento") in p.usi_turno:
+        raise AzioneIllegale("5.1: c'è una sola fase Combattimento per turno")
+    dichiarazioni = tuple(dichiarazioni)                   # 5.6: dopo la dichiarazione niente cambia
+    possibili = {c.uid: c for c in attaccanti_possibili(p, g)}
+    visti = set()
+    for d in dichiarazioni:
+        if d.attaccante_uid in visti:
+            raise AzioneIllegale(f"5.6: l'attaccante {d.attaccante_uid} è dichiarato due volte")
+        visti.add(d.attaccante_uid)
+        cr = possibili.get(d.attaccante_uid)
+        if cr is None:
+            raise AzioneIllegale(f"5.2: la creatura {d.attaccante_uid} non può attaccare")
+        if d.lane != cr.lane:
+            raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca la lane di fronte a sé, non la {d.lane + 1}")
+        if d.bersaglio != "giocatore" and \
+                not any(s.uid == d.bersaglio for s in p.giocatori[1 - g].lane[d.lane].strutture):
+            raise AzioneIllegale("5.14: il bersaglio deve essere una Struttura della lane attaccata")
+    uids = [d.attaccante_uid for d in dichiarazioni]
+    if ordine is None:
+        ordine = list(uids)
+    elif sorted(ordine) != sorted(uids):
+        raise AzioneIllegale("5.10: l'ordine dei danni deve elencare tutti e soli gli attaccanti")
+    p.usi_turno.add((p.turno, "combattimento"))
+    try:
+        _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine)
+    finally:
+        for cr in p.creature():
+            cr.ha_difeso = False
+
+
+def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
+    # Passo 2, effetti dell'attacco (5.7).
+    for d in dichiarazioni:
+        emetti(p, Evento("attacco_dichiarato", {"attacco": d, "attaccante": possibili[d.attaccante_uid],
+                                                "giocatore": g, "lane": d.lane}))
+        if p.esito is not None:
+            return
+    controlla_morti(p)
+    if controlla_fine(p) is not None:
+        return
+    validi = {d.attaccante_uid: d for d in dichiarazioni
+              if not d.annullato and p.trova(d.attaccante_uid) is possibili[d.attaccante_uid]
+              and "Sospesa" not in possibili[d.attaccante_uid].stati}
+    # Passo 3, difensori (5.8).
+    difese = {}
+    if validi:
+        scelte = scelte_difesa(p, list(validi.values())) if callable(scelte_difesa) else scelte_difesa
+        for uid, d in validi.items():
+            scelta = scelte.get(uid)
+            if isinstance(scelta, (list, tuple)):
+                if len(scelta) > 1:
+                    raise AzioneIllegale("5.8: contro ogni attaccante difende al massimo una creatura")
+                scelta = scelta[0] if scelta else None
+            if scelta is None:
+                continue
+            if scelta.ha_difeso:
+                raise AzioneIllegale(f"5.8: {scelta.carta.nome} ha già difeso in questo combattimento")
+            if not any(c is scelta for c in difensori_possibili(p, d)):
+                raise AzioneIllegale(f"5.8: {scelta.carta.nome} non può difendere questo attacco")
+            scelta.ha_difeso = True
+            difese[uid] = scelta
+    # Passo 4, risposte (5.9).
+    finestra_azioni(p)
+    if p.esito is not None:
+        return
+    # Passo 5, danno, uno scambio alla volta (5.10).
+    for uid in ordine:
+        d = validi.get(uid)
+        if d is None:
+            continue
+        cr = possibili[uid]
+        if p.trova(uid) is not cr:                          # 5.11: l'attaccante ha lasciato il campo
+            continue
+        if uid in difese:
+            dif = difese[uid]
+            if p.trova(dif.uid) is dif and dif.coperta_da is None:
+                _scambio(p, cr, dif)
+        else:
+            _non_difeso(p, g, cr, d)
+        controlla_morti(p)                                  # 5.12
+        if controlla_fine(p) is not None:
+            return
+    # Passo 6 (5.13).
+    emetti(p, Evento("fine_combattimento", {"giocatore": g}))
+
+
+def _scambio(p, cr, dif):
+    """Regola 5.10: danno a vicenda, nello stesso momento; l'eccesso si perde."""
+    da_cr, da_dif = attacco(cr), attacco(dif)
+    _danno(p, cr, dif, da_cr)
+    _danno(p, dif, cr, da_dif)
+
+
+def _danno(p, fonte, creatura, n):
+    if n > 0:
+        creatura.danno += n
+        emetti(p, Evento("danno_inflitto", {"fonte": fonte, "bersaglio": creatura, "quantita": n}))
+
+
+def _non_difeso(p, g, cr, d):
+    """Regole 5.10, 5.11 e 5.14."""
+    n = attacco(cr)
+    if d.bersaglio != "giocatore":
+        s = next((s for s in p.giocatori[1 - g].lane[d.lane].strutture if s.uid == d.bersaglio), None)
+        if s is not None:
+            if n >= 1:
+                colpisci_struttura(p, s, cr)
+            return
+    if n > 0:                                               # 5.15: danno diretto
+        gio = p.giocatori[1 - g]
+        gio.vita -= n
+        emetti(p, Evento("danno_diretto", {"fonte": cr, "giocatore": 1 - g, "quantita": n}))
+        emetti(p, Evento("vita_persa", {"giocatore": 1 - g, "quantita": n, "pagata": False}))

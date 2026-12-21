@@ -145,6 +145,25 @@ def finestra_risposte(p):
             chi = p.giocatore_di_turno
 
 
+def finestra_azioni(p):
+    """Regole 5.9 e 6.6: una finestra in cui entrambi possono giocare rapide e abilità anche a pila vuota,
+    prima di un passaggio del gioco (per esempio prima del danno). Comincia il giocatore di turno; si chiude
+    quando passano entrambi di seguito con la pila vuota."""
+    if p.pila:
+        finestra_risposte(p)
+    chi = p.giocatore_di_turno
+    passati = 0
+    while passati < 2 and p.esito is None:
+        prima = len(p.pila)
+        if p.rispondi is not None and p.rispondi(p, chi) and len(p.pila) > prima:
+            finestra_risposte(p)
+            passati = 0
+            chi = p.giocatore_di_turno
+        else:
+            passati += 1
+            chi = 1 - chi
+
+
 # ---- Incantesimi (6.13) ----------------------------------------------------
 
 def _lane_di(p, terreno):

@@ -5,7 +5,7 @@ from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti, iscrivi
 from paesaggio.regole.campo import entra_creatura
 from paesaggio.regole.mana import aggiungi_mana
-from paesaggio.regole.pila import (abilita_di_mana, annuncia, annulla, bersaglio_valido, finestra_risposte,
+from paesaggio.regole.pila import (abilita_di_mana, annuncia, annulla, bersaglio_valido, finestra_azioni, finestra_risposte,
                                    gioca_incantesimo, piazza_trappola, risolvi_cima, rivela_trappola)
 
 
@@ -502,3 +502,27 @@ def test_6_9_struttura_passa_dalla_pila_ed_e_annullabile():
     assert CARTE["Granaio"] in p.giocatori[0].cimitero
     with pytest.raises(AzioneIllegale, match="4.7"):
         annuncia(p, 0, CARTE["Granaio"])               # serve la lane
+
+
+def test_6_6_finestra_azioni_a_pila_vuota():
+    """Prima del danno (5.9) entrambi possono giocare rapide anche se la pila è vuota."""
+    p = in_principale(partita_vuota())          # di turno: giocatore 0
+    ricco(p, 1)
+    chiesti, risolte = [], []
+    iscrivi(p, "voce_risolta", 0, lambda p, e: risolte.append(e.dati["voce"].g))
+    fatto = []
+
+    def rispondi(p, g):
+        chiesti.append(g)
+        if g == 1 and not fatto:
+            fatto.append(1)
+            annuncia(p, 1, CARTE["Rosario"])
+            return True
+        return False
+
+    p.rispondi = rispondi
+    finestra_azioni(p)
+    assert risolte == [1] and p.pila == []
+    assert chiesti == [0, 1,            # il giocatore di turno passa, l'avversario annuncia
+                       0, 1,            # risposte: passano entrambi, si risolve
+                       0, 1]            # poi riparte la finestra: passano entrambi, si chiude
