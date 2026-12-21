@@ -244,3 +244,15 @@ def test_variante_comitato_prima_prende_creature_avversarie():
     p, re = scena()
     effetti_di("Re omino").entra(p, re)                         # fuori dal contesto torna com'era
     assert re.dati.get("comitato") is None
+
+
+def test_registro_conta_il_comitato_tra_le_keyword():
+    from aiuti import partita_vuota
+    from paesaggio.registro_partita import Registro
+    p = partita_vuota(seme=1)
+    p.metti_terreno(0, 0, CARTE["Praterie"])
+    re = p.metti_creatura(0, 0, CARTE["Re omino"])
+    re.dati["comitato"] = [1, 2, 3]
+    r = Registro()
+    r._scatti(re)
+    assert r.scatti.get(("Re omino", "Comitato")) == 1

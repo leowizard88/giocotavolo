@@ -171,3 +171,4 @@ Task 22: Ruling: "la modifica del Comitato" del piano non è specificata: ho con
 Task 22: bachi trovati e corretti: `campo.rimuovi_terreno` cadeva se un innesco toglieva una creatura mentre le si cercava una nuova lane (ValueError, visto con la Monte Carlo).
 Task 22: risultati principali: equilibrio dei mazzi fuori obiettivo (Luce 74%, Meccanico 66%, Botanico 50%, Mente 49%, Sangue 31%, Omini 30%), turni a vuoto 12,6%, interazione 1,95 con la rapida e 3,2 con la Monte Carlo (dipendente dall'IA), primo giocatore 50,0%, durata 8, nessun effetto misurabile del Comitato (-1,1 punti, margine 3,1).
 Task 22: complete (tests: pytest -q -> 789 passed, 1 skipped)
+Task 22: analisi delle fondamenta in rapporti/campagna-1/ANALISI-FONDAMENTA.md (dati carta per carta in carte/, script sens.py e econ.py in analisi/); corretto il falso positivo del Comitato nel registro e aggiunto il passo `carte` alla campagna. Nessuna carta o regola modificata.

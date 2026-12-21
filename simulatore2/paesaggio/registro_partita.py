@@ -70,7 +70,7 @@ class Registro:
         for kw in ("Dolore", "Doppio colpo", "Drenaggio", "Furiosa", "Furtivo", "Incorruttibile", "Indistruttibile",
                    "Letale", "Marino", "Ossessione", "Pacifizzata", "Primo colpo", "Sorpassare", "Trascendenza",
                    "Viaggiare", "Comitato"):
-            if ha_keyword(cr, kw):
+            if ha_keyword(cr, kw) or (kw == "Comitato" and cr.dati.get("comitato")):
                 k = (cr.carta.nome, kw)
                 self.scatti[k] = self.scatti.get(k, 0) + 1
 

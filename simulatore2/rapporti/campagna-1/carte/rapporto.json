@@ -1,0 +1,600 @@
+{
+ "risultati": {
+  "secondi": 3177.5274770259857,
+  "carte": {
+   "Luce: Fontana della beatitudine": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 75.27777777777777,
+    "differenza": -7.5,
+    "margine": 6.569968018704797,
+    "partite": 360
+   },
+   "Luce: Granaio": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 71.38888888888889,
+    "differenza": -3.6111111111111143,
+    "margine": 6.715734421513538,
+    "partite": 360
+   },
+   "Luce: Akranos sovrano dei cieli": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 69.44444444444444,
+    "differenza": -1.6666666666666714,
+    "margine": 6.77852161471859,
+    "partite": 360
+   },
+   "Luce: Angelus Novus": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 66.94444444444444,
+    "differenza": 0.8333333333333286,
+    "margine": 6.8497540081790635,
+    "partite": 360
+   },
+   "Luce: Cannibale di pietra": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 68.33333333333333,
+    "differenza": -0.5555555555555571,
+    "margine": 6.811481370718768,
+    "partite": 360
+   },
+   "Luce: Paladino di Combrance": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 68.33333333333333,
+    "differenza": -0.5555555555555571,
+    "margine": 6.811481370718768,
+    "partite": 360
+   },
+   "Luce: Sismocronimetro alato": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 70.27777777777777,
+    "differenza": -2.5,
+    "margine": 6.752415992969663,
+    "partite": 360
+   },
+   "Luce: Soldato di pietra": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 69.44444444444444,
+    "differenza": -1.6666666666666714,
+    "margine": 6.77852161471859,
+    "partite": 360
+   },
+   "Luce: Urlatore onesto": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 69.16666666666667,
+    "differenza": -1.3888888888889,
+    "margine": 6.7869585413074836,
+    "partite": 360
+   },
+   "Luce: Accumulatore": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 75.0,
+    "differenza": -7.2222222222222285,
+    "margine": 6.581300253867017,
+    "partite": 360
+   },
+   "Luce: Akranos impazzirà": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 68.88888888888889,
+    "differenza": -1.1111111111111143,
+    "margine": 6.795263823078546,
+    "partite": 360
+   },
+   "Luce: Architettare": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 72.22222222222223,
+    "differenza": -4.444444444444457,
+    "margine": 6.6867984100524795,
+    "partite": 360
+   },
+   "Luce: Confinamento": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 71.38888888888889,
+    "differenza": -3.6111111111111143,
+    "margine": 6.715734421513538,
+    "partite": 360
+   },
+   "Luce: Ripristino creature": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 73.33333333333333,
+    "differenza": -5.555555555555557,
+    "margine": 6.646286957053591,
+    "partite": 360
+   },
+   "Luce: Riposo": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 71.11111111111111,
+    "differenza": -3.333333333333343,
+    "margine": 6.725107227053224,
+    "partite": 360
+   },
+   "Luce: Rosario": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 68.88888888888889,
+    "differenza": -1.1111111111111143,
+    "margine": 6.795263823078546,
+    "partite": 360
+   },
+   "Luce: Sangue del martire": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 70.83333333333333,
+    "differenza": -3.055555555555557,
+    "margine": 6.734344721947281,
+    "partite": 360
+   },
+   "Luce: Serenità": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 73.33333333333333,
+    "differenza": -5.555555555555557,
+    "margine": 6.646286957053591,
+    "partite": 360
+   },
+   "Luce: Fante luriano": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 66.94444444444444,
+    "differenza": 0.8333333333333286,
+    "margine": 6.8497540081790635,
+    "partite": 360
+   },
+   "Luce: Cavaliere di Dyo": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 70.55555555555556,
+    "differenza": -2.7777777777777857,
+    "margine": 6.743447462260594,
+    "partite": 360
+   },
+   "Luce: Cavaliere di Kryo": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 69.44444444444444,
+    "differenza": -1.6666666666666714,
+    "margine": 6.77852161471859,
+    "partite": 360
+   },
+   "Luce: Predicatore": {
+    "mazzo": "Luce",
+    "perc_con": 67.77777777777777,
+    "perc_neutra": 69.72222222222223,
+    "differenza": -1.944444444444457,
+    "margine": 6.769952551132216,
+    "partite": 360
+   },
+   "Meccanico: Fonderia BioTech": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 61.666666666666664,
+    "differenza": -3.05555555555555,
+    "margine": 7.149253296836807,
+    "partite": 360
+   },
+   "Meccanico: Granaio": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 64.16666666666667,
+    "differenza": -5.555555555555557,
+    "margine": 7.100890562204577,
+    "partite": 360
+   },
+   "Meccanico: Raffinamento BioTech": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 63.333333333333336,
+    "differenza": -4.722222222222221,
+    "margine": 7.118089144756641,
+    "partite": 360
+   },
+   "Meccanico: Cannibale di pietra": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 58.888888888888886,
+    "differenza": -0.27777777777777146,
+    "margine": 7.191740399414119,
+    "partite": 360
+   },
+   "Meccanico: G.R. Imperfect Machine": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 68.05555555555556,
+    "differenza": -9.444444444444443,
+    "margine": 7.0061019357917615,
+    "partite": 360
+   },
+   "Meccanico: Ingegnere": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 67.77777777777777,
+    "differenza": -9.166666666666657,
+    "margine": 7.013678165762553,
+    "partite": 360
+   },
+   "Meccanico: Soldato di pietra": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 60.27777777777778,
+    "differenza": -1.6666666666666643,
+    "margine": 7.17196354163377,
+    "partite": 360
+   },
+   "Meccanico: V.C. 34 Il Vagabondo": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 58.333333333333336,
+    "differenza": 0.27777777777777857,
+    "margine": 7.198835330089122,
+    "partite": 360
+   },
+   "Meccanico: Olio per guarnizioni": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 63.05555555555556,
+    "differenza": -4.444444444444443,
+    "margine": 7.123581609835674,
+    "partite": 360
+   },
+   "Meccanico: Serie R.Z. Modello d'assalto base": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 61.388888888888886,
+    "differenza": -2.7777777777777715,
+    "margine": 7.154031305717248,
+    "partite": 360
+   },
+   "Meccanico: Volontario Esperimento BioLib": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 59.166666666666664,
+    "differenza": -0.55555555555555,
+    "margine": 7.188018484907297,
+    "partite": 360
+   },
+   "Meccanico: Serie S.Z. Modello di supporto tecnico": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 62.22222222222222,
+    "differenza": -3.611111111111107,
+    "margine": 7.139341701544541,
+    "partite": 360
+   },
+   "Meccanico: Kit di disassemblaggio": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 61.94444444444444,
+    "differenza": -3.3333333333333286,
+    "margine": 7.144356843346743,
+    "partite": 360
+   },
+   "Meccanico: Mina a elettroni Zap": {
+    "mazzo": "Meccanico",
+    "perc_con": 58.611111111111114,
+    "perc_neutra": 61.94444444444444,
+    "differenza": -3.3333333333333286,
+    "margine": 7.144356843346743,
+    "partite": 360
+   },
+   "Sangue: Castello soffrire": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 52.77777777777778,
+    "differenza": -13.888888888888893,
+    "margine": 7.208036876322515,
+    "partite": 360
+   },
+   "Sangue: Granaio": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 40.0,
+    "differenza": -1.1111111111111143,
+    "margine": 7.139399366866649,
+    "partite": 360
+   },
+   "Sangue: Prigioni di Saegan": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 47.77777777777778,
+    "differenza": -8.888888888888893,
+    "margine": 7.210092758469469,
+    "partite": 360
+   },
+   "Sangue: Villa Morte": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 48.333333333333336,
+    "differenza": -9.44444444444445,
+    "margine": 7.211691372723765,
+    "partite": 360
+   },
+   "Sangue: Becchino Benson": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 39.44444444444444,
+    "differenza": -0.5555555555555571,
+    "margine": 7.130859826526481,
+    "partite": 360
+   },
+   "Sangue: Fumatore incallito": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 41.111111111111114,
+    "differenza": -2.2222222222222285,
+    "margine": 7.155067079408603,
+    "partite": 360
+   },
+   "Sangue: Muro di carne": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 42.22222222222222,
+    "differenza": -3.3333333333333357,
+    "margine": 7.168863095328368,
+    "partite": 360
+   },
+   "Sangue: Ragno delle fogne": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 39.72222222222222,
+    "differenza": -0.8333333333333357,
+    "margine": 7.13518857359745,
+    "partite": 360
+   },
+   "Sangue: Zombo": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 27.77777777777778,
+    "differenza": 11.111111111111107,
+    "margine": 6.838746225106828,
+    "partite": 360
+   },
+   "Sangue: Amuleto spinato": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 38.05555555555556,
+    "differenza": 0.8333333333333286,
+    "margine": 7.10743903549985,
+    "partite": 360
+   },
+   "Sangue: Contratto vampirico": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 41.666666666666664,
+    "differenza": -2.7777777777777786,
+    "margine": 7.1621983390584045,
+    "partite": 360
+   },
+   "Sangue: Emomagia": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 46.388888888888886,
+    "differenza": -7.5,
+    "margine": 7.204094795629566,
+    "partite": 360
+   },
+   "Sangue: Emorragia": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 36.94444444444444,
+    "differenza": 1.9444444444444429,
+    "margine": 7.086555573073609,
+    "partite": 360
+   },
+   "Sangue: Paura": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 40.55555555555556,
+    "differenza": -1.6666666666666714,
+    "margine": 7.147467920042621,
+    "partite": 360
+   },
+   "Sangue: Rianimare": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 42.22222222222222,
+    "differenza": -3.3333333333333357,
+    "margine": 7.168863095328368,
+    "partite": 360
+   },
+   "Sangue: Sacrificio del sangue": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 43.05555555555556,
+    "differenza": -4.166666666666671,
+    "margine": 7.177988353559852,
+    "partite": 360
+   },
+   "Sangue: Statua di sangue": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 49.44444444444444,
+    "differenza": -10.555555555555557,
+    "margine": 7.2135179266371106,
+    "partite": 360
+   },
+   "Sangue: Valanga di sangue": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 43.05555555555556,
+    "differenza": -4.166666666666671,
+    "margine": 7.177988353559852,
+    "partite": 360
+   },
+   "Sangue: Vortice del terrore": {
+    "mazzo": "Sangue",
+    "perc_con": 38.888888888888886,
+    "perc_neutra": 40.833333333333336,
+    "differenza": -1.94444444444445,
+    "margine": 7.151326078262731,
+    "partite": 360
+   },
+   "Omini: Casa di cura": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 40.833333333333336,
+    "differenza": -3.055555555555557,
+    "margine": 7.131956690938793,
+    "partite": 360
+   },
+   "Omini: Bordello immane": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 41.388888888888886,
+    "differenza": -3.611111111111107,
+    "margine": 7.139341701544541,
+    "partite": 360
+   },
+   "Omini: Omino rosso": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 38.05555555555556,
+    "differenza": -0.27777777777777857,
+    "margine": 7.087949718157787,
+    "partite": 360
+   },
+   "Omini: Omino verde": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 37.5,
+    "differenza": 0.27777777777777857,
+    "margine": 7.077719610397258,
+    "partite": 360
+   },
+   "Omini: Omino blu": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 36.388888888888886,
+    "differenza": 1.3888888888888928,
+    "margine": 7.055814688543571,
+    "partite": 360
+   },
+   "Omini: Omino divertente": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 36.94444444444444,
+    "differenza": 0.8333333333333357,
+    "margine": 7.067008663787433,
+    "partite": 360
+   },
+   "Omini: Omino nero": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 36.94444444444444,
+    "differenza": 0.8333333333333357,
+    "margine": 7.067008663787433,
+    "partite": 360
+   },
+   "Omini: Omino pazzo": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 37.22222222222222,
+    "differenza": 0.5555555555555571,
+    "margine": 7.072424376190057,
+    "partite": 360
+   },
+   "Omini: Omino del bene": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 39.44444444444444,
+    "differenza": -1.6666666666666643,
+    "margine": 7.111434695569895,
+    "partite": 360
+   },
+   "Omini: Re omino": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 37.5,
+    "differenza": 0.27777777777777857,
+    "margine": 7.077719610397258,
+    "partite": 360
+   },
+   "Omini: Omino di cristallo": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 40.27777777777778,
+    "differenza": -2.5,
+    "margine": 7.1241017290474025,
+    "partite": 360
+   },
+   "Omini: Omino fantasma": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 38.611111111111114,
+    "differenza": -0.8333333333333357,
+    "margine": 7.097701066207287,
+    "partite": 360
+   },
+   "Omini: Omino amore": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 38.611111111111114,
+    "differenza": -0.8333333333333357,
+    "margine": 7.097701066207287,
+    "partite": 360
+   },
+   "Omini: Omino triste": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 36.666666666666664,
+    "differenza": 1.1111111111111143,
+    "margine": 7.061472195991423,
+    "partite": 360
+   },
+   "Omini: Regolatore MKULTRA": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 37.22222222222222,
+    "differenza": 0.5555555555555571,
+    "margine": 7.072424376190057,
+    "partite": 360
+   },
+   "Omini: Macina omini": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 40.833333333333336,
+    "differenza": -3.055555555555557,
+    "margine": 7.131956690938793,
+    "partite": 360
+   },
+   "Omini: Stampante di omini": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 38.05555555555556,
+    "differenza": -0.27777777777777857,
+    "margine": 7.087949718157787,
+    "partite": 360
+   },
+   "Omini: Duplicazione": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 40.27777777777778,
+    "differenza": -2.5,
+    "margine": 7.1241017290474025,
+    "partite": 360
+   },
+   "Omini: Affetto reciproco": {
+    "mazzo": "Omini",
+    "perc_con": 37.77777777777778,
+    "perc_neutra": 45.27777777777778,
+    "differenza": -7.5,
+    "margine": 7.1779883535598525,
+    "partite": 360
+   }
+  }
+ },
+ "segnalazioni": []
+}
