@@ -39,6 +39,8 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
     if not abilita:
         from .keyword import controlla_leggendaria
         controlla_leggendaria(p, g, carta)                 # 7.16: vale per ogni carta Leggendaria
+        from ..carte.registro import puo_giocare
+        puo_giocare(p, g, carta)                           # condizione di gioco scritta sulla carta
     if tipo not in ("abilita", "rapida"):
         if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI or p.pila:
             raise AzioneIllegale(f"6.2: {carta.nome} si gioca solo nella fase Principale o Secondaria "

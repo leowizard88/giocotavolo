@@ -188,6 +188,14 @@ def protegge_da(p, oggetto, tipo_carta):
     return e is not None and tipo_carta in e.non_bersaglio_di
 
 
+def puo_giocare(p, g, carta):
+    """Regola 1.2 e testo della carta: "può essere giocata solo se" (condizione_gioco). Solleva AzioneIllegale."""
+    from ..errori import AzioneIllegale
+    e = _EFFETTI.get(carta.nome)
+    if e is not None and e.condizione_gioco is not None and not e.condizione_gioco(p, g):
+        raise AzioneIllegale(f"1.2: {carta.nome} non si può giocare ora (condizione del testo)")
+
+
 def riduzione_costo(p, g, carta):
     """Mana generico in meno per la carta che g sta giocando, dalle carte in campo (si cumula)."""
     tot = 0

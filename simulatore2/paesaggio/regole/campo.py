@@ -12,6 +12,10 @@ def _proprio_turno(p, g, regola):
         raise AzioneIllegale(f"{regola}: solo nella fase Principale o Secondaria del proprio turno")
 
 
+# Regola 4.11: restrizioni delle Strutture su chi possono coprire: funzioni (p, creatura, struttura) -> bool.
+RESTRIZIONI_COPERTURA = []
+
+
 def _scegli_lane(p, g, carta, legali):
     """La scelta spetta al controllore (4.5, 4.19). Senza un decisore, la prima lane."""
     if p.scegli_lane is not None:
@@ -40,6 +44,8 @@ def _controlla_terreno_giocabile(p, g, carta):
     _proprio_turno(p, g, "4.2")
     from . import keyword as kw
     kw.controlla_leggendaria(p, g, carta)
+    from ..carte.registro import puo_giocare
+    puo_giocare(p, g, carta)
     if p.giocatori[g].terreno_giocato:
         raise AzioneIllegale(f"4.2: il giocatore {g} ha già giocato un Terreno in questo turno")
 
@@ -336,6 +342,8 @@ def copri(p, g, cr, s, gratis=False):
         raise AzioneIllegale("4.20: la creatura e la Struttura devono stare nella stessa lane")
     if len(s.coperte) >= s.capienza:
         raise AzioneIllegale(f"4.11: {s.carta.nome} copre già {len(s.coperte)} creature")
+    if not all(r(p, cr, s) for r in RESTRIZIONI_COPERTURA):
+        raise AzioneIllegale(f"4.11: {s.carta.nome} non può coprire {cr.carta.nome}")
     if not gratis:
         usa_spostamento(p, g)
     s.coperte.append(cr)

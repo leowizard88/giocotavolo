@@ -15,6 +15,9 @@ RESTRIZIONI_LANE = []
 # chiamate subito dopo che il danno è stato segnato (per esempio una creatura che invece di morire resta a 1 vita).
 SOSTITUZIONI_DANNO_COMBATTIMENTO = []
 
+# Regola 7.35: funzioni (p, creatura) chiamate quando una sospensione finisce (Duplicazione).
+FINE_SOSPENSIONE = []
+
 STATI_CHE_BLOCCANO_ABILITA = frozenset({"Imprigionata", "Sospesa"})   # 7.12, 7.35
 
 
@@ -176,6 +179,8 @@ def _inizio_turno(p, evento):
             _togli_counter(cr, "Sospensione")
             if "Sospensione" not in cr.counter:
                 cr.stati.discard("Sospesa")
+                for f in FINE_SOSPENSIONE:
+                    f(p, cr)
         if "Infetta" in cr.stati:
             infliggi_danno(p, None, cr, 1)
         if "Prione" in cr.stati:

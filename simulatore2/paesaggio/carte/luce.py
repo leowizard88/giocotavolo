@@ -204,7 +204,7 @@ def _accumulatore():
             o.counter["Accumulo"] = o.counter.get("Accumulo", 0) + 1
 
     def cristallo(p, o, voce, scelte):
-        abilita.crea_token_oggetto(p, o.controllore, p.carte[CRISTALLO_DI_MANA])
+        abilita.crea_cristalli(p, o.controllore, 1, "accumulatore")
         perdi_vita(p, o.controllore, 1)
     return EffettiCarta(inneschi={"inizio_turno": conta},
                         attivate=[Attivata("cristallo", cristallo, counter="Accumulo", counter_n=3)])

@@ -29,6 +29,16 @@ def crea_token_oggetto(p, g, carta):
     return o
 
 
+def crea_cristalli(p, g, n, origine=None):
+    """Regola 4.22: crea n token Cristallo di mana come un solo effetto. Segnala "cristalli_creati" con l'origine,
+    così una carta (Cava di cristalli) può aggiungerne uno per ogni effetto diverso da lei."""
+    if n <= 0:
+        return
+    for _ in range(n):
+        crea_token_oggetto(p, g, p.carte[CRISTALLO_DI_MANA])
+    emetti(p, Evento("cristalli_creati", {"giocatore": g, "quantita": n, "origine": origine}))
+
+
 def sacrifica_oggetto(p, o):
     """Un oggetto, reliquia o token lascia il campo; un token scompare (4.22)."""
     gio = p.giocatori[o.controllore]
@@ -115,6 +125,5 @@ def ciclo(p, g, carta):
         raise AzioneIllegale(f"6.19: {carta.nome} non è nella tua mano")
     mano.remove(carta)
     p.giocatori[g].cimitero.append(carta)
-    for _ in range(n):
-        crea_token_oggetto(p, g, p.carte[CRISTALLO_DI_MANA])
+    crea_cristalli(p, g, n, "ciclo")
     emetti(p, Evento("ciclo", {"giocatore": g, "carta": carta}))
