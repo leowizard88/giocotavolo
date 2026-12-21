@@ -218,3 +218,29 @@ def test_partita_singola_da_riga_di_comando(capsys):
     fuori = capsys.readouterr().out
     assert "Turno 1" in fuori and "regola" in fuori
     assert "Vincitore" in fuori or "Pareggio" in fuori
+
+
+def test_variante_comitato_prima_prende_creature_avversarie():
+    from aiuti import partita_vuota
+    from paesaggio.carte.registro import effetti_di
+    from paesaggio.carte.varianti_regole import comitato_prima
+    import paesaggio.carte.tutte  # noqa: F401
+
+    def scena():
+        p = partita_vuota(seme=1)
+        for g in (0, 1):
+            p.metti_terreno(g, 0, CARTE["Citta del risentimento"] if g == 0 else CARTE["Praterie"])
+        for _ in range(3):
+            p.metti_creatura(1, 0, CARTE["Omino di omini"])
+        re = p.metti_creatura(0, 0, CARTE["Re omino"])
+        return p, re
+    p, re = scena()
+    effetti_di("Re omino").entra(p, re)
+    assert re.dati.get("comitato") is None                      # oggi: solo creature proprie, e non ce ne sono tre
+    p, re = scena()
+    with comitato_prima():
+        effetti_di("Re omino").entra(p, re)
+    assert len(re.dati.get("comitato", ())) == 3 and all(c.controllore == 0 for c in p.creature(0) if c is not re)
+    p, re = scena()
+    effetti_di("Re omino").entra(p, re)                         # fuori dal contesto torna com'era
+    assert re.dati.get("comitato") is None
