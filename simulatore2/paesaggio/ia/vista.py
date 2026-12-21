@@ -1,0 +1,113 @@
+"""Task 18: ciò che un giocatore può vedere della partita. Niente mano né mazzo avversari, niente identità delle
+carte coperte (Magie trappola e creature coperte avversarie): solo quanti sono."""
+from dataclasses import dataclass, field
+
+from ..regole import campo, keyword
+
+
+@dataclass(frozen=True)
+class VistaCreatura:
+    uid: int
+    nome: str
+    attacco: int
+    vita: int            # vita rimasta (massima meno il danno)
+    vita_massima: int
+    keyword: tuple
+    stati: tuple
+    pronta: bool         # può attaccare (senza mal d'evocazione, non Sospesa, Imprigionata o Pacifizzata)
+    coperta: bool
+
+
+@dataclass(frozen=True)
+class VistaStruttura:
+    uid: int
+    nome: str
+    colpi_rimasti: int
+    coperte: int
+    capienza: int
+
+
+@dataclass(frozen=True)
+class VistaLane:
+    terreno: object                         # nome o None
+    strutture: tuple = ()
+    creature: tuple = ()
+    creature_coperte: int = 0               # solo per l'avversario: quante, non quali
+    trappole_coperte: int = 0
+    trappole_scoperte: tuple = ()
+    incantesimi: tuple = ()
+
+
+@dataclass(frozen=True)
+class VistaGiocatore:
+    idx: int
+    vita: int
+    carte_in_mano: int
+    carte_nel_mazzo: int
+    cimitero: tuple
+    esilio: tuple
+    mana: tuple                             # coppie (elemento, quantità), ordinate
+    vegetali: int
+    ingranaggi: int
+    conoscenza: int
+    lane: tuple
+    zona_destra: tuple
+    mano: tuple = ()                        # solo per chi guarda: i nomi delle proprie carte in mano
+
+
+@dataclass(frozen=True)
+class Vista:
+    g: int
+    turno: int
+    fase: str
+    giocatore_di_turno: int
+    io: VistaGiocatore
+    avv: VistaGiocatore
+    pila: int = 0
+    esito: object = None                    # None, oppure (vincitore, motivo)
+
+
+def _keyword(cr):
+    nomi = set(cr.carta.keyword_stampate) | set(cr.keyword) | set(cr.dati.get("keyword_aura", ())) \
+        | set(cr.dati.get("keyword_turno", ()))
+    return tuple(sorted(nomi))
+
+
+def _creatura(p, cr):
+    pronta = (cr.coperta_da is None and not cr.mal_evocazione and "Pacifizzata" not in cr.stati
+              and "Sospesa" not in cr.stati and "Imprigionata" not in cr.stati)
+    return VistaCreatura(cr.uid, cr.carta.nome, campo.attacco(cr), max(0, campo.vita_massima(cr) - cr.danno),
+                         campo.vita_massima(cr), _keyword(cr), tuple(sorted(cr.stati)), pronta,
+                         cr.coperta_da is not None)
+
+
+def _lane(p, ln, mia):
+    creature = tuple(_creatura(p, c) for c in ln.creature if mia or c.coperta_da is None)
+    return VistaLane(
+        terreno=ln.terreno.carta.nome if ln.terreno is not None else None,
+        strutture=tuple(VistaStruttura(s.uid, s.carta.nome, max(0, campo.colpi_necessari(s, p) - s.colpi),
+                                       len(s.coperte), s.capienza) for s in ln.strutture),
+        creature=creature,
+        creature_coperte=0 if mia else sum(1 for c in ln.creature if c.coperta_da is not None),
+        trappole_coperte=sum(1 for t in ln.trappole if t.coperta),
+        trappole_scoperte=tuple(t.carta.nome for t in ln.trappole if not t.coperta),
+        incantesimi=tuple(i.carta.nome for i in ln.incantesimi))
+
+
+def _giocatore(p, gio, mia):
+    return VistaGiocatore(
+        idx=gio.idx, vita=gio.vita, carte_in_mano=len(gio.mano), carte_nel_mazzo=len(gio.mazzo),
+        cimitero=tuple(c.nome for c in gio.cimitero), esilio=tuple(c.nome for c in gio.esilio),
+        mana=tuple(sorted((k, v) for k, v in gio.mana.items() if v)),
+        vegetali=gio.vegetali, ingranaggi=gio.ingranaggi, conoscenza=gio.conoscenza,
+        lane=tuple(_lane(p, ln, mia) for ln in gio.lane),
+        zona_destra=tuple(o.carta.nome for o in gio.zona_destra),
+        mano=tuple(c.nome for c in gio.mano) if mia else ())
+
+
+def vista_di(p, g):
+    """Punto di vista del giocatore g. L'ordine del proprio mazzo non si vede (non è nella vista)."""
+    return Vista(g=g, turno=p.turno, fase=p.fase, giocatore_di_turno=p.giocatore_di_turno,
+                 io=_giocatore(p, p.giocatori[g], True), avv=_giocatore(p, p.giocatori[1 - g], False),
+                 pila=len(p.pila),
+                 esito=None if p.esito is None else (p.esito.vincitore, p.esito.motivo))

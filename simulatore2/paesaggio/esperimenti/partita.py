@@ -39,6 +39,10 @@ class IACasuale:
         self.rng = random.Random(seme * 1000003 + g * 7919 + 17)
         self.p_passa = p_passa
 
+    def agisce(self, p, g, legali, risposta=False):
+        """L'interfaccia comune delle IA: sceglie tra le azioni legali (p è la partita, g chi gioca)."""
+        return self.sceglie(legali)
+
     def sceglie(self, azioni):
         """Prima si sceglie il gesto (stessa carta o abilità), poi la variante."""
         altre = [a for a in azioni if a.tipo != "passa"]
@@ -105,7 +109,10 @@ def _ripristina(p, copia):
 def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla=None):
     """Gioca una partita intera. controlla(p), se data, è chiamata dopo ogni evento (per le invarianti).
     Restituisce un EsitoPartita; un ciclo infinito o un conflitto tra regole terminano la partita con il motivo."""
-    ia = ia or (IACasuale(seme, 0), IACasuale(seme, 1))
+    if ia is None:
+        ia = (IACasuale(seme, 0), IACasuale(seme, 1))
+    elif callable(ia):                                    # una fabbrica: ia(seme, g, mazzo dell'avversario)
+        ia = tuple(ia(seme, g, list(mazzi[1 - g][0])) for g in (0, 1))
     p = prepara(formato, carte, mazzi, seme)
     reg = Registro()
     esito = EsitoPartita(None, "", 0)
@@ -123,7 +130,7 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
             return False
         legali = azioni_legali(pp, g, risposta=True)
         for _ in range(4):
-            az = ia[g].sceglie(legali)
+            az = ia[g].agisce(pp, g, legali, risposta=True)
             if az.tipo == "passa":
                 return False
             copia = pp.copia()
@@ -148,7 +155,7 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
             scartate = set()
             for _t in range(MAX_TENTATIVI):
                 legali = [a for a in azioni_legali(pp, g) if a not in scartate]
-                az = ia[g].sceglie(legali)
+                az = ia[g].agisce(pp, g, legali)
                 if az.tipo == "passa":
                     return
                 copia = pp.copia()

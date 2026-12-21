@@ -1,0 +1,141 @@
+"""Task 18: vista, valutazione e IA rapida."""
+import dataclasses
+import time
+
+from aiuti import CARTE, partita_vuota
+from paesaggio.azioni import applica, azioni_legali
+from paesaggio.config import FormatoPartita
+from paesaggio.stato import CartaInCampo
+from paesaggio.esperimenti.mazzi import mazzo_starter
+from paesaggio.esperimenti.partita import gioca_partita, prepara
+from paesaggio.ia.rapida import IARapida
+from paesaggio.ia.valutazione import valuta
+from paesaggio.ia.vista import vista_di
+
+FORMATO = FormatoPartita()
+ELEMENTI = ("Botanico", "Mente", "Sangue", "Luce", "Meccanico", "Omini")
+
+
+def mazzi_per(seme):
+    return (mazzo_starter(ELEMENTI[seme % 6]), mazzo_starter(ELEMENTI[(seme * 5 + 1) % 6]))
+
+
+def creatura(p, g, lane, att, vita, nome="Maiale", pronta=True):
+    carta = dataclasses.replace(CARTE[nome], attacco=att, vita=vita)
+    cr = p.metti_creatura(g, lane, carta)
+    cr.mal_evocazione = not pronta
+    return cr
+
+
+def scena(vita_avversario=22):
+    p = partita_vuota(seme=1)
+    for g in (0, 1):
+        for lane in range(3):
+            p.metti_terreno(g, lane, CARTE["Praterie"])
+    p.turno, p.giocatore_di_turno, p.fase = 1, 0, "combattimento"
+    p.giocatori[1].vita = vita_avversario
+    return p
+
+
+def test_vista_senza_informazioni_nascoste():
+    p1 = prepara(FORMATO, CARTE, mazzi_per(4), 4)
+    p1.turno, p1.fase = 1, "principale"
+    p2 = p1.copia()
+    # cambia solo ciò che il giocatore 0 non può vedere: mano e mazzo dell'avversario, ordine del proprio mazzo
+    av2 = p2.giocatori[1]
+    av2.mano, av2.mazzo = list(reversed(av2.mazzo[:len(av2.mano)])), av2.mazzo[len(av2.mano):] + av2.mano
+    p2.giocatori[0].mazzo.reverse()
+    assert [c.nome for c in p1.giocatori[1].mano] != [c.nome for c in av2.mano]
+    assert vista_di(p1, 0) == vista_di(p2, 0)
+    avv = vista_di(p1, 0).avv
+    assert avv.mano == () and avv.carte_in_mano == len(p1.giocatori[1].mano)
+    assert not {f.name for f in dataclasses.fields(avv)} & {"mazzo"}
+
+
+def test_vista_vede_la_propria_mano_e_non_le_trappole_avversarie_coperte():
+    p = scena()
+    p.giocatori[1].lane[0].trappole.append(CartaInCampo(CARTE["Mercato"], p.uid(), 1, 1, coperta=True))
+    v = vista_di(p, 0)
+    assert v.avv.lane[0].trappole_coperte == 1
+    assert "Mercato" not in str(dataclasses.asdict(v.avv.lane[0]))
+    assert [c for c in v.io.mano] == [c.nome for c in p.giocatori[0].mano]
+
+
+def test_valuta_premia_vita_e_creature():
+    p = scena()
+    base = valuta(vista_di(p, 0))
+    creatura(p, 0, 0, 3, 3)
+    assert valuta(vista_di(p, 0)) > base
+    p.giocatori[1].vita -= 5
+    assert valuta(vista_di(p, 0)) > base + 5
+
+
+def test_valuta_vittoria_e_sconfitta():
+    from paesaggio.regole.preparazione import Esito
+    p = scena()
+    p.esito = Esito(0, "x")
+    assert valuta(vista_di(p, 0)) > 1e5 > -1e5 > valuta(vista_di(p, 1))
+
+
+def test_ia_prende_il_letale():
+    p = scena(vita_avversario=3)
+    creatura(p, 0, 1, 3, 3)
+    ia = IARapida(1, 0, None)
+    az = ia.agisce(p, 0, azioni_legali(p, 0))
+    assert az.tipo == "attacco" and az.dati[0][1] == 1
+
+
+def test_ia_non_regala_creature():
+    p = scena()
+    creatura(p, 0, 1, 1, 1)
+    creatura(p, 1, 1, 3, 3)
+    ia = IARapida(1, 0, None)
+    az = ia.agisce(p, 0, azioni_legali(p, 0))
+    assert az.tipo == "passa"
+
+
+def test_ia_attacca_se_non_c_e_difesa():
+    p = scena()
+    creatura(p, 0, 1, 2, 2)
+    ia = IARapida(1, 0, None)
+    assert ia.agisce(p, 0, azioni_legali(p, 0)).tipo == "attacco"
+
+
+def test_ia_difende_quando_conviene():
+    p = scena()
+    att = creatura(p, 0, 1, 1, 1)
+    dif = creatura(p, 1, 1, 3, 3)
+    ia = IARapida(1, 1, None)
+    from paesaggio.regole.combattimento import DichiarazioneAttacco
+    scelte = ia.difende(p, [DichiarazioneAttacco(att.uid, 1)])
+    assert scelte.get(att.uid) is dif
+
+
+def test_ia_non_difende_in_perdita_se_non_serve():
+    p = scena()
+    att = creatura(p, 0, 1, 5, 5)
+    creatura(p, 1, 1, 1, 1)
+    ia = IARapida(1, 1, None)
+    from paesaggio.regole.combattimento import DichiarazioneAttacco
+    assert ia.difende(p, [DichiarazioneAttacco(att.uid, 1)]) == {}
+
+
+def test_partita_con_ia_rapida_finisce_ed_e_riproducibile():
+    def fabbrica(seme, g, mazzo_avversario):
+        return IARapida(seme, g, mazzo_avversario)
+    esiti = [gioca_partita(FORMATO, CARTE, mazzi_per(s), s, ia=fabbrica) for s in (1, 2, 3)]
+    assert all(e.vincitore in (0, 1, None) and e.motivo for e in esiti)
+    again = gioca_partita(FORMATO, CARTE, mazzi_per(2), 2, ia=fabbrica)
+    assert again.hash_registro == esiti[1].hash_registro
+
+
+def test_velocita_rapida():
+    def fabbrica(seme, g, mazzo_avversario):
+        return IARapida(seme, g, mazzo_avversario)
+    t = time.time()
+    n = 6
+    for s in range(n):
+        gioca_partita(FORMATO, CARTE, mazzi_per(s), s, ia=fabbrica)
+    medio = (time.time() - t) / n
+    print(f"tempo medio per partita con IARapida: {medio:.2f} s")
+    assert medio < 0.5
