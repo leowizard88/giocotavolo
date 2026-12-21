@@ -28,4 +28,4 @@ Task 8: Ruling: 7.21 Ossessione che torna in campo non conta come distruzione pe
 Task 8: nota: funzioni dell'effetto, non ancora collegate alla pila né alle azioni: viaggia, risveglio, sigilla, upgrade; il Task 17 deve annunciarle come abilità
 Task 8: nota: restano alle carte: Monastero di W.B. (RESTRIZIONI_LANE), mantenimento alternativo del Frassino dell'impiccato, "non può usare Upgrade" di Serie S.Z., Cava di cristalli; Furiosa non è obbligata se nessuna lane è attaccabile (caso non gestito, nessuna carta lo provoca oggi)
 Task 8: nota: una creatura non marina che resta su un Terreno marino dopo che la creatura perde Marino non viene espulsa (7.20 "né restarvi"); nessuna carta lo causa oggi
-Task 8: complete (commit PLACEHOLDER; tests: pytest -q -> 282 passed)
+Task 8: complete (commit 1e623ac; tests: pytest -q -> 282 passed)
