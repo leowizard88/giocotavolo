@@ -965,3 +965,290 @@ def _evolving_02():
 @carta("G.R. Perfect Machine")
 def _perfect():
     return EffettiCarta()
+
+
+# ==== Lotto D2 =====================================================================================
+
+from ..eventi import FORNITORI  # noqa: E402
+
+
+@carta("Treno dei tulipani")
+def _treno():
+    def valida(p, g, s, bersagli, scelte):
+        return len(bersagli) == 1 and bersagli[0] is not s and getattr(bersagli[0], "controllore", None) == g \
+            and bersagli[0] in p.strutture(g)
+
+    def effetto(p, s, voce, scelte):
+        for altra in voce.validi:
+            g = s.controllore
+            for x in (s, altra):
+                for cr in list(x.coperte):
+                    campo.scopri_forzata(p, cr)
+                x.coperte = []
+                p.giocatori[g].lane[x.lane].strutture.remove(x)
+            s.lane, altra.lane = altra.lane, s.lane
+            for x in (s, altra):
+                p.giocatori[g].lane[x.lane].strutture.append(x)
+            emetti(p, Evento("strutture_scambiate", {"strutture": (s, altra)}))
+            aggiungi_vegetali(p, g, 1)
+    return EffettiCarta(attivate=[Attivata("scambia", effetto, una_volta_per_turno=True, valida=valida)])
+
+
+@carta("Vegefabbrica di vegetorture")
+def _vegefabbrica():
+    def valida(p, g, s, bersagli, scelte):
+        return bool(s.coperte) and len(bersagli) == 1 and isinstance(bersagli[0], CreaturaInCampo) \
+            and bersagli[0].controllore != g
+
+    def sacrificio(p, g, s, scelte, esegui):
+        if not s.coperte:
+            return False
+        if esegui:
+            keyword.sacrifica(p, s.coperte[0])
+        return True
+
+    def ruba(p, s, voce, scelte):
+        g = s.controllore
+        for cr in voce.validi:
+            if s.coperte or not campo.cambia_controllo(p, cr, g, lane=s.lane):
+                continue
+            cr.coperta_da = s.uid
+            cr.dati["turni_coperta"] = 0
+            cr.dati["rubata"] = True
+            s.coperte.append(cr)
+            emetti(p, Evento("creatura_coperta", {"creatura": cr, "struttura": s}))
+
+    def inizio(p, s, ev):
+        if ev.dati["giocatore"] == s.controllore:
+            for cr in list(s.coperte):
+                if cr.dati.get("rubata"):
+                    infliggi_danno(p, s, cr, 1)
+    return EffettiCarta(inneschi={"inizio_turno": inizio},
+                        attivate=[Attivata("ruba", ruba, costo={"vegetali": 2}, rapida=True, valida=valida,
+                                           costo_extra=sacrificio)])
+
+
+@carta("Florastasia Papvonka")
+def _florastasia():
+    def entra(p, cr):
+        cr.dati["mantenimento"] = {"costo": {"vegetali": 2}, "tipo": "speciale", "cumulativo": False}
+
+    def stat(p, f, cr):
+        if cr is f:
+            n = p.giocatori[f.controllore].vegetali
+            return {"attacco": n, "vita": n}
+
+    def incorruttibile(p, f, cr):
+        if cr.controllore == f.controllore:
+            return {"keyword": {"Incorruttibile"}}
+
+    def rinvigorisci(p, f, ev):
+        cr = ev.dati["creatura"]
+        if cr is not f and cr.controllore == f.controllore and cr.coperta_da is None:
+            keyword.ottieni_rinvigorisci(p, f.controllore)
+    return EffettiCarta(entra=entra, continui=[Modificatore(stat), Modificatore(incorruttibile)],
+                        muore=lambda p, cr: keyword.ottieni_rinvigorisci(p, cr.controllore),
+                        inneschi={"creatura_al_cimitero": rinvigorisci})
+
+
+@carta("Organigramma della disperazione")
+def _organigramma():
+    def effetto(p, voce):
+        ordine = [p.giocatore_di_turno, 1 - p.giocatore_di_turno]
+        for g in ordine:
+            gia = {c.uid for c in p.creature(g) if c.coperta_da is not None}      # già coperte: non colpite
+            vuote = [s for s in p.strutture(g) if not s.coperte]
+            for s in vuote:
+                candidate = [c for c in p.creature(g) if c.coperta_da is None
+                             and s.lane in campo.lane_legali(p, g, c.carta)
+                             and all(r(p, c, s) for r in campo.RESTRIZIONI_COPERTURA)]
+                if not candidate:
+                    continue
+                cr = abilita.scegli(p, g, "organigramma", candidate)
+                if cr.lane != s.lane:
+                    p.giocatori[g].lane[cr.lane].creature.remove(cr)
+                    p.giocatori[g].lane[s.lane].creature.append(cr)
+                    cr.lane = s.lane
+                s.coperte.append(cr)
+                cr.coperta_da = s.uid
+                cr.dati["turni_coperta"] = 0
+                cr.stati.add("Depressa")
+                emetti(p, Evento("creatura_coperta", {"creatura": cr, "struttura": s}))
+            for cr in [c for c in p.creature(g) if c.coperta_da is None and c.uid not in gia]:
+                keyword.manda_al_cimitero(p, cr)
+    return EffettiCarta(effetto=effetto)
+
+
+def _diffondi_attivata():
+    def valida(p, g, o, bersagli, scelte):
+        return g == o.dati.get("parassita_di") and "Infetta" in o.stati and bool(bersagli) and all(
+            isinstance(b, CreaturaInCampo) and b.coperta_da is None and b.controllore == o.controllore
+            and b.lane == o.lane for b in bersagli)
+
+    def effetto(p, o, voce, scelte):
+        for cr in voce.validi:
+            _infetta_da_parassita(p, cr, o.dati["parassita_di"])
+    return Attivata("diffondi", effetto, costo={"vegetali": 1}, rapida=True, avversario=True, valida=valida)
+
+
+def _infetta_da_parassita(p, cr, g):
+    keyword.infetta(p, cr)
+    cr.dati["parassita_di"] = g
+    if not any(a.nome == "diffondi" for a in cr.dati.get("attivate_extra", ())):
+        cr.dati.setdefault("attivate_extra", []).append(_diffondi_attivata())
+
+
+@carta("Parassita del maiale")
+def _parassita():
+    def effetto(p, voce):
+        for cr in voce.validi:
+            _infetta_da_parassita(p, cr, voce.g)
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Duplodiota")
+def _duplodiota():
+    def morte(p, d, ev):
+        cr = ev.dati["creatura"]
+        if cr.controllore == d.controllore:
+            return
+        presenti = ev.dati.setdefault("duplo_snapshot", {x.uid for x in p.creature()
+                                                          if x.carta.nome == "Duplodiota" and not x.token})
+        if d.uid in presenti and p.trova(d.uid) is d:
+            campo.entra_creatura(p, d.controllore, p.carte["Duplodiota"], d.lane, token=True)
+    return EffettiCarta(inneschi={"creatura_al_cimitero": morte})
+
+
+@carta("W.B. Monaco d'alluminio")
+def _wb_monaco():
+    def entra(p, m):
+        for cr in [c for c in p.creature() if c is not m and c.coperta_da is None]:
+            if "Robot" in cr.carta.sottotipi:
+                cr.danno = 0
+                cr.attacco_perm += 1
+                cr.vita_perm += 1
+            if "Spirito" in cr.carta.sottotipi:
+                cr.attacco_perm += 1
+                cr.vita_perm += 1
+        t = p.giocatori[m.controllore].lane[m.lane].terreno
+        if t is not None and t.carta.nome == "Monastero di W.B.":
+            m.keyword.add("Doppio colpo")
+    return EffettiCarta(entra=entra)
+
+
+@carta("Axis 001, Macchina di Carne")
+def _axis():
+    def costo(p, g, c, extra, voce):
+        valido = isinstance(extra, CreaturaInCampo) and extra.controllore == g and p.trova(extra.uid) is extra \
+            and bool({"Robot", "Bioguerriero"} & set(extra.carta.sottotipi))
+        if voce is None:
+            return valido and p.giocatori[g].ingranaggi >= 10
+        keyword._paga_costo(p, g, {"ingranaggi": 10})
+        keyword.sacrifica(p, extra)
+        return True
+    return EffettiCarta(costo_aggiuntivo=costo)
+
+
+def _modo_giocattolo(p, g, o, scelte, esegui):
+    modo = scelte[0] if scelte else None
+    if modo not in (1, 2, 3, 4) or not keyword._puo_pagare_costo(p, g, {"Luce": modo}):
+        return False
+    if esegui:
+        keyword._paga_costo(p, g, {"Luce": modo})
+    return True
+
+
+@carta("Giocattolo eterno")
+def _giocattolo():
+    def valida(p, g, o, bersagli, scelte):
+        modo, b = scelte if scelte else (None, None)
+        if modo == 1:
+            return True
+        if modo == 2:
+            return (isinstance(b, CreaturaInCampo) and b.coperta_da is None) or b in list(p.strutture())
+        if modo == 3:
+            return isinstance(b, CreaturaInCampo) and b.coperta_da is None
+        return modo == 4 and b is not None and any(ln.terreno is b for ln in p.giocatori[g].lane)
+
+    def effetto(p, o, voce, scelte):
+        g = o.controllore
+        modo, b = scelte
+        if modo == 1:
+            abilita.crea_token_oggetto(p, g, p.carte["Miracolo"])
+        elif modo == 2:
+            if isinstance(b, CreaturaInCampo):
+                b.danno = 0
+            else:
+                campo.cura_struttura(p, b)
+        elif modo == 3:
+            b.keyword.add("Salute")
+        else:
+            b.dati["protetto_turno"] = p.turno + 1
+    return EffettiCarta(attivate=[Attivata("modo", effetto, una_volta_per_turno=True, valida=valida,
+                                           costo_extra=_modo_giocattolo)])
+
+
+def _protetto(p, g, cr, d):
+    t = p.giocatori[1 - g].lane[d.lane].terreno
+    return t is not None and t.dati.get("protetto_turno") == p.turno
+
+
+if _protetto not in combattimento.RESTRIZIONI_ATTACCO:
+    combattimento.RESTRIZIONI_ATTACCO.append(_protetto)
+
+
+def _fornitore_miracolo(p, evento):
+    """Le creature rimesse in campo dal Miracolo tornano al cimitero alla fine del turno."""
+    if evento.tipo != "fine_turno":
+        return []
+    return [(g, _fine_miracolo) for g in (0, 1) if any(c.dati.get("miracolo") for c in p.creature(g))]
+
+
+def _fine_miracolo(p, ev):
+    for cr in [c for c in p.creature() if c.dati.get("miracolo")]:
+        keyword.manda_al_cimitero(p, cr)
+
+
+if _fornitore_miracolo not in FORNITORI:
+    FORNITORI.append(_fornitore_miracolo)
+
+
+@carta("Miracolo")
+def _miracolo():
+    def valida(p, g, o, bersagli, scelte):
+        return scelte in p.giocatori[g].cimitero and scelte.tipo == "Creatura" and scelte.costo_totale <= 3 \
+            and bool(campo.lane_legali(p, g, scelte))
+
+    def effetto(p, o, voce, scelte):
+        g = o.controllore
+        if scelte not in p.giocatori[g].cimitero:
+            return
+        legali = campo.lane_legali(p, g, scelte)
+        if not legali:
+            return
+        p.giocatori[g].cimitero.remove(scelte)
+        cr = campo.entra_creatura(p, g, scelte, campo._scegli_lane(p, g, scelte, legali))
+        cr.mal_evocazione = False
+        cr.dati["miracolo"] = True
+    return EffettiCarta(attivate=[Attivata("rianima", effetto, sacrifica=True, valida=valida)])
+
+
+@carta("Plasmic")
+def _plasmic():
+    def valida(p, g, o, bersagli, scelte):
+        return len(bersagli) == 1 and isinstance(bersagli[0], CreaturaInCampo) and bersagli[0] is not o \
+            and bersagli[0].controllore == g and bersagli[0].coperta_da is None
+
+    def costo(p, g, o, bersagli):
+        c = dict(bersagli[0].carta.costo)
+        c["Generico"] = c.get("Generico", 0) + 2
+        return c
+
+    def effetto(p, o, voce, scelte):
+        for cr in voce.validi:
+            keyword.trasforma(p, o, cr.carta)                # niente effetti di entrata
+
+    def entra(p, o):
+        o.dati.setdefault("attivate_extra", []).append(
+            Attivata("copia", effetto, una_volta_per_turno=True, valida=valida, costo_fn=costo))
+    return EffettiCarta(entra=entra)

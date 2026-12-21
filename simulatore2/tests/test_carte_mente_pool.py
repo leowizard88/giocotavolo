@@ -763,3 +763,176 @@ def test_evolving_machine_0_2_guadagna_il_20_per_cento_e_poi_diventa_perfect():
     abilita.usa_attivata(p, 0, m, "upgrade"); risolvi_cima(p)
     assert m.carta.nome == "G.R. Perfect Machine"
     assert keyword.ha_keyword(m, "Trascendenza") and keyword.ha_keyword(m, "Doppio colpo")
+
+
+# ---- Lotto D2 --------------------------------------------------------------------------------
+
+def principale(p, g=0):
+    p.giocatore_di_turno, p.fase = g, "principale"
+
+
+def test_treno_dei_tulipani_scambia_le_lane_di_due_strutture_scopre_le_coperte_e_da_1_vegetale():
+    p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 5
+    a = struttura(p, 0, 0, "Treno dei tulipani"); b = struttura(p, 0, 1, "Granaio")
+    m = crea(p, 0, 0, "Maiale"); copri(p, m, a)
+    abilita.usa_attivata(p, 0, a, "scambia", bersagli=[b]); risolvi_cima(p)
+    assert (a.lane, b.lane) == (1, 0) and a in p.giocatori[0].lane[1].strutture and b in p.giocatori[0].lane[0].strutture
+    assert m.coperta_da is None and p.giocatori[0].vegetali == 1
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, a, "scambia", bersagli=[b])
+
+
+def test_vegefabbrica_sacrifica_la_coperta_e_ruba_una_scoperta_avversaria_che_subisce_1_danno():
+    p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 5
+    s = struttura(p, 0, 0, "Vegefabbrica di vegetorture")
+    mia = crea(p, 0, 0, "Maiale"); copri(p, mia, s)
+    nem = crea(p, 1, 0, "Grande uomo verdura")
+    p.giocatori[0].vegetali = 2
+    abilita.usa_attivata(p, 0, s, "ruba", bersagli=[nem]); risolvi_cima(p)
+    assert mia not in p.creature() and nem.controllore == 0 and nem.coperta_da == s.uid and s.coperte == [nem]
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert nem.danno == 1
+
+
+def test_vegefabbrica_senza_creatura_coperta_non_si_attiva():
+    p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 5
+    s = struttura(p, 0, 0, "Vegefabbrica di vegetorture"); nem = crea(p, 1, 0, "Maiale")
+    p.giocatori[0].vegetali = 2
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, s, "ruba", bersagli=[nem])
+
+
+def test_florastasia_papvonka_attacco_e_vita_pari_ai_vegetali_incorruttibili_e_rinvigorisci():
+    p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 10
+    p.giocatori[0].vegetali = 4
+    f = crea(p, 0, 0, "Florastasia Papvonka"); m = crea(p, 0, 1, "Maiale")
+    assert (campo.attacco(f), campo.vita_massima(f)) == (4, 4) and f.dati["mantenimento"]["tipo"] == "speciale"
+    assert keyword.ha_keyword(f, "Incorruttibile") and keyword.ha_keyword(m, "Incorruttibile")
+    keyword.manda_al_cimitero(p, m)
+    assert p.giocatori[0].rinvigorisci == 1
+    assert not keyword.ha_keyword(crea(p, 1, 0, "Maiale"), "Incorruttibile")
+
+
+def test_organigramma_mette_coperte_e_depresse_e_manda_le_altre_al_cimitero():
+    p = base()
+    s0 = struttura(p, 0, 0, "Granaio"); struttura(p, 1, 1, "Granaio")
+    a = crea(p, 0, 0, "Maiale"); b = crea(p, 0, 0, "Malumaca"); c = crea(p, 1, 1, "Maiale")
+    gia = crea(p, 0, 2, "Maiale"); s2 = struttura(p, 0, 2, "Granaio"); copri(p, gia, s2)
+    mana(p, 0, Generico=4)
+    gioca(p, 0, "Organigramma della disperazione")
+    assert a.coperta_da == s0.uid and "Depressa" in a.stati and b not in p.creature()
+    assert c.coperta_da is not None and gia.coperta_da == s2.uid and "Depressa" not in gia.stati
+
+
+def test_parassita_del_maiale_infetta_e_poi_si_diffonde_pagando_1_vegetale_nella_stessa_lane():
+    p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 5
+    a = crea(p, 1, 0, "Maiale"); b = crea(p, 1, 0, "Grande uomo verdura"); c = crea(p, 1, 1, "Maiale")
+    mana(p, 0, Botanico=1)
+    gioca(p, 0, "Parassita del maiale", [a])
+    assert "Infetta" in a.stati
+    p.giocatori[0].vegetali = 2
+    abilita.usa_attivata(p, 0, a, "diffondi", bersagli=[b]); risolvi_cima(p)
+    assert "Infetta" in b.stati and p.giocatori[0].vegetali == 1
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, a, "diffondi", bersagli=[c])           # altra lane
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 1, a, "diffondi", bersagli=[b])           # non è dell'avversario
+
+
+def test_duplodiota_crea_un_token_per_ogni_duplodiota_quando_muore_una_creatura_avversaria():
+    p = base()
+    d1 = crea(p, 0, 0, "Duplodiota"); d2 = crea(p, 0, 1, "Duplodiota")
+    s = struttura(p, 0, 1, "Granaio"); copri(p, d2, s)
+    keyword.manda_al_cimitero(p, crea(p, 1, 0, "Maiale"))
+    nomi = [(c.carta.nome, c.token, c.lane) for c in p.creature(0)]
+    assert nomi.count(("Duplodiota", True, 0)) == 1 and nomi.count(("Duplodiota", True, 1)) == 1 and len(nomi) == 4
+    keyword.manda_al_cimitero(p, crea(p, 0, 0, "Maiale"))
+    assert len(list(p.creature(0))) == 4
+
+
+def test_wb_monaco_d_alluminio_cura_e_potenzia_robot_e_spiriti_scoperti_non_se_stesso():
+    p = base()
+    terreno_nuovo(p, 0, 0, "Frutteto del tutto")
+    robot = crea(p, 1, 0, "G.R. Perfect Machine"); robot.danno = 3
+    spirito = crea(p, 0, 1, "Cavaliere di Kryo"); altro = crea(p, 0, 2, "Maiale")
+    mana(p, 0, Meccanico=2, Luce=2)
+    gioca(p, 0, "W.B. Monaco d'alluminio", lane=0)
+    monaco = next(c for c in p.creature(0) if c.carta.nome == "W.B. Monaco d'alluminio")
+    assert robot.danno == 0 and robot.attacco_perm == 1 and spirito.attacco_perm == 1 and altro.attacco_perm == 0
+    assert monaco.attacco_perm == 0 and not keyword.ha_keyword(monaco, "Doppio colpo")
+
+
+def test_axis_001_sacrifica_un_robot_e_paga_10_ingranaggi():
+    p = base()
+    r = crea(p, 0, 0, "G.R. Perfect Machine")
+    terreno_nuovo(p, 0, 1, "Frutteto del tutto")
+    p.giocatori[0].ingranaggi = 10
+    mana(p, 0, Meccanico=7)
+    gioca(p, 0, "Axis 001, Macchina di Carne", lane=1, extra=r)
+    assert r not in p.creature() and p.giocatori[0].ingranaggi == 0
+
+
+def test_axis_001_senza_robot_o_ingranaggi_non_si_gioca():
+    p = base(); terreno_nuovo(p, 0, 1, "Frutteto del tutto")
+    p.giocatori[0].mano.append(CARTE["Axis 001, Macchina di Carne"]); mana(p, 0, Meccanico=7)
+    with pytest.raises(AzioneIllegale):
+        abilita.gioca_magia(p, 0, CARTE["Axis 001, Macchina di Carne"], lane=1, extra=crea(p, 0, 0, "Maiale"))
+
+
+def test_giocattolo_eterno_modo_1_crea_un_miracolo_e_il_miracolo_rianima_fino_a_fine_turno():
+    p = base()
+    mana(p, 0, Luce=2, Generico=1)
+    gioca(p, 0, "Giocattolo eterno")
+    g = p.giocatori[0].zona_destra[0]
+    p.giocatori[0].mana.clear(); mana(p, 0, Luce=1)
+    abilita.usa_attivata(p, 0, g, "modo", scelte=(1, None)); risolvi_cima(p)
+    miracolo = next(o for o in p.giocatori[0].zona_destra if o.carta.nome == "Miracolo")
+    p.giocatori[0].cimitero.extend([CARTE["Maiale"], CARTE["Gigante severo"]])
+    abilita.usa_attivata(p, 0, miracolo, "rianima", scelte=CARTE["Maiale"]); risolvi_cima(p)
+    r = next(c for c in p.creature(0) if c.carta.nome == "Maiale")
+    assert not r.mal_evocazione and miracolo not in p.giocatori[0].zona_destra
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    assert r not in p.creature()
+
+
+def test_miracolo_non_rianima_creature_con_costo_convertito_oltre_3():
+    p = base()
+    miracolo = abilita.crea_token_oggetto(p, 0, p.carte["Miracolo"])
+    p.giocatori[0].cimitero.append(CARTE["Gigante severo"])
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, miracolo, "rianima", scelte=CARTE["Gigante severo"])
+
+
+def test_giocattolo_eterno_modi_2_3_4_e_una_modalita_per_turno():
+    p = base(); principale(p)
+    mana(p, 0, Luce=2, Generico=1)
+    gioca(p, 0, "Giocattolo eterno")
+    g = p.giocatori[0].zona_destra[0]
+    m = crea(p, 0, 0, "Grande uomo verdura"); m.danno = 3
+    s = struttura(p, 0, 1, "Granaio"); s.colpi = 1
+    p.giocatori[0].mana.clear(); mana(p, 0, Luce=9)
+    abilita.usa_attivata(p, 0, g, "modo", scelte=(2, m)); risolvi_cima(p)
+    assert m.danno == 0
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, g, "modo", scelte=(3, m))
+    p.turno += 1
+    abilita.usa_attivata(p, 0, g, "modo", scelte=(3, m)); risolvi_cima(p)
+    assert keyword.ha_keyword(m, "Salute")
+    p.turno += 1
+    t = p.giocatori[0].lane[2].terreno
+    abilita.usa_attivata(p, 0, g, "modo", scelte=(4, t)); risolvi_cima(p)
+    a = crea(p, 1, 2, "Maiale"); p.giocatore_di_turno, p.fase = 1, "combattimento"; p.turno += 1
+    with pytest.raises(AzioneIllegale):
+        svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 2)], {})
+
+
+def test_plasmic_diventa_copia_di_un_altra_creatura_scoperta_pagando_costo_piu_2_generici():
+    p = base()
+    pl = crea(p, 0, 0, "Plasmic"); orig = crea(p, 0, 1, "Grande uomo verdura"); pl.danno = 0
+    mana(p, 0, Botanico=1, Generico=6)
+    abilita.usa_attivata(p, 0, pl, "copia", bersagli=[orig]); risolvi_cima(p)
+    assert pl.carta.nome == "Grande uomo verdura" and pl.lane == 0 and not p.giocatori[0].mana
+    assert p.giocatori[0].vegetali == 0                      # gli effetti di entrata non si attivano
+    p.turno += 1; mana(p, 0, Botanico=1, Generico=6)
+    abilita.usa_attivata(p, 0, pl, "copia", bersagli=[crea(p, 0, 2, "Maiale")]); risolvi_cima(p)
+    assert pl.carta.nome == "Maiale"
