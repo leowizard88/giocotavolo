@@ -97,6 +97,7 @@ class Partita:
     seme: int = 0
     turno: int = 0
     giocatore_di_turno: int = 0
+    primo: int = 0
     fase: str = "preparazione"
     pila: list = field(default_factory=list)
     registro: list = field(default_factory=list)
