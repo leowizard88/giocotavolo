@@ -118,7 +118,9 @@ def risolvi_cima(p):
         elif voce.tipo in ("normale", "rapida"):           # 6.10
             gio.cimitero.append(voce.carta)
         elif voce.tipo == "reliquia" or (voce.tipo == "oggetto" and voce.persiste):   # 6.11, 6.12
-            gio.zona_destra.append(CartaInCampo(voce.carta, p.uid(), g, g, coperta=False))
+            o = CartaInCampo(voce.carta, p.uid(), g, g, coperta=False)
+            gio.zona_destra.append(o)
+            emetti(p, Evento("oggetto_entrato", {"oggetto": o}))
         elif voce.tipo == "oggetto":
             gio.cimitero.append(voce.carta)
     emetti(p, Evento("voce_risolta", {"voce": voce, "eseguita": eseguita}))

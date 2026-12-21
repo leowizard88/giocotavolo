@@ -21,7 +21,9 @@ class Attivata:
     fasi: tuple = ("principale", "secondaria")
     dal_cimitero: bool = False         # 7.33 Solace
     una_volta_per_turno: bool = False
-    rapida: bool = False
+    rapida: bool = False               # "in qualunque momento": anche fuori dal proprio turno
+    di_mana: bool = False              # 6.3: aggiunge mana, non passa dalla pila
+    sacrifica: bool = False            # il costo include sacrificare la fonte
 
 
 @dataclass
@@ -34,6 +36,7 @@ class Modificatore:
 
 @dataclass
 class EffettiCarta:
+    effetto: object = None                                # (p, voce): risoluzione di una Magia
     entra: object = None                                  # (p, oggetto): quando la carta entra in campo
     muore: object = None                                  # (p, creatura): quando una creatura va al cimitero
     inneschi: dict = field(default_factory=dict)          # tipo_evento -> (p, oggetto, evento)
@@ -138,6 +141,11 @@ def _fornitore_carte(p, evento):
         f = None if e is None else (e.entra if tipo == "creatura_entrata" else e.muore)
         if f is not None:
             risultato.append((cr.controllore, lambda p, ev, f=f, cr=cr: f(p, cr)))
+    ogg = evento.dati.get("oggetto")
+    if ogg is not None and tipo == "oggetto_entrato":
+        e = _EFFETTI.get(ogg.carta.nome)
+        if e is not None and e.entra is not None:
+            risultato.append((ogg.controllore, lambda p, ev, f=e.entra, o=ogg: f(p, o)))
     return risultato
 
 
