@@ -121,3 +121,9 @@ Task 16 lotto C1: Giardini superiori, Promontorio Fatato, Necrosi, Rovine proibi
 Task 16: Ruling: Promontorio Fatato converte alla produzione del suo Terreno (evento `produzione_terreno`), di default tutto il mana prodotto; le scelte passano da scegli("converti"). Giardini superiori: la restrizione di attacco (7.37) era già nel motore.
 Task 16: Ruling: Rovine proibite alla fine del turno offre "vita" (sempre), "creatura" e "struttura" (se ne controlli); di default perdi 2 vita. Cataclisma divino prima scopre le coperte poi distrugge Strutture, quindi le sole condannate sono le scoperte presenti alla risoluzione.
 Task 16: Ruling: Tempesta mentale rimanda in mano al proprietario (non al controllore) le creature scoperte e le Strutture; i token scoperti scompaiono. Terremoto meccanico salta le prossime 3 fasi Produzioni di ciascun giocatore (`p.effetti["senza_produzione"]`).
+
+Task 16 lotto D1: Omino del male, Coppia di omini, Omino di omini, Catapulta di omini, Omino obeso, G.R. Evolving Machine 0.1 e 0.2, G.R. Perfect Machine. 718 test passati.
+Task 16: Ruling: Coppia di omini prende somma di attacco e vita massima dei due sacrificati calcolata al momento del sacrificio (modificatori inclusi) come +1/+1 permanenti sulle statistiche 0/0; il costo aggiuntivo vuole esattamente 2 Omini (3 per Omino di omini) in `extra`.
+Task 16: Ruling: Catapulta di omini scatta su `creatura_coperta` (un Omino "entra" nella Struttura) con p.sceglie_pagare per il "puoi"; il danno all'avversario è perdita di vita diretta.
+Task 16: Ruling: Omino obeso conserva 1 mana (il primo tipo disponibile) a `prima_di_bruciare` nel proprio turno se scoperto, lo restituisce alla fase Produzioni; alla morte il conservato è perso.
+Task 16: Ruling: G.R. Evolving Machine: l'esperienza sale a ogni attacco dichiarato o difesa scelta; a 100% counter +1/+1, esperienza 0 e `upgrade_pronto`, condizione dell'Upgrade che lo consuma.

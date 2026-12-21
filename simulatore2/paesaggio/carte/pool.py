@@ -838,3 +838,130 @@ def _omino_per_bene():
         if "Omino" in cr.carta.sottotipi and cr.controllore == o.controllore and cr.lane == o.lane:
             return {"keyword": {"Trascendenza"}}
     return EffettiCarta(continui=[Modificatore(trascendenza)])
+
+
+# ==== Lotto D1: Omini e Robot ===================================================================
+
+from .omini import _cerca_e_metti  # noqa: E402
+
+
+def _omino(cr):
+    return "Omino" in cr.carta.sottotipi
+
+
+@carta("Omino del male")
+def _omino_del_male():
+    def entra(p, cr):
+        cr.dati["mantenimento"] = {"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}
+
+    def muore(p, cr):
+        _cerca_e_metti(p, cr.controllore, lambda c: c.nome == "Omino del bene")
+    return EffettiCarta(entra=entra, muore=muore)
+
+
+def _costo_sacrifica_omini(n, somma):
+    """Costo aggiuntivo: sacrifica n Omini che controlli (extra = la lista); se somma, la creatura prenderà
+    la somma di attacco e vita massima dei sacrificati."""
+    def costo(p, g, c, extra, voce):
+        scelti = list(extra or [])
+        validi = len(scelti) == n and len({s.uid for s in scelti}) == n and all(
+            isinstance(s, CreaturaInCampo) and s.controllore == g and _omino(s) and p.trova(s.uid) is s
+            for s in scelti)
+        if voce is None:
+            return validi
+        if somma:
+            p.effetti["coppia"] = (sum(campo.attacco(s) for s in scelti), sum(campo.vita_massima(s) for s in scelti))
+        for s in scelti:
+            keyword.sacrifica(p, s)
+        return True
+    return costo
+
+
+@carta("Coppia di omini")
+def _coppia():
+    def entra(p, cr):
+        att, vita = p.effetti.pop("coppia", (0, 0))
+        cr.attacco_perm += att
+        cr.vita_perm += vita
+    return EffettiCarta(entra=entra, costo_aggiuntivo=_costo_sacrifica_omini(2, True))
+
+
+@carta("Omino di omini")
+def _omino_di_omini():
+    return EffettiCarta(costo_aggiuntivo=_costo_sacrifica_omini(3, False))
+
+
+@carta("Catapulta di omini")
+def _catapulta():
+    def omino_entra(p, s, ev):
+        cr = ev.dati["creatura"]
+        if ev.dati["struttura"] is not s or not _omino(cr):
+            return
+        if p.sceglie_pagare is not None and not p.sceglie_pagare(p, s.controllore, s):
+            return
+        keyword.sacrifica(p, cr)
+        perdi_vita(p, 1 - s.controllore, 2)
+    return EffettiCarta(inneschi={"creatura_coperta": omino_entra})
+
+
+@carta("Omino obeso")
+def _omino_obeso():
+    def conserva(p, cr, ev):
+        g = cr.controllore
+        if p.giocatore_di_turno != g or cr.coperta_da is not None or cr.dati.get("conservato"):
+            return
+        pool = p.giocatori[g].mana
+        tipo = next((k for k, v in pool.items() if v > 0), None)
+        if tipo is not None:
+            pool[tipo] -= 1
+            cr.dati["conservato"] = tipo
+
+    def restituisci(p, cr, ev):
+        if ev.dati["fase"] == "produzioni" and ev.dati["giocatore"] == cr.controllore and cr.dati.get("conservato"):
+            aggiungi_mana(p, cr.controllore, {cr.dati.pop("conservato"): 1})
+
+    def muore(p, cr):
+        cr.dati.pop("conservato", None)                    # il mana conservato è perso
+        perdi_vita(p, 1 - cr.controllore, 1)
+    return EffettiCarta(muore=muore, inneschi={"prima_di_bruciare": conserva, "inizio_fase": restituisci})
+
+
+def _evolving(forma, passo, prossima, ingranaggi):
+    def esperienza(cr, p):
+        cr.dati["esperienza"] = cr.dati.get("esperienza", 0) + passo
+        if cr.dati["esperienza"] >= 100:
+            cr.dati["esperienza"] = 0
+            cr.attacco_perm += 1
+            cr.vita_perm += 1
+            cr.dati["upgrade_pronto"] = True
+
+    def attacca(p, cr, ev):
+        if ev.dati["attaccante"] is cr:
+            esperienza(cr, p)
+
+    def difende(p, cr, ev):
+        if ev.dati["difensore"] is cr:
+            esperienza(cr, p)
+
+    def upgrade(p, cr, voce, scelte):
+        cr.dati["upgrade_pronto"] = False
+        keyword.trasforma(p, cr, p.carte[prossima])
+    return EffettiCarta(
+        inneschi={"attacco_dichiarato": attacca, "difensore_scelto": difende},
+        attivate=[Attivata("upgrade", upgrade, costo={"ingranaggi": ingranaggi},
+                           condizione=lambda p, cr: bool(cr.dati.get("upgrade_pronto")))])
+
+
+@carta("G.R. Evolving Machine 0.1")
+def _evolving_01():
+    return _evolving("0.1", 25, "G.R. Evolving Machine 0.2", 10)
+
+
+@carta("G.R. Evolving Machine 0.2")
+def _evolving_02():
+    return _evolving("0.2", 20, "G.R. Perfect Machine", 30)
+
+
+@carta("G.R. Perfect Machine")
+def _perfect():
+    return EffettiCarta()

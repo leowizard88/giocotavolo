@@ -671,3 +671,95 @@ def test_omino_per_bene_non_attacca_e_da_trascendenza_agli_omini_scoperti_nel_su
     p.fase = "combattimento"
     with pytest.raises(AzioneIllegale):
         svolgi_combattimento(p, [DichiarazioneAttacco(b.uid, 0)], {})
+
+
+# ---- Lotto D1 --------------------------------------------------------------------------------
+
+def test_omino_del_male_mantenimento_vita_incorruttibile_e_cerca_l_omino_del_bene():
+    p = base()
+    m = crea(p, 0, 0, "Omino del male")
+    assert m.dati["mantenimento"]["costo"] == {"vita": 1} and keyword.ha_keyword(m, "Incorruttibile")
+    mazzo(p, 0, "Maiale", "Omino del bene")
+    keyword.manda_al_cimitero(p, m)
+    assert [c.carta.nome for c in p.creature(0)] == ["Omino del bene"]
+
+
+def test_coppia_di_omini_prende_la_somma_di_attacco_e_vita_dei_due_sacrificati():
+    p = base()
+    a = crea(p, 0, 0, "Omino triste"); b = crea(p, 0, 1, "Omino bianco")
+    somma_att = campo.attacco(a) + campo.attacco(b)
+    somma_vita = campo.vita_massima(a) + campo.vita_massima(b)
+    mana(p, 0, Generico=2)
+    gioca(p, 0, "Coppia di omini", lane=0, extra=[a, b])
+    coppia = next(c for c in p.creature(0))
+    assert coppia.carta.nome == "Coppia di omini"
+    assert (campo.attacco(coppia), campo.vita_massima(coppia)) == (somma_att, somma_vita)
+
+
+def test_coppia_di_omini_vuole_due_omini_non_altre_creature():
+    p = base()
+    a = crea(p, 0, 0, "Omino triste"); b = crea(p, 0, 1, "Maiale")
+    mana(p, 0, Generico=2)
+    p.giocatori[0].mano.append(CARTE["Coppia di omini"])
+    with pytest.raises(AzioneIllegale):
+        abilita.gioca_magia(p, 0, CARTE["Coppia di omini"], lane=0, extra=[a, b])
+
+
+def test_omino_di_omini_sacrifica_tre_omini_e_ha_sorpassare():
+    p = base()
+    tre = [crea(p, 0, i, "Omino triste") for i in range(3)]
+    terreno_nuovo(p, 0, 0, "Frutteto del tutto")
+    mana(p, 0, Mente=2, Generico=3)
+    gioca(p, 0, "Omino di omini", lane=0, extra=tre)
+    assert [c.carta.nome for c in p.creature(0)] == ["Omino di omini"]
+    assert keyword.ha_keyword(next(p.creature(0)), "Sorpassare")
+
+
+def test_catapulta_di_omini_sacrifica_un_omino_entrato_per_2_danni_all_avversario():
+    p = base()
+    s = struttura(p, 0, 0, "Catapulta di omini")
+    o = crea(p, 0, 0, "Omino triste")
+    copri(p, o, s)
+    assert o not in p.creature() and p.giocatori[1].vita == 20
+    m = crea(p, 0, 0, "Maiale")
+    copri(p, m, s)
+    assert m in p.creature() and p.giocatori[1].vita == 20
+
+
+def test_omino_obeso_conserva_1_mana_fino_alla_produzione_e_alla_morte_ferisce():
+    p = base()
+    o = crea(p, 0, 0, "Omino obeso")
+    mana(p, 0, Generico=2)
+    emetti(p, Evento("prima_di_bruciare", {"giocatore": 0}))
+    assert p.giocatori[0].mana == {"Generico": 1}              # ne conserva uno solo
+    emetti(p, Evento("inizio_fase", {"fase": "produzioni", "giocatore": 0}))
+    assert p.giocatori[0].mana == {"Generico": 2}
+    keyword.manda_al_cimitero(p, o)
+    assert p.giocatori[1].vita == 21
+
+
+def test_evolving_machine_esperienza_counter_e_upgrade():
+    p = base()
+    m = crea(p, 0, 0, "G.R. Evolving Machine 0.1")
+    for _ in range(3):
+        emetti(p, Evento("attacco_dichiarato", {"attaccante": m, "lane": 0, "sorpassare": False, "attacco": None}))
+    assert m.dati["esperienza"] == 75 and m.attacco_perm == 0
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, m, "upgrade")
+    emetti(p, Evento("difensore_scelto", {"difensore": m, "attaccante": None}))
+    assert m.attacco_perm == 1 and m.vita_perm == 1 and m.dati["esperienza"] == 0
+    p.giocatori[0].ingranaggi = 10
+    abilita.usa_attivata(p, 0, m, "upgrade"); risolvi_cima(p)
+    assert m.carta.nome == "G.R. Evolving Machine 0.2" and m.attacco_perm == 1
+
+
+def test_evolving_machine_0_2_guadagna_il_20_per_cento_e_poi_diventa_perfect():
+    p = base()
+    m = crea(p, 0, 0, "G.R. Evolving Machine 0.2")
+    for _ in range(5):
+        emetti(p, Evento("attacco_dichiarato", {"attaccante": m, "lane": 0, "sorpassare": False, "attacco": None}))
+    assert m.attacco_perm == 1
+    p.giocatori[0].ingranaggi = 30
+    abilita.usa_attivata(p, 0, m, "upgrade"); risolvi_cima(p)
+    assert m.carta.nome == "G.R. Perfect Machine"
+    assert keyword.ha_keyword(m, "Trascendenza") and keyword.ha_keyword(m, "Doppio colpo")
