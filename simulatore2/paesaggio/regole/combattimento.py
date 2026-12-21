@@ -174,6 +174,8 @@ def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
                 raise AzioneIllegale(f"5.8: {scelta.carta.nome} non può difendere questo attacco")
             scelta.ha_difeso = True
             difese[uid] = scelta
+            emetti(p, Evento("difensore_scelto", {"difensore": scelta, "attaccante": possibili[uid],
+                                                  "giocatore": 1 - g, "lane": d.lane}))   # 5.8
     finestra_azioni(p)                                     # passo 4, risposte (5.9)
     if p.esito is not None:
         return False

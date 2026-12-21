@@ -178,10 +178,11 @@ def _cade(p, s):
 def lane_legali(p, g, carta):
     """Regole 4.13 e 7.20: la lane deve avere un Terreno e condividere un elemento con la creatura;
     una creatura generica sta in qualunque lane con un Terreno."""
+    from . import keyword as kw
     legali = []
     for i, ln in enumerate(p.giocatori[g].lane):
-        if ln.terreno is None:
-            continue
+        if ln.terreno is None or not all(r(p, carta, g, i) for r in kw.RESTRIZIONI_LANE):
+            continue                                   # 7.2: restrizioni dei Terreni (Monastero di W.B.)
         t = ln.terreno.carta
         if t.terreno_marino and not t.terreno_anche_normale:      # 7.20: ospita solo creature Marine
             if "Marino" in carta.keyword_stampate:
