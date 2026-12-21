@@ -4,7 +4,7 @@ const STRUCTURE_CAPACITY = 1 # una sola creatura ospitata per Struttura (Leonard
 const NOT_IN_DECK = ["Cubo di pseudohumus","Rottami","Aberrazione filiforme","Fossa Aberrante","G.R. Evolving Machine 0.1","G.R. Evolving Machine 0.2","G.R. Perfect Machine","Ingegnere Mk II","Bollicine d'erba","Fiore di pietra","Poltiglia di carne","Ominidi","Omino bianco","Cubo di carne"] # forme/token/speciali fuori dal mazzo
 const EL_COLORS = {"Sangue": Color(0.72,0.34,0.36), "Luce": Color(0.88,0.74,0.42), "Meccanico": Color(0.58,0.44,0.32), "Mente": Color(0.42,0.56,0.82), "Botanico": Color(0.42,0.68,0.46), "Generico": Color(0.58,0.56,0.52), "Omini": Color(0.68,0.52,0.72)}
 const KEYWORD_DEFS = {
-	"Identità di mana": "Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.",
+	"Identità di mana": "Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Cava di cristalli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.",
 	"Coperto / scoperta": "Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1), salvo il Bordello immane che ospita fino a 2 Omini (e solo Omini). Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.",
 	"Difensiva": "Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.",
 	"Trascendenza": "Può attaccare creature con o senza Trascendenza. Non può essere attaccata né scelta come difensore contro creature senza Trascendenza. Solo creature con Trascendenza possono attaccare la lane dei Giardini superiori.",
@@ -21,7 +21,7 @@ const KEYWORD_DEFS = {
 	"Furiosa": "Una creatura Furiosa deve attaccare in ogni fase di combattimento del suo controllore, se può farlo. Resta Furiosa finché resta in campo. Furiosa non modifica attacco o vita.",
 	"Studia": "Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.",
 	"Dolore": "Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.",
-	"Rianimare": "Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale. Da non confondere con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore.",
+	"Risveglio": "Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale. È l'abilità guadagnata completando lo Studio in Biblioliblioteca. Da non confondere con la Magia normale Rianimare (2 Sangue, 1 Generico), che resta una Magia a sé e rimette in campo dal cimitero una creatura con costo totale 3 o inferiore.",
 	"Ossessione": "Quando questa creatura va al cimitero, torna invece in campo scoperta nella stessa lane con attacco e vita massima dimezzati, arrotondati per difetto, minimo 1, senza counter e con malessere da evocazione. Se muore mentre è 1/1, va al cimitero definitivamente.",
 	"Marino": "Una creatura Marina può stare su un Terreno Marino anche se l'identità di mana non coincide. Un Terreno Marino (Lago di ghiacciavite, Fossa Aberrante) ospita solo creature Marine: le altre non possono entrarvi né restarvi. Marino non dà bonus di statistiche.",
 	"Conoscenza / Espandi la conoscenza": "La conoscenza è un contatore del giocatore, parte da 0 e non ha capacità massima. «Espandi la conoscenza» significa: ottieni conoscenza pari a 1 più il numero di espansioni che hai già fatto in questa partita (prima espansione +1, seconda +2, terza +3, e così via: dopo sei espansioni hai ottenuto 21 conoscenze in totale, prima di eventuali spese). Espandere non costa vita. In qualunque momento, una volta per turno, puoi pagare X vita per guardare le prime X carte del tuo mazzo, dove X è un numero da 1 alla tua conoscenza attuale; la conoscenza non si spende per questo. La conoscenza si spende solo dove una carta lo dice (Cava di cristalloidi, Neroinina di Gulliver). A 20 o più, il Lago di ghiacciavite si trasforma in Fossa Aberrante.",
@@ -88,7 +88,7 @@ const KEYWORD_DEFS = {
 	"Salute": "La creatura coperta da Casa di cura ha Salute: alla fine del turno del suo controllore recupera tutta la vita; se la Casa di cura lascia il campo, la Salute finisce. Una creatura che acquisisce Salute da Giocattolo eterno la conserva finché resta in campo e recupera tutta la vita alla fine del turno del suo controllore, anche se scoperta.",
 	"Miracolo": "Token oggetto creato dalla prima modalità di Giocattolo eterno. Attivata (fase principale o secondaria del tuo turno) — Sacrifica questo token: scegli una creatura nel tuo cimitero con costo totale 3 o inferiore e mettila in campo scoperta in una tua lane legale, senza malessere da evocazione. Alla fine del turno quella carta torna nel tuo cimitero (non muore: nessun innesco di morte). Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.",
 	"Fede": "Stato di un Terreno che ha creature: nasce Agnostico (Predicatore). Dopo 2 turni del controllore del Terreno senza distruzioni di creature o Strutture in quella lane diventa Credente; dopo altri 3 turni puliti diventa Devoto. Una distruzione in lane lo riporta Agnostico; se il Terreno resta senza creature, la Fede cade. La Fede non ha effetti propri.",
-	"Comitato": "Comitato 3 del Re omino: quando entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo, prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non può andare al cimitero: resta in campo a 1 vita.",
+	"Comitato": "Comitato 3 del Re omino (regolamento 7.2): quando Re omino entra in campo, scegli tre tue creature scoperte diverse che condividono un tipo comune: si spostano scoperte nel Terreno di Re omino, ignorando l'identità di mana. Non puoi scegliere creature avversarie. Se non puoi scegliere tre creature legali, o anche uno solo degli spostamenti è illegale, non si forma nessun Comitato e nessuna creatura si sposta. Finché almeno un membro del Comitato resta in campo sotto il tuo controllo, il danno e la distruzione lasciano Re omino in campo a 1 vita; sacrificio ed esilio lo rimuovono comunque.",
 }
 const PHASES = ["Pesca","Effetti continuativi","Mantenimenti speciali","Produzioni","Mantenimenti normali","Principale","Combattimento","Secondaria","Finale"]
 var rng = RandomNumberGenerator.new()
@@ -301,7 +301,7 @@ func card_pool():
 	C("Sentiero dei miracoli","Terreno",{},"Produce 1 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.",0,0,{"Generico":1},1),
 	C("Citta del risentimento","Terreno",{},"Innesco — Ogni volta che peschi una carta, se una creatura in questa lane sta Studiando (coperta da Sala studi o Biblioliblioteca), Espandi la conoscenza.",0,0,{"Mente":1},2),
 	C("Sala studi","Struttura",{"Mente":1,"Generico":1},"Studia Trascendenza e Dolore — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Dolore in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1."),
-	C("Biblioliblioteca","Struttura",{"Mente":1,"Generico":1},"Studia Trascendenza e Rianimare — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Rianimare in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1."),
+	C("Biblioliblioteca","Struttura",{"Mente":1,"Generico":1},"Studia Trascendenza e Risveglio — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Risveglio in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1."),
 	C("Trasmigratore","Magia reliquia",{"Generico":1},"Reliquia. Attivata (in qualunque momento) — Manda questa carta al cimitero: sposta una creatura bersaglio che controlli in un'altra tua lane legale. La creatura si scopre."),
 	C("Arciere di mais","Creatura",{"Botanico":2,"Generico":1},"Può attaccare solo la propria lane se è in una lane laterale, oppure una lane laterale se è nella lane centrale. Non può mai attaccare la lane centrale. Un attaccante avversario nella lane centrale può attaccare questa creatura in una lane laterale invece della lane centrale.",2,1,{},0,"Arciere"),
 	C("Studioso generico","Creatura",{"Mente":1,"Generico":1},"Viaggiare — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Continuo — Se ha completato uno Studio, ha un counter +1/+1 (già applicato all'uscita dalla Struttura di studio).",1,1,{},0,"Studioso"),
@@ -426,14 +426,14 @@ func card_pool():
 	C("Omino nero","Creatura",{"Generico":3},"Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo un Omino e mettilo in campo in un Terreno legale, poi mischia il mazzo.",1,2,{},0,"Omino"),
 	C("Omino del male","Creatura",{},"Mantenimento normale: 1 vita. Incorruttibile. Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo Omino del bene e mettilo in campo in un Terreno legale, poi mischia il mazzo.",3,1,{},0,"Omino"),
 	C("Omino del bene","Creatura",{},"Mantenimento normale: 1 vita. Trascendenza. Innesco — Quando questa creatura va al cimitero, cerca nel tuo mazzo Omino del male e mettilo in campo in un Terreno legale, poi mischia il mazzo.",3,1,{},0,"Omino"),
-	C("Re omino","Creatura",{"Luce":1,"Mente":1,"Generico":2},"Può essere giocato solo se non controlli Omino del male. Continuo — Se controlli Omino del male mentre Re omino è in campo, Omino del male va al cimitero. Comitato 3 — Innesco — Quando questa creatura entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo: prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo, Re omino non può andare al cimitero.",3,3,{},0,"Omino"),
+	C("Re omino","Creatura",{"Luce":1,"Mente":1,"Generico":2},"Può essere giocato solo se non controlli Omino del male. Continuo — Se controlli Omino del male mentre Re omino è in campo, Omino del male va al cimitero. Comitato 3 — Quando questa creatura entra in campo, scegli tre creature che controlli, scoperte, diverse da lei, con almeno un tipo in comune fra tutte e tre, e spostale scoperte nella lane di Re omino, anche ignorando l'identità di mana; sono il suo Comitato. Non si possono scegliere creature dell'avversario. Se non controlli tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non va al cimitero: se un danno o una distruzione lo manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che lo mandano al cimitero senza danno né distruzione lo rimuovono normalmente.",3,3,{},0,"Omino"),
 	C("Omino di cristallo","Creatura",{"Generico":2},"Innesco — Ogni volta che un altro Omino che controlli va al cimitero, puoi sacrificare questa creatura: crea un token Cristallo di mana.",0,1,{},0,"Omino"),
 	C("Omino fantasma","Creatura",{},"Viaggiare — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre.",0,1,{},0,"Omino"),
 	C("Macina omini","Magia reliquia",{"Generico":4},"Attivata (una volta per turno, fase principale o secondaria) — Sacrifica un Omino che controlli: crea un token Cubo di carne in quel Terreno.",0,0,{},0,""),
 	C("Coppia di omini","Creatura",{"Generico":2},"Costo aggiuntivo: sacrifica due Omini che controlli. Attacco e vita massima di Coppia di omini sono pari alla somma di attacco e vita massima degli Omini sacrificati per giocarla.",0,0,{},0,"Omino"),
 	C("Stampante di omini","Magia reliquia",{"Generico":5},"Attivata (una volta per turno, fase principale o secondaria) — Paga 3 vita: crea un token Omino bianco 1/2 in un tuo Terreno a tua scelta.",0,0,{},0,""),
 	C("Duplicazione","Magia normale",{"Mente":2,"Generico":2},"Scegli una creatura bersaglio che controlli con costo totale 3 o inferiore: Sospendi quella creatura per 2 turni. Alla fine della sospensione, crea una copia token di quella creatura nel suo Terreno.",0,0,{},0,""),
-	C("Ominopoli","Terreno",{"Generico":1,"Mente":1},"Costo di gioco: 1 Generico, 1 Mente. Produce 1 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.",0,0,{"Mente":1},2,""),
+	C("Ominopoli","Terreno",{},"Costo di gioco: 0. Produce 1 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.",0,0,{"Mente":1},2,""),
 	C("Casa di cura","Struttura",{"Generico":2},"Salute — La creatura coperta da questa Struttura ripristina tutta la sua vita alla fine del turno del suo controllore. Innesco — Quando Omino pazzo entra in questa Struttura, si trasforma in Omino per bene, conservando i danni subiti.",0,0,{},0,""),
 	C("Omino pazzo","Creatura",{"Generico":2},"Innesco — Quando questa creatura attacca, tira un dado: se il risultato è dispari, una tua creatura scoperta a caso perde 1 vita.",4,1,{},0,"Omino"),
 	C("Omino per bene","Creatura",{"Generico":2,"Luce":1},"Non può attaccare. Continuo — Gli Omini scoperti nel Terreno di questa creatura hanno Trascendenza.",3,2,{},0,"Omino"),
@@ -446,8 +446,8 @@ func card_pool():
 	C("Omino vampiro","Creatura",{"Sangue":3},"Drenaggio. Incorruttibile.",2,1,{},0,"Omino"),
 	C("Omino obeso","Creatura",{"Generico":4},"Continuo — Alla fine del tuo turno, se questa creatura è scoperta, puoi conservare 1 mana non speso su di essa fino alla tua prossima fase Produzioni; quel mana rientra nella tua riserva in quella fase. Innesco — Quando questa creatura va al cimitero, il mana conservato su di essa è perso e infliggi 1 danno all'avversario.",1,2,{},0,"Omino"),
 	C("Omino bianco","Creatura",{},"Token Omino 1/2 creato da Stampante di omini e Bordello immane. Non sta nel mazzo.",1,2,{},0,"Omino"),
-	C("Cava di cristalli","Terreno",{},"Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.",0,0,{},2,"Leggendaria"),
-	C("Cubo di carne","Magia oggetto",{},"Token oggetto creato da Macina omini. Non sta nel mazzo. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non occupa slot Struttura e non può essere attaccato.",0,0,{},0,""),
+	C("Cava di cristalli","Terreno",{},"Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Ospita creature di qualsiasi elemento e qualsiasi identità di mana. Continuo — Le creature in questa lane non possono attaccare.",0,0,{},2,"Leggendaria"),
+	C("Cubo di carne","Creatura",{},"Token Creatura Carne 0/1 creato da Macina omini. Non sta nel mazzo. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita.",0,1,{},0,"Carne"),
 	# --- Carte Luce Akranos Leonardo 2026-12-20 (8 carte, pool 236) ---
 	C("Akranos impazzirà","Magia rapida",{"Luce":3},"Rapida — Una creatura leggendaria bersaglio è Indistruttibile fino alla fine del turno.",0,0,{},0,""),
 	C("Akranos sovrano dei cieli","Creatura",{"Luce":3,"Generico":3},"Leggendaria. Mantenimento cumulativo: 1 Luce il primo turno, 2 Luce il secondo, 4 Luce il terzo, e così via raddoppiando (se non paghi, va al cimitero). Viaggiare. Innesco — Quando Akranos attacca, gli altri attaccanti con identità Luce hanno +1/+1 fino alla fine del turno. Innesco — Quando Akranos muore, guadagni 6 vita.",6,6,{},0,"Dio Leggendaria"),
@@ -493,17 +493,36 @@ func omini_in_campo(side,only_uncovered=false):
 		if cr.hp>0 and is_omino(cr) and (not only_uncovered or not cr.covered_by): out.append(cr)
 	return out
 func structure_capacity(st): return 2 if st.card.name=="Bordello immane" else STRUCTURE_CAPACITY
+func comitato_protected(cr):
+	# Comitato 3 (regolamento 7.2): protezione solo da danno/distruzione,
+	# finche' almeno 1 membro resta in campo sotto il controllo del Re.
+	# Sacrificio ed esilio rimuovono comunque (non passano di qui).
+	if cr==null or cr.get("no_effects",false) or cr.card.name!="Re omino": return false
+	var uids=cr.get("comitato_uids",[])
+	if uids.is_empty(): return false
+	for o in all_creatures(cr.side):
+		if o.get("uid",-1) in uids and o.hp>0: return true
+	return false
 func is_indestructible(cr):
 	if cr==null or cr.get("no_effects",false): return false
 	if cr.get("indestructible",false): return true
 	if cr.get("indestructible_until",-1)>=global_turn: return true
-	# Comitato 3: Re non va al cimitero finche' almeno 1 membro del Comitato
-	# resta in campo sotto il suo controllo (testo fonte unica)
-	var uids=cr.get("comitato_uids",[])
-	if cr.card.name=="Re omino" and not uids.is_empty():
-		for o in all_creatures(cr.side):
-			if o.get("uid",-1) in uids and o.hp>0: return true
-	return false
+	return comitato_protected(cr)
+func exile_creature(cr,source=""):
+	# Esilio di una creatura in campo: lascia il campo senza morire (niente
+	# inneschi di morte, niente cimitero); i token scompaiono. La protezione
+	# del Comitato non lo impedisce: Re omino esiliato lascia il campo.
+	if cr==null or cr.hp<=0: return false
+	var lane=players[cr.side].lanes[cr.lane] if cr.lane>=0 and cr.lane<3 else null
+	if lane: lane.creatures.erase(cr)
+	if cr.covered_by: cr.covered_by.covered.erase(cr); cr.covered_by=null
+	for pk in pickables.duplicate():
+		if pk.ref==cr: pickables.erase(pk)
+	if is_instance_valid(cr.node): cr.node.queue_free()
+	if not cr.get("token",false): players[cr.side].esilio.append({"card":cr.card,"turn":-1})
+	log_msg("🌀 %s esiliata%s: lascia il campo senza andare al cimitero"%[cr.card.name," ("+source+")" if source!="" else ""])
+	refresh_ui()
+	return true
 func has_first_strike(cr):
 	if cr.get("no_effects",false) or cr.covered_by: return false
 	if cr.card.name in ["Florucertola","Guerriero disonesto","Cervo felice","W.B. Monaco d'alluminio"]: return true
@@ -532,13 +551,20 @@ func spawn_omino_bianco(side,lane,source=""):
 		log_msg("🤍 Token Omino bianco 1/2 creato in lane %d di %s%s"%[lane+1,who(side)," ("+source+")" if source!="" else ""])
 		refresh_ui()
 	return cr
-func spawn_cubo_carne(side,source=""):
-	var obj={"card":find_card("Cubo di carne"),"node":null,"side":side,"lane":0,"token":true}
-	players[side].objects.append(obj)
-	fx(Vector3(18.7,2.0,2.5 if side==0 else -2.5),Color(0.85,0.45,0.45),"halo","CUBO DI CARNE")
-	log_msg("🧊 Token Cubo di carne creato per %s%s: sacrificalo per guadagnare 2 vita"%[who(side)," ("+source+")" if source!="" else ""])
+func spawn_cubo_carne(side,lane,source=""):
+	# Cubo di carne: token Creatura Carne 0/1 nel Terreno dell'Omino
+	# sacrificato (non un oggetto a destra). Identita' generica: sta su
+	# qualsiasi Terreno non Marino; se lo spawn e' illegale, nessun token.
+	var cr=spawn_creature(side,lane,find_card("Cubo di carne"),true,0)
+	if not cr:
+		log_msg("⚠ Cubo di carne: nessun token, non puo' stare in lane %d di %s%s"%[lane+1,who(side)," ("+source+")" if source!="" else ""])
+		refresh_ui()
+		return null
+	cr.token=true; cr.sick=true
+	fx(node_pos_of(cr)+Vector3(0,1.4,0),Color(0.85,0.45,0.45),"halo","CUBO DI CARNE 0/1")
+	log_msg("🥩 Token Creatura Cubo di carne 0/1 (Carne) creato in lane %d di %s%s: sacrificalo per guadagnare 2 vita"%[lane+1,who(side)," ("+source+")" if source!="" else ""])
 	refresh_ui()
-	return obj
+	return cr
 func choose_lane_for(side,card,source,action):
 	# scelta Terreno legale con UI chiara; IA/screenshot: prima lane legale (Ominopoli preferita per Omini)
 	var lanes=[]
@@ -675,26 +701,52 @@ func divertente_etb(cr):
 	if revive_cands.is_empty():
 		opts.append({"label":"(3) Rianima un Omino: nessuno nel cimitero","icon":"⚰","card":cr.card,"enabled":false,"action":func(): pass})
 	choice_for(side,"Omino divertente entra: scegli uno dei tre effetti",opts)
+func comitato_move_legal(re,o):
+	# Spostamento del Comitato: nel Terreno del Re ignorando l'identita' di
+	# mana. Restano illegali: Terreno Marino per non-Marine, Imprigionata/
+	# fango (non si sposta), Terreno di destinazione assente.
+	if o==null or o.hp<=0 or o.covered_by: return false
+	if o.get("imprigionato",false) or o.get("fango",false): return false
+	var dest=players[re.side].lanes[re.lane] if re.lane>=0 and re.lane<3 else null
+	if not dest: return false
+	if dest.card.name in ["Lago di ghiacciavite","Fossa Aberrante"] and not o.card.subtype.contains("Marino"): return false
+	return true
 func comitato_candidates(re,chosen,common_types):
-	# Creature bersaglio scoperte che condividono un tipo (fonte unica):
-	# non il Re, non coperte/sospese, avversarie non Incorruttibili.
+	# Comitato 3 (regolamento 7.2): solo tue creature scoperte diverse (non
+	# il Re, non avversarie: nessun furto), con un tipo comune e spostamento
+	# legale nel Terreno del Re.
 	var out=[]
-	for s2 in 2:
-		for o in all_creatures(s2):
-			if o==re or o in chosen or o.covered_by or o.hp<=0 or o.suspended>0: continue
-			if o.side!=re.side and is_incorruptible(o): continue
-			var types=Array(o.card.subtype.split(" ",false))
-			if types.is_empty(): continue
-			if not common_types.is_empty() and not types.any(func(t): return t in common_types): continue
-			out.append(o)
+	for o in all_creatures(re.side):
+		if o==re or o in chosen or o.covered_by or o.hp<=0: continue
+		if not comitato_move_legal(re,o): continue
+		var types=Array(o.card.subtype.split(" ",false))
+		if types.is_empty(): continue
+		if not common_types.is_empty() and not types.any(func(t): return t in common_types): continue
+		out.append(o)
 	return out
-func comitato_take(re,target):
+func comitato_viable(re,chosen,common_types):
+	# Candidati con cui resta possibile arrivare a 3 con un tipo comune.
+	var cands=comitato_candidates(re,chosen,common_types)
+	var out=[]
+	for o in cands:
+		var types=Array(o.card.subtype.split(" ",false))
+		var inter=types if common_types.is_empty() else types.filter(func(t): return t in common_types)
+		var ok=false
+		for t in inter:
+			var n=chosen.size()+1
+			for o2 in cands:
+				if o2!=o and t in Array(o2.card.subtype.split(" ",false)): n+=1
+			if n>=3: ok=true
+		if ok: out.append(o)
+	return out
+func comitato_move(re,target):
+	# Sposta un membro gia' scelto e validato: scoperto, nel Terreno del Re,
+	# ignorando l'identita' di mana. Nessun cambio di controllo.
 	var from=players[target.side].lanes[target.lane]
 	if from: from.creatures.erase(target)
 	if target.covered_by: target.covered_by.covered.erase(target); target.covered_by=null
-	target.side=re.side; target.lane=re.lane; target.covered_turns=0
+	target.lane=re.lane; target.covered_turns=0
 	target.sick=true; target.attacked=false; target.depressed=false
-	target.control_until=-1; target.control_return_side=-1; target.control_return_lane=-1
 	players[re.side].lanes[re.lane].creatures.append(target)
 	if is_instance_valid(target.node): target.node.queue_free()
 	target.node=build_creature_node(target.card)
@@ -702,8 +754,9 @@ func comitato_take(re,target):
 	add_child(target.node)
 	for pk in pickables:
 		if pk.ref==target: pk.side=re.side; pk.lane=re.lane; pk.node=target.node
+	update_stat(target)
 	fx(node_pos_of(target)+Vector3(0,1.8,0),Color(1,0.88,0.45),"transform","COMITATO")
-	log_msg("👑 Comitato: %s prende il controllo di %s, spostata scoperta nel Terreno del Re (lane %d)"%[who(re.side),target.card.name,re.lane+1])
+	log_msg("👑 Comitato: %s si sposta scoperta nel Terreno del Re (lane %d), identita' di mana ignorata"%[target.card.name,re.lane+1])
 func comitato_etb(re):
 	var side=re.side
 	for o in all_creatures(side).duplicate():
@@ -711,47 +764,51 @@ func comitato_etb(re):
 			o.sacrificed=true; o.hp=0
 			log_msg("👑 Re omino entra: Omino del male va al cimitero")
 	check_deaths()
+	# Atomico: le scelte si accumulano senza spostare nessuno; il Comitato
+	# si forma solo con 3 membri legali validati insieme. Meno di 3, scelta
+	# annullata o uno spostamento illegale: nessun Comitato, nessuno si muove.
 	var chosen=[]; var common_holder={"types":[]}
 	var finish=func():
-		re.comitato_uids=chosen.map(func(o): return o.uid)
-		if chosen.size()==3:
+		var legal=chosen.size()==3 and re.hp>0
+		if legal:
+			var seen={}
+			var common=[]
+			for o in chosen:
+				if seen.has(o.get("uid",-1)) or o.side!=side or o.covered_by or o.hp<=0 or not comitato_move_legal(re,o): legal=false
+				seen[o.get("uid",-1)]=true
+				var types=Array(o.card.subtype.split(" ",false))
+				common=types if common.is_empty() else common.filter(func(t): return t in types)
+			if common.is_empty(): legal=false
+		if legal:
+			for o in chosen: comitato_move(re,o)
+			re.comitato_uids=chosen.map(func(o): return o.uid)
 			fx(node_pos_of(re)+Vector3(0,2.0,0),Color(1,0.88,0.45),"halo","COMITATO 3")
-			log_msg("👑 Comitato 3 completo: finche' almeno un membro resta in campo sotto il tuo controllo, Re omino non va al cimitero")
+			log_msg("👑 Comitato 3 completo: finche' almeno un membro resta in campo sotto il tuo controllo, danno e distruzione lasciano Re omino a 1 vita (sacrificio/esilio lo rimuovono)")
 		else:
-			log_msg("👑 Comitato: scelte %d/3 creature, nessun Comitato completo"%chosen.size())
+			re.comitato_uids=[]
+			log_msg("👑 Comitato: scelte %d/3 creature legali, nessun Comitato e nessuna creatura si sposta"%chosen.size())
 		refresh_ui()
 	var step_holder={}
 	step_holder.fn=func():
 		if chosen.size()>=3 or re.hp<=0: finish.call(); return
-		var cands=comitato_candidates(re,chosen,common_holder.types)
-		# deve restare possibile arrivare a 3 con un tipo comune
-		var viable=[]
-		for o in cands:
-			var types=Array(o.card.subtype.split(" ",false))
-			var inter=types if common_holder.types.is_empty() else types.filter(func(t): return t in common_holder.types)
-			var ok=false
-			for t in inter:
-				var n=chosen.size()+1
-				for o2 in cands:
-					if o2!=o and t in Array(o2.card.subtype.split(" ",false)): n+=1
-				if n>=3: ok=true
-			if ok: viable.append(o)
+		var viable=comitato_viable(re,chosen,common_holder.types)
 		if viable.is_empty(): finish.call(); return
 		if side==1 and not mp_mode:
-			# IA: gruppo avversario piu' prezioso, altrimenti proprio (come simulatore)
-			viable.sort_custom(func(a,b): return (10.0 if a.side!=side else 0.0)+creature_value(a)>(10.0 if b.side!=side else 0.0)+creature_value(b))
+			# IA: tre tue creature scoperte di valore, tipo comune (niente furto)
+			viable.sort_custom(func(a,b): return creature_value(a)>creature_value(b))
 			var pick=viable[0]
 			var types2=Array(pick.card.subtype.split(" ",false))
 			common_holder.types=types2 if common_holder.types.is_empty() else types2.filter(func(t): return t in common_holder.types)
-			chosen.append(pick); comitato_take(re,pick); step_holder.fn.call(); return
+			chosen.append(pick); step_holder.fn.call(); return
 		var opts=[]
 		for o in viable:
 			var oo=o
-			opts.append({"label":"Comitato: prendi %s %d/%d (%s, lane %d) (%d/3)"%[oo.card.name,eff_atk(oo),oo.hp,"avversaria" if oo.side!=side else "tua",oo.lane+1,chosen.size()],"icon":"👑","card":oo.card,"action":func():
+			opts.append({"label":"Comitato: includi %s %d/%d (tua, lane %d) (%d/3)"%[oo.card.name,eff_atk(oo),oo.hp,oo.lane+1,chosen.size()],"icon":"👑","card":oo.card,"action":func():
 				var types3=Array(oo.card.subtype.split(" ",false))
 				common_holder.types=types3 if common_holder.types.is_empty() else types3.filter(func(t): return t in common_holder.types)
-				chosen.append(oo); comitato_take(re,oo); step_holder.fn.call()})
-		choice_for(side,"Comitato 3: scegli tre creature scoperte che condividono un tipo (%d/3 scelte)"%chosen.size(),opts)
+				chosen.append(oo); step_holder.fn.call()})
+		opts.append({"label":"Nessun Comitato (nessuna creatura si sposta)","icon":"✕","card":re.card,"action":func(): finish.call()})
+		choice_for(side,"Comitato 3: scegli tre tue creature scoperte diverse con un tipo comune, si spostano nel Terreno del Re ignorando l'identita' (%d/3 scelte)"%chosen.size(),opts)
 	step_holder.fn.call()
 func catapulta_offer(cr):
 	# Testo fonte unica: quando un Omino entra in questa Struttura (coperto
@@ -862,8 +919,9 @@ func macina_activate(side,obj):
 	if cands.is_empty():
 		log_msg("⚙ Macina omini: nessun Omino da sacrificare"); return
 	var do_it=func(cr):
+		var lane=cr.lane
 		sacrifice_creature(cr,"Macina omini")
-		spawn_cubo_carne(side,"Macina omini")
+		spawn_cubo_carne(side,lane,"Macina omini")
 	if side==1 and not mp_mode:
 		cands.sort_custom(func(a,b): return creature_value(a)<creature_value(b)); do_it.call(cands[0]); return
 	var opts=[]
@@ -871,7 +929,7 @@ func macina_activate(side,obj):
 		var cc=cr
 		opts.append({"label":"Sacrifica %s %d/%d%s: Cubo di carne"%[cc.card.name,eff_atk(cc),cc.hp," coperta" if cc.covered_by else ""],"icon":"⚙","card":cc.card,"action":func(): do_it.call(cc)})
 	opts.append({"label":"Annulla (nessun sacrificio)","icon":"✕","card":obj.card,"action":func(): log_msg("✕ Macina omini non attivata")})
-	choice_for(side,"Macina omini: quale Omino sacrifichi per un Cubo di carne (sacrificalo: +2 vita)?",opts)
+	choice_for(side,"Macina omini: quale Omino sacrifichi per un token Creatura Cubo di carne 0/1 in quel Terreno (sacrificalo: +2 vita)?",opts)
 func stampante_activate(side,obj):
 	if players[side].life<=3:
 		log_msg("🖨 Stampante di omini: servono piu' di 3 vita per pagare 3 vita (hai %d)"%players[side].life); return
@@ -5584,7 +5642,7 @@ func card_keywords(card,ref=null):
 		["Prione",["prione"]],["Depressa",["depressa"]],
 		["Pacifizza / Pacifizzata",["pacifizz"]],["Furiosa",["furiosa","furioso"]],
 		["Studia",["studia "]],
-		["Dolore",["dolore"]],["Rianimare",["rianimare"]],["Ossessione",["ossessione"]],
+		["Dolore",["dolore"]],["Risveglio",["risveglio"]],["Ossessione",["ossessione"]],
 		["Marino",["marino","marina"]],
 		["Conoscenza / Espandi la conoscenza",["conoscenz","espandi"]],
 		["Ostruisci",["ostruisci"]],["Counter",["counter —","annulla"]],
@@ -5626,7 +5684,7 @@ func card_keywords(card,ref=null):
 		var state_kw=[["drenaggio","Drenaggio"],["scudo","Scudo"],["patto_sangue","Patto di sangue"],
 			["imprigionato","Imprigionata"],["pacified","Pacifizza / Pacifizzata"],["furiosa","Furiosa"],
 			["depressed","Depressa"],["prion","Prione"],["infected","Infetta"],["studiato","Studiato"],
-			["ossessione","Ossessione"],["transcendence","Trascendenza"],["incorruptible","Incorruttibile"],
+			["ossessione","Ossessione"],["transcendence","Trascendenza"],["incorruptible","Incorruttibile"],["risveglio","Risveglio"],
 			["fango","Imprigionata"],["indestructible","Indistruttibile"],["salute","Salute"]]
 		for sk in state_kw:
 			var v=ref.get(sk[0],false)
@@ -5890,7 +5948,7 @@ func spawn_creature(side,lane,card,free=false,trigger_etb=-1,force_identity=fals
 	var idx=st.creatures.size()
 	node.position=lane_pos(side,lane)+creature_slot_pos(side,idx)
 	add_child(node)
-	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"rianimare":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name in ["Paladino di Combrance","Guerriero disonesto","Guerriero divergente"] else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"indestructible_until":-1,"akranos_turns":0,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false,"plasmic":card.name=="Plasmic","plasmic_used_global":-1,"clone_of":"","salute":false,"miracolo_until":-1,"miracolo_card":null,"perm_atk":0,"perm_hp":0,"wb_double":false,"kryo_marked_by":-1,"kryo_control_used":false,"proto_drain":false,"proto_reflect":false,"mine_prione":false}
+	var cr={"card":card,"node":node,"hp":card.hp,"atk":card.atk,"max_hp":card.hp,"sick":not free,"covered_by":null,"attacked":false,"side":side,"lane":lane,"counters":0,"temp_atk":0,"temp_hp":0,"suspended":0,"infected":false,"incorruptible":false,"transcendence":card.name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato"],"double_strike":card.name=="G.R. Perfect Machine","exp":0,"covered_turns":0,"depressed":false,"clone_until":-1,"attacked_by":[],"vc_buff_until":-1,"no_effects":false,"form":card.name,"prion":0,"ossessione":false,"rianimazione":false,"studiato":false,"traveled_turn":-1,"dolore":false,"risveglio":false,"atk_perm":0,"studia_done":false,"pacified":false,"furiosa":false,"anziano_turn":-1,"stregone_turn":-1,"fantasma_inc":0,"buff_atk":0,"buff_hp":0,"buff_until":-1,"fango":false,"token":false,"scudo":1 if card.name in ["Paladino di Combrance","Guerriero disonesto","Guerriero divergente"] else 0,"drenaggio":false,"patto_sangue":false,"imprigionato":false,"prigione":null,"uid":next_uid,"indestructible":false,"indestructible_until":-1,"akranos_turns":0,"comitato_uids":[],"control_until":-1,"control_return_side":-1,"control_return_lane":-1,"duplicazione":false,"sacrificed":false,"plasmic":card.name=="Plasmic","plasmic_used_global":-1,"clone_of":"","salute":false,"miracolo_until":-1,"miracolo_card":null,"perm_atk":0,"perm_hp":0,"wb_double":false,"kryo_marked_by":-1,"kryo_control_used":false,"proto_drain":false,"proto_reflect":false,"mine_prione":false}
 	if card.name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]: cr.incorruptible=true
 	if card.name in ["Omino del bene","Omino per bene"]: cr.transcendence=true
 	if card.name=="Ominidi": cr.ossessione=true
@@ -6487,6 +6545,8 @@ func modifier_sources(cr):
 	if cr.get("plasmic",false): out.append("Plasmic: copia di %s, conserva l'abilità di riclonare (1/turno)"%cr.card.name)
 	if cr.get("salute",false): out.append("Salute (Giocattolo eterno): recupera tutta la vita a fine turno")
 	if cr.get("miracolo_until",-1)>=0: out.append("Miracolo: torna nel cimitero a fine turno")
+	if cr.get("risveglio",false): out.append("Risveglio: sacrifica questa creatura per rimettere in campo una creatura dal tuo cimitero")
+	if comitato_protected(cr): out.append("Comitato: danno e distruzione la lasciano a 1 vita finche' un membro resta in campo; sacrificio ed esilio la rimuovono")
 	if cr.hp<eff_max_hp(cr): out.append("Danni subiti: vita attuale %d/%d"%[max(0,cr.hp),eff_max_hp(cr)])
 	return out
 
@@ -8014,9 +8074,9 @@ func run_phase(side):
 					if cr.covered_by and cr.covered_by.card.name=="Biblioliblioteca":
 						log_msg("📖 %s studia in Biblioliblioteca (%d/2 turni)"%[cr.card.name,cr.covered_turns])
 						if cr.covered_turns>=2 and not cr.studia_done:
-							cr.studia_done=true; cr.transcendence=true; cr.rianimare=true
-							fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(0.55,0.85,1),"halo","TRASCENDENZA+RIANIMARE")
-							log_msg("📖 Studio completato: %s ha Trascendenza e Rianimare (sacrifica: rianima dal cimitero)"%cr.card.name)
+							cr.studia_done=true; cr.transcendence=true; cr.risveglio=true
+							fx(node_pos_of(cr)+Vector3(0,1.8,0),Color(0.55,0.85,1),"halo","TRASCENDENZA+RISVEGLIO")
+							log_msg("📖 Studio completato: %s ha Trascendenza e Risveglio (sacrifica: rimetti in campo una creatura dal cimitero)"%cr.card.name)
 							if cr.card.subtype.contains("Studioso") and not cr.studiato:
 								cr.studiato=true; add_counter(cr,1,"Studioso studiato")
 					if cr.covered_by and cr.covered_by.card.name=="Macchina per le macchine" and cr.covered_turns>=2 and not cr.ossessione:
@@ -9918,7 +9978,7 @@ func transform_creature(cr,new_name,keep_hp_frac=false):
 	if new_name in ["Fiore di pietra","Poltiglia di carne"]:
 		# perde tutte le abilita': stati acquisiti azzerati, counter restano
 		cr.no_effects=true; cr.infected=false; cr.prion=0; cr.ossessione=false
-		cr.dolore=false; cr.rianimare=false; cr.scudo=0; cr.drenaggio=false
+		cr.dolore=false; cr.risveglio=false; cr.scudo=0; cr.drenaggio=false
 		cr.furiosa=false; cr.pacified=false; cr.depressed=false
 	cr.transcendence=new_name in ["G.R. Evolving Machine 0.2","G.R. Perfect Machine","Drago volante dei novi pensieri","Sismocronimetro alato","Omino del bene","Omino per bene"]
 	cr.incorruptible=new_name in ["Omino rosso","Omino verde","Omino blu","Omino del male","Ominidi","Omino vampiro"]
@@ -10362,11 +10422,9 @@ func activation_menu(p):
 		if name=="Regolatore MKULTRA":
 			opts.append({"label":"Sacrifica reliquia: controlla una creatura avversaria fino a fine turno","icon":"🧠","card":ref.card,"enabled":not mkultra_targets(actor).is_empty(),"action":func(): mkultra_activate(actor,ref)})
 		elif name=="Macina omini":
-			opts.append({"label":"Sacrifica un Omino: crea Cubo di carne (+2 vita se sacrificato)","icon":"⚙","card":ref.card,"enabled":not omini_in_campo(actor).is_empty(),"action":func(): macina_activate(actor,ref)})
+			opts.append({"label":"Sacrifica un Omino: crea token Creatura Cubo di carne 0/1 in quel Terreno (+2 vita se sacrificato)","icon":"⚙","card":ref.card,"enabled":not omini_in_campo(actor).is_empty(),"action":func(): macina_activate(actor,ref)})
 		elif name=="Stampante di omini":
 			opts.append({"label":"Paga 3 vita (hai %d): Omino bianco 1/2 su un tuo Terreno"%players[actor].life,"icon":"🖨","card":ref.card,"enabled":players[actor].life>3,"action":func(): stampante_activate(actor,ref)})
-		elif name=="Cubo di carne":
-			opts.append({"label":"Sacrifica token: guadagni 2 vita","icon":"🧊","card":ref.card,"action":func(): destroy_object(actor,ref,"sacrificato Cubo di carne"); heal_player(actor,2,"Cubo di carne")})
 		elif name=="Trasmigratore":
 			opts.append({"label":"Sacrifica: sposta una creatura","icon":"🧭","card":ref.card,"action":func(): trasmigratore_use(ref)})
 		elif name=="Clessidra vegetale":
@@ -10528,8 +10586,10 @@ func activation_menu(p):
 						ref.traveled_turn=turn_num; move_creature_to_lane(ref,lidx,"Viaggiare")})
 				if lopts.is_empty(): log_msg("⚠ Viaggiare: nessun altro tuo terreno legale")
 				else: show_choice("Viaggiare: dove va %s?"%name,lopts)})
-		if ref.get("rianimare",false) and not ref.covered_by:
-			opts.append({"label":"Rianimare: sacrifica, rianima dal cimitero","icon":"📖","card":ref.card,"action":func(): rianimare_use(ref)})
+		if name=="Cubo di carne":
+			opts.append({"label":"Sacrifica token: guadagni 2 vita","icon":"🥩","card":ref.card,"action":func(): sacrifice_creature(ref,"Cubo di carne"); heal_player(actor,2,"Cubo di carne")})
+		if ref.get("risveglio",false) and not ref.covered_by:
+			opts.append({"label":"Risveglio: sacrifica, rimetti in campo dal cimitero","icon":"📖","card":ref.card,"action":func(): risveglio_use(ref)})
 		if ref.covered_by:
 			opts.append({"label":"Esci dalla struttura (spostamento, niente mana)","icon":"🚪","card":ref.card,"action":func(): exit_structure(ref)})
 	# oggetti in campo
@@ -10544,26 +10604,32 @@ func activation_menu(p):
 		opts.append({"label":"Chiudi","icon":"✕","action":func(): pass})
 		show_choice(name+" — azioni",opts)
 
-func rianimare_use(cr):
+func risveglio_use(cr):
+	# Risveglio (Biblioliblioteca): sacrifica questa creatura, rimetti in
+	# campo dal tuo cimitero una creatura a scelta, nella sua lane se legale.
+	# Diverso dalla Magia normale Rianimare (costo totale 3 o inferiore).
 	var side=cr.side; var cands=[]
 	for c in players[side].graveyard:
 		if c.kind=="Creatura": cands.append(c)
-	if cands.is_empty(): log_msg("📖 Rianimare: nessuna creatura nel cimitero"); return
+	if cands.is_empty(): log_msg("📖 Risveglio: nessuna creatura nel cimitero"); return
 	var do_it=func(c):
 		players[side].graveyard.erase(c)
-		var lane=cr.lane; cr.hp=0; check_deaths()
+		var lane=cr.lane; sacrifice_creature(cr,"Risveglio")
 		var rc=spawn_creature(side,lane,c,true)
-		if rc: log_msg("📖 Rianimare: %s sacrificata, %s torna in campo"%[cr.card.name,c.name])
+		if not rc:
+			for li in 3:
+				if li!=lane and identity_lane_ok(side,c,li): rc=spawn_creature(side,li,c,true); lane=li; break
+		if rc: log_msg("📖 Risveglio: %s sacrificata, %s torna in campo in lane %d"%[cr.card.name,c.name,lane+1])
 		else:
 			players[side].graveyard.append(c)
-			log_msg("⚠ Rianimare: %s non puo' stare in questa lane"%c.name)
+			log_msg("⚠ Risveglio: %s non puo' stare in nessuna tua lane legale, resta al cimitero"%c.name)
 	if side==1:
 		cands.sort_custom(func(a,b): return cost_total(a)>cost_total(b)); do_it.call(cands[0]); return
 	var opts=[]
 	for c in cands:
 		var cc=c
-		opts.append({"label":"Rianima "+cc.name,"icon":"📖","card":cc,"action":func(): do_it.call(cc)})
-	show_choice("Rianimare: sacrifica %s per rianimare?"%cr.card.name,opts)
+		opts.append({"label":"Risveglio: rimetti in campo "+cc.name,"icon":"📖","card":cc,"action":func(): do_it.call(cc)})
+	show_choice("Risveglio: sacrifica %s per rimettere in campo una creatura dal cimitero?"%cr.card.name,opts)
 func mercato_revive(ref):
 	var side=ref.side
 	var cands=[]
@@ -11735,8 +11801,10 @@ func ai_activate():
 			var ow3=omini_in_campo(1)
 			ow3.sort_custom(func(a,b): return creature_value(a)<creature_value(b))
 			if not ow3.is_empty() and creature_value(ow3[0])<=3.5: macina_activate(1,o)
-		if o.card.name=="Cubo di carne" and players[1].life<=14:
-			destroy_object(1,o,"sacrificato Cubo di carne IA"); heal_player(1,2,"Cubo di carne IA")
+
+	for cr in all_creatures(1).duplicate():
+		if cr.card.name=="Cubo di carne" and players[1].life<=14 and cr.hp>0:
+			sacrifice_creature(cr,"Cubo di carne IA"); heal_player(1,2,"Cubo di carne IA")
 	for o in players[1].objects.duplicate():
 		if o.card.name=="Pietra di Pulsar" and o.get("used_turn",-1)!=turn_num:
 			o["used_turn"]=turn_num; players[1].mana["Generico"]=players[1].mana.get("Generico",0)+2
@@ -12744,8 +12812,14 @@ func necropoli_offer(side,lane_idx,dead_name):
 			{"label":"No","icon":"✕","card":lane.card,"action":func(): pass}])
 
 func destroy_creature_effect(cr,source=""):
-	# distruzione da effetto: Scudo la impedisce (glossario), sacrificio no (non passa di qui)
+	# distruzione da effetto: Scudo la impedisce (glossario), sacrificio ed
+	# esilio no (non passano di qui). Comitato: Re resta in campo a 1 vita.
 	if cr.hp<=0: return false
+	if comitato_protected(cr) and not cr.get("indestructible",false) and cr.get("indestructible_until",-1)<global_turn:
+		cr.hp=1
+		fx(node_pos_of(cr)+Vector3(0,1.6,0),Color(1,0.88,0.45),"halo","COMITATO: RESTA A 1")
+		log_msg("👑 Comitato: %s non viene distrutta%s, resta in campo a 1 vita"%[cr.card.name," da "+source if source!="" else ""])
+		update_stat(cr); refresh_ui(); return false
 	if is_indestructible(cr):
 		fx(node_pos_of(cr)+Vector3(0,1.6,0),Color(1,0.88,0.45),"halo","INDISTRUTTIBILE")
 		log_msg("🛡 Indistruttibile: %s non viene distrutta%s"%[cr.card.name," da "+source if source!="" else ""])
@@ -16417,7 +16491,7 @@ func apply_mp_snapshot(snap):
 					cr.indestructible=sc.get("indestructible",false); cr.suspended=int(sc.get("suspended",0)); cr.duplicazione=sc.get("duplicazione",false); cr.akranos_turns=int(sc.get("akranos_turns",0)); cr.indestructible_until=int(sc.get("indestructible_until",-1))
 					cr.plasmic=sc.get("plasmic",false); cr.plasmic_used_global=int(sc.get("plasmic_used_global",-1)); cr.clone_of=sc.get("clone_of",""); cr.salute=sc.get("salute",false)
 					cr.miracolo_until=int(sc.get("miracolo_until",-1)); cr.miracolo_card=find_card_or_token(sc.get("miracolo_card_name","")) if sc.get("miracolo_card_name","")!="" else null
-					cr.temp_atk=int(sc.get("temp_atk",0)); cr.temp_hp=int(sc.get("temp_hp",0)); cr.buff_atk=int(sc.get("buff_atk",0)); cr.buff_hp=int(sc.get("buff_hp",0)); cr.buff_until=int(sc.get("buff_until",-1)); cr.form=sc.get("form",sc.name); cr.uid=int(sc.get("uid",cr.get("uid",-1))); cr.perm_atk=int(sc.get("perm_atk",0)); cr.perm_hp=int(sc.get("perm_hp",0)); cr.wb_double=sc.get("wb_double",false); cr.double_strike=sc.get("double_strike",false); cr.kryo_marked_by=int(sc.get("kryo_marked_by",-1)); cr.kryo_control_used=sc.get("kryo_control_used",false); cr.control_until=int(sc.get("control_until",-1)); cr.control_return_side=int(sc.get("control_return_side",-1)); cr.control_return_lane=int(sc.get("control_return_lane",-1)); cr.prion=int(sc.get("prion",0)); cr.ossessione=sc.get("ossessione",false); update_stat(cr)
+					cr.temp_atk=int(sc.get("temp_atk",0)); cr.temp_hp=int(sc.get("temp_hp",0)); cr.buff_atk=int(sc.get("buff_atk",0)); cr.buff_hp=int(sc.get("buff_hp",0)); cr.buff_until=int(sc.get("buff_until",-1)); cr.form=sc.get("form",sc.name); cr.uid=int(sc.get("uid",cr.get("uid",-1))); cr.perm_atk=int(sc.get("perm_atk",0)); cr.perm_hp=int(sc.get("perm_hp",0)); cr.wb_double=sc.get("wb_double",false); cr.double_strike=sc.get("double_strike",false); cr.kryo_marked_by=int(sc.get("kryo_marked_by",-1)); cr.kryo_control_used=sc.get("kryo_control_used",false); cr.control_until=int(sc.get("control_until",-1)); cr.control_return_side=int(sc.get("control_return_side",-1)); cr.control_return_lane=int(sc.get("control_return_lane",-1)); cr.prion=int(sc.get("prion",0)); cr.ossessione=sc.get("ossessione",false); cr.risveglio=sc.get("risveglio",false); cr.comitato_uids=sc.get("comitato_uids",[]).duplicate(); update_stat(cr)
 			for si in sl.structures.size():
 				if si>=st.structures.size(): break
 				for ci in sl.structures[si].covered_idx:
@@ -16743,6 +16817,16 @@ func omini_press(label):
 	var ok=test_press_choice(label)
 	await get_tree().create_timer(0.4).timeout
 	return ok
+func omini_test_reset():
+	new_game()
+	for li in 3:
+		place_terrain(0,li,find_card("Praterie"),true); place_terrain(1,li,find_card("Praterie"),true)
+	players[0].life=22; players[1].life=22; players[0].hand=[]; players[1].hand=[]
+	players[0].deck=[]; players[1].deck=[]
+	for i in 24: players[0].deck.append(find_card("Periodo")); players[1].deck.append(find_card("Periodo"))
+	players[0].mana={"Generico":9,"Sangue":9,"Botanico":9,"Mente":9,"Luce":9,"Meccanico":9}
+	players[0].graveyard=[]; players[1].graveyard=[]; players[0].esilio=[]; players[1].esilio=[]
+	turn_owner=0; phase_idx=5; turn_num=3; game_over=false; moves_left=1
 func run_omini_test():
 	test_failures=[]
 	print("TEST_OMINI_START")
@@ -16759,10 +16843,16 @@ func run_omini_test():
 	var cava=find_card("Cava di cristalli")
 	test_assert(cava.kind=="Terreno" and cava.cost.is_empty() and cava.prod.is_empty() and cava.slots==2 and identity(cava)==["Generico"],"Cava di cristalli: Terreno identità Generico, costo {}, prod {} (niente mana), 2 slot")
 	test_assert(cava.subtype=="Leggendaria" and db_rarity(cava)=="Leggendaria" and card_keywords(cava).has("Leggendaria"),"Cava Terreno leggendario: subtype/rarita deckbuilder/box Leggendaria")
-	test_assert(find_card("Ominopoli").prod=={"Mente":1} and find_card("Ominopoli").slots==2,"Ominopoli produce 1 Mente, 2 slot")
+	test_assert(find_card("Ominopoli").cost.is_empty() and find_card("Ominopoli").text.contains("Costo di gioco: 0") and find_card("Ominopoli").prod=={"Mente":1} and find_card("Ominopoli").slots==2,"Ominopoli costo 0 nel testo e nei dati, produce 1 Mente, 2 slot")
+	test_assert(cava.text.contains("Ospita creature di qualsiasi identità di mana"),"Cava di cristalli testo: ospita qualsiasi elemento/identità")
+	var biblio=find_card("Biblioliblioteca"); var magia_rianimare=find_card("Rianimare"); var cubo_card=find_card("Cubo di carne")
+	test_assert(biblio.text.contains("Risveglio") and not biblio.text.contains("Rianimare") and card_keywords(biblio).has("Risveglio") and not card_keywords(biblio).has("Rianimare"),"Biblioliblioteca: keyword Risveglio, niente Rianimare")
+	test_assert(KEYWORD_DEFS.get("Risveglio","").contains("Magia normale Rianimare") and magia_rianimare.kind=="Magia normale" and magia_rianimare.cost=={"Sangue":2,"Generico":1},"glossario Risveglio distinto dalla Magia Rianimare, che resta 2 Sangue 1 Generico")
+	test_assert(cubo_card.kind=="Creatura" and cubo_card.atk==0 and cubo_card.hp==1 and cubo_card.subtype=="Carne" and cubo_card.cost.is_empty() and not validate_deck({"Cubo di carne":1}).is_empty(),"Cubo di carne: Creatura token 0/1 tipo Carne, non Magia oggetto, fuori mazzo")
+	test_assert(find_card("Re omino").text.contains("tre tue creature scoperte diverse") and find_card("Re omino").text.contains("ignorando") and KEYWORD_DEFS.get("Comitato","").contains("regolamento 7.2") and KEYWORD_DEFS.get("Comitato","").contains("Non puoi scegliere creature avversarie"),"Re/Comitato 7.2 testo e glossario: proprie scoperte diverse, identità ignorata, no furto avversario")
 	test_assert(find_card("Re omino").cost=={"Luce":1,"Mente":1,"Generico":2} and find_card("Omino di omini").atk==6 and find_card("Coppia di omini").cost=={"Generico":2},"costi/stat Omini invariati (Re, Omino di omini 6/6, Coppia di omini Gen2)")
 	test_assert(not validate_deck({"Ominidi":1}).is_empty() and not validate_deck({"Cava di cristalli":2}).is_empty(),"validate: Ominidi fuori mazzo, Cava singleton Terreno")
-	for kw in ["Indistruttibile","Salute","Comitato","Viaggiare","Cristallo di mana","Omino"]:
+	for kw in ["Indistruttibile","Salute","Comitato","Viaggiare","Cristallo di mana","Omino","Risveglio"]:
 		test_assert(KEYWORD_DEFS.get(kw,"")!="","box keyword definita: "+kw)
 	test_assert(card_keywords(find_card("Re omino")).has("Comitato") and card_keywords(find_card("Casa di cura")).has("Salute") and card_keywords(find_card("Omino fantasma")).has("Viaggiare") and card_keywords(cava).has("Cristallo di mana"),"keyword rilevate Re/Casa/Omino fantasma/Cava: %s %s"%[str(card_keywords(find_card("Re omino"))),str(card_keywords(cava))])
 	show_card(find_card("Re omino"))
@@ -16825,16 +16915,16 @@ func run_omini_test():
 	var re=spawn_creature(0,0,find_card("Re omino"),true,1)
 	test_assert(male2.hp<=0 or omini_find(0,"Omino del male")==null,"Re ETB: Omino del male va al cimitero")
 	for i in 3:
-		test_assert(await omini_press("Comitato: prendi"),"Comitato scelta prendi %d/3"%(i+1))
-	test_assert(is_indestructible(re) and re.comitato_uids.size()==3,"Comitato 3 completo: Re non va al cimitero")
-	re.scudo=0; damage_creature(re,99,"test")
-	test_assert(re.hp==1,"Indistruttibile: danno letale lascia 1 vita")
-	destroy_creature_effect(re,"test")
-	test_assert(re.hp==1 and omini_find(0,"Re omino")==re,"Indistruttibile: distruzione effetto non uccide")
+		test_assert(await omini_press("Comitato: includi"),"Comitato scelta includi %d/3"%(i+1))
+	test_assert(comitato_protected(re) and is_indestructible(re) and re.comitato_uids.size()==3,"Comitato 3 completo: Re protetto da danno/distruzione")
 	var membri=[]
 	for cr in all_creatures(0):
 		if cr.get("uid",-1) in re.comitato_uids: membri.append(cr)
-	test_assert(membri.size()==3,"Comitato: 3 membri sotto controllo del Re")
+	test_assert(membri.size()==3 and membri.all(func(cr): return cr.side==0 and cr.lane==re.lane and not cr.covered_by),"Comitato: 3 membri propri scoperti spostati nel Terreno del Re")
+	re.scudo=0; re.hp=re.max_hp; destroy_creature_effect(re,"test")
+	test_assert(re.hp==1 and omini_find(0,"Re omino")==re,"Comitato: distruzione lascia Re a 1 vita")
+	damage_creature(re,99,"test")
+	test_assert(re.hp==1,"Comitato: danno letale lascia Re a 1 vita")
 	membri[0].hp=0; check_deaths(); await get_tree().create_timer(0.3).timeout
 	test_assert(is_indestructible(re),"Comitato: un membro lascia, almeno uno resta, Re protetto")
 	for cr in membri: cr.ossessione=false; cr.hp=0
@@ -16859,16 +16949,20 @@ func run_omini_test():
 	for o in players[0].objects:
 		if o.card.name=="Macina omini": macina=o
 	test_assert(macina!=null,"Macina reliquia in campo")
+	var omini_before={}
+	for cr in omini_in_campo(0): omini_before[cr.uid]=cr.lane
 	macina_activate(0,macina)
 	test_assert(await omini_press("Cubo di carne"),"Macina: UI sacrifica Omino")
-	var cubo=null
-	for o in players[0].objects:
-		if o.card.name=="Cubo di carne": cubo=o
-	test_assert(cubo!=null,"Macina crea token Cubo di carne")
+	var cubo=omini_find(0,"Cubo di carne")
+	var sacrificed_lane=-1
+	for uid in omini_before.keys():
+		if not all_creatures(0).any(func(cr): return cr.uid==uid and cr.hp>0): sacrificed_lane=omini_before[uid]
+	test_assert(cubo!=null and cubo.get("token",false) and cubo.atk==0 and cubo.hp==1 and cubo.card.subtype=="Carne" and cubo.lane==sacrificed_lane and not players[0].objects.any(func(o): return o.card.name=="Cubo di carne"),"Macina crea token Creatura Cubo di carne 0/1 Carne nel Terreno del sacrificato, non oggetto")
 	life0=players[0].life
-	activation_menu({"kind":"Reliquia","ref":cubo,"side":0,"lane":0})
-	test_assert(await omini_press("Sacrifica token"),"Cubo: menu attivazione")
-	test_assert(players[0].life==life0+2,"Cubo sacrificato: +2 vita")
+	var gy_before=players[0].graveyard.filter(func(c): return c.name=="Cubo di carne").size()
+	activation_menu({"kind":"Creatura","ref":cubo,"side":0,"lane":cubo.lane})
+	test_assert(await omini_press("Sacrifica token"),"Cubo creatura: menu attivazione sacrificio")
+	test_assert(players[0].life==life0+2 and omini_find(0,"Cubo di carne")==null and players[0].graveyard.filter(func(c): return c.name=="Cubo di carne").size()==gy_before,"Cubo sacrificato: +2 vita, token scompare senza cimitero")
 	resolve_magic_full(0,find_card("Stampante di omini"),0)
 	var stamp=null
 	for o in players[0].objects:
@@ -16983,6 +17077,7 @@ func run_omini_test():
 	test_assert(generic_cr!=null,"Cava identità generica: Omino (identità comune) puo' stare")
 	var maiale_cava=spawn_creature(0,2,find_card("Maiale"),true)
 	test_assert(maiale_cava!=null,"Cava identità generica: creatura Botanico non-Omino puo' stare")
+	test_assert(["Zombo","Cervo felice","Serie R.Z. Modello d'assalto base","Studioso generico","Maiale"].all(func(n): return identity_lane_ok(0,find_card(n),2)),"Cava ospita qualsiasi elemento: Sangue/Luce/Meccanico/Mente/Botanico non-Omino legali")
 	if maiale_cava: maiale_cava.hp=0; check_deaths()
 	cr0=omini_count_cristalli(0)
 	var mana_before=str(players[0].mana)
@@ -17007,6 +17102,80 @@ func run_omini_test():
 	test_assert(snap_txt.contains("indestructible") and snap_txt.contains("suspended") and snap_txt.contains("Cava di cristalli"),"snapshot mp include indestructible/suspended/Cava")
 	apply_mp_snapshot(snap)
 	test_assert(not all_creatures(0).is_empty(),"apply snapshot mp senza crash, campo ricostruito")
+	# --- Decisioni Leonardo: Comitato 7.2 / Risveglio scenari dedicati ---
+	# <3 proprie legali (3 avversarie stesso tipo non contano): nessun Comitato, no furto
+	omini_test_reset()
+	var own_a=spawn_creature(0,1,find_card("Omino bianco"),true)
+	var own_b=spawn_creature(0,2,find_card("Omino bianco"),true)
+	var foe_a=spawn_creature(1,0,find_card("Omino bianco"),true)
+	var foe_b=spawn_creature(1,1,find_card("Omino bianco"),true)
+	var foe_c=spawn_creature(1,2,find_card("Omino bianco"),true)
+	var re_solo=spawn_creature(0,0,find_card("Re omino"),true,1)
+	test_assert(re_solo.comitato_uids.is_empty() and not comitato_protected(re_solo) and own_a.lane==1 and own_b.lane==2 and foe_a.side==1 and foe_b.side==1 and foe_c.side==1,"Comitato <3 proprie: nessun Comitato, avversarie non rubate/spostate")
+	# annullo dopo 1 scelta: atomico, nessuno si sposta
+	omini_test_reset()
+	var can_a=spawn_creature(0,1,find_card("Omino bianco"),true)
+	var can_b=spawn_creature(0,1,find_card("Omino bianco"),true)
+	var can_c=spawn_creature(0,2,find_card("Omino bianco"),true)
+	var re_can=spawn_creature(0,0,find_card("Re omino"),true,1)
+	test_assert(await omini_press("Comitato: includi"),"Comitato annullo: prima scelta UI")
+	test_assert(can_a.lane==1 and can_b.lane==1 and can_c.lane==2,"Comitato atomico: con 1/3 scelte nessuno si e' ancora spostato")
+	test_assert(await omini_press("Nessun Comitato"),"Comitato annullo: UI nessun Comitato")
+	test_assert(re_can.comitato_uids.is_empty() and can_a.lane==1 and can_b.lane==1 and can_c.lane==2,"Comitato <3 scelte: nessun Comitato, nessuno spostato")
+	# spostamento illegale: Terreno Marino del Re, membri non-Marini
+	omini_test_reset()
+	place_terrain(0,0,find_card("Lago di ghiacciavite"),true)
+	var mar_a=spawn_creature(0,1,find_card("Omino bianco"),true)
+	var mar_b=spawn_creature(0,1,find_card("Omino bianco"),true)
+	var mar_c=spawn_creature(0,2,find_card("Omino bianco"),true)
+	var re_mar=spawn_creature(0,0,find_card("Re omino"),true,1,true)
+	test_assert(re_mar.comitato_uids.is_empty() and mar_a.lane==1 and mar_b.lane==1 and mar_c.lane==2,"Comitato spostamento illegale (Marino): nessun Comitato, nessuno spostato")
+	# spostamento illegale: un membro Imprigionata, restano solo 2 legali
+	omini_test_reset()
+	var imp_a=spawn_creature(0,1,find_card("Omino bianco"),true)
+	var imp_b=spawn_creature(0,1,find_card("Omino bianco"),true)
+	var imp_c=spawn_creature(0,2,find_card("Omino bianco"),true); imp_c.imprigionato=true
+	var re_imp=spawn_creature(0,0,find_card("Re omino"),true,1)
+	test_assert(re_imp.comitato_uids.is_empty() and imp_a.lane==1 and imp_b.lane==1 and imp_c.lane==2,"Comitato membro Imprigionata: spostamento illegale, nessun Comitato")
+	# identita' ignorata: Umani Mente/Luce nel Terreno Botanico del Re; sacrificio/esilio rimuovono
+	omini_test_reset()
+	var um_a=spawn_creature(0,1,find_card("Anziano"),true,0,true)
+	var um_b=spawn_creature(0,2,find_card("Fante luriano"),true,0,true)
+	var um_c=spawn_creature(0,2,find_card("Predicatore"),true,0,true)
+	var re_um=spawn_creature(0,0,find_card("Re omino"),true,1)
+	for i in 3:
+		test_assert(await omini_press("Comitato: includi"),"Comitato identita' ignorata scelta %d/3"%(i+1))
+	test_assert(re_um.comitato_uids.size()==3 and um_a.lane==0 and um_b.lane==0 and um_c.lane==0 and comitato_protected(re_um),"Comitato: Umani Mente/Luce spostati nel Terreno Botanico del Re ignorando identita'")
+	re_um.hp=re_um.max_hp; destroy_creature_effect(re_um,"test decisioni")
+	test_assert(re_um.hp==1,"Comitato dedicato: distruzione resta a 1 vita")
+	sacrifice_creature(um_a,"test decisioni")
+	test_assert(comitato_protected(re_um),"Comitato: membro sacrificato, almeno uno resta, Re ancora protetto")
+	sacrifice_creature(re_um,"test decisioni")
+	test_assert(omini_find(0,"Re omino")==null,"Comitato: sacrificio rimuove Re nonostante i membri")
+	var um_d=spawn_creature(0,1,find_card("Predicatore"),true,0,true)
+	var re_ex=spawn_creature(0,0,find_card("Re omino"),true,1)
+	for i in 3:
+		test_assert(await omini_press("Comitato: includi"),"Comitato per esilio scelta %d/3"%(i+1))
+	test_assert(comitato_protected(re_ex),"Comitato riformato per test esilio")
+	var re_gy_before=players[0].graveyard.filter(func(c): return c.name=="Re omino").size()
+	exile_creature(re_ex,"test decisioni")
+	test_assert(omini_find(0,"Re omino")==null and players[0].esilio.any(func(e): return e.card.name=="Re omino") and players[0].graveyard.filter(func(c): return c.name=="Re omino").size()==re_gy_before,"Comitato: esilio rimuove Re, va in esilio non al cimitero")
+	# Biblioliblioteca: Studio completo -> Risveglio UI/log, Magia Rianimare intatta
+	omini_test_reset()
+	place_terrain(0,0,find_card("Citta del risentimento"),true)
+	var biblio_st=spawn_structure(0,0,find_card("Biblioliblioteca"),true)
+	var studioso=spawn_creature(0,0,find_card("Studioso generico"),true)
+	studioso.covered_by=biblio_st; biblio_st.covered.append(studioso); studioso.covered_turns=1
+	phase_idx=1; run_phase(0)
+	test_assert(studioso.get("risveglio",false) and studioso.transcendence and studioso.studiato and card_keywords(studioso.card,studioso).has("Risveglio"),"Biblioliblioteca Studio completo: Trascendenza + Risveglio (keyword UI da stato)")
+	test_assert(log_queue.any(func(l): return str(l).contains("Risveglio")),"Biblioliblioteca log: Risveglio nominato")
+	studioso.covered_by=null; biblio_st.covered.erase(studioso); studioso.covered_turns=0
+	players[0].graveyard=[find_card("Studioso generico")]
+	phase_idx=5; turn_owner=0
+	activation_menu({"kind":"Creatura","ref":studioso,"side":0,"lane":0})
+	test_assert(await omini_press("Risveglio: sacrifica"),"Risveglio: menu attivazione UI")
+	test_assert(await omini_press("Risveglio: rimetti in campo Studioso generico"),"Risveglio: scelta creatura dal cimitero UI")
+	test_assert(omini_find(0,"Studioso generico")!=null and omini_find(0,"Studioso generico")!=studioso,"Risveglio: sacrificata, creatura dal cimitero in campo")
 	if test_failures.is_empty(): print("TEST_OMINI ALL PASS")
 	else: print("TEST_OMINI FAILURES: ",test_failures)
 	get_tree().quit(0 if test_failures.is_empty() else 1)

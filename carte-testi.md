@@ -28,7 +28,8 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Furiosa** — Una creatura Furiosa deve attaccare in ogni fase di combattimento del suo controllore, se può farlo. Resta Furiosa finché resta in campo. Furiosa non modifica attacco o vita.
 - **Studia** — Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.
 - **Dolore** — Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.
-- **Rianimare** — Attivata (fase principale o secondaria) — Sacrifica questa creatura: rimetti in campo dal tuo cimitero una creatura a tua scelta in una lane legale, nella lane di questa creatura se legale. Da non confondere con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore.
+- **Rianimare** — Magia normale Rianimare (2 Sangue, 1 Generico): rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura. Da non confondere con Risveglio, l'abilità attivata data da Biblioliblioteca (regolamento 7.29).
+- **Risveglio** — Abilità attivata, nella fase Principale o Secondaria del proprio turno: si sacrifica questa creatura e si rimette in campo dal proprio cimitero una creatura a scelta, nella lane di questa creatura se è legale per lei, altrimenti in un'altra lane legale. La dà Biblioliblioteca. Non va confusa con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore. (Regolamento 7.29.)
 - **Ossessione** — Quando questa creatura va al cimitero, torna invece in campo scoperta nella stessa lane con attacco e vita massima dimezzati, arrotondati per difetto, minimo 1, senza counter e con malessere da evocazione. Se muore mentre è 1/1, va al cimitero definitivamente.
 - **Marino** — Una creatura Marina può stare su un Terreno Marino anche se l'identità di mana non coincide. Un Terreno Marino (Lago di ghiacciavite, Fossa Aberrante) ospita solo creature Marine: le altre non possono entrarvi né restarvi. Marino non dà bonus di statistiche.
 - **Conoscenza / Espandi la conoscenza** — La conoscenza è un contatore del giocatore, parte da 0 e non ha capacità massima. «Espandi la conoscenza» significa: ottieni conoscenza pari a 1 più il numero di espansioni che hai già fatto in questa partita (prima espansione +1, seconda +2, terza +3, e così via: dopo sei espansioni hai ottenuto 21 conoscenze in totale, prima di eventuali spese). Espandere non costa vita. In qualunque momento, una volta per turno, puoi pagare X vita per guardare le prime X carte del tuo mazzo, dove X è un numero da 1 alla tua conoscenza attuale; la conoscenza non si spende per questo. La conoscenza si spende solo dove una carta lo dice (Cava di cristalloidi, Neroinina di Gulliver). A 20 o più, il Lago di ghiacciavite si trasforma in Fossa Aberrante.
@@ -65,7 +66,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Mazzo vuoto / pescare** — Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.
 - **Indistruttibile** — Una creatura Indistruttibile non può andare al cimitero per danni o per vita pari o inferiore a 0: se il danno la porterebbe a 0 vita o sotto, resta in campo a 1 vita. Sacrificio, esilio, rimbalzo in mano ed effetti che la mandano al cimitero senza infliggerle danno la rimuovono normalmente.
 - **Salute** — La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero. Una creatura che acquisisce Salute (Giocattolo eterno) la conserva in modo permanente: alla fine del turno del suo controllore, se è coperta da una Struttura, ripristina tutta la sua vita.
-- **Comitato 3** — Quando Re omino entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo: prendine il controllo e spostale scoperte nel Terreno di Re omino; sono il suo Comitato. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non può andare al cimitero: se un danno o una distruzione lo manderebbe al cimitero, resta in campo a 1 vita. Se Re omino lascia il campo, le creature del Comitato restano sotto il controllo di chi le controlla.
+- **Comitato 3** — Quando la creatura entra in campo, il suo controllore sceglie tre creature che controlla, scoperte, diverse da lei, che hanno almeno un tipo in comune fra tutte e tre, e le sposta scoperte nella lane della creatura con Comitato, anche ignorando l'identità di mana. Queste tre creature formano il Comitato. Non si possono scegliere creature dell'avversario. Se il giocatore non controlla tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il suo controllo, la creatura con Comitato non va al cimitero: se un danno o una distruzione la manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che la mandano al cimitero senza danno né distruzione la rimuovono normalmente. (Regolamento 7.2.)
 - **Viaggiare** — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Usata da Studioso generico, Omino fantasma, Akranos sovrano dei cieli e Cervo felice.
 - **Omino bianco** — Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).
 - **Cubo di carne** — Token creatura 0/1 creato da Macina omini. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non è una carta del mazzo.
@@ -554,7 +555,7 @@ Studia Trascendenza e Dolore — Una creatura coperta da questa Struttura non pu
 ### Biblioliblioteca
 Struttura · 1 Mente, 1 Generico · stato: definitiva
 
-Studia Trascendenza e Rianimare — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Rianimare in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1.
+Studia Trascendenza e Risveglio — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Risveglio in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1.
 
 ### Trasmigratore
 Magia reliquia · 1 Generico · stato: definitiva
@@ -1129,7 +1130,7 @@ Mantenimento normale: 1 vita. Trascendenza. Innesco — Quando questa creatura v
 ### Re omino
 Creatura · Omino · 1 Luce, 1 Mente, 2 Generico 3/3 · stato: definitiva
 
-Può essere giocato solo se non controlli Omino del male. Continuo — Se controlli Omino del male mentre Re omino è in campo, Omino del male va al cimitero. Comitato 3 — Innesco — Quando questa creatura entra in campo, scegli tre creature bersaglio scoperte che condividono un tipo: prendine il controllo e spostale scoperte nel Terreno di Re omino. Finché almeno una creatura del Comitato è in campo, Re omino non può andare al cimitero.
+Può essere giocato solo se non controlli Omino del male. Continuo — Se controlli Omino del male mentre Re omino è in campo, Omino del male va al cimitero. Comitato 3 — Quando questa creatura entra in campo, scegli tre creature che controlli, scoperte, diverse da lei, con almeno un tipo in comune fra tutte e tre, e spostale scoperte nella lane di Re omino, anche ignorando l'identità di mana; sono il suo Comitato. Non si possono scegliere creature dell'avversario. Se non controlli tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non va al cimitero: se un danno o una distruzione lo manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che lo mandano al cimitero senza danno né distruzione lo rimuovono normalmente.
 
 ### Omino di cristallo
 Creatura · Omino · 2 Generico 0/1 · stato: definitiva
@@ -1164,7 +1165,7 @@ Scegli una creatura bersaglio che controlli con costo totale 3 o inferiore: Sosp
 ### Ominopoli
 Terreno · produce 1 Mente, 2 slot Struttura · stato: definitiva
 
-Costo di gioco: 1 Generico, 1 Mente. Produce 1 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.
+Costo di gioco: 0. Produce 1 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.
 
 ### Casa di cura
 Struttura · 2 Generico · stato: definitiva
@@ -1227,14 +1228,14 @@ Creatura · Token Omino · — 1/2 · stato: token/forma
 Token creatura Omino 1/2. Nessuna abilità.
 
 ### Cubo di carne
-Creatura · Token Carne · — 0/1 · stato: token/forma
+Creatura · Carne · — 0/1 · stato: token/forma
 
 Token creatura 0/1. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita.
 
 ### Cava di cristalli
 Terreno · Leggendaria · produce 0, 2 slot Struttura · stato: definitiva
 
-Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Le creature in questa lane non possono attaccare.
+Leggendaria — unico in campo: se una Cava di cristalli è già in campo, non puoi giocarne un'altra. Produce 1 token Cristallo di mana, non mana, 2 slot Struttura. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un effetto diverso da questo Terreno ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Ospita creature di qualsiasi elemento e qualsiasi identità di mana. Continuo — Le creature in questa lane non possono attaccare.
 
 ### Akranos impazzirà
 Magia rapida · 3 Luce · stato: definitiva
