@@ -108,6 +108,10 @@ class Partita:
     ordina_inneschi: object = None
     scegli_scarti: object = None
     scegli_lane: object = None     # 4.5, 4.19: scelta della lane da parte del controllore
+    rispondi: object = None        # 6.6: rispondi(p, g) -> True se il giocatore ha annunciato una risposta
+    sceglie_rivelare: object = None   # 6.16: sceglie_rivelare(p, g, trappola) -> bool, per "puoi rivelare"
+    usi_turno: set = field(default_factory=set)   # 6.4: (turno, chiave) già usati
+    trappola_in_risoluzione: bool = False         # 6.7
 
     @classmethod
     def nuova(cls, formato, carte, seme):

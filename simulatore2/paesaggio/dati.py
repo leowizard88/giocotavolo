@@ -1,6 +1,7 @@
 """Caricamento delle carte da carte-testi.json (fonte dei dati)."""
 import json
 import os
+import re
 from dataclasses import dataclass, field
 
 ELEMENTI = ("Sangue", "Luce", "Meccanico", "Mente", "Botanico")
@@ -32,6 +33,17 @@ class CartaDef:
         """Regola 3.9: elementi del costo; per un Terreno, elementi prodotti."""
         fonte = self.produzione if self.tipo == "Terreno" else self.costo
         return frozenset(k for k, v in fonte.items() if k in ELEMENTI and v > 0)
+
+    @property
+    def durata(self):
+        """Regola 6.13: il numero di turni scritto sulla carta (Incantesimo)."""
+        m = re.search(r"per (\d+) turni", self.testo) if self.tipo == "Incantesimo" else None
+        return int(m.group(1)) if m else None
+
+    @property
+    def senza_trappole(self):
+        """Regola 6.14: un Terreno Aperto non può avere Magie trappola."""
+        return self.tipo == "Terreno" and "Non può avere una carta Magia trappola" in self.testo
 
     @property
     def leggendaria(self):

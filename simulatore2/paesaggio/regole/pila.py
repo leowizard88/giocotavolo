@@ -1,0 +1,248 @@
+"""Sezione 6: Magie, tempi di gioco e pila di risposta."""
+from dataclasses import dataclass, field
+
+from ..errori import AzioneIllegale
+from ..eventi import FORNITORI, Evento, emetti
+from ..stato import CartaInCampo, CreaturaInCampo
+from .campo import (FASI_PRINCIPALI, al_cimitero, controlla_lane_creatura, controlla_struttura,
+                    entra_creatura, entra_struttura)
+from .mana import aggiungi_mana, paga, paga_vita
+
+TIPO_VOCE = {"Magia normale": "normale", "Magia rapida": "rapida", "Magia oggetto": "oggetto",
+             "Magia reliquia": "reliquia", "Incantesimo": "incantesimo", "Creatura": "creatura",
+             "Struttura": "struttura"}
+SONO_MAGIE = ("normale", "rapida", "oggetto", "reliquia", "incantesimo")   # regola 6.1
+
+
+@dataclass
+class VocePila:
+    g: int
+    carta: object
+    tipo: str
+    bersagli: list
+    effetto: object
+    persiste: bool = True
+    annullata: bool = False
+    validi: list = field(default_factory=list)
+    dati: dict = field(default_factory=dict)
+
+
+def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=False, chiave_turno=None,
+             persiste=True, lane=None):
+    """Regole 6.2-6.4 e 6.6: si annuncia la carta o l'abilità e si pagano subito tutti i costi.
+    pagamento: {"costo": {...}, "riduzione": n, "vita": n}. effetto(p, voce) agisce sui voce.validi."""
+    tipo = "abilita" if abilita else TIPO_VOCE.get(carta.tipo)
+    if tipo is None:
+        raise AzioneIllegale(f"6.2: {carta.nome} ({carta.tipo}) non passa dalla pila")
+    if p.trappola_in_risoluzione:
+        raise AzioneIllegale("6.7: nessuno può rispondere a una Magia trappola rivelata")
+    if tipo not in ("abilita", "rapida"):
+        if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI or p.pila:
+            raise AzioneIllegale(f"6.2: {carta.nome} si gioca solo nella fase Principale o Secondaria "
+                                 f"del proprio turno, a pila vuota")
+    if chiave_turno is not None and (p.turno, chiave_turno) in p.usi_turno:
+        raise AzioneIllegale(f"6.4: {carta.nome} è già stata usata in questo turno")
+    if tipo == "creatura":
+        if lane is None:
+            raise AzioneIllegale("4.13: serve la lane in cui entra la creatura")
+        controlla_lane_creatura(p, g, carta, lane)
+        effetto = effetto or (lambda p, v: entra_creatura(p, g, carta, lane))
+    elif tipo == "struttura":
+        if lane is None:
+            raise AzioneIllegale("4.7: serve la lane in cui entra la Struttura")
+        controlla_struttura(p, g, carta, lane)
+        effetto = effetto or (lambda p, v: entra_struttura(p, g, carta, lane))
+    pag = pagamento or {}
+    vita = pag.get("vita", 0)
+    if vita > p.giocatori[g].vita:
+        raise AzioneIllegale(f"3.8: il giocatore {g} non può pagare {vita} vita")
+    paga(p, g, pag.get("costo", {} if abilita else carta.costo), pag.get("riduzione", 0))
+    if vita:
+        paga_vita(p, g, vita)
+    if chiave_turno is not None:
+        p.usi_turno.add((p.turno, chiave_turno))
+    mano = p.giocatori[g].mano
+    if not abilita and carta in mano:
+        mano.remove(carta)
+    voce = VocePila(g, carta, tipo, list(bersagli), effetto, persiste)
+    p.pila.append(voce)
+    if tipo in SONO_MAGIE:
+        emetti(p, Evento("magia_giocata", {"giocatore": g, "carta": carta, "voce": voce}))
+    elif tipo == "abilita":
+        emetti(p, Evento("abilita_attivata", {"giocatore": g, "fonte": carta, "voce": voce}))
+    return voce
+
+
+def abilita_di_mana(p, g, mana):
+    """Regola 6.3: un'abilità che aggiunge mana non passa dalla pila."""
+    aggiungi_mana(p, g, mana)
+
+
+def annulla(p, voce):
+    """Regola 6.9: la carta annullata non si risolve e non entra in campo."""
+    voce.annullata = True
+    emetti(p, Evento("voce_annullata", {"voce": voce}))
+
+
+def bersaglio_valido(p, bersaglio, fonte):
+    """Regola 6.8: il bersaglio deve essere ancora in campo, non coperto e non Incorruttibile
+    rispetto a una fonte avversaria."""
+    if bersaglio is None:
+        return False
+    uid = getattr(bersaglio, "uid", None)
+    if uid is not None and p.trova(uid) is not bersaglio:
+        return False
+    if isinstance(bersaglio, CreaturaInCampo):
+        if bersaglio.coperta_da is not None:
+            return False
+        if "Incorruttibile" in bersaglio.keyword and fonte.g != bersaglio.controllore:
+            return False
+    return True
+
+
+def risolvi_cima(p):
+    """Regole 6.6, 6.8-6.12: si risolve l'ultima cosa annunciata."""
+    voce = p.pila.pop()
+    g = voce.g
+    gio = p.giocatori[g]
+    eseguita = False
+    if not voce.annullata:
+        voce.validi = [b for b in voce.bersagli if bersaglio_valido(p, b, voce)]
+        eseguita = not voce.bersagli or bool(voce.validi)
+        if eseguita and voce.effetto is not None:
+            voce.effetto(p, voce)
+    if voce.tipo != "abilita":
+        if not eseguita:                                   # annullata o senza bersagli validi (6.8, 6.9)
+            gio.cimitero.append(voce.carta)
+        elif voce.tipo in ("normale", "rapida"):           # 6.10
+            gio.cimitero.append(voce.carta)
+        elif voce.tipo == "reliquia" or (voce.tipo == "oggetto" and voce.persiste):   # 6.11, 6.12
+            gio.zona_destra.append(CartaInCampo(voce.carta, p.uid(), g, g, coperta=False))
+        elif voce.tipo == "oggetto":
+            gio.cimitero.append(voce.carta)
+    emetti(p, Evento("voce_risolta", {"voce": voce, "eseguita": eseguita}))
+    return voce
+
+
+def finestra_risposte(p):
+    """Regola 6.6: le risposte si alternano; quando entrambi passano uno dopo l'altro si risolve l'ultima
+    cosa annunciata, e poi risponde per primo il giocatore di turno. p.rispondi(p, g) annuncia una risposta
+    e restituisce True, oppure passa e restituisce False."""
+    if not p.pila:
+        return
+    chi = 1 - p.pila[-1].g
+    passati = 0
+    while p.pila and p.esito is None:
+        prima = len(p.pila)
+        if p.rispondi is not None and p.rispondi(p, chi) and len(p.pila) > prima:
+            passati = 0
+        else:
+            passati += 1
+        chi = 1 - chi
+        if passati == 2:
+            risolvi_cima(p)
+            passati = 0
+            chi = p.giocatore_di_turno
+
+
+# ---- Incantesimi (6.13) ----------------------------------------------------
+
+def _lane_di(p, terreno):
+    for gi in (0, 1):
+        for ln in p.giocatori[gi].lane:
+            if ln.terreno is terreno and terreno is not None:
+                return gi, ln
+    return None
+
+
+def gioca_incantesimo(p, g, carta, terreno, pagamento=None):
+    """Regola 6.13: si gioca su un Terreno bersaglio, proprio o avversario."""
+    if carta.tipo != "Incantesimo" or carta.durata is None:
+        raise AzioneIllegale(f"6.13: {carta.nome} non è un Incantesimo con una durata")
+    if terreno is None or _lane_di(p, terreno) is None:
+        raise AzioneIllegale("6.13: un Incantesimo si gioca su un Terreno bersaglio")
+
+    def piazza(p, voce):
+        trovato = _lane_di(p, terreno)
+        _, ln = trovato
+        inc = CartaInCampo(carta, p.uid(), g, g, coperta=False, counter={"turni": carta.durata},
+                           dati={"turno_giocato": p.turno})
+        ln.incantesimi.append(inc)
+        emetti(p, Evento("incantesimo_piazzato", {"incantesimo": inc, "terreno": terreno}))
+
+    return annuncia(p, g, carta, bersagli=[terreno], pagamento=pagamento, effetto=piazza)
+
+
+def _scala_incantesimi(p, evento):
+    """Regola 6.13: alla fine di ogni turno del controllore del Terreno si toglie un counter. Il turno in
+    cui l'Incantesimo viene giocato non conta (decisione di Leonardo)."""
+    g = evento.dati["giocatore"]
+    for ln in p.giocatori[g].lane:
+        for inc in list(ln.incantesimi):
+            if inc.dati.get("turno_giocato") == p.turno:
+                continue
+            inc.counter["turni"] -= 1
+            if inc.counter["turni"] <= 0:
+                ln.incantesimi.remove(inc)
+                al_cimitero(p, inc)
+
+
+def _fornitore_incantesimi(p, evento):
+    if evento.tipo != "fine_turno":
+        return []
+    g = evento.dati["giocatore"]
+    if any(ln.incantesimi for ln in p.giocatori[g].lane):
+        return [(g, _scala_incantesimi)]
+    return []
+
+
+if _fornitore_incantesimi not in FORNITORI:
+    FORNITORI.append(_fornitore_incantesimi)
+
+
+# ---- Magie trappola (6.14-6.17) -------------------------------------------
+
+def piazza_trappola(p, g, carta, lane, token=False):
+    """Regole 6.14 e 6.15: coperta, su un proprio Terreno, pagando il costo al piazzamento.
+    I token creati da una carta non hanno limite e non seguono i tempi di gioco."""
+    if carta.tipo != "Magia trappola":
+        raise AzioneIllegale(f"6.14: {carta.nome} non è una Magia trappola")
+    if not token and (p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI):
+        raise AzioneIllegale("6.14: una trappola si piazza nella fase Principale o Secondaria del proprio turno")
+    ln = p.giocatori[g].lane[lane]
+    if ln.terreno is None:
+        raise AzioneIllegale(f"6.14: la lane {lane + 1} non ha un Terreno")
+    if ln.terreno.carta.senza_trappole:
+        raise AzioneIllegale(f"6.14: {ln.terreno.carta.nome} è un Terreno Aperto")
+    if not token and any(not t.dati.get("token") for t in ln.trappole):
+        raise AzioneIllegale(f"6.14: la lane {lane + 1} ha già una Magia trappola")
+    paga(p, g, carta.costo)
+    mano = p.giocatori[g].mano
+    if carta in mano:
+        mano.remove(carta)
+    t = CartaInCampo(carta, p.uid(), g, g, coperta=True, dati={"token": token})
+    ln.trappole.append(t)
+    emetti(p, Evento("trappola_piazzata", {"giocatore": g, "lane": lane}))
+    return t
+
+
+def rivela_trappola(p, g, trappola, effetto, facoltativa=False, permanente=False):
+    """Regole 6.7, 6.16: si risolve subito, senza risposte. "Rivela" è obbligatorio; "puoi rivelare" lo
+    sceglie il controllore (p.sceglie_rivelare). Dopo l'effetto va al cimitero, salvo le permanenti."""
+    if not trappola.coperta or trappola.controllore != g:
+        raise AzioneIllegale("6.16: la trappola non è una trappola coperta del giocatore")
+    if facoltativa and p.sceglie_rivelare is not None and not p.sceglie_rivelare(p, g, trappola):
+        return False
+    trappola.coperta = False
+    p.trappola_in_risoluzione = True
+    try:
+        emetti(p, Evento("trappola_rivelata", {"giocatore": g, "trappola": trappola}))
+        effetto(p)
+    finally:
+        p.trappola_in_risoluzione = False
+    if not permanente:
+        for ln in p.giocatori[g].lane:
+            if trappola in ln.trappole:
+                ln.trappole.remove(trappola)
+        al_cimitero(p, trappola)
+    return True

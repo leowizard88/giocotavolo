@@ -25,7 +25,7 @@ def _togli_dalla_mano(p, g, carta):
         mano.remove(carta)
 
 
-def _al_cimitero(p, oggetto):
+def al_cimitero(p, oggetto):
     """Una carta in campo (Terreno, Struttura, trappola, Incantesimo) va al cimitero del proprietario.
     I token scompaiono (4.22)."""
     if not oggetto.dati.get("token"):
@@ -66,9 +66,9 @@ def sostituisci_terreno(p, g, carta, lane):
     _togli_dalla_mano(p, g, carta)
     vecchio = ln.terreno
     for inc in ln.incantesimi:
-        _al_cimitero(p, inc)
+        al_cimitero(p, inc)
     ln.incantesimi = []
-    _al_cimitero(p, vecchio)
+    al_cimitero(p, vecchio)
     ln.counter, ln.fede = {}, None
     t = p.metti_terreno(g, lane, carta)
     t.dati["entrato_turno"] = p.turno
@@ -85,13 +85,13 @@ def rimuovi_terreno(p, g, lane):
     if terreno is None:
         raise AzioneIllegale(f"4.5: la lane {lane + 1} non ha un Terreno")
     for s in ln.strutture:
-        _al_cimitero(p, s)
+        al_cimitero(p, s)
     for o in (*ln.trappole, *ln.incantesimi):
-        _al_cimitero(p, o)
+        al_cimitero(p, o)
     ln.strutture, ln.trappole, ln.incantesimi = [], [], []
     for cr in ln.creature:
         cr.coperta_da = None
-    _al_cimitero(p, terreno)
+    al_cimitero(p, terreno)
     ln.terreno = None
     ln.counter, ln.fede = {}, None
     for cr in list(ln.creature):
@@ -113,13 +113,23 @@ def gioca_struttura(p, g, carta, lane):
     if carta.tipo != "Struttura":
         raise AzioneIllegale(f"4.7: {carta.nome} non è una Struttura")
     _proprio_turno(p, g, "4.7")
+    controlla_struttura(p, g, carta, lane)
+    paga(p, g, carta.costo)
+    _togli_dalla_mano(p, g, carta)
+    return entra_struttura(p, g, carta, lane)
+
+
+def controlla_struttura(p, g, carta, lane):
+    """Regole 4.6 e 4.7: un proprio Terreno con almeno uno slot libero."""
     ln = p.giocatori[g].lane[lane]
     if ln.terreno is None:
         raise AzioneIllegale(f"4.7: la lane {lane + 1} non ha un Terreno")
     if len(ln.strutture) >= ln.terreno.carta.slot:
         raise AzioneIllegale(f"4.6: la lane {lane + 1} non ha slot Struttura liberi")
-    paga(p, g, carta.costo)
-    _togli_dalla_mano(p, g, carta)
+
+
+def entra_struttura(p, g, carta, lane):
+    """Regola 4.7: occupa uno slot. Il costo è già pagato."""
     s = p.metti_struttura(g, lane, carta)
     emetti(p, Evento("struttura_giocata", {"giocatore": g, "lane": lane, "struttura": s}))
     return s
@@ -153,7 +163,7 @@ def _cade(p, s):
     for cr in s.coperte:
         cr.coperta_da = None
     s.coperte = []
-    _al_cimitero(p, s)
+    al_cimitero(p, s)
     emetti(p, Evento("struttura_caduta", {"struttura": s}))
 
 
@@ -176,11 +186,21 @@ def gioca_creatura(p, g, carta, lane):
     if carta.tipo != "Creatura":
         raise AzioneIllegale(f"4.13: {carta.nome} non è una creatura")
     _proprio_turno(p, g, "4.13")
-    if lane not in lane_legali(p, g, carta):
-        raise AzioneIllegale(f"4.13: la lane {lane + 1} non è legale per {carta.nome}")
+    controlla_lane_creatura(p, g, carta, lane)
     paga(p, g, carta.costo)
     _togli_dalla_mano(p, g, carta)
-    cr = p.metti_creatura(g, lane, carta)   # scoperta (4.14), con mal d'evocazione (4.15)
+    return entra_creatura(p, g, carta, lane)
+
+
+def controlla_lane_creatura(p, g, carta, lane):
+    """Regola 4.13."""
+    if lane not in lane_legali(p, g, carta):
+        raise AzioneIllegale(f"4.13: la lane {lane + 1} non è legale per {carta.nome}")
+
+
+def entra_creatura(p, g, carta, lane):
+    """Regole 4.14 e 4.15: entra scoperta, con mal d'evocazione. Il costo è già pagato."""
+    cr = p.metti_creatura(g, lane, carta)
     emetti(p, Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr}))
     return cr
 
