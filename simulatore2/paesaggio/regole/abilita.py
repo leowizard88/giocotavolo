@@ -24,7 +24,9 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
         if not e.costo_alternativo or not keyword._puo_pagare_costo(p, g, e.costo_alternativo):
             raise AzioneIllegale(f"6.2: il costo alternativo di {carta.nome} non è pagabile")
         pagamento = {**(pagamento or {}), "costo": {}}
-    voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane)
+    persiste = carta.tipo != "Magia oggetto" or "Resta in campo" in carta.testo     # 6.12: solo se il testo lo dice
+    voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane,
+                    persiste=persiste)
     if alternativo:
         keyword._paga_costo(p, g, e.costo_alternativo)
     if e.costo_aggiuntivo is not None:
