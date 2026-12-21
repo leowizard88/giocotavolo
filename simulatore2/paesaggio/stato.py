@@ -119,6 +119,8 @@ class Partita:
     cicli: list = field(default_factory=list)           # catene infinite registrate (seme, turno, eventi)
     usi_turno: set = field(default_factory=set)   # 6.4: (turno, chiave) già usati
     trappola_in_risoluzione: bool = False         # 6.7
+    verifica: object = None                       # verifica(p): chiamata alla fine di ogni evento (le invarianti)
+    osservatore: object = None                    # osservatore(p, evento): per il registro della partita
     effetti: dict = field(default_factory=dict)   # effetti globali a durata (per esempio i Terreni che non producono)
 
     @classmethod
@@ -129,8 +131,9 @@ class Partita:
     def copia(self):
         carte = self.carte
         self.carte = None
+        memo = {id(d): d for d in carte.values()}      # le definizioni delle carte non cambiano: si condividono
         try:
-            c = copy.deepcopy(self)
+            c = copy.deepcopy(self, memo)
         finally:
             self.carte = carte
         c.carte = carte

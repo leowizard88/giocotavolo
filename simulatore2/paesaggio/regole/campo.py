@@ -346,8 +346,10 @@ def scopri_forzata(p, cr):
 
 
 def copri(p, g, cr, s, gratis=False):
-    """Regole 4.11 e 4.20: costa lo spostamento del turno e nessun mana."""
-    _proprio_turno(p, g, "4.20")
+    """Regole 4.11 e 4.20: costa lo spostamento del turno e nessun mana. Se è gratis (la carta lo fa
+    fare) non è un'azione del giocatore e vale in qualunque fase."""
+    if not gratis:
+        _proprio_turno(p, g, "4.20")
     if cr.controllore != g or s.controllore != g:
         raise AzioneIllegale("4.20: solo una propria creatura in una propria Struttura")
     if "Imprigionata" in cr.stati:

@@ -250,7 +250,10 @@ def _studioso():
     def disponibile(p, cr):
         return (p.turno, ("viaggiare", cr.uid)) not in p.usi_turno
     return EffettiCarta(entra=lambda p, cr: cr.keyword.add("Viaggiare"),
-                        attivate=[Attivata("viaggia", viaggia, condizione=disponibile, rapida=True)])
+                        attivate=[Attivata("viaggia", viaggia, condizione=disponibile, rapida=True,
+                                           valida=lambda p, g, cr, b, s: isinstance(s, int),
+                                           scelte_possibili=lambda p, g, cr: [
+                                               i for i in campo.lane_legali(p, g, cr.carta) if i != cr.lane])])
 
 
 # ---- Magie ----------------------------------------------------------------------------------

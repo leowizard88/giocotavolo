@@ -1,7 +1,7 @@
 """Sezione 3: mana, risorse; regola 4.3 (produzione)."""
 from ..dati import GENERICO
 from ..errori import AzioneIllegale
-from ..eventi import Evento, emetti
+from ..eventi import DOPO_EVENTO, Evento, emetti
 from .preparazione import controlla_fine
 
 
@@ -150,6 +150,23 @@ def rispetta_capacita(p, g):
     gio = p.giocatori[g]
     gio.vegetali = min(gio.vegetali, p.capacita(g, "vegetali"))
     gio.ingranaggi = min(gio.ingranaggi, p.capacita(g, "ingranaggi"))
+
+
+def _rispetta_dopo_evento(p):
+    """Regola 3.12: quando la capacità di una risorsa scende (un contenitore lascia il campo), quel che supera
+    la nuova capacità si perde. Si confronta con l'ultima capacità osservata."""
+    visti = p.effetti.setdefault("capacita_vista", {})
+    for g in (0, 1):
+        for risorsa in ("vegetali", "ingranaggi"):
+            cap = p.capacita(g, risorsa)
+            prima = visti.get((g, risorsa))
+            if prima is not None and cap < prima:
+                setattr(p.giocatori[g], risorsa, min(getattr(p.giocatori[g], risorsa), cap))
+            visti[(g, risorsa)] = cap
+
+
+if _rispetta_dopo_evento not in DOPO_EVENTO:
+    DOPO_EVENTO.append(_rispetta_dopo_evento)
 
 
 def espandi_conoscenza(p, g):

@@ -3,7 +3,7 @@ I costi, le statistiche e la produzione si leggono dai dati, non si ricopiano qu
 from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword, mana
-from ..stato import CreaturaInCampo
+from ..stato import CreaturaInCampo, Giocatore
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, aggiungi_vegetali, guadagna_vita
 from ..regole.pila import annulla, piazza_trappola, rivela_trappola
@@ -129,6 +129,10 @@ def _falciatore():
                 controlla_fine(p)
                 return
             for b in voce.validi:
+                if isinstance(b, Giocatore):               # 3 danni al giocatore bersaglio, come con la scelta
+                    if n == 3:
+                        colpo(n)(p, s, voce, ("giocatore", b.idx))
+                    continue
                 infliggi_danno(p, s, b, n)
             campo.controlla_morti(p)
         return effetto

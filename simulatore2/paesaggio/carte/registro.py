@@ -32,6 +32,7 @@ class Attivata:
     sacrifica: bool = False            # il costo include sacrificare la fonte
     counter_n: int = 1                 # quanti counter si tolgono
     counter: str = None                # il costo include togliere un counter di questo nome dalla fonte
+    scelte_possibili: object = None    # (p, g, oggetto) -> elenco delle `scelte` da provare (azioni legali)
 
 
 @dataclass

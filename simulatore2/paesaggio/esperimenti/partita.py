@@ -1,0 +1,184 @@
+"""Task 17: una partita completa tra due IA, con registro e controllo delle invarianti."""
+import random
+from dataclasses import dataclass, field
+
+from ..azioni import PASSA, Azione, applica, azioni_legali
+from ..carte import tutte  # noqa: F401  (registra le carte)
+from ..carte.registro import verifica_mazzo
+from ..errori import AzioneIllegale, CicloInfinito, ConflittoRegole
+from ..regole.combattimento import difensori_possibili
+from ..regole.preparazione import Esito, prepara_partita
+from ..regole.turno import gioca_turno
+from ..registro_partita import Registro
+
+MAX_AZIONI_FASE = 14       # limite tecnico: azioni per fase (contro i giri a vuoto)
+MAX_TENTATIVI = 25         # azioni rifiutate dal motore prima di passare
+MAX_PILA = 6
+
+
+@dataclass
+class EsitoPartita:
+    vincitore: object
+    motivo: str
+    turni: int
+    hash_registro: str = ""
+    registro: list = field(default_factory=list)
+    misure: dict = field(default_factory=dict)
+    rifiuti: int = 0           # azioni scartate dal motore
+
+    def testo_registro(self):
+        r = Registro()
+        r.turni = self.registro
+        return r.testo()
+
+
+class IACasuale:
+    """Sceglie a caso, con un generatore proprio (seme derivato da quello della partita)."""
+
+    def __init__(self, seme, g, p_passa=0.2):
+        self.rng = random.Random(seme * 1000003 + g * 7919 + 17)
+        self.p_passa = p_passa
+
+    def sceglie(self, azioni):
+        """Prima si sceglie il gesto (stessa carta o abilità), poi la variante."""
+        altre = [a for a in azioni if a.tipo != "passa"]
+        if not altre or self.rng.random() < self.p_passa:
+            return PASSA
+        gruppi = {}
+        for a in altre:
+            gruppi.setdefault(a.gruppo(), []).append(a)
+        chiavi = sorted(gruppi, key=repr)
+        return self.rng.choice(gruppi[self.rng.choice(chiavi)])
+
+    def difende(self, p, attacchi):
+        usati, scelte = set(), {}
+        for d in attacchi:
+            liberi = [c for c in difensori_possibili(p, d) if c.uid not in usati]
+            if liberi and self.rng.random() < 0.6:
+                c = self.rng.choice(sorted(liberi, key=lambda c: c.uid))
+                usati.add(c.uid)
+                scelte[d.attaccante_uid] = c
+        return scelte
+
+
+def prepara(formato, carte, mazzi, seme):
+    """mazzi: ((nomi, terreno iniziale), (nomi, terreno iniziale)). Il Terreno iniziale va in una lane scelta
+    dal seme; la partita non ha ancora le funzioni di scelta delle IA."""
+    rng = random.Random(seme * 31 + 5)
+    liste = tuple(list(m[0]) for m in mazzi)
+    for lista in liste:
+        verifica_mazzo(lista, carte)
+    scelte = tuple((m[1], rng.randrange(3)) for m in mazzi)
+    return prepara_partita(formato, carte, liste, scelte, seme)
+
+
+def _installa(p, ia):
+    """Le scelte dentro gli effetti. Funzioni libere (non metodi) perché la copia di sicurezza non le duplichi."""
+    def scegli(pp, g, tema, opzioni):
+        return ia[g].rng.choice(list(opzioni))
+
+    def scegli_lane(pp, g, carta, legali):
+        return ia[g].rng.choice(list(legali))
+
+    def sceglie_pagare(pp, g, o):
+        return ia[g].rng.random() < 0.7
+
+    def sceglie_rivelare(pp, g, t):
+        return ia[g].rng.random() < 0.8
+
+    def scegli_scarti(mano, n):
+        return ia[0].rng.sample(range(len(mano)), n)
+
+    def ordina(pp, g, lista):
+        l = list(lista)
+        ia[g].rng.shuffle(l)
+        return l
+
+    p.scegli, p.scegli_lane, p.sceglie_pagare, p.sceglie_rivelare = scegli, scegli_lane, sceglie_pagare, sceglie_rivelare
+    p.scegli_scarti, p.ordina_inneschi = scegli_scarti, ordina
+
+
+def _ripristina(p, copia):
+    p.__dict__.update(copia.__dict__)
+
+
+def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla=None):
+    """Gioca una partita intera. controlla(p), se data, è chiamata dopo ogni evento (per le invarianti).
+    Restituisce un EsitoPartita; un ciclo infinito o un conflitto tra regole terminano la partita con il motivo."""
+    ia = ia or (IACasuale(seme, 0), IACasuale(seme, 1))
+    p = prepara(formato, carte, mazzi, seme)
+    reg = Registro()
+    esito = EsitoPartita(None, "", 0)
+
+    def osservatore(pp, ev):
+        if registra:
+            reg.osserva(pp, ev)
+
+    p.osservatore = osservatore
+    p.verifica = controlla
+    _installa(p, ia)
+
+    def rispondi(pp, g):
+        if len(pp.pila) >= MAX_PILA or ia[g].rng.random() > 0.35:
+            return False
+        legali = azioni_legali(pp, g, risposta=True)
+        for _ in range(4):
+            az = ia[g].sceglie(legali)
+            if az.tipo == "passa":
+                return False
+            copia = pp.copia()
+            try:
+                applica(pp, az, g=g, risolvi=False)
+                if registra:
+                    reg.azione(pp, g, az)
+                return True
+            except AzioneIllegale:
+                _ripristina(pp, copia)
+                esito.rifiuti += 1
+                legali = [a for a in legali if a != az]
+        return False
+
+    p.rispondi = rispondi
+
+    def azioni_fase(pp, fase):
+        g = pp.giocatore_di_turno
+        for _ in range(MAX_AZIONI_FASE):
+            if pp.esito is not None:
+                return
+            scartate = set()
+            for _t in range(MAX_TENTATIVI):
+                legali = [a for a in azioni_legali(pp, g) if a not in scartate]
+                az = ia[g].sceglie(legali)
+                if az.tipo == "passa":
+                    return
+                copia = pp.copia()
+                try:
+                    applica(pp, az, difesa=lambda q, att, h=1 - g: ia[h].difende(q, att))
+                except AzioneIllegale as e:
+                    _ripristina(pp, copia)
+                    esito.rifiuti += 1
+                    scartate.add(az)
+                    continue
+                if registra:
+                    reg.azione(pp, g, az)
+                if az.tipo == "attacco":
+                    return
+                break
+            else:
+                return
+
+    try:
+        while p.esito is None and p.turno <= formato.max_turni:
+            gioca_turno(p, azioni_fase)
+    except CicloInfinito as e:
+        p.esito = Esito(None, f"ciclo infinito: {e}")
+    except ConflittoRegole as e:
+        p.esito = Esito(None, f"conflitto tra regole: {e}")
+    if p.esito is None:
+        p.esito = Esito(None, f"limite di {formato.max_turni} turni")
+    esito.vincitore, esito.motivo, esito.turni = p.esito.vincitore, p.esito.motivo, p.turno
+    esito.registro = reg.turni
+    esito.hash_registro = reg.hash()
+    esito.misure = {"vita": [g.vita for g in p.giocatori], "mazzo": [len(g.mazzo) for g in p.giocatori]}
+    esito.partita = p
+    return esito

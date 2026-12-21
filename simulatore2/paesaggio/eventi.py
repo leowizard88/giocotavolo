@@ -35,6 +35,8 @@ def emetti(p, evento):
         p.cicli.append({"seme": p.seme, "turno": p.turno, "eventi_recenti": recenti})
         raise CicloInfinito(f"oltre {p.formato.max_eventi_turno} eventi nel turno {p.turno} (ultimo: {evento.tipo})",
                             seme=p.seme, eventi=recenti)
+    if p.osservatore is not None:
+        p.osservatore(p, evento)
     raccolti = [(c, f) for (t, c, f) in list(p.inneschi_extra) if t == evento.tipo]
     for fornitore in FORNITORI:
         raccolti.extend(fornitore(p, evento))
@@ -48,4 +50,6 @@ def emetti(p, evento):
             f(p, evento)
     for f in DOPO_EVENTO:
         f(p)
+    if p.verifica is not None:
+        p.verifica(p)
     return evento
