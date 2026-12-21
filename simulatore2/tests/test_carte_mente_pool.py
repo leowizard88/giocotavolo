@@ -1050,3 +1050,64 @@ def test_sito_test_mine_radnite_prione_alle_evocate_6_mine_e_danno_a_fine_combat
     p.rng.randint = lambda x, y: 4
     svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
     assert sito.counter["Mina"] == 2 and a.danno >= 8 and "Prione" in a.stati
+
+
+# ---- Task 24: bachi trovati dai mazzi casuali ----
+
+
+def test_severance_e_decafantasia_con_il_giocatore_come_bersaglio():
+    """Le azioni passano l'oggetto Giocatore, non il suo indice."""
+    p = base(); mazzo(p, 1, *["Maiale"] * 5); p.giocatori[0].vita = 11
+    mana(p, 0, Generico=2)
+    gioca(p, 0, "Severance", [p.giocatori[1]])
+    assert len(p.giocatori[1].mazzo) == 2
+    p.giocatori[1].mano = [CARTE["Maiale"]]
+    mana(p, 0, Mente=3)
+    gioca(p, 0, "Decafantasia del prodotto mentale", [p.giocatori[1]])
+    assert p.giocatori[1].mano == []
+
+
+def test_ansiolitico_ignora_un_bersaglio_che_non_e_una_creatura():
+    p = base(); r = reliquia(p)
+    mana(p, 0, Mente=2, Generico=1)
+    gioca(p, 0, "Ansiolitico d'emergenza", [r])
+    assert r in p.giocatori[0].zona_destra
+
+
+def test_sigilla_se_il_sacrificio_porta_via_la_carta_dal_cimitero(monkeypatch):
+    """7.32: gli inneschi del sacrificio possono togliere la carta dal cimitero: non c'è più nulla da rievocare."""
+    p = base()
+    vittima = crea(p, 0, 0, "Maiale")
+    morta = CARTE["Malumaca"]
+    p.giocatori[0].cimitero.append(morta)
+    aggiungi_mana(p, 0, {"Sangue": 2})
+    vero = keyword.sacrifica
+
+    def sacrifica_e_ruba(q, cr):
+        vero(q, cr)
+        q.giocatori[0].cimitero.remove(morta)
+    monkeypatch.setattr(keyword, "sacrifica", sacrifica_e_ruba)
+    assert keyword.sigilla(p, 0, morta, 0, vittima) is None
+
+
+def test_due_omini_divertenti_non_rianimano_la_stessa_carta():
+    """Il primo rianima il secondo, che entrando rianima a sua volta: la carta va tolta dal cimitero prima."""
+    p = base("Luria (Citta)")
+    p.scegli = lambda q, g, cosa, opzioni: "rianima" if "rianima" in opzioni else opzioni[0]
+    altro = CARTE["Omino divertente"]
+    p.giocatori[0].cimitero.append(altro)
+    crea(p, 0, 0, "Omino divertente")
+    assert p.giocatori[0].cimitero.count(altro) == 0
+    assert sum(c.carta.nome == "Omino divertente" for c in p.creature(0)) <= 2
+
+
+def test_stregone_non_propone_strutture_che_non_possono_coprire_la_creatura():
+    from paesaggio.regole.campo import RESTRIZIONI_COPERTURA
+    p = base()
+    struttura(p, 0, 0, "Bordello immane")                       # copre solo Omini
+    crea(p, 0, 0, "Soldato di pietra")
+    viste = []
+    p.scegli = lambda q, g, tema, opz: (viste.extend(opz) if tema == "stregone" else None) or opz[0]
+    mazzo(p, 0, "Maiale", "Maiale")
+    crea(p, 0, 1, "Stregone della solitudine")                  # è solo nella lane: pesca, ed è la prima pesca
+    assert viste and all(o is None or all(r(p, *o) for r in RESTRIZIONI_COPERTURA) for o in viste)

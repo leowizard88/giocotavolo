@@ -6,8 +6,13 @@ from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, aggiungi_vegetali, espandi_conoscenza, guadagna_vita, perdi_vita
 from ..regole.pila import SONO_MAGIE, annulla, rivela_trappola
 from ..regole.preparazione import pesca
-from ..stato import CartaInCampo, CreaturaInCampo
+from ..stato import CartaInCampo, CreaturaInCampo, Giocatore
 from .registro import Attivata, EffettiCarta, Modificatore, carta
+
+
+def _indice(b):
+    """Il bersaglio giocatore arriva come indice o come oggetto Giocatore."""
+    return b.idx if isinstance(b, Giocatore) else b
 
 
 def _scarta(p, g, carta_scelta=None):
@@ -82,7 +87,7 @@ def _mangiapietrame():
 @carta("Decafantasia del prodotto mentale")
 def _decafantasia():
     def effetto(p, voce):
-        for b in voce.validi:
+        for b in map(_indice, voce.validi):
             keyword.ostruisci(p, voce.g, b, lambda mano: abilita.scegli(p, voce.g, "ostruisci", mano))
     return EffettiCarta(effetto=effetto)
 
@@ -127,7 +132,8 @@ def _ansiolitico():
     def effetto(p, voce):
         if _ha_reliquia(p, voce.g):
             for cr in voce.validi:
-                keyword.pacifizza(p, cr)
+                if isinstance(cr, CreaturaInCampo):
+                    keyword.pacifizza(p, cr)
     return EffettiCarta(effetto=effetto)
 
 
@@ -201,7 +207,7 @@ def _severance():
     def effetto(p, voce):
         g = voce.g
         perdi_vita(p, g, (p.giocatori[g].vita + 1) // 2)
-        for b in voce.validi:
+        for b in map(_indice, voce.validi):
             keyword.macina(p, b, (len(p.giocatori[b].mazzo) + 1) // 2)
     return EffettiCarta(effetto=effetto)
 

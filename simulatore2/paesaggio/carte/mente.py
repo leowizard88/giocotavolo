@@ -225,7 +225,8 @@ def _stregone():
             if c.coperta_da is not None or "Imprigionata" in c.stati:      # 7.12: non entra in una Struttura
                 continue
             for s in p.strutture(g):
-                if len(s.coperte) < s.capienza and (s.lane == c.lane or s.lane in campo.lane_legali(p, g, c.carta)):
+                if len(s.coperte) < s.capienza and all(r(p, c, s) for r in campo.RESTRIZIONI_COPERTURA) \
+                        and (s.lane == c.lane or s.lane in campo.lane_legali(p, g, c.carta)):
                     opzioni.append((c, s))
         scelta = abilita.scegli(p, g, "stregone", opzioni)
         if scelta is None:

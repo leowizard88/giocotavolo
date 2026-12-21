@@ -1,0 +1,157 @@
+"""Task 24: il valore di ogni carta, misurato su mazzi casuali invece che su mazzi scelti a mano.
+
+Si giocano molte partite tra mazzi casuali di un solo elemento; poi una regressione lineare stima quanti punti di
+vittoria vale una copia di ogni carta, a parità del resto del mazzo."""
+import random
+from dataclasses import dataclass
+
+from ..config import FormatoPartita
+from ..dati import ELEMENTI
+from ..ia.rapida import IARapida
+from .esegui import Compito, carte_predefinite, esegui
+from .formato import _massimo_copie
+
+GENERICO = "Generico"
+GRUPPI = ELEMENTI + (GENERICO,)
+TERRENI = (5, 9)
+MIN_CREATURE = 10
+
+
+def candidati(gruppo, carte):
+    """(Terreni, altre carte) che un mazzo di quel solo elemento può usare. Le carte generiche stanno in ogni gruppo;
+    il gruppo Generico può usare ogni Terreno, perché le creature generiche stanno in ogni lane (4.13)."""
+    uniche = {c.nome: c for c in carte.values() if not c.fuori_mazzo}
+    ordinate = [uniche[n] for n in sorted(uniche)]
+    if gruppo == GENERICO:
+        return ([c for c in ordinate if c.tipo == "Terreno"],
+                [c for c in ordinate if c.tipo != "Terreno" and not c.identita])
+    return ([c for c in ordinate if c.tipo == "Terreno" and (gruppo in c.identita or not c.identita)],
+            [c for c in ordinate if c.tipo != "Terreno" and c.identita <= {gruppo}])
+
+
+def terreno_iniziale(gruppo, nomi, carte, rng=None):
+    """Il Terreno del mazzo che produce più mana utile (dell'elemento del gruppo); a parità, il totale più alto."""
+    def utile(n):
+        p = carte[n].produzione
+        return (p.get(gruppo, 0) if gruppo != GENERICO else sum(p.values()), sum(p.values()), n)
+    return max((n for n in nomi if carte[n].tipo == "Terreno"), key=utile)
+
+
+def mazzo_casuale(gruppo, carte, rng, n=30):
+    """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4)."""
+    terreni, altre = candidati(gruppo, carte)
+    k = rng.randint(TERRENI[0], min(TERRENI[1], len(terreni)))
+    if gruppo != GENERICO:
+        propri = [c for c in terreni if gruppo in c.identita]
+        primo = rng.choice(propri)
+        scelti = [primo] + rng.sample([c for c in terreni if c is not primo], k - 1)
+    else:
+        scelti = rng.sample(terreni, k)
+    nomi = [c.nome for c in scelti]
+    iniziale = terreno_iniziale(gruppo, nomi, carte)
+    creature = [c for c in altre if c.tipo == "Creatura"]
+    resto = [c for c in altre if c.tipo != "Creatura"]
+    rng.shuffle(creature)
+    rng.shuffle(resto)
+    n_creature = rng.randint(MIN_CREATURE, min(n - k, 20))
+    for lista, limite in ((creature, k + n_creature), (resto, n), (creature, n)):
+        for c in lista:
+            if len(nomi) >= limite:
+                break
+            if c.nome not in nomi:
+                nomi += [c.nome] * min(rng.randint(1, _massimo_copie(c)), limite - len(nomi))
+    return nomi, iniziale
+
+
+def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI):
+    pool = carte or carte_predefinite()
+    out = []
+    for i in range(partite):
+        rng = random.Random(f"casuali {seme} {i}")
+        g = (rng.choice(gruppi), rng.choice(gruppi))
+        mazzi = tuple(mazzo_casuale(x, pool, rng) for x in g)
+        out.append(Compito(formato or FormatoPartita(), mazzi, seme * 1_000_003 + i, ia, carte=carte, etichetta=g))
+    return out
+
+
+def gioca_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI, processi=4):
+    """Una riga per partita: gruppi, mazzi, vincitore, primo, misure, carte viste in mano e carte giocate."""
+    compiti = compiti_casuali(partite, seme, carte, formato, ia, gruppi)
+    return [{"gruppi": list(c.etichetta), "mazzi": [list(m[0]) for m in c.mazzi], "iniziali": [m[1] for m in c.mazzi],
+             "vincitore": e.vincitore, "primo": e.primo, "misure": e.misure,
+             "mani": [sorted(set(m)) for m in e.dati_carte.get("mani", ((), ()))],
+             "giocate": [sorted(set(m)) for m in e.dati_carte.get("giocate", ((), ()))]}
+            for c, e in zip(compiti, esegui(compiti, processi))]
+
+
+def _inversa(a):
+    """Inversa di una matrice quadrata, con pivot parziale."""
+    n = len(a)
+    m = [list(r) + [1.0 if i == j else 0.0 for j in range(n)] for i, r in enumerate(a)]
+    for i in range(n):
+        k = max(range(i, n), key=lambda r: abs(m[r][i]))
+        m[i], m[k] = m[k], m[i]
+        d = m[i][i]
+        m[i] = [x / d for x in m[i]]
+        for r in range(n):
+            if r != i and m[r][i]:
+                f = m[r][i]
+                m[r] = [x - f * y for x, y in zip(m[r], m[i])]
+    return [r[n:] for r in m]
+
+
+def regressione(righe, cresta=1.0):
+    """Minimi quadrati su righe (dict variabile -> valore, esito 0 o 1). Restituisce {variabile: (punti di vittoria
+    per unità, margine al 95%)}. Senza intercetta: con mazzi di dimensione fissa conta la differenza tra carte."""
+    nomi = sorted({k for x, _ in righe for k in x})
+    pos = {k: i for i, k in enumerate(nomi)}
+    n = len(nomi)
+    xtx = [[0.0] * n for _ in range(n)]
+    xty = [0.0] * n
+    for x, y in righe:
+        voci = [(pos[k], v) for k, v in x.items() if v]
+        for i, v in voci:
+            xty[i] += v * y
+            for j, w in voci:
+                xtx[i][j] += v * w
+    for i in range(n):
+        xtx[i][i] += cresta
+    inv = _inversa(xtx)
+    beta = [sum(inv[i][j] * xty[j] for j in range(n)) for i in range(n)]
+    sse = sum((y - sum(beta[pos[k]] * v for k, v in x.items())) ** 2 for x, y in righe)
+    s2 = sse / max(1, len(righe) - n)
+    return {k: (100 * beta[i], 196 * (s2 * max(inv[i][i], 0.0)) ** 0.5) for k, i in pos.items()}
+
+
+@dataclass
+class ValoreCarta:
+    gruppo: str
+    nome: str
+    punti: float          # punti di vittoria per copia rispetto alla carta media del gruppo
+    margine: float
+    mazzi: int            # mazzi in cui compare
+
+
+def valori_carte(partite, gruppo):
+    """I ValoreCarta di un gruppo, dal più forte, tenendo conto di chi inizia e del gruppo avversario."""
+    righe, presenze, copie = [], {}, {}
+    for p in partite:
+        if p["vincitore"] is None:
+            continue
+        for s in (0, 1):
+            if p["gruppi"][s] != gruppo:
+                continue
+            x = {}
+            for n in p["mazzi"][s]:
+                x["c:" + n] = x.get("c:" + n, 0) + 1
+            for k, v in x.items():
+                presenze[k] = presenze.get(k, 0) + 1
+                copie[k] = copie.get(k, 0) + v
+            x["primo"] = 1 if p["primo"] == s else -1
+            x["contro " + p["gruppi"][1 - s]] = 1
+            righe.append((x, 1 if p["vincitore"] == s else 0))
+    r = regressione(righe)
+    carte = [k for k in r if k.startswith("c:")]
+    media = sum(r[k][0] * copie[k] for k in carte) / sum(copie[k] for k in carte)
+    out = [ValoreCarta(gruppo, k[2:], r[k][0] - media, r[k][1], presenze[k]) for k in carte]
+    return sorted(out, key=lambda v: -v.punti)

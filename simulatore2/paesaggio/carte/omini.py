@@ -214,8 +214,10 @@ def _divertente():
             opzioni = [c for c in cimitero if c.tipo == "Creatura" and "Omino" in c.sottotipi]
             if opzioni:
                 scelta = abilita.scegli(p, g, "omino_rianimato", opzioni)
-                if _metti_in_campo(p, g, scelta) is not None:
-                    cimitero.remove(scelta)
+                posto = cimitero.index(scelta)
+                cimitero.remove(scelta)                     # prima di entrare: un altro innesco può guardare il cimitero
+                if _metti_in_campo(p, g, scelta) is None:
+                    cimitero.insert(posto, scelta)
     return EffettiCarta(entra=entra)
 
 

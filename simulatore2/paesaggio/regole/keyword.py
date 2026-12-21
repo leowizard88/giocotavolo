@@ -500,7 +500,7 @@ def risveglio(p, g, cr, carta):
 
 def sigilla(p, g, carta, lane, sacrificio):
     """Regola 7.32: rievoca la creatura dal cimitero in quella lane pagando 2 mana Sangue e sacrificando una
-    creatura che si controlla."""
+    creatura che si controlla. Se gli inneschi del sacrificio tolgono la carta dal cimitero, non torna niente."""
     if carta not in p.giocatori[g].cimitero:
         raise AzioneIllegale(f"7.32: {carta.nome} non è nel tuo cimitero")
     if sacrificio.controllore != g or p.trova(sacrificio.uid) is not sacrificio:
@@ -511,6 +511,8 @@ def sigilla(p, g, carta, lane, sacrificio):
     campo.controlla_lane_creatura(p, g, carta, lane)
     paga(p, g, costo)
     sacrifica(p, sacrificio)
+    if carta not in p.giocatori[g].cimitero:
+        return None
     p.giocatori[g].cimitero.remove(carta)
     return campo.entra_creatura(p, g, carta, lane)
 

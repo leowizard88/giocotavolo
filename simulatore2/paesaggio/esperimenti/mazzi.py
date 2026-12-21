@@ -51,19 +51,25 @@ def mazzo_per_formato(elemento, formato, carte):
     return nomi, terreno
 
 
-def matrice_starter(formato, ia, partite_per_coppia=1000, semi=None, processi=4, elementi=None, carte=None):
+def matrice_starter(formato, ia, partite_per_coppia=1000, semi=None, processi=4, elementi=None, carte=None, mazzi=None,
+                    speculari=True):
     """Tutte le coppie di starter (compresa la partita speculare), `partite_per_coppia` partite ciascuna con i
-    mazzi che si scambiano di posto a ogni partita; chi inizia lo decide il seme. `semi` è la lista dei semi di base."""
+    mazzi che si scambiano di posto a ogni partita; chi inizia lo decide il seme. `semi` è la lista dei semi di base.
+    `carte` è un pool diverso da quello del progetto, `mazzi` sostituisce le liste ({starter: (nomi, Terreno)})."""
+    pool = carte
     carte = carte or carte_predefinite()
+    mazzi = mazzi or {}
     elementi = tuple(elementi or STARTER_DECKS)
     semi = list(semi if semi is not None else range(partite_per_coppia))[:partite_per_coppia]
-    coppie = [(a, b) for i, a in enumerate(elementi) for b in elementi[i:]]
+    coppie = [(a, b) for i, a in enumerate(elementi) for b in elementi[i:] if speculari or a != b]
+    tutte = [(a, b) for i, a in enumerate(elementi) for b in elementi[i:]]
+    indice = {c: i for i, c in enumerate(tutte)}         # il seme di una coppia non dipende da `speculari`
     compiti = []
-    for idx, (a, b) in enumerate(coppie):
-        da, db = mazzo_per_formato(a, formato, carte), mazzo_per_formato(b, formato, carte)
+    for a, b in coppie:
+        da, db = (mazzi.get(e) or mazzo_per_formato(e, formato, carte) for e in (a, b))
         for k, s in enumerate(semi):
-            mazzi = (da, db) if k % 2 == 0 else (db, da)
-            compiti.append(Compito(formato, mazzi, int(s) * 1009 + idx, ia, etichetta=(a, b, k % 2)))
+            posti = (da, db) if k % 2 == 0 else (db, da)
+            compiti.append(Compito(formato, posti, int(s) * 1009 + indice[a, b], ia, carte=pool, etichetta=(a, b, k % 2)))
     esiti = esegui(compiti, processi)
     r = Risultato(esiti=esiti)
     contro_altri = {e: [0, 0] for e in elementi}             # vittorie, partite decise contro altri starter

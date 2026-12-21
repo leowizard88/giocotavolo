@@ -2,6 +2,13 @@
 
 Tutti i numeri vengono da partite simulate (IA rapida, salvo dove indicato). Margini al 95% tra parentesi. Gli script che li producono sono in `analisi/` (sens.py, econ.py); i dati carta per carta in `carte/rapporto.json`.
 
+> **Correzione del 21 dicembre 2026.** Due conclusioni di questo documento erano sbagliate e sono superate dalla campagna 2.
+>
+> 1. Il passo 2 (il primo giocatore non pesca) valeva solo per mazzi sintetici. Con gli starter veri il primo giocatore vince il 49,3% con la regola attuale e il 42,0% senza pesca (100 partite per coppia): il cambio peggiora l'equilibrio.
+> 2. Il mana è la leva più forte nei mazzi sintetici, ma qui non è dimostrato che spieghi la distanza tra gli starter: Sangue ha 4,8 mana al quinto turno e perde, Meccanico ne ha 4,1 e vince il 66%.
+>
+> Inoltre `matrice_starter` ignorava il pool di carte ricevuto: nessun numero di questo documento usava quel parametro, ma le prove sui Terreni livellati fatte dopo erano nulle. Il difetto è corretto e ha un test.
+
 ## Cosa è dimostrato
 
 1. **L'economia di mana è la leva dominante.** Con mazzi sintetici di sole creature vaniglia, cambiare la produzione media di un Terreno da 1 a 1,5 a 2,5 porta la vittoria contro il mazzo di riferimento da 0% a 31% a 76%. Mezzo mana in più o in meno vale 20 o 25 punti, e oltre 2,5 si satura. Il numero di Terreni nel mazzo conta poco tra 5 e 7 (46%), peggiora a 9 (38%).
