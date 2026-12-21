@@ -21,3 +21,8 @@ class ConflittoRegole(Exception):
 
 class CicloInfinito(Exception):
     """Troppi eventi in un turno: catena di effetti che non termina."""
+
+    def __init__(self, descrizione, seme=None, eventi=()):
+        super().__init__(descrizione)
+        self.seme = seme
+        self.eventi = tuple(eventi)

@@ -223,11 +223,12 @@ def entra_creatura(p, g, carta, lane):
 
 def attacco(cr):
     """Regola 4.17: l'attacco non scende sotto 0."""
-    return max(0, cr.carta.attacco + cr.attacco_perm + cr.attacco_temp)
+    return max(0, cr.carta.attacco + cr.attacco_perm + cr.attacco_temp + cr.dati.get("aura_attacco", 0))
 
 
 def vita_massima(cr):
-    return cr.carta.vita + cr.vita_perm + cr.vita_temp
+    """Regole 4.16 e 8.1: stampata, modificatori permanenti e temporanei, auree."""
+    return cr.carta.vita + cr.vita_perm + cr.vita_temp + cr.dati.get("aura_vita", 0)
 
 
 def cura_creatura(p, cr, n):

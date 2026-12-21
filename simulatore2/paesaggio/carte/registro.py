@@ -1,0 +1,183 @@
+"""Registro degli effetti delle carte (Task 9).
+
+Una carta si dichiara con il decoratore `@carta("Nome")` su una funzione senza argomenti che restituisce un
+`EffettiCarta`. Il motore non conosce le carte: chiede qui, per ogni carta in campo, quali inneschi, abilità
+e modificatori ha. Una carta senza voce nel registro non entra in un mazzo (`verifica_mazzo`)."""
+from dataclasses import dataclass, field
+
+from ..errori import CartaNonImplementata
+from ..eventi import DOPO_EVENTO, FORNITORI
+
+_EFFETTI = {}          # nome registrato -> EffettiCarta
+
+
+@dataclass
+class Attivata:
+    """Abilità attivata (regola 6.4): effetto(p, oggetto, scelte) dopo aver pagato costo."""
+    nome: str
+    effetto: object
+    costo: dict = field(default_factory=dict)
+    condizione: object = None          # (p, oggetto) -> bool
+    fasi: tuple = ("principale", "secondaria")
+    dal_cimitero: bool = False         # 7.33 Solace
+    una_volta_per_turno: bool = False
+    rapida: bool = False
+
+
+@dataclass
+class Modificatore:
+    """Effetto continuo (regola 8.1): modifica(p, oggetto, bersaglio) -> dict con "attacco", "vita", "keyword"
+    per ogni creatura bersaglio; vale finché l'oggetto è in campo."""
+    modifica: object
+    solo_scoperte: bool = True
+
+
+@dataclass
+class EffettiCarta:
+    entra: object = None                                  # (p, oggetto): quando la carta entra in campo
+    muore: object = None                                  # (p, creatura): quando una creatura va al cimitero
+    inneschi: dict = field(default_factory=dict)          # tipo_evento -> (p, oggetto, evento)
+    attivate: list = field(default_factory=list)
+    continui: list = field(default_factory=list)
+    mantenimento: object = None                           # dict {costo, tipo, cumulativo} per 7.19
+    condizione_gioco: object = None                       # (p, g) -> bool
+    costo_aggiuntivo: object = None                       # (p, g, carta) -> costo extra
+
+
+def carta(nome):
+    """Registra gli effetti della carta `nome` (il nome canonico di carte-testi.json)."""
+    def registra(costruttore):
+        if nome in _EFFETTI:
+            raise ValueError(f"la carta {nome} è già registrata")
+        _EFFETTI[nome] = costruttore()
+        return costruttore
+    return registra
+
+
+_VUOTI = EffettiCarta()
+
+
+def _nome_canonico(nome, carte):
+    if carte is None:
+        return nome
+    c = carte.get(nome)
+    return c.nome if c is not None else nome
+
+
+def effetti_di(nome, carte=None):
+    """Gli effetti di una carta. Con `carte` si risolvono gli alias e le creature con sole keyword non
+    hanno bisogno di voce. Solleva CartaNonImplementata."""
+    canonico = _nome_canonico(nome, carte)
+    if canonico in _EFFETTI:
+        return _EFFETTI[canonico]
+    if nome in _EFFETTI:
+        return _EFFETTI[nome]
+    if carte is not None:
+        c = carte.get(nome)
+        if c is not None and c.tipo == "Creatura" and c.solo_keyword:
+            return _VUOTI
+    raise CartaNonImplementata(f"{nome}: nessun effetto registrato")
+
+
+def carte_implementate(carte):
+    """I nomi (e gli alias) di tutte le carte giocabili. Un nome registrato che non esiste è un errore."""
+    nomi = set()
+    for nome in _EFFETTI:
+        if nome not in carte:
+            raise ValueError(f"{nome}: registrata ma non presente in carte-testi.json")
+    for nome, c in carte.items():
+        try:
+            effetti_di(nome, carte)
+        except CartaNonImplementata:
+            continue
+        nomi.add(nome)
+        nomi.update(c.alias)
+    return nomi
+
+
+def verifica_mazzo(nomi, carte):
+    """Una carta senza effetti implementati blocca il mazzo."""
+    mancanti = sorted({n for n in nomi if _manca(n, carte)})
+    if mancanti:
+        raise CartaNonImplementata("carte senza effetti: " + ", ".join(mancanti))
+
+
+def _manca(nome, carte):
+    try:
+        effetti_di(nome, carte)
+        return False
+    except CartaNonImplementata:
+        return True
+
+
+# ---- Aggancio al bus degli eventi -----------------------------------------------
+
+def _oggetti_in_campo(p):
+    for gio in p.giocatori:
+        for ln in gio.lane:
+            for o in (ln.terreno, *ln.strutture, *ln.creature, *ln.trappole, *ln.incantesimi):
+                if o is not None:
+                    yield o
+        yield from gio.zona_destra
+
+
+def _fornitore_carte(p, evento):
+    """Regola 2.3: inneschi delle carte in campo; entra e muore delle creature."""
+    risultato = []
+    tipo = evento.tipo
+    for o in _oggetti_in_campo(p):
+        e = _EFFETTI.get(o.carta.nome)
+        if e is None:
+            continue
+        f = e.inneschi.get(tipo)
+        if f is not None and not _e_trappola_coperta(o):
+            risultato.append((o.controllore, _lega(f, o)))
+    cr = evento.dati.get("creatura")
+    if cr is not None and tipo in ("creatura_entrata", "creatura_al_cimitero"):
+        e = _EFFETTI.get(cr.carta.nome)
+        f = None if e is None else (e.entra if tipo == "creatura_entrata" else e.muore)
+        if f is not None:
+            risultato.append((cr.controllore, lambda p, ev, f=f, cr=cr: f(p, cr)))
+    return risultato
+
+
+def _e_trappola_coperta(o):
+    """Una Magia trappola coperta non è in gioco finché non si rivela (6.16)."""
+    return o.carta.tipo == "Magia trappola" and o.coperta
+
+
+def _lega(f, oggetto):
+    return lambda p, ev: f(p, oggetto, ev)
+
+
+if _fornitore_carte not in FORNITORI:
+    FORNITORI.append(_fornitore_carte)
+
+
+def ricalcola_continui(p):
+    """Regola 8.1: le auree si ricalcolano da zero dopo ogni evento e valgono solo per le creature scoperte.
+    Scrivono cr.dati["aura_attacco"], ["aura_vita"] e ["keyword_aura"], letti da campo e da keyword.ha_keyword."""
+    creature = list(p.creature())
+    for cr in creature:
+        cr.dati["aura_attacco"] = cr.dati["aura_vita"] = 0
+        cr.dati["keyword_aura"] = set()
+    for o in _oggetti_in_campo(p):
+        e = _EFFETTI.get(o.carta.nome)
+        if e is None or not e.continui or _e_trappola_coperta(o):
+            continue
+        if getattr(o, "coperta_da", None) is not None:       # una creatura coperta non ha effetti continui
+            continue
+        for mod in e.continui:
+            for cr in creature:
+                if mod.solo_scoperte and cr.coperta_da is not None:
+                    continue
+                r = mod.modifica(p, o, cr)
+                if not r:
+                    continue
+                cr.dati["aura_attacco"] += r.get("attacco", 0)
+                cr.dati["aura_vita"] += r.get("vita", 0)
+                cr.dati["keyword_aura"] |= set(r.get("keyword", ()))
+
+
+if ricalcola_continui not in DOPO_EVENTO:
+    DOPO_EVENTO.append(ricalcola_continui)

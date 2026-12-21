@@ -51,6 +51,14 @@ class CartaDef:
         return frozenset(x.split()[0] if x == "Comitato 3" else x for x in trovate)
 
     @property
+    def solo_keyword(self):
+        """Un testo fatto solo di keyword: la carta gioca con le statistiche e con le regole della sezione 7."""
+        if not self.testo.strip():
+            return True
+        frasi = [f for f in re.split(r"\.\s+|\.$", self.testo) if f.strip()]
+        return bool(frasi) and all(all(x.strip() in KEYWORD_STAMPABILI for x in f.split(",")) for f in frasi)
+
+    @property
     def stati_stampati(self):
         return self.keyword_stampate & STATI_STAMPABILI
 
