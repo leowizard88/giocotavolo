@@ -63,3 +63,4 @@ Task 12: Ruling: Emomagia — il costo aggiuntivo (sacrificio di una propria cre
 Task 12: Ruling: Statua di sangue — la creatura da sacrificare è un costo scelto all'attivazione (scelte); Muro di carne ha la keyword interna "Solo difendere" (5.2)
 Task 12: Ruling: Becchino Benson e Rianimare scelgono fra le creature con costo totale 3 o inferiore che hanno almeno una lane legale; Becchino stesso (costo 3) è fra le scelte
 Task 12: complete (commit f4371b4; tests: pytest -q -> 464 passed)
+Task 12: Ruling corretto da Leo (risposta diretta): Campi di fango sposta la creatura solo di lane, senza cambiare controllore; resta nella propria metà del campo, nella lane del fango, Imprigionata (vale la riga precedente su Campi di fango solo per le condizioni)

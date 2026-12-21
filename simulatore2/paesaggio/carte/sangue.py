@@ -75,8 +75,12 @@ def _campi_di_fango():
                 continue
             c = cr.carta
             if ("Umano" in c.sottotipi or "Bestia" in c.sottotipi) and c.costo_totale <= 3:
-                if campo.cambia_controllo(p, cr, g, lane=i):
-                    cr.stati.add("Imprigionata")
+                campo.scopri_forzata(p, cr)
+                if cr.lane != i:                        # cambia lane, non controllore
+                    p.giocatori[cr.controllore].lane[cr.lane].creature.remove(cr)
+                    p.giocatori[cr.controllore].lane[i].creature.append(cr)
+                    cr.lane = i
+                cr.stati.add("Imprigionata")
     return EffettiCarta(inneschi={"fine_combattimento": intrappola})
 
 

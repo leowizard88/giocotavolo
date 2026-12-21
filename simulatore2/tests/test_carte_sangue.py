@@ -66,8 +66,18 @@ def test_campi_di_fango_imprigiona_chi_attacca_e_ha_danno_di_combattimento():
     att = crea(p, 0, 1, "Maiale")                                  # Bestia, costo totale 2
     p.fase = "combattimento"
     svolgi_combattimento(p, [DichiarazioneAttacco(att.uid, 1)], {})
-    assert att.controllore == 1 and att.lane == 1 and "Imprigionata" in att.stati
-    assert att in p.giocatori[1].lane[1].creature
+    assert att.controllore == 0 and att.lane == 1 and "Imprigionata" in att.stati
+    assert att in p.giocatori[0].lane[1].creature
+
+
+def test_campi_di_fango_chi_attacca_da_un_altra_lane_si_sposta_nella_lane_del_fango():
+    p = base()
+    terreno(p, 1, 2, "Campi di fango")
+    att = crea(p, 0, 0, "Fantasma silvestre")                      # Furtivo: attacca la lane 3 partendo dalla 1
+    p.fase = "combattimento"
+    svolgi_combattimento(p, [DichiarazioneAttacco(att.uid, 2)], {})
+    assert att.controllore == 0 and att.lane == 2 and "Imprigionata" in att.stati
+    assert att not in p.giocatori[0].lane[0].creature
 
 
 def test_campi_di_fango_non_vale_per_costo_totale_maggiore_di_3():
