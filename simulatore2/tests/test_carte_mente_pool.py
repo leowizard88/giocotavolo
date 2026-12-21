@@ -235,3 +235,227 @@ def test_microrivelazione_modo_1_prende_una_e_scarta_le_altre():
     gioca(p, 0, "Microrivelazione")
     assert len(p.giocatori[0].mano) == 1 and len(p.giocatori[0].mazzo) == 1
     assert len(p.giocatori[0].cimitero) == 4        # 3 scartate e la Magia
+
+
+# ---- Lotto B2 --------------------------------------------------------------------------------
+
+from paesaggio.regole.combattimento import DichiarazioneAttacco, svolgi_combattimento  # noqa: E402
+from paesaggio.regole.pila import annuncia, piazza_trappola  # noqa: E402
+
+
+def gioca_pagata(p, g, nome, bersagli=(), **kw):
+    c = CARTE[nome]
+    p.giocatori[g].mano.append(c)
+    aggiungi_mana(p, g, dict(c.costo))
+    return abilita.gioca_magia(p, g, c, bersagli=bersagli, **kw)
+
+
+def trappola(p, g, nome, lane=0):
+    vecchio = p.giocatore_di_turno
+    p.giocatore_di_turno = g
+    aggiungi_mana(p, g, dict(CARTE[nome].costo))
+    t = piazza_trappola(p, g, CARTE[nome], lane)
+    p.giocatore_di_turno = vecchio
+    return t
+
+
+def test_obliterare_annulla_una_creatura_avversaria_mentre_viene_giocata():
+    p = base()
+    p.giocatore_di_turno = 1
+    c = CARTE["Maiale"]; p.giocatori[1].mano.append(c); aggiungi_mana(p, 1, dict(c.costo))
+    voce = annuncia(p, 1, c, lane=0)
+    p.giocatore_di_turno = 0
+    gioca_pagata(p, 0, "Obliterare", [voce])
+    risolvi_cima(p); risolvi_cima(p)
+    assert p.giocatori[1].lane[0].creature == [] and c in p.giocatori[1].cimitero
+
+
+def test_obliterare_non_annulla_una_magia():
+    p = base()
+    p.giocatore_di_turno = 1
+    voce = gioca_pagata(p, 1, "Periodo")
+    p.giocatore_di_turno = 0
+    gioca_pagata(p, 0, "Obliterare", [voce])
+    risolvi_cima(p)
+    assert not voce.annullata
+
+
+def test_necronegoziare_annulla_la_magia_il_proprietario_guadagna_il_costo_e_chi_annulla_pesca():
+    p = base(); mazzo(p, 0, "Maiale"); p.giocatori[1].vita = 10
+    p.giocatore_di_turno = 1
+    voce = gioca_pagata(p, 1, "Periodo")                   # costo totale 2
+    p.giocatore_di_turno = 0
+    gioca_pagata(p, 0, "Necronegoziare", [voce])
+    risolvi_cima(p)
+    assert voce.annullata and p.giocatori[1].vita == 12 and len(p.giocatori[0].mano) == 1
+
+
+def test_malattia_del_prione_infetta_chi_infligge_danno_letale():
+    p = base()
+    trappola(p, 1, "Malattia del prione")
+    a = crea(p, 0, 0, "Grande uomo verdura"); b = crea(p, 1, 0, "Maiale")
+    keyword.infliggi_danno(p, a, b, 1)
+    assert "Prione" in a.stati
+    assert [c.nome for c in p.giocatori[1].cimitero] == ["Malattia del prione"]
+
+
+def test_malattia_del_prione_non_scatta_senza_danno_letale():
+    p = base()
+    trappola(p, 1, "Malattia del prione")
+    a = crea(p, 0, 0, "Maiale"); b = crea(p, 1, 0, "Grande uomo verdura")
+    keyword.infliggi_danno(p, a, b, 1)
+    assert "Prione" not in a.stati
+
+
+def test_nanoparticella_dispari_scarta_a_caso_e_sacrifica_poi_resta_in_campo():
+    p = base()
+    t = trappola(p, 0, "Nanoparticella involontaria")
+    mano(p, 0, "Maiale"); mano(p, 1, "Malumaca")
+    a = crea(p, 0, 0, "Maiale"); b = crea(p, 1, 0, "Maiale")
+    p.rng.randint = lambda x, y: 3
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert p.giocatori[0].mano == [] and p.giocatori[1].mano == []
+    assert a not in p.creature() and b not in p.creature()
+    assert t in p.giocatori[0].lane[0].trappole and not t.coperta
+    crea(p, 0, 0, "Maiale")
+    p.rng.randint = lambda x, y: 4
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert len(list(p.creature(0))) == 1
+    p.rng.randint = lambda x, y: 5
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert len(list(p.creature(0))) == 0                   # la trappola resta e scatta di nuovo
+
+
+def test_rubino_dell_immortalita_raddoppia_la_vita_a_mano_vuota():
+    p = base(); p.giocatori[0].vita = 7
+    trappola(p, 0, "Rubino dell'immortalità")
+    mano(p, 0, "Maiale")
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert p.giocatori[0].vita == 7
+    p.giocatori[0].mano.clear()
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert p.giocatori[0].vita == 14
+
+
+def test_golem_schizofrenico_mantenimento_generico_ed_espande_con_danno_letale():
+    p = base()
+    gol = crea(p, 0, 0, "Golem schizofrenico")
+    assert gol.dati["mantenimento"]["costo"] == {"Generico": 1}
+    vittima = crea(p, 1, 0, "Maiale")
+    keyword.infliggi_danno(p, gol, vittima, 1)
+    assert p.giocatori[0].espansioni == 1
+
+
+def test_torturatore_distrugge_una_trappola_avversaria_e_espande():
+    p = base()
+    trappola(p, 1, "Rubino dell'immortalità")
+    p.metti_terreno(0, 0, CARTE["Lago di ghiacciavite"]).dati["entrato_turno"] = 0
+    mana(p, 0, Mente=4, Generico=1)
+    gioca(p, 0, "Torturatore di Valdiria", lane=0)
+    assert p.giocatori[1].lane[0].trappole == [] and p.giocatori[0].espansioni == 1
+
+
+def test_torturatore_in_alternativa_fa_scartare_una_carta_a_caso():
+    p = base(); mano(p, 1, "Maiale")
+    p.metti_terreno(0, 0, CARTE["Lago di ghiacciavite"]).dati["entrato_turno"] = 0
+    p.scegli = lambda p, g, tema, opzioni: "scarta" if tema == "torturatore" else opzioni[0]
+    mana(p, 0, Mente=4, Generico=1)
+    gioca(p, 0, "Torturatore di Valdiria", lane=0)
+    assert p.giocatori[1].mano == [] and p.giocatori[0].espansioni == 1
+
+
+def test_testuggine_non_si_copre_e_pesca_quando_subisce_danno_anche_se_muore():
+    p = base(); mazzo(p, 0, "Maiale", "Maiale")
+    t = crea(p, 0, 0, "Testuggine temporale")
+    s = struttura(p, 0, 0, "Granaio")
+    with pytest.raises(AzioneIllegale):
+        campo.copri(p, 0, t, s, gratis=True)
+    keyword.infliggi_danno(p, None, t, 1)
+    assert len(p.giocatori[0].mano) == 1
+
+
+def test_globo_della_piramide_impedisce_ogni_attacco_e_costa_1_vita_di_mantenimento():
+    p = base()
+    mana(p, 0, Mente=1, Generico=1)
+    gioca(p, 0, "Globo della piramide")
+    a = crea(p, 0, 0, "Maiale"); p.fase = "combattimento"
+    with pytest.raises(AzioneIllegale):
+        svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
+    emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
+    assert p.giocatori[0].vita == 21
+
+
+def test_legge_imparziale_fa_pagare_1_generico_per_attaccante():
+    p = base()
+    mana(p, 0, Mente=2, Generico=3)
+    gioca(p, 0, "Legge imparziale")
+    p.giocatori[0].mana.clear()
+    a = crea(p, 0, 0, "Maiale"); b = crea(p, 0, 1, "Maiale"); p.fase = "combattimento"
+    aggiungi_mana(p, 0, {"Generico": 1})
+    with pytest.raises(AzioneIllegale):
+        svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0), DichiarazioneAttacco(b.uid, 1)], {})
+    assert p.giocatori[0].mana.get("Generico") == 1
+    svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
+    assert p.giocatori[0].mana.get("Generico", 0) == 0
+
+
+def test_camera_di_prismi_deprime_e_impedisce_all_avversario_di_rivelare_trappole():
+    p = base()
+    s = struttura(p, 0, 0, "Camera di prismi")
+    t = trappola(p, 1, "Rubino dell'immortalità")
+    m = crea(p, 0, 0, "Maiale")
+    campo.copri(p, 0, m, s, gratis=True)
+    assert "Depressa" in m.stati
+    from paesaggio.regole.pila import rivela_trappola
+    assert rivela_trappola(p, 1, t, lambda p: None, facoltativa=True) is False and t.coperta
+    campo.scopri_forzata(p, m)
+    assert rivela_trappola(p, 1, t, lambda p: None, facoltativa=True) is True
+
+
+def test_biblioliblioteca_studia_e_da_trascendenza_e_rianimare_dopo_2_turni():
+    p = base()
+    s = struttura(p, 0, 0, "Biblioliblioteca")
+    m = crea(p, 0, 0, "Maiale")
+    campo.copri(p, 0, m, s, gratis=True)
+    m.dati["turni_coperta"] = 2
+    campo.scopri(p, 0, m)
+    assert keyword.ha_keyword(m, "Trascendenza") and keyword.ha_keyword(m, "Rianimare")
+
+
+def test_macchina_per_le_macchine_scarta_per_guardare_la_mano_e_da_ossessione():
+    p = base()
+    s = struttura(p, 0, 0, "Macchina per le macchine")
+    mano(p, 0, "Maiale")
+    abilita.usa_attivata(p, 0, s, "guarda", scelte=CARTE["Maiale"]); risolvi_cima(p)
+    assert p.giocatori[0].mano == []
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, s, "guarda", scelte=CARTE["Maiale"])
+    m = crea(p, 0, 0, "Maiale")
+    campo.copri(p, 0, m, s, gratis=True)
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    assert not keyword.ha_keyword(m, "Ossessione")
+    m.dati["turni_coperta"] = 2
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    assert keyword.ha_keyword(m, "Ossessione")
+
+
+def test_trasmigratore_si_sacrifica_per_spostare_e_scoprire_una_creatura():
+    p = base()
+    mana(p, 0, Generico=1)
+    gioca(p, 0, "Trasmigratore")
+    o = p.giocatori[0].zona_destra[0]
+    m = crea(p, 0, 0, "Maiale")
+    abilita.usa_attivata(p, 0, o, "sposta", bersagli=[m]); risolvi_cima(p)
+    assert m.lane != 0 and m in p.creature(0) and p.giocatori[0].zona_destra == []
+
+
+def test_pioggia_toglie_1_mana_del_tipo_scelto_per_3_turni():
+    from paesaggio.regole.pila import gioca_incantesimo
+    p = base("Praterie")
+    t = p.giocatori[1].lane[1].terreno
+    p.giocatori[0].mano.append(CARTE["Pioggia"]); mana(p, 0, Mente=1, Generico=2)
+    gioca_incantesimo(p, 0, CARTE["Pioggia"], t); risolvi_cima(p)
+    e = emetti(p, Evento("produzione_terreno", {"giocatore": 1, "lane": 1, "terreno": t, "mana": dict(t.carta.produzione)}))
+    atteso = dict(t.carta.produzione)
+    atteso[next(iter(atteso))] = max(0, atteso[next(iter(atteso))] - 1)
+    assert e.dati["mana"] == atteso

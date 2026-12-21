@@ -262,11 +262,17 @@ def piazza_trappola(p, g, carta, lane, token=False):
     return t
 
 
+# Regola 6.16: carte che impediscono a un giocatore di rivelare le sue Magie trappola: funzioni (p, g) -> bool.
+BLOCCHI_TRAPPOLE = []
+
+
 def rivela_trappola(p, g, trappola, effetto, facoltativa=False, permanente=False):
     """Regole 6.7, 6.16: si risolve subito, senza risposte. "Rivela" è obbligatorio; "puoi rivelare" lo
     sceglie il controllore (p.sceglie_rivelare). Dopo l'effetto va al cimitero, salvo le permanenti."""
     if not trappola.coperta or trappola.controllore != g:
         raise AzioneIllegale("6.16: la trappola non è una trappola coperta del giocatore")
+    if any(b(p, g) for b in BLOCCHI_TRAPPOLE):
+        return False
     if facoltativa and p.sceglie_rivelare is not None and not p.sceglie_rivelare(p, g, trappola):
         return False
     trappola.coperta = False

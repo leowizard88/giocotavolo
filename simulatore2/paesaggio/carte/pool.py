@@ -1,9 +1,10 @@
 """Resto del pool (Task 16): Mente, generiche e le altre carte non di uno starter."""
 from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
-from ..regole import abilita, campo, keyword
+from ..regole import abilita, campo, combattimento, keyword, pila
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, espandi_conoscenza, guadagna_vita, perdi_vita
+from ..regole.pila import SONO_MAGIE, annulla, rivela_trappola
 from ..regole.preparazione import pesca
 from ..stato import CartaInCampo, CreaturaInCampo
 from .registro import Attivata, EffettiCarta, Modificatore, carta
@@ -317,3 +318,237 @@ def _bisturi():
         primo = next(x for x in p.giocatori[g].zona_destra if x.carta.nome == "Bisturi di mana")
         return 1 if o is primo else 0                      # non si cumula con altre copie
     return EffettiCarta(riduzione_costo=sconto)
+
+
+# ==== Lotto B2 =====================================================================================
+
+def _costo_totale(c):
+    return sum(c.costo.values())
+
+
+@carta("Obliterare")
+def _obliterare():
+    def effetto(p, voce):
+        for v in voce.validi:
+            if v in p.pila and v.g != voce.g and v.tipo in ("creatura", "struttura"):
+                annulla(p, v)
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Necronegoziare")
+def _necronegoziare():
+    def effetto(p, voce):
+        for v in voce.validi:
+            if v in p.pila and v.g != voce.g and v.tipo in SONO_MAGIE:
+                annulla(p, v)
+                guadagna_vita(p, v.g, _costo_totale(v.carta), voce.carta)
+                pesca(p, voce.g)
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Malattia del prione")
+def _malattia():
+    def scatta(p, t, ev):
+        fonte, cr = ev.dati["fonte"], ev.dati["bersaglio"]
+        if not t.coperta or not isinstance(fonte, CreaturaInCampo) or not isinstance(cr, CreaturaInCampo):
+            return
+        if campo.vita_massima(cr) - cr.danno > 0:
+            return
+        rivela_trappola(p, t.controllore, t, lambda p: fonte.stati.add("Prione"))
+    return EffettiCarta(inneschi={"danno_inflitto": scatta})
+
+
+@carta("Nanoparticella involontaria")
+def _nanoparticella():
+    def effetto(p, t):
+        if p.rng.randint(1, 6) % 2 == 0:
+            return
+        for g in (p.giocatore_di_turno, 1 - p.giocatore_di_turno):
+            mano = p.giocatori[g].mano
+            if mano:
+                _scarta(p, g, p.rng.choice(mano))
+            mie = [cr for cr in p.creature(g)]
+            if mie:
+                keyword.sacrifica(p, abilita.scegli(p, g, "sacrifica", mie))
+
+    def inizio(p, t, ev):
+        if ev.dati["giocatore"] != t.controllore:
+            return
+        if t.coperta:
+            rivela_trappola(p, t.controllore, t, lambda p: effetto(p, t), permanente=True)
+        else:
+            effetto(p, t)
+    return EffettiCarta(inneschi={"inizio_turno": inizio})
+
+
+@carta("Rubino dell'immortalità")
+def _rubino():
+    def inizio(p, t, ev):
+        g = t.controllore
+        if ev.dati["giocatore"] == g and t.coperta and not p.giocatori[g].mano:
+            rivela_trappola(p, g, t, lambda p: guadagna_vita(p, g, p.giocatori[g].vita, t))
+    return EffettiCarta(inneschi={"inizio_turno": inizio})
+
+
+@carta("Golem schizofrenico")
+def _golem():
+    def entra(p, cr):
+        cr.dati["mantenimento"] = {"costo": {"Generico": 1}, "tipo": "normale", "cumulativo": False}
+
+    def letale(p, cr, ev):
+        b = ev.dati["bersaglio"]
+        if ev.dati["fonte"] is cr and isinstance(b, CreaturaInCampo) and campo.vita_massima(b) - b.danno <= 0:
+            espandi_conoscenza(p, cr.controllore)
+    return EffettiCarta(entra=entra, inneschi={"danno_inflitto": letale})
+
+
+@carta("Torturatore di Valdiria")
+def _torturatore():
+    def entra(p, cr):
+        g = cr.controllore
+        modo = abilita.scegli(p, g, "torturatore", ["trappola", "scarta"])
+        if modo == "trappola":
+            opzioni = [t for ln in p.giocatori[1 - g].lane for t in ln.trappole]
+            if opzioni:
+                t = abilita.scegli(p, g, "trappola", opzioni)
+                for ln in p.giocatori[1 - g].lane:
+                    if t in ln.trappole:
+                        ln.trappole.remove(t)
+                campo.al_cimitero(p, t)
+                emetti(p, Evento("trappola_distrutta", {"trappola": t}))
+        else:
+            mano = p.giocatori[1 - g].mano
+            if mano:
+                _scarta(p, 1 - g, p.rng.choice(mano))
+        espandi_conoscenza(p, g)
+    return EffettiCarta(entra=entra)
+
+
+def _testuggine_restrizione(p, cr, s):
+    return cr.carta.nome != "Testuggine temporale"
+
+
+if _testuggine_restrizione not in campo.RESTRIZIONI_COPERTURA:
+    campo.RESTRIZIONI_COPERTURA.append(_testuggine_restrizione)
+
+
+@carta("Testuggine temporale")
+def _testuggine():
+    def danno(p, cr, ev):
+        if ev.dati["bersaglio"] is cr:
+            pesca(p, cr.controllore)
+    return EffettiCarta(inneschi={"danno_inflitto": danno})
+
+
+def _globo_in_campo(p):
+    return any(o.carta.nome == "Globo della piramide" for gio in p.giocatori for o in gio.zona_destra)
+
+
+def _legge_in_campo(p):
+    return any(o.carta.nome == "Legge imparziale" for gio in p.giocatori for o in gio.zona_destra)
+
+
+if not getattr(combattimento, "_pool_agganciato", False):
+    combattimento.RESTRIZIONI_ATTACCO.append(lambda p, g, cr: _globo_in_campo(p))
+    combattimento.COSTI_ATTACCO.append(lambda p, g, cr: {"Generico": 1} if _legge_in_campo(p) else {})
+    combattimento._pool_agganciato = True
+
+
+@carta("Globo della piramide")
+def _globo():
+    def entra(p, o):
+        o.dati["mantenimento"] = {"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}
+    return EffettiCarta(entra=entra)
+
+
+@carta("Legge imparziale")
+def _legge():
+    return EffettiCarta()
+
+
+def _camera_blocca(p, g):
+    return any(s.carta.nome == "Camera di prismi" and s.controllore != g
+               and any("Depressa" in cr.stati for cr in s.coperte) for s in p.strutture())
+
+
+if _camera_blocca not in pila.BLOCCHI_TRAPPOLE:
+    pila.BLOCCHI_TRAPPOLE.append(_camera_blocca)
+
+
+@carta("Camera di prismi")
+def _camera():
+    def coperta(p, s, ev):
+        if ev.dati["struttura"] is s:
+            ev.dati["creatura"].stati.add("Depressa")
+    return EffettiCarta(inneschi={"creatura_coperta": coperta})
+
+
+@carta("Biblioliblioteca")
+def _biblioliblioteca():
+    def esce(p, s, ev):
+        cr = ev.dati["creatura"]
+        if ev.dati["struttura"] is not s or not ev.dati["studio"]:
+            return
+        cr.keyword |= {"Trascendenza", "Rianimare"}
+        if "Studioso" in cr.carta.sottotipi:
+            cr.attacco_perm += 1
+            cr.vita_perm += 1
+    return EffettiCarta(entra=lambda p, s: s.dati.update(studia=True), inneschi={"creatura_scoperta": esce})
+
+
+@carta("Macchina per le macchine")
+def _macchina():
+    def costo(p, g, s, scelte, esegui):
+        if scelte not in p.giocatori[g].mano:
+            return False
+        if esegui:
+            _scarta(p, g, scelte)
+        return True
+
+    def guarda(p, s, voce, scelte):
+        _guarda_mano(p, s.controllore, 1 - s.controllore)
+
+    def fine(p, s, ev):
+        if ev.dati["giocatore"] == s.controllore:
+            for cr in s.coperte:
+                if cr.dati.get("turni_coperta", 0) >= 2:
+                    cr.keyword.add("Ossessione")
+    return EffettiCarta(inneschi={"fine_turno": fine},
+                        attivate=[Attivata("guarda", guarda, una_volta_per_turno=True, costo_extra=costo)])
+
+
+@carta("Trasmigratore")
+def _trasmigratore():
+    def sposta(p, o, voce, scelte):
+        g = o.controllore
+        for cr in voce.validi:
+            if not isinstance(cr, CreaturaInCampo) or cr.controllore != g:
+                continue
+            legali = [i for i in campo.lane_legali(p, g, cr.carta, movimento=True) if i != cr.lane]
+            if not legali:
+                continue
+            nuova = campo._scegli_lane(p, g, cr.carta, legali)
+            campo.scopri_forzata(p, cr)
+            p.giocatori[g].lane[cr.lane].creature.remove(cr)
+            p.giocatori[g].lane[nuova].creature.append(cr)
+            cr.lane = nuova
+            emetti(p, Evento("creatura_spostata", {"creatura": cr}))
+    return EffettiCarta(attivate=[Attivata("sposta", sposta, rapida=True, sacrifica=True)])
+
+
+@carta("Pioggia")
+def _pioggia():
+    def piazzata(p, inc, ev):
+        if ev.dati["incantesimo"] is not inc:
+            return
+        produce = [k for k, v in ev.dati["terreno"].carta.produzione.items() if v]
+        if produce:
+            inc.dati["tipo"] = abilita.scegli(p, inc.controllore, "mana_pioggia", produce)
+
+    def meno(p, inc, ev):
+        tipo = inc.dati.get("tipo")
+        for gio in p.giocatori:
+            for ln in gio.lane:
+                if inc in ln.incantesimi and ev.dati["terreno"] is ln.terreno and tipo in ev.dati["mana"]:
+                    ev.dati["mana"][tipo] = max(0, ev.dati["mana"][tipo] - 1)
+    return EffettiCarta(inneschi={"incantesimo_piazzato": piazzata, "produzione_terreno": meno})

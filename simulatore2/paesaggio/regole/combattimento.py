@@ -58,7 +58,14 @@ def innesca_trappole(evento):
     return not evento.dati.get("sorpassare", False)
 
 
+# Regola 5.2: carte che vietano o rendono costoso dichiarare un attaccante.
+RESTRIZIONI_ATTACCO = []     # funzioni (p, g, creatura) -> bool: True se la creatura non può attaccare
+COSTI_ATTACCO = []           # funzioni (p, g, creatura) -> costo (dict) da pagare per dichiararla
+
+
 def _controlla_dichiarazione(p, g, cr, d):
+    if any(f(p, g, cr) for f in RESTRIZIONI_ATTACCO):
+        raise AzioneIllegale(f"5.2: un effetto impedisce a {cr.carta.nome} di attaccare")
     if "Attacca solo la lane frontale" in cr.carta.testo and d.lane != cr.lane:
         raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca solo la lane di fronte a sé")
     arciere = "Non può mai attaccare la lane centrale" in cr.carta.testo
@@ -110,6 +117,14 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
     for cr in possibili.values():                          # 7.9: Furiosa attacca se può
         if _ha(cr, "Furiosa") and cr.uid not in visti:
             raise AzioneIllegale(f"7.9: {cr.carta.nome} è Furiosa e deve attaccare")
+    from . import keyword as _kw
+    totale = {}
+    for d in dichiarazioni:
+        for f in COSTI_ATTACCO:
+            for k, n in f(p, g, possibili[d.attaccante_uid]).items():
+                totale[k] = totale.get(k, 0) + n
+    if totale and not _kw._puo_pagare_costo(p, g, totale):
+        raise AzioneIllegale(f"5.2: non puoi pagare il costo per dichiarare gli attaccanti {totale}")
     limite = min((n for (t, gi), n in p.limiti_attacco.items() if t == p.turno and gi == g), default=None)
     if limite is not None and len(dichiarazioni) > limite:
         raise AzioneIllegale(f"5.5: un effetto limita gli attaccanti a {limite}")
@@ -121,6 +136,8 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
         raise AzioneIllegale("5.10: l'ordine dei danni deve elencare tutti e soli gli attaccanti")
     elif prima and set(ordine[:len(prima)]) != set(prima):
         raise AzioneIllegale("5.10: una creatura che deve attaccare prima attacca prima delle altre")
+    if totale:
+        _kw._paga_costo(p, g, totale)
     p.usi_turno.add((p.turno, "combattimento"))
     p.attacchi_in_corso = [(d.attaccante_uid, d.lane) for d in dichiarazioni]
     p.scambi = []
