@@ -128,9 +128,8 @@ def _inversa(a):
     return [r[n:] for r in m]
 
 
-def regressione(righe, cresta=1.0):
-    """Minimi quadrati su righe (dict variabile -> valore, esito 0 o 1). Restituisce {variabile: (punti di vittoria
-    per unità, margine al 95%)}. Senza intercetta: con mazzi di dimensione fissa conta la differenza tra carte."""
+def _stima(righe, cresta=1.0):
+    """(posizioni, coefficienti, covarianza) dei minimi quadrati, in frazione di vittoria per unità."""
     nomi = sorted({k for x, _ in righe for k in x})
     pos = {k: i for i, k in enumerate(nomi)}
     n = len(nomi)
@@ -148,7 +147,14 @@ def regressione(righe, cresta=1.0):
     beta = [sum(inv[i][j] * xty[j] for j in range(n)) for i in range(n)]
     sse = sum((y - sum(beta[pos[k]] * v for k, v in x.items())) ** 2 for x, y in righe)
     s2 = sse / max(1, len(righe) - n)
-    return {k: (100 * beta[i], 196 * (s2 * max(inv[i][i], 0.0)) ** 0.5) for k, i in pos.items()}
+    return pos, beta, [[s2 * x for x in r] for r in inv]
+
+
+def regressione(righe, cresta=1.0):
+    """Minimi quadrati su righe (dict variabile -> valore, esito 0 o 1). Restituisce {variabile: (punti di vittoria
+    per unità, margine al 95%)}. Senza intercetta: con mazzi di dimensione fissa conta la differenza tra carte."""
+    pos, beta, cov = _stima(righe, cresta)
+    return {k: (100 * beta[i], 196 * max(cov[i][i], 0.0) ** 0.5) for k, i in pos.items()}
 
 
 @dataclass
@@ -181,16 +187,23 @@ def _regressione_gruppo(partite, gruppo):
             x["primo"] = 1 if p["primo"] == s else -1
             x["contro " + p["gruppi"][1 - s]] = 1
             righe.append((x, 1 if p["vincitore"] == s else 0))
-    return regressione(righe), presenze, copie
+    return _stima(righe), presenze, copie
 
 
 def _valori(r, gruppo, prefisso):
-    punti, presenze, copie = r
-    chiavi = [k for k in punti if k.startswith(prefisso)]
+    """I ValoreCarta delle variabili con quel prefisso, come differenza dalla media (pesata sulle copie); il margine è
+    quello della differenza, non del coefficiente da solo."""
+    (pos, beta, cov), presenze, copie = r
+    chiavi = [k for k in pos if k.startswith(prefisso)]
     if not chiavi:
         return []
-    media = sum(punti[k][0] * copie[k] for k in chiavi) / sum(copie[k] for k in chiavi)
-    return sorted((ValoreCarta(gruppo, k[len(prefisso):], punti[k][0] - media, punti[k][1], presenze[k])
+    tot = sum(copie[k] for k in chiavi)
+    peso = [(pos[k], copie[k] / tot) for k in chiavi]
+    media = sum(beta[i] * w for i, w in peso)
+    con_media = {k: sum(cov[pos[k]][i] * w for i, w in peso) for k in chiavi}
+    var_media = sum(w * sum(cov[i][j] * v for j, v in peso) for i, w in peso)
+    return sorted((ValoreCarta(gruppo, k[len(prefisso):], 100 * (beta[pos[k]] - media),
+                               196 * max(cov[pos[k]][pos[k]] - 2 * con_media[k] + var_media, 0.0) ** 0.5, presenze[k])
                    for k in chiavi), key=lambda v: -v.punti)
 
 

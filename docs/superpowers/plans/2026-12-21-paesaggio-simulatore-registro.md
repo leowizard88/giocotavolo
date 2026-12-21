@@ -181,3 +181,8 @@ Task 25: Ruling: il motivo del cambio non è la forza dell'IA ma la misura: con 
 Task 25: `Partita.copia` usa `copia_profonda` (stato.py) al posto di copy.deepcopy: stesso hash su 160 partite casuali, tempo da 13,9 a 5,9 secondi.
 Task 25: `mazzo_casuale(..., valori=)` fa mazzi competitivi (le carte migliori escono più spesso), `mazzo_migliore` fa il mazzo con i valori più alti.
 Task 25: complete (tests: 822 passed, 1 skipped)
+Task 26: difetto del metodo: il Terreno iniziale dei mazzi casuali era sempre il più produttivo, quindi il suo valore si confondeva con quello della carta (Sangue 39,7% con la prima misura, 47,9% con il Terreno iniziale estratto a caso). Ora è estratto e ha un coefficiente a parte (`valori_iniziali`).
+Task 26: nuovo modulo `esperimenti/sonde.py`: carte senza testo (costo per statistiche, una keyword alla volta, Terreni da 1 a 5 mana) per misurare la curva giusta; la regressione costo e statistiche sulle carte vere è scartata (costo con segno sbagliato: fa da sostituto del testo).
+Task 26: `restringi` (stima empirica di Bayes) avvicina a zero i valori incerti prima di costruire i mazzi competitivi.
+Task 26: bug corretto con test: il Terreno iniziale (1.7) entrava senza mantenimento e counter (Giardini superiori, Neroinina di Gulliver, Sito Test Mine Radnite). Ora emette l'evento `terreno_iniziale`.
+Task 26: semi tenuti da parte per la verifica finale, da usare una volta sola: campagne con seme 770 (770000-770999) e matrici con semi 9.700.000-9.700.999.

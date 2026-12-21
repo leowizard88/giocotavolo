@@ -56,6 +56,9 @@ def prepara_partita(formato, carte, mazzi, scelte_iniziali, seme, primo=None):
         correggi_mano_senza_terreni(p, g)
     p.giocatore_di_turno = p.primo
     p.turno = 0
+    for g in (p.primo, 1 - p.primo):          # mantenimento, counter e simili di un Terreno messo in campo
+        lane = scelte_iniziali[g][1]
+        emetti(p, Evento("terreno_iniziale", {"giocatore": g, "lane": lane, "terreno": p.giocatori[g].lane[lane].terreno}))
     p.log(f"Preparazione: inizia il giocatore {p.primo}")
     return p
 

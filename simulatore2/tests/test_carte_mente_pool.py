@@ -1111,3 +1111,20 @@ def test_stregone_non_propone_strutture_che_non_possono_coprire_la_creatura():
     mazzo(p, 0, "Maiale", "Maiale")
     crea(p, 0, 1, "Stregone della solitudine")                  # è solo nella lane: pesca, ed è la prima pesca
     assert viste and all(o is None or all(r(p, *o) for r in RESTRIZIONI_COPERTURA) for o in viste)
+
+
+def test_il_terreno_iniziale_ha_le_condizioni_di_entrata():
+    """1.7: il Terreno iniziale è messo in campo, quindi ha il suo mantenimento e i suoi counter come ogni altro."""
+    from paesaggio.config import FormatoPartita
+    from paesaggio.regole.preparazione import prepara_partita
+
+    def mazzo(terreno):
+        return [terreno, "Praterie", "Campo agricolo"] + ["Maiale"] * 4 + ["Agricoltore solitario"] * 4 + \
+            ["Bombospino"] * 4 + ["Blob di liane"] * 4 + ["Bolle d'erba"] * 4 + ["Malumaca"] * 4 + ["Omino pazzo"] * 3
+    p = prepara_partita(FormatoPartita(), CARTE, (mazzo("Giardini superiori"), mazzo("Sito Test Mine Radnite")),
+                        (("Giardini superiori", 0), ("Sito Test Mine Radnite", 1)), 1)
+    assert p.giocatori[0].lane[0].terreno.dati["mantenimento"]["tipo"] == "speciale"
+    assert p.giocatori[1].lane[1].terreno.counter["Mina"] == 6
+    q = prepara_partita(FormatoPartita(), CARTE, (mazzo("Neroinina di Gulliver"), mazzo("Mercato")),
+                        (("Neroinina di Gulliver", 2), ("Mercato", 1)), 1)
+    assert "mantenimento" in q.giocatori[0].lane[2].terreno.dati

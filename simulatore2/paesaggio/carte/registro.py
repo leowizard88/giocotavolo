@@ -162,7 +162,7 @@ def _fornitore_carte(p, evento):
         if f is not None:
             risultato.append((st.controllore, lambda p, ev, f=f, st=st: f(p, st)))
     for chiave, evento_entrata in (("oggetto", "oggetto_entrato"), ("terreno", "terreno_giocato"),
-                                   ("terreno", "terreno_sostituito")):
+                                   ("terreno", "terreno_sostituito"), ("terreno", "terreno_iniziale")):
         ogg = evento.dati.get(chiave)
         if ogg is not None and tipo == evento_entrata:
             e = _EFFETTI.get(ogg.carta.nome)

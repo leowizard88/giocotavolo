@@ -108,6 +108,7 @@ def test_i_valori_separano_carta_nel_mazzo_e_terreno_iniziale():
     inizi = {v.nome: v.punti for v in valori_iniziali(partite, "Luce")}
     assert abs(carte["T1"] - carte["T2"]) < 8
     assert inizi["T1"] - inizi["T2"] > 20
+    assert all(v.margine < 8 for v in valori_iniziali(partite, "Luce"))     # margine della differenza, non del livello
 
 
 def test_restringi_avvicina_a_zero_i_valori_incerti():
