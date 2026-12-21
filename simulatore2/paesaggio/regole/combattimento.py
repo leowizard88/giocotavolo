@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from ..errori import AzioneIllegale
 from ..eventi import Evento, emetti
 from .campo import attacco, colpisci_struttura, controlla_morti
+from .keyword import infliggi_danno
 from .pila import finestra_azioni
 from .preparazione import controlla_fine
 
@@ -26,12 +27,47 @@ def attaccanti_possibili(p, g):
             if cr.coperta_da is None and not cr.mal_evocazione and not (cr.stati & NON_ATTACCANO)]
 
 
+def _ha(cr, nome):
+    from .keyword import ha_keyword
+    return ha_keyword(cr, nome) or (nome in cr.stati)
+
+
 def difensori_possibili(p, dichiarazione):
-    """Regola 5.8: scoperta, nella lane attaccata, non Sospesa né Imprigionata, non ha già difeso."""
+    """Regola 5.8 con 7.10 (Furtivo), 7.34 (Sorpassare) e 7.37 (Trascendenza): scoperta, nella lane
+    attaccata, non Sospesa né Imprigionata, non ha già difeso."""
     cr = p.trova(dichiarazione.attaccante_uid)
+    if _ha(cr, "Sorpassare"):
+        return []
     avversario = p.giocatori[1 - cr.controllore]
-    return [c for c in avversario.lane[dichiarazione.lane].creature
-            if c.coperta_da is None and not (c.stati & NON_DIFENDONO) and not c.ha_difeso]
+    res = []
+    for c in avversario.lane[dichiarazione.lane].creature:
+        if c.coperta_da is not None or (c.stati & NON_DIFENDONO) or c.ha_difeso:
+            continue
+        if _ha(cr, "Trascendenza") and not _ha(c, "Trascendenza"):
+            continue
+        if _ha(c, "Furtivo") and cr.lane != c.lane:
+            continue
+        res.append(c)
+    return res
+
+
+def innesca_trappole(evento):
+    """Regola 7.34: le Magie trappola della lane attaccata non scattano per l'attacco di un Sorpassare."""
+    return not evento.dati.get("sorpassare", False)
+
+
+def _controlla_dichiarazione(p, g, cr, d):
+    if d.lane != cr.lane and not _ha(cr, "Furtivo"):
+        raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca la lane di fronte a sé, non la {d.lane + 1}")
+    terreno = p.giocatori[1 - g].lane[d.lane].terreno
+    if terreno is not None and "Solo creature con Trascendenza possono attaccare questa lane" in terreno.carta.testo \
+            and not _ha(cr, "Trascendenza"):
+        raise AzioneIllegale(f"7.37: solo creature con Trascendenza attaccano la lane {d.lane + 1}")
+    if d.bersaglio != "giocatore":
+        if _ha(cr, "Sorpassare"):
+            raise AzioneIllegale("7.34: chi ha Sorpassare attacca direttamente il giocatore, non una Struttura")
+        if not any(s.uid == d.bersaglio for s in p.giocatori[1 - g].lane[d.lane].strutture):
+            raise AzioneIllegale("5.14: il bersaglio deve essere una Struttura della lane attaccata")
 
 
 def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
@@ -53,11 +89,10 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
         cr = possibili.get(d.attaccante_uid)
         if cr is None:
             raise AzioneIllegale(f"5.2: la creatura {d.attaccante_uid} non può attaccare")
-        if d.lane != cr.lane:
-            raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca la lane di fronte a sé, non la {d.lane + 1}")
-        if d.bersaglio != "giocatore" and \
-                not any(s.uid == d.bersaglio for s in p.giocatori[1 - g].lane[d.lane].strutture):
-            raise AzioneIllegale("5.14: il bersaglio deve essere una Struttura della lane attaccata")
+        _controlla_dichiarazione(p, g, cr, d)
+    for cr in possibili.values():                          # 7.9: Furiosa attacca se può
+        if _ha(cr, "Furiosa") and cr.uid not in visti:
+            raise AzioneIllegale(f"7.9: {cr.carta.nome} è Furiosa e deve attaccare")
     uids = [d.attaccante_uid for d in dichiarazioni]
     if ordine is None:
         ordine = list(uids)
@@ -72,47 +107,74 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
 
 
 def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
-    # Passo 2, effetti dell'attacco (5.7).
-    for d in dichiarazioni:
-        emetti(p, Evento("attacco_dichiarato", {"attacco": d, "attaccante": possibili[d.attaccante_uid],
-                                                "giocatore": g, "lane": d.lane}))
-        if p.esito is not None:
+    if not _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, 0):
+        return
+    # Regola 7.6: dopo tutti i primi scambi, il secondo attacco di chi ha Doppio colpo (passi 5.7 a 5.12).
+    doppi = [d for d in dichiarazioni if d.attaccante_uid in possibili
+             and p.trova(d.attaccante_uid) is possibili[d.attaccante_uid]
+             and _ha(possibili[d.attaccante_uid], "Doppio colpo")]
+    if doppi:
+        secondi = []
+        for d in doppi:
+            bers = d.bersaglio
+            if bers != "giocatore" and not any(s.uid == bers for s in p.giocatori[1 - g].lane[d.lane].strutture):
+                bers = "giocatore"                         # la Struttura è caduta
+            secondi.append(DichiarazioneAttacco(d.attaccante_uid, d.lane, bers, d.annullato))
+        if not _ondata(p, g, secondi, possibili, scelte_difesa, [d.attaccante_uid for d in secondi], 1):
             return
+    emetti(p, Evento("fine_combattimento", {"giocatore": g}))   # passo 6 (5.13)
+
+
+def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
+    """Passi 5.7-5.12 per un attacco (w=0) o per il secondo attacco di Doppio colpo (w=1).
+    Restituisce False se la partita è finita."""
+    for d in dichiarazioni:                                # passo 2, effetti dell'attacco (5.7)
+        cr = possibili[d.attaccante_uid]
+        emetti(p, Evento("attacco_dichiarato", {"attacco": d, "attaccante": cr, "giocatore": g,
+                                                "lane": d.lane, "secondo": bool(w),
+                                                "sorpassare": _ha(cr, "Sorpassare")}))
+        if p.esito is not None:
+            return False
     controlla_morti(p)
     if controlla_fine(p) is not None:
-        return
+        return False
     validi = {d.attaccante_uid: d for d in dichiarazioni
               if not d.annullato and p.trova(d.attaccante_uid) is possibili[d.attaccante_uid]
               and "Sospesa" not in possibili[d.attaccante_uid].stati}
-    # Passo 3, difensori (5.8).
-    difese = {}
+    difese = {}                                            # passo 3, difensori (5.8)
     if validi:
-        scelte = scelte_difesa(p, list(validi.values())) if callable(scelte_difesa) else scelte_difesa
+        callable_ = callable(scelte_difesa)
+        scelte = scelte_difesa(p, list(validi.values())) if callable_ else scelte_difesa
         for uid, d in validi.items():
             scelta = scelte.get(uid)
             if isinstance(scelta, (list, tuple)):
-                if len(scelta) > 1:
-                    raise AzioneIllegale("5.8: contro ogni attaccante difende al massimo una creatura")
-                scelta = scelta[0] if scelta else None
+                massimo = 2 if _ha(possibili[uid], "Doppio colpo") else 1
+                if len(scelta) > massimo:
+                    raise AzioneIllegale("5.8: contro ogni attacco difende al massimo una creatura")
+                i = 0 if callable_ else w
+                scelta = scelta[i] if len(scelta) > i else None
+            elif w and not callable_:
+                scelta = None                              # un solo difensore indicato: vale per il primo attacco
             if scelta is None:
                 continue
             if scelta.ha_difeso:
-                raise AzioneIllegale(f"5.8: {scelta.carta.nome} ha già difeso in questo combattimento")
+                regola = "7.6" if w else "5.8"
+                raise AzioneIllegale(f"{regola}: {scelta.carta.nome} ha già difeso in questo combattimento")
+            if _ha(possibili[uid], "Sorpassare"):
+                raise AzioneIllegale("7.34: contro un attaccante con Sorpassare nessuno può difendere")
             if not any(c is scelta for c in difensori_possibili(p, d)):
                 raise AzioneIllegale(f"5.8: {scelta.carta.nome} non può difendere questo attacco")
             scelta.ha_difeso = True
             difese[uid] = scelta
-    # Passo 4, risposte (5.9).
-    finestra_azioni(p)
+    finestra_azioni(p)                                     # passo 4, risposte (5.9)
     if p.esito is not None:
-        return
-    # Passo 5, danno, uno scambio alla volta (5.10).
-    for uid in ordine:
+        return False
+    for uid in ordine:                                     # passo 5, danno, uno scambio alla volta (5.10)
         d = validi.get(uid)
         if d is None:
             continue
         cr = possibili[uid]
-        if p.trova(uid) is not cr:                          # 5.11: l'attaccante ha lasciato il campo
+        if p.trova(uid) is not cr:                         # 5.11: l'attaccante ha lasciato il campo
             continue
         if uid in difese:
             dif = difese[uid]
@@ -120,28 +182,30 @@ def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
                 _scambio(p, cr, dif)
         else:
             _non_difeso(p, g, cr, d)
-        controlla_morti(p)                                  # 5.12
+        controlla_morti(p)                                 # 5.12
         if controlla_fine(p) is not None:
-            return
-    # Passo 6 (5.13).
-    emetti(p, Evento("fine_combattimento", {"giocatore": g}))
+            return False
+    return True
 
 
 def _scambio(p, cr, dif):
-    """Regola 5.10: danno a vicenda, nello stesso momento; l'eccesso si perde."""
+    """Regole 5.10 e 7.26: danno a vicenda nello stesso momento; con Primo colpo prima chi lo ha, e se
+    l'avversario muore non c'è danno di risposta. L'eccesso si perde."""
+    primo_cr, primo_dif = _ha(cr, "Primo colpo"), _ha(dif, "Primo colpo")
     da_cr, da_dif = attacco(cr), attacco(dif)
-    _danno(p, cr, dif, da_cr)
-    _danno(p, dif, cr, da_dif)
-
-
-def _danno(p, fonte, creatura, n):
-    if n > 0:
-        creatura.danno += n
-        emetti(p, Evento("danno_inflitto", {"fonte": fonte, "bersaglio": creatura, "quantita": n}))
+    if primo_cr == primo_dif:
+        infliggi_danno(p, cr, dif, da_cr, combattimento=True)
+        infliggi_danno(p, dif, cr, da_dif, combattimento=True)
+        return
+    prima, seconda, n1, n2 = (cr, dif, da_cr, da_dif) if primo_cr else (dif, cr, da_dif, da_cr)
+    infliggi_danno(p, prima, seconda, n1, combattimento=True)
+    controlla_morti(p)
+    if p.trova(seconda.uid) is seconda and seconda.coperta_da is None:
+        infliggi_danno(p, seconda, prima, n2, combattimento=True)
 
 
 def _non_difeso(p, g, cr, d):
-    """Regole 5.10, 5.11 e 5.14."""
+    """Regole 5.10, 5.11, 5.14 e 7.7."""
     n = attacco(cr)
     if d.bersaglio != "giocatore":
         s = next((s for s in p.giocatori[1 - g].lane[d.lane].strutture if s.uid == d.bersaglio), None)
@@ -149,8 +213,10 @@ def _non_difeso(p, g, cr, d):
             if n >= 1:
                 colpisci_struttura(p, s, cr)
             return
-    if n > 0:                                               # 5.15: danno diretto
+    if n > 0:                                              # 5.15: danno diretto
         gio = p.giocatori[1 - g]
         gio.vita -= n
+        if _ha(cr, "Drenaggio"):                           # 7.7: vale anche per il danno diretto
+            p.giocatori[g].vita += n
         emetti(p, Evento("danno_diretto", {"fonte": cr, "giocatore": 1 - g, "quantita": n}))
         emetti(p, Evento("vita_persa", {"giocatore": 1 - g, "quantita": n, "pagata": False}))
