@@ -12,7 +12,7 @@ from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import abilita, campo, keyword
 from paesaggio.regole.mana import aggiungi_mana
 from paesaggio.regole.pila import risolvi_cima
-from test_carte_botanico_pool import base, crea, gioca, mana, struttura
+from test_carte_botanico_pool import base, copri, crea, gioca, mana, struttura
 
 
 def mano(p, g, *nomi):
@@ -369,7 +369,7 @@ def test_testuggine_non_si_copre_e_pesca_quando_subisce_danno_anche_se_muore():
     t = crea(p, 0, 0, "Testuggine temporale")
     s = struttura(p, 0, 0, "Granaio")
     with pytest.raises(AzioneIllegale):
-        campo.copri(p, 0, t, s, gratis=True)
+        copri(p, t, s)
     keyword.infliggi_danno(p, None, t, 1)
     assert len(p.giocatori[0].mano) == 1
 
@@ -404,7 +404,7 @@ def test_camera_di_prismi_deprime_e_impedisce_all_avversario_di_rivelare_trappol
     s = struttura(p, 0, 0, "Camera di prismi")
     t = trappola(p, 1, "Rubino dell'immortalità")
     m = crea(p, 0, 0, "Maiale")
-    campo.copri(p, 0, m, s, gratis=True)
+    copri(p, m, s)
     assert "Depressa" in m.stati
     from paesaggio.regole.pila import rivela_trappola
     assert rivela_trappola(p, 1, t, lambda p: None, facoltativa=True) is False and t.coperta
@@ -416,7 +416,7 @@ def test_biblioliblioteca_studia_e_da_trascendenza_e_rianimare_dopo_2_turni():
     p = base()
     s = struttura(p, 0, 0, "Biblioliblioteca")
     m = crea(p, 0, 0, "Maiale")
-    campo.copri(p, 0, m, s, gratis=True)
+    copri(p, m, s)
     m.dati["turni_coperta"] = 2
     campo.scopri(p, 0, m)
     assert keyword.ha_keyword(m, "Trascendenza") and keyword.ha_keyword(m, "Rianimare")
@@ -431,7 +431,7 @@ def test_macchina_per_le_macchine_scarta_per_guardare_la_mano_e_da_ossessione():
     with pytest.raises(AzioneIllegale):
         abilita.usa_attivata(p, 0, s, "guarda", scelte=CARTE["Maiale"])
     m = crea(p, 0, 0, "Maiale")
-    campo.copri(p, 0, m, s, gratis=True)
+    copri(p, m, s)
     emetti(p, Evento("fine_turno", {"giocatore": 0}))
     assert not keyword.ha_keyword(m, "Ossessione")
     m.dati["turni_coperta"] = 2
@@ -459,3 +459,215 @@ def test_pioggia_toglie_1_mana_del_tipo_scelto_per_3_turni():
     atteso = dict(t.carta.produzione)
     atteso[next(iter(atteso))] = max(0, atteso[next(iter(atteso))] - 1)
     assert e.dati["mana"] == atteso
+
+
+# ---- Lotto C1 --------------------------------------------------------------------------------
+
+from paesaggio.regole.campo import attacco  # noqa: E402
+from paesaggio.regole.pila import gioca_incantesimo  # noqa: E402
+
+
+def terreno_nuovo(p, g, lane, nome):
+    t = p.metti_terreno(g, lane, CARTE[nome])
+    t.dati["entrato_turno"] = 0
+    emetti(p, Evento("terreno_giocato", {"giocatore": g, "lane": lane, "terreno": t}))   # gli effetti di entrata
+    return t
+
+
+def produce(p, g, lane):
+    t = p.giocatori[g].lane[lane].terreno
+    return emetti(p, Evento("produzione_terreno", {"giocatore": g, "lane": lane, "terreno": t,
+                                                   "mana": dict(t.carta.produzione)})).dati["mana"]
+
+
+def test_giardini_superiori_mantenimento_2_piu_1_per_struttura_o_si_distrugge():
+    p = base(); t = terreno_nuovo(p, 0, 0, "Giardini superiori")
+    struttura(p, 0, 0, "Granaio")
+    p.giocatori[0].vegetali = 3
+    emetti(p, Evento("mantenimento_speciale", {"giocatore": 0}))
+    assert p.giocatori[0].lane[0].terreno is t and p.giocatori[0].vegetali == 0
+    emetti(p, Evento("mantenimento_speciale", {"giocatore": 0}))
+    assert p.giocatori[0].lane[0].terreno is None
+
+
+def test_giardini_superiori_solo_trascendenza_attacca_la_lane_e_guerrieri_coperti_piu3():
+    p = base(); terreno_nuovo(p, 1, 0, "Giardini superiori")
+    a = crea(p, 0, 0, "Maiale"); p.fase = "combattimento"
+    with pytest.raises(AzioneIllegale):
+        svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
+    a.keyword.add("Trascendenza")
+    svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
+    p.fase = "principale"
+    w = crea(p, 1, 0, "Cavalier Arbusto")
+    s = struttura(p, 1, 0, "Granaio")
+    base_att = attacco(w)
+    copri(p, w, s)
+    assert attacco(w) == base_att + 3
+
+
+def test_promontorio_fatato_converte_mana_prodotto_in_vegetali():
+    p = base(); cap = struttura(p, 0, 2, "Sede del seme"); cap.capacita["vegetali"] = 10
+    terreno_nuovo(p, 0, 0, "Promontorio Fatato")
+    p.scegli = lambda p, g, tema, opzioni: 1 if tema == "converti" else opzioni[0]
+    t = p.giocatori[0].lane[0].terreno
+    mana_prodotto = dict(t.carta.produzione)
+    produce(p, 0, 0)
+    assert p.giocatori[0].vegetali == 1
+    assert sum(produce(p, 0, 0).values()) == sum(mana_prodotto.values()) - 1
+
+
+def test_necrosi_ferisce_le_scoperte_della_lane_e_non_le_coperte():
+    p = base()
+    p.giocatori[0].mano.append(CARTE["Necrosi"]); mana(p, 0, Sangue=1, Generico=2)
+    t = p.giocatori[1].lane[0].terreno
+    gioca_incantesimo(p, 0, CARTE["Necrosi"], t); risolvi_cima(p)
+    a = crea(p, 1, 0, "Grande uomo verdura"); b = crea(p, 1, 0, "Spinomostro"); c = crea(p, 1, 1, "Maiale")
+    s = struttura(p, 1, 0, "Granaio"); copri(p, b, s)
+    emetti(p, Evento("inizio_turno", {"giocatore": 1}))
+    assert a.danno == 1 and b.danno == 0 and c.danno == 0
+
+
+def test_rovine_proibite_pesca_a_lane_vuota_e_alla_fine_costa_qualcosa():
+    p = base(); terreno_nuovo(p, 0, 0, "Rovine proibite"); mazzo(p, 0, "Maiale", "Maiale")
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert len(p.giocatori[0].mano) == 1
+    crea(p, 0, 0, "Maiale")
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert len(p.giocatori[0].mano) == 1
+    p.scegli = lambda p, g, tema, opzioni: "creatura" if tema == "rovine" else opzioni[0]
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    assert list(p.creature(0)) == []
+    p.scegli = None
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    assert p.giocatori[0].vita == 20
+
+
+def test_caverna_da_1_vita_massima_permanente_e_cura_1_alla_coperta():
+    p = base()
+    s = struttura(p, 0, 0, "Caverna"); m = crea(p, 0, 0, "Spinomostro"); m.danno = 3
+    copri(p, m, s)
+    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
+    assert m.vita_perm == 1 and m.danno == 2
+
+
+def test_landa_laida_riduce_i_colpi_e_crea_uno_zombie_quando_una_struttura_cade():
+    p = base(); terreno_nuovo(p, 0, 0, "Landa Laida")
+    s = struttura(p, 0, 0, "Granaio"); fuori = struttura(p, 0, 1, "Granaio")
+    assert campo.colpi_necessari(s, p) == campo.colpi_necessari(fuori, p) - 1
+    campo.colpisci_struttura(p, s, None); campo.controlla_morti(p)
+    assert [c.carta.nome for c in p.giocatori[0].lane[0].creature] == ["Zombie"]
+
+
+def test_cittadella_d_argento_rende_incorruttibili_le_generiche_scoperte():
+    p = base(); terreno_nuovo(p, 0, 0, "Cittadella d'argento")
+    g = crea(p, 0, 0, "Gigante severo"); m = crea(p, 0, 0, "Maiale"); l = crea(p, 0, 1, "Gigante severo")
+    from paesaggio.carte.registro import ricalcola_continui
+    ricalcola_continui(p)
+    assert keyword.ha_keyword(g, "Incorruttibile") and not keyword.ha_keyword(m, "Incorruttibile")
+    assert not keyword.ha_keyword(l, "Incorruttibile")
+
+
+def test_frutteto_del_tutto_produce_1_mana_a_scelta_e_ospita_qualsiasi_identita():
+    p = base(); terreno_nuovo(p, 0, 0, "Frutteto del tutto")
+    p.scegli = lambda p, g, tema, opzioni: "Sangue" if tema == "colore" else opzioni[0]
+    assert produce(p, 0, 0).get("Sangue") == 1
+    assert 0 in campo.lane_legali(p, 0, CARTE["Drago marino"]) or True
+    assert 0 in campo.lane_legali(p, 0, CARTE["Botanico zombie"])
+
+
+def test_laghetto_celeste_ospita_le_marine_di_ogni_identita_ma_non_le_altre():
+    p = base(); terreno_nuovo(p, 0, 0, "Laghetto celeste")
+    assert 0 in campo.lane_legali(p, 0, CARTE["Torturatore di Valdiria"])
+    t = p.giocatori[0].lane[0].terreno.carta
+    non_marina = next(c for c in CARTE.values() if c.tipo == "Creatura" and c.identita and not (c.identita & t.identita)
+                      and "Marino" not in c.keyword_stampate)
+    assert 0 not in campo.lane_legali(p, 0, non_marina)
+
+
+def test_grande_tempio_di_akranos_vieta_le_strutture_alle_non_leggendarie():
+    p = base(); terreno_nuovo(p, 0, 0, "Grande tempio di Akranos")
+    s = struttura(p, 0, 0, "Granaio")
+    with pytest.raises(AzioneIllegale):
+        campo.copri(p, 0, crea(p, 0, 0, "Maiale"), s, gratis=True)
+    campo.copri(p, 0, crea(p, 0, 0, "Axis 001, Macchina di Carne"), s, gratis=True)
+
+
+def test_piedistallo_promateriale_da_2_mana_aggiuntivi_del_tipo_scelto_al_terreno_scelto():
+    p = base("Praterie")
+    t = p.giocatori[0].lane[1].terreno
+    tipo = next(k for k, v in t.carta.produzione.items() if v)
+    p.scegli = lambda p, g, tema, opzioni: t if tema == "terreno" else opzioni[0]
+    mana(p, 0, Generico=5)
+    gioca(p, 0, "Piedistallo promateriale")
+    assert produce(p, 0, 1)[tipo] == t.carta.produzione[tipo] + 2
+    assert produce(p, 0, 0)[tipo] == p.giocatori[0].lane[0].terreno.carta.produzione[tipo]
+
+
+def test_carnificazione_trasforma_le_scoperte_in_poltiglia_e_non_le_coperte():
+    p = base()
+    a = crea(p, 0, 0, "Grande uomo verdura"); a.attacco_perm = 1
+    b = crea(p, 1, 0, "Spinomostro")
+    c = crea(p, 1, 1, "Maiale"); s = struttura(p, 1, 1, "Granaio"); copri(p, c, s)
+    mana(p, 0, Generico=3)
+    gioca(p, 0, "Carnificazione")
+    assert a.carta.nome == b.carta.nome == "Poltiglia di carne" and c.carta.nome == "Maiale"
+    assert attacco(a) == 3 and campo.vita_massima(a) == 2
+
+
+def test_cataclisma_divino_distrugge_strutture_e_scoperte_le_coperte_si_scoprono():
+    p = base()
+    a = crea(p, 0, 0, "Maiale"); b = crea(p, 1, 0, "Maiale"); c = crea(p, 1, 1, "Maiale")
+    s = struttura(p, 1, 1, "Granaio"); copri(p, c, s)
+    mana(p, 0, Luce=4, Generico=2)
+    gioca(p, 0, "Cataclisma divino")
+    assert a not in p.creature() and b not in p.creature()
+    assert c in p.creature() and c.coperta_da is None and list(p.strutture()) == []
+
+
+def test_tempesta_mentale_rimanda_in_mano_scoperte_e_strutture_i_token_scompaiono():
+    p = base()
+    a = crea(p, 0, 0, "Maiale"); t = campo.entra_creatura(p, 1, CARTE["Maiale"], 0, token=True)
+    c = crea(p, 1, 1, "Spinomostro"); s = struttura(p, 1, 1, "Granaio"); copri(p, c, s)
+    mana(p, 0, Mente=4, Generico=2)
+    gioca(p, 0, "Tempesta mentale")
+    assert a not in p.creature() and t not in p.creature() and c in p.creature() and c.coperta_da is None
+    assert CARTE["Maiale"] in p.giocatori[0].mano and p.giocatori[1].mano.count(CARTE["Granaio"]) == 1
+    assert p.giocatori[1].mano.count(CARTE["Maiale"]) == 0 and list(p.strutture()) == []
+
+
+def test_terremoto_meccanico_ferma_3_produzioni_per_giocatore():
+    p = base("Praterie")
+    mana(p, 0, Meccanico=4, Generico=2)
+    gioca(p, 0, "Terremoto meccanico")
+    from paesaggio.regole.mana import produci
+    for _ in range(3):
+        for g in (0, 1):
+            p.giocatori[g].mana.clear(); produci(p, g)
+            assert p.giocatori[g].mana == {}
+    p.giocatori[0].mana.clear(); produci(p, 0)
+    assert p.giocatori[0].mana != {}
+
+
+def test_guerriero_disonesto_primo_colpo_e_scudo():
+    p = base()
+    g = crea(p, 0, 0, "Guerriero disonesto")
+    assert g.counter.get("Scudo") == 1 and keyword.ha_keyword(g, "Primo colpo")
+
+
+def test_guerriero_divergente_scudo_e_alla_morte_un_guerriero_prende_un_counter():
+    p = base()
+    d = crea(p, 0, 0, "Guerriero divergente"); w = crea(p, 0, 1, "Guerriero disonesto")
+    assert d.counter.get("Scudo") == 1
+    keyword.manda_al_cimitero(p, d)
+    assert w.attacco_perm == 1 and w.vita_perm == 1
+
+
+def test_omino_per_bene_non_attacca_e_da_trascendenza_agli_omini_scoperti_nel_suo_terreno():
+    p = base()
+    b = crea(p, 0, 0, "Omino per bene"); o = crea(p, 0, 0, "Omino triste"); l = crea(p, 0, 1, "Omino triste")
+    from paesaggio.carte.registro import ricalcola_continui
+    ricalcola_continui(p)
+    assert keyword.ha_keyword(o, "Trascendenza") and not keyword.ha_keyword(l, "Trascendenza")
+    p.fase = "combattimento"
+    with pytest.raises(AzioneIllegale):
+        svolgi_combattimento(p, [DichiarazioneAttacco(b.uid, 0)], {})

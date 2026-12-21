@@ -119,6 +119,7 @@ class Partita:
     cicli: list = field(default_factory=list)           # catene infinite registrate (seme, turno, eventi)
     usi_turno: set = field(default_factory=set)   # 6.4: (turno, chiave) già usati
     trappola_in_risoluzione: bool = False         # 6.7
+    effetti: dict = field(default_factory=dict)   # effetti globali a durata (per esempio i Terreni che non producono)
 
     @classmethod
     def nuova(cls, formato, carte, seme):

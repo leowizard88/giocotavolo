@@ -76,7 +76,8 @@ class CartaDef:
     @property
     def ospita_tutti(self):
         """Un Terreno che ospita creature di qualsiasi identità di mana (Viadotto qualunque)."""
-        return self.tipo == "Terreno" and "qualsiasi identità di mana" in self.testo
+        return self.tipo == "Terreno" and "qualsiasi identità di mana" in self.testo \
+            and "creature Marine di qualsiasi identità" not in self.testo
 
     @property
     def terreno_anche_normale(self):

@@ -3,7 +3,7 @@ from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, combattimento, keyword, pila
 from ..regole.keyword import infliggi_danno
-from ..regole.mana import aggiungi_mana, espandi_conoscenza, guadagna_vita, perdi_vita
+from ..regole.mana import aggiungi_mana, aggiungi_vegetali, espandi_conoscenza, guadagna_vita, perdi_vita
 from ..regole.pila import SONO_MAGIE, annulla, rivela_trappola
 from ..regole.preparazione import pesca
 from ..stato import CartaInCampo, CreaturaInCampo
@@ -449,7 +449,7 @@ def _legge_in_campo(p):
 
 
 if not getattr(combattimento, "_pool_agganciato", False):
-    combattimento.RESTRIZIONI_ATTACCO.append(lambda p, g, cr: _globo_in_campo(p))
+    combattimento.RESTRIZIONI_ATTACCO.append(lambda p, g, cr, d: _globo_in_campo(p))
     combattimento.COSTI_ATTACCO.append(lambda p, g, cr: {"Generico": 1} if _legge_in_campo(p) else {})
     combattimento._pool_agganciato = True
 
@@ -552,3 +552,296 @@ def _pioggia():
                 if inc in ln.incantesimi and ev.dati["terreno"] is ln.terreno and tipo in ev.dati["mana"]:
                     ev.dati["mana"][tipo] = max(0, ev.dati["mana"][tipo] - 1)
     return EffettiCarta(inneschi={"incantesimo_piazzato": piazzata, "produzione_terreno": meno})
+
+
+# ==== Lotto C1: Terreni, Strutture e magie globali =============================================
+
+def _lane_di(p, o):
+    """(giocatore, lane) di un Terreno o altro oggetto in lane."""
+    for g in (0, 1):
+        for i, ln in enumerate(p.giocatori[g].lane):
+            if ln.terreno is o:
+                return g, i
+            if o in ln.incantesimi:
+                return g, i
+    return None, None
+
+
+def _distruggi_struttura(p, s):
+    s.colpi = campo.colpi_necessari(s, p)
+    campo._cade(p, s)
+
+
+def _forma(p, cr, nome):
+    """Una creatura diventa un'altra carta e perde tutte le abilità; i counter restano."""
+    keyword.trasforma(p, cr, p.carte[nome])
+    cr.keyword.clear()
+    for chiave in ("mantenimento", "attivate_extra", "attivate_turno", "keyword_turno"):
+        cr.dati.pop(chiave, None)
+
+
+def _terreno_in(p, s):
+    return p.giocatori[s.controllore].lane[s.lane].terreno
+
+
+def _giardini_mantenimento(p, t):
+    g, i = _lane_di(p, t)
+    return {"vegetali": 2 + (len(p.giocatori[g].lane[i].strutture) if g is not None else 0)}
+
+
+@carta("Giardini superiori")
+def _giardini():
+    def entra(p, t):
+        t.dati["mantenimento"] = {"costo": {}, "costo_fn": _giardini_mantenimento, "tipo": "speciale",
+                                  "cumulativo": False}
+
+    def piu3(p, t, cr):
+        g, i = _lane_di(p, t)
+        if cr.coperta_da is not None and cr.controllore == g and cr.lane == i and "Guerriero" in cr.carta.sottotipi:
+            return {"attacco": 3}
+    return EffettiCarta(entra=entra, continui=[Modificatore(piu3, solo_scoperte=False)])
+
+
+def _giardini_restrizione(p, g, cr, d):
+    t = p.giocatori[1 - g].lane[d.lane].terreno
+    return t is not None and t.carta.nome == "Giardini superiori" and not keyword.ha_keyword(cr, "Trascendenza")
+
+
+@carta("Promontorio Fatato")
+def _promontorio():
+    def converti(p, t, ev):
+        if ev.dati["terreno"] is not t:
+            return
+        totale = sum(ev.dati["mana"].values())
+        if not totale:
+            return
+        n = abilita.scegli(p, t.controllore, "converti", list(range(totale, -1, -1)))
+        for k in list(ev.dati["mana"]):
+            togli = min(n, ev.dati["mana"][k])
+            ev.dati["mana"][k] -= togli
+            n -= togli
+            if togli and ev.dati["mana"][k] == 0:
+                del ev.dati["mana"][k]
+        convertiti = totale - sum(ev.dati["mana"].values())
+        if convertiti:
+            aggiungi_vegetali(p, t.controllore, convertiti)
+    return EffettiCarta(inneschi={"produzione_terreno": converti})
+
+
+@carta("Necrosi")
+def _necrosi():
+    def inizio(p, inc, ev):
+        g, i = _lane_di(p, inc)
+        if g is None or ev.dati["giocatore"] != g:
+            return
+        for cr in list(p.giocatori[g].lane[i].creature):
+            if cr.coperta_da is None:
+                infliggi_danno(p, inc, cr, 1)
+    return EffettiCarta(inneschi={"inizio_turno": inizio})
+
+
+@carta("Rovine proibite")
+def _rovine():
+    def inizio(p, t, ev):
+        g, i = _lane_di(p, t)
+        if g is None or ev.dati["giocatore"] != g:
+            return
+        ln = p.giocatori[g].lane[i]
+        if not ln.creature and not ln.strutture:
+            pesca(p, g)
+
+    def fine(p, t, ev):
+        g, i = _lane_di(p, t)
+        if g is None or ev.dati["giocatore"] != g:
+            return
+        opzioni = ["vita"]
+        if list(p.creature(g)):
+            opzioni.append("creatura")
+        if list(p.strutture(g)):
+            opzioni.append("struttura")
+        scelta = abilita.scegli(p, g, "rovine", opzioni)
+        if scelta == "creatura":
+            keyword.distruggi(p, abilita.scegli(p, g, "distruggi", list(p.creature(g))), t)
+        elif scelta == "struttura":
+            _distruggi_struttura(p, abilita.scegli(p, g, "distruggi", list(p.strutture(g))))
+        else:
+            perdi_vita(p, g, 2)
+    return EffettiCarta(inneschi={"inizio_turno": inizio, "fine_turno": fine})
+
+
+@carta("Caverna")
+def _caverna():
+    def inizio(p, s, ev):
+        if ev.dati["giocatore"] == s.controllore:
+            for cr in s.coperte:
+                cr.vita_perm += 1
+                campo.cura_creatura(p, cr, 1)
+    return EffettiCarta(inneschi={"inizio_turno": inizio})
+
+
+def _landa_meno_colpi(p, s):
+    t = _terreno_in(p, s)
+    return -1 if t is not None and t.carta.nome == "Landa Laida" else 0
+
+
+if _landa_meno_colpi not in campo.MODIFICHE_COLPI:
+    campo.MODIFICHE_COLPI.append(_landa_meno_colpi)
+
+
+@carta("Landa Laida")
+def _landa():
+    def zombie(p, t, ev):
+        s = ev.dati["struttura"]
+        g, i = _lane_di(p, t)
+        if g is not None and s.controllore == g and s.lane == i:
+            campo.entra_creatura(p, g, p.carte["Zombie"], i, token=True)
+    return EffettiCarta(inneschi={"struttura_caduta": zombie})
+
+
+@carta("Cittadella d'argento")
+def _cittadella():
+    def incorruttibile(p, t, cr):
+        g, i = _lane_di(p, t)
+        if cr.controllore == g and cr.lane == i and not cr.carta.identita:
+            return {"keyword": {"Incorruttibile"}}
+    return EffettiCarta(continui=[Modificatore(incorruttibile)])
+
+
+@carta("Frutteto del tutto")
+def _frutteto():
+    def piu(p, t, ev):
+        if ev.dati["terreno"] is t:
+            colore = abilita.scegli(p, t.controllore, "colore", ELEMENTI)
+            ev.dati["mana"][colore] = ev.dati["mana"].get(colore, 0) + 1
+    return EffettiCarta(inneschi={"produzione_terreno": piu})
+
+
+@carta("Laghetto celeste")
+def _laghetto():
+    return EffettiCarta()
+
+
+def _tempio_restrizione(p, cr, s):
+    t = _terreno_in(p, s)
+    return t is None or t.carta.nome != "Grande tempio di Akranos" or cr.carta.leggendaria
+
+
+if _tempio_restrizione not in campo.RESTRIZIONI_COPERTURA:
+    campo.RESTRIZIONI_COPERTURA.append(_tempio_restrizione)
+
+
+@carta("Grande tempio di Akranos")
+def _grande_tempio():
+    return EffettiCarta()
+
+
+@carta("Piedistallo promateriale")
+def _piedistallo():
+    def entra(p, o):
+        g = o.controllore
+        terreni = [ln.terreno for gio in p.giocatori for ln in gio.lane if ln.terreno is not None]
+        if not terreni:
+            return
+        t = abilita.scegli(p, g, "terreno", terreni)
+        tipi = [k for k, v in t.carta.produzione.items() if v]
+        if tipi:
+            o.dati["terreno_uid"] = t.uid
+            o.dati["tipo"] = abilita.scegli(p, g, "tipo_mana", tipi)
+
+    def piu(p, o, ev):
+        if ev.dati["terreno"].uid == o.dati.get("terreno_uid"):
+            tipo = o.dati["tipo"]
+            ev.dati["mana"][tipo] = ev.dati["mana"].get(tipo, 0) + 2
+    return EffettiCarta(entra=entra, inneschi={"produzione_terreno": piu})
+
+
+@carta("Carnificazione")
+def _carnificazione():
+    def effetto(p, voce):
+        for cr in [c for c in p.creature() if c.coperta_da is None]:
+            _forma(p, cr, "Poltiglia di carne")
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Poltiglia di carne")
+def _poltiglia():
+    return EffettiCarta()
+
+
+@carta("Cataclisma divino")
+def _cataclisma():
+    def effetto(p, voce):
+        condannate = [c for c in p.creature() if c.coperta_da is None]
+        for s in list(p.strutture()):
+            _distruggi_struttura(p, s)                    # le coperte si scoprono e sopravvivono
+        for cr in condannate:
+            if p.trova(cr.uid) is cr:
+                keyword.distruggi(p, cr, voce.carta)
+    return EffettiCarta(effetto=effetto)
+
+
+def _in_mano(p, oggetto):
+    p.giocatori[oggetto.proprietario].mano.append(oggetto.carta)
+
+
+@carta("Tempesta mentale")
+def _tempesta():
+    def effetto(p, voce):
+        scoperte = [c for c in p.creature() if c.coperta_da is None]
+        for s in list(p.strutture()):
+            ln = p.giocatori[s.controllore].lane[s.lane]
+            keyword.nota_distruzione(p, s.controllore, s.lane)
+            for cr in list(s.coperte):
+                campo.scopri_forzata(p, cr)
+            s.coperte = []
+            ln.strutture.remove(s)
+            _in_mano(p, s)
+        for cr in scoperte:
+            p.giocatori[cr.controllore].lane[cr.lane].creature.remove(cr)
+            if not cr.token:
+                _in_mano(p, cr)
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Terremoto meccanico")
+def _terremoto():
+    def effetto(p, voce):
+        p.effetti["senza_produzione"] = {0: 3, 1: 3}
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Guerriero disonesto")
+def _guerriero_disonesto():
+    return EffettiCarta(entra=lambda p, cr: cr.counter.__setitem__("Scudo", cr.counter.get("Scudo", 0) + 1))
+
+
+@carta("Guerriero divergente")
+def _guerriero_divergente():
+    def muore(p, cr):
+        g = cr.controllore
+        guerrieri = sorted((c for c in p.creature() if c is not cr and c.coperta_da is None
+                            and "Guerriero" in c.carta.sottotipi), key=lambda c: c.controllore != g)
+        if guerrieri:
+            b = abilita.scegli(p, g, "guerriero", guerrieri)
+            b.attacco_perm += 1
+            b.vita_perm += 1
+    return EffettiCarta(entra=lambda p, cr: cr.counter.__setitem__("Scudo", cr.counter.get("Scudo", 0) + 1),
+                        muore=muore)
+
+
+def _per_bene_restrizione(p, g, cr, d):
+    return cr.carta.nome == "Omino per bene"
+
+
+if _per_bene_restrizione not in combattimento.RESTRIZIONI_ATTACCO:
+    combattimento.RESTRIZIONI_ATTACCO.append(_per_bene_restrizione)
+if _giardini_restrizione not in combattimento.RESTRIZIONI_ATTACCO:
+    combattimento.RESTRIZIONI_ATTACCO.append(_giardini_restrizione)
+
+
+@carta("Omino per bene")
+def _omino_per_bene():
+    def trascendenza(p, o, cr):
+        if "Omino" in cr.carta.sottotipi and cr.controllore == o.controllore and cr.lane == o.lane:
+            return {"keyword": {"Trascendenza"}}
+    return EffettiCarta(continui=[Modificatore(trascendenza)])

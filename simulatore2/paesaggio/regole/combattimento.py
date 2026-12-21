@@ -59,12 +59,12 @@ def innesca_trappole(evento):
 
 
 # Regola 5.2: carte che vietano o rendono costoso dichiarare un attaccante.
-RESTRIZIONI_ATTACCO = []     # funzioni (p, g, creatura) -> bool: True se la creatura non può attaccare
+RESTRIZIONI_ATTACCO = []     # funzioni (p, g, creatura, dichiarazione) -> bool: True se non può attaccare
 COSTI_ATTACCO = []           # funzioni (p, g, creatura) -> costo (dict) da pagare per dichiararla
 
 
 def _controlla_dichiarazione(p, g, cr, d):
-    if any(f(p, g, cr) for f in RESTRIZIONI_ATTACCO):
+    if any(f(p, g, cr, d) for f in RESTRIZIONI_ATTACCO):
         raise AzioneIllegale(f"5.2: un effetto impedisce a {cr.carta.nome} di attaccare")
     if "Attacca solo la lane frontale" in cr.carta.testo and d.lane != cr.lane:
         raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca solo la lane di fronte a sé")

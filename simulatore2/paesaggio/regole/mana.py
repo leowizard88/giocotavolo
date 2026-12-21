@@ -139,6 +139,10 @@ def espandi_conoscenza(p, g):
 
 def produci(p, g):
     """Regola 4.3: producono i Terreni già in campo all'inizio del turno."""
+    senza = p.effetti.get("senza_produzione", {})
+    if senza.get(g, 0) > 0:                            # un effetto a durata: questa fase Produzioni è saltata
+        senza[g] -= 1
+        return
     for i, ln in enumerate(p.giocatori[g].lane):
         t = ln.terreno
         if t is None or t.dati.get("entrato_turno", -1) >= p.turno:

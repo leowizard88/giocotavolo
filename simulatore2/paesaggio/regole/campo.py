@@ -148,17 +148,22 @@ def entra_struttura(p, g, carta, lane):
     return s
 
 
-def colpi_necessari(s):
+# Regola 4.9: carte che cambiano i colpi necessari a una Struttura: funzioni (p, struttura) -> variazione.
+MODIFICHE_COLPI = []
+
+
+def colpi_necessari(s, p=None):
     """Regole 4.8 e 4.9: 2 colpi, 3 per una Struttura Difensiva, almeno 1."""
     base = 3 if s.carta.difensiva else 2
-    return max(1, base + s.colpi_extra)
+    extra = sum(f(p, s) for f in MODIFICHE_COLPI) if p is not None else 0
+    return max(1, base + s.colpi_extra + extra)
 
 
 def colpisci_struttura(p, s, fonte):
     """Regola 4.8: un colpo è un singolo evento di danno, di qualsiasi entità e fonte."""
     s.colpi += 1
     emetti(p, Evento("struttura_colpita", {"struttura": s, "fonte": fonte}))
-    if s.colpi >= colpi_necessari(s):
+    if s.colpi >= colpi_necessari(s, p):
         _cade(p, s)
 
 
@@ -173,7 +178,7 @@ def _cade(p, s):
     if s not in ln.strutture:
         return
     if any(f(p, s) for f in PREVENZIONI_STRUTTURA):
-        s.colpi = max(0, colpi_necessari(s) - 1)
+        s.colpi = max(0, colpi_necessari(s, p) - 1)
         return
     from . import keyword as kw
     kw.nota_distruzione(p, s.controllore, s.lane)
@@ -203,6 +208,8 @@ def lane_legali(p, g, carta, movimento=False):
             legali.append(i)
         elif t.ospita_tutti:
             legali.append(i)
+        elif "Marino" in carta.keyword_stampate and "creature Marine di qualsiasi identità" in t.testo:
+            legali.append(i)                           # Laghetto celeste: le Marine ovunque
         elif not carta.identita or carta.identita & t.identita \
                 or (movimento and "ignorando l'identità di mana" in carta.testo) \
                 or "Può essere giocata su qualsiasi Terreno" in carta.testo:   # spostamento, controllo, testo
@@ -261,7 +268,7 @@ def controlla_morti(p):
     esaminate = set()
     while True:
         for s in list(p.strutture()):
-            if s.colpi >= colpi_necessari(s):
+            if s.colpi >= colpi_necessari(s, p):
                 _cade(p, s)
         morte = next((cr for cr in p.creature()
                       if cr.uid not in esaminate and vita_massima(cr) - cr.danno <= 0), None)

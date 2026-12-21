@@ -272,7 +272,12 @@ def struttura(p, g, lane, nome):
 
 
 def copri(p, cr, s):
-    campo.copri(p, cr.controllore, cr, s, gratis=True)
+    vecchio = (p.giocatore_di_turno, p.fase)
+    p.giocatore_di_turno, p.fase = cr.controllore, "principale"
+    try:
+        campo.copri(p, cr.controllore, cr, s, gratis=True)
+    finally:
+        p.giocatore_di_turno, p.fase = vecchio
 
 
 def test_arciere_di_mais_e_una_carta_senza_effetti_propri():
