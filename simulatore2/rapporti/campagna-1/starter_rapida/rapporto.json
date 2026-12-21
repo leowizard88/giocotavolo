@@ -1,0 +1,505 @@
+{
+ "risultati": {
+  "misure": {
+   "partite": 21000,
+   "durata_mediana": 8.0,
+   "primo_vince_pct": 50.03333333333333,
+   "primo_vince_margine": 0.6762640978745463,
+   "turni_a_vuoto_pct": 12.601189979783571,
+   "mana_rovinato_pct": 1.1081190572647333,
+   "rimonte_pct": 17.907692307692308,
+   "rimonte_campione": 3250,
+   "interazione_media": 1.9543333333333333,
+   "stallo_pct": 0.5047619047619047,
+   "fine": {
+    "mazzo": 0.34285714285714286,
+    "testo": 0.02857142857142857,
+    "vita": 99.62857142857143
+   }
+  },
+  "per_mazzo": {
+   "Botanico": [
+    49.98,
+    1.3859291802512854
+   ],
+   "Mente": [
+    48.98,
+    1.3856408769490023
+   ],
+   "Sangue": [
+    30.68,
+    1.2782859745894108
+   ],
+   "Luce": [
+    74.32,
+    1.2109366659045386
+   ],
+   "Meccanico": [
+    65.82,
+    1.3147283786516515
+   ],
+   "Omini": [
+    30.22,
+    1.2728692113929065
+   ]
+  },
+  "coppie": {
+   "Botanico contro Botanico": {
+    "partite": 1000,
+    "vittorie_a": 511,
+    "vittorie_b": 489,
+    "pareggi": 0,
+    "perc_a": 51.1,
+    "margine_a": 3.0982820504273008,
+    "vittorie_primo": 506,
+    "partite_decise": 1000
+   },
+   "Botanico contro Mente": {
+    "partite": 1000,
+    "vittorie_a": 514,
+    "vittorie_b": 486,
+    "pareggi": 0,
+    "perc_a": 51.4,
+    "margine_a": 3.097817048180864,
+    "vittorie_primo": 509,
+    "partite_decise": 1000
+   },
+   "Botanico contro Sangue": {
+    "partite": 1000,
+    "vittorie_a": 657,
+    "vittorie_b": 343,
+    "pareggi": 0,
+    "perc_a": 65.7,
+    "margine_a": 2.942292306348912,
+    "vittorie_primo": 476,
+    "partite_decise": 1000
+   },
+   "Botanico contro Luce": {
+    "partite": 1000,
+    "vittorie_a": 300,
+    "vittorie_b": 700,
+    "pareggi": 0,
+    "perc_a": 30.0,
+    "margine_a": 2.84030984225313,
+    "vittorie_primo": 459,
+    "partite_decise": 1000
+   },
+   "Botanico contro Meccanico": {
+    "partite": 1000,
+    "vittorie_a": 368,
+    "vittorie_b": 632,
+    "pareggi": 0,
+    "perc_a": 36.8,
+    "margine_a": 2.989086752839402,
+    "vittorie_primo": 526,
+    "partite_decise": 1000
+   },
+   "Botanico contro Omini": {
+    "partite": 1000,
+    "vittorie_a": 660,
+    "vittorie_b": 340,
+    "pareggi": 0,
+    "perc_a": 66.0,
+    "margine_a": 2.936077383176404,
+    "vittorie_primo": 482,
+    "partite_decise": 1000
+   },
+   "Mente contro Mente": {
+    "partite": 1000,
+    "vittorie_a": 499,
+    "vittorie_b": 501,
+    "pareggi": 0,
+    "perc_a": 49.9,
+    "margine_a": 3.0990259088945997,
+    "vittorie_primo": 518,
+    "partite_decise": 1000
+   },
+   "Mente contro Sangue": {
+    "partite": 1000,
+    "vittorie_a": 680,
+    "vittorie_b": 320,
+    "pareggi": 0,
+    "perc_a": 68.0,
+    "margine_a": 2.8912491418070494,
+    "vittorie_primo": 510,
+    "partite_decise": 1000
+   },
+   "Mente contro Luce": {
+    "partite": 1000,
+    "vittorie_a": 249,
+    "vittorie_b": 751,
+    "pareggi": 0,
+    "perc_a": 24.9,
+    "margine_a": 2.680252522431422,
+    "vittorie_primo": 511,
+    "partite_decise": 1000
+   },
+   "Mente contro Meccanico": {
+    "partite": 1000,
+    "vittorie_a": 341,
+    "vittorie_b": 659,
+    "pareggi": 0,
+    "perc_a": 34.1,
+    "margine_a": 2.938163559776753,
+    "vittorie_primo": 515,
+    "partite_decise": 1000
+   },
+   "Mente contro Omini": {
+    "partite": 1000,
+    "vittorie_a": 693,
+    "vittorie_b": 307,
+    "pareggi": 0,
+    "perc_a": 69.3,
+    "margine_a": 2.858853339365278,
+    "vittorie_primo": 456,
+    "partite_decise": 1000
+   },
+   "Sangue contro Sangue": {
+    "partite": 1000,
+    "vittorie_a": 488,
+    "vittorie_b": 512,
+    "pareggi": 0,
+    "perc_a": 48.8,
+    "margine_a": 3.0981394571581182,
+    "vittorie_primo": 538,
+    "partite_decise": 1000
+   },
+   "Sangue contro Luce": {
+    "partite": 1000,
+    "vittorie_a": 148,
+    "vittorie_b": 852,
+    "pareggi": 0,
+    "perc_a": 14.8,
+    "margine_a": 2.200932515094454,
+    "vittorie_primo": 498,
+    "partite_decise": 1000
+   },
+   "Sangue contro Meccanico": {
+    "partite": 1000,
+    "vittorie_a": 177,
+    "vittorie_b": 823,
+    "pareggi": 0,
+    "perc_a": 17.7,
+    "margine_a": 2.3656071389814497,
+    "vittorie_primo": 511,
+    "partite_decise": 1000
+   },
+   "Sangue contro Omini": {
+    "partite": 1000,
+    "vittorie_a": 546,
+    "vittorie_b": 454,
+    "pareggi": 0,
+    "perc_a": 54.6,
+    "margine_a": 3.085889133458945,
+    "vittorie_primo": 478,
+    "partite_decise": 1000
+   },
+   "Luce contro Luce": {
+    "partite": 1000,
+    "vittorie_a": 557,
+    "vittorie_b": 443,
+    "pareggi": 0,
+    "perc_a": 55.7,
+    "margine_a": 3.0788287409337984,
+    "vittorie_primo": 495,
+    "partite_decise": 1000
+   },
+   "Luce contro Meccanico": {
+    "partite": 1000,
+    "vittorie_a": 616,
+    "vittorie_b": 384,
+    "pareggi": 0,
+    "perc_a": 61.6,
+    "margine_a": 3.014477451234293,
+    "vittorie_primo": 514,
+    "partite_decise": 1000
+   },
+   "Luce contro Omini": {
+    "partite": 1000,
+    "vittorie_a": 797,
+    "vittorie_b": 203,
+    "pareggi": 0,
+    "perc_a": 79.7,
+    "margine_a": 2.4930629867694876,
+    "vittorie_primo": 516,
+    "partite_decise": 1000
+   },
+   "Meccanico contro Meccanico": {
+    "partite": 1000,
+    "vittorie_a": 507,
+    "vittorie_b": 493,
+    "pareggi": 0,
+    "perc_a": 50.7,
+    "margine_a": 3.0987283869355187,
+    "vittorie_primo": 523,
+    "partite_decise": 1000
+   },
+   "Meccanico contro Omini": {
+    "partite": 1000,
+    "vittorie_a": 793,
+    "vittorie_b": 207,
+    "pareggi": 0,
+    "perc_a": 79.3,
+    "margine_a": 2.511179964877069,
+    "vittorie_primo": 498,
+    "partite_decise": 1000
+   },
+   "Omini contro Omini": {
+    "partite": 1000,
+    "vittorie_a": 489,
+    "vittorie_b": 511,
+    "pareggi": 0,
+    "perc_a": 48.9,
+    "margine_a": 3.0982820504273008,
+    "vittorie_primo": 468,
+    "partite_decise": 1000
+   }
+  },
+  "secondi": 1169.5588994026184
+ },
+ "segnalazioni": [
+  {
+   "tipo": "rotta",
+   "oggetto": "Agricoltore solitario con Mecenate erbivoro",
+   "numeri": {
+    "vittorie_con_la_coppia": 72.27779365533009,
+    "mazzo": "Botanico",
+    "vittorie": 3499
+   },
+   "seme_esempio": 0,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "Becchino Benson con Fumatore incallito",
+   "numeri": {
+    "vittorie_con_la_coppia": 73.99368587213891,
+    "mazzo": "Sangue",
+    "vittorie": 2534
+   },
+   "seme_esempio": 5047,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "Becchino Benson con Muro di carne",
+   "numeri": {
+    "vittorie_con_la_coppia": 70.40252565114443,
+    "mazzo": "Sangue",
+    "vittorie": 2534
+   },
+   "seme_esempio": 8074,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "Becchino Benson con Ragno delle fogne",
+   "numeri": {
+    "vittorie_con_la_coppia": 71.66535122336228,
+    "mazzo": "Sangue",
+    "vittorie": 2534
+   },
+   "seme_esempio": 8074,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "Becchino Benson con Zombo",
+   "numeri": {
+    "vittorie_con_la_coppia": 81.21546961325967,
+    "mazzo": "Sangue",
+    "vittorie": 2534
+   },
+   "seme_esempio": 5047,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "Fumatore incallito con Zombo",
+   "numeri": {
+    "vittorie_con_la_coppia": 75.73007103393844,
+    "mazzo": "Sangue",
+    "vittorie": 2534
+   },
+   "seme_esempio": 5047,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "G.R. Imperfect Machine con Ingegnere",
+   "numeri": {
+    "vittorie_con_la_coppia": 73.52598461896994,
+    "mazzo": "Meccanico",
+    "vittorie": 4291
+   },
+   "seme_esempio": 4,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "Muro di carne con Zombo",
+   "numeri": {
+    "vittorie_con_la_coppia": 71.66535122336228,
+    "mazzo": "Sangue",
+    "vittorie": 2534
+   },
+   "seme_esempio": 6056,
+   "regole": []
+  },
+  {
+   "tipo": "rotta",
+   "oggetto": "Ragno delle fogne con Zombo",
+   "numeri": {
+    "vittorie_con_la_coppia": 72.65193370165746,
+    "mazzo": "Sangue",
+    "vittorie": 2534
+   },
+   "seme_esempio": 6056,
+   "regole": []
+  },
+  {
+   "tipo": "lenta",
+   "oggetto": "partite giocate: partite in stallo",
+   "numeri": {
+    "stallo_pct": 0.5047619047619047
+   },
+   "seme_esempio": 89801,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Architettare",
+   "numeri": {
+    "partite_in_mano": 3119,
+    "partite_giocata": 70,
+    "percentuale_giocata": 2.2443090734209683
+   },
+   "seme_esempio": 3,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Contratto vampirico",
+   "numeri": {
+    "partite_in_mano": 3768,
+    "partite_giocata": 184,
+    "percentuale_giocata": 4.883227176220807
+   },
+   "seme_esempio": 6056,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Duplicazione",
+   "numeri": {
+    "partite_in_mano": 3120,
+    "partite_giocata": 17,
+    "percentuale_giocata": 0.5448717948717948
+   },
+   "seme_esempio": 4041,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Omino rosso",
+   "numeri": {
+    "partite_in_mano": 4932,
+    "partite_giocata": 0,
+    "percentuale_giocata": 0.0
+   },
+   "seme_esempio": 1014,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Porta sul futuro",
+   "numeri": {
+    "partite_in_mano": 3337,
+    "partite_giocata": 20,
+    "percentuale_giocata": 0.5993407252022775
+   },
+   "seme_esempio": 1,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Regolatore MKULTRA",
+   "numeri": {
+    "partite_in_mano": 3230,
+    "partite_giocata": 1,
+    "percentuale_giocata": 0.030959752321981424
+   },
+   "seme_esempio": 5,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Ritorno all'humus",
+   "numeri": {
+    "partite_in_mano": 3113,
+    "partite_giocata": 123,
+    "percentuale_giocata": 3.9511725024092517
+   },
+   "seme_esempio": 1009,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Sacrificio del sangue",
+   "numeri": {
+    "partite_in_mano": 3809,
+    "partite_giocata": 161,
+    "percentuale_giocata": 4.226831189288527
+   },
+   "seme_esempio": 1011,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "Stampante di omini",
+   "numeri": {
+    "partite_in_mano": 3168,
+    "partite_giocata": 152,
+    "percentuale_giocata": 4.797979797979798
+   },
+   "seme_esempio": 5,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "keyword Comitato",
+   "numeri": {
+    "partite": 21000
+   },
+   "seme_esempio": null,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "keyword Drenaggio",
+   "numeri": {
+    "partite": 21000
+   },
+   "seme_esempio": null,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "keyword Furiosa",
+   "numeri": {
+    "partite": 21000
+   },
+   "seme_esempio": null,
+   "regole": []
+  },
+  {
+   "tipo": "inutile",
+   "oggetto": "keyword Marino",
+   "numeri": {
+    "partite": 21000
+   },
+   "seme_esempio": null,
+   "regole": []
+  }
+ ]
+}

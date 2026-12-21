@@ -1,0 +1,2566 @@
+{
+ "risultati": {
+  "secondi": 691.0657851696014,
+  "formati": {
+   "vita 22, mazzo 30, mano 5, il primo pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 8.0,
+     "primo_vince_pct": 49.285714285714285,
+     "primo_vince_margine": 2.7605554996534063,
+     "turni_a_vuoto_pct": 12.28789592760181,
+     "mana_rovinato_pct": 0.9535160905840286,
+     "rimonte_pct": 22.448979591836736,
+     "rimonte_campione": 196,
+     "interazione_media": 2.034920634920635,
+     "stallo_pct": 0.3968253968253968,
+     "fine": {
+      "mazzo": 0.23809523809523808,
+      "vita": 99.76190476190476
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      53.333333333333336,
+      5.645445230613069
+     ],
+     "Mente": [
+      49.333333333333336,
+      5.657529679469129
+     ],
+     "Sangue": [
+      31.0,
+      5.233603729744925
+     ],
+     "Luce": [
+      71.33333333333333,
+      5.117175378258191
+     ],
+     "Meccanico": [
+      65.0,
+      5.39741913634038
+     ],
+     "Omini": [
+      30.0,
+      5.185672569686598
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 42,
+      "vittorie_b": 18,
+      "pareggi": 0,
+      "perc_a": 70.0,
+      "margine_a": 11.595516374875247,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 25,
+      "vittorie_b": 35,
+      "pareggi": 0,
+      "perc_a": 41.666666666666664,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 17,
+      "vittorie_b": 43,
+      "pareggi": 0,
+      "perc_a": 28.333333333333332,
+      "margine_a": 11.402179778608286,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 41,
+      "vittorie_b": 19,
+      "pareggi": 0,
+      "perc_a": 68.33333333333333,
+      "margine_a": 11.7705816590597,
+      "vittorie_primo": 23,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 25,
+      "vittorie_b": 35,
+      "pareggi": 0,
+      "perc_a": 41.666666666666664,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 38,
+      "vittorie_b": 22,
+      "pareggi": 0,
+      "perc_a": 63.333333333333336,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 22,
+      "vittorie_b": 38,
+      "pareggi": 0,
+      "perc_a": 36.666666666666664,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 42,
+      "vittorie_b": 18,
+      "pareggi": 0,
+      "perc_a": 70.0,
+      "margine_a": 11.595516374875247,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 35,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 9,
+      "vittorie_b": 51,
+      "pareggi": 0,
+      "perc_a": 15.0,
+      "margine_a": 9.03515356814703,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 9,
+      "vittorie_b": 51,
+      "pareggi": 0,
+      "perc_a": 15.0,
+      "margine_a": 9.03515356814703,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 43,
+      "vittorie_b": 17,
+      "pareggi": 0,
+      "perc_a": 71.66666666666667,
+      "margine_a": 11.402179778608286,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 49,
+      "vittorie_b": 11,
+      "pareggi": 0,
+      "perc_a": 81.66666666666667,
+      "margine_a": 9.79092172107142,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 26,
+      "vittorie_b": 34,
+      "pareggi": 0,
+      "perc_a": 43.333333333333336,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 22, mazzo 30, mano 5, il primo non pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 8.0,
+     "primo_vince_pct": 41.98412698412698,
+     "primo_vince_margine": 2.72512719779648,
+     "turni_a_vuoto_pct": 13.892604624498375,
+     "mana_rovinato_pct": 1.1909487892020643,
+     "rimonte_pct": 15.789473684210526,
+     "rimonte_campione": 190,
+     "interazione_media": 1.8349206349206348,
+     "stallo_pct": 0.5555555555555556,
+     "fine": {
+      "mazzo": 0.15873015873015872,
+      "vita": 99.84126984126983
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      54.333333333333336,
+      5.636743530588351
+     ],
+     "Mente": [
+      47.0,
+      5.647838996760915
+     ],
+     "Sangue": [
+      31.333333333333332,
+      5.248941424142021
+     ],
+     "Luce": [
+      70.33333333333333,
+      5.169046276384784
+     ],
+     "Meccanico": [
+      64.66666666666667,
+      5.4091370709062145
+     ],
+     "Omini": [
+      32.333333333333336,
+      5.293075336561773
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 20,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 45,
+      "vittorie_b": 15,
+      "pareggi": 0,
+      "perc_a": 75.0,
+      "margine_a": 10.956733089748969,
+      "vittorie_primo": 18,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 25,
+      "vittorie_b": 35,
+      "pareggi": 0,
+      "perc_a": 41.666666666666664,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 22,
+      "vittorie_b": 38,
+      "pareggi": 0,
+      "perc_a": 36.666666666666664,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 36,
+      "vittorie_b": 24,
+      "pareggi": 0,
+      "perc_a": 60.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 24,
+      "vittorie_b": 36,
+      "pareggi": 0,
+      "perc_a": 40.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 22,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 20,
+      "vittorie_b": 40,
+      "pareggi": 0,
+      "perc_a": 33.333333333333336,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 21,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 40,
+      "vittorie_b": 20,
+      "pareggi": 0,
+      "perc_a": 66.66666666666667,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 25,
+      "vittorie_b": 35,
+      "pareggi": 0,
+      "perc_a": 41.666666666666664,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 11,
+      "vittorie_b": 49,
+      "pareggi": 0,
+      "perc_a": 18.333333333333332,
+      "margine_a": 9.79092172107142,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 12,
+      "vittorie_b": 48,
+      "pareggi": 0,
+      "perc_a": 20.0,
+      "margine_a": 10.121396478088716,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 30,
+      "vittorie_b": 30,
+      "pareggi": 0,
+      "perc_a": 50.0,
+      "margine_a": 12.651745597610894,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 39,
+      "vittorie_b": 21,
+      "pareggi": 0,
+      "perc_a": 65.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 20,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 48,
+      "vittorie_b": 12,
+      "pareggi": 0,
+      "perc_a": 80.0,
+      "margine_a": 10.121396478088714,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 23,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 48,
+      "vittorie_b": 12,
+      "pareggi": 0,
+      "perc_a": 80.0,
+      "margine_a": 10.121396478088714,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 29,
+      "vittorie_b": 31,
+      "pareggi": 0,
+      "perc_a": 48.333333333333336,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 20, mazzo 40, mano 5, il primo pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 7.0,
+     "primo_vince_pct": 53.01587301587302,
+     "primo_vince_margine": 2.7558104223034405,
+     "turni_a_vuoto_pct": 14.446904987873037,
+     "mana_rovinato_pct": 0.9565563969709048,
+     "rimonte_pct": 18.51851851851852,
+     "rimonte_campione": 135,
+     "interazione_media": 1.8507936507936509,
+     "stallo_pct": 0.31746031746031744,
+     "fine": {
+      "vita": 100.0
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      60.666666666666664,
+      5.527781739808741
+     ],
+     "Mente": [
+      46.0,
+      5.639897871415759
+     ],
+     "Sangue": [
+      50.333333333333336,
+      5.657906902602633
+     ],
+     "Luce": [
+      61.333333333333336,
+      5.510767587859917
+     ],
+     "Meccanico": [
+      56.666666666666664,
+      5.607513478129804
+     ],
+     "Omini": [
+      25.0,
+      4.9
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 37,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 45,
+      "vittorie_b": 15,
+      "pareggi": 0,
+      "perc_a": 75.0,
+      "margine_a": 10.956733089748969,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 19,
+      "vittorie_b": 41,
+      "pareggi": 0,
+      "perc_a": 31.666666666666668,
+      "margine_a": 11.7705816590597,
+      "vittorie_primo": 40,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 19,
+      "vittorie_b": 41,
+      "pareggi": 0,
+      "perc_a": 31.666666666666668,
+      "margine_a": 11.7705816590597,
+      "vittorie_primo": 39,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 40,
+      "vittorie_b": 20,
+      "pareggi": 0,
+      "perc_a": 66.66666666666667,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 24,
+      "vittorie_b": 36,
+      "pareggi": 0,
+      "perc_a": 40.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 29,
+      "vittorie_b": 31,
+      "pareggi": 0,
+      "perc_a": 48.333333333333336,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 48,
+      "vittorie_b": 12,
+      "pareggi": 0,
+      "perc_a": 80.0,
+      "margine_a": 10.121396478088714,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 29,
+      "vittorie_b": 31,
+      "pareggi": 0,
+      "perc_a": 48.333333333333336,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 45,
+      "vittorie_b": 15,
+      "pareggi": 0,
+      "perc_a": 75.0,
+      "margine_a": 10.956733089748969,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 29,
+      "vittorie_b": 31,
+      "pareggi": 0,
+      "perc_a": 48.333333333333336,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 47,
+      "vittorie_b": 13,
+      "pareggi": 0,
+      "perc_a": 78.33333333333333,
+      "margine_a": 10.424369596358405,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 29,
+      "vittorie_b": 31,
+      "pareggi": 0,
+      "perc_a": 48.333333333333336,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 20, mazzo 40, mano 5, il primo non pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 7.0,
+     "primo_vince_pct": 45.55555555555556,
+     "primo_vince_margine": 2.749908590574562,
+     "turni_a_vuoto_pct": 16.00289645184649,
+     "mana_rovinato_pct": 1.15399920413848,
+     "rimonte_pct": 19.548872180451127,
+     "rimonte_campione": 133,
+     "interazione_media": 1.869047619047619,
+     "stallo_pct": 0.31746031746031744,
+     "fine": {
+      "vita": 100.0
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      61.0,
+      5.519410113408859
+     ],
+     "Mente": [
+      47.0,
+      5.647838996760915
+     ],
+     "Sangue": [
+      51.0,
+      5.65690091834743
+     ],
+     "Luce": [
+      57.666666666666664,
+      5.591123706044814
+     ],
+     "Meccanico": [
+      57.666666666666664,
+      5.591123706044814
+     ],
+     "Omini": [
+      25.666666666666668,
+      4.942787997191988
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 19,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 37,
+      "vittorie_b": 23,
+      "pareggi": 0,
+      "perc_a": 61.666666666666664,
+      "margine_a": 12.30251705651839,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 47,
+      "vittorie_b": 13,
+      "pareggi": 0,
+      "perc_a": 78.33333333333333,
+      "margine_a": 10.424369596358405,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 43,
+      "vittorie_b": 17,
+      "pareggi": 0,
+      "perc_a": 71.66666666666667,
+      "margine_a": 11.402179778608286,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 27,
+      "vittorie_b": 33,
+      "pareggi": 0,
+      "perc_a": 45.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 28,
+      "vittorie_b": 32,
+      "pareggi": 0,
+      "perc_a": 46.666666666666664,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 28,
+      "vittorie_b": 32,
+      "pareggi": 0,
+      "perc_a": 46.666666666666664,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 41,
+      "vittorie_b": 19,
+      "pareggi": 0,
+      "perc_a": 68.33333333333333,
+      "margine_a": 11.7705816590597,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 22,
+      "vittorie_b": 38,
+      "pareggi": 0,
+      "perc_a": 36.666666666666664,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 25, mazzo 30, mano 6, il primo pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 8.0,
+     "primo_vince_pct": 50.23809523809524,
+     "primo_vince_margine": 2.760805929926269,
+     "turni_a_vuoto_pct": 11.0765287440498,
+     "mana_rovinato_pct": 0.9126984126984127,
+     "rimonte_pct": 19.776119402985074,
+     "rimonte_campione": 268,
+     "interazione_media": 2.226984126984127,
+     "stallo_pct": 0.47619047619047616,
+     "fine": {
+      "mazzo": 0.7936507936507936,
+      "vita": 99.2063492063492
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      52.666666666666664,
+      5.64997992785684
+     ],
+     "Mente": [
+      48.333333333333336,
+      5.654888412954137
+     ],
+     "Sangue": [
+      31.666666666666668,
+      5.263964144873948
+     ],
+     "Luce": [
+      75.33333333333333,
+      4.878027773902375
+     ],
+     "Meccanico": [
+      64.66666666666667,
+      5.4091370709062145
+     ],
+     "Omini": [
+      27.333333333333332,
+      5.043236820696568
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 45,
+      "vittorie_b": 15,
+      "pareggi": 0,
+      "perc_a": 75.0,
+      "margine_a": 10.956733089748969,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 20,
+      "vittorie_b": 40,
+      "pareggi": 0,
+      "perc_a": 33.333333333333336,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 40,
+      "vittorie_b": 20,
+      "pareggi": 0,
+      "perc_a": 66.66666666666667,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 35,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 37,
+      "vittorie_b": 23,
+      "pareggi": 0,
+      "perc_a": 61.666666666666664,
+      "margine_a": 12.30251705651839,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 16,
+      "vittorie_b": 44,
+      "pareggi": 0,
+      "perc_a": 26.666666666666668,
+      "margine_a": 11.189624824081623,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 20,
+      "vittorie_b": 40,
+      "pareggi": 0,
+      "perc_a": 33.333333333333336,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 44,
+      "vittorie_b": 16,
+      "pareggi": 0,
+      "perc_a": 73.33333333333333,
+      "margine_a": 11.189624824081625,
+      "vittorie_primo": 35,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 11,
+      "vittorie_b": 49,
+      "pareggi": 0,
+      "perc_a": 18.333333333333332,
+      "margine_a": 9.79092172107142,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 10,
+      "vittorie_b": 50,
+      "pareggi": 0,
+      "perc_a": 16.666666666666668,
+      "margine_a": 9.430054396763888,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 36,
+      "vittorie_b": 24,
+      "pareggi": 0,
+      "perc_a": 60.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 42,
+      "vittorie_b": 18,
+      "pareggi": 0,
+      "perc_a": 70.0,
+      "margine_a": 11.595516374875247,
+      "vittorie_primo": 37,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 51,
+      "vittorie_b": 9,
+      "pareggi": 0,
+      "perc_a": 85.0,
+      "margine_a": 9.03515356814703,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 47,
+      "vittorie_b": 13,
+      "pareggi": 0,
+      "perc_a": 78.33333333333333,
+      "margine_a": 10.424369596358405,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 28,
+      "vittorie_b": 32,
+      "pareggi": 0,
+      "perc_a": 46.666666666666664,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 25, mazzo 30, mano 6, il primo non pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 8.0,
+     "primo_vince_pct": 46.42857142857143,
+     "primo_vince_margine": 2.753785273643051,
+     "turni_a_vuoto_pct": 11.983753936019715,
+     "mana_rovinato_pct": 1.1111111111111112,
+     "rimonte_pct": 17.54385964912281,
+     "rimonte_campione": 285,
+     "interazione_media": 2.1142857142857143,
+     "stallo_pct": 0.47619047619047616,
+     "fine": {
+      "mazzo": 0.31746031746031744,
+      "testo": 0.15873015873015872,
+      "vita": 99.52380952380952
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      52.333333333333336,
+      5.65186831122306
+     ],
+     "Mente": [
+      49.333333333333336,
+      5.657529679469129
+     ],
+     "Sangue": [
+      31.666666666666668,
+      5.263964144873948
+     ],
+     "Luce": [
+      67.66666666666667,
+      5.293075336561773
+     ],
+     "Meccanico": [
+      66.66666666666667,
+      5.33444432872781
+     ],
+     "Omini": [
+      32.333333333333336,
+      5.293075336561773
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 37,
+      "vittorie_b": 23,
+      "pareggi": 0,
+      "perc_a": 61.666666666666664,
+      "margine_a": 12.30251705651839,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 39,
+      "vittorie_b": 21,
+      "pareggi": 0,
+      "perc_a": 65.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 26,
+      "vittorie_b": 34,
+      "pareggi": 0,
+      "perc_a": 43.333333333333336,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 20,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 22,
+      "vittorie_b": 38,
+      "pareggi": 0,
+      "perc_a": 36.666666666666664,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 38,
+      "vittorie_b": 22,
+      "pareggi": 0,
+      "perc_a": 63.333333333333336,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 30,
+      "vittorie_b": 30,
+      "pareggi": 0,
+      "perc_a": 50.0,
+      "margine_a": 12.651745597610894,
+      "vittorie_primo": 37,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 40,
+      "vittorie_b": 20,
+      "pareggi": 0,
+      "perc_a": 66.66666666666667,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 19,
+      "vittorie_b": 41,
+      "pareggi": 0,
+      "perc_a": 31.666666666666668,
+      "margine_a": 11.7705816590597,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 18,
+      "vittorie_b": 42,
+      "pareggi": 0,
+      "perc_a": 30.0,
+      "margine_a": 11.595516374875247,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 43,
+      "vittorie_b": 17,
+      "pareggi": 0,
+      "perc_a": 71.66666666666667,
+      "margine_a": 11.402179778608286,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 29,
+      "vittorie_b": 31,
+      "pareggi": 0,
+      "perc_a": 48.333333333333336,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 22,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 10,
+      "vittorie_b": 50,
+      "pareggi": 0,
+      "perc_a": 16.666666666666668,
+      "margine_a": 9.430054396763888,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 12,
+      "vittorie_b": 48,
+      "pareggi": 0,
+      "perc_a": 20.0,
+      "margine_a": 10.121396478088716,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 44,
+      "vittorie_b": 16,
+      "pareggi": 0,
+      "perc_a": 73.33333333333333,
+      "margine_a": 11.189624824081625,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 25,
+      "vittorie_b": 35,
+      "pareggi": 0,
+      "perc_a": 41.666666666666664,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 20, mazzo 30, mano 5, il primo pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 7.0,
+     "primo_vince_pct": 49.84126984126984,
+     "primo_vince_margine": 2.760823320073909,
+     "turni_a_vuoto_pct": 12.262187871581451,
+     "mana_rovinato_pct": 0.9554140127388535,
+     "rimonte_pct": 23.026315789473685,
+     "rimonte_campione": 152,
+     "interazione_media": 1.9063492063492065,
+     "stallo_pct": 0.5555555555555556,
+     "fine": {
+      "mazzo": 0.15873015873015872,
+      "vita": 99.84126984126983
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      55.333333333333336,
+      5.625752637713529
+     ],
+     "Mente": [
+      48.666666666666664,
+      5.656020535349593
+     ],
+     "Sangue": [
+      32.666666666666664,
+      5.307168932121351
+     ],
+     "Luce": [
+      70.66666666666667,
+      5.15209017634447
+     ],
+     "Meccanico": [
+      62.666666666666664,
+      5.473462226118012
+     ],
+     "Omini": [
+      30.0,
+      5.185672569686598
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 37,
+      "vittorie_b": 23,
+      "pareggi": 0,
+      "perc_a": 61.666666666666664,
+      "margine_a": 12.30251705651839,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 40,
+      "vittorie_b": 20,
+      "pareggi": 0,
+      "perc_a": 66.66666666666667,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 27,
+      "vittorie_b": 33,
+      "pareggi": 0,
+      "perc_a": 45.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 23,
+      "vittorie_b": 37,
+      "pareggi": 0,
+      "perc_a": 38.333333333333336,
+      "margine_a": 12.302517056518393,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 39,
+      "vittorie_b": 21,
+      "pareggi": 0,
+      "perc_a": 65.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 36,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 39,
+      "vittorie_b": 21,
+      "pareggi": 0,
+      "perc_a": 65.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 23,
+      "vittorie_b": 37,
+      "pareggi": 0,
+      "perc_a": 38.333333333333336,
+      "margine_a": 12.302517056518393,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 40,
+      "vittorie_b": 20,
+      "pareggi": 0,
+      "perc_a": 66.66666666666667,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 27,
+      "vittorie_b": 33,
+      "pareggi": 0,
+      "perc_a": 45.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 10,
+      "vittorie_b": 50,
+      "pareggi": 0,
+      "perc_a": 16.666666666666668,
+      "margine_a": 9.430054396763888,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 11,
+      "vittorie_b": 49,
+      "pareggi": 0,
+      "perc_a": 18.333333333333332,
+      "margine_a": 9.79092172107142,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 36,
+      "vittorie_b": 24,
+      "pareggi": 0,
+      "perc_a": 60.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 30,
+      "vittorie_b": 30,
+      "pareggi": 0,
+      "perc_a": 50.0,
+      "margine_a": 12.651745597610894,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 44,
+      "vittorie_b": 16,
+      "pareggi": 0,
+      "perc_a": 73.33333333333333,
+      "margine_a": 11.189624824081625,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 36,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 30,
+      "vittorie_b": 30,
+      "pareggi": 0,
+      "perc_a": 50.0,
+      "margine_a": 12.651745597610894,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 49,
+      "vittorie_b": 11,
+      "pareggi": 0,
+      "perc_a": 81.66666666666667,
+      "margine_a": 9.79092172107142,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 27,
+      "vittorie_b": 33,
+      "pareggi": 0,
+      "perc_a": 45.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 20, mazzo 30, mano 5, il primo non pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 7.0,
+     "primo_vince_pct": 42.93650793650794,
+     "primo_vince_margine": 2.7331491456560784,
+     "turni_a_vuoto_pct": 13.895261845386534,
+     "mana_rovinato_pct": 1.192368839427663,
+     "rimonte_pct": 18.620689655172413,
+     "rimonte_campione": 145,
+     "interazione_media": 1.757936507936508,
+     "stallo_pct": 0.6349206349206349,
+     "fine": {
+      "mazzo": 0.07936507936507936,
+      "vita": 99.92063492063492
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      53.666666666666664,
+      5.64279830764318
+     ],
+     "Mente": [
+      47.666666666666664,
+      5.65186831122306
+     ],
+     "Sangue": [
+      31.666666666666668,
+      5.263964144873948
+     ],
+     "Luce": [
+      70.33333333333333,
+      5.169046276384784
+     ],
+     "Meccanico": [
+      65.66666666666667,
+      5.373112264545327
+     ],
+     "Omini": [
+      31.0,
+      5.233603729744925
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 18,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 45,
+      "vittorie_b": 15,
+      "pareggi": 0,
+      "perc_a": 75.0,
+      "margine_a": 10.956733089748969,
+      "vittorie_primo": 16,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 24,
+      "vittorie_b": 36,
+      "pareggi": 0,
+      "perc_a": 40.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 24,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 22,
+      "vittorie_b": 38,
+      "pareggi": 0,
+      "perc_a": 36.666666666666664,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 36,
+      "vittorie_b": 24,
+      "pareggi": 0,
+      "perc_a": 60.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 25,
+      "vittorie_b": 35,
+      "pareggi": 0,
+      "perc_a": 41.666666666666664,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 22,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 18,
+      "vittorie_b": 42,
+      "pareggi": 0,
+      "perc_a": 30.0,
+      "margine_a": 11.595516374875247,
+      "vittorie_primo": 23,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 23,
+      "vittorie_b": 37,
+      "pareggi": 0,
+      "perc_a": 38.333333333333336,
+      "margine_a": 12.302517056518393,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 41,
+      "vittorie_b": 19,
+      "pareggi": 0,
+      "perc_a": 68.33333333333333,
+      "margine_a": 11.7705816590597,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 26,
+      "vittorie_b": 34,
+      "pareggi": 0,
+      "perc_a": 43.333333333333336,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 10,
+      "vittorie_b": 50,
+      "pareggi": 0,
+      "perc_a": 16.666666666666668,
+      "margine_a": 9.430054396763888,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 11,
+      "vittorie_b": 49,
+      "pareggi": 0,
+      "perc_a": 18.333333333333332,
+      "margine_a": 9.79092172107142,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 37,
+      "vittorie_b": 23,
+      "pareggi": 0,
+      "perc_a": 61.666666666666664,
+      "margine_a": 12.30251705651839,
+      "vittorie_primo": 22,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 50,
+      "vittorie_b": 10,
+      "pareggi": 0,
+      "perc_a": 83.33333333333333,
+      "margine_a": 9.430054396763886,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 28,
+      "vittorie_b": 32,
+      "pareggi": 0,
+      "perc_a": 46.666666666666664,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 22, mazzo 40, mano 6, il primo pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 7.0,
+     "primo_vince_pct": 53.888888888888886,
+     "primo_vince_margine": 2.752473884136455,
+     "turni_a_vuoto_pct": 12.796183958106496,
+     "mana_rovinato_pct": 1.193792280143255,
+     "rimonte_pct": 20.0,
+     "rimonte_campione": 170,
+     "interazione_media": 2.0285714285714285,
+     "stallo_pct": 0.3968253968253968,
+     "fine": {
+      "testo": 0.07936507936507936,
+      "vita": 99.92063492063492
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      60.333333333333336,
+      5.5358836960594004
+     ],
+     "Mente": [
+      44.333333333333336,
+      5.6215780570807565
+     ],
+     "Sangue": [
+      48.333333333333336,
+      5.654888412954137
+     ],
+     "Luce": [
+      66.33333333333333,
+      5.3476307803515155
+     ],
+     "Meccanico": [
+      55.0,
+      5.629671393607269
+     ],
+     "Omini": [
+      25.666666666666668,
+      4.942787997191988
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 37,
+      "vittorie_b": 23,
+      "pareggi": 0,
+      "perc_a": 61.666666666666664,
+      "margine_a": 12.30251705651839,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 35,
+      "vittorie_b": 25,
+      "pareggi": 0,
+      "perc_a": 58.333333333333336,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 38,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 36,
+      "vittorie_b": 24,
+      "pareggi": 0,
+      "perc_a": 60.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 35,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 28,
+      "vittorie_b": 32,
+      "pareggi": 0,
+      "perc_a": 46.666666666666664,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 48,
+      "vittorie_b": 12,
+      "pareggi": 0,
+      "perc_a": 80.0,
+      "margine_a": 10.121396478088714,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 40,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 20,
+      "vittorie_b": 40,
+      "pareggi": 0,
+      "perc_a": 33.333333333333336,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 39,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 36,
+      "vittorie_b": 24,
+      "pareggi": 0,
+      "perc_a": 60.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 28,
+      "vittorie_b": 32,
+      "pareggi": 0,
+      "perc_a": 46.666666666666664,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 21,
+      "vittorie_b": 39,
+      "pareggi": 0,
+      "perc_a": 35.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 25,
+      "vittorie_b": 35,
+      "pareggi": 0,
+      "perc_a": 41.666666666666664,
+      "margine_a": 12.474789391824231,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 22,
+      "vittorie_b": 38,
+      "pareggi": 0,
+      "perc_a": 36.666666666666664,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 28,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 39,
+      "vittorie_b": 21,
+      "pareggi": 0,
+      "perc_a": 65.0,
+      "margine_a": 12.068996091915295,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 49,
+      "vittorie_b": 11,
+      "pareggi": 0,
+      "perc_a": 81.66666666666667,
+      "margine_a": 9.79092172107142,
+      "vittorie_primo": 33,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 30,
+      "vittorie_b": 30,
+      "pareggi": 0,
+      "perc_a": 50.0,
+      "margine_a": 12.651745597610894,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 44,
+      "vittorie_b": 16,
+      "pareggi": 0,
+      "perc_a": 73.33333333333333,
+      "margine_a": 11.189624824081625,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 30,
+      "vittorie_b": 30,
+      "pareggi": 0,
+      "perc_a": 50.0,
+      "margine_a": 12.651745597610894,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     }
+    }
+   },
+   "vita 22, mazzo 40, mano 6, il primo non pesca": {
+    "misure": {
+     "partite": 1260,
+     "durata_mediana": 7.0,
+     "primo_vince_pct": 48.888888888888886,
+     "primo_vince_margine": 2.7601554597278697,
+     "turni_a_vuoto_pct": 14.013937636705835,
+     "mana_rovinato_pct": 1.2733784321528054,
+     "rimonte_pct": 13.612565445026178,
+     "rimonte_campione": 191,
+     "interazione_media": 1.9865079365079366,
+     "stallo_pct": 0.23809523809523808,
+     "fine": {
+      "vita": 100.0
+     }
+    },
+    "per_mazzo": {
+     "Botanico": [
+      60.0,
+      5.5437171645025325
+     ],
+     "Mente": [
+      43.333333333333336,
+      5.607513478129804
+     ],
+     "Sangue": [
+      46.666666666666664,
+      5.645445230613069
+     ],
+     "Luce": [
+      62.666666666666664,
+      5.473462226118012
+     ],
+     "Meccanico": [
+      59.0,
+      5.565617785415499
+     ],
+     "Omini": [
+      28.333333333333332,
+      5.099209815328326
+     ]
+    },
+    "coppie": {
+     "Botanico contro Botanico": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Botanico contro Mente": {
+      "partite": 60,
+      "vittorie_a": 33,
+      "vittorie_b": 27,
+      "pareggi": 0,
+      "perc_a": 55.0,
+      "margine_a": 12.588327927091827,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Botanico contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 37,
+      "vittorie_b": 23,
+      "pareggi": 0,
+      "perc_a": 61.666666666666664,
+      "margine_a": 12.30251705651839,
+      "vittorie_primo": 32,
+      "partite_decise": 60
+     },
+     "Botanico contro Luce": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Botanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Botanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 47,
+      "vittorie_b": 13,
+      "pareggi": 0,
+      "perc_a": 78.33333333333333,
+      "margine_a": 10.424369596358405,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Mente contro Mente": {
+      "partite": 60,
+      "vittorie_a": 36,
+      "vittorie_b": 24,
+      "pareggi": 0,
+      "perc_a": 60.0,
+      "margine_a": 12.396128427860045,
+      "vittorie_primo": 35,
+      "partite_decise": 60
+     },
+     "Mente contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 32,
+      "vittorie_b": 28,
+      "pareggi": 0,
+      "perc_a": 53.333333333333336,
+      "margine_a": 12.6235992989028,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Mente contro Luce": {
+      "partite": 60,
+      "vittorie_a": 18,
+      "vittorie_b": 42,
+      "pareggi": 0,
+      "perc_a": 30.0,
+      "margine_a": 11.595516374875247,
+      "vittorie_primo": 31,
+      "partite_decise": 60
+     },
+     "Mente contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 19,
+      "vittorie_b": 41,
+      "pareggi": 0,
+      "perc_a": 31.666666666666668,
+      "margine_a": 11.7705816590597,
+      "vittorie_primo": 37,
+      "partite_decise": 60
+     },
+     "Mente contro Omini": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Sangue contro Sangue": {
+      "partite": 60,
+      "vittorie_a": 31,
+      "vittorie_b": 29,
+      "pareggi": 0,
+      "perc_a": 51.666666666666664,
+      "margine_a": 12.64471489654135,
+      "vittorie_primo": 20,
+      "partite_decise": 60
+     },
+     "Sangue contro Luce": {
+      "partite": 60,
+      "vittorie_a": 23,
+      "vittorie_b": 37,
+      "pareggi": 0,
+      "perc_a": 38.333333333333336,
+      "margine_a": 12.302517056518393,
+      "vittorie_primo": 34,
+      "partite_decise": 60
+     },
+     "Sangue contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 20,
+      "vittorie_b": 40,
+      "pareggi": 0,
+      "perc_a": 33.333333333333336,
+      "margine_a": 11.928180141223617,
+      "vittorie_primo": 25,
+      "partite_decise": 60
+     },
+     "Sangue contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Luce contro Luce": {
+      "partite": 60,
+      "vittorie_a": 26,
+      "vittorie_b": 34,
+      "pareggi": 0,
+      "perc_a": 43.333333333333336,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 26,
+      "partite_decise": 60
+     },
+     "Luce contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 34,
+      "vittorie_b": 26,
+      "pareggi": 0,
+      "perc_a": 56.666666666666664,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Luce contro Omini": {
+      "partite": 60,
+      "vittorie_a": 46,
+      "vittorie_b": 14,
+      "pareggi": 0,
+      "perc_a": 76.66666666666667,
+      "margine_a": 10.702177002488446,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     },
+     "Meccanico contro Meccanico": {
+      "partite": 60,
+      "vittorie_a": 22,
+      "vittorie_b": 38,
+      "pareggi": 0,
+      "perc_a": 36.666666666666664,
+      "margine_a": 12.19361095607647,
+      "vittorie_primo": 27,
+      "partite_decise": 60
+     },
+     "Meccanico contro Omini": {
+      "partite": 60,
+      "vittorie_a": 42,
+      "vittorie_b": 18,
+      "pareggi": 0,
+      "perc_a": 70.0,
+      "margine_a": 11.595516374875247,
+      "vittorie_primo": 29,
+      "partite_decise": 60
+     },
+     "Omini contro Omini": {
+      "partite": 60,
+      "vittorie_a": 26,
+      "vittorie_b": 34,
+      "pareggi": 0,
+      "perc_a": 43.333333333333336,
+      "margine_a": 12.538781321844523,
+      "vittorie_primo": 30,
+      "partite_decise": 60
+     }
+    }
+   }
+  }
+ },
+ "segnalazioni": []
+}

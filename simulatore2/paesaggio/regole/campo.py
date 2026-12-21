@@ -106,6 +106,8 @@ def rimuovi_terreno(p, g, lane):
     ln.terreno = None
     ln.counter, ln.fede = {}, None
     for cr in list(ln.creature):
+        if cr not in ln.creature:                          # un innesco l'ha già tolta o spostata
+            continue
         legali = lane_legali(p, cr.controllore, cr.carta, movimento=True)
         if not legali:
             _muori(p, cr)
