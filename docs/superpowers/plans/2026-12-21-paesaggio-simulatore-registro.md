@@ -44,3 +44,13 @@ Task 10: Ruling: una trappola coperta ascolta gli eventi e decide da sola se riv
 Task 10: Ruling: Leggendaria (7.16) si controlla all'annuncio di qualunque carta, non solo di creature, Strutture e Terreni
 Task 10: Ruling: Fauno performativo sceglie la trappola fra tutte, prima quelle avversarie; Ciclo (6.19) è abilita.ciclo e crea token Cristallo di mana
 Task 10: complete (commit a93803d; tests: pytest -q -> 363 passed)
+Task 11: Ruling: Monti dei miracoli — la ripetizione ("si risolve una seconda volta") esegue l'effetto della Magia, non gli inneschi di ingresso (per esempio Germoglia di Lilla oscuro scatta una volta); il conteggio è per Terreno e si ferma finché non c'è una Struttura nella lane; la quinta Magia conta, la sesta è quella doppia — costo se sbagliato: Lilla oscuro raddoppiato germoglierebbe due volte
+Task 11: Ruling: Endocanalizzatore pesca prima delle Produzioni — il mana Mente si "paga" aggiungendo un debito che le Produzioni scalano (evento produzioni); il bersaglio del danno si sceglie con p.scegli (predefinito: l'avversario)
+Task 11: Ruling: Multa mentale, l'avversario che pesca può pagare 1 mana del primo colore che ha in riserva; senza mana, o se rifiuta, il controllore guadagna 1 vita
+Task 11: Ruling: Stregone della solitudine, la pesca di ingresso è la prima pesca del turno e consuma il suo secondo innesco; la scelta predefinita è non spostare
+Task 11: Ruling: Cava di cristalloidi, ogni Cava si innesca dalla pesca originale; la pesca fatta da una Cava (origine "cava") non innesca nessuna Cava
+Task 11: Ruling: i counter +1/+1 (Sala studi sullo Studioso) sono modificatori permanenti attacco_perm e vita_perm; Studioso generico riceve Viaggiare all'ingresso (cr.keyword) perché il suo testo non è una frase di sole keyword
+Task 11: Ruling: Bomba mentale scambia i valori totali correnti (con aure e temporanei) scrivendo la differenza nei modificatori permanenti — costo se sbagliato: con un temporaneo attivo lo scambio lo congela
+Task 11: Ruling: Torre di controllo, la creatura rubata è scoperta nella lane della Torre anche se l'identità non coincide, tranne dove le restrizioni di lane (Marino, carte) la vietano
+Task 11: Ruling: il testo di Porta sul futuro vince su 1.11 (1.2) tramite CONDIZIONI_TESTO in controlla_fine; il mazzo "finito" è il mazzo vuoto
+Task 11: complete (commit 4455075; tests: pytest -q -> 418 passed)
