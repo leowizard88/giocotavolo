@@ -62,7 +62,11 @@ def _controlla_dichiarazione(p, g, cr, d):
     if "Attacca solo la lane frontale" in cr.carta.testo and d.lane != cr.lane:
         raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca solo la lane di fronte a sé")
     if d.lane != cr.lane and not _ha(cr, "Furtivo"):
-        raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca la lane di fronte a sé, non la {d.lane + 1}")
+        da = p.giocatori[g].lane[cr.lane].terreno
+        laterale = da is not None and abs(d.lane - cr.lane) == 1 \
+            and "possono attaccare anche le lane laterali adiacenti" in da.carta.testo
+        if not laterale:
+            raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca la lane di fronte a sé, non la {d.lane + 1}")
     terreno = p.giocatori[1 - g].lane[d.lane].terreno
     if terreno is not None and "Solo creature con Trascendenza possono attaccare questa lane" in terreno.carta.testo \
             and not _ha(cr, "Trascendenza"):

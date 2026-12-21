@@ -520,6 +520,11 @@ def upgrade(p, g, cr, nuova, ingranaggi, richiede=None):
     if p.giocatori[g].ingranaggi < ingranaggi:
         raise AzioneIllegale(f"7.38: servono {ingranaggi} ingranaggi")
     p.giocatori[g].ingranaggi -= ingranaggi
+    trasforma(p, cr, nuova)
+
+
+def trasforma(p, cr, nuova):
+    """Regola 7.38: la creatura diventa un'altra carta e conserva lane, copertura, counter e danno."""
     cr.carta = nuova
     cr.stati |= nuova.stati_stampati
     emetti(p, Evento("upgrade", {"creatura": cr}))
