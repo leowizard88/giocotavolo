@@ -15,6 +15,10 @@ RESTRIZIONI_LANE = []
 # chiamate subito dopo che il danno è stato segnato (per esempio una creatura che invece di morire resta a 1 vita).
 SOSTITUZIONI_DANNO_COMBATTIMENTO = []
 
+# Regola 7.19: carte che permettono di pagare un mantenimento in un altro modo: funzioni (p, g, oggetto) -> costo
+# alternativo (dict) o None; si usa solo se il costo normale non è pagabile.
+MANTENIMENTI_ALTERNATIVI = []
+
 # Regola 7.35: funzioni (p, creatura) chiamate quando una sospensione finisce (Duplicazione).
 FINE_SOSPENSIONE = []
 
@@ -195,6 +199,7 @@ def _fine_turno(p, evento):
     for cr in p.creature():
         cr.dati.pop("previeni", None)                      # la prevenzione dura fino alla fine del turno
         cr.dati.pop("keyword_turno", None)                 # così le keyword date "fino alla fine del turno"
+        cr.dati.pop("attivate_turno", None)                # e le abilità date fino alla fine del turno
         cr.attacco_temp = cr.vita_temp = 0                 # "fino alla fine del turno"
     for cr in list(p.creature()):                          # controllo temporaneo (Cavaliere di Kryo)
         ct = cr.dati.get("controllo_temp")
@@ -450,10 +455,13 @@ def _mantenimenti(p, g, tipo):
     for o in list(_oggetti_con_mantenimento(p, g, tipo)):
         m = o.dati["mantenimento"]
         moltiplicatore = 2 ** m.get("pagati", 0) if m.get("cumulativo") else 1
-        costo = {k: n * moltiplicatore for k, n in m["costo"].items()}
+        base = m["costo_fn"](p, o) if m.get("costo_fn") else m["costo"]
+        costo = {k: n * moltiplicatore for k, n in base.items()}
+        opzioni = [costo] + [a for a in (f(p, g, o) for f in MANTENIMENTI_ALTERNATIVI) if a]
         vuole = p.sceglie_pagare(p, g, o) if p.sceglie_pagare is not None else True
-        if vuole and _puo_pagare_costo(p, g, costo):
-            _paga_costo(p, g, costo)
+        scelto = next((c for c in opzioni if vuole and _puo_pagare_costo(p, g, c)), None)
+        if scelto is not None:                             # il costo normale per primo, poi quelli alternativi
+            _paga_costo(p, g, scelto)
             m["pagati"] = m.get("pagati", 0) + 1
         else:
             _perdi_oggetto(p, o)

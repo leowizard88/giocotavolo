@@ -12,6 +12,9 @@ def _proprio_turno(p, g, regola):
         raise AzioneIllegale(f"{regola}: solo nella fase Principale o Secondaria del proprio turno")
 
 
+# Regola 4.10: carte che prevengono la distruzione di una Struttura: funzioni (p, struttura) -> bool.
+PREVENZIONI_STRUTTURA = []
+
 # Regola 4.11: restrizioni delle Strutture su chi possono coprire: funzioni (p, creatura, struttura) -> bool.
 RESTRIZIONI_COPERTURA = []
 
@@ -169,6 +172,9 @@ def _cade(p, s):
     ln = p.giocatori[s.controllore].lane[s.lane]
     if s not in ln.strutture:
         return
+    if any(f(p, s) for f in PREVENZIONI_STRUTTURA):
+        s.colpi = max(0, colpi_necessari(s) - 1)
+        return
     from . import keyword as kw
     kw.nota_distruzione(p, s.controllore, s.lane)
     ln.strutture.remove(s)
@@ -198,7 +204,8 @@ def lane_legali(p, g, carta, movimento=False):
         elif t.ospita_tutti:
             legali.append(i)
         elif not carta.identita or carta.identita & t.identita \
-                or (movimento and "ignorando l'identità di mana" in carta.testo):   # spostamento o controllo
+                or (movimento and "ignorando l'identità di mana" in carta.testo) \
+                or "Può essere giocata su qualsiasi Terreno" in carta.testo:   # spostamento, controllo, testo
             legali.append(i)
     return legali
 

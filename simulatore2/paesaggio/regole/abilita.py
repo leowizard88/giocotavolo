@@ -9,13 +9,24 @@ from .campo import FASI_PRINCIPALI
 from .pila import annuncia
 
 
-def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None):
+# Regola 6.4: carte che permettono di copiare un'abilità attivata pagata con certe risorse: funzioni
+# (p, g, attivata, costo) -> bool.
+COPIE_ATTIVATE = []
+
+
+def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None, alternativo=False):
     """Regole 6.1-6.12: annuncia la Magia con l'effetto registrato. Solleva CartaNonImplementata.
     extra: la scelta per un costo aggiuntivo della carta (per esempio la creatura da sacrificare)."""
     e = effetti_di(carta.nome, p.carte)
     if e.costo_aggiuntivo is not None and not e.costo_aggiuntivo(p, g, carta, extra, None):
         raise AzioneIllegale(f"6.2: il costo aggiuntivo di {carta.nome} non è pagabile")
-    voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto)
+    if alternativo:                                        # "puoi pagare X invece del costo di mana"
+        if not e.costo_alternativo or not keyword._puo_pagare_costo(p, g, e.costo_alternativo):
+            raise AzioneIllegale(f"6.2: il costo alternativo di {carta.nome} non è pagabile")
+        pagamento = {**(pagamento or {}), "costo": {}}
+    voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane)
+    if alternativo:
+        keyword._paga_costo(p, g, e.costo_alternativo)
     if e.costo_aggiuntivo is not None:
         e.costo_aggiuntivo(p, g, carta, extra, voce)
     return voce
@@ -55,7 +66,8 @@ def sacrifica_oggetto(p, o):
 def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     """Regole 6.3 e 6.4: paga tutti i costi subito, poi l'abilità passa dalla pila (di mana: subito)."""
     e = effetti_di(oggetto.carta.nome, p.carte)
-    att = next((a for a in e.attivate if a.nome == nome), None)
+    tutte = [*e.attivate, *oggetto.dati.get("attivate_extra", ()), *oggetto.dati.get("attivate_turno", ())]
+    att = next((a for a in tutte if a.nome == nome), None)
     if att is None:
         raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha l'abilità {nome}")
     if oggetto.controllore != g and not att.avversario:
@@ -103,7 +115,10 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     if att.di_mana:
         risolvi(p, None)
         return None
-    return annuncia(p, g, oggetto.carta, bersagli=bersagli, effetto=risolvi, abilita=True, fonte=oggetto)
+    voce = annuncia(p, g, oggetto.carta, bersagli=bersagli, effetto=risolvi, abilita=True, fonte=oggetto)
+    if any(f(p, g, att, costo) for f in COPIE_ATTIVATE):
+        annuncia(p, g, oggetto.carta, bersagli=bersagli, effetto=risolvi, abilita=True, fonte=oggetto)
+    return voce
 
 
 def scegli(p, g, tema, opzioni):

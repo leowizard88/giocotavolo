@@ -102,12 +102,16 @@ def _aggiungi_risorsa(p, g, risorsa, n):
     setattr(gio, risorsa, min(cap, totale))
 
 
+# Regola 3.10: carte che aggiungono vegetali a ogni effetto che ne produce: funzioni (p, g) -> quanti in più.
+VEGETALI_EXTRA = []
+
+
 def aggiungi_vegetali(p, g, n, da_effetto=True):
     """Regole 3.10 e 7.28 (Rinvigorisci)."""
     if n <= 0:
         return
     if da_effetto:
-        n += p.giocatori[g].rinvigorisci
+        n += p.giocatori[g].rinvigorisci + sum(f(p, g) for f in VEGETALI_EXTRA)
     _aggiungi_risorsa(p, g, "vegetali", n)
 
 

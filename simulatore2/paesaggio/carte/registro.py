@@ -56,6 +56,7 @@ class EffettiCarta:
     non_bersaglio_di: tuple = ()                          # tipi di carta che non possono prendere questa come bersaglio
     riduzione_costo: object = None                        # (p, oggetto, g, carta) -> mana generico in meno
     vittoria: object = None                               # (p, oggetto) -> Esito|None, regola 1.2
+    costo_alternativo: dict = None                        # risorse pagate invece del costo di mana ("puoi pagare")
     cure_invertite: object = None                         # (p, oggetto, g, fonte) -> bool, regola 1.2
 
 

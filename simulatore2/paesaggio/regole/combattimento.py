@@ -61,7 +61,16 @@ def innesca_trappole(evento):
 def _controlla_dichiarazione(p, g, cr, d):
     if "Attacca solo la lane frontale" in cr.carta.testo and d.lane != cr.lane:
         raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca solo la lane di fronte a sé")
-    if d.lane != cr.lane and not _ha(cr, "Furtivo"):
+    arciere = "Non può mai attaccare la lane centrale" in cr.carta.testo
+    if arciere:
+        ok = d.lane == cr.lane if cr.lane != 1 else d.lane in (0, 2)
+        if d.lane == 1 or not ok:
+            raise AzioneIllegale(f"5.3: {cr.carta.nome} non può attaccare la lane {d.lane + 1}")
+    elif cr.lane == 1 and d.lane in (0, 2) and any(
+            c.coperta_da is None and "Un attaccante avversario nella lane centrale può attaccare questa creatura"
+            in c.carta.testo for c in p.giocatori[1 - g].lane[d.lane].creature):
+        pass                                               # l'Arciere in una lane laterale può essere attaccato
+    elif d.lane != cr.lane and not _ha(cr, "Furtivo"):
         da = p.giocatori[g].lane[cr.lane].terreno
         laterale = da is not None and abs(d.lane - cr.lane) == 1 \
             and "possono attaccare anche le lane laterali adiacenti" in da.carta.testo
@@ -105,10 +114,13 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
     if limite is not None and len(dichiarazioni) > limite:
         raise AzioneIllegale(f"5.5: un effetto limita gli attaccanti a {limite}")
     uids = [d.attaccante_uid for d in dichiarazioni]
+    prima = [u for u in uids if "Deve attaccare prima delle altre tue creature" in possibili[u].carta.testo]
     if ordine is None:
-        ordine = list(uids)
+        ordine = prima + [u for u in uids if u not in prima]
     elif sorted(ordine) != sorted(uids):
         raise AzioneIllegale("5.10: l'ordine dei danni deve elencare tutti e soli gli attaccanti")
+    elif prima and set(ordine[:len(prima)]) != set(prima):
+        raise AzioneIllegale("5.10: una creatura che deve attaccare prima attacca prima delle altre")
     p.usi_turno.add((p.turno, "combattimento"))
     p.attacchi_in_corso = [(d.attaccante_uid, d.lane) for d in dichiarazioni]
     p.scambi = []
