@@ -59,6 +59,8 @@ def innesca_trappole(evento):
 
 
 def _controlla_dichiarazione(p, g, cr, d):
+    if "Attacca solo la lane frontale" in cr.carta.testo and d.lane != cr.lane:
+        raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca solo la lane di fronte a sé")
     if d.lane != cr.lane and not _ha(cr, "Furtivo"):
         raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca la lane di fronte a sé, non la {d.lane + 1}")
     terreno = p.giocatori[1 - g].lane[d.lane].terreno
@@ -229,6 +231,10 @@ def _non_difeso(p, g, cr, d):
             return
     if n > 0:                                              # 5.15: danno diretto
         gio = p.giocatori[1 - g]
+        if "Non può togliere l'ultimo punto vita all'avversario" in cr.carta.testo:
+            n = min(n, max(0, gio.vita - 1))
+            if n == 0:
+                return
         gio.vita -= n
         if _ha(cr, "Drenaggio"):                           # 7.7: vale anche per il danno diretto
             guadagna_vita(p, g, n, cr, controlla=False)

@@ -573,3 +573,108 @@ def test_lo_starter_luce_completo_passa_la_verifica_del_mazzo():
     nomi = re.findall(r'"([^"]+)":(\d+)', m.group(1))
     assert sum(int(n) for _, n in nomi) >= 28
     verifica_mazzo([n for n, _ in nomi], CARTE)
+
+
+# ---- Cavaliere di Kryo -----------------------------------------------------------------------------
+
+def _kryo_contro(p, bersaglio):
+    k = next(c for c in p.creature(0) if c.carta.nome == "Cavaliere di Kryo")
+    bersaglio.keyword.add("Trascendenza")                   # 7.37: Kryo ha Trascendenza, difende solo chi la ha
+    p.giocatore_di_turno, p.fase = 0, "combattimento"
+    p.usi_turno.discard((p.turno, "combattimento"))
+    svolgi_combattimento(p, [DichiarazioneAttacco(k.uid, 0)], {k.uid: bersaglio})
+    return k
+
+
+def test_kryo_la_creatura_che_distruggerebbe_resta_pacifizzata_a_1_vita_e_marcata():
+    p = base()
+    k = crea(p, 0, 0, "Cavaliere di Kryo")
+    dif = crea(p, 1, 0, "Maiale")                
+    dif.carta.vita
+    _kryo_contro(p, dif)
+    assert p.trova(dif.uid) is dif and "Pacifizzata" in dif.stati
+    assert vita_massima(dif) - dif.danno == 1 and dif.dati["marcata_da"] == k.uid
+
+
+def test_kryo_attacca_di_nuovo_la_marcata_la_controlla_per_due_turni_una_volta_sola():
+    p = base()
+    k = crea(p, 0, 0, "Cavaliere di Kryo")
+    dif = crea(p, 1, 0, "Maiale")
+    _kryo_contro(p, dif)
+    _kryo_contro(p, dif)
+    assert dif.controllore == 0 and p.trova(dif.uid) is dif and k.dati["controllo_usato"]
+    assert vita_massima(dif) - dif.danno >= 1
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))        # fine del turno in cui l'ha presa
+    assert dif.controllore == 0
+    emetti(p, Evento("fine_turno", {"giocatore": 1}))
+    assert dif.controllore == 0
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))        # fine del prossimo turno di chi controlla Kryo
+    assert dif.controllore == 1 and dif.lane == 0
+
+
+def test_kryo_dopo_aver_usato_il_controllo_la_marcata_resta_pacifizzata_a_1_vita_senza_controllo():
+    p = base()
+    k = crea(p, 0, 0, "Cavaliere di Kryo")
+    k.dati["controllo_usato"] = True
+    dif = crea(p, 1, 0, "Maiale")
+    dif.dati["marcata_da"] = k.uid
+    dif.danno = vita_massima(dif) - 1
+    _kryo_contro(p, dif)
+    assert p.trova(dif.uid) is dif and dif.controllore == 1 and "Pacifizzata" in dif.stati
+    assert vita_massima(dif) - dif.danno == 1
+
+
+def test_kryo_una_marcatura_di_un_altro_kryo_non_vale_per_il_controllo():
+    p = base()
+    crea(p, 0, 0, "Cavaliere di Kryo")
+    dif = crea(p, 1, 0, "Maiale")
+    dif.dati["marcata_da"] = 9999
+    _kryo_contro(p, dif)
+    assert dif.controllore == 1 and "Pacifizzata" in dif.stati
+
+
+def test_kryo_con_scudo_il_difensore_non_subisce_danno_e_non_si_marca():
+    p = base()
+    crea(p, 0, 0, "Cavaliere di Kryo")
+    dif = crea(p, 1, 0, "Maiale")
+    dif.counter["Scudo"] = 1
+    _kryo_contro(p, dif)
+    assert "marcata_da" not in dif.dati and "Pacifizzata" not in dif.stati
+
+
+def test_kryo_attacca_solo_la_lane_frontale_anche_con_furtivo():
+    p = base()
+    k = crea(p, 0, 0, "Cavaliere di Kryo")
+    k.keyword.add("Furtivo")
+    p.fase = "combattimento"
+    with pytest.raises(AzioneIllegale):
+        svolgi_combattimento(p, [DichiarazioneAttacco(k.uid, 1)], {})
+
+
+def test_kryo_non_toglie_l_ultimo_punto_vita_all_avversario():
+    p = base()
+    k = crea(p, 0, 0, "Cavaliere di Kryo")
+    p.giocatori[1].vita = 2
+    p.fase = "combattimento"
+    svolgi_combattimento(p, [DichiarazioneAttacco(k.uid, 0)], {})
+    assert p.giocatori[1].vita == 1 and p.esito is None
+    p.usi_turno.discard((p.turno, "combattimento"))
+    k.ha_difeso = False
+    p.fase = "combattimento"
+    svolgi_combattimento(p, [DichiarazioneAttacco(k.uid, 0)], {})
+    assert p.giocatori[1].vita == 1 and p.esito is None
+
+
+def test_kryo_puo_stare_in_qualsiasi_lane_per_spostamento_o_controllo_ma_non_per_evocazione():
+    p = base("Praterie")                                      # Terreno Botanico: Kryo è Luce
+    kd = CARTE["Cavaliere di Kryo"]
+    assert campo.lane_legali(p, 0, kd) == []
+    assert campo.lane_legali(p, 0, kd, movimento=True) == [0, 1, 2]
+    assert campo.lane_legali(p, 0, CARTE["Paladino di Combrance"], movimento=True) == []
+
+
+def test_kryo_prende_il_controllo_anche_in_una_lane_di_un_altro_elemento():
+    p = base("Praterie")
+    k = crea(p, 1, 0, "Cavaliere di Kryo")
+    assert campo.cambia_controllo(p, k, 0)
+    assert k.controllore == 0

@@ -97,7 +97,7 @@ def rimuovi_terreno(p, g, lane):
     ln.terreno = None
     ln.counter, ln.fede = {}, None
     for cr in list(ln.creature):
-        legali = lane_legali(p, cr.controllore, cr.carta)
+        legali = lane_legali(p, cr.controllore, cr.carta, movimento=True)
         if not legali:
             _muori(p, cr)
             continue
@@ -175,7 +175,7 @@ def _cade(p, s):
 
 # ---- Creature --------------------------------------------------------------
 
-def lane_legali(p, g, carta):
+def lane_legali(p, g, carta, movimento=False):
     """Regole 4.13 e 7.20: la lane deve avere un Terreno e condividere un elemento con la creatura;
     una creatura generica sta in qualunque lane con un Terreno."""
     from . import keyword as kw
@@ -191,7 +191,8 @@ def lane_legali(p, g, carta):
             legali.append(i)
         elif t.ospita_tutti:
             legali.append(i)
-        elif not carta.identita or carta.identita & t.identita:
+        elif not carta.identita or carta.identita & t.identita \
+                or (movimento and "ignorando l'identità di mana" in carta.testo):   # spostamento o controllo
             legali.append(i)
     return legali
 
@@ -292,7 +293,7 @@ def cambia_controllo(p, cr, nuovo, lane=None):
     """Regola 4.19. Restituisce False se il nuovo controllore non ha nessun Terreno: il cambio non avviene."""
     if cr.controllore == nuovo:
         return True
-    legali = [lane] if lane is not None else lane_legali(p, nuovo, cr.carta)
+    legali = [lane] if lane is not None else lane_legali(p, nuovo, cr.carta, movimento=True)
     if not legali:
         legali = [i for i, ln in enumerate(p.giocatori[nuovo].lane) if ln.terreno is not None]
     if not legali:

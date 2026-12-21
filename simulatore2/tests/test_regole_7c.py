@@ -52,7 +52,7 @@ def test_7_2_comitato_solo_proprie():
 
 def test_7_2_comitato_sposta_nella_lane_ignorando_identita():
     p = base()
-    p.metti_terreno(0, 0, CARTE["Monastero di W.B."])
+    p.metti_terreno(0, 0, CARTE["Yorkweather City"])
     re = crea(p, 0, 0, nome="Re omino")
     a, b, c = (crea(p, 0, i, atk=1) for i in (1, 2, 1))
     assert keyword.forma_comitato(p, re, [a, b, c]) is True

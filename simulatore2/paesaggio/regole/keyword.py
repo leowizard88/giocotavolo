@@ -11,6 +11,10 @@ from .preparazione import pesca
 # aggiungono: funzioni (p, creatura, g, lane) -> bool, False se la creatura non può stare in quella lane.
 RESTRIZIONI_LANE = []
 
+# Regola 4.17 con le carte che cambiano l'esito di un danno di combattimento: funzioni (p, fonte, bersaglio)
+# chiamate subito dopo che il danno è stato segnato (per esempio una creatura che invece di morire resta a 1 vita).
+SOSTITUZIONI_DANNO_COMBATTIMENTO = []
+
 STATI_CHE_BLOCCANO_ABILITA = frozenset({"Imprigionata", "Sospesa"})   # 7.12, 7.35
 
 
@@ -44,6 +48,9 @@ def infliggi_danno(p, fonte, cr, n, combattimento=False):
         return 0
     cr.danno += n
     emetti(p, Evento("danno_inflitto", {"fonte": fonte, "bersaglio": cr, "quantita": n}))
+    if combattimento and isinstance(fonte, CreaturaInCampo):
+        for sostituzione in SOSTITUZIONI_DANNO_COMBATTIMENTO:
+            sostituzione(p, fonte, cr)
     if ha_keyword(cr, "Dolore"):                           # 7.5
         cr.attacco_perm -= 1
         pesca(p, cr.controllore)
@@ -184,6 +191,16 @@ def _fine_turno(p, evento):
         cr.dati.pop("previeni", None)                      # la prevenzione dura fino alla fine del turno
         cr.dati.pop("keyword_turno", None)                 # così le keyword date "fino alla fine del turno"
         cr.attacco_temp = cr.vita_temp = 0                 # "fino alla fine del turno"
+    for cr in list(p.creature()):                          # controllo temporaneo (Cavaliere di Kryo)
+        ct = cr.dati.get("controllo_temp")
+        if ct and ct["fine_di"] == g:
+            if ct["salti"] > 0:
+                ct["salti"] -= 1
+            else:
+                del cr.dati["controllo_temp"]
+                lane = ct["lane"] if ct["lane"] in campo.lane_legali(p, ct["restituisci"], cr.carta,
+                                                                      movimento=True) else None
+                campo.cambia_controllo(p, cr, ct["restituisci"], lane=lane)
     for cr in p.creature(g):
         if cr.coperta_da is None:
             continue

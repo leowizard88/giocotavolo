@@ -289,3 +289,37 @@ def _serenita():
                     return {"vita": 2} if cr in ln.creature else None
         return None
     return EffettiCarta(continui=[Modificatore(vita)])
+
+
+# ---- Cavaliere di Kryo -------------------------------------------------------------------------
+
+def _kryo_sostituisce(p, att, dif):
+    """Regola 4.17 (testo di Cavaliere di Kryo): se attaccando distruggerebbe una creatura, questa resta a
+    1 vita Pacifizzata e marcata; se è già marcata da questo Cavaliere e la distruggerebbe di nuovo, ne
+    prende il controllo per 2 turni (una volta sola)."""
+    if att.carta.nome != "Cavaliere di Kryo" or dif.controllore == att.controllore:
+        return
+    if dif.danno < campo.vita_massima(dif) or keyword.ha_keyword(dif, "Indistruttibile") \
+            or keyword.comitato_attivo(p, dif):
+        return                                            # non verrebbe distrutta: niente sostituzione
+    a_uno = max(0, campo.vita_massima(dif) - 1)
+    if dif.dati.get("marcata_da") == att.uid and not att.dati.get("controllo_usato"):
+        originale = (dif.controllore, dif.lane)
+        if campo.cambia_controllo(p, dif, att.controllore):
+            att.dati["controllo_usato"] = True
+            dif.danno = a_uno
+            dif.dati["controllo_temp"] = {"restituisci": originale[0], "lane": originale[1],
+                                          "fine_di": att.controllore, "salti": 1}
+            return
+    dif.danno = a_uno
+    dif.stati.add("Pacifizzata")
+    dif.dati["marcata_da"] = att.uid
+
+
+if _kryo_sostituisce not in keyword.SOSTITUZIONI_DANNO_COMBATTIMENTO:
+    keyword.SOSTITUZIONI_DANNO_COMBATTIMENTO.append(_kryo_sostituisce)
+
+
+@carta("Cavaliere di Kryo")
+def _kryo():
+    return EffettiCarta()
