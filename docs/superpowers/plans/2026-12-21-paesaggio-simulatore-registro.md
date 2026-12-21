@@ -34,3 +34,6 @@ Task 9: Ruling: gli effetti continui (8.1) si ricalcolano da zero dopo ogni even
 Task 9: Ruling: il limite di ricorsione di Python sale a 8000 in eventi.py, perché 500 eventi nidificati lo superano; senza, il ciclo non arriva a essere registrato
 Task 9: nota: gli inneschi restano risolti subito in emetti e non dalla pila (6.6); il Cubo di pseudohumus è da gestire nel Task 11-16 con una funzione che annuncia, se la carta lo richiede; entra/muore sono agganciati solo alle creature (creatura_entrata, creatura_al_cimitero), le altre carte usano inneschi su eventi propri
 Task 9: complete (commit 68d4566; tests: pytest -q -> 297 passed)
+Task 10: Ruling: Leo ha lasciato la scelta a me (risposta diretta): il livello carte-motore si costruisce dentro il Task 10, non si anticipa il Task 17; è regole/abilita.py (gioca_magia, usa_attivata, crea_token_oggetto, sacrifica_oggetto) con Attivata e EffettiCarta.effetto nel registro
+Task 10: Ruling: una abilità attivata paga tutti i costi (vita, vegetali, ingranaggi, conoscenza, mana, sacrificio) subito, poi passa dalla pila; "in qualunque momento" è rapida=True; quelle di mana (6.3) non passano dalla pila
+Task 10: parte 1 fatta (commit bcb2506; tests: pytest -q -> 307 passed); restano le 23 carte dello starter Botanico, con un test ciascuna
