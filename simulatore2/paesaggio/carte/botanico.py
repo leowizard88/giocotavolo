@@ -369,3 +369,187 @@ def _cubo_pseudohumus():
             aggiungi_vegetali(p, g, 1)
         rivela_trappola(p, g, t, effetto, facoltativa=True)
     return EffettiCarta(inneschi={"abilita_attivata": risposta})
+
+
+# ==== Resto del pool (Task 16, lotto A1) ===========================================================
+
+BOLLICINE = "Bollicine d'erba"
+
+
+def _scarta(p, g):
+    """Scarta una carta scelta dalla mano di g."""
+    mano = p.giocatori[g].mano
+    if not mano:
+        return
+    c = abilita.scegli(p, g, "scarta", list(mano))
+    mano.remove(c)
+    p.giocatori[g].cimitero.append(c)
+    emetti(p, Evento("carta_scartata", {"giocatore": g, "carta": c}))
+
+
+def _scoperte_tue(p, g):
+    return [cr for cr in p.creature() if cr.controllore == g and cr.coperta_da is None]
+
+
+@carta("Grande uomo verdura")
+def _grande_uomo():
+    return EffettiCarta(muore=lambda p, cr: aggiungi_vegetali(p, cr.controllore, 3))
+
+
+@carta("Bombospino")
+def _bombospino():
+    def troppi(p, b, ev):
+        if ev.dati["giocatore"] == b.controllore and b in p.creature():
+            keyword.manda_al_cimitero(p, b)               # i vegetali contenuti si perdono con la capacità
+    return EffettiCarta(entra=lambda p, b: b.capacita.update(vegetali=5), inneschi={"eccesso_vegetali": troppi})
+
+
+@carta("Draghetto del frutteto")
+def _draghetto():
+    def entra(p, cr):
+        cr.dati["mantenimento"] = {"costo": {"vegetali": 1}, "tipo": "speciale", "cumulativo": False}
+
+    def piu(p, cr, ev):
+        if ev.dati["giocatore"] == cr.controllore and ev.dati["lane"] == cr.lane:
+            ev.dati["mana"]["Botanico"] = ev.dati["mana"].get("Botanico", 0) + 1
+    return EffettiCarta(entra=entra, inneschi={"produzione_terreno": piu})
+
+
+@carta("Spinomostro")
+def _spinomostro():
+    def entra(p, cr):
+        cr.dati["mantenimento"] = {"costo": {"vegetali": 3}, "tipo": "normale", "cumulativo": False}
+    return EffettiCarta(entra=entra)
+
+
+@carta("Florucertola")
+def _florucertola():
+    def piu(p, cr, voce, scelte):
+        cr.attacco_temp += 1
+    return EffettiCarta(attivate=[Attivata("attacco", piu, costo={"vegetali": 2}, rapida=True)])
+
+
+@carta("Botanico zombie")
+def _botanico_zombie():
+    def pesca_scarta(p, cr, voce, scelte):
+        pesca(p, cr.controllore)
+        _scarta(p, cr.controllore)
+    return EffettiCarta(attivate=[
+        Attivata("pesca", pesca_scarta, costo={"vegetali": 1}),
+        Attivata("vegetale", lambda p, cr, v, s: aggiungi_vegetali(p, cr.controllore, 1), costo={"vita": 3})])
+
+
+@carta("Bolle d'erba")
+def _bolle():
+    def muore(p, cr):
+        aggiungi_mana(p, cr.controllore, {"Botanico": 1})
+        campo.entra_creatura(p, cr.controllore, p.carte[BOLLICINE], cr.lane, token=True)
+    return EffettiCarta(muore=muore)
+
+
+@carta(BOLLICINE)
+def _bollicine():
+    return EffettiCarta()
+
+
+@carta("Crescita disumana")
+def _crescita():
+    def effetto(p, voce):
+        for cr in voce.validi:
+            cr.attacco_temp += 3
+            cr.vita_temp += 3
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Deformazione innaturale")
+def _deformazione():
+    def effetto(p, voce):
+        for cr in voce.validi:
+            cr.attacco_temp += 3
+            cr.danno = max(0, campo.vita_massima(cr) - 1)   # vita attuale 1
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Sacca di Poter")
+def _sacca():
+    def costo(p, g, c, extra, voce):
+        if not extra:
+            return True
+        if voce is None:
+            return p.giocatori[g].vegetali >= 1
+        keyword._paga_costo(p, g, {"vegetali": 1})
+        voce.dati["seconda"] = True
+        return True
+
+    def effetto(p, voce):
+        for cr in voce.validi[:2 if voce.dati.get("seconda") else 1]:
+            cr.danno = 0
+    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo)
+
+
+@carta("Clessidra vegetale")
+def _clessidra():
+    def vita(p, o, voce, scelte):
+        guadagna_vita(p, o.controllore, 2, o)
+    return EffettiCarta(entra=lambda p, o: keyword.ottieni_rinvigorisci(p, o.controllore),
+                        attivate=[Attivata("vita", vita, costo={"vegetali": 2})])
+
+
+@carta("Lapide animale")
+def _lapide():
+    def bestia(p, o, ev):
+        cr = ev.dati["creatura"]
+        if cr.controllore == o.controllore and "Bestia" in cr.carta.sottotipi:
+            guadagna_vita(p, o.controllore, 1, o)
+    return EffettiCarta(inneschi={"creatura_al_cimitero": bestia})
+
+
+@carta("Pietra di Shekara")
+def _pietra():
+    def produci(p, o, ev):
+        if _inizio_produzioni(ev, o.controllore):
+            aggiungi_mana(p, o.controllore, {"Botanico": 2 if p.giocatori[o.controllore].vegetali >= 10 else 1})
+    return EffettiCarta(inneschi={"inizio_fase": produci})
+
+
+@carta("Cubo convertitore verde")
+def _cubo_convertitore():
+    def fine(p, o, ev):
+        abilita.sacrifica_oggetto(p, o)
+    return EffettiCarta(
+        inneschi={"fine_turno": fine},
+        attivate=[Attivata("mana", lambda p, o, v, s: aggiungi_mana(p, o.controllore, {"Botanico": 1}),
+                           costo={"vegetali": 4}, rapida=True, di_mana=True)])
+
+
+@carta("Aggrovigliare")
+def _aggrovigliare():
+    def effetto(p, voce):
+        for cr in voce.validi:
+            keyword.sospendi(p, cr, 3)
+    return EffettiCarta(effetto=effetto)
+
+
+@carta("Semitrappola")
+def _semitrappola():
+    def scatta(p, t, ev):
+        g = t.controllore
+        cr = ev.dati["attaccante"]
+        i = next((k for k, ln in enumerate(p.giocatori[g].lane) if t in ln.trappole), None)
+        if i is None or not t.coperta or cr.controllore == g or ev.dati["lane"] != i:
+            return
+
+        def effetto(p):
+            infliggi_danno(p, t, cr, campo.vita_massima(cr) - cr.danno)
+            keyword.ottieni_rinvigorisci(p, g)
+        rivela_trappola(p, g, t, effetto)
+    return EffettiCarta(inneschi={"attacco_dichiarato": scatta})
+
+
+@carta("Richiamo della natura")
+def _richiamo():
+    def effetto(p, voce):
+        for cr in _scoperte_tue(p, voce.g):
+            cr.attacco_temp += 3
+            cr.vita_temp += 3
+    return EffettiCarta(effetto=effetto, costo_alternativo={"vegetali": 4})

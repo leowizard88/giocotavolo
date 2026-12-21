@@ -99,6 +99,7 @@ def _aggiungi_risorsa(p, g, risorsa, n):
     totale = getattr(gio, risorsa) + n
     if totale > cap:
         emetti(p, Evento(f"eccesso_{risorsa}", {"giocatore": g, "eccesso": totale - cap}))
+        cap = p.capacita(g, risorsa)                       # un innesco può aver tolto un contenitore
     setattr(gio, risorsa, min(cap, totale))
 
 
