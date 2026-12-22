@@ -1143,7 +1143,7 @@ Mantenimento normale: 1 vita. Trascendenza. Innesco — Quando questa creatura v
 ### Re omino
 Creatura · Omino · 1 Luce, 1 Mente, 2 Generico 3/3 · stato: definitiva
 
-Può essere giocato solo se non controlli Omino del male. Continuo — Se controlli Omino del male mentre Re omino è in campo, Omino del male va al cimitero. Comitato 3 — Quando questa creatura entra in campo, scegli tre creature che controlli, scoperte, diverse da lei, con almeno un tipo in comune fra tutte e tre, e spostale scoperte nella lane di Re omino, anche ignorando l'identità di mana; sono il suo Comitato. Non si possono scegliere creature dell'avversario. Se non controlli tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il tuo controllo, Re omino non va al cimitero: se un danno o una distruzione lo manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che lo mandano al cimitero senza danno né distruzione lo rimuovono normalmente.
+Comitato 3. Può essere giocato solo se non controlli Omino del male. Continuo — Ogni Omino del male che controlli va al cimitero.
 
 ### Omino di cristallo
 Creatura · Omino · 2 Generico 1/1 · stato: definitiva

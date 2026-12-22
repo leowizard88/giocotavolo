@@ -5,6 +5,7 @@ VINCITA = 1e6
 CREATURA = 1.0             # peso del corpo delle creature rispetto a un punto di vita del giocatore
 CARTA_IN_MANO = 0.6
 PESI = {"Solo difendere", "Non può difendere", "Educazione"}   # keyword che sono un peso, non un vantaggio
+SENZA_PREMIO = {"Comitato"}                                    # 7.2: averla stampata non basta, conta solo se il Comitato si forma
 DI_TURNO = {"Doppio colpo": 0.5, "Trascendenza": 0.35}         # quanto danno in più dà a chi attacca, per punto di attacco
 
 
@@ -15,7 +16,7 @@ def _vita(v):
 
 def _creatura(c):
     base = 1.15 * c.attacco + 0.9 * c.vita + 0.12 * c.vita_massima
-    bonus = 0.6 * len(set(c.keyword) - PESI)
+    bonus = 0.6 * len(set(c.keyword) - PESI - SENZA_PREMIO)
     if "Educazione" in c.keyword:                          # 7.40
         bonus -= 0.3 + 0.3 * c.attacco
     if "Non può difendere" in c.keyword:

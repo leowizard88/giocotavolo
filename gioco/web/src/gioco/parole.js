@@ -13,7 +13,7 @@ export const SPIEGA = {
   Indistruttibile: 'Danni e distruzioni non la mandano al cimitero: resta in campo a 1 vita.',
   Scudo: 'Un counter Scudo si toglie e previene tutto il danno di un colpo, oppure una distruzione.',
   Ossessione: 'Quando andrebbe al cimitero torna in campo con attacco e vita dimezzati, finché non è 1/1.',
-  Comitato: 'Quando entra scegli tre tue creature scoperte che abbiano fra loro un tipo in comune: la raggiungono nella lane. Finché ne resta una in campo, danno e distruzione non la mandano al cimitero.',
+  Comitato: 'Quando entra scegli tre altre tue creature scoperte che abbiano fra loro un tipo in comune: la raggiungono nella lane, anche con un’identità di mana diversa. Se non puoi spostarle tutte e tre, non succede niente. Finché ne resta una in campo, danno e distruzione la lasciano a 1 vita. Sacrificio ed esilio la tolgono lo stesso.',
   Dolore: 'Ogni volta che subisce danno perde 1 attacco per sempre e il suo controllore pesca una carta.',
   Marino: 'Può stare sui Terreni Marini anche se l’identità di mana non coincide. Un Terreno Marino ospita solo creature Marine, se la sua carta non dice altro.',
   Viaggiare: 'Una volta per turno può passare in un’altra tua lane legale. Non usa lo spostamento del turno.',

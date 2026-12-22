@@ -31,6 +31,14 @@ def test_testo_aggiornato(nome, frase):
     assert frase in CARTE[nome].testo
 
 
+def test_re_omino_nomina_comitato_senza_spiegarlo():
+    """Comitato è una keyword (7.2): la carta la nomina, la spiegazione sta nel regolamento e nel riquadro delle parole chiave."""
+    c = CARTE["Re omino"]
+    assert c.testo == ("Comitato 3. Può essere giocato solo se non controlli Omino del male. "
+                       "Continuo — Ogni Omino del male che controlli va al cimitero.")
+    assert c.keyword_stampate == {"Comitato"}
+
+
 @pytest.mark.parametrize("vecchia", ["Counter —", "costo convertito", "a destra"])
 def test_le_parole_vecchie_non_ci_sono_piu(vecchia):
     assert [c["name"] for c in DATI["carte"] if vecchia in c["testo"]] == []

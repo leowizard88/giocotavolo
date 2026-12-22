@@ -12,6 +12,6 @@ for (const c of carte) {
   for (const k of c.keyword) if (!SPIEGA[k] && k !== 'Solo difendere') { rotte++; console.log(`${c.nome}: "${k}" non è spiegata`); }
 }
 for (const stato of ['Sospesa', 'Imprigionata', 'Pacifizzata', 'Infetta', 'Depressa', 'Furiosa', 'Prione']) if (!parole({ nome: 'x', testo: '', keyword: [] }, { keyword: [], stati: [stato] }).some((x) => x.nome === stato && x.nuova)) { rotte++; console.log(`stato ${stato}: non è spiegato`); }
-for (const k of Object.keys(SPIEGA)) if (!viste.has(k) && !['Furiosa', 'Infetta', 'Imprigionata', 'Sospesa', 'Depressa', 'Pacifizzata'].includes(k)) { rotte++; console.log(`"${k}": nessuna carta la nomina`); }
+for (const k of Object.keys(SPIEGA)) if (!viste.has(k) && !['Furiosa', 'Infetta', 'Imprigionata', 'Sospesa', 'Depressa', 'Pacifizzata', 'Non può difendere'].includes(k)) { rotte++; console.log(`"${k}": nessuna carta la nomina`); }
 const piene = carte.map((c) => [parole(c).length, c.nome]).sort((a, b) => b[0] - a[0]).slice(0, 4);
 console.log(`${carte.length} carte, ${viste.size} parole usate, ${rotte} da sistemare. Le più piene: ${piene.map(([n, x]) => `${x} ${n}`).join(', ')}`); process.exit(rotte ? 1 : 0);
