@@ -42,6 +42,8 @@ export class Palco {
   /* costruisce il diorama del Terreno; `casa` porta dal mondo alle misure della lane */
   async dipingi(nome) { this.togli(); this.g.updateMatrixWorld(true); const casa = new THREE.Matrix4().makeScale(1, 1, 1 / (this.lungo || 1)).multiply(this.g.matrixWorld.clone().invert()); this.scena = new Diorama(nome, this.u, casa, { lati: [-LARGO + 0.08, LARGO - 0.08], fondo: DIETRO + 0.12, davanti: DAVANTI - 0.1 }); this.scena.allunga(this.lungo || 1); this.corpo.add(this.scena.g); }
   togli() { this.scena?.libera(); this.scena = null; }
-  muovi(dt) { this.scena?.muovi(dt); }
+  /* dove sorge una Struttura gli oggetti del Terreno si ritirano: posti = [[x, z, raggio]] */
+  occupa(posti) { this.posti = posti; }
+  muovi(dt) { this.scena?.muovi(dt); const E = this.u.edifici.value, k = Math.min(1, dt * 4), P = this.posti || []; for (let i = 0; i < 4; i++) { const p = P[i], e = E[i]; if (p && e.z < 0.02) { e.x = p[0]; e.y = p[1]; } if (p) { e.x += (p[0] - e.x) * k; e.y += (p[1] - e.y) * k; } e.z += ((p ? p[2] : 0) - e.z) * k; } }
   accendi(colore, alfa = 1) { this.alone.visible = !!colore; if (colore) { this.mAlone.uniforms.c.value.set(colore); this.mAlone.uniforms.al.value = alfa; } }
 }

@@ -15,7 +15,7 @@ const numero = (uid) => ((uid * 2654435761) >>> 0) / 4294967296;
 
 /* posti in una lane per n creature: una fila finché ci stanno, poi due file più piccole. Con le Strutture alle spalle stanno più avanti e più basse. */
 function posti(n, dietro) {
-  if (n <= 4) { const s = [1.3, 1.3, 1.3, 1.1, 0.9][n], passo = [0, 0, 2.3, 1.7, 1.36][n]; return [...Array(n)].map((_, i) => ({ x: (i - (n - 1) / 2) * passo, z: dietro ? 1.22 : 1.02, s: dietro ? Math.min(1.12, s) : s })); }
+  if (n <= 4) { const s = [1.22, 1.22, 1.22, 1.1, 0.94][n], passo = [0, 0, 2.3, 1.7, 1.36][n]; return [...Array(n)].map((_, i) => ({ x: (i - (n - 1) / 2) * passo, z: dietro ? 1.22 : 1.02, s: dietro ? Math.min(1.12, s) : s })); }
   const su = Math.floor(n / 2), giu = n - su, s = Math.max(0.52, 0.84 - 0.08 * Math.max(0, giu - 3)); const fila = (k, z) => [...Array(k)].map((_, i) => ({ x: (i - (k - 1) / 2) * Math.min(1.7, 5.1 / k), z, s }));
   return [...fila(giu, 1.42), ...fila(su, 0.02)];
 }
@@ -122,7 +122,8 @@ export class Tavolo {
       const v = vista.giocatori[g].lane[i], l = this.gruppoLane(g, i); const nome = v.terreno?.nome || null;
       if (nome !== l.terreno || (v.terreno?.uid ?? null) !== l.uid) lavori.push(this.cambiaTerreno(l, v.terreno, animato));
       const cre = v.creature.filter((c) => !c.nascosta && c.coperta_da == null), str = v.strutture;
-      const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo), cre.map((c) => (haCreatura(c.nome) ? larghezza(c.nome) : 1.4))); const ps = allungati(str.map((_, k) => ({ x: (k - (n - 1) / 2) * Math.min(2.0, 4.9 / Math.max(1, n)), z: cre.length ? -1.02 : -0.3, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
+      const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo), cre.map((c) => (haCreatura(c.nome) ? larghezza(c.nome) : 1.4))); const ps = allungati(str.map((_, k) => ({ x: n < 2 ? -1.5 : (k - (n - 1) / 2) * Math.min(3.0, 5.0 / n), z: cre.length ? -0.62 : -0.2, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
+      l.palco.occupa(ps.map((p) => [p.x, p.z / (this.lungo || 1), 0.98 * p.s]));
       cre.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('creatura', c, g, i, l, pc[k], animato)); });
       str.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('struttura', c, g, i, l, ps[k], animato)); });
     }
