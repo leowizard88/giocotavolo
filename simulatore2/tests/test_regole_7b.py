@@ -165,7 +165,7 @@ def test_7_34_le_trappole_non_scattano():
     p = campo_base()
     a = crea(p, 0, 1, 3, 3, {"Sorpassare"})
     visti = []
-    iscrivi(p, "attacco_dichiarato", 0, lambda p, e: visti.append(innesca_trappole(e)))
+    iscrivi(p, "attacco_dichiarato", 0, lambda p, e: visti.append(innesca_trappole(p, e)))
     svolgi_combattimento(p, [att(a)], {})
     assert visti == [False]
 
@@ -174,7 +174,7 @@ def test_7_34_attacco_normale_innesca_le_trappole():
     p = campo_base()
     a = crea(p, 0, 1, 3, 3)
     visti = []
-    iscrivi(p, "attacco_dichiarato", 0, lambda p, e: visti.append(innesca_trappole(e)))
+    iscrivi(p, "attacco_dichiarato", 0, lambda p, e: visti.append(innesca_trappole(p, e)))
     svolgi_combattimento(p, [att(a)], {})
     assert visti == [True]
 

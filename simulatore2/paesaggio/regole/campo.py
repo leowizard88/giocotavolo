@@ -268,14 +268,16 @@ def controlla_lane_creatura(p, g, carta, lane):
         raise AzioneIllegale(f"{regola}: la lane {lane + 1} non è legale per {carta.nome}")
 
 
-def entra_creatura(p, g, carta, lane, token=False):
+def entra_creatura(p, g, carta, lane, token=False, keyword=()):
     """Regole 4.14, 4.15 e 4.22: entra scoperta, con mal d'evocazione. Il costo è già pagato. Se intanto la lane è rimasta
-    senza Terreno non entra (4.13): la carta va al cimitero, un token non viene creato; restituisce None."""
+    senza Terreno non entra (4.13): la carta va al cimitero, un token non viene creato; restituisce None. keyword: quelle
+    con cui entra per un effetto subìto mentre veniva giocata."""
     if p.giocatori[g].lane[lane].terreno is None:
         if not token:
             p.giocatori[g].cimitero.append(carta)
         return None
     cr = p.metti_creatura(g, lane, carta, token=token)
+    cr.keyword.update(keyword)
     emetti(p, Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr}))
     return cr
 

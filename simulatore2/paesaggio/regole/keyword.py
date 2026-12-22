@@ -415,7 +415,8 @@ def ostruisci(p, g, bersaglio, scegli):
 
 # ---- Mantenimento -----------------------------------------------------------
 
-def _oggetti_con_mantenimento(p, g, tipo):
+def oggetti_con_mantenimento(p, g, tipo):
+    """Regola 7.19: le carte di g con un mantenimento di quel tipo, nell'ordine in cui si paga."""
     gio = p.giocatori[g]
     for ln in gio.lane:
         for o in (ln.terreno, *ln.strutture, *ln.creature, *ln.trappole, *ln.incantesimi):
@@ -498,15 +499,22 @@ def _perdi_oggetto(p, o):
         campo.al_cimitero(p, o)
 
 
+def costo_mantenimento(p, o):
+    """Regola 7.19: quanto costa adesso il mantenimento di una carta; il cumulativo raddoppia (1, 2, 4...)."""
+    m = o.dati["mantenimento"]
+    moltiplicatore = 2 ** m.get("pagati", 0) if m.get("cumulativo") else 1
+    return {k: n * moltiplicatore for k, n in (m["costo_fn"](p, o) if m.get("costo_fn") else m["costo"]).items()}
+
+
 def _mantenimenti(p, g, tipo):
     """Regola 7.19: ogni turno del controllore, nella fase giusta; il cumulativo raddoppia (1, 2, 4...)."""
     if p.giocatore_di_turno != g:
         return
-    for o in list(_oggetti_con_mantenimento(p, g, tipo)):
+    for o in list(oggetti_con_mantenimento(p, g, tipo)):
         m = o.dati["mantenimento"]
-        moltiplicatore = 2 ** m.get("pagati", 0) if m.get("cumulativo") else 1
-        base = m["costo_fn"](p, o) if m.get("costo_fn") else m["costo"]
-        costo = {k: n * moltiplicatore for k, n in base.items()}
+        costo = costo_mantenimento(p, o)
+        if not costo:                                      # un mantenimento che adesso non chiede niente
+            continue
         opzioni = [costo] + [a for a in (f(p, g, o) for f in MANTENIMENTI_ALTERNATIVI) if a]
         scelto = puo_pagare_ora(p, g, opzioni, o)          # il costo normale per primo, poi quelli alternativi
         if scelto is not None and (p.sceglie_pagare is None or p.sceglie_pagare(p, g, o)):

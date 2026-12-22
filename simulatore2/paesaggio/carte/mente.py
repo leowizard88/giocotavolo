@@ -160,8 +160,7 @@ def _anziano():
     def osserva(p, cr, ev):
         g = cr.controllore
         if ev.dati["giocatore"] == g and ev.dati["ordinale"] == 1:         # 6.4
-            keyword.osserva(p, g, 1, lambda viste: viste[:1] if abilita.scegli(p, g, "osserva_in_fondo",
-                                                                                [False, True]) else [])
+            abilita.osserva(p, g, 1)
     return EffettiCarta(inneschi={"carta_pescata": osserva})
 
 

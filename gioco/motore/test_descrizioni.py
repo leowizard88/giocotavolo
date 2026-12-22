@@ -123,3 +123,12 @@ def test_microrivelazione_mostra_le_carte_prima_di_chiedere_il_modo():
     p.scegli = lambda q, g, tema, o: visto.append(tema) or o[0]
     applica(p, next(a for a in azioni_legali(p, 0) if a.carta == "Microrivelazione"), g=0)
     assert visto[:3] == [("carte", 4), "modo", "carta"]
+
+
+def test_le_scelte_delle_carte_del_22_dicembre_si_leggono():
+    p, _ = scena("Maiale", False)
+    a, b = list(p.creature(1))[:2]
+    d = _domanda("griglia_scegli", [[a, b], []], p)
+    assert d[0]["uid_multipli"] == [a.uid, b.uid] and d[1]["testo"] == "Nessuna creatura"
+    assert _domanda("griglia_dividi", [None, a], p)[0]["testo"] == "Nessun'altra"
+    assert _domanda("babbo_natale", [None, CARTE["Maiale"]], p)[0]["testo"] == "Non scartare"

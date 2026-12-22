@@ -14,6 +14,7 @@ from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import campo
 from paesaggio.regole.campo import attacco, vita_massima
 from paesaggio.regole.preparazione import prepara_partita, valida_mazzo
+from test_carte_nuove import NUOVE
 
 CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2")
 TESTI = {"Big EB 7600", "Omino divertente", "Pianura lancinante", "Fiume di sangue"}
@@ -60,7 +61,7 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
     with open(os.path.join(CAMPAGNA, "proposte", "r5noM.json"), encoding="utf-8") as f:
         proposta = json.load(f)
     atteso = applica_proposta(prima, proposta)[0]
-    assert {c.nome for c in CARTE.values()} - set(atteso) == {"Radura"}
+    assert {c.nome for c in CARTE.values()} - set(atteso) == {"Radura", *NUOVE, "Frammento", "Pesce titanio", "Umano Guerriero"}
     for nome, c in atteso.items():
         if nome != c.nome:                                  # un alias: la carta è già controllata col suo nome
             continue

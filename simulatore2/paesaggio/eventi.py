@@ -32,6 +32,7 @@ class Innesco:
     solo_oggetto: bool = False
     in_pila: bool = False         # il testo lo chiama "Innesco": l'avversario può rispondere
     trappola: bool = False        # 6.17
+    vale: object = None           # (p, evento) -> bool, chiesto quando tocca a lui: se intanto non vale più, non scatta
     annuncio: object = None       # (p, oggetto, evento) -> la scelta fatta quando scatta (6.8), per esempio il bersaglio
     scelta: object = None
     annunciato: bool = False
@@ -42,6 +43,8 @@ class Innesco:
             self.scelta, self.annunciato = self.annuncio(p, self.oggetto, self.evento), True
 
     def __call__(self, p, evento):
+        if self.vale is not None and not self.vale(p, evento):
+            return None
         self.annuncia(p)
         dati = (self.oggetto,) if self.solo_oggetto else (self.oggetto, evento)
         return self.funzione(p, *dati, *((self.scelta,) if self.annuncio is not None else ()))

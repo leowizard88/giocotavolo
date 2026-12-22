@@ -126,8 +126,10 @@ def _nome(x):
 # Le scelte dentro gli effetti: tema -> (domanda, testo delle opzioni scritte nel codice delle carte).
 _ELEMENTO, _RIANIMA = ("Scegli un elemento", {}), ("Chi torna in campo?", {})
 TEMI = {
+    "abaco": ("L'avversario ha ottenuto un ingranaggio: scegli", {"vita": "Perdi 1 vita", "macina": "Macina 1"}),
     "agorrare": ("Quale Magia esili, per giocarla gratis nel tuo prossimo turno?", {}),
     "attaccante": ("Scegli un attaccante", {}),
+    "babbo_natale": ("Scarti una carta per ottenere 2 ingranaggi?", {None: "Non scartare"}),
     "becchino": _RIANIMA, "rianimare": _RIANIMA, "omino_rianimato": _RIANIMA,
     "big_eb": ("Fine del turno: scegli", {"distruggi": "Distruggi le tue creature scoperte con attacco superiore a 3",
                                          "vita": "Perdi 3 vita per ciascuna"}),
@@ -139,6 +141,8 @@ TEMI = {
     "converti": ("Quanto mana converti in vegetali?", {}),
     "distruggi": ("Che cosa distruggi?", {}),
     "giocatore": ("Scegli un giocatore", {}),
+    "griglia_dividi": ("Chi metti nel primo gruppo? Le altre stanno nel secondo", {None: "Nessun'altra"}),
+    "griglia_scegli": ("Quale gruppo dell'avversario va al cimitero?", {}),
     "guerriero": ("Quale Guerriero prende il counter +1/+1?", {}),
     "in_fondo": ("Quale carta metti in fondo al mazzo?", {}),
     "osserva_in_fondo": ("Quale carta metti in fondo al mazzo?", {}),
@@ -148,6 +152,7 @@ TEMI = {
     "modo": ("Che cosa fai con le altre carte?", {1: "Ne prendi una e scarti le altre",
                                                  2: "Ne prendi una, metti le altre in fondo al mazzo e scarti una carta"}),
     "nuovo_bersaglio": ("Scegli il nuovo bersaglio", {}),
+    "omino_counter": ("Quale Omino prende il counter +1/+1?", {}),
     "omino_bersaglio": ("Quale Omino diventa Indistruttibile?", {}),
     "omino_divertente": ("Scegli", {"indistruttibile": "Un Omino diventa Indistruttibile",
                                     "counter": "I tuoi Omini scoperti in questa lane prendono +1/+1",
@@ -187,6 +192,8 @@ def _descrivi_opzione(p, o):
         return {"testo": o.nome, "carta": o.nome}
     if hasattr(o, "terreno") and hasattr(o, "creature"):
         return {"testo": _nome(o.terreno) or "Lane vuota", "uid": _uid(o.terreno)}
+    if isinstance(o, list) and not o:
+        return {"testo": "Nessuna creatura"}
     if isinstance(o, (list, tuple)):
         return {"testo": ", ".join(_descrivi_opzione(p, x)["testo"] for x in o),
                 "uid_multipli": [x.uid for x in o if hasattr(x, "uid")]}
@@ -447,7 +454,7 @@ class Sessione:
         if getattr(o, "coperta", None) is True and o.controllore != g:
             return {"testo": "Trappola coperta", "uid": o.uid}         # 6.15: si sa solo che c'è
         testi = TEMI.get(tema, ("", {}))[1]
-        if isinstance(o, (str, int)) and o in testi:
+        if (o is None or isinstance(o, (str, int))) and o in testi:
             return {"testo": testi[o]}
         d = _descrivi_opzione(p, o)
         if tema == "giocatore" and isinstance(o, int):

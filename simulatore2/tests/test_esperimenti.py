@@ -93,9 +93,9 @@ def test_ab_stessi_semi():
     r = confronto_ab(*uguale, avversari=avv, partite=4, ia=IARapida, semi=range(7, 11), processi=1)
     assert r.vittorie_a == r.vittorie_b and r.differenza == 0           # stessi semi, stesso mondo: identici
     forte = {n: (dataclasses.replace(c, attacco=9, vita=9) if c.tipo == "Creatura" else c) for n, c in CARTE.items()}
-    r2 = confronto_ab(Variante("A", mazzo=mazzo), Variante("B", mazzo=mazzo, carte=forte), avversari=avv, partite=4,
-                      ia=IARapida, semi=range(7, 11), processi=1)
-    assert r2.partite == 4 and r2.margine >= 0 and r2.discordanti > 0     # il numero cambiato sposta gli esiti
+    r2 = confronto_ab(Variante("A", mazzo=mazzo), Variante("B", mazzo=mazzo, carte=forte), avversari=avv, partite=16,
+                      ia=IARapida, semi=range(7, 23), processi=1)
+    assert r2.partite == 16 and r2.margine >= 0 and r2.discordanti > 0     # il numero cambiato sposta gli esiti
 
 
 def test_adatta_mazzo_a_40_carte_valido():

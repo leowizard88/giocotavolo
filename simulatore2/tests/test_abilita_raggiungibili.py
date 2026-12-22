@@ -203,6 +203,8 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
         p.effetti["snapshot_lane"] = {0: p.copia().giocatori[0].lane}
         for i in range(3):
             next(iter(p.giocatori[0].lane[i].creature)).danno = 1
+    if nome == "Griglia di calcolo":                             # tutte nel primo gruppo, che poi viene scelto
+        p.scegli = lambda q, g, tema, o: o[-1] if tema == "griglia_dividi" else o[0]
     p.giocatori[0].reliquiario.append(CartaInCampo(CARTE["Statua di sangue"], p.uid(), 0, 0, coperta=False))
     e = effetti_di(nome, CARTE)
     if nome in IN_RISPOSTA:

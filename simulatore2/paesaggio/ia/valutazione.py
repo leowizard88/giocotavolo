@@ -4,6 +4,8 @@ from .vista import Vista
 VINCITA = 1e6
 CREATURA = 1.0             # peso del corpo delle creature rispetto a un punto di vita del giocatore
 CARTA_IN_MANO = 0.6
+PESI = {"Solo difendere", "Non può difendere", "Educazione"}   # keyword che sono un peso, non un vantaggio
+DI_TURNO = {"Doppio colpo": 0.5, "Trascendenza": 0.35}         # quanto danno in più dà a chi attacca, per punto di attacco
 
 
 def _vita(v):
@@ -13,7 +15,13 @@ def _vita(v):
 
 def _creatura(c):
     base = 1.15 * c.attacco + 0.9 * c.vita + 0.12 * c.vita_massima
-    bonus = 0.6 * len(c.keyword) - (0.9 + 0.3 * c.attacco if "Educazione" in c.keyword else 0)     # 7.40: è un peso
+    bonus = 0.6 * len(set(c.keyword) - PESI)
+    if "Educazione" in c.keyword:                          # 7.40
+        bonus -= 0.3 + 0.3 * c.attacco
+    if "Non può difendere" in c.keyword:
+        bonus -= 0.3 * c.vita
+    if c.attacca:                                          # quelle fino alla fine del turno servono solo per attaccare
+        bonus += sum(DI_TURNO.get(k, 0.2) for k in c.di_turno) * c.attacco
     if {"Letale", "Primo colpo", "Doppio colpo", "Indistruttibile"} & set(c.keyword):
         bonus += 1.5
     if {"Imprigionata", "Sospesa"} & set(c.stati):
@@ -26,20 +34,28 @@ def _creatura(c):
 
 
 def _terreno(ln, gio):
-    """Il Terreno vale per il mana che dà: di più se la mano lo richiede, di meno se è di un elemento inutile."""
+    """Il Terreno vale per il mana che dà: di più se è di un elemento che le sue carte usano. Conta il
+    mazzo e non la mano: se contasse la mano, giocare l'ultima carta di un elemento sembrerebbe un guadagno."""
     s = 1.0
     for elemento, n in ln.produzione:
-        s += n * (1.3 if ln.a_scelta or elemento in gio.elementi_mano or not gio.elementi_mano else 0.8)
+        s += n * (1.3 if ln.a_scelta or elemento in gio.elementi_mazzo or not gio.elementi_mazzo else 0.8)
     return s
 
 
-def _lato(gio, mio):
+def _minaccia(ln):
+    """L'attacco delle creature scoperte di una lane che possono attaccare."""
+    return sum(c.attacco for c in ln.creature if not c.coperta and not {"Imprigionata", "Sospesa", "Pacifizzata"} & set(c.stati))
+
+
+def _lato(gio, avversario):
     s = _vita(gio.vita)
-    for ln in gio.lane:
+    for ln, davanti in zip(gio.lane, avversario.lane):
+        if ln.protetta:
+            s += 0.5 * _minaccia(davanti)
         if ln.terreno is not None:
             s += _terreno(ln, gio)
         for st in ln.strutture:
-            s += 1.5 + 0.2 * st.colpi_rimasti + 0.3 * st.coperte
+            s += (1.0 if st.mantenibile else 0.35) * (1.5 + 0.2 * st.colpi_rimasti + 0.3 * st.coperte)
         for c in ln.creature:
             s += _creatura(c)
         s += 0.8 * ln.creature_coperte * 3 + 0.8 * ln.trappole_coperte + 0.5 * len(ln.incantesimi)
@@ -58,4 +74,4 @@ def valuta(v: Vista) -> float:
         if vincitore is None:
             return 0.0
         return VINCITA if vincitore == v.g else -VINCITA
-    return _lato(v.io, True) - _lato(v.avv, False)
+    return _lato(v.io, v.avv) - _lato(v.avv, v.io)

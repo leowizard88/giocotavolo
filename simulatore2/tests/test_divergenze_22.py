@@ -444,3 +444,13 @@ def test_ia_attacca_sapendo_che_l_altro_puo_annullare():
     libero = ia.valore_dopo(p, a)
     aggiungi_mana(p, 1, {"Mente": 2})
     assert ia.valore_dopo(p, a) < libero
+
+
+def test_7_22_anziano_fa_vedere_la_carta_che_si_puo_mettere_in_fondo():
+    p = tavolo()
+    crea(p, 0, 0, "Anziano")
+    viste = []
+    p.scegli = lambda p, g, tema, o: viste.append(list(o)) or o[1]
+    p.giocatori[0].mazzo[-2:] = [CARTE["Emorragia"], CARTE["Maiale"]]
+    pesca(p, 0)
+    assert viste == [[None, CARTE["Emorragia"]]] and p.giocatori[0].mazzo[0] is CARTE["Emorragia"]

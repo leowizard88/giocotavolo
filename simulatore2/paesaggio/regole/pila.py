@@ -61,7 +61,7 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
         if lane is None:
             raise AzioneIllegale("4.13: serve la lane in cui entra la creatura")
         controlla_lane_creatura(p, g, carta, lane)
-        effetto = effetto or (lambda p, v: entra_creatura(p, g, carta, lane))
+        effetto = effetto or (lambda p, v: entra_creatura(p, g, carta, lane, keyword=v.dati.get("keyword_entrata", ())))
     elif tipo == "struttura":
         if lane is None:
             raise AzioneIllegale("4.7: serve la lane in cui entra la Struttura")

@@ -2,7 +2,7 @@
 le alternative su un mondo copiato e poi fare davvero quella migliore; `predefinita` decide senza provare."""
 from itertools import combinations
 
-from ..regole import campo
+from ..regole import campo, keyword
 from ..regole.combattimento import DichiarazioneAttacco, difensori_possibili
 from ..regole.mana import _piano, puo_pagare
 from ..stato import CreaturaInCampo
@@ -10,6 +10,8 @@ from ..stato import CreaturaInCampo
 TEMI_DI_PERDITA = {"distruggi", "sacrifica", "scarta", "in_fondo", "osserva_in_fondo", "contratto"}
 VITA_DI_SICUREZZA = 8
 MANO_CONSIDERATA = 8          # oltre queste carte i gruppi da provare diventano troppi
+CREATURE_DA_DIVIDERE = 10     # oltre queste creature le divisioni in due gruppi diventano troppe
+MAZZO_LUNGO = 8               # con più carte di queste nel mazzo, macinarne una non costa niente
 
 
 class Copione:
@@ -76,6 +78,71 @@ def _giocabile(gio, mana):
     return meglio
 
 
+def _produce(gio):
+    return sum(sum(ln.terreno.carta.produzione.values()) for ln in gio.lane if ln.terreno is not None)
+
+
+def _in_fondo(p, g, carte):
+    """La prima carta guardata che è meglio mettere in fondo al mazzo: un Terreno quando quelli in campo e in mano bastano,
+    oppure una carta che non si potrà pagare per un pezzo finché mancano Terreni. None se vanno tutte bene."""
+    gio = p.giocatori[g]
+    terreni = sum(1 for ln in gio.lane if ln.terreno is not None) + sum(1 for c in gio.mano if c.tipo == "Terreno")
+    for c in carte:
+        if c.tipo == "Terreno" and terreni >= len(gio.lane) or c.tipo != "Terreno" and terreni < len(gio.lane) \
+                and c.costo_totale > _produce(gio) + 3:
+            return c
+    return None
+
+
+def mancano_ingranaggi(p, g):
+    """Se con quelli che ha adesso non pagherà tutti i mantenimenti in ingranaggi del prossimo turno (7.19)."""
+    serve = sum(keyword.costo_mantenimento(p, o).get("ingranaggi", 0) for o in keyword.oggetti_con_mantenimento(p, g, "normale"))
+    return serve > p.giocatori[g].ingranaggi
+
+
+def _scarto_per_ingranaggi(p, g, mano):
+    """Un Terreno di troppo si scarta sempre volentieri; un'altra carta solo se gli ingranaggi servono al mantenimento."""
+    c = mano[scarti(p, g, mano, 1)[0]]
+    di_troppo = c.tipo == "Terreno" and all(ln.terreno is not None for ln in p.giocatori[g].lane)
+    return c if di_troppo or mancano_ingranaggi(p, g) else None
+
+
+def _primo_gruppo(p, creature):
+    """Il primo dei due gruppi che valgono il più possibile uguale: l'avversario prenderà il più caro."""
+    creature = sorted(creature, key=lambda c: (-_valore(p, c), c.uid))
+    vale = [_valore(p, c) for c in creature]
+    if len(creature) > CREATURE_DA_DIVIDERE:               # una alla volta nel gruppo più leggero
+        gruppi, somme = ([], []), [0, 0]
+        for c, v in zip(creature, vale):
+            i = int(somme[1] < somme[0])
+            gruppi[i].append(c)
+            somme[i] += v
+        return gruppi[0]
+    tutto = sum(vale)
+    meglio = min(range(1 << max(0, len(creature) - 1)),
+                 key=lambda m: abs(tutto - 2 * sum(v for i, v in enumerate(vale) if m >> i & 1)), default=0)
+    return [c for i, c in enumerate(creature) if meglio >> i & 1]
+
+
+def _per_tema(p, g, tema, opzioni):
+    """Le scelte che hanno un criterio proprio. Restituisce (True, scelta), oppure (False, None)."""
+    if tema == "osserva_in_fondo":
+        return True, _in_fondo(p, g, [o for o in opzioni if o is not None])
+    if tema == "scarta" and all(getattr(o, "tipo", None) for o in opzioni):
+        return True, opzioni[scarti(p, g, opzioni, 1)[0]]
+    if tema == "babbo_natale":
+        return True, _scarto_per_ingranaggi(p, g, [o for o in opzioni if o is not None])
+    if tema == "abaco":
+        gio = p.giocatori[g]
+        return True, "macina" if len(gio.mazzo) > MAZZO_LUNGO or gio.vita <= 3 else "vita"
+    if tema == "griglia_dividi":
+        resto = opzioni[1:]
+        return True, next((c for c in _primo_gruppo(p, campo.creature_scoperte(p, g)) if any(c is x for x in resto)), None)
+    if tema == "griglia_scegli":
+        return True, max(opzioni, key=lambda gruppo: sum(_valore(p, c) for c in gruppo))
+    return False, None
+
+
 def predefinita(p, g, tema, opzioni, rng):
     """La scelta senza simulare: il colore che serve, il mio pezzo peggiore se si perde, il migliore altrimenti."""
     opzioni = list(opzioni)
@@ -83,6 +150,9 @@ def predefinita(p, g, tema, opzioni, rng):
         return opzioni[0]
     if tema == "copia":                                       # copiare un'abilità già pagata non costa niente
         return True
+    decisa, scelta = _per_tema(p, g, tema, opzioni)
+    if decisa:
+        return scelta
     if tema in ("produce", "colore", "tipo_mana", "mana_pioggia"):
         return _colore(p, g, opzioni)
     if "vita" in [o for o in opzioni if isinstance(o, str)] and p.giocatori[g].vita > VITA_DI_SICUREZZA:
@@ -127,8 +197,8 @@ def paga_predefinito(p, g, o):
     paga comunque se tiene in campo una propria carta."""
     if isinstance(o, CreaturaInCampo) and o.controllore != g:
         return _attacco_da_annullare(p, g, o)
-    m = getattr(o, "dati", {}).get("mantenimento")
-    if m and p.fase.startswith("mantenimenti") and not m.get("costo_fn") and "vita" not in m["costo"]:
+    if getattr(o, "dati", {}).get("mantenimento") and p.fase.startswith("mantenimenti") \
+            and "vita" not in keyword.costo_mantenimento(p, o):
         return True
     return p.giocatori[g].vita > 3
 
@@ -137,7 +207,7 @@ def scarti(p, g, mano, n):
     """Gli indici da scartare: prima i Terreni di troppo, poi le carte più care rispetto al mana prodotto."""
     gio = p.giocatori[g]
     vuote = sum(1 for ln in gio.lane if ln.terreno is None)
-    produce = sum(sum(ln.terreno.carta.produzione.values()) for ln in gio.lane if ln.terreno is not None)
+    produce = _produce(gio)
     terreni = [i for i, c in enumerate(mano) if c.tipo == "Terreno"]
     di_troppo = set(terreni[vuote:])
 

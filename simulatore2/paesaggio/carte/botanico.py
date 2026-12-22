@@ -192,7 +192,7 @@ def _agricoltore():
     def vegetale(p, cr, ev):
         if ev.dati["giocatore"] == cr.controllore and cr.coperta_da is not None:
             aggiungi_vegetali(p, cr.controllore, 1)
-    return EffettiCarta(inneschi={"inizio_turno": vegetale})
+    return EffettiCarta(inneschi={"inizio_turno": vegetale}, anche_coperta=True)
 
 
 def _cristallo(p, g):

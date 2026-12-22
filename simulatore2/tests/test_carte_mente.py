@@ -297,7 +297,7 @@ def test_anziano_osserva_1_alla_prima_pesca_di_ogni_turno():
     crea(p, 0, 0, "Anziano")
     p.giocatori[0].mazzo = [CARTE["Granaio"], CARTE["Maiale"], CARTE["Malumaca"]]   # cima: Malumaca
     scelte = []
-    p.scegli = lambda p, g, tema, opz: scelte.append(tema) or True    # mette in fondo la carta guardata
+    p.scegli = lambda p, g, tema, opz: scelte.append(tema) or opz[-1]    # mette in fondo la carta guardata
     pesca(p, 0)                                                 # pesca Malumaca, poi osserva Maiale
     assert [c.nome for c in p.giocatori[0].mazzo] == ["Maiale", "Granaio"]
     pesca(p, 0)                                                 # seconda pesca del turno: niente Osserva
@@ -308,7 +308,7 @@ def test_anziano_non_osserva_per_la_pesca_avversaria():
     p = base()
     crea(p, 0, 0, "Anziano")
     p.giocatori[0].mazzo = [CARTE["Granaio"], CARTE["Maiale"]]
-    p.scegli = lambda p, g, tema, opz: True
+    p.scegli = lambda p, g, tema, opz: opz[-1]
     pesca(p, 1)
     assert [c.nome for c in p.giocatori[0].mazzo] == ["Granaio", "Maiale"]
 

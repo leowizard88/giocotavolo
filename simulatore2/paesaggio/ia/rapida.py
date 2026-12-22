@@ -60,6 +60,9 @@ def difesa_euristica(p, attacchi):
 
 
 class IARapida(IACasuale):
+    valuta = staticmethod(valuta)
+    insiste = 8                # quanti altri bersagli prova prima di passare
+
     def __init__(self, seme, g, mazzo_avversario, candidati=CANDIDATI_MAX):
         super().__init__(seme, g)
         self.g = g
@@ -151,7 +154,7 @@ class IARapida(IACasuale):
             controlla_fine(w)
         except AzioneIllegale:
             return None
-        return valuta(vista_di(w, self.g))
+        return self.valuta(vista_di(w, self.g))
 
     def _valore_passando(self, p):
         """Rispondere si confronta con il passare: in tutti e due i casi ciò che è nella pila si risolve (6.6)."""
@@ -160,7 +163,7 @@ class IARapida(IACasuale):
         finestra_risposte(w)
         campo.controlla_morti(w)
         controlla_fine(w)
-        return valuta(vista_di(w, self.g))
+        return self.valuta(vista_di(w, self.g))
 
     # ---- le decisioni ----
     def vuole_rispondere(self):
@@ -194,11 +197,20 @@ class IARapida(IACasuale):
     def agisce(self, p, g, legali, risposta=False):
         scelte = self.candidati_da(p, legali, risposta)
         migliore, domande = PASSA, []
-        vmax = self._valore_passando(p) if p.pila and scelte else valuta(vista_di(p, self.g))
+        vmax = self._valore_passando(p) if p.pila and scelte else self.valuta(vista_di(p, self.g))
         for a in scelte:
             v, d = self._prova(p, a)
             if v is not None and v > vmax + EPSILON:
                 migliore, vmax, domande = a, v, d
+        if migliore is PASSA and self.insiste and p.fase != "combattimento":
+            # prima di passare: un gesto provato su un bersaglio sbagliato può essere buono su un altro
+            gruppi = {a.gruppo() for a in scelte}
+            altre = [a for a in legali if a.tipo != "passa" and a.gruppo() in gruppi and not any(a is x for x in scelte)]
+            self.rng.shuffle(altre)
+            for a in altre[:self.insiste]:
+                v, d = self._prova(p, a)
+                if v is not None and v > vmax + EPSILON:
+                    migliore, vmax, domande = a, v, d
         if migliore is not PASSA and p.fase != "combattimento":     # lo stesso gesto, altrove o su altri bersagli
             altre = [a for a in legali if a.tipo != "passa" and a.gruppo() == migliore.gruppo() and a != migliore]
             self.rng.shuffle(altre)

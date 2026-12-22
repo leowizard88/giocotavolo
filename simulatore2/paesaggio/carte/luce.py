@@ -220,7 +220,7 @@ def _confinamento():
     def scatta(p, t, ev):
         g, i = _pos_trappola(p, t)
         cr = ev.dati["attaccante"]
-        if g is None or not t.coperta or cr.controllore == g or ev.dati["lane"] != i or ev.dati["sorpassare"]:
+        if g is None or not t.coperta or cr.controllore == g or ev.dati["lane"] != i:
             return
         rivela_trappola(p, g, t, lambda p: keyword.sospendi(p, cr, 3))
     return EffettiCarta(inneschi={"attacco_dichiarato": scatta})

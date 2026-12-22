@@ -196,6 +196,21 @@ def scegli(p, g, tema, opzioni):
     return p.scegli(p, g, tema, opzioni) if p.scegli is not None else opzioni[0]
 
 
+def osserva(p, g, x):
+    """Osserva X: il giocatore sceglie quali carte guardate mettere in fondo (di default nessuna)."""
+    def in_fondo(viste):
+        fondo = []
+        resto = list(viste)
+        while resto:
+            c = scegli(p, g, "osserva_in_fondo", [None, *resto])
+            if c is None:
+                break
+            fondo.append(c)
+            resto.remove(c)
+        return fondo
+    keyword.osserva(p, g, x, in_fondo)
+
+
 def ciclo(p, g, carta):
     """Regola 6.19: invece di giocare la carta, nella fase Principale o Secondaria del proprio turno, la si
     scarta e si creano X token Cristallo di mana. La carta va al cimitero."""

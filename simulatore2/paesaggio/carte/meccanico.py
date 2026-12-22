@@ -94,7 +94,7 @@ def gioca_robot_con_centrale(p, g, carta_robot, lane, sacrificate):
         return None
 
     def entra(p, voce):
-        cr = campo.entra_creatura(p, g, carta_robot, lane)
+        cr = campo.entra_creatura(p, g, carta_robot, lane, keyword=voce.dati.get("keyword_entrata", ()))
         if cr is not None:
             campo.metti_counter(p, cr, n)
     return annuncia(p, g, carta_robot, pagamento={"costo": costo}, lane=lane, effetto=entra)
@@ -293,7 +293,7 @@ def _mina():
     def scatta(p, t, ev):
         g, i = _pos_trappola(p, t)
         cr = ev.dati["attaccante"]
-        if g is None or not t.coperta or cr.controllore == g or ev.dati["lane"] != i or ev.dati["sorpassare"]:
+        if g is None or not t.coperta or cr.controllore == g or ev.dati["lane"] != i:
             return
 
         def effetto(p):

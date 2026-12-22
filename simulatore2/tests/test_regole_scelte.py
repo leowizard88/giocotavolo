@@ -122,7 +122,7 @@ def test_6_7_a_una_trappola_che_si_rivela_non_si_risponde():
 def test_6_5_ogni_innesco_scritto_su_una_carta_puo_ricevere_una_risposta():
     from paesaggio.carte.registro import _EFFETTI, e_innesco
     mancano = [n for n, e in _EFFETTI.items() if "Innesco —" in CARTE[n].testo and CARTE[n].tipo != "Magia trappola"
-               and not any(e_innesco(CARTE[n], m) for m in ("entra", "muore", *e.inneschi) if m in e.inneschi or getattr(e, m, 0))]
+               and not any(e_innesco(CARTE[n], m) for m in ("entra", "muore", "lascia", *e.inneschi) if m in e.inneschi or getattr(e, m, 0))]
     # il suo effetto sostituisce la distruzione di una Struttura: si decide in quel momento, non è un effetto che aspetta
     assert mancano == ["Cavalier Arbusto"]
 

@@ -44,21 +44,6 @@ def _cerca(p, g, filtro):
     p.rng.shuffle(mazzo)
 
 
-def _osserva(p, g, x):
-    """Osserva X: il giocatore sceglie quali carte guardate mettere in fondo (di default nessuna)."""
-    def scegli(viste):
-        fondo = []
-        resto = list(viste)
-        while resto:
-            c = abilita.scegli(p, g, "osserva_in_fondo", [None, *resto])
-            if c is None:
-                break
-            fondo.append(c)
-            resto.remove(c)
-        return fondo
-    keyword.osserva(p, g, x, scegli)
-
-
 def _guarda_mano(p, g, avversario):
     emetti(p, Evento("mano_guardata", {"giocatore": g, "bersaglio": avversario}))
 
@@ -97,7 +82,7 @@ def _decafantasia():
 @carta("Legge caldaica")
 def _legge_caldaica():
     def effetto(p, voce):
-        _osserva(p, voce.g, 3)
+        abilita.osserva(p, voce.g, 3)
         pesca(p, voce.g, 3)
     return EffettiCarta(effetto=effetto)
 
@@ -700,13 +685,14 @@ def _caverna():
     return EffettiCarta(inneschi={"inizio_turno": inizio})
 
 
-def _landa_meno_colpi(p, s):
+def _terreno_meno_colpi(p, s):
+    """Regola 4.9: un Terreno le cui Strutture "cadono con 1 colpo in meno"."""
     t = _terreno_in(p, s)
-    return -1 if t is not None and t.carta.nome == "Landa Laida" else 0
+    return -1 if t is not None and "Le Strutture in questa lane cadono con 1 colpo in meno" in t.carta.testo else 0
 
 
-if _landa_meno_colpi not in campo.MODIFICHE_COLPI:
-    campo.MODIFICHE_COLPI.append(_landa_meno_colpi)
+if _terreno_meno_colpi not in campo.MODIFICHE_COLPI:
+    campo.MODIFICHE_COLPI.append(_terreno_meno_colpi)
 
 
 @carta("Landa Laida")
@@ -1154,7 +1140,7 @@ def _duplodiota():
                                                           if x.carta.nome == "Duplodiota" and not x.token})
         if d.uid in presenti and p.trova(d.uid) is d:
             campo.entra_creatura(p, d.controllore, p.carte["Duplodiota"], d.lane, token=True)
-    return EffettiCarta(inneschi={"creatura_al_cimitero": morte})
+    return EffettiCarta(inneschi={"creatura_al_cimitero": morte}, anche_coperta=True)
 
 
 @carta("W.B. Monaco d'alluminio")

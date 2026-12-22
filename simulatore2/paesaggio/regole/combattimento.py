@@ -44,7 +44,7 @@ def difensori_possibili(p, dichiarazione):
     avversario = p.giocatori[1 - cr.controllore]
     res = []
     for c in avversario.lane[dichiarazione.lane].creature:
-        if c.coperta_da is not None or (c.stati & NON_DIFENDONO) or c.ha_difeso:
+        if c.coperta_da is not None or (c.stati & NON_DIFENDONO) or c.ha_difeso or _ha(c, "Non può difendere"):
             continue
         if p.formato.attacco_stanca and c.dati.get("attacco_turno", -2) == p.turno - 1:
             continue
@@ -56,9 +56,12 @@ def difensori_possibili(p, dichiarazione):
     return res
 
 
-def innesca_trappole(evento):
-    """Regola 7.34: le Magie trappola della lane attaccata non scattano per l'attacco di un Sorpassare."""
-    return not evento.dati.get("sorpassare", False)
+def innesca_trappole(p, evento):
+    """Le Magie trappola della lane attaccata non scattano per l'attacco di un Sorpassare (7.34) né per un attacco che nel
+    frattempo è finito: annullato, oppure con l'attaccante Sospeso o fuori dal campo (5.7)."""
+    cr = evento.dati["attaccante"]
+    return not (evento.dati["sorpassare"] or evento.dati["attacco"].annullato or "Sospesa" in cr.stati
+                or p.trova(cr.uid) is not cr)
 
 
 # Regola 5.2: carte che vietano o rendono costoso dichiarare un attaccante.

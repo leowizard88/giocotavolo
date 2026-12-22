@@ -45,6 +45,14 @@ def test_le_parole_vecchie_non_ci_sono_piu(vecchia):
     ("Annulla", "va al cimitero", None),
     ("Rianimare", "Magia normale", "Regolamento"),
     ("Reliquiario", "restano reliquie, oggetti e token oggetto", None),
+    ("Fede", "La Fede non ha effetti propri: la usano le carte che la nominano.", "carte future"),
+    ("Fede", "Un Terreno senza Fede non è Agnostico", None),
+    ("Mantenimento", "Se in quel momento non chiede niente, non si paga e la carta resta.", None),
+    ("Frammento", "Token reliquia", None),
+    ("Pesce titanio", "Token creatura Pesce titanio 3/2", None),
+    ("Umano Guerriero", "Token creatura Umano Guerriero 1/1", None),
+    ("Miracolo", "Rendere luce", "costo convertito"),
+    ("Viaggiare", "Regolamento 7.39", "Usata da"),
 ])
 def test_glossario_come_il_regolamento(voce, frase, vietata):
     testo = DATI["glossario"][voce]

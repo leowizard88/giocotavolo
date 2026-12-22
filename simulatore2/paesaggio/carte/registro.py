@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 from ..errori import CartaNonImplementata
 from ..eventi import DOPO_EVENTO, FORNITORI, Innesco
+from ..regole.combattimento import innesca_trappole
 from ..regole.mana import CURE_INVERTITE
 from ..regole.preparazione import CONDIZIONI_TESTO
 
@@ -70,6 +71,8 @@ class EffettiCarta:
                                                           # fatta quando l'Innesco scatta (6.8); l'effetto la riceve in fondo
     fuori_pila: tuple = ()                                # eventi ascoltati per un effetto continuo o per finire un
                                                           # effetto già cominciato: non sono l'Innesco scritto sulla carta
+    anche_coperta: bool = False                           # 4.21: i suoi inneschi parlano della copertura e valgono anche
+                                                          # quando la creatura è coperta
     gioca_con: object = None                              # (possibili, esegui): un modo in più di giocare una carta dalla
                                                           # mano finché questa è in campo (vedi azioni.py)
 
@@ -175,8 +178,10 @@ def _innesco(funzione, momento, oggetto, evento):
     chiave = (oggetto.carta.nome, momento)
     if chiave not in _E_INNESCO:
         _E_INNESCO[chiave] = e_innesco(oggetto.carta, momento)
+    trappola = oggetto.carta.tipo == "Magia trappola"
     return Innesco(funzione, oggetto, evento, solo_oggetto=momento in _MOMENTI, in_pila=_E_INNESCO[chiave],
-                   trappola=oggetto.carta.tipo == "Magia trappola", annuncio=_EFFETTI[chiave[0]].annuncio.get(momento))
+                   trappola=trappola, vale=innesca_trappole if trappola and momento == "attacco_dichiarato" else None,
+                   annuncio=_EFFETTI[chiave[0]].annuncio.get(momento))
 
 
 def trappola_in_ascolto(p, g, tipo):
@@ -186,12 +191,13 @@ def trappola_in_ascolto(p, g, tipo):
 
 
 def _fornitore_carte(p, evento):
-    """Regola 2.3: inneschi delle carte in campo; entra e muore delle creature."""
+    """Regola 2.3: inneschi delle carte in campo; entra e muore delle creature. Regola 4.21: una creatura coperta non ha
+    effetti propri, salvo quelli che parlano della copertura; finisce comunque ciò che ha già cominciato (fuori_pila)."""
     risultato = []
     tipo = evento.tipo
     for o in _oggetti_in_campo(p):
         e = _EFFETTI.get(o.carta.nome)
-        if e is None:
+        if e is None or _tace(o, e) and tipo not in e.fuori_pila:
             continue
         f = e.inneschi.get(tipo)
         if f is not None:                                 # una trappola coperta ascolta, poi decide se rivelarsi
@@ -222,6 +228,11 @@ def _fornitore_carte(p, evento):
             if e is not None and e.entra is not None:
                 risultato.append((ogg.controllore, _innesco(e.entra, "entra", ogg, evento)))
     return risultato
+
+
+def _tace(o, e):
+    """Regola 4.21: una creatura coperta non ha effetti continui né inneschi propri."""
+    return getattr(o, "coperta_da", None) is not None and not e.anche_coperta
 
 
 def _e_trappola_coperta(o):
@@ -262,7 +273,7 @@ def _vittoria_da_testo(p):
     """Regola 1.2: una carta in campo può cambiare le condizioni di vittoria."""
     for o in _oggetti_in_campo(p):
         e = _EFFETTI.get(o.carta.nome)
-        if e is not None and e.vittoria is not None:
+        if e is not None and e.vittoria is not None and not _tace(o, e):
             esito = e.vittoria(p, o)
             if esito is not None:
                 return esito
@@ -298,7 +309,7 @@ def _cure_invertite(p, g, fonte):
     """Regola 1.2: una carta in campo può trasformare in perdite le cure di g da certe fonti."""
     for o in _oggetti_in_campo(p):
         e = _EFFETTI.get(o.carta.nome)
-        if e is not None and e.cure_invertite is not None and e.cure_invertite(p, o, g, fonte):
+        if e is not None and e.cure_invertite is not None and not _tace(o, e) and e.cure_invertite(p, o, g, fonte):
             return True
     return False
 

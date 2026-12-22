@@ -41,7 +41,7 @@
   "Solace": "Abilità attivata dal cimitero, come scritto sulla carta.",
   "Sigilla": "Vedi Purghe di Porcupine: quando una tua creatura in quella lane va al cimitero, puoi rievocarla in quella lane pagando 2 mana Sangue e sacrificando una creatura che controlli.",
   "Upgrade": "Pagando il costo in ingranaggi indicato, la creatura diventa la forma successiva, conservando lane, copertura, counter e danni. Per Ingegnere la condizione è essere coperta da una Struttura Meccanico. Le forme ottenibili solo tramite Upgrade non possono stare nel mazzo.",
-  "Mantenimento": "Speciale: si paga nella fase Mantenimenti speciali. Normale: nella fase Mantenimenti normali. Puoi scegliere di non pagare: in quel caso il permanente va al cimitero (per i Terreni: viene distrutto).",
+  "Mantenimento": "Speciale: si paga nella fase Mantenimenti speciali. Normale: nella fase Mantenimenti normali. Puoi scegliere di non pagare: in quel caso il permanente va al cimitero (per i Terreni: viene distrutto). Se in quel momento non chiede niente, non si paga e la carta resta.",
   "Osserva X": "Guarda le prime X carte del tuo mazzo. Puoi mettere un qualsiasi numero di quelle carte in fondo al mazzo, nell'ordine che vuoi; le altre restano in cima nell'ordine in cui erano. Poi l'effetto prosegue (per Legge caldaica: pesca tre carte).",
   "Esilio": "Zona fuori dal gioco: una carta esiliata non è in mano, nel mazzo né nel cimitero, e gli effetti che riguardano il cimitero non la riguardano. Con Agorrare, la carta Magia esiliata può essere giocata senza pagarne il costo di mana solo durante il tuo prossimo turno, rispettando le normali regole di tempo; se non la giochi in quel turno, resta esiliata.",
   "Counter Controllo": "Counter che si accumula su Torre di controllo: 1 per ogni Magia che giochi. Rimuovendone 5 in fase principale o secondaria, prendi il controllo di una creatura avversaria bersaglio e la sposti scoperta nel Terreno in cui si trova la Torre. Torre di controllo non può coprire creature.",
@@ -66,21 +66,24 @@
   "Indistruttibile": "Questa creatura non va al cimitero per danno, per vita 0 o meno, né per effetti che dicono «distruggi»: resta in campo, a 1 vita se il motivo era il danno. Sacrificio, esilio, ritorno in mano ed effetti che la mandano al cimitero senza distruggerla né danneggiarla (per esempio Inciampare) la rimuovono normalmente.",
   "Salute": "La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero. Una creatura che acquisisce Salute (Giocattolo eterno) la conserva in modo permanente: alla fine del turno del suo controllore, se è coperta da una Struttura, ripristina tutta la sua vita.",
   "Comitato 3": "Quando la creatura entra in campo, il suo controllore sceglie esattamente tre creature che controlla (non meno), scoperte, diverse da lei, che hanno almeno un tipo in comune fra tutte e tre, e le sposta scoperte nella lane della creatura con Comitato, anche ignorando l'identità di mana. Queste tre creature formano il Comitato, e ne fanno parte finché restano in campo sotto il suo controllo, anche se poi cambiano lane o entrano in una Struttura: una creatura del Comitato coperta non può essere bersaglio e continua a proteggere. Non si possono scegliere creature dell'avversario. Se il giocatore non controlla tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il suo controllo, la creatura con Comitato non va al cimitero: se un danno o una distruzione la manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che la mandano al cimitero senza danno né distruzione la rimuovono normalmente.",
-  "Viaggiare": "Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Usata da Studioso generico, Omino fantasma, Akranos sovrano dei cieli e Cervo felice.",
+  "Viaggiare": "Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Non consuma lo spostamento del turno. Regolamento 7.39.",
   "Omino bianco": "Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).",
   "Cubo di carne": "Token creatura 0/1 creato da Macina omini. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non è una carta del mazzo.",
   "Omino": "Tipo di creatura delle carte Omini di Leonardo (2026-12-20). Gli effetti che riguardano gli Omini riguardano le creature con tipo Omino, token Omino bianco e Ominidi inclusi; le aure valgono solo per gli Omini scoperti.",
   "Aperto / Aperta": "Un Terreno Aperto (o Aperta) non può avere una carta Magia trappola: nessuna trappola può esservi piazzata.",
   "Mantenimento cumulativo": "Mantenimento che cresce a ogni tuo turno in cui il permanente resta in campo: Akranos sovrano dei cieli costa 1 Luce il primo turno, 2 il secondo, 4 il terzo, raddoppiando ogni turno. Puoi scegliere di non pagare: in quel caso va al cimitero.",
-  "Miracolo": "Token fuori dal mazzo creato da Giocattolo eterno (accanto alle reliquie): resta in campo finché non viene consumato. Attivata (fase principale o secondaria) — Consuma un token Miracolo: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno (con i normali inneschi di morte). Non occupa slot, non può essere attaccato e non può stare nel mazzo.",
-  "Fede": "Stato di un Terreno, dato da effetti (Predicatore): un Terreno può avere Fede solo se ci sono creature in quella lane e inizia Agnostico. A fine turno del proprietario del Terreno: se in quel turno in quella lane non è stata distrutta nessuna creatura né Struttura, il contatore sale di 1 (2 turni totali = Credente, 3 = Devoto); se c'è stata una distruzione, contatore e stato tornano ad Agnostico. Se non restano creature nella lane o il Terreno lascia il campo, la Fede cade. La Fede non ha effetti propri: carte future la sfrutteranno.",
-  "Agnostico": "Primo stato della Fede di un Terreno (0-1 turni senza distruzioni in lane). Vedi Fede.",
-  "Credente": "Stato della Fede dopo 2 turni del proprietario senza distruzioni in quella lane. Vedi Fede.",
-  "Devoto": "Stato della Fede dopo 3 turni totali del proprietario senza distruzioni in quella lane. Vedi Fede.",
+  "Miracolo": "Token fuori dal mazzo creato da Giocattolo eterno e da Rendere luce, nel Reliquiario: resta in campo finché non viene consumato. Attivata (fase principale o secondaria) — Consuma un token Miracolo: rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno (con i normali inneschi di morte). Non occupa slot, non può essere attaccato e non può stare nel mazzo.",
+  "Fede": "Stato di un Terreno, dato da effetti (Predicatore, Prete di Golash, Cattedrale di Golash). Un Terreno può avere Fede solo se nella sua lane ci sono creature, e parte da Agnostico. Un Terreno senza Fede non è Agnostico: non ha nessuno stadio. Alla fine di ogni turno del proprietario del Terreno: se in quel turno nella lane non è stata distrutta nessuna creatura né Struttura, il contatore sale di 1 (2 = Credente, 3 = Devoto); se c'è stata una distruzione, torna ad Agnostico. Se nella lane non restano creature, o il Terreno lascia il campo, la Fede scompare. La Fede non ha effetti propri: la usano le carte che la nominano.",
+  "Agnostico": "Primo stadio della Fede di un Terreno. Vedi Fede.",
+  "Credente": "Secondo stadio della Fede: il contatore è a 2. Vedi Fede.",
+  "Devoto": "Terzo e ultimo stadio della Fede: il contatore è a 3. Vedi Fede.",
   "Bioguerriero": "Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot.",
   "Radura": "Il Terreno iniziale di ogni mazzo, uguale per tutti. Ogni mazzo contiene esattamente una Radura, che conta tra le 30 carte. In fase Produzioni produce 2 mana di un elemento a tua scelta, diverso ogni volta se vuoi; ha 2 slot Struttura e ospita creature di qualsiasi identità di mana. In campo è un Terreno come gli altri: si può sostituire (regolamento 1.7 e 4.4).",
   "Ingranaggi": "Risorsa Meccanico del giocatore, che resta da un turno all'altro. Ogni giocatore ne può tenere 5 anche senza contenitori; Fonderia BioTech ne contiene altri 10 e Raffinamento BioTech altri 20. Quelli oltre la capacità si perdono e non contano come ottenuti.",
-  "Educazione": "Ogni volta che questa creatura attacca, il giocatore attaccato può pagare 2 mana di qualsiasi tipo per annullare quell'attacco: lo decide prima di scegliere i difensori. Con Doppio colpo, chi paga annulla anche il secondo attacco. Resta finché la creatura è in campo."
+  "Educazione": "Ogni volta che questa creatura attacca, il giocatore attaccato può pagare 2 mana di qualsiasi tipo per annullare quell'attacco: lo decide prima di scegliere i difensori. Con Doppio colpo, chi paga annulla anche il secondo attacco. Resta finché la creatura è in campo.",
+  "Frammento": "Token reliquia creato da Singolo bestione frammentario. Resta nel Reliquiario. Attivata — Sacrifica questo token: perdi 1 vita e ottieni 1 ingranaggio. Non è una carta del mazzo né una Magia reliquia: lo toccano solo gli effetti che nominano i token reliquia.",
+  "Pesce titanio": "Token creatura Pesce titanio 3/2, tipo Pesce Marino, creato da Lago di pesci titanio. Non è una carta del mazzo.",
+  "Umano Guerriero": "Token creatura Umano Guerriero 1/1 creato da Cattedrale di Golash e Liberatore di Golash. Non è una carta del mazzo."
  },
  "carte": [
   {
@@ -4322,6 +4325,593 @@
    "testo": "Pacifizzata. Innesco — Quando entra in campo, dai Fede al Terreno in cui è posto.",
    "alias": [],
    "stato": "definitiva"
+  },
+  {
+   "name": "Omino di cioccolata",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 2
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Omino",
+   "difensiva": false,
+   "testo": "Innesco — Quando questa creatura va al cimitero, ottieni 3 ingranaggi e metti un counter +1/+1 su un altro Omino scoperto che controlli.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Omino cannuccia",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 2
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Omino",
+   "difensiva": false,
+   "testo": "Innesco — Quando un Omino che controlli lascia il campo, questa creatura compresa, Osserva 3.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Omino di cavi",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1,
+    "Luce": 1
+   },
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Omino",
+   "difensiva": false,
+   "testo": "Continuo — Gli altri Omini scoperti che controlli hanno +1 vita massima.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Areoplanino di carta di lame",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno",
+   "difensiva": false,
+   "testo": "Attivata (in qualunque momento) — Paga 3 ingranaggi: questa creatura ha Trascendenza e Doppio colpo fino alla fine del turno.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Donna di latta",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 3
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno",
+   "difensiva": false,
+   "testo": "Incorruttibile. Doppio colpo. Mantenimento normale: 1 ingranaggio; se non paghi, questa creatura va al cimitero. Innesco — Quando questa creatura va al cimitero, ottieni 3 ingranaggi.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Singolo bestione frammentario",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 2,
+    "Generico": 2
+   },
+   "atk": 5,
+   "hp": 5,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bestia Congegno",
+   "difensiva": false,
+   "testo": "Primo colpo. Ossessione. Mantenimento normale: 1 ingranaggio; se non paghi, questa creatura va al cimitero. Innesco — Quando questa creatura lascia il campo, crea un token Frammento. Il ritorno di Ossessione non conta come lasciare il campo.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Drugo",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Meccanico": 1
+   },
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Viaggiare. Salute.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Babbo Natale Metallizzato",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2,
+    "Meccanico": 2
+   },
+   "atk": 3,
+   "hp": 5,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Mitica",
+   "difensiva": false,
+   "testo": "Innesco — Ogni volta che questa creatura infligge danno a un giocatore, puoi scartare una carta. Se lo fai, ottieni 2 ingranaggi.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Dreamland Deponia",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 3
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Innesco — Quando una creatura in questa lane riceve uno o più counter +1/+1, mettine un altro su di essa. Il counter aggiunto così non fa scattare di nuovo questo effetto.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Lago di pesci titanio",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 3
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — Quando una creatura non token va al cimitero da questa lane, crea in questa lane un token Pesce titanio 3/2 Marino.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Poste comunali",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 3
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Continuo — Le creature scoperte in questa lane hanno Viaggiare.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Ponte sconveniente",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 1
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Continuo — Questo Terreno produce 1 mana Meccanico in più per ogni Struttura in questa lane, o 2 in più se è Difensiva. Continuo — Le creature Meccanico scoperte in questa lane hanno +1/+1.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Via Boiardo 27",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 3
+   },
+   "slot_struttura": 3,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Continuo — Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Ascensore tubolare",
+   "kind": "Struttura",
+   "cost": {
+    "Meccanico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Mantenimento normale: 1 ingranaggio, solo se questa Struttura copre una creatura; se non paghi, questa Struttura va al cimitero. Innesco — All'inizio del tuo turno, la creatura coperta da questa Struttura ha +1 attacco in modo permanente.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Lucius Infundo",
+   "kind": "Magia normale",
+   "cost": {
+    "Meccanico": 2,
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Pesca una carta. Metti un counter +1/+1 su una creatura bersaglio che controlli con identità Luce o Meccanico.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Alba di Eternit",
+   "kind": "Magia normale",
+   "cost": {
+    "Luce": 4,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Cura tutte le creature scoperte che controlli. Se c'è almeno una carta in esilio, di chiunque sia, metti un counter +1/+1 su ognuna di esse.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Griglia di calcolo",
+   "kind": "Magia normale",
+   "cost": {
+    "Generico": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Ogni giocatore divide le proprie creature scoperte in due gruppi, anche vuoti. Poi ognuno sceglie un gruppo dell'avversario: quelle creature vanno al cimitero. Non è distruzione.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Ciao!",
+   "kind": "Magia normale",
+   "cost": {
+    "Luce": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Una creatura bersaglio con costo totale 3 o inferiore va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Addio!",
+   "kind": "Magia normale",
+   "cost": {
+    "Luce": 1,
+    "Meccanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Esilia una creatura bersaglio con costo totale 3 o inferiore.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Rendere luce",
+   "kind": "Magia normale",
+   "cost": {
+    "Luce": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Distruggi una Magia reliquia o un token reliquia bersaglio. Il suo controllore crea un token Miracolo.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Chiedere il permesso",
+   "kind": "Magia rapida",
+   "cost": {
+    "Mente": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Scegli uno: una creatura avversaria bersaglio in campo acquisisce Educazione; oppure, in risposta a una creatura avversaria mentre viene giocata, quella creatura entra in campo con Educazione.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Abaco di lame",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Meccanico": 1,
+    "Generico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Reliquia. Innesco — Per ogni ingranaggio che ottieni, fino a 3 volte per turno, l'avversario sceglie se perdere 1 vita o Macinare 1. Gli ingranaggi persi perché non ci stanno non contano.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Bulloni a sorpresa",
+   "kind": "Magia trappola",
+   "cost": {
+    "Meccanico": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Trappola — Quando l'avversario pesca una carta fuori dalla sua fase Pesca, rivela questa carta: finita quella pesca, l'avversario scarta una carta a sua scelta e perde 2 vita. Poi questa carta va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Incudine su testa",
+   "kind": "Magia trappola",
+   "cost": {
+    "Meccanico": 2,
+    "Generico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Trappola — Quando una creatura avversaria senza Trascendenza attacca questa lane, rivela questa carta: quella creatura subisce 10 danni. Se per questo danno andrebbe al cimitero, esiliala invece. Poi questa carta va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Bomg!",
+   "kind": "Magia trappola",
+   "cost": {
+    "Luce": 1,
+    "Meccanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Trappola — Quando due o più creature avversarie attaccano questa lane, rivela questa carta: prima dell'attacco ognuna subisce danni pari a metà del proprio attacco, arrotondata per difetto. Poi questa carta va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Drimaldello di pasticci",
+   "kind": "Magia trappola",
+   "cost": {
+    "Meccanico": 1,
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Trappola — Quando una o più creature avversarie attaccano questa lane, rivela questa carta: annulla tutti quegli attacchi e perdi 1 vita. Poi questa carta va al cimitero.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Religioso",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Generico": 1
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Continuo — Se il Terreno di questa lane è Agnostico, questa creatura ha -2 attacco; se è Credente, ha +1 attacco; se è Devoto, ha +2/+2.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Prete di Golash",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2,
+    "Generico": 1
+   },
+   "atk": 1,
+   "hp": 4,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Continuo — Finché questa creatura è in campo, tutti i tuoi Terreni che possono avere Fede la hanno. Quando lascia il campo, i Terreni che avevano Fede solo grazie a lei la perdono.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Paladino di Golash",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2,
+    "Generico": 1
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Guerriero",
+   "difensiva": false,
+   "testo": "Continuo — Se il Terreno di questa lane è Agnostico, questa creatura non può difendere; se è Credente, ha +1 attacco; se è Devoto, ha +1/+1 e Doppio colpo.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Liberatore di Golash",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Generico": 1
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Innesco — Ogni volta che a una creatura viene tolto danno con una cura, crea un token Umano Guerriero 1/1 in una tua lane legale.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Chiesa diroccata",
+   "kind": "Struttura",
+   "cost": {
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Innesco — All'inizio del tuo turno, se il Terreno di questa lane è Credente, la creatura coperta ha +1 vita massima in modo permanente; se è Devoto, riceve un counter +1/+1; se è Agnostico, subisce 1 danno.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Cattedrale di Golash",
+   "kind": "Struttura",
+   "cost": {
+    "Luce": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Innesco — Quando entra in campo e all'inizio di ogni tuo turno, se in questa lane non ci sono creature, crea in questa lane un token Umano Guerriero 1/1. Continuo — Il Terreno di questa lane ha Fede e non scende sotto Credente. La creatura coperta da questa Struttura acquisisce Risveglio e Incorruttibile in modo permanente.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Serenizzare",
+   "kind": "Magia normale",
+   "cost": {
+    "Luce": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "La lane di un Terreno bersaglio non può essere attaccata nel prossimo turno avversario.",
+   "alias": [],
+   "stato": "definitiva"
+  },
+  {
+   "name": "Frammento",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Token reliquia. Attivata — Sacrifica questo token: perdi 1 vita e ottieni 1 ingranaggio. Non occupa slot e non può essere attaccato.",
+   "alias": [],
+   "stato": "token/forma"
+  },
+  {
+   "name": "Pesce titanio",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Pesce Marino",
+   "difensiva": false,
+   "testo": "Token creatura Pesce titanio 3/2. Marino.",
+   "alias": [],
+   "stato": "token/forma"
+  },
+  {
+   "name": "Umano Guerriero",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Umano Guerriero",
+   "difensiva": false,
+   "testo": "Token creatura Umano Guerriero 1/1. Nessuna abilità.",
+   "alias": [],
+   "stato": "token/forma"
   }
  ]
 }
