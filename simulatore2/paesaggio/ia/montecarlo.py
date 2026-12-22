@@ -74,6 +74,7 @@ class IAMonteCarlo(IARapida):
     def agisce(self, p, g, legali, risposta=False):
         scelte = self.candidati_da(p, legali, risposta)
         if not scelte:
+            self._decide_copione(PASSA, [], risposta)
             return PASSA
         self.decisioni += 1
         base = self.seme * 7919 + self.decisioni
@@ -88,9 +89,10 @@ class IAMonteCarlo(IARapida):
             if vmax is None or media > vmax + EPSILON:
                 migliore, vmax = a, media
         migliore = migliore or PASSA
-        self.copione.risposte, self.copione.domande = [], []
+        risposte = []
         if migliore is not PASSA:                          # le scelte dentro l'effetto con la valutazione rapida
             v, domande = self._prova(p, migliore)
             if v is not None and domande:
-                self.copione = Copione(self._migliora_scelte(p, migliore, v, domande))
+                risposte = self._migliora_scelte(p, migliore, v, domande)
+        self._decide_copione(migliore, risposte, risposta)
         return migliore

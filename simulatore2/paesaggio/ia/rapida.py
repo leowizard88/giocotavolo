@@ -183,8 +183,20 @@ class IARapida(IACasuale):
                 v = self.valore_dopo(p, a)
                 if v is not None and v > vmax + EPSILON:
                     migliore, vmax, domande = a, v, self.provato.domande
-        self.copione = Copione(self._migliora_scelte(p, migliore, vmax, domande))
+        self._decide_copione(migliore, self._migliora_scelte(p, migliore, vmax, domande), risposta)
         return migliore
+
+    def _decide_copione(self, azione, risposte, risposta):
+        """Una risposta si risolve prima di ciò che sta sotto nella pila: il suo copione va sopra a quello già deciso, e
+        se si passa quello già deciso resta com'è."""
+        if risposta and azione is PASSA:
+            return
+        self.copione = Copione(risposte, sotto=self.copione if risposta else None)
+
+    def _risponde(self, n, altrimenti):
+        while self.copione.finito() and self.copione.sotto is not None:
+            self.copione = self.copione.sotto
+        return self.copione.risponde(n, altrimenti)
 
     def _prova(self, p, azione):
         """(valore, domande) dell'azione; se l'effetto chiede qualcosa si provano anche altre prime risposte, perché
@@ -219,14 +231,14 @@ class IARapida(IACasuale):
 
     # ---- le scelte dentro gli effetti: prima il copione, poi la regola predefinita ----
     def scegli(self, p, g, tema, opzioni):
-        i = self.copione.risponde(len(opzioni), lambda: opzioni.index(predefinita(p, g, tema, opzioni, self.rng)))
+        i = self._risponde(len(opzioni), lambda: opzioni.index(predefinita(p, g, tema, opzioni, self.rng)))
         return opzioni[i]
 
     def scegli_lane(self, p, g, carta, legali):
-        return legali[self.copione.risponde(len(legali), lambda: legali.index(lane_predefinita(p, g, legali)))]
+        return legali[self._risponde(len(legali), lambda: legali.index(lane_predefinita(p, g, legali)))]
 
     def sceglie_pagare(self, p, g, o):
-        return self.copione.risponde(2, lambda: int(not paga_predefinito(p, g, o))) == 0
+        return self._risponde(2, lambda: int(not paga_predefinito(p, g, o))) == 0
 
     def scarta(self, p, g, mano, n):
         return scarti(p, g, mano, n)

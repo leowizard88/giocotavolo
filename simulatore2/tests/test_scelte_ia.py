@@ -54,6 +54,34 @@ def test_l_ia_fa_davvero_la_scelta_che_ha_valutato(carta_con_scelte, fabbrica):
     assert [g.vita for g in p.giocatori] == [22, 13]
 
 
+@pytest.mark.parametrize("seme", range(8))
+@pytest.mark.parametrize("fabbrica", [IARapida, lambda s, g, m: IAMonteCarlo(s, g, m, continuazioni=1)])
+def test_il_copione_sopravvive_alle_risposte(carta_con_scelte, fabbrica, seme):
+    """Prima che la magia si risolva chi l'ha giocata è interrogato anche come risposta (6.6), con una rapida giocabile
+    in mano: che passi o che risponda, le scelte già decise per la magia restano quelle."""
+    p = scena()
+    p.carte = dict(p.carte) | {carta_con_scelte.nome: carta_con_scelte}
+    p.metti_creatura(1, 0, CARTE["Maiale"])
+    p.giocatori[0].mano = [carta_con_scelte, CARTE["Emorragia"]]
+    p.giocatori[0].mana = {"Generico": 1, "Sangue": 1}
+    ia = (fabbrica(seme, 0, None), fabbrica(seme, 1, None))
+    _installa(p, ia)
+    chieste = []
+
+    def rispondi(q, g):
+        chieste.append(g)
+        a = ia[g].agisce(q, g, azioni_legali(q, g, risposta=True), risposta=True)
+        if a.tipo == "passa":
+            return False
+        applica(q, a, g=g, risolvi=False)
+        return True
+    p.rispondi = rispondi
+    az = ia[0].agisce(p, 0, [a for a in azioni_legali(p, 0) if a.carta == carta_con_scelte.nome])
+    applica(p, az, g=0)
+    assert 0 in chieste
+    assert [g.vita for g in p.giocatori] == [22, 13]
+
+
 def test_scelta_predefinita_del_colore_serve_alla_mano():
     p = scena()
     p.giocatori[0].mano = [CARTE["Mecenate erbivoro"], CARTE["Cervo felice"]]

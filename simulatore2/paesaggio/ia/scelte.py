@@ -9,9 +9,13 @@ VITA_DI_SICUREZZA = 8
 class Copione:
     """Le risposte da dare in ordine (indici) e le domande ricevute: [(numero di opzioni, indice scelto)]."""
 
-    def __init__(self, risposte=()):
+    def __init__(self, risposte=(), sotto=None):
         self.risposte = list(risposte)
         self.domande = []
+        self.sotto = sotto                 # il copione di ciò che si risolverà dopo questa risposta (6.6)
+
+    def finito(self):
+        return len(self.domande) >= len(self.risposte)
 
     def risponde(self, n, altrimenti):
         k = len(self.domande)

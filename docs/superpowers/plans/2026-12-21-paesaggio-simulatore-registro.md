@@ -190,3 +190,4 @@ Task 27: varianti di regola come campi del formato, tutte spente di norma: `max_
 Task 28: bug corretto con test: Frutteto del tutto produceva 1 mana generico in più del testo.
 Task 28: `ia/scelte.py`: l'IA prevedeva la prima opzione di ogni scelta dentro un effetto e poi ne faceva una a caso. Ora registra le scelte in un copione, prova le alternative e fa quella valutata; fuori dal copione usa una regola predefinita (colore che serve, pezzo peggiore se si perde). Duello contro la versione precedente: 56,6% ±1,8 su 2.999 partite.
 Task 28: complete (tests: 846 passed, 1 skipped)
+Task 28: bug corretto con test: il copione delle scelte era azzerato dalla finestra delle risposte (6.6) prima che la carta si risolvesse. Ora i copioni si impilano come la pila; una risposta passata lascia intatto quello già deciso. Le campagne ripartono da una copia congelata del codice.
