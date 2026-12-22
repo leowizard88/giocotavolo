@@ -49,7 +49,7 @@ export class Tavolo {
     const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight; const pr = Math.min(window.devicePixelRatio || 1, 2) * this.qualita;
     this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.w = w; this.h = h; const asp = w / h; this.cam.aspect = asp; if (asp > 1.3) this.cam.setViewOffset(w, h, w * 0.024, 0, w, h); else this.cam.clearViewOffset();
     // la scena intera (18,6 unità di larghezza) deve stare fra gli avatar e la mano
-    const alt = asp > 1.45 ? 1 : 1.45 / asp; this.dist = 25.4 * alt; this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
+    const alt = asp > 1.45 ? 1 : 1.45 / asp; this.dist = 25.4 * alt * (asp < 1 ? 0.93 : 1); this.pendenza = asp < 1 ? 1.2 : 0.93; this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
     SCHERMO.value.set(w, h); PUNTO.value = h * pr / Math.tan(this.cam.fov * Math.PI / 360) * 0.5; this.linee = Math.max(0.6, Math.min(1.25, h / 1000));
     this.figure.forEach((f) => this.spessore(f.p)); this.lane.flat().forEach((l) => [l.base, l.isola?.userData.suolo, l.isola?.userData.cose].forEach((p) => p && this.spessore(p)));
   }
@@ -64,7 +64,7 @@ export class Tavolo {
 
   disegna(dt = 0.016) {
     const t = TEMPO.value; this.par.x += (this.mouse.x - this.par.x) * Math.min(1, dt * 3); this.par.y += (this.mouse.y - this.par.y) * Math.min(1, dt * 3);
-    const sc = this.scossa; this.scossa = Math.max(0, this.scossa - dt * 2.4); const d = this.dist, a = 0.93;
+    const sc = this.scossa; this.scossa = Math.max(0, this.scossa - dt * 2.4); const d = this.dist, a = this.pendenza;
     this.cam.position.set(this.mira.x + this.par.x * 0.55 + Math.sin(t * 61) * sc * 0.22, this.mira.y + Math.sin(a) * d - this.par.y * 0.4 + Math.cos(t * 73) * sc * 0.22, this.mira.z + Math.cos(a) * d + this.par.y * 0.2);
     this.cam.lookAt(this.mira.x + this.par.x * 0.12, this.mira.y, this.mira.z);
     for (const l of this.lane.flat()) { const y = Math.sin(t * 0.7 + l.fase) * 0.055; l.g.position.y = y; l.g.rotation.z = Math.sin(t * 0.45 + l.fase) * 0.0045; }

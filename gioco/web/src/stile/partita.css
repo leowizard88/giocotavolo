@@ -74,3 +74,10 @@
 .finale h1{font-size:calc(var(--u)*7.6);color:#ffd34d;-webkit-text-stroke:.13em var(--china);paint-order:stroke;margin:calc(var(--u)*.4) 0 0}.finale.perso h1{color:#cfd6ea}.finale p{color:#fff4dc;font:600 calc(var(--u)*1.6)/1 'Grandstander';margin:calc(var(--u)*.6) 0 calc(var(--u)*1.8)}
 .coriandolo{position:absolute;top:-4%;width:calc(var(--u)*1);height:calc(var(--u)*1.5);background:var(--c);border:calc(var(--u)*.12) solid var(--china);animation:cade var(--v) var(--d) linear infinite;border-radius:20%}@keyframes cade{to{transform:translateY(110vh) rotate(var(--g)) rotateX(720deg)}}
 @media(prefers-reduced-motion:reduce){.di-turno .anello,.comandi .pronto,.bersaglio{animation:none}}
+/* telefono in verticale: ritratto e comandi salgono sopra la mano, la lente va al centro */
+@media(max-aspect-ratio:1/1){
+.lato.mio{bottom:calc(var(--u)*15)}.comandi{top:auto;bottom:calc(var(--u)*15);transform:none;align-items:stretch}.fase{order:-1}
+.aiuto{bottom:calc(var(--u)*31)}.aiuto span{white-space:normal;text-align:center;max-width:84vw}
+.lente.dx,.lente.sx{left:50%;right:auto;transform:translate(-50%,-54%) scale(.9)}.lente.su.dx,.lente.su.sx{transform:translate(-50%,-54%)}
+.numeri{gap:calc(var(--u)*.15)}.numeri .quadrante{width:calc(var(--u)*2.1);height:calc(var(--u)*2.1)}.nemico .scorte{flex-wrap:wrap}.striscia{top:30%}.cronaca{top:calc(var(--u)*12)}.velo .foglio{padding:calc(var(--u)*2)}
+}
