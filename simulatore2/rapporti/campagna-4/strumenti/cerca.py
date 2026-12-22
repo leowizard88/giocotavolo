@@ -5,6 +5,7 @@ Per ogni mazzo pronto: molti mazzi costruiti con i valori misurati delle carte (
 partenza, poi giri di ritocchi (da 1 a 5 copie cambiate) sui due migliori. Ogni volta si gioca contro tutti gli altri mazzi di
 MAZZI.json e passano solo i migliori, con più partite. Tutti i candidati giocano sugli stessi semi.
 --mira 50 cerca il mazzo più vicino a quella percentuale invece del più forte (per pareggiare i mazzi).
+--piatto 0.5 preferisce i mazzi senza scontri a senso unico (conta quanto ogni avversario si allontana dal 50%).
 --senza toglie dal pool un elenco di carte (il controllo delle carte nuove); --base dà il mazzo da cui partire; un nome come
 "Luce+Meccanico" cerca un mazzo a due colori contro tutti quelli di MAZZI.json.
 Il risultato di chi vince la ricerca è gonfiato dalla scelta: va rimisurato con mat.py su semi mai usati."""
@@ -18,7 +19,7 @@ from paesaggio.ia.rapida import IARapida
 from paesaggio.regole.preparazione import valida_mazzo
 
 A = argparse.ArgumentParser(); A.add_argument('mazzi'); A.add_argument('valori'); A.add_argument('uscita'); A.add_argument('seme', type=int)
-A.add_argument('--giri', type=int, default=2); A.add_argument('--solo', default=''); A.add_argument('--casuali', type=int, default=28); A.add_argument('--processi', type=int, default=4); A.add_argument('--senza', default=''); A.add_argument('--mira', type=float, default=0); A.add_argument('--base', default=''); a = A.parse_args()
+A.add_argument('--giri', type=int, default=2); A.add_argument('--solo', default=''); A.add_argument('--casuali', type=int, default=28); A.add_argument('--processi', type=int, default=4); A.add_argument('--senza', default=''); A.add_argument('--mira', type=float, default=0); A.add_argument('--piatto', type=float, default=0); A.add_argument('--base', default=''); a = A.parse_args()
 C, F, M, V = carte_predefinite(), FormatoPartita(), json.load(open(a.mazzi)), pickle.load(open(a.valori, 'rb'))
 VIETATE = set(json.load(open(a.senza))) if a.senza else set(); BASE = json.load(open(a.base)) if a.base else M; POOL = {n: c for n, c in C.items() if c.nome not in VIETATE}
 SENZA_OMINI = {n: c for n, c in POOL.items() if c.identita or not c.nome.startswith('Omino')}     # gli Omini generici stanno solo nel loro mazzo
@@ -28,18 +29,19 @@ FATTI = set(json.load(open(a.uscita))) if os.path.exists(a.uscita) else set()
 
 
 def gioca(nome, liste, per_avversario):
-    """Percentuale di vittorie di ogni lista contro gli altri mazzi, sugli stessi semi."""
+    """Per ogni lista: percentuale di vittorie contro gli altri mazzi, sugli stessi semi, e quanto i singoli scontri si allontanano dal 50%."""
     altri = [e for e in M if e != nome]; K = []; s0 = seme_n[0]; seme_n[0] += 100_000
     for v, m in enumerate(liste):
         for j, e in enumerate(altri):
             for i in range(per_avversario):
                 mio, suo = (m, R), (M[e]['carte'], M[e]['terreno'])
-                K.append(Compito(F, (mio, suo) if i % 2 else (suo, mio), s0 + j * 1000 + i, IARapida, etichetta=(v, 1 - i % 2)))
+                K.append(Compito(F, (mio, suo) if i % 2 else (suo, mio), s0 + j * 1000 + i, IARapida, etichetta=(v, 1 - i % 2, e)))
     vinte, tot = collections.Counter(), collections.Counter()
     for c, r in zip(K, esegui(K, a.processi)):
-        v, mio = c.etichetta
-        if r.vincitore is not None: tot[v] += 1; vinte[v] += r.vincitore == mio
-    return [100 * vinte[v] / max(1, tot[v]) for v in range(len(liste))]
+        v, mio, e = c.etichetta
+        if r.vincitore is not None: tot[v, e] += 1; vinte[v, e] += r.vincitore == mio
+    q = [[100 * vinte[v, e] / max(1, tot[v, e]) for e in altri] for v in range(len(liste))]
+    return [(sum(x) / len(x), (sum((y - 50) ** 2 for y in x) / len(x)) ** 0.5) for x in q]
 
 
 def pozzo(nome):
@@ -74,7 +76,7 @@ def ritocca(nome, m):
 def passa(nome, liste, prove):
     """Successive scelte: [(partite per avversario, quanti passano), ...]"""
     for n, q in prove:
-        p = gioca(nome, liste, n); ordine = sorted(range(len(liste)), key=lambda i: abs(p[i] - a.mira) if a.mira else -p[i])[:q]; liste = [liste[i] for i in ordine]; voti = [round(p[i], 1) for i in ordine]
+        p = gioca(nome, liste, n); ordine = sorted(range(len(liste)), key=lambda i: (abs(p[i][0] - a.mira) if a.mira else -p[i][0]) + a.piatto * p[i][1])[:q]; liste = [liste[i] for i in ordine]; voti = [round(p[i][0], 1) for i in ordine] + [round(p[ordine[0]][1])]
     return liste, voti
 
 
