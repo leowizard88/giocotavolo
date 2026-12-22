@@ -19,8 +19,10 @@ function posti(n, dietro) {
   return [...fila(giu, 1.42), ...fila(su, 0.02)];
 }
 
+/* lane strette e profonde: due file, così le creature restano grandi */
+function inDueFile(n) { const giu = Math.ceil(n / 2), s = [1.32, 1.28, 1.02, 0.86, 0.74][Math.max(0, giu - 1)] || 0.66, fila = (k, z) => [...Array(k)].map((_, i) => ({ x: (i - (k - 1) / 2) * Math.min(2.5, 5.2 / k), z, s })); return [...fila(giu, 1.42), ...fila(n - giu, 0.3)]; }
 /* in verticale c'è più profondità che larghezza: le tavolette arretrano e, se sono poche, crescono */
-function allungati(l, k) { if (k === 1) return l; const m = l.length === 1 ? 1.4 : l.length === 2 ? 1.17 : 1.06; return l.map((p) => ({ x: p.x * (l.length === 2 ? 1.14 : 1.03), z: p.z * k, s: p.s * m })); }
+function allungati(l, k) { if (k === 1) return l; if (k > 1.6 && l.length > 2 && l[0].z > 0.5) return inDueFile(l.length).map((p) => ({ ...p, z: p.z * k })); const m = l.length === 1 ? 1.4 : l.length === 2 ? 1.17 : 1.06; return l.map((p) => ({ x: p.x * (l.length === 2 ? 1.14 : 1.03), z: p.z * k, s: p.s * m })); }
 
 /* ognuna occupa quanto è larga: chi è grosso prende più posto, e se non basta la fila intera si rimpicciolisce */
 function stringi(l, larghe) {
@@ -58,7 +60,7 @@ export class Tavolo {
     this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.w = w; this.h = h; const asp = w / h; this.cam.aspect = asp; if (asp > 1.3) this.cam.setViewOffset(w, h, 0, h * 0.052, w, h); else this.cam.clearViewOffset();
     // le sei lane riempiono lo schermo in larghezza: ritratti, mano e pulsanti stanno negli angoli
     const alt = asp > 1.72 ? 1 : 1.72 / asp; this.dist = 23.0 * alt * (asp < 1 ? 0.95 : 1); this.pendenza = asp < 1 ? 1.15 : 0.93; this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
-    const k = asp < 0.8 ? Math.min(1.75, 1 + (0.8 - asp) * 1.9) : 1; if (k !== this.lungo) { this.lungo = k; this.mira.z = 0.35 + (k - 1) * 1.1; for (const riga of [0, 1]) for (const l of this.lane[riga]) { l.g.position.z = FILA[riga] * k; l.palco.allunga(k); l.presa.scale.z = k; } if (this.vista) this.applica(this.vista, { animato: false }); }
+    const k = asp < 0.8 ? Math.min(2.35, 1 + (0.8 - asp) * 3.7) : 1; if (k !== this.lungo) { this.lungo = k; this.mira.z = 0.35 + (k - 1) * 1.1; for (const riga of [0, 1]) for (const l of this.lane[riga]) { l.g.position.z = FILA[riga] * k; l.palco.allunga(k); l.presa.scale.z = k; } if (this.vista) this.applica(this.vista, { animato: false }); }
     PUNTO.value = h * pr / Math.tan(this.cam.fov * Math.PI / 360) * 0.5;
   }
 
