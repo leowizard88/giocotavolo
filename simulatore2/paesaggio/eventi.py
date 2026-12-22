@@ -12,12 +12,39 @@ sys.setrecursionlimit(max(sys.getrecursionlimit(), 8000))
 FORNITORI = []
 # Funzioni (p) chiamate dopo ogni evento, per ricalcolare gli effetti continui.
 DOPO_EVENTO = []
+# Funzioni (p, evento, innesco) -> bool: chi porta un Innesco nella pila di risposta (6.6). True: ci ha pensato lui.
+IN_PILA = []
 
 
 @dataclass
 class Evento:
     tipo: str
     dati: dict = field(default_factory=dict)
+
+
+@dataclass(eq=False)
+class Innesco:
+    """Regola 6.5: un effetto di una carta che scatta da solo. È un oggetto e non una funzione chiusa sulla carta, così si
+    sa da dove viene (2.3: chi ne ha più d'uno li ordina) e una copia della partita lo ritrova nella propria pila (6.6)."""
+    funzione: object              # (p, oggetto, evento), oppure (p, oggetto) se solo_oggetto; con annuncio, più la scelta
+    oggetto: object
+    evento: object
+    solo_oggetto: bool = False
+    in_pila: bool = False         # il testo lo chiama "Innesco": l'avversario può rispondere
+    trappola: bool = False        # 6.17
+    annuncio: object = None       # (p, oggetto, evento) -> la scelta fatta quando scatta (6.8), per esempio il bersaglio
+    scelta: object = None
+    annunciato: bool = False
+
+    def annuncia(self, p):
+        """Regole 6.6 e 6.8: i bersagli si scelgono quando l'effetto scatta, prima delle risposte."""
+        if self.annuncio is not None and not self.annunciato:
+            self.scelta, self.annunciato = self.annuncio(p, self.oggetto, self.evento), True
+
+    def __call__(self, p, evento):
+        self.annuncia(p)
+        dati = (self.oggetto,) if self.solo_oggetto else (self.oggetto, evento)
+        return self.funzione(p, *dati, *((self.scelta,) if self.annuncio is not None else ()))
 
 
 def iscrivi(p, tipo, controllore, funzione):
@@ -47,7 +74,8 @@ def emetti(p, evento):
         for f in lista:
             if p.esito is not None:
                 return evento
-            f(p, evento)
+            if not (isinstance(f, Innesco) and f.in_pila and any(h(p, evento, f) for h in IN_PILA)):
+                f(p, evento)
     for f in DOPO_EVENTO:
         f(p)
     if p.verifica is not None:

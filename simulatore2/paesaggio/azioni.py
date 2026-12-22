@@ -10,7 +10,7 @@ from .carte.registro import effetti_di, riduzione_costo
 from .errori import AzioneIllegale
 from .regole import abilita, campo, combattimento, keyword, pila, turno
 from .regole.campo import FASI_PRINCIPALI
-from .regole.mana import guarda_mazzo, puo_pagare, quante_guardare
+from .regole.mana import guarda_mazzo, manca, puo_pagare, quante_guardare
 from .regole.preparazione import controlla_fine
 
 
@@ -142,6 +142,57 @@ def azioni_legali(p, g, risposta=False):
     return list(dict.fromkeys(res))
 
 
+def _di_mana(p, a):
+    """Se l'azione è un'abilità che aggiunge mana (6.3)."""
+    if a.tipo != "attivata":
+        return False
+    o = p.trova(a.uid)
+    return any(att.nome == a.nome and att.di_mana for att in abilita.attivate_di(p, o))
+
+
+def risposte_utili(p, g):
+    """Regole 6.2 e 6.3: le rapide e le abilità che g può usare adesso. Fare solo mana non è una risposta: serve a pagare."""
+    return [a for a in azioni_legali(p, g, risposta=True) if a.tipo != "passa" and not _di_mana(p, a)]
+
+
+def abilita_di_mana(p, g):
+    """Regola 6.3: le abilità di mana che g può usare in qualunque momento in cui deve pagare."""
+    return [a for a in azioni_legali(p, g, risposta=True) if _di_mana(p, a)]
+
+
+def mana_in_arrivo(p, g):
+    """Quanto mana potrebbe ancora fare g con le sue abilità di mana (una stima: un mana per uso)."""
+    tot = 0
+    for uid, nome in dict.fromkeys((a.uid, a.nome) for a in abilita_di_mana(p, g)):
+        att = next(x for x in abilita.attivate_di(p, p.trova(uid)) if x.nome == nome)
+        usi = [getattr(p.giocatori[g], k) // n for k, n in att.costo.items() if k in keyword._RISORSE and n]
+        tot += 1 if att.una_volta_per_turno or att.sacrifica or not usi else min(usi)
+    return tot
+
+
+def puo_arrivarci(p, g, costo, riduzione=0):
+    """Se g può pagare quel costo di mana subito, oppure dopo aver usato le sue abilità di mana (6.3)."""
+    m = manca(p, g, costo, riduzione)
+    return m == 0 or m <= mana_in_arrivo(p, g)
+
+
+def rapide_con_altro_mana(p, g):
+    """Regola 6.3: le Magie rapide in mano che g non può pagare adesso ma potrebbe dopo aver fatto mana."""
+    fatto = mana_in_arrivo(p, g)
+    return [c for c in p.giocatori[g].mano if c.tipo == "Magia rapida"
+            and 0 < manca(p, g, c.costo, riduzione_costo(p, g, c)) <= fatto] if fatto else []
+
+
+def _modi_in_piu(p, g, carta, res):
+    """Regola 6.2: i modi in più di giocare una carta che danno le carte in campo (EffettiCarta.gioca_con)."""
+    for o in _oggetti_di(p, g):
+        modo = effetti_di(o.carta.nome, p.carte).gioca_con
+        if modo is not None:
+            for scelta in modo[0](p, g, carta):
+                for lane in campo.lane_legali(p, g, carta):
+                    res.append(Azione("gioca", carta=carta.nome, uid=o.uid, lane=lane, extra=_codifica_extra(scelta)))
+
+
 def sguardi_possibili(p, g):
     """Regola 3.13: guardare le prime carte del proprio mazzo. Sta fuori da `azioni_legali` perché le IA non se ne fanno
     niente (la loro valutazione non dà valore a un'informazione): la sessione di gioco la propone alle persone."""
@@ -183,6 +234,8 @@ def _azioni_mano(p, g, res):
                         if ln.terreno is not None:
                             res.append(Azione("incantesimo", carta=carta.nome, bersagli=(ln.terreno.uid,)))
             continue
+        if t == "Creatura":
+            _modi_in_piu(p, g, carta, res)
         if not _puo_pagare_carta(p, g, carta, e):
             continue
         alt = bool(e.costo_alternativo) and keyword._puo_pagare_costo(p, g, e.costo_alternativo) \
@@ -373,6 +426,11 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
             raise AzioneIllegale(f"6.2: {azione.carta} non è nella tua mano")
         bers = [_decodifica(p, b) for b in azione.bersagli]
         extra = _decodifica_extra(p, g, azione.extra)
+        if azione.uid is not None:                             # un modo in più, dato da una carta in campo
+            o = _decodifica(p, azione.uid)
+            effetti_di(o.carta.nome, p.carte).gioca_con[1](p, g, carta, azione.lane, extra)
+            _chiudi(p, risolvi)
+            return None
         abilita.gioca_magia(p, g, carta, bersagli=bers, extra=extra, lane=azione.lane,
                             alternativo=azione.alternativo)
     elif t == "trappola":

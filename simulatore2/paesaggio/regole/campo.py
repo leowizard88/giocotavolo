@@ -170,7 +170,11 @@ def controlla_struttura(p, g, carta, lane):
 
 
 def entra_struttura(p, g, carta, lane):
-    """Regola 4.7: occupa uno slot. Il costo è già pagato."""
+    """Regola 4.7: occupa uno slot. Il costo è già pagato. Se intanto lo slot non c'è più va al cimitero (None)."""
+    ln = p.giocatori[g].lane[lane]
+    if ln.terreno is None or len(ln.strutture) >= ln.terreno.carta.slot:
+        p.giocatori[g].cimitero.append(carta)
+        return None
     s = p.metti_struttura(g, lane, carta)
     emetti(p, Evento("struttura_giocata", {"giocatore": g, "lane": lane, "struttura": s}))
     return s
@@ -263,7 +267,12 @@ def controlla_lane_creatura(p, g, carta, lane):
 
 
 def entra_creatura(p, g, carta, lane, token=False):
-    """Regole 4.14, 4.15 e 4.22: entra scoperta, con mal d'evocazione. Il costo è già pagato."""
+    """Regole 4.14, 4.15 e 4.22: entra scoperta, con mal d'evocazione. Il costo è già pagato. Se intanto la lane è rimasta
+    senza Terreno non entra (4.13): la carta va al cimitero, un token non viene creato; restituisce None."""
+    if p.giocatori[g].lane[lane].terreno is None:
+        if not token:
+            p.giocatori[g].cimitero.append(carta)
+        return None
     cr = p.metti_creatura(g, lane, carta, token=token)
     emetti(p, Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr}))
     return cr
@@ -334,7 +343,10 @@ def esilia(p, cr):
 
 
 def cambia_controllo(p, cr, nuovo, lane=None):
-    """Regola 4.19. Restituisce False se il nuovo controllore non ha nessun Terreno: il cambio non avviene."""
+    """Regola 4.19. Restituisce False se il cambio non avviene: il nuovo controllore non ha nessun Terreno, oppure la
+    creatura non è più in campo."""
+    if p.trova(cr.uid) is not cr:
+        return False
     if cr.controllore == nuovo:
         return True
     legali = [lane] if lane is not None else lane_legali(p, nuovo, cr.carta, movimento=True)

@@ -99,7 +99,8 @@ def _controlla_dichiarazione(p, g, cr, d):
 def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
     """Regole 5.1-5.14. scelte_difesa: dizionario {uid attaccante: difensore} oppure funzione
     (p, attacchi) -> dizionario, chiamata dopo gli effetti dell'attacco. ordine: gli uid degli attaccanti
-    nell'ordine scelto dal giocatore di turno per i danni (5.10)."""
+    nell'ordine scelto dal giocatore di turno per i danni (5.10); se manca lo si chiede al momento dei danni
+    (p.ordina_scambi), e chi non sceglie segue l'ordine della dichiarazione."""
     g = p.giocatore_di_turno if g is None else g
     if g != p.giocatore_di_turno or p.fase != "combattimento":
         raise AzioneIllegale("5.1: si combatte solo nella fase Combattimento del proprio turno")
@@ -127,19 +128,14 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
         for f in COSTI_ATTACCO:
             for k, n in f(p, g, possibili[d.attaccante_uid]).items():
                 totale[k] = totale.get(k, 0) + n
-    if totale and not _kw._puo_pagare_costo(p, g, totale):
+    if totale and _kw.puo_pagare_ora(p, g, totale, None) is None:
         raise AzioneIllegale(f"5.2: non puoi pagare il costo per dichiarare gli attaccanti {totale}")
     limite = min((n for (t, gi), n in p.limiti_attacco.items() if t == p.turno and gi == g), default=None)
     if limite is not None and len(dichiarazioni) > limite:
         raise AzioneIllegale(f"5.5: un effetto limita gli attaccanti a {limite}")
     uids = [d.attaccante_uid for d in dichiarazioni]
-    prima = [u for u in uids if "Deve attaccare prima delle altre tue creature" in possibili[u].carta.testo]
-    if ordine is None:
-        ordine = prima + [u for u in uids if u not in prima]
-    elif sorted(ordine) != sorted(uids):
-        raise AzioneIllegale("5.10: l'ordine dei danni deve elencare tutti e soli gli attaccanti")
-    elif prima and set(ordine[:len(prima)]) != set(prima):
-        raise AzioneIllegale("5.10: una creatura che deve attaccare prima attacca prima delle altre")
+    if ordine is not None:
+        _controlla_ordine(p, ordine, uids)
     if totale:
         _kw._paga_costo(p, g, totale)
     p.usi_turno.add((p.turno, "combattimento"))
@@ -151,6 +147,36 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
         p.attacchi_in_corso = []
         for cr in p.creature():
             cr.ha_difeso = False
+
+
+def attaccano_prima(p, uids):
+    """Regola 5.10: gli attaccanti che una carta obbliga ad attaccare prima degli altri."""
+    return [u for u in uids if "Deve attaccare prima delle altre tue creature" in p.trova(u).carta.testo]
+
+
+def _controlla_ordine(p, ordine, uids):
+    prima = attaccano_prima(p, uids)
+    if sorted(ordine) != sorted(uids):
+        raise AzioneIllegale("5.10: l'ordine dei danni deve elencare tutti e soli gli attaccanti")
+    if prima and set(ordine[:len(prima)]) != set(prima):
+        raise AzioneIllegale("5.10: una creatura che deve attaccare prima attacca prima delle altre")
+
+
+def _ordine_dei_danni(p, g, validi, difese):
+    """Regola 5.10: gli scambi si risolvono nell'ordine scelto adesso dal giocatore di turno, dopo difese e risposte."""
+    uids = [u for u in validi if p.trova(u) is not None]
+    prima = attaccano_prima(p, uids)
+    ordine = prima + [u for u in uids if u not in prima]
+    if p.ordina_scambi is None or len(ordine) < 2:
+        return ordine
+
+    def prova(altro):
+        w = p.copia_nuda()
+        _danni(w, g, altro, validi, difese)
+        return w
+    scelto = list(p.ordina_scambi(p, g, list(ordine), prova))
+    _controlla_ordine(p, scelto, ordine)
+    return scelto
 
 
 def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
@@ -167,7 +193,7 @@ def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
             if bers != "giocatore" and not any(s.uid == bers for s in p.giocatori[1 - g].lane[d.lane].strutture):
                 bers = "giocatore"                         # la Struttura è caduta
             secondi.append(DichiarazioneAttacco(d.attaccante_uid, d.lane, bers, d.annullato))
-        if not _ondata(p, g, secondi, possibili, scelte_difesa, [d.attaccante_uid for d in secondi], 1):
+        if not _ondata(p, g, secondi, possibili, scelte_difesa, None if ordine is None else [d.attaccante_uid for d in secondi], 1):
             return
     emetti(p, Evento("fine_combattimento", {"giocatore": g, "scambi": list(p.scambi)}))   # passo 6 (5.13)
 
@@ -212,22 +238,28 @@ def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
             if not any(c is scelta for c in difensori_possibili(p, d)):
                 raise AzioneIllegale(f"5.8: {scelta.carta.nome} non può difendere questo attacco")
             scelta.ha_difeso = True
-            difese[uid] = scelta
+            difese[uid] = scelta.uid
             emetti(p, Evento("difensore_scelto", {"difensore": scelta, "attaccante": possibili[uid],
                                                   "giocatore": 1 - g, "lane": d.lane}))   # 5.8
     finestra_azioni(p)                                     # passo 4, risposte (5.9)
     if p.esito is not None:
         return False
-    for uid in ordine:                                     # passo 5, danno, uno scambio alla volta (5.10)
+    if ordine is None:
+        ordine = _ordine_dei_danni(p, g, validi, difese)
+    return _danni(p, g, ordine, validi, difese)
+
+
+def _danni(p, g, ordine, validi, difese):
+    """Passo 5, danno, uno scambio alla volta (5.10-5.12). Gli oggetti si cercano per uid: vale anche su una copia della
+    partita. Restituisce False se la partita è finita."""
+    for uid in ordine:
         d = validi.get(uid)
-        if d is None:
-            continue
-        cr = possibili[uid]
-        if p.trova(uid) is not cr:                         # 5.11: l'attaccante ha lasciato il campo
+        cr = p.trova(uid)
+        if d is None or cr is None:                        # 5.11: l'attaccante ha lasciato il campo
             continue
         if uid in difese:
-            dif = difese[uid]
-            if p.trova(dif.uid) is dif and dif.coperta_da is None:
+            dif = p.trova(difese[uid])
+            if dif is not None and dif.coperta_da is None:
                 _scambio(p, cr, dif)
                 if attacco(cr) > 0 or attacco(dif) > 0:
                     p.scambi.append((cr, d.lane))

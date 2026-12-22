@@ -275,7 +275,7 @@ def _pietra_di_legno():
 def _congegno():
     def paga_e_pesca(p, o, ev):
         g = o.controllore
-        if not keyword._puo_pagare_costo(p, g, {"vita": 3}):
+        if keyword.puo_pagare_ora(p, g, {"vita": 3}, o) is None:
             return
         if p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, o):
             return
@@ -423,13 +423,17 @@ def _golem():
 
 @carta("Torturatore di Valdiria")
 def _torturatore():
-    def entra(p, cr):
+    def annuncio(p, cr, ev):                              # 6.8: il modo e la trappola bersaglio si dicono subito
         g = cr.controllore
+        opzioni = [t for ln in p.giocatori[1 - g].lane for t in ln.trappole]
         modo = abilita.scegli(p, g, "torturatore", ["trappola", "scarta"])
+        return modo, abilita.scegli(p, g, "trappola", opzioni) if modo == "trappola" and opzioni else None
+
+    def entra(p, cr, scelta):
+        g = cr.controllore
+        modo, t = scelta
         if modo == "trappola":
-            opzioni = [t for ln in p.giocatori[1 - g].lane for t in ln.trappole]
-            if opzioni:
-                t = abilita.scegli(p, g, "trappola", opzioni)
+            if t is not None:
                 for ln in p.giocatori[1 - g].lane:
                     if t in ln.trappole:
                         ln.trappole.remove(t)
@@ -440,7 +444,7 @@ def _torturatore():
             if mano:
                 _scarta(p, 1 - g, p.rng.choice(mano))
         espandi_conoscenza(p, g)
-    return EffettiCarta(entra=entra)
+    return EffettiCarta(entra=entra, annuncio={"entra": annuncio})
 
 
 def _testuggine_restrizione(p, cr, s):
@@ -841,16 +845,18 @@ def _guerriero_disonesto():
 
 @carta("Guerriero divergente")
 def _guerriero_divergente():
-    def muore(p, cr):
+    def annuncio(p, cr, ev):                              # 6.8: il Guerriero bersaglio si sceglie quando scatta
         g = cr.controllore
-        guerrieri = sorted((c for c in p.creature() if c is not cr and c.coperta_da is None
-                            and "Guerriero" in c.carta.sottotipi), key=lambda c: c.controllore != g)
-        if guerrieri:
-            b = abilita.scegli(p, g, "guerriero", guerrieri)
+        uid = fra_le_creature(se=lambda p, g, c: c is not cr and "Guerriero" in c.carta.sottotipi)(p, g)
+        guerrieri = sorted((p.trova(u) for (u,) in uid), key=lambda c: c.controllore != g)
+        return abilita.scegli(p, g, "guerriero", guerrieri) if guerrieri else None
+
+    def muore(p, cr, b):
+        if b is not None:
             b.attacco_perm += 1
             b.vita_perm += 1
     return EffettiCarta(entra=lambda p, cr: cr.counter.__setitem__("Scudo", cr.counter.get("Scudo", 0) + 1),
-                        muore=muore)
+                        muore=muore, annuncio={"muore": annuncio})
 
 
 def _per_bene_restrizione(p, g, cr, d):
@@ -960,7 +966,8 @@ def _omino_obeso():
     def muore(p, cr):
         cr.dati.pop("conservato", None)                    # il mana conservato è perso
         perdi_vita(p, 1 - cr.controllore, 1)
-    return EffettiCarta(muore=muore, inneschi={"prima_di_bruciare": conserva, "inizio_fase": restituisci})
+    return EffettiCarta(muore=muore, inneschi={"prima_di_bruciare": conserva, "inizio_fase": restituisci},
+                        fuori_pila=("prima_di_bruciare", "inizio_fase"))
 
 
 def _evolving(forma, passo, prossima, ingranaggi):
@@ -1325,7 +1332,7 @@ def _purghe():
         cr = ev.dati["creatura"]
         if g is None or cr.controllore != g or cr.lane != i or cr.token or cr.carta not in p.giocatori[g].cimitero:
             return
-        if not keyword._puo_pagare_costo(p, g, {"Sangue": 2}):
+        if keyword.puo_pagare_ora(p, g, {"Sangue": 2}, t) is None:
             return
         vittime = [c for c in p.creature(g) if c is not cr]
         if not vittime or (p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, t)):
@@ -1535,7 +1542,7 @@ def _prototipo():
     def danno(p, cr, ev):
         if ev.dati["fonte"] is cr and "Riflesso" in cr.dati.get("keyword_turno", ()):
             perdi_vita(p, cr.controllore, ev.dati["quantita"])
-    return EffettiCarta(inneschi={"attacco_dichiarato": attacca, "danno_diretto": danno})
+    return EffettiCarta(inneschi={"attacco_dichiarato": attacca, "danno_diretto": danno}, fuori_pila=("danno_diretto",))
 
 
 @carta("Sito Test Mine Radnite")
@@ -1565,4 +1572,4 @@ def _sito():
                 cr.stati.add("Prione")
     return EffettiCarta(entra=lambda p, t: t.counter.__setitem__("Mina", 6),
                         inneschi={"creatura_entrata": prione, "attacco_dichiarato": attacco,
-                                  "fine_combattimento": fine})
+                                  "fine_combattimento": fine}, fuori_pila=("creatura_entrata", "fine_combattimento"))

@@ -28,7 +28,7 @@ def _lane_del_terreno(p, t):
 
 
 def _ha_sottotipo(ln, sottotipo):
-    return any(sottotipo in c.carta.sottotipi for c in ln.creature)
+    return ln is not None and any(sottotipo in c.carta.sottotipi for c in ln.creature)
 
 
 def _inizio_produzioni(ev, g):
@@ -116,11 +116,11 @@ def _serra():
         if ev.dati["giocatore"] != g or ev.dati["lane"] != i:
             return
         costo = {"vegetali": 1, "Botanico": 1}
-        if not keyword._puo_pagare_costo(p, g, costo):
+        if keyword.puo_pagare_ora(p, g, costo, t) is None:
             return
         if p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, t):
             return
-        keyword._paga_costo(p, g, costo)
+        keyword._paga_costo(p, g, costo, t)
         piazza_trappola(p, g, p.carte[CUBO], i, token=True)
     return EffettiCarta(inneschi={"creatura_entrata": cubo})
 
@@ -208,7 +208,7 @@ def _blob():
 def _fantasma():
     def muore(p, cr):
         g = cr.controllore
-        if keyword._puo_pagare_costo(p, g, {"vegetali": 2}) and \
+        if keyword.puo_pagare_ora(p, g, {"vegetali": 2}, cr) is not None and \
                 (p.sceglie_pagare is None or p.sceglie_pagare(p, g, cr)):
             keyword._paga_costo(p, g, {"vegetali": 2})
             _cristallo(p, g)
@@ -217,18 +217,21 @@ def _fantasma():
 
 @carta("Fauno performativo")
 def _fauno():
-    def entra(p, cr):
+    def annuncio(p, cr, ev):                              # 6.8: la trappola bersaglio si sceglie quando scatta
         g = cr.controllore
         opzioni = [(gi, t) for gi in (1 - g, g) for ln in p.giocatori[gi].lane for t in ln.trappole]
-        if not opzioni:
+        return abilita.scegli(p, g, "trappola", opzioni) if opzioni else (None, None)
+
+    def entra(p, cr, scelta):
+        gi, t = scelta
+        if t is None:
             return
-        gi, t = abilita.scegli(p, g, "trappola", opzioni)
         for ln in p.giocatori[gi].lane:
             if t in ln.trappole:
                 ln.trappole.remove(t)
         campo.al_cimitero(p, t)
         emetti(p, Evento("trappola_distrutta", {"trappola": t}))
-    return EffettiCarta(entra=entra)
+    return EffettiCarta(entra=entra, annuncio={"entra": annuncio})
 
 
 @carta("Maiale")
@@ -310,6 +313,7 @@ def _banca():
             cr.dati["previeni"] = cr.dati.get("previeni", 0) + 1
     return EffettiCarta(
         inneschi={"creatura_al_cimitero": conta, "prima_di_bruciare": conserva, "inizio_fase": restituisci},
+        fuori_pila=("prima_di_bruciare", "inizio_fase"),
         attivate=[Attivata("previeni", previeni, counter="Memoria", rapida=True,
                            bersagli_possibili=fra_le_creature())])
 
@@ -384,7 +388,7 @@ def _cubo_pseudohumus():
             annulla(p, ev.dati["voce"])
             aggiungi_vegetali(p, g, 1)
         rivela_trappola(p, g, t, effetto, facoltativa=True)
-    return EffettiCarta(inneschi={"abilita_attivata": risposta})
+    return EffettiCarta(inneschi={"abilita_attivata": risposta, "innesco_scattato": risposta})
 
 
 # ==== Resto del pool (Task 16, lotto A1) ===========================================================
@@ -701,8 +705,10 @@ def _tempio():
 
 
 def _bono_copia(p, g, att, costo):
+    """"Puoi copiare quell'azione": lo decide chi la usa, una volta per ogni Bonosmaitropekia (è una sola: Leggendaria)."""
     return costo.get("vegetali", 0) > 0 and any(
-        cr.carta.nome == "Bonosmaitropekia" and cr.coperta_da is None for cr in p.creature(g))
+        cr.carta.nome == "Bonosmaitropekia" and cr.coperta_da is None for cr in p.creature(g)) \
+        and abilita.scegli(p, g, "copia", [True, False])
 
 
 if _bono_copia not in abilita.COPIE_ATTIVATE:

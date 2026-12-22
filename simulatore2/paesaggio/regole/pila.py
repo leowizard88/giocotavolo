@@ -2,7 +2,8 @@
 from dataclasses import dataclass, field
 
 from ..errori import AzioneIllegale
-from ..eventi import FORNITORI, Evento, emetti
+from ..eventi import FORNITORI, IN_PILA, Evento, emetti
+from ..impronta import impronta
 from ..stato import CartaInCampo, CreaturaInCampo
 from .campo import (FASI_PRINCIPALI, al_cimitero, controlla_lane_creatura, controlla_struttura,
                     entra_creatura, entra_struttura)
@@ -27,6 +28,13 @@ class VocePila:
     dati: dict = field(default_factory=dict)
 
 
+def controlla_bersagli(p, g, carta, bersagli):
+    """Regola 8.2: chi annuncia può scegliere solo bersagli validi in quel momento, prima di pagare i costi (6.6)."""
+    for b in bersagli:
+        if not bersaglio_valido(p, b, VocePila(g, carta, "abilita", [], None)):
+            raise AzioneIllegale(f"8.2: {getattr(getattr(b, 'carta', b), 'nome', b)} non può essere bersaglio di {carta.nome}")
+
+
 def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=False, chiave_turno=None,
              persiste=True, lane=None, fonte=None):
     """Regole 6.2-6.4 e 6.6: si annuncia la carta o l'abilità e si pagano subito tutti i costi.
@@ -45,9 +53,8 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
         if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI or p.pila:
             raise AzioneIllegale(f"6.2: {carta.nome} si gioca solo nella fase Principale o Secondaria "
                                  f"del proprio turno, a pila vuota")
-    for b in bersagli:
-        if not bersaglio_valido(p, b, VocePila(g, carta, tipo, [], None)):
-            raise AzioneIllegale(f"8.2: {getattr(getattr(b, 'carta', b), 'nome', b)} non può essere bersaglio di {carta.nome}")
+    if not abilita:                                        # un'abilità li ha già controllati prima di pagare i costi
+        controlla_bersagli(p, g, carta, bersagli)
     if chiave_turno is not None and (p.turno, chiave_turno) in p.usi_turno:
         raise AzioneIllegale(f"6.4: {carta.nome} è già stata usata in questo turno")
     if tipo == "creatura":
@@ -68,7 +75,7 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
     if not abilita:
         from ..carte.registro import riduzione_costo
         riduzione += riduzione_costo(p, g, carta)          # carte che riducono il costo (per esempio uno sconto)
-    paga(p, g, pag.get("costo", {} if abilita else carta.costo), riduzione)
+    paga(p, g, pag.get("costo", {} if abilita else carta.costo), riduzione, per=fonte or carta)
     if vita:
         paga_vita(p, g, vita)
     if chiave_turno is not None:
@@ -142,7 +149,7 @@ def risolvi_cima(p):
         if eseguita and voce.effetto is not None:
             for _ in range(1 + voce.dati.get("ripeti", 0)):  # una carta può risolversi più volte (Monti)
                 voce.effetto(p, voce)
-    if voce.tipo != "abilita":
+    if voce.tipo not in ("abilita", "innesco"):            # solo le carte giocate vanno in una zona
         if not eseguita:                                   # annullata o senza bersagli validi (6.8, 6.9)
             gio.cimitero.append(voce.carta)
         elif voce.tipo in ("normale", "rapida"):           # 6.10
@@ -161,16 +168,17 @@ def _risposta(p, g):
     return p.rispondi is not None and bool(p.rispondi(p, g))
 
 
-def finestra_risposte(p):
+def finestra_risposte(p, base=0):
     """Regola 6.6: le risposte si alternano; quando entrambi passano uno dopo l'altro si risolve l'ultima
     cosa annunciata, e poi risponde per primo il giocatore di turno. p.rispondi(p, g) fa un gesto e restituisce
     True, oppure passa e restituisce False. Un gesto che non va nella pila (mana, 3.13) non è un passo: tocca
-    ancora a chi l'ha fatto."""
-    if not p.pila:
+    ancora a chi l'ha fatto. base: quante voci stavano già nella pila sotto quella da risolvere e restano lì (un Innesco
+    scattato mentre qualcos'altro è annunciato)."""
+    if len(p.pila) <= base:
         return
     chi = 1 - p.pila[-1].g
     passati = 0
-    while p.pila and p.esito is None:
+    while len(p.pila) > base and p.esito is None:
         prima = len(p.pila)
         if _risposta(p, chi):
             passati = 0
@@ -201,6 +209,80 @@ def finestra_azioni(p):
         else:
             passati += 1
             chi = 1 - chi
+
+
+def finestra_fine_fase(p):
+    """Regola 6.2: chi è di turno ha finito la fase; prima che si passi alla successiva l'avversario può giocare una
+    rapida o un'abilità a pila vuota. True se l'ha fatto: la fase continua, e chi è di turno può agire ancora."""
+    if p.esito is not None or not _risposta(p, 1 - p.giocatore_di_turno):
+        return False
+    finestra_risposte(p)
+    return True
+
+
+# ---- Inneschi nella pila (6.6) ----------------------------------------------
+
+MAX_VOCI_INNESCHI = 12         # limite tecnico: oltre, gli Inneschi si risolvono senza finestra
+
+
+def _qualcuno_risponde(p, voce_g):
+    """Se vale la pena aprire una finestra: una trappola che ascolta gli Inneschi, oppure una risposta possibile."""
+    from ..carte.registro import trappola_in_ascolto
+    if trappola_in_ascolto(p, 1 - voce_g, "innesco_scattato"):
+        return True
+    if p.rispondi is None:
+        return False
+    from ..azioni import risposte_utili
+    return any(risposte_utili(p, g) for g in (1 - voce_g, voce_g))
+
+
+def _fa_qualcosa(p, evento, innesco):
+    """Se l'effetto cambierebbe qualcosa adesso, provato su una copia. Un effetto a caso (un dado) conta sempre: dire di no
+    quando il tiro va a vuoto lo svelerebbe prima."""
+    w, (inn, ev) = p.copia_nuda((innesco, evento))
+    prima, dado = impronta(w), w.rng.getstate()
+    try:
+        inn(w, ev)
+    except AzioneIllegale:
+        return False
+    return w.rng.getstate() != dado or impronta(w) != prima
+
+
+def _risolvi_innesco(p, voce):
+    """Regola 6.8: se il bersaglio scelto quando è scattato non è più valido, l'effetto su di lui non avviene."""
+    inn = voce.dati["innesco"]
+    scelta = inn.scelta if isinstance(inn.scelta, tuple) else (inn.scelta,)
+    if any(getattr(b, "uid", None) is not None and not bersaglio_valido(p, b, voce) for b in scelta):
+        inn.scelta = tuple(None if getattr(b, "uid", None) is not None and not bersaglio_valido(p, b, voce) else b
+                           for b in scelta)
+        if len(scelta) == 1:
+            inn.scelta = inn.scelta[0]
+    inn(p, voce.dati["evento"])
+
+
+def innesco_in_pila(p, evento, innesco):
+    """Regola 6.6: un Innesco che scatta si annuncia, l'altro può rispondere, poi si risolve. Ciò che era già nella pila
+    resta sotto. Se nessuno può rispondere, o l'effetto non farebbe niente, si risolve subito (False: lo fa `emetti`)."""
+    g = innesco.oggetto.controllore
+    if len(p.pila) >= MAX_VOCI_INNESCHI or not _qualcuno_risponde(p, g) or not _fa_qualcosa(p, evento, innesco):
+        return False
+    innesco.annuncia(p)
+    base = len(p.pila)
+    voce = VocePila(g, innesco.oggetto.carta, "innesco", [], _risolvi_innesco,
+                    dati={"fonte_oggetto": innesco.oggetto, "innesco": innesco, "evento": evento})
+    p.pila.append(voce)
+    trappola, p.trappola_in_risoluzione = p.trappola_in_risoluzione, False     # 6.7: una trappola può innescare altri
+    try:                                                                       # effetti, e a quelli si risponde
+        emetti(p, Evento("innesco_scattato", {"giocatore": g, "fonte": voce.carta, "voce": voce,
+                                              "fonte_oggetto": innesco.oggetto}))
+        finestra_risposte(p, base)
+    finally:
+        p.trappola_in_risoluzione = trappola
+    return True
+
+
+if innesco_in_pila not in IN_PILA:
+    IN_PILA.append(innesco_in_pila)
 
 
 # ---- Incantesimi (6.13) ----------------------------------------------------
@@ -277,7 +359,7 @@ def piazza_trappola(p, g, carta, lane, token=False):
         raise AzioneIllegale(f"6.14: {ln.terreno.carta.nome} è un Terreno Aperto")
     if not token and any(not t.dati.get("token") for t in ln.trappole):
         raise AzioneIllegale(f"6.14: la lane {lane + 1} ha già una Magia trappola")
-    paga(p, g, carta.costo)
+    paga(p, g, carta.costo, per=carta)
     mano = p.giocatori[g].mano
     if carta in mano:
         mano.remove(carta)

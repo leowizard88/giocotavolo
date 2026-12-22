@@ -3,10 +3,11 @@
 Una carta si dichiara con il decoratore `@carta("Nome")` su una funzione senza argomenti che restituisce un
 `EffettiCarta`. Il motore non conosce le carte: chiede qui, per ogni carta in campo, quali inneschi, abilità
 e modificatori ha. Una carta senza voce nel registro non entra in un mazzo (`verifica_mazzo`)."""
+import re
 from dataclasses import dataclass, field
 
 from ..errori import CartaNonImplementata
-from ..eventi import DOPO_EVENTO, FORNITORI
+from ..eventi import DOPO_EVENTO, FORNITORI, Innesco
 from ..regole.mana import CURE_INVERTITE
 from ..regole.preparazione import CONDIZIONI_TESTO
 
@@ -64,6 +65,12 @@ class EffettiCarta:
     bersagli_possibili: object = None                     # (p, g, extra) -> elenco di bersagli (tuple); None: la Magia
                                                           # non ne ha
     cure_invertite: object = None                         # (p, oggetto, g, fonte) -> bool, regola 1.2
+    annuncio: dict = field(default_factory=dict)          # "entra", "muore" o tipo_evento -> (p, oggetto, evento): la scelta
+                                                          # fatta quando l'Innesco scatta (6.8); l'effetto la riceve in fondo
+    fuori_pila: tuple = ()                                # eventi ascoltati per un effetto continuo o per finire un
+                                                          # effetto già cominciato: non sono l'Innesco scritto sulla carta
+    gioca_con: object = None                              # (possibili, esegui): un modo in più di giocare una carta dalla
+                                                          # mano finché questa è in campo (vedi azioni.py)
 
 
 def carta(nome):
@@ -143,6 +150,36 @@ def _oggetti_in_campo(p):
         yield from gio.reliquiario
 
 
+_ENTRA = re.compile(r"Innesco — Quando (?:questa [a-zA-Z]+ |questo [a-zA-Z]+ )?(?:entra in campo|viene giocat[ao])")
+_MUORE = re.compile(r"Innesco — Quando [^,.]*?(?:va al cimitero|muore|viene distrutt[ao])")
+
+
+def e_innesco(carta, momento):
+    """Regola 6.5: se quell'effetto è l'"Innesco" scritto sulla carta. momento: "entra", "muore" o un tipo di evento."""
+    e = _EFFETTI[carta.nome]
+    if momento in e.fuori_pila or carta.tipo == "Magia trappola":
+        return False
+    return bool({"entra": _ENTRA, "muore": _MUORE}[momento].search(carta.testo)) if momento in ("entra", "muore") \
+        else "Innesco —" in carta.testo
+
+
+_E_INNESCO = {}             # (nome, momento) -> bool: il testo di una carta non cambia
+
+
+def _innesco(funzione, momento, oggetto, evento):
+    chiave = (oggetto.carta.nome, momento)
+    if chiave not in _E_INNESCO:
+        _E_INNESCO[chiave] = e_innesco(oggetto.carta, momento)
+    return Innesco(funzione, oggetto, evento, solo_oggetto=momento in ("entra", "muore"), in_pila=_E_INNESCO[chiave],
+                   trappola=oggetto.carta.tipo == "Magia trappola", annuncio=_EFFETTI[chiave[0]].annuncio.get(momento))
+
+
+def trappola_in_ascolto(p, g, tipo):
+    """Se g ha una trappola coperta che ascolta quel tipo di evento."""
+    return any(t.coperta and tipo in _EFFETTI[t.carta.nome].inneschi
+               for ln in p.giocatori[g].lane for t in ln.trappole if t.carta.nome in _EFFETTI)
+
+
 def _fornitore_carte(p, evento):
     """Regola 2.3: inneschi delle carte in campo; entra e muore delle creature."""
     risultato = []
@@ -153,36 +190,32 @@ def _fornitore_carte(p, evento):
             continue
         f = e.inneschi.get(tipo)
         if f is not None:                                 # una trappola coperta ascolta, poi decide se rivelarsi
-            risultato.append((o.controllore, _lega(f, o)))
+            risultato.append((o.controllore, _innesco(f, tipo, o, evento)))
     cr = evento.dati.get("creatura")
     if cr is not None and tipo in ("creatura_entrata", "creatura_al_cimitero"):
-        e = _EFFETTI.get(cr.carta.nome)
-        f = None if e is None else (e.entra if tipo == "creatura_entrata" else e.muore)
+        e, momento = _EFFETTI.get(cr.carta.nome), "entra" if tipo == "creatura_entrata" else "muore"
+        f = getattr(e, momento, None)
         if f is not None:
-            risultato.append((cr.controllore, lambda p, ev, f=f, cr=cr: f(p, cr)))
+            risultato.append((cr.controllore, _innesco(f, momento, cr, evento)))
     st = evento.dati.get("struttura")
     if st is not None and tipo in ("struttura_giocata", "struttura_caduta"):
-        e = _EFFETTI.get(st.carta.nome)
-        f = None if e is None else (e.entra if tipo == "struttura_giocata" else e.muore)
+        e, momento = _EFFETTI.get(st.carta.nome), "entra" if tipo == "struttura_giocata" else "muore"
+        f = getattr(e, momento, None)
         if f is not None:
-            risultato.append((st.controllore, lambda p, ev, f=f, st=st: f(p, st)))
+            risultato.append((st.controllore, _innesco(f, momento, st, evento)))
     for chiave, evento_entrata in (("oggetto", "oggetto_entrato"), ("terreno", "terreno_giocato"),
                                    ("terreno", "terreno_sostituito"), ("terreno", "terreno_iniziale")):
         ogg = evento.dati.get(chiave)
         if ogg is not None and tipo == evento_entrata:
             e = _EFFETTI.get(ogg.carta.nome)
             if e is not None and e.entra is not None:
-                risultato.append((ogg.controllore, lambda p, ev, f=e.entra, o=ogg: f(p, o)))
+                risultato.append((ogg.controllore, _innesco(e.entra, "entra", ogg, evento)))
     return risultato
 
 
 def _e_trappola_coperta(o):
     """Una Magia trappola coperta non è in gioco finché non si rivela (6.16)."""
     return o.carta.tipo == "Magia trappola" and o.coperta
-
-
-def _lega(f, oggetto):
-    return lambda p, ev: f(p, oggetto, ev)
 
 
 if _fornitore_carte not in FORNITORI:

@@ -4,7 +4,7 @@ from aiuti import CARTE, partita_vuota
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import iscrivi
 from paesaggio.regole.campo import (cambia_controllo, colpi_necessari, colpisci_struttura, controlla_morti,
-                                    copri, creature_scoperte, cura_creatura, cura_struttura, gioca_creatura,
+                                    copri, creature_scoperte, cura_creatura, cura_struttura, entra_creatura, entra_struttura, gioca_creatura,
                                     gioca_struttura, gioca_terreno, lane_legali, rimuovi_terreno,
                                     scopri, sostituisci_terreno)
 from paesaggio.regole.mana import aggiungi_mana, produci
@@ -615,3 +615,13 @@ def test_4_9_riduzione_dopo_i_colpi_fa_cadere():
     s.colpi_extra = -1          # Landa Laida: ora basta 1 colpo, e ne ha già subito 1
     controlla_morti(p)
     assert s not in p.giocatori[0].lane[0].strutture
+
+
+def test_4_13_in_una_lane_senza_terreno_non_entra_niente():
+    """Il Terreno può sparire mentre la carta aspetta nella pila, o mentre se ne vanno le creature (4.5)."""
+    p = partita_vuota()
+    maiale, struttura = CARTE["Maiale"], CARTE["Sede del seme"]
+    assert entra_creatura(p, 0, maiale, 1) is None and entra_creatura(p, 0, maiale, 1, token=True) is None
+    assert entra_struttura(p, 0, struttura, 1) is None
+    assert not p.giocatori[0].lane[1].creature and not p.giocatori[0].lane[1].strutture
+    assert p.giocatori[0].cimitero == [maiale, struttura]          # le carte al cimitero, il token da nessuna parte

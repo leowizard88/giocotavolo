@@ -85,7 +85,7 @@ def _cava():
     def unica(p, g):
         return not any(ln.terreno is not None and ln.terreno.carta.nome == "Cava di cristalli"
                        for gio in p.giocatori for ln in gio.lane)
-    return EffettiCarta(inneschi={"produzioni": produce, "cristalli_creati": in_piu},
+    return EffettiCarta(inneschi={"produzioni": produce, "cristalli_creati": in_piu}, fuori_pila=("cristalli_creati",),
                         continui=[Modificatore(non_attaccano)], condizione_gioco=unica)
 
 
@@ -199,13 +199,18 @@ def _cubo():
 
 @carta("Omino divertente")
 def _divertente():
-    def entra(p, cr):
+    def annuncio(p, cr, ev):                              # 6.8: il modo e l'Omino bersaglio si dicono subito
         g = cr.controllore
         modo = abilita.scegli(p, g, "omino_divertente", ["indistruttibile", "counter", "rianima"])
+        opzioni = _scoperte_omini(p, g) if modo == "indistruttibile" else []
+        return modo, abilita.scegli(p, g, "omino_bersaglio", opzioni) if opzioni else None
+
+    def entra(p, cr, scelta):
+        g = cr.controllore
+        modo, omino = scelta
         if modo == "indistruttibile":
-            opzioni = _scoperte_omini(p, g)
-            if opzioni:
-                abilita.scegli(p, g, "omino_bersaglio", opzioni).keyword.add("Indistruttibile")
+            if omino is not None:
+                omino.keyword.add("Indistruttibile")
         elif modo == "counter":
             for c in [x for x in _scoperte_omini(p, g) if x.lane == cr.lane]:   # solo nella sua lane
                 c.attacco_perm += 1
@@ -219,7 +224,7 @@ def _divertente():
                 cimitero.remove(scelta)                     # prima di entrare: un altro innesco può guardare il cimitero
                 if _metti_in_campo(p, g, scelta) is None:
                     cimitero.insert(posto, scelta)
-    return EffettiCarta(entra=entra)
+    return EffettiCarta(entra=entra, annuncio={"entra": annuncio})
 
 
 @carta("Omino nero")

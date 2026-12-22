@@ -166,16 +166,17 @@ def _sentiero():
 
 @carta("Cannibale di pietra")
 def _cannibale():
-    def muore(p, cr):
-        g = cr.controllore
+    def annuncio(p, cr, ev):                              # 6.8: la reliquia bersaglio si sceglie quando scatta
         opzioni = [o for gio in p.giocatori for o in gio.reliquiario if o.carta.tipo == "Magia reliquia"]
-        if not opzioni:
+        return abilita.scegli(p, cr.controllore, "reliquia", opzioni) if opzioni else None
+
+    def muore(p, cr, o):
+        if o is None:
             return
-        o = abilita.scegli(p, g, "reliquia", opzioni)
         p.giocatori[o.controllore].reliquiario.remove(o)
         campo.al_cimitero(p, o)
         emetti(p, Evento("reliquia_distrutta", {"oggetto": o}))
-    return EffettiCarta(muore=muore)
+    return EffettiCarta(muore=muore, annuncio={"muore": annuncio})
 
 
 @carta("Predicatore")

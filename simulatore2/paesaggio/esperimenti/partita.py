@@ -2,11 +2,11 @@
 import random
 from dataclasses import dataclass, field
 
-from ..azioni import PASSA, Azione, applica, azioni_legali
+from ..azioni import PASSA, Azione, applica, azioni_legali, risposte_utili
 from ..carte import tutte  # noqa: F401  (registra le carte)
 from ..carte.registro import verifica_mazzo
 from ..errori import AzioneIllegale, CicloInfinito, ConflittoRegole
-from ..regole.combattimento import difensori_possibili
+from ..regole.combattimento import attaccano_prima, difensori_possibili
 from ..regole.preparazione import Esito, prepara_partita
 from ..regole.turno import gioca_turno
 from ..registro_partita import Registro
@@ -14,6 +14,7 @@ from ..registro_partita import Registro
 MAX_AZIONI_FASE = 40       # limite tecnico: azioni per fase (contro i giri a vuoto)
 MAX_TENTATIVI = 25         # azioni rifiutate dal motore prima di passare
 MAX_PILA = 6
+MAX_RISPOSTE_PROVATE = 4
 
 
 @dataclass
@@ -60,6 +61,17 @@ class IACasuale:
         inneschi = list(inneschi)
         self.rng.shuffle(inneschi)
         return inneschi
+
+    def ordina_scambi(self, p, g, ordine, prova):
+        """5.10: l'ordine degli scambi; chi deve attaccare prima resta davanti."""
+        prima = attaccano_prima(p, ordine)
+        altri = [u for u in ordine if u not in prima]
+        self.rng.shuffle(altri)
+        return prima + altri
+
+    def scegli_pagamento(self, p, g, modi, per):
+        """3.2: con quale mana si paga la parte generica (modi: il mana che resta)."""
+        return self.rng.choice(modi)
 
     # le scelte dentro gli effetti
     def scegli(self, p, g, tema, opzioni):
@@ -129,6 +141,13 @@ def _installa(p, ia):
     def ordina(pp, g, lista):
         return ia[g].ordina(pp, g, lista)
 
+    def ordina_scambi(pp, g, ordine, prova):
+        return ia[g].ordina_scambi(pp, g, ordine, prova)
+
+    def scegli_pagamento(pp, g, modi, per):
+        return ia[g].scegli_pagamento(pp, g, modi, per)
+
+    p.ordina_scambi, p.scegli_pagamento = ordina_scambi, scegli_pagamento
     p.scegli, p.scegli_lane, p.sceglie_pagare, p.sceglie_rivelare = scegli, scegli_lane, sceglie_pagare, sceglie_rivelare
     p.scegli_scarti, p.ordina_inneschi = scegli_scarti, ordina
 
@@ -146,6 +165,35 @@ def prova(p, azione, g, difesa=None, risolvi=True):
         _ripristina(p, copia)
         return False
     return True
+
+
+def possibile(p, azione, g):
+    """Se il motore accetta l'azione come risposta, provata su una copia nuda (i costi si pagano, niente si risolve)."""
+    try:
+        applica(p.copia_nuda(), azione, g=g, risolvi=False, difesa={})
+    except AzioneIllegale:
+        return False
+    except (CicloInfinito, ConflittoRegole):
+        pass
+    return True
+
+
+def sceglie_risposta(ia, p, g):
+    """Regola 6.6: la risposta che l'IA vuole dare adesso, già controllata, oppure None. La usano il simulatore e il gioco,
+    così un'IA risponde allo stesso modo in tutti e due."""
+    if len(p.pila) >= MAX_PILA or not ia.vuole_rispondere():
+        return None
+    legali = risposte_utili(p, g)
+    for _ in range(MAX_RISPOSTE_PROVATE):
+        if not legali:
+            return None
+        az = ia.agisce(p, g, [PASSA, *legali], risposta=True)
+        if az.tipo == "passa":
+            return None
+        if possibile(p, az, g):
+            return az
+        legali = [a for a in legali if a != az]
+    return None
 
 
 def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla=None):
@@ -169,26 +217,13 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
     _installa(p, ia)
 
     def rispondi(pp, g):
-        if len(pp.pila) >= MAX_PILA or not ia[g].vuole_rispondere():
+        az = sceglie_risposta(ia[g], pp, g)
+        if az is None:
             return False
-        legali = azioni_legali(pp, g, risposta=True)
-        if legali == [PASSA]:
-            return False
-        for _ in range(4):
-            az = ia[g].agisce(pp, g, legali, risposta=True)
-            if az.tipo == "passa":
-                return False
-            copia = pp.copia()
-            try:
-                applica(pp, az, g=g, risolvi=False)
-                if registra:
-                    reg.azione(pp, g, az)
-                return True
-            except AzioneIllegale:
-                _ripristina(pp, copia)
-                esito.rifiuti += 1
-                legali = [a for a in legali if a != az]
-        return False
+        applica(pp, az, g=g, risolvi=False)
+        if registra:
+            reg.azione(pp, g, az)
+        return True
 
     p.rispondi = rispondi
 

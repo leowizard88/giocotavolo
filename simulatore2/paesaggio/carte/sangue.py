@@ -41,11 +41,11 @@ def _perdi_vita(p, g, n):
 
 def _paga_se_vuoi(p, g, fonte, costo):
     """"Puoi pagare": si paga se si può e il giocatore lo vuole (p.sceglie_pagare)."""
-    if not keyword._puo_pagare_costo(p, g, costo):
+    if keyword.puo_pagare_ora(p, g, costo, fonte) is None:
         return False
     if p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, fonte):
         return False
-    keyword._paga_costo(p, g, costo)
+    keyword._paga_costo(p, g, costo, fonte)
     return True
 
 
@@ -110,6 +110,8 @@ def _danno_a_inizio_turno(solo_non_zombie):
         if not _inizio_proprio(ev, t):
             return
         g, i = _pos(p, t)
+        if g is None:                                      # il Terreno è sparito in risposta: "questa lane" non c'è più
+            return
         for cr in list(p.giocatori[g].lane[i].creature) + list(p.giocatori[1 - g].lane[i].creature):
             if cr.coperta_da is None and not (solo_non_zombie and "Zombie" in cr.carta.sottotipi):
                 infliggi_danno(p, t, cr, 1)

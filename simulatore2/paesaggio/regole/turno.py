@@ -65,6 +65,7 @@ def inizia_turno(p):
 def svolgi_fase(p, fase, azioni_fase):
     """Regola 2.2: una fase del turno. azioni_fase(p, fase) svolge le decisioni nelle fasi Principale,
     Combattimento e Secondaria."""
+    from .pila import finestra_azioni, finestra_fine_fase
     g = p.giocatore_di_turno
     p.fase = fase
     emetti(p, Evento("inizio_fase", {"fase": fase, "giocatore": g}))
@@ -73,6 +74,7 @@ def svolgi_fase(p, fase, azioni_fase):
             pesca(p, g)
     elif fase == "inizio":
         emetti(p, Evento("inizio_turno", {"giocatore": g}))
+        finestra_azioni(p)                                 # 6.2: prima dei mantenimenti e delle Produzioni
     elif fase == "mantenimenti_speciali":
         emetti(p, Evento("mantenimento_speciale", {"giocatore": g}))
     elif fase == "produzioni":
@@ -82,6 +84,8 @@ def svolgi_fase(p, fase, azioni_fase):
         emetti(p, Evento("mantenimento_normale", {"giocatore": g}))
     elif fase in ("principale", "combattimento", "secondaria"):
         azioni_fase(p, fase)
+        while fase != "combattimento" and finestra_fine_fase(p):               # 6.2: ha agito l'altro, si continua
+            azioni_fase(p, fase)
     elif fase == "finale":
         emetti(p, Evento("fine_turno", {"giocatore": g}))
         applica_limite_mano(p, g, p.scegli_scarti or _scarti_predefiniti)

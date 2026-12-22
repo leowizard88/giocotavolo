@@ -73,10 +73,7 @@ class IARapida(IACasuale):
         """Una copia di p in cui tutto ciò che g non vede è estratto a caso tra le carte non viste."""
         g = self.g
         rng = rng or self.rng
-        w = p.copia()
-        for nome in ("rispondi", "osservatore", "verifica", "scegli", "scegli_lane", "sceglie_pagare",
-                     "sceglie_rivelare", "scegli_scarti", "ordina_inneschi"):
-            setattr(w, nome, None)
+        w = p.copia_nuda()
         import random
         w.rng = random.Random(rng.random())
         rng.shuffle(w.giocatori[g].mazzo)                       # l'ordine del proprio mazzo non si vede
@@ -174,6 +171,12 @@ class IARapida(IACasuale):
 
     def ordina(self, p, g, inneschi):
         return inneschi
+
+    def ordina_scambi(self, p, g, ordine, prova):
+        return ordine
+
+    def scegli_pagamento(self, p, g, modi, per):
+        return modi[0]
 
     def candidati_da(self, p, legali, risposta=False):
         """I gesti da provare: in Combattimento tutti gli attacchi, altrimenti una variante a caso di ciascuno

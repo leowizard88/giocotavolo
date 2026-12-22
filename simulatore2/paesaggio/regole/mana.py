@@ -20,7 +20,7 @@ def _piano(pool, costo, riduzione):
             continue
         if resto.get(k, 0) < v:
             return None
-        resto[k] -= v
+        resto[k] = resto.get(k, 0) - v
     generico = max(0, costo.get(GENERICO, 0) - riduzione)
     for k in [GENERICO] + sorted((k for k in resto if k != GENERICO), key=lambda k: -resto[k]):
         usa = min(generico, resto.get(k, 0))
@@ -29,6 +29,24 @@ def _piano(pool, costo, riduzione):
     if generico > 0:
         return None
     return {k: v for k, v in resto.items() if v}
+
+
+def pagamenti(pool, costo, riduzione=0):
+    """Regola 3.2: tutti i modi di pagare, scritti come il mana che resta. La parte generica si paga con il mana che si
+    vuole; quello Generico paga solo lei (3.3), quindi si usa per primo. Il primo modo è quello di chi non sceglie."""
+    primo = _piano(pool, costo, riduzione)
+    if primo is None:
+        return []
+    resto = {k: v - (costo.get(k, 0) if k != GENERICO else 0) for k, v in pool.items()}
+    da_pagare = max(0, max(0, costo.get(GENERICO, 0) - riduzione) - resto.pop(GENERICO, 0))
+    avanzo = primo.get(GENERICO, 0)
+    modi = [{}]
+    for k in sorted(resto):
+        modi = [{**m, k: u} for m in modi for u in range(min(resto[k], da_pagare - sum(m.values())) + 1)]
+    restano = [{k: resto[k] - u for k, u in m.items() if resto[k] - u} for m in modi if sum(m.values()) == da_pagare]
+    if avanzo:
+        restano = [{**m, GENERICO: avanzo} for m in restano]
+    return [primo] + [m for m in restano if m != primo]
 
 
 # Regola 3.6: mana conservato fuori dalla riserva ma spendibile (Banca di mana). Coppie di funzioni:
@@ -48,11 +66,27 @@ def puo_pagare(p, g, costo, riduzione=0):
     return _piano(_disponibile(p, g), costo, riduzione) is not None
 
 
-def paga(p, g, costo, riduzione=0):
+def manca(p, g, costo, riduzione=0):
+    """Quanto mana manca per pagare: 0 se si può già."""
+    pool = _disponibile(p, g)
+    colori = sum(max(0, v - pool.get(k, 0)) for k, v in costo.items() if k != GENERICO)
+    resto = sum(pool.values()) - sum(min(v, pool.get(k, 0)) for k, v in costo.items() if k != GENERICO)
+    return colori + max(0, max(0, costo.get(GENERICO, 0) - riduzione) - resto)
+
+
+def paga(p, g, costo, riduzione=0, per=None):
+    """Regole 3.2 e 3.3. Se ci sono più modi di pagare la parte generica sceglie il giocatore (p.scegli_pagamento). per: la
+    carta o l'oggetto per cui si paga."""
     disponibile = _disponibile(p, g)
     nuovo = _piano(disponibile, costo, riduzione)
     if nuovo is None:
         raise AzioneIllegale(f"3.2: il giocatore {g} non può pagare {costo}")
+    if p.scegli_pagamento is not None and nuovo:
+        modi = pagamenti(disponibile, costo, riduzione)
+        if len(modi) > 1:
+            nuovo = p.scegli_pagamento(p, g, modi, per)
+            if nuovo not in modi:
+                raise AzioneIllegale(f"3.2: {nuovo} non è un modo di pagare {costo}")
     pool = p.giocatori[g].mana
     for k, v in disponibile.items():
         usato = v - nuovo.get(k, 0)

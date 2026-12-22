@@ -69,6 +69,11 @@ def copia_profonda(o, memo):
     return copy.deepcopy(o, memo)
 
 
+# Gli agganci di chi guarda o decide: una copia "nuda" della partita non li ha, quindi non fa domande e non registra niente.
+AGGANCI = ("osservatore", "verifica", "rispondi", "scegli", "scegli_lane", "sceglie_pagare", "sceglie_rivelare",
+           "scegli_scarti", "ordina_inneschi", "ordina_scambi", "scegli_pagamento", "prima_di_pagare")
+
+
 @dataclass
 class CartaInCampo:
     """Terreni, Magie trappola, Incantesimi, reliquie, oggetti, token oggetto."""
@@ -173,6 +178,9 @@ class Partita:
     esito: object = None
     inneschi_extra: list = field(default_factory=list)
     ordina_inneschi: object = None
+    ordina_scambi: object = None   # 5.10: ordina_scambi(p, g, ordine, prova) -> gli uid nell'ordine scelto
+    scegli_pagamento: object = None   # 3.2: scegli_pagamento(p, g, modi, per) -> uno dei modi (il mana che resta)
+    prima_di_pagare: object = None    # 6.3: prima_di_pagare(p, g, costi, per): l'occasione di fare mana
     scegli_scarti: object = None
     scegli_lane: object = None     # 4.5, 4.19: scelta della lane da parte del controllore
     rispondi: object = None        # 6.6: rispondi(p, g) -> True se il giocatore ha annunciato una risposta
@@ -195,15 +203,29 @@ class Partita:
         g = (Giocatore(0, formato.vita), Giocatore(1, formato.vita))
         return cls(formato=formato, carte=carte, giocatori=g, rng=random.Random(seme), seme=seme)
 
-    def copia(self):
-        carte = self.carte
+    def copia(self, con=None):
+        """Una copia indipendente. con: altri dati che parlano di questa partita (inneschi, eventi); se ci sono si
+        restituisce (copia, gli stessi dati riferiti alla copia)."""
+        carte, memo = self.carte, {}
         self.carte = None
         try:
-            c = copia_profonda(self, {})         # le definizioni delle carte non cambiano: si condividono
+            c = copia_profonda(self, memo)       # le definizioni delle carte non cambiano: si condividono
+            altri = copia_profonda(con, memo)
         finally:
             self.carte = carte
         c.carte = carte
-        return c
+        return c if con is None else (c, altri)
+
+    def copia_nuda(self, con=None):
+        """Una copia senza agganci (AGGANCI): ogni scelta è quella predefinita, nessuno risponde e nessuno guarda."""
+        tenuti = {a: getattr(self, a) for a in AGGANCI}
+        for a in AGGANCI:
+            setattr(self, a, None)
+        try:
+            return self.copia(con)
+        finally:
+            for a, f in tenuti.items():
+                setattr(self, a, f)
 
     def uid(self):
         u = self.prossimo_uid

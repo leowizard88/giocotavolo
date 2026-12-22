@@ -1,4 +1,6 @@
 """Starter Meccanico (Task 14)."""
+from itertools import combinations
+
 from ..eventi import Evento, emetti
 from ..errori import AzioneIllegale
 from ..regole import abilita, campo, keyword
@@ -6,7 +8,7 @@ from ..regole.campo import attacco, vita_massima
 from ..regole.mana import aggiungi_ingranaggi, perdi_vita, puo_pagare
 from ..regole.pila import annuncia, rivela_trappola
 from ..stato import CreaturaInCampo, StrutturaInCampo
-from .registro import Attivata, EffettiCarta, Modificatore, carta
+from .registro import Attivata, EffettiCarta, Modificatore, carta, riduzione_costo
 
 ROTTAMI = "Rottami"
 
@@ -62,11 +64,6 @@ def _big_eb():
     return EffettiCarta(continui=[Modificatore(piu)], inneschi={"fine_turno": fine})
 
 
-@carta("Centrale di produzione R-13")
-def _centrale():
-    return EffettiCarta()
-
-
 def gioca_robot_con_centrale(p, g, carta_robot, lane, sacrificate):
     """Centrale di produzione R-13: mentre giochi una creatura Robot sacrifichi creature coperte tue; costa 1
     Meccanico in meno per ciascuna e la creatura entra con un counter +1/+1 per ciascuna (4.12, 6.4)."""
@@ -89,16 +86,30 @@ def gioca_robot_con_centrale(p, g, carta_robot, lane, sacrificate):
         if costo["Meccanico"] == 0:
             del costo["Meccanico"]
     campo.controlla_lane_creatura(p, g, carta_robot, lane)
-    if not puo_pagare(p, g, costo):
+    if not puo_pagare(p, g, costo, riduzione_costo(p, g, carta_robot)):
         raise AzioneIllegale(f"3.2: il giocatore {g} non può pagare {costo}")
     for c in sacrificate:
         keyword.sacrifica(p, c)
 
     def entra(p, voce):
         cr = campo.entra_creatura(p, g, carta_robot, lane)
-        cr.attacco_perm += n
-        cr.vita_perm += n
+        if cr is not None:
+            cr.attacco_perm += n
+            cr.vita_perm += n
     return annuncia(p, g, carta_robot, pagamento={"costo": costo}, lane=lane, effetto=entra)
+
+
+@carta("Centrale di produzione R-13")
+def _centrale():
+    def possibili(p, g, robot):
+        """I gruppi di creature coperte da sacrificare che bastano a pagare il Robot."""
+        if "Robot" not in robot.sottotipi:
+            return []
+        coperte = [c for c in p.creature(g) if c.coperta_da is not None]
+        meccanico = robot.costo.get("Meccanico", 0)
+        return [list(gruppo) for n in range(1, min(len(coperte), meccanico) + 1) for gruppo in combinations(coperte, n)
+                if puo_pagare(p, g, {**robot.costo, "Meccanico": meccanico - n}, riduzione_costo(p, g, robot))]
+    return EffettiCarta(gioca_con=(possibili, gioca_robot_con_centrale))
 
 
 @carta("Stazione ferroviaria adiacente")
@@ -218,7 +229,7 @@ def _vagabondo():
         keyword.manda_al_cimitero(p, vc)
         crea_rottami(p, g, lane)
     return EffettiCarta(inneschi={"difensore_scelto": incontro, "fine_combattimento": fine_combattimento,
-                                  "fine_turno": fine_turno})
+                                  "fine_turno": fine_turno}, fuori_pila=("fine_combattimento", "fine_turno"))
 
 
 @carta("Ingegnere Mk II")

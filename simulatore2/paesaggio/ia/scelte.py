@@ -51,6 +51,8 @@ def predefinita(p, g, tema, opzioni, rng):
     opzioni = list(opzioni)
     if len(opzioni) == 1:
         return opzioni[0]
+    if tema == "copia":                                       # copiare un'abilità già pagata non costa niente
+        return True
     if tema in ("colore", "elemento", "tipo_mana", "mana_pioggia"):
         return _colore(p, g, opzioni)
     if "vita" in [o for o in opzioni if isinstance(o, str)] and p.giocatori[g].vita > VITA_DI_SICUREZZA:

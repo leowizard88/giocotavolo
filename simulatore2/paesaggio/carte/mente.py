@@ -58,7 +58,7 @@ def _cava():
         g = t.controllore
         if ev.dati["giocatore"] == g or ev.dati.get("origine") == "cava":
             return
-        if not keyword._puo_pagare_costo(p, g, {"conoscenza": 2}):
+        if keyword.puo_pagare_ora(p, g, {"conoscenza": 2}, t) is None:
             return
         if p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, t):
             return
@@ -283,13 +283,14 @@ def _endocanalizzatore():
         if ev.dati["giocatore"] != g:
             return
         prima = p.fase in ("pesca", "inizio", "mantenimenti_speciali") and p.giocatore_di_turno == g
-        dal_pool = p.giocatori[g].mana.get("Mente", 0) >= 1
-        if not dal_pool and not prima:
+        costo = {"Mente": 1}
+        if keyword.puo_pagare_ora(p, g, costo, o) is None and not prima:
             return
+        dal_pool = keyword._puo_pagare_costo(p, g, costo)
         if p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, o):
             return
         if dal_pool:
-            paga(p, g, {"Mente": 1})
+            keyword._paga_costo(p, g, costo, o)
         else:
             o.dati["debito"] = o.dati.get("debito", 0) + 1     # si scala dalle Produzioni di questo turno
         bersaglio = abilita.scegli(p, g, "giocatore", [1 - g, g])
@@ -301,7 +302,7 @@ def _endocanalizzatore():
             tolto = min(o.dati["debito"], pool.get("Mente", 0))
             pool["Mente"] = pool.get("Mente", 0) - tolto
             o.dati["debito"] -= tolto
-    return EffettiCarta(inneschi={"carta_pescata": pesca_danno, "produzioni": scala})
+    return EffettiCarta(inneschi={"carta_pescata": pesca_danno, "produzioni": scala}, fuori_pila=("produzioni",))
 
 
 @carta("Inciampare")
@@ -331,11 +332,10 @@ def _multa():
         avv = ev.dati["giocatore"]
         if avv == o.controllore:
             return
-        pool = p.giocatori[avv].mana
-        colore = next((k for k, v in pool.items() if v > 0), None)
-        paga_lui = colore is not None and (p.sceglie_pagare is None or p.sceglie_pagare(p, avv, o))
-        if paga_lui:
-            pool[colore] -= 1
+        costo = {"Generico": 1}                            # 1 mana di qualsiasi colore
+        if keyword.puo_pagare_ora(p, avv, costo, o) is not None and \
+                (p.sceglie_pagare is None or p.sceglie_pagare(p, avv, o)):
+            keyword._paga_costo(p, avv, costo, o)
         else:
             guadagna_vita(p, o.controllore, 1, o)
     return EffettiCarta(entra=entra, inneschi={"carta_pescata": pesca_avversario})

@@ -8,7 +8,7 @@ from ..eventi import Evento, emetti
 from ..stato import CartaInCampo, CreaturaInCampo
 from . import campo, keyword
 from .campo import FASI_PRINCIPALI
-from .pila import annuncia
+from .pila import annuncia, controlla_bersagli
 
 
 # Regola 6.4: carte che permettono di copiare un'abilità attivata pagata con certe risorse: funzioni
@@ -33,7 +33,7 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
     voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane,
                     persiste=persiste)
     if alternativo:
-        keyword._paga_costo(p, g, e.costo_alternativo)
+        keyword._paga_costo(p, g, e.costo_alternativo, carta)
     if e.costo_aggiuntivo is not None:
         e.costo_aggiuntivo(p, g, carta, extra, voce)
     return voce
@@ -123,7 +123,8 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
         raise AzioneIllegale(f"6.4: il costo speciale di {nome} non è pagabile")
     if att.counter and oggetto.counter.get(att.counter, 0) < att.counter_n:
         raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha {att.counter_n} counter {att.counter}")
-    keyword._paga_costo(p, g, costo)
+    controlla_bersagli(p, g, oggetto.carta, bersagli)
+    keyword._paga_costo(p, g, costo, oggetto)
     if att.costo_extra is not None:
         att.costo_extra(p, g, oggetto, scelte, True)
     if att.counter:
@@ -222,7 +223,7 @@ def usa_solace(p, g, carta, nome):
         raise AzioneIllegale(f"6.4: {nome} si usa nelle fasi {', '.join(att.fasi)} del proprio turno")
     if not keyword._puo_pagare_costo(p, g, att.costo):
         raise AzioneIllegale(f"6.4: non puoi pagare il costo di {nome}")
-    keyword._paga_costo(p, g, att.costo)
+    keyword._paga_costo(p, g, att.costo, carta)
     return keyword.solace(p, g, carta, lambda p, voce: att.effetto(p, carta, voce, None))
 
 
