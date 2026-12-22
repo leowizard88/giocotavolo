@@ -8,6 +8,11 @@ from sessione import MAZZI_PRONTI, Sessione, catalogo, valida
 MAZZI = [m["id"] for m in MAZZI_PRONTI]
 
 
+def s_carte():
+    from paesaggio.esperimenti.esegui import carte_predefinite
+    return {c.nome: c for c in carte_predefinite().values()}
+
+
 def risposta_a_caso(d, rng):
     t = d["tipo"]
     if t == "azione":
@@ -32,6 +37,15 @@ def risposta_a_caso(d, rng):
     if t == "scarta":
         return {"scarta": rng.sample(range(len(d["carte"])), d["quante"])}
     raise AssertionError(t)
+
+
+def nomi_in(x, noti):
+    """I nomi di carte (tra quelli noti) che compaiono in un pacchetto."""
+    if isinstance(x, dict):
+        return set().union(*(nomi_in(v, noti) for v in x.values())) if x else set()
+    if isinstance(x, (list, tuple)):
+        return set().union(*(nomi_in(v, noti) for v in x)) if x else set()
+    return {x} if isinstance(x, str) and x in noti else set()
 
 
 def gioca(s, rng, massimo=3000):
@@ -116,3 +130,125 @@ def test_arrendersi():
     s.avanza()
     s.arrendi(0)
     assert s.avanza()["fine"]["vincitore"] == 1
+
+
+PUBBLICI = {"mossa", "risposta", "carta_scartata", "macinato", "carta_rivelata", "magia_giocata", "voce_annullata",
+            "creatura_al_cimitero", "creatura_esiliata", "creatura_uscita", "struttura_caduta", "terreno_sostituito",
+            "terreno_rimosso", "reliquia_distrutta", "trappola_rivelata", "trappola_distrutta", "oggetto_entrato"}
+
+
+@pytest.mark.parametrize("seme", range(4))
+def test_nessun_pacchetto_svela_le_carte_dell_altro(seme):
+    """Ciò che arriva al giocatore g (passi, domanda, vista) non nomina mai una carta dell'altro ancora segreta."""
+    rng = random.Random(seme)
+    a, b = [("mente", "sangue"), ("sangue", "luce"), ("botanico", "mente"), ("omini", "meccanico")][seme]
+    tr = [n for n, c in s_carte().items() if c.tipo == "Magia trappola" and not c.fuori_mazzo][:8]
+    carte = {}
+    for i, k in enumerate((a, b)):                          # nel mazzo di ciascuno anche quattro trappole tutte sue
+        m = next(m for m in MAZZI_PRONTI if m["id"] == k)
+        nomi = list(m["carte"])
+        togli = [n for n in nomi if s_carte()[n].tipo not in ("Terreno", "Struttura")][:4]
+        for n, t in zip(togli, tr[4 * i:4 * i + 4]):
+            nomi[nomi.index(n)] = t
+        carte[k] = nomi
+    mazzi = [{"carte": carte[k], "terreno": next(m["terreno"] for m in MAZZI_PRONTI if m["id"] == k)} for k in (a, b)]
+    carte = {k: set(v) for k, v in carte.items()}
+    s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": x} for x in mazzi], "seme": 20 + seme})
+    solo = {0: carte[b] - carte[a], 1: carte[a] - carte[b]}
+    viste_prima, trappole = {0: set(), 1: set()}, 0
+    for _ in range(2000):
+        r = s.avanza()
+        for g in (0, 1):
+            pac = s.pacchetto(r, g)
+            for passo in pac["passi"]:
+                pubblici = nomi_in(passo["vista"], solo[g])
+                viste_prima[g] |= pubblici
+                nominate = nomi_in(passo["dati"], solo[g])
+                if passo["tipo"] in PUBBLICI and passo["dati"].get("azione") != "trappola":
+                    viste_prima[g] |= nominate
+                assert nominate <= viste_prima[g], (passo["tipo"], passo["dati"])
+                trappole += passo["dati"].get("azione") == "trappola" and passo["dati"]["g"] != g
+            assert pac["domanda"] is None or pac["domanda"]["g"] == g
+        if r["fine"]:
+            break
+        d = r["domanda"]
+        trappola = [x["i"] for x in d.get("azioni", []) if x["tipo"] == "trappola"]
+        s.rispondi(d["n"], {"azione": trappola[0]} if trappola else risposta_a_caso(d, rng))
+    assert trappole
+
+
+def test_la_domanda_porta_lo_stato_del_momento():
+    """Una risposta si chiede con la carta dell'avversario già in pila, una difesa con gli attacchi già dichiarati."""
+    trovate = 0
+    for seme in range(8):
+        rng = random.Random(seme)
+        s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "sangue"}, {"tipo": "umano", "mazzo": "sangue"}], "seme": seme})
+        for _ in range(400):
+            r = s.avanza()
+            if r["fine"]:
+                break
+            d = r["domanda"]
+            if d["tipo"] == "risposta" and d["pila"]:
+                assert d["vista"]["pila"] == d["pila"]
+                trovate += 1
+            if r["passi"]:                              # la vista della domanda è quella dell'ultimo passo, o più nuova
+                ultima = r["passi"][-1]["viste"][d["g"]]
+                assert d["vista"]["turno"] == ultima["turno"]
+            s.rispondi(d["n"], risposta_a_caso(d, rng))
+    assert trovate
+
+
+def test_fine_turno_non_salta_chi_deve_attaccare(monkeypatch):
+    s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "sangue"}, {"tipo": "umano", "mazzo": "sangue"}], "seme": 1})
+    r = s.avanza()
+    while r["domanda"]["tipo"] != "azione":
+        s.rispondi(r["domanda"]["n"], {"passa": True})
+        r = s.avanza()
+    g = r["domanda"]["g"]
+    c = s.p.metti_creatura(g, 0, s.carte["Maiale"])
+    c.mal_evocazione = False
+    c.keyword.add("Furiosa")
+    s.p.metti_creatura(1 - g, 0, s.carte["Maiale"])
+    s._istantanea()
+    s.rispondi(r["domanda"]["n"], {"fine_turno": True})
+    r = s.avanza()
+    assert r["domanda"]["tipo"] == "attacco" and r["domanda"]["obbligati"] == [c.uid]
+
+
+def test_una_mossa_dell_ia_vietata_non_blocca_la_partita(monkeypatch):
+    """Se la prova su una copia accetta la mossa ma quella vera è vietata, l'IA ne sceglie un'altra."""
+    import sessione
+    from paesaggio.errori import AzioneIllegale
+    vero = sessione.applica
+    s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": MAZZI[0]}, {"tipo": "ia", "mazzo": MAZZI[1], "livello": "normale"}], "seme": 5})
+
+    def rotto(p, az, **k):
+        if p is s.p and k.get("g") == 1 and az.tipo == "terreno":
+            raise AzioneIllegale("finta")
+        return vero(p, az, **k)
+    monkeypatch.setattr(sessione, "applica", rotto)
+    rng = random.Random(1)
+    for _ in range(60):
+        r = s.avanza()
+        if r["fine"]:
+            break
+        s.rispondi(r["domanda"]["n"], risposta_a_caso(r["domanda"], rng))
+    assert s.p.turno > 2
+
+
+def test_silenzio_fino_a_fine_turno():
+    """Chi passa "fino a fine turno" non riceve altre domande di risposta in quel turno."""
+    for seme in range(12):
+        s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "sangue"}, {"tipo": "umano", "mazzo": "sangue"}], "seme": seme})
+        rng, zitto = random.Random(seme), None
+        for _ in range(300):
+            r = s.avanza()
+            if r["fine"]:
+                break
+            d = r["domanda"]
+            if d["tipo"] == "risposta":
+                assert zitto != (d["g"], d["vista"]["turno"])
+                zitto = (d["g"], d["vista"]["turno"])
+                s.rispondi(d["n"], {"passa": True, "silenzio": True})
+            else:
+                s.rispondi(d["n"], risposta_a_caso(d, rng))

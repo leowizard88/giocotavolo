@@ -28,10 +28,15 @@ MUTI = {"inizio_fase", "prima_di_bruciare", "mantenimento_speciale", "mantenimen
         "fine_combattimento", "voce_risolta"}                   # eventi senza un'animazione propria
 
 
+AGGANCI = ("osservatore", "scegli", "scegli_lane", "sceglie_pagare", "sceglie_rivelare", "scegli_scarti", "rispondi")
+
+
 class ServeRisposta(Exception):
-    def __init__(self, g, domanda):
+    """Tocca a una persona: la domanda porta già la vista del momento in cui è nata."""
+
+    def __init__(self, domanda):
         super().__init__(domanda["tipo"])
-        self.g, self.domanda = g, domanda
+        self.domanda = domanda
 
 
 # ---- mazzi e catalogo ---------------------------------------------------------------------------------------------
@@ -195,7 +200,6 @@ class Sessione:
         self.domanda_n = 0
         self.passi = []
         self.domanda = None
-        self.errore = None
         self.fine = None
         self.fase_i = -1                   # indice in FASI; -1: il turno deve ancora cominciare
         self.dentro = False                # True: siamo in una fase di azione già aperta
@@ -203,6 +207,7 @@ class Sessione:
         self.azioni_ia = 0
         self.rifiutate = []
         self.scelta_ia = None
+        self.silenzio = {}                 # giocatore -> turno in cui non vuole altre domande di risposta
         self._collega()
         self._istantanea()
 
@@ -218,28 +223,32 @@ class Sessione:
         p.rispondi = self._rispondi
         p.ordina_inneschi = None
 
-    def _senza_agganci(self, p):
-        """Una copia per le prove: nessuna domanda, nessun passo."""
-        w = p.copia()
-        for a in ("osservatore", "scegli", "scegli_lane", "sceglie_pagare", "sceglie_rivelare", "scegli_scarti", "rispondi"):
-            setattr(w, a, None)
-        return w
+    def _copia_nuda(self, p):
+        """Una copia senza agganci: nessuna domanda, nessun passo (e la sessione non si copia con lei)."""
+        tenuti = {a: getattr(p, a) for a in AGGANCI}
+        for a in AGGANCI:
+            setattr(p, a, None)
+        try:
+            return p.copia()
+        finally:
+            for a, f in tenuti.items():
+                setattr(p, a, f)
+
+    def _stato(self):
+        return (self.fase_i, self.dentro, self.salta, self.azioni_ia, list(self.rifiutate), self.scelta_ia,
+                dict(self.silenzio))
 
     def _istantanea(self):
-        for a in ("osservatore", "scegli", "scegli_lane", "sceglie_pagare", "sceglie_rivelare", "scegli_scarti", "rispondi"):
-            setattr(self.p, a, None)
-        self._foto = (self.p.copia(), {g: copy.deepcopy(x) for g, x in self.ia.items()},
-                      (self.fase_i, self.dentro, self.salta, self.azioni_ia, list(self.rifiutate), self.scelta_ia))
+        self._foto = (self._copia_nuda(self.p), {g: copy.deepcopy(x) for g, x in self.ia.items()}, self._stato())
         self._foto_passo = self.passo_n
-        self._collega()
         self._risposte, self._usate = [], 0
 
     def _ripristina(self):
         p, ia, stato = self._foto
         self.p = p.copia()
         self.ia = {g: copy.deepcopy(x) for g, x in ia.items()}
-        self.fase_i, self.dentro, self.salta, self.azioni_ia, rif, self.scelta_ia = stato
-        self.rifiutate = list(rif)
+        self.fase_i, self.dentro, self.salta, self.azioni_ia, rif, self.scelta_ia, sil = stato
+        self.rifiutate, self.silenzio = list(rif), dict(sil)
         self._collega()
         self._usate, self._n = 0, self._foto_passo
 
@@ -248,7 +257,7 @@ class Sessione:
         if self._usate < len(self._risposte):
             self._usate += 1
             return self._risposte[self._usate - 1]
-        raise ServeRisposta(g, domanda)
+        raise ServeRisposta(dict(domanda, g=g, vista=self.vista(g)))
 
     # ---- i passi (eventi con la foto dello stato, per le animazioni) ----
     def _osserva(self, p, ev):
@@ -258,6 +267,10 @@ class Sessione:
         if self._n <= self.passo_n:                                  # già mandato prima di una domanda
             return
         self.passo_n = self._n
+        self._registra(ev.tipo, {g: self._dati_per(p, ev, g) for g in self._spettatori()})
+
+    def _dati_per(self, p, ev, g):
+        """I dati dell'evento come li vede g: niente carte pescate dall'altro, niente trappole coperte dell'altro."""
         d = {}
         for k, v in ev.dati.items():
             if isinstance(v, (int, str, bool)) or v is None:
@@ -265,22 +278,30 @@ class Sessione:
             elif hasattr(v, "attaccante_uid"):
                 d[k] = {"uid": v.attaccante_uid, "lane": v.lane, "bersaglio": v.bersaglio}
             elif hasattr(v, "uid"):
-                d[k] = {"uid": v.uid, "carta": _nome(v), "g": v.controllore, "lane": getattr(v, "lane", None)}
+                d[k] = {"uid": v.uid, "g": v.controllore, "lane": getattr(v, "lane", None)}
+                coperto = getattr(v, "coperta", False) or getattr(v, "coperta_da", None) is not None
+                d[k]["carta"] = None if coperto and v.controllore != g and ev.tipo != "creatura_coperta" else _nome(v)
             elif hasattr(v, "costo_totale"):
-                d[k] = {"carta": v.nome}
+                d[k] = {"carta": None if ev.tipo == "carta_pescata" and ev.dati.get("giocatore") != g else v.nome}
             elif hasattr(v, "idx"):
                 d[k] = {"giocatore": v.idx}
             elif isinstance(v, dict) and all(isinstance(x, (int, str)) for x in v.values()):
-                d[k] = dict(v)
-        self.passi.append({"n": self._n, "tipo": ev.tipo, "dati": d, "viste": {g: self.vista(g) for g in self._spettatori()}})
+                d[k] = {str(c): x for c, x in v.items()}
+        if ev.tipo == "mano_guardata" and ev.dati["giocatore"] == g:
+            d["carte"] = [c.nome for c in p.giocatori[ev.dati["bersaglio"]].mano]
+        return d
 
-    def _annuncia(self, passo, **dati):
-        """Un passo che non è un evento del motore (inizio turno, fase, carta giocata)."""
+    def _registra(self, tipo, dati):
+        self.passi.append({"n": self._n, "tipo": tipo, "dati": dati, "viste": {g: self.vista(g) for g in dati}})
+
+    def _annuncia(self, passo, segreto_di=None, **dati):
+        """Un passo che non è un evento del motore (inizio turno, fase, carta giocata). `segreto_di`: chi può leggere il
+        nome della carta (una trappola coperta); None: tutti."""
         self._n += 1
         if self._n > self.passo_n:
             self.passo_n = self._n
-            self.passi.append({"n": self._n, "tipo": passo, "dati": dati,
-                               "viste": {g: self.vista(g) for g in self._spettatori()}})
+            self._registra(passo, {g: dati if segreto_di in (None, g) else dict(dati, carta=None)
+                                   for g in self._spettatori()})
 
     def _spettatori(self):
         return sorted(self.umani) or [0]
@@ -361,11 +382,15 @@ class Sessione:
         if not legali:
             return False
         if g in self.umani:
+            if self.silenzio.get(g) == p.turno:
+                return False
             legali = self._possibili(p, g, legali, rapide=True)
             if not legali:
                 return False
             r = self._chiedi(g, {"tipo": "risposta", "azioni": self._descrivi_azioni(p, g, legali),
-                                 "pila": [{"carta": _nome(v), "g": getattr(v, "g", None)} for v in p.pila]})
+                                 "pila": self.vista(g)["pila"]})
+            if r.get("silenzio"):
+                self.silenzio[g] = p.turno
             i = r.get("azione")
             if not isinstance(i, int) or not 0 <= i < len(legali):
                 return False
@@ -383,7 +408,7 @@ class Sessione:
         """Solo le azioni che il motore accetta: ciascuna è provata su una copia."""
         buone = []
         for a in legali:
-            w = self._senza_agganci(p)
+            w = self._copia_nuda(p)
             try:
                 applica(w, a, g=g, risolvi=False, difesa={})
             except AzioneIllegale:
@@ -439,19 +464,28 @@ class Sessione:
     # ---- il ciclo di gioco, un'unità alla volta ----
     def avanza(self):
         """Gioca finché serve una persona o la partita finisce: {"passi", "domanda", "fine", "errore"}."""
-        errore, self.errore = self.errore, None
+        errore, vista_ora = None, {}
         while self.domanda is None and self.fine is None:
-            self._usate, self._n = 0, self._foto_passo
+            self._usate, self._n, self.scelta_ia_in_corso = 0, self._foto_passo, None
             try:
                 self._unita()
             except ServeRisposta as q:
                 self._ripristina()
                 self.domanda_n += 1
-                self.domanda = dict(q.domanda, n=self.domanda_n, g=q.g, vista=self.vista(q.g))
+                self.domanda = dict(q.domanda, n=self.domanda_n)
+                vista_ora = {g: q.domanda["vista"] if g == q.domanda["g"] else None for g in self._spettatori()}
                 break
-            except AzioneIllegale as e:                                # la risposta della persona non è legale
+            except AzioneIllegale as e:
+                rifiutata, umana = self.scelta_ia_in_corso, bool(self._risposte)
                 self._ripristina()
-                self._risposte, errore = [], str(e)
+                if umana:                                              # la risposta della persona non è legale
+                    self._risposte, errore = [], str(e)
+                elif rifiutata is not None:                            # la mossa dell'IA: ne sceglierà un'altra
+                    self.rifiutate.append(rifiutata)
+                    self.scelta_ia = None
+                    self._istantanea()
+                else:
+                    raise
                 continue
             except (CicloInfinito, ConflittoRegole) as e:
                 self.p.esito = Esito(None, str(e))
@@ -460,7 +494,14 @@ class Sessione:
                 self.fine = {"vincitore": self.p.esito.vincitore, "motivo": self.p.esito.motivo, "turni": self.p.turno}
         passi, self.passi = self.passi, []
         return {"passi": passi, "domanda": self.domanda, "fine": self.fine, "errore": errore,
-                "viste": {g: self.vista(g) for g in self._spettatori()}}
+                "viste": {g: vista_ora.get(g) or self.vista(g) for g in self._spettatori()}}
+
+    def pacchetto(self, r, g):
+        """Il risultato di `avanza` come va mandato al giocatore g: solo ciò che g può vedere."""
+        d = r["domanda"]
+        return {"passi": [{"n": x["n"], "tipo": x["tipo"], "dati": x["dati"][g], "vista": x["viste"][g]} for x in r["passi"]],
+                "domanda": d if d is not None and d["g"] == g else None, "in_attesa": None if d is None else d["g"],
+                "fine": r["fine"], "errore": r["errore"] if d is not None and d["g"] == g else None, "vista": r["viste"][g]}
 
     def rispondi(self, n, risposta):
         """La risposta alla domanda numero n; quelle a domande vecchie si ignorano."""
@@ -506,10 +547,10 @@ class Sessione:
 
     def _agisce_umano(self, p, g, fase):
         """True se la fase continua."""
-        if self.salta:
-            return False
         if fase == "combattimento":
             return self._attacca_umano(p, g)
+        if self.salta:
+            return False
         legali = self._possibili(p, g, [a for a in azioni_legali(p, g) if a.tipo != "passa"])
         if not legali and fase == "secondaria":
             return False
@@ -538,6 +579,8 @@ class Sessione:
         if not per or (p.turno, "combattimento") in p.usi_turno:
             return False
         obbligati = [u for u in per if keyword.ha_keyword(p.trova(u), "Furiosa") or "Furiosa" in p.trova(u).stati]
+        if self.salta and not obbligati:                               # 7.9: chi deve attaccare attacca comunque
+            return False
         r = self._chiedi(g, {"tipo": "attacco", "obbligati": obbligati,
                              "attaccanti": {str(u): [[lane, b] for _, lane, b in l] for u, l in per.items()}})
         dati = tuple((int(u), int(lane), b) for u, lane, b in r.get("attacchi", []))
@@ -557,7 +600,7 @@ class Sessione:
             az = self.ia[g].agisce(p, g, legali)
             if az.tipo == "passa":
                 return False
-            w = self._senza_agganci(p)
+            w = self._copia_nuda(p)
             try:
                 applica(w, az, g=g, difesa={})
             except AzioneIllegale:
@@ -569,6 +612,7 @@ class Sessione:
             self.scelta_ia = az
             return True
         az, self.scelta_ia = self.scelta_ia, None
+        self.scelta_ia_in_corso = az
         self.azioni_ia += 1
         self.rifiutate = []
         self._applica(p, g, az)
@@ -576,6 +620,6 @@ class Sessione:
 
     def _applica(self, p, g, az):
         if az.tipo != "attacco":
-            self._annuncia("mossa", g=g, tipo=az.tipo, carta=self._carta_azione(p, az), uid=az.uid, lane=az.lane,
+            self._annuncia("mossa", segreto_di=g if az.tipo == "trappola" else None, g=g, azione=az.tipo, carta=self._carta_azione(p, az), uid=az.uid, lane=az.lane,
                            bersagli=[self._bersaglio(p, b) for b in az.bersagli])
         applica(p, az, g=g, difesa=lambda q, att: self._difende(q, 1 - g, att))
