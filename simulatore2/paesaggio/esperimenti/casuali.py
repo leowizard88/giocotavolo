@@ -49,20 +49,24 @@ def _estrai(rng, lista, valori):
     return sorted(lista, key=lambda c: (chiave[c.nome], c.nome))
 
 
-def _iniziale_di_valore(gruppo, terreni, valori):
-    """Il Terreno proprio con il valore più alto come iniziale (voci "iniziale:nome" di `valori`)."""
-    propri = [c for c in terreni if gruppo == GENERICO or gruppo in c.identita]
+def _iniziale_di_valore(gruppo, propri, valori):
+    """Il Terreno con il valore più alto come iniziale (voci "iniziale:nome" di `valori`)."""
     return max(propri, key=lambda c: (valori.get("iniziale:" + c.nome, 0.0),
                                       sum(n for e, n in c.produzione.items() if gruppo in (e, GENERICO)), c.nome)).nome
 
 
-def mazzo_casuale(gruppo, carte, rng, n=30, valori=None):
+def _puo_iniziare(c, gruppo, massimo):
+    """Un Terreno iniziale è del proprio elemento e, con la variante `max_iniziale`, non produce troppo."""
+    return (gruppo == GENERICO or gruppo in c.identita) and (not massimo or sum(c.produzione.values()) <= massimo)
+
+
+def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0):
     """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4). Con
     `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie."""
     terreni, altre = candidati(gruppo, carte)
     k = rng.randint(TERRENI[0], min(TERRENI[1], len(terreni)))
-    if gruppo != GENERICO:
-        propri = [c for c in terreni if gruppo in c.identita]
+    if gruppo != GENERICO or max_iniziale:
+        propri = [c for c in terreni if _puo_iniziare(c, gruppo, max_iniziale)]
         primo = _estrai(rng, propri, valori)[0]
         scelti = [primo] + _estrai(rng, [c for c in terreni if c is not primo], valori)[:k - 1]
     else:
@@ -70,8 +74,8 @@ def mazzo_casuale(gruppo, carte, rng, n=30, valori=None):
     nomi = [c.nome for c in scelti]
     # senza valori il Terreno iniziale è estratto tra i propri: se fosse sempre il più ricco, il suo effetto non si
     # potrebbe separare dal valore della carta
-    iniziale = (rng.choice([c.nome for c in scelti if gruppo == GENERICO or gruppo in c.identita]) if valori is None
-                else _iniziale_di_valore(gruppo, scelti, valori))
+    iniziali = [c for c in scelti if _puo_iniziare(c, gruppo, max_iniziale)]
+    iniziale = rng.choice(iniziali).nome if valori is None else _iniziale_di_valore(gruppo, iniziali, valori)
     creature = [c for c in altre if c.tipo == "Creatura"]
     resto = [c for c in altre if c.tipo != "Creatura"]
     creature, resto = _estrai(rng, creature, valori), _estrai(rng, resto, valori)
@@ -91,12 +95,14 @@ def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, grup
                     contesto=None):
     """`valori`: {gruppo: {nome: punti}} per mazzi competitivi; `contesto`: regole cambiate (vedi Compito)."""
     pool = carte or carte_predefinite()
+    formato = formato or FormatoPartita()
     out = []
     for i in range(partite):
         rng = random.Random(f"casuali {seme} {i}")
         g = (rng.choice(gruppi), rng.choice(gruppi))
-        mazzi = tuple(mazzo_casuale(x, pool, rng, valori=valori and valori[x]) for x in g)
-        out.append(Compito(formato or FormatoPartita(), mazzi, seme * 1_000_003 + i, ia, carte=carte, contesto=contesto,
+        mazzi = tuple(mazzo_casuale(x, pool, rng, valori=valori and valori[x], max_iniziale=formato.max_iniziale)
+                      for x in g)
+        out.append(Compito(formato, mazzi, seme * 1_000_003 + i, ia, carte=carte, contesto=contesto,
                            etichetta=g))
     return out
 

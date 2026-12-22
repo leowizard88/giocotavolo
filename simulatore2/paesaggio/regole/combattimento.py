@@ -45,6 +45,8 @@ def difensori_possibili(p, dichiarazione):
     for c in avversario.lane[dichiarazione.lane].creature:
         if c.coperta_da is not None or (c.stati & NON_DIFENDONO) or c.ha_difeso:
             continue
+        if p.formato.attacco_stanca and c.dati.get("attacco_turno", -2) == p.turno - 1:
+            continue
         if _ha(cr, "Trascendenza") and not _ha(c, "Trascendenza"):
             continue
         if _ha(c, "Furtivo") and cr.lane != c.lane:
@@ -117,6 +119,8 @@ def svolgi_combattimento(p, dichiarazioni, scelte_difesa, ordine=None, g=None):
     for cr in possibili.values():                          # 7.9: Furiosa attacca se può
         if _ha(cr, "Furiosa") and cr.uid not in visti:
             raise AzioneIllegale(f"7.9: {cr.carta.nome} è Furiosa e deve attaccare")
+    for d in dichiarazioni:
+        possibili[d.attaccante_uid].dati["attacco_turno"] = p.turno
     from . import keyword as _kw
     totale = {}
     for d in dichiarazioni:

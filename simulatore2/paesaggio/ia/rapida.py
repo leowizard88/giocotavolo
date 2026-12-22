@@ -9,11 +9,14 @@ from ..esperimenti.partita import IACasuale
 from ..regole import campo
 from ..regole.combattimento import difensori_possibili
 from ..regole.preparazione import controlla_fine
+from .scelte import Copione, lane_predefinita, paga_predefinito, predefinita, scarti
 from .valutazione import valuta
 from .vista import vista_di
 
 EPSILON = 1e-9
 CANDIDATI_MAX = 8          # limite tecnico: gesti diversi provati per decisione
+SCELTE_MAX = 3             # quante scelte dentro un effetto si provano a cambiare, e quante alternative per ciascuna
+ALTERNATIVE_MAX = 3
 VARIANTI_MAX = 3           # altre varianti (lane, bersagli) provate per il gesto migliore
 
 
@@ -61,6 +64,8 @@ class IARapida(IACasuale):
         self.g = g
         self.mazzo_avversario = None if mazzo_avversario is None else list(mazzo_avversario)
         self.candidati = candidati
+        self.copione = Copione()                                # le risposte decise per l'azione scelta
+        self.provato = None
 
     # ---- il mondo ricostruito dalla vista ----
     def mondo(self, p, rng=None):
@@ -112,9 +117,37 @@ class IARapida(IACasuale):
         opp.mazzo = [c for c in (estrai() for _ in range(n_mazzo)) if c is not None]
         return w
 
-    def valore_dopo(self, p, azione):
-        """Valore (dal punto di vista di g) del mondo dopo l'azione; None se le regole la vietano."""
+    def installa_copione(self, w, copione):
+        """Nel mondo w le scelte di g seguono il copione, quelle dell'avversario la regola predefinita."""
+        import random
+        rng, mio = random.Random(1), self.g
+
+        def indice(ww, g, tema, opzioni):
+            scelta = predefinita(ww, g, tema, opzioni, rng)
+            return next(i for i, o in enumerate(opzioni) if o is scelta or o == scelta)
+
+        def scegli(ww, g, tema, opzioni):
+            opzioni = list(opzioni)
+            if g != mio:
+                return opzioni[indice(ww, g, tema, opzioni)]
+            return opzioni[copione.risponde(len(opzioni), lambda: indice(ww, g, tema, opzioni))]
+
+        def scegli_lane(ww, g, carta, legali):
+            legali = list(legali)
+            pred = legali.index(lane_predefinita(ww, g, legali))
+            return legali[pred if g != mio else copione.risponde(len(legali), lambda: pred)]
+
+        def sceglie_pagare(ww, g, o):
+            pred = int(not paga_predefinito(ww, g, o))           # 0: paga, 1: non paga
+            return (pred if g != mio else copione.risponde(2, lambda: pred)) == 0
+        w.scegli, w.scegli_lane, w.sceglie_pagare = scegli, scegli_lane, sceglie_pagare
+
+    def valore_dopo(self, p, azione, risposte=()):
+        """Valore (dal punto di vista di g) del mondo dopo l'azione; None se le regole la vietano. `risposte`: le
+        scelte da fare dentro gli effetti, le altre sono predefinite (tutte finiscono in self.provato)."""
         w = self.mondo(p)
+        self.provato = Copione(risposte)
+        self.installa_copione(w, self.provato)
         try:
             applica(w, azione, g=self.g, difesa=lambda q, att: difesa_euristica(q, att))
             controlla_fine(w)
@@ -138,19 +171,65 @@ class IARapida(IACasuale):
 
     def agisce(self, p, g, legali, risposta=False):
         scelte = self.candidati_da(p, legali, risposta)
-        migliore, vmax = PASSA, valuta(vista_di(p, self.g))
+        migliore, vmax, domande = PASSA, valuta(vista_di(p, self.g)), []
         for a in scelte:
-            v = self.valore_dopo(p, a)
+            v, d = self._prova(p, a)
             if v is not None and v > vmax + EPSILON:
-                migliore, vmax = a, v
+                migliore, vmax, domande = a, v, d
         if migliore is not PASSA and p.fase != "combattimento":     # lo stesso gesto, altrove o su altri bersagli
             altre = [a for a in legali if a.tipo != "passa" and a.gruppo() == migliore.gruppo() and a != migliore]
             self.rng.shuffle(altre)
             for a in altre[:VARIANTI_MAX]:
                 v = self.valore_dopo(p, a)
                 if v is not None and v > vmax + EPSILON:
-                    migliore, vmax = a, v
+                    migliore, vmax, domande = a, v, self.provato.domande
+        self.copione = Copione(self._migliora_scelte(p, migliore, vmax, domande))
         return migliore
+
+    def _prova(self, p, azione):
+        """(valore, domande) dell'azione; se l'effetto chiede qualcosa si provano anche altre prime risposte, perché
+        una carta buona non sia scartata per una risposta predefinita sbagliata."""
+        v = self.valore_dopo(p, azione)
+        d = self.provato.domande
+        if v is None or not d:
+            return v, d
+        n, scelto = d[0]
+        altri = [i for i in range(n) if i != scelto]
+        for i in self.rng.sample(altri, min(len(altri), ALTERNATIVE_MAX - 1)):
+            w = self.valore_dopo(p, azione, [i])
+            if w is not None and w > v + EPSILON:
+                v, d = w, self.provato.domande
+        return v, d
+
+    def _migliora_scelte(self, p, azione, vmax, domande):
+        """Cambia una scelta alla volta, dalla prima, e tiene quella che dà il valore più alto."""
+        k = 0
+        while k < min(len(domande), SCELTE_MAX):
+            n, scelto = domande[k]
+            altri = [i for i in range(n) if i != scelto]
+            if len(altri) > ALTERNATIVE_MAX:
+                altri = self.rng.sample(altri, ALTERNATIVE_MAX)
+            prima = [i for _, i in domande[:k]]
+            for i in altri:
+                v = self.valore_dopo(p, azione, prima + [i])
+                if v is not None and v > vmax + EPSILON:
+                    vmax, domande = v, self.provato.domande
+            k += 1
+        return [i for _, i in domande]
+
+    # ---- le scelte dentro gli effetti: prima il copione, poi la regola predefinita ----
+    def scegli(self, p, g, tema, opzioni):
+        i = self.copione.risponde(len(opzioni), lambda: opzioni.index(predefinita(p, g, tema, opzioni, self.rng)))
+        return opzioni[i]
+
+    def scegli_lane(self, p, g, carta, legali):
+        return legali[self.copione.risponde(len(legali), lambda: legali.index(lane_predefinita(p, g, legali)))]
+
+    def sceglie_pagare(self, p, g, o):
+        return self.copione.risponde(2, lambda: int(not paga_predefinito(p, g, o))) == 0
+
+    def scarta(self, p, g, mano, n):
+        return scarti(p, g, mano, n)
 
     def difende(self, p, attacchi):
         return difesa_euristica(p, attacchi)

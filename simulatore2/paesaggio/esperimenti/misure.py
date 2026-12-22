@@ -48,6 +48,20 @@ def _stallo(reg):
     return False
 
 
+def _tensione(reg, vincitore):
+    """(quante volte cambia chi è avanti di vita, frazione della partita dopo la quale chi vince resta sempre avanti)."""
+    cambi, avanti, ultimo = 0, None, 0
+    for n, t in enumerate(reg):
+        a, b = t["vita"]
+        chi = None if a == b else (0 if a > b else 1)
+        if chi is not None and chi != avanti:
+            cambi += avanti is not None
+            avanti = chi
+        if vincitore is not None and chi != vincitore:
+            ultimo = n + 1
+    return cambi + 0, (ultimo / len(reg) if reg and vincitore is not None else None)
+
+
 def misure_partita(esito):
     """Misure di una partita dal suo registro (vedi `Registro` per lo schema dei turni)."""
     reg = esito.registro
@@ -63,7 +77,10 @@ def misure_partita(esito):
         sotto = [g for g in (0, 1) if meta[1 - g] - meta[g] >= SOGLIA_RIMONTA]
         if sotto:
             rimonta = esito.vincitore == sotto[0]
+    cambi, deciso = _tensione(reg, esito.vincitore)
     return {
+        "cambi_testa": cambi,
+        "deciso": deciso,
         "durata": durata,
         "primo_vince": None if esito.vincitore is None else esito.vincitore == esito.primo,
         "turni_a_vuoto": (vuoti, len(reg)),
@@ -98,6 +115,9 @@ def aggrega(lista):
         "rimonte_pct": 100.0 * sum(rim) / len(rim) if rim else None,
         "rimonte_campione": len(rim),
         "interazione_media": sum(m["interazione"] for m in lista) / n,
+        "cambi_testa_media": sum(m.get("cambi_testa", 0) for m in lista) / n,
+        "deciso_pct": 100.0 * statistics.mean(dec) if (dec := [m["deciso"] for m in lista
+                                                               if m.get("deciso") is not None]) else None,
         "stallo_pct": 100.0 * sum(1 for m in lista if m.get("stallo")) / n,
         "fine": {k: 100.0 * v / n for k, v in sorted(fine.items())},
     }

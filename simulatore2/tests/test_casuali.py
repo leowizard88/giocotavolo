@@ -128,3 +128,13 @@ def test_valori_per_mazzi_competitivi():
     assert set(v) == set(GRUPPI) and all(any(k.startswith("iniziale:") for k in v[g]) for g in GRUPPI)
     righe = gioca_casuali(3, seme=9, processi=1, valori=v)
     assert len(righe) == 3
+
+
+def test_mazzi_casuali_rispettano_il_tetto_iniziale():
+    for s in range(40):
+        for g in ("Luce", "Botanico", "Generico"):
+            for valori in (None, {}):
+                nomi, iniziale = mazzo_casuale(g, CARTE, random.Random(s), valori=valori, max_iniziale=2)
+                assert sum(CARTE[iniziale].produzione.values()) <= 2 and iniziale in nomi
+    righe = gioca_casuali(8, seme=3, formato=FormatoPartita(max_iniziale=2, rampa=2), processi=1)
+    assert len(righe) == 8

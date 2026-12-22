@@ -177,12 +177,27 @@ def espandi_conoscenza(p, g):
     emetti(p, Evento("espandi", {"giocatore": g}))
 
 
+def _applica_rampa(p, g, prima):
+    """Variante di 4.3: nel suo turno numero n un giocatore ottiene dai Terreni al massimo rampa + n - 1 mana. Il mana
+    di troppo si perde dagli elementi più abbondanti."""
+    pool = p.giocatori[g].mana
+    limite = p.formato.rampa + (p.turno + 1) // 2 - 1
+    troppo = sum(pool.values()) - sum(prima.values()) - limite
+    while troppo > 0:
+        k = max(sorted(pool), key=lambda k: pool[k] - prima.get(k, 0))
+        pool[k] -= 1
+        if not pool[k]:
+            del pool[k]
+        troppo -= 1
+
+
 def produci(p, g):
     """Regola 4.3: producono i Terreni già in campo all'inizio del turno."""
     senza = p.effetti.get("senza_produzione", {})
     if senza.get(g, 0) > 0:                            # un effetto a durata: questa fase Produzioni è saltata
         senza[g] -= 1
         return
+    prima = dict(p.giocatori[g].mana)
     for i, ln in enumerate(p.giocatori[g].lane):
         t = ln.terreno
         if t is None or t.dati.get("entrato_turno", -1) >= p.turno:
@@ -190,3 +205,5 @@ def produci(p, g):
         e = emetti(p, Evento("produzione_terreno",
                              {"giocatore": g, "lane": i, "terreno": t, "mana": dict(t.carta.produzione)}))
         aggiungi_mana(p, g, e.dati["mana"])
+    if p.formato.rampa:
+        _applica_rampa(p, g, prima)

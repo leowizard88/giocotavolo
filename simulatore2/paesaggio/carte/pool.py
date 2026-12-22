@@ -711,9 +711,10 @@ def _cittadella():
 @carta("Frutteto del tutto")
 def _frutteto():
     def piu(p, t, ev):
-        if ev.dati["terreno"] is t:
+        n = ev.dati["mana"].pop("Generico", 0) if ev.dati["terreno"] is t else 0
+        if n:                                                # il mana stampato è dell'elemento scelto, non in più
             colore = abilita.scegli(p, t.controllore, "colore", ELEMENTI)
-            ev.dati["mana"][colore] = ev.dati["mana"].get(colore, 0) + 1
+            ev.dati["mana"][colore] = ev.dati["mana"].get(colore, 0) + n
     return EffettiCarta(inneschi={"produzione_terreno": piu})
 
 

@@ -44,6 +44,8 @@ def prepara_partita(formato, carte, mazzi, scelte_iniziali, seme, primo=None):
         nomi = [carte[n].nome for n in mazzi[g]]
         if carte[nome_t].nome not in nomi or carte[nome_t].tipo != "Terreno":
             raise AzioneIllegale(f"1.7: {nome_t} non è un Terreno del mazzo")
+        if formato.max_iniziale and sum(carte[nome_t].produzione.values()) > formato.max_iniziale:
+            raise AzioneIllegale(f"1.7 (variante): il Terreno iniziale produce al massimo {formato.max_iniziale} mana")
         nomi.remove(carte[nome_t].nome)
         p.metti_terreno(g, lane, carte[nome_t])
         mazzo = [carte[n] for n in nomi]

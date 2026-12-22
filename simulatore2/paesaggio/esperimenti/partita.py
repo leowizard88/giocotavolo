@@ -46,6 +46,19 @@ class IACasuale:
         """L'interfaccia comune delle IA: sceglie tra le azioni legali (p è la partita, g chi gioca)."""
         return self.sceglie(legali)
 
+    # le scelte dentro gli effetti
+    def scegli(self, p, g, tema, opzioni):
+        return self.rng.choice(opzioni)
+
+    def scegli_lane(self, p, g, carta, legali):
+        return self.rng.choice(legali)
+
+    def sceglie_pagare(self, p, g, o):
+        return self.rng.random() < 0.7
+
+    def scarta(self, p, g, mano, n):
+        return self.rng.sample(range(len(mano)), n)
+
     def sceglie(self, azioni):
         """Prima si sceglie il gesto (stessa carta o abilità), poi la variante."""
         altre = [a for a in azioni if a.tipo != "passa"]
@@ -82,19 +95,20 @@ def prepara(formato, carte, mazzi, seme):
 def _installa(p, ia):
     """Le scelte dentro gli effetti. Funzioni libere (non metodi) perché la copia di sicurezza non le duplichi."""
     def scegli(pp, g, tema, opzioni):
-        return ia[g].rng.choice(list(opzioni))
+        return ia[g].scegli(pp, g, tema, list(opzioni))
 
     def scegli_lane(pp, g, carta, legali):
-        return ia[g].rng.choice(list(legali))
+        return ia[g].scegli_lane(pp, g, carta, list(legali))
 
     def sceglie_pagare(pp, g, o):
-        return ia[g].rng.random() < 0.7
+        return ia[g].sceglie_pagare(pp, g, o)
 
     def sceglie_rivelare(pp, g, t):
         return ia[g].rng.random() < 0.8
 
     def scegli_scarti(mano, n):
-        return ia[0].rng.sample(range(len(mano)), n)
+        g = p.giocatore_di_turno
+        return ia[g].scarta(p, g, mano, n)
 
     def ordina(pp, g, lista):
         l = list(lista)

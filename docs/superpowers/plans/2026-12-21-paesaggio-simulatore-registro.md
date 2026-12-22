@@ -186,3 +186,7 @@ Task 26: nuovo modulo `esperimenti/sonde.py`: carte senza testo (costo per stati
 Task 26: `restringi` (stima empirica di Bayes) avvicina a zero i valori incerti prima di costruire i mazzi competitivi.
 Task 26: bug corretto con test: il Terreno iniziale (1.7) entrava senza mantenimento e counter (Giardini superiori, Neroinina di Gulliver, Sito Test Mine Radnite). Ora emette l'evento `terreno_iniziale`.
 Task 26: semi tenuti da parte per la verifica finale, da usare una volta sola: campagne con seme 770 (770000-770999) e matrici con semi 9.700.000-9.700.999.
+Task 27: varianti di regola come campi del formato, tutte spente di norma: `max_iniziale` (1.7), `rampa` (4.3), `attacco_stanca` (5.8). Nuove misure di tensione: `cambi_testa` e `deciso` (dopo quale frazione della partita chi vince resta sempre avanti di vita).
+Task 28: bug corretto con test: Frutteto del tutto produceva 1 mana generico in più del testo.
+Task 28: `ia/scelte.py`: l'IA prevedeva la prima opzione di ogni scelta dentro un effetto e poi ne faceva una a caso. Ora registra le scelte in un copione, prova le alternative e fa quella valutata; fuori dal copione usa una regola predefinita (colore che serve, pezzo peggiore se si perde). Duello contro la versione precedente: 56,6% ±1,8 su 2.999 partite.
+Task 28: complete (tests: 846 passed, 1 skipped)

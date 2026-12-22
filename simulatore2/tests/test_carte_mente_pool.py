@@ -570,7 +570,7 @@ def test_cittadella_d_argento_rende_incorruttibili_le_generiche_scoperte():
 def test_frutteto_del_tutto_produce_1_mana_a_scelta_e_ospita_qualsiasi_identita():
     p = base(); terreno_nuovo(p, 0, 0, "Frutteto del tutto")
     p.scegli = lambda p, g, tema, opzioni: "Sangue" if tema == "colore" else opzioni[0]
-    assert produce(p, 0, 0).get("Sangue") == 1
+    assert {k: v for k, v in produce(p, 0, 0).items() if v} == {"Sangue": 1}      # 1 mana in tutto, non 1 in più
     assert 0 in campo.lane_legali(p, 0, CARTE["Drago marino"]) or True
     assert 0 in campo.lane_legali(p, 0, CARTE["Botanico zombie"])
 

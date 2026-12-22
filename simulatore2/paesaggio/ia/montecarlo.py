@@ -8,6 +8,7 @@ from ..esperimenti.partita import prova
 from ..regole.turno import gioca_turno, prosegui_turno
 from .euristica import IAEuristica
 from .rapida import EPSILON, IARapida, difesa_euristica
+from .scelte import Copione
 from .valutazione import valuta
 from .vista import vista_di
 
@@ -55,10 +56,11 @@ class IAMonteCarlo(IARapida):
                 break
             gioca_turno(w, svolgi)
 
-    def _valore_continuazione(self, p, azione, k, base):
+    def _valore_continuazione(self, p, azione, k, base, risposte=()):
         """Una continuazione: mondo k, azione, playout; None se l'azione è vietata."""
         rng = random.Random(base * 1000 + k)
         w = self.mondo(p, rng)
+        self.installa_copione(w, Copione(risposte))
         ia = (IAEuristica(base * 31 + k, 0), IAEuristica(base * 31 + k, 1))
         if azione.tipo != "passa" and not prova(w, azione, self.g, difesa=lambda q, att: difesa_euristica(q, att)):
             return None
@@ -77,11 +79,18 @@ class IAMonteCarlo(IARapida):
         base = self.seme * 7919 + self.decisioni
         migliore, vmax = None, None
         for a in [PASSA, *scelte]:
-            valori = [self._valore_continuazione(p, a, k, base) for k in range(self.continuazioni)]
+            risposte = [] if a is PASSA else [i for _, i in self._prova(p, a)[1]]
+            valori = [self._valore_continuazione(p, a, k, base, risposte) for k in range(self.continuazioni)]
             valori = [v for v in valori if v is not None]
             if not valori:
                 continue
             media = sum(valori) / len(valori)
             if vmax is None or media > vmax + EPSILON:
                 migliore, vmax = a, media
-        return migliore or PASSA
+        migliore = migliore or PASSA
+        self.copione.risposte, self.copione.domande = [], []
+        if migliore is not PASSA:                          # le scelte dentro l'effetto con la valutazione rapida
+            v, domande = self._prova(p, migliore)
+            if v is not None and domande:
+                self.copione = Copione(self._migliora_scelte(p, migliore, v, domande))
+        return migliore
