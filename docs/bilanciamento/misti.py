@@ -69,7 +69,7 @@ def punti(voci, serie, mn=25, mx=65, riga=25):
         d.add(Line(x(v), 20, x(v), h - 20, strokeColor=FILO if v != 50 else GRIGIO, strokeWidth=0.4 if v != 50 else 0.7))
         testo(d, x(v), 8, f"{v}%", 8, ancora="middle")
     xx = sx
-    for nome, col in serie:
+    for nome, col in serie if len(serie) > 1 else ():
         d.add(Circle(xx + 4, h - 7, 3.6, fillColor=col, strokeColor=None)); testo(d, xx + 12, h - 10, nome, 9.2, colore=NERO); xx += 28 + pdfmetrics.stringWidth(nome, "A", 9.2)
     testo(d, x(50), h - 10, "", 8)
     for i, (nome, val) in enumerate(voci):
@@ -81,6 +81,20 @@ def punti(voci, serie, mn=25, mx=65, riga=25):
             v, m = val[s]; yy = y + (4.6 if k == 0 and len(serie) > 1 else -4.6 if len(serie) > 1 else 0)
             d.add(Line(x(v - m), yy, x(v + m), yy, strokeColor=col, strokeWidth=1.5)); d.add(Circle(x(v), yy, 3.7, fillColor=col, strokeColor=HexColor("#ffffff"), strokeWidth=1))
             testo(d, x(v + m) + 5, yy - 3, num(v), 8.8, "AB", col)
+    return d
+
+
+def scala(voci, mn=35, mx=55, alto=118, sotto=""):
+    """Colonnine da un minimo comune, con il valore in cima e il margine. voci: [(nome, valore, margine)]."""
+    d = Drawing(W, alto + 34); passo = W / len(voci); y = lambda v: 26 + (v - mn) / (mx - mn) * alto
+    d.add(Line(0, y(50), W, y(50), strokeColor=GRIGIO, strokeWidth=0.7)); testo(d, W, y(50) + 3, "50%, alla pari", 8, ancora="end")
+    d.add(Line(0, 26, W, 26, strokeColor=FILO, strokeWidth=0.6))
+    for i, (n, v, m) in enumerate(voci):
+        x = passo * (i + 0.5); d.add(Line(x, y(v - m), x, y(v + m), strokeColor=VIOLA, strokeWidth=1.5)); d.add(Circle(x, y(v), 4, fillColor=VIOLA, strokeColor=HexColor("#ffffff"), strokeWidth=1))
+        testo(d, x + 8, y(v) - 3, num(v), 9.4, "AB", VIOLA); testo(d, x, 13, n, 9.6, "A", NERO, "middle")
+        if i:
+            d.add(Line(passo * (i - 0.5) + 4, y(voci[i - 1][1]), x - 4, y(v), strokeColor=VIOLA, strokeWidth=0.8, strokeOpacity=0.35))
+    testo(d, W / 2, 1, sotto, 8.6, "AI", ancora="middle")
     return d
 
 
@@ -106,7 +120,7 @@ class Doc(BaseDocTemplate):
 
 def main():
     D = Path(sys.argv[1]); leggi = lambda f: json.load(open(D / f, encoding="utf-8"))
-    dati = dict(caso=leggi("casuali.json"), bene=leggi("costruiti.json"), extra=leggi("controprove.json"))
+    dati = dict(caso=leggi("casuali.json"), bene=leggi("costruiti.json"), sec=leggi("secondo-giro.json"), extra=leggi("controprove.json"))
     ns = dict(globals(), **dati)
     exec(compile((QUI / "misti_testi.py").read_text(encoding="utf-8"), "misti_testi.py", "exec"), ns)
     Doc(sys.argv[2]).build(ns["storia"])

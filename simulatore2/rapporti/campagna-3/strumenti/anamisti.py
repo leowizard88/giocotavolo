@@ -1,9 +1,12 @@
-"""anamisti.py IN.jsonl.gz OUT.json: numeri dell'analisi per numero di colori, gruppo, elemento, durata e mana"""
+"""anamisti.py IN.jsonl.gz OUT.json [veri]: numeri dell'analisi per numero di colori, gruppo, elemento, durata e mana.
+Con `veri` restano le partite in cui ogni mazzo misto ha davvero il minimo di carte di ogni colore (5, 4, 3, 3)"""
 import sys,json,gzip,collections,math,statistics as st
 from paesaggio.dati import ELEMENTI
 from paesaggio.esperimenti.misure import aggrega
 from paesaggio.esperimenti.esegui import carte_predefinite
 C=carte_predefinite(); P=[json.loads(l) for l in gzip.open(sys.argv[1],'rt')]; nc=lambda g:0 if g=='Generico' else len(g.split('+'))
+M={2:5,3:4,4:3,5:3}; misto=lambda g,m:nc(g)<2 or min(sum(e in C[n].identita for n in m if C[n].tipo!='Terreno') for e in g.split('+'))>=M[nc(g)]
+if 'veri' in sys.argv: P=[p for p in P if all(misto(g,m) for g,m in zip(p['gruppi'],p['mazzi']))]
 m95=lambda n:196*math.sqrt(.25/n) if n else None
 def tab(k,P=P,filtro=lambda a,b:True):
     v=collections.Counter(); n=collections.Counter()
