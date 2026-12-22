@@ -327,7 +327,7 @@ def gioca_incantesimo(p, g, carta, terreno, pagamento=None):
 
 def _scala_incantesimi(p, evento):
     """Regola 6.13: alla fine di ogni turno del controllore del Terreno si toglie un counter. Il turno in
-    cui l'Incantesimo viene giocato non conta (decisione di Leonardo)."""
+    cui l'Incantesimo viene giocato non conta (decisione sul regolamento)."""
     g = evento.dati["giocatore"]
     for ln in p.giocatori[g].lane:
         for inc in list(ln.incantesimi):

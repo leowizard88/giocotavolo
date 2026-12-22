@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { anima, mescola } from './anima.js';
 import { PUNTO, TEMPO } from './tele.js';
 
-export const COLORI = { Sangue: ['#e2483f', '#ff9a7a'], Luce: ['#ffcf6a', '#fff1cc'], Meccanico: ['#e8894a', '#ffd2a0'], Mente: ['#9a7be8', '#d9ccff'], Botanico: ['#7fc26a', '#d6f0b0'], Generico: ['#9db4cc', '#e6eef6'] };
+export const COLORI = { Sangue: ['#e2483f', '#ff9a7a'], Luce: ['#ffcf6a', '#fff1cc'], Meccanico: ['#e8894a', '#ffd2a0'], Mente: ['#6f97f0', '#d3e0ff'], Botanico: ['#7fc26a', '#d6f0b0'], Generico: ['#9db4cc', '#e6eef6'] };
 
 /* Scintille: un anello di punti riusati, tutto il moto è nello shader. */
 export class Scintille {

@@ -1,4 +1,4 @@
-:root{--el-Sangue:#a8323a;--el-Luce:#d9a441;--el-Meccanico:#a8623a;--el-Mente:#6a58ab;--el-Botanico:#4f8452;--el-Generico:#71808f}
+:root{--el-Sangue:#a8323a;--el-Luce:#d9a441;--el-Meccanico:#a8623a;--el-Mente:#4d70c4;--el-Botanico:#4f8452;--el-Generico:#71808f}
 #gioco{position:fixed;inset:0;overflow:hidden}.sfondo{position:absolute;inset:0;width:100%;height:100%;background:var(--notte)}
 .schermo{position:absolute;inset:0;z-index:2;animation:appare .45s}@keyframes appare{from{opacity:0}}
 /* il menu: un quadro intero, il titolo e tre porte */

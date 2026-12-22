@@ -6,7 +6,7 @@ import { arteCerta } from '../carta.js';
 
 export const TEMPO = { value: 0 };
 export const PUNTO = { value: 800 };                       // pixel per unità a distanza 1, per le scintille
-export const SMALTI = { Sangue: '#6e1420', Luce: '#a8741c', Meccanico: '#7a4220', Mente: '#3d2f73', Botanico: '#2b5733', Generico: '#3f4a57' };
+export const SMALTI = { Sangue: '#6e1420', Luce: '#a8741c', Meccanico: '#7a4220', Mente: '#27407f', Botanico: '#2b5733', Generico: '#3f4a57' };
 
 export const rilievo = (nome) => { const a = ARTE[nome], r = a && RILIEVI[a.f]; return { w: a?.w || 768, h: a?.h || 1024, t: r?.t || [0.1, 0.1, 0.9, 0.93], s: r?.s || 0, p: r?.p || [0.3, 0.66, 1] }; };
 
