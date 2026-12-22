@@ -567,6 +567,7 @@ def test_serenita_non_vale_per_le_coperte():
 
 def test_lo_starter_luce_completo_passa_la_verifica_del_mazzo():
     import json
+    import paesaggio.esperimenti.mazzi                       # carica gli effetti di tutte le carte: il mazzo ne usa anche di altri elementi
     from paesaggio.carte.registro import verifica_mazzo
     carte = json.load(open("paesaggio/esperimenti/starter.json"))["Luce"]["carte"]
     assert sum(carte.values()) == 30

@@ -505,6 +505,7 @@ def test_affetto_reciproco_piu_due_al_bersaglio_e_piu_uno_a_chi_condivide_un_tip
 
 def test_lo_starter_omini_completo_passa_la_verifica_del_mazzo():
     import json
+    import paesaggio.esperimenti.mazzi                       # carica gli effetti di tutte le carte: il mazzo ne usa anche di altri elementi
     from paesaggio.carte.registro import verifica_mazzo
     carte = json.load(open("paesaggio/esperimenti/starter.json"))["Omini"]["carte"]
     assert sum(carte.values()) == 30
