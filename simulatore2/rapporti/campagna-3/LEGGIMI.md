@@ -20,7 +20,8 @@ Il documento è `docs/bilanciamento/Paesaggio-piu-colori.pdf`. Tutte le partite 
 ## Dati usati solo per stimare quanto vale ogni carta
 
 `casuali.jsonl.gz` (60.000 partite, seme 901) e `valori-a`, `-b`, `-c`, `-d` (semi 902, 904, 906, 907; 100.000 partite). Le loro percentuali di
-vittoria non vanno lette come risultati: hanno i difetti 2 e 3 qui sotto. Il risultato è `pari.valori.pkl`.
+vittoria non vanno lette come risultati: hanno i difetti 2 e 3 qui sotto. Fa eccezione il confronto fra sole coppie in `valori-c` e
+`valori-d`: lì i mazzi sono tutti costruiti allo stesso modo, e il documento lo usa. Il risultato della stima è `pari.valori.pkl`.
 
 ## Tre errori corretti
 
@@ -29,8 +30,10 @@ vittoria non vanno lette come risultati: hanno i difetti 2 e 3 qui sotto. Il ris
 2. Nei primi mazzi costruiti "a due colori" il 45% non aveva carte del secondo colore, Terreni esclusi: la parità con un colore era finta.
    Ora `mazzo_casuale(minimo=...)` garantisce un minimo di carte e di Terreni per ogni colore.
 3. I mazzi di un colore erano costruiti peggio dei misti: valori stimati su meno partite, e Terreni scelti senza guardare il mana che serve.
-   `taratura.py` lo misura. Un mazzo di una coppia rimasto senza carte del secondo colore faceva pari con i puri vecchi (49,5) e i puri nuovi
-   battevano i vecchi (53,8). Ora i due tipi si costruiscono allo stesso modo, e quel mazzo contro i puri nuovi fa 49,4 ± 3,1.
+   L'indizio: in `valori-b` i mazzi di una coppia rimasti senza carte del secondo colore vincevano 54,6 ± 1,5 volte su 100 contro i puri,
+   e i puri con gli stessi colori 49,6. `taratura.py` misura il difetto: i puri costruiti come i misti battono i puri di prima 53,8 ± 3,1.
+   Lo stesso mazzo quasi puro contro i puri di prima lì fa 49,5 ± 3,0, quindi l'indizio da solo non si ripete; il confronto diretto fra puri sì,
+   e la correzione resta giusta comunque, perché toglie una differenza di costruzione. Contro i puri nuovi il quasi puro fa 49,4 ± 3,1.
 
 ## Rifare tutto
 

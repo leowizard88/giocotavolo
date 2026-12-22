@@ -59,7 +59,7 @@ q = X["parita_oggi"]
 assert abs(mc["2,1"][0] - due[0]) < 2 * mc["2,1"][1] and abs(mc["3,1"][0] - tre[0]) < 2 * mc["3,1"][1]
 LIMITI = [
     f"<b>Le partite.</b> {mila(n_['costruiti'])} con mazzi costruiti scegliendo le carte migliori, {mila(n_['casuali-veri'])} con mazzi a caso, {mila(n_['quasi-oggi'] + n_['quasi-jolly'])} per il peso del secondo colore, {mila(n_['radure'] + n_['jolly-campo'])} per le Radure, "
-    f"{mila(n_['mc-oggi'] + n_['mc-jolly'])} con l'IA più forte. Le altre misurano le coppie, i mazzi di un colore e la cura con cui sono costruiti i mazzi. In più, 160.000 partite servono solo a stimare quanto vale ogni carta.",
+    f"{mila(n_['mc-oggi'] + n_['mc-jolly'])} con l'IA più forte. Le altre misurano le coppie, i mazzi di un colore e la cura con cui sono costruiti i mazzi. In più, altre 110.000 partite servono solo a stimare quanto vale ogni carta.",
     "<b>Davvero misti.</b> Ogni colore ha un minimo di carte, Terreni esclusi: 5 nei mazzi a due colori, 4 in quelli a tre, 3 negli altri.",
     f"<b>Due errori miei, corretti.</b> Prima ti avevo detto che uno e due colori erano pari: era falso. Quasi metà dei mazzi a due colori non aveva carte del secondo, e i mazzi di un colore erano costruiti peggio degli altri. "
     f"Ora sono costruiti allo stesso modo. {CONTROLLO(q, num)}",
