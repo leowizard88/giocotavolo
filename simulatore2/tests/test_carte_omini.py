@@ -110,6 +110,14 @@ def test_cava_di_cristalli_un_cristallo_in_piu_per_gli_effetti_degli_altri_e_non
     assert cristalli(p, 1) == 1                              # solo i miei cristalli
 
 
+def test_cava_di_cristalli_ospita_creature_di_qualsiasi_identita_di_mana():
+    """Decisione di Leonardo del 21 dicembre 2026, scritta sul testo della carta."""
+    p = base("Praterie")
+    terreno(p, 0, 1, "Cava di cristalli")
+    for nome in ("Cavaliere di Dyo", "Omino vampiro", "Agricoltore solitario", "Plasmic"):
+        assert 1 in campo.lane_legali(p, 0, CARTE[nome]), nome
+
+
 def test_cava_di_cristalli_unica_in_campo_anche_se_e_dell_avversario():
     p = base("Praterie")
     p.metti_terreno(1, 0, CARTE["Cava di cristalli"])
@@ -496,9 +504,8 @@ def test_affetto_reciproco_piu_due_al_bersaglio_e_piu_uno_a_chi_condivide_un_tip
 
 
 def test_lo_starter_omini_completo_passa_la_verifica_del_mazzo():
-    import re
+    import json
     from paesaggio.carte.registro import verifica_mazzo
-    testo = open("../scripts/main.gd").read()
-    m = re.search(r'"Omini":\{"terrain":"[^"]*","cards":\{([^}]*)\}', testo)
-    nomi_ = re.findall(r'"([^"]+)":(\d+)', m.group(1))
-    verifica_mazzo([n for n, _ in nomi_], CARTE)
+    carte = json.load(open("paesaggio/esperimenti/starter.json"))["Omini"]["carte"]
+    assert sum(carte.values()) == 30
+    verifica_mazzo(list(carte), CARTE)

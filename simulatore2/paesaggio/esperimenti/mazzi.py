@@ -1,4 +1,4 @@
-"""Gli starter deck: le liste di scripts/main.gd (STARTER_DECKS), 30 carte ciascuna, con il Terreno iniziale.
+"""Gli starter deck: le liste del primo gioco (STARTER_DECKS), 30 carte ciascuna, con il Terreno iniziale.
 I nomi delle carte stanno nel file dati starter.json, non nel codice."""
 import json
 import os

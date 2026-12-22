@@ -466,9 +466,8 @@ def test_mina_a_elettroni_zap_non_scatta_per_sorpassare_ne_per_altre_lane():
 
 
 def test_lo_starter_meccanico_completo_passa_la_verifica_del_mazzo():
-    import re
+    import json
     from paesaggio.carte.registro import verifica_mazzo
-    testo = open("../scripts/main.gd").read()
-    m = re.search(r'"Meccanico":\{"terrain":"[^"]*","cards":\{([^}]*)\}', testo)
-    nomi = re.findall(r'"([^"]+)":(\d+)', m.group(1))
-    verifica_mazzo([n for n, _ in nomi], CARTE)
+    carte = json.load(open("paesaggio/esperimenti/starter.json"))["Meccanico"]["carte"]
+    assert sum(carte.values()) == 30
+    verifica_mazzo(list(carte), CARTE)

@@ -566,13 +566,11 @@ def test_serenita_non_vale_per_le_coperte():
 
 
 def test_lo_starter_luce_completo_passa_la_verifica_del_mazzo():
-    import re
+    import json
     from paesaggio.carte.registro import verifica_mazzo
-    testo = open("../scripts/main.gd").read()
-    m = re.search(r'"Luce":\{"terrain":"[^"]*","cards":\{([^}]*)\}', testo)
-    nomi = re.findall(r'"([^"]+)":(\d+)', m.group(1))
-    assert sum(int(n) for _, n in nomi) >= 28
-    verifica_mazzo([n for n, _ in nomi], CARTE)
+    carte = json.load(open("paesaggio/esperimenti/starter.json"))["Luce"]["carte"]
+    assert sum(carte.values()) == 30
+    verifica_mazzo(list(carte), CARTE)
 
 
 # ---- Cavaliere di Kryo -----------------------------------------------------------------------------
