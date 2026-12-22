@@ -1418,7 +1418,7 @@ Incorruttibile. Doppio colpo. Mantenimento normale: 1 ingranaggio; se non paghi,
 ### Singolo bestione frammentario
 Creatura · Bestia Congegno · 2 Meccanico, 2 Generico 5/5 · stato: definitiva
 
-Primo colpo. Ossessione. Mantenimento normale: 1 ingranaggio; se non paghi, questa creatura va al cimitero. Innesco — Quando questa creatura lascia il campo, crea un token Frammento. Il ritorno di Ossessione non conta come lasciare il campo.
+Primo colpo. Ossessione. Mantenimento normale: 1 ingranaggio; se non paghi, questa creatura va al cimitero. Innesco — Quando questa creatura entra in campo, ottieni 1 ingranaggio. Innesco — Quando questa creatura lascia il campo, crea un token Frammento. Il ritorno di Ossessione non conta né come entrare né come lasciare il campo.
 
 ### Drugo
 Creatura · Umano · 1 Luce, 1 Meccanico 3/2 · stato: definitiva
@@ -1436,9 +1436,9 @@ Terreno · produce 3 Luce, 2 slot Struttura · stato: definitiva
 Innesco — Quando una creatura in questa lane riceve uno o più counter +1/+1, mettine un altro su di essa. Il counter aggiunto così non fa scattare di nuovo questo effetto.
 
 ### Lago di pesci titanio
-Terreno · produce 3 Meccanico, 2 slot Struttura · stato: definitiva
+Terreno · produce 2 Meccanico, 2 slot Struttura · stato: definitiva
 
-Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — Quando una creatura non token va al cimitero da questa lane, crea in questa lane un token Pesce titanio 3/2 Marino.
+Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — Una volta per turno, quando una creatura non token va al cimitero da questa lane, crea in questa lane un token Pesce titanio 3/2 Marino.
 
 ### Poste comunali
 Terreno · produce 3 Meccanico, 2 slot Struttura · stato: definitiva
@@ -1466,7 +1466,7 @@ Magia normale · 2 Meccanico, 1 Luce · stato: definitiva
 Pesca una carta. Metti un counter +1/+1 su una creatura bersaglio che controlli con identità Luce o Meccanico.
 
 ### Alba di Eternit
-Magia normale · 4 Luce, 1 Generico · stato: definitiva
+Magia normale · 3 Luce, 1 Generico · stato: definitiva
 
 Cura tutte le creature scoperte che controlli. Se c'è almeno una carta in esilio, di chiunque sia, metti un counter +1/+1 su ognuna di esse.
 
@@ -1488,7 +1488,7 @@ Esilia una creatura bersaglio con costo totale 3 o inferiore.
 ### Rendere luce
 Magia normale · 2 Luce · stato: definitiva
 
-Distruggi una Magia reliquia o un token reliquia bersaglio. Il suo controllore crea un token Miracolo.
+Ciclo 1. Distruggi una Magia reliquia, una Magia oggetto o un token reliquia bersaglio. Il suo controllore crea un token Miracolo.
 
 ### Chiedere il permesso
 Magia rapida · 1 Mente, 1 Generico · stato: definitiva
@@ -1498,7 +1498,7 @@ Scegli uno: una creatura avversaria bersaglio in campo acquisisce Educazione; op
 ### Abaco di lame
 Magia reliquia · 1 Meccanico, 2 Generico · stato: definitiva
 
-Reliquia. Innesco — Per ogni ingranaggio che ottieni, fino a 3 volte per turno, l'avversario sceglie se perdere 1 vita o Macinare 1. Gli ingranaggi persi perché non ci stanno non contano.
+Reliquia. Innesco — Per ogni ingranaggio che ottieni, fino a 2 volte per turno, l'avversario perde 1 vita. Gli ingranaggi persi perché non ci stanno non contano.
 
 ### Bulloni a sorpresa
 Magia trappola · 3 Meccanico · stato: definitiva

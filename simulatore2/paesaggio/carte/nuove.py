@@ -101,7 +101,10 @@ def _donna():
 
 @carta("Singolo bestione frammentario")
 def _bestione():
-    return EffettiCarta(entra=_mantenimento_ingranaggi,
+    def entra(p, cr):
+        _mantenimento_ingranaggi(p, cr)
+        aggiungi_ingranaggi(p, cr.controllore, 1)
+    return EffettiCarta(entra=entra,
                         lascia=lambda p, cr: abilita.crea_token_oggetto(p, cr.controllore, p.carte[FRAMMENTO]))
 
 
@@ -136,17 +139,13 @@ def _abaco():
     def conta(p, o, ev):
         if ev.dati["giocatore"] != o.controllore:
             return
-        avversario = 1 - o.controllore
         for _ in range(ev.dati["quantita"]):
             turno, volte = o.dati.get("volte", (p.turno, 0))
             volte = volte if turno == p.turno else 0
-            if volte >= 3 or p.esito is not None:
+            if volte >= 2 or p.esito is not None:
                 return
             o.dati["volte"] = (p.turno, volte + 1)
-            if abilita.scegli(p, avversario, "abaco", ["vita", "macina"]) == "vita":
-                perdi_vita(p, avversario, 1)
-            else:
-                keyword.macina(p, avversario, 1)
+            perdi_vita(p, 1 - o.controllore, 1)
     return EffettiCarta(inneschi={"ingranaggi_ottenuti": conta})
 
 
@@ -166,7 +165,10 @@ def _lago():
     def pesce(p, t, ev):
         cr = ev.dati["creatura"]
         g, i = _lane_di(p, t)
-        if not cr.token and cr.controllore == g and cr.lane == i and i in campo.lane_legali(p, g, p.carte[PESCE]):
+        volta = (p.turno, ("lago", t.uid))                     # una volta per turno (6.4)
+        if not cr.token and cr.controllore == g and cr.lane == i and volta not in p.usi_turno \
+                and i in campo.lane_legali(p, g, p.carte[PESCE]):
+            p.usi_turno.add(volta)
             campo.entra_creatura(p, g, p.carte[PESCE], i, token=True)
     return EffettiCarta(inneschi={"creatura_al_cimitero": pesce})
 
@@ -264,8 +266,10 @@ def _addio():
     return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature(se=_piccola))
 
 
-def _e_reliquia(o):
-    return o.carta.tipo == "Magia reliquia" or "reliquia" in o.carta.sottotipi
+def _reliquia_o_oggetto(o):
+    """Magia reliquia, Magia oggetto o token reliquia; gli altri token oggetto no (6.12)."""
+    c = o.carta
+    return c.tipo == "Magia reliquia" or "reliquia" in c.sottotipi or c.tipo == "Magia oggetto" and not c.fuori_mazzo
 
 
 @carta("Rendere luce")
@@ -276,7 +280,7 @@ def _rendere():
             emetti(p, Evento("reliquia_distrutta", {"oggetto": o}))
             abilita.crea_token_oggetto(p, o.controllore, p.carte[MIRACOLO])
     return EffettiCarta(effetto=effetto, bersagli_possibili=lambda p, g, extra: [
-        (o.uid,) for h in (1 - g, g) for o in p.giocatori[h].reliquiario if _e_reliquia(o)])
+        (o.uid,) for h in (1 - g, g) for o in p.giocatori[h].reliquiario if _reliquia_o_oggetto(o)])
 
 
 @carta("Chiedere il permesso")

@@ -4420,7 +4420,7 @@
    "slot_struttura": 0,
    "sottotipo": "Bestia Congegno",
    "difensiva": false,
-   "testo": "Primo colpo. Ossessione. Mantenimento normale: 1 ingranaggio; se non paghi, questa creatura va al cimitero. Innesco — Quando questa creatura lascia il campo, crea un token Frammento. Il ritorno di Ossessione non conta come lasciare il campo.",
+   "testo": "Primo colpo. Ossessione. Mantenimento normale: 1 ingranaggio; se non paghi, questa creatura va al cimitero. Innesco — Quando questa creatura entra in campo, ottieni 1 ingranaggio. Innesco — Quando questa creatura lascia il campo, crea un token Frammento. Il ritorno di Ossessione non conta né come entrare né come lasciare il campo.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -4481,12 +4481,12 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Meccanico": 3
+    "Meccanico": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — Quando una creatura non token va al cimitero da questa lane, crea in questa lane un token Pesce titanio 3/2 Marino.",
+   "testo": "Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — Una volta per turno, quando una creatura non token va al cimitero da questa lane, crea in questa lane un token Pesce titanio 3/2 Marino.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -4575,7 +4575,7 @@
    "name": "Alba di Eternit",
    "kind": "Magia normale",
    "cost": {
-    "Luce": 4,
+    "Luce": 3,
     "Generico": 1
    },
    "atk": 0,
@@ -4650,7 +4650,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Distruggi una Magia reliquia o un token reliquia bersaglio. Il suo controllore crea un token Miracolo.",
+   "testo": "Ciclo 1. Distruggi una Magia reliquia, una Magia oggetto o un token reliquia bersaglio. Il suo controllore crea un token Miracolo.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -4684,7 +4684,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Reliquia. Innesco — Per ogni ingranaggio che ottieni, fino a 3 volte per turno, l'avversario sceglie se perdere 1 vita o Macinare 1. Gli ingranaggi persi perché non ci stanno non contano.",
+   "testo": "Reliquia. Innesco — Per ogni ingranaggio che ottieni, fino a 2 volte per turno, l'avversario perde 1 vita. Gli ingranaggi persi perché non ci stanno non contano.",
    "alias": [],
    "stato": "definitiva"
   },

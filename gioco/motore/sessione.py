@@ -126,7 +126,6 @@ def _nome(x):
 # Le scelte dentro gli effetti: tema -> (domanda, testo delle opzioni scritte nel codice delle carte).
 _ELEMENTO, _RIANIMA = ("Scegli un elemento", {}), ("Chi torna in campo?", {})
 TEMI = {
-    "abaco": ("L'avversario ha ottenuto un ingranaggio: scegli", {"vita": "Perdi 1 vita", "macina": "Macina 1"}),
     "agorrare": ("Quale Magia esili, per giocarla gratis nel tuo prossimo turno?", {}),
     "attaccante": ("Scegli un attaccante", {}),
     "babbo_natale": ("Scarti una carta per ottenere 2 ingranaggi?", {None: "Non scartare"}),
