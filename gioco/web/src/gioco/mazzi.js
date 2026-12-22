@@ -19,8 +19,8 @@ export function conRadura(m) {
 }
 export function tutti(cat) { return [...miei().map(conRadura), ...cat.mazzi.map((m) => ({ ...m, volto: VOLTI[m.id], pronto: true }))]; }
 export function conta(carte) { const m = new Map(); for (const n of carte) m.set(n, (m.get(n) || 0) + 1); return m; }
-/* gli elementi del mazzo, dal più presente */
-export function elementi(carte, cat) { const k = {}; for (const n of carte) for (const e of cat[n]?.identita || []) k[e] = (k[e] || 0) + 1; const l = ORDINE.filter((e) => k[e]).sort((a, b) => k[b] - k[a]); return l.length ? l : ['Generico']; }
+/* gli elementi del mazzo, dal più presente: contano le carte da pagare, i Terreni solo se non c'è altro */
+export function elementi(carte, cat) { const k = {}, paga = carte.filter((n) => cat[n]?.tipo !== 'Terreno' && cat[n]?.identita?.length); for (const n of paga.length ? paga : carte) for (const e of cat[n]?.identita || []) k[e] = (k[e] || 0) + 1; const l = ORDINE.filter((e) => k[e]).sort((a, b) => k[b] - k[a]); return l.length ? l : ['Generico']; }
 export function volto(m, cat) { if (m.volto) return m.volto; const l = [...new Set(m.carte)].map((n) => cat[n]).filter((c) => c?.tipo === 'Creatura'); l.sort((a, b) => b.costo_totale - a.costo_totale || a.nome.localeCompare(b.nome)); return l[0]?.nome || m.carte[0] || 'Maiale'; }
 /* codice da scambiare: nomi e quantità in base64 */
 export function codice(m) { const d = [m.nome, m.terreno, [...conta(m.carte)]]; return 'PAE1.' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))); }
