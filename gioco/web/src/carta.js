@@ -3,7 +3,11 @@ import { cornice, EL, gemma, haIcona, icona, nastro, ORDINE, quadrante, tipoIcon
 import ARTE from './dati/arte.json';
 
 export const elementiDi = (c) => { const e = ORDINE.filter((x) => (c.identita || []).includes(x)); return e.length ? e.slice(0, 2) : ['Generico']; };
-export const urlArte = (nome, k = 'g') => (ARTE[nome] ? `arte/${ARTE[nome].f}.${k}.webp` : '');
+/* Nella versione a pacchi (costruisci.mjs --pacchi) le illustrazioni arrivano in pochi file: prima le piccole, poi le grandi in sottofondo. */
+const PACCHI = typeof __PACCHI__ === 'undefined' ? 0 : __PACCHI__; const pronte = new Map();
+async function apriPacco(file, k) { for (const [f, b] of Object.entries(await (await fetch(`arte/${file}.json`)).json())) pronte.set(`${f}.${k}`, URL.createObjectURL(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'image/webp' }))); }
+export async function caricaArte() { if (!PACCHI) return; await apriPacco('piccole', 'p'); (async () => { for (let i = 0; i < PACCHI; i++) await apriPacco(`grandi-${i}`, 'g').catch(console.error); })(); }
+export const urlArte = (nome, k = 'g') => { const f = ARTE[nome]?.f; return f ? pronte.get(`${f}.${k}`) || pronte.get(`${f}.p`) || `arte/${f}.${k}.webp` : ''; };
 
 const TITOLI = /(Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Studia [^—:]+?|Reliquia|Oggetto|Trappola|Incantesimo|Coperta|Scoperta|Leggendaria|Fede)(?=\s*(?:—|:|\.))/g;
 const PAROLE = ['Indistruttibile', 'Primo colpo', 'Doppio colpo', 'Sorpassare', 'Trascendenza', 'Furtivo', 'Letale', 'Drenaggio', 'Ossessione', 'Incorruttibile', 'Marino', 'Furiosa', 'Viaggiare', 'Pacifizzata', 'Rianimare', 'Dolore'];

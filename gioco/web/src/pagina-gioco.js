@@ -3,7 +3,7 @@ import './stile/base.css';
 import './stile/carta.css';
 import './stile/partita.css';
 import './stile/menu.css';
-import { volto } from './carta.js';
+import { caricaArte, volto } from './carta.js';
 import { apriCostruttore } from './gioco/costruttore.js';
 import { dorso, gemma, icona, nastroGrande } from './disegni.js';
 import { el, avviso, chiediTesto, finestra, pulisci } from './gioco/pezzi.js';
@@ -24,7 +24,8 @@ const nome = () => localStorage.getItem('paesaggio.nome') || 'Tu';
 function schermo(html, cl = '') { S.schermo?.remove(); const e = el(`<section class="schermo ${cl}">${html}</section>`); R.append(e); S.schermo = e; return e; }
 function sfondo(si, quadro) { if (si && !S.vetrina) { const t = el('<canvas class="sfondo"></canvas>'); R.prepend(t); S.vetrina = new Vetrina(t, { quadro }); } else if (!si && S.vetrina) { S.vetrina.chiudi(); S.vetrina.tela.remove(); S.vetrina = null; } S.vetrina && (S.vetrina.destra = si !== 'centro'); }
 async function catalogo() { if (S.cat) return; S.grezzo = await S.pronto; S.cat = Object.defineProperty(Object.fromEntries(S.grezzo.carte.map((c) => [c.nome, c])), 'mazzi', { value: S.grezzo.mazzi }); }
-S.pronto = S.motore.pronto.then(() => S.motore.chiama('catalogo'));
+S.pronto = Promise.all([S.motore.pronto, caricaArte()]).then(() => S.motore.chiama('catalogo'));
+const SENZA_RETE = typeof __PACCHI__ !== 'undefined' && __PACCHI__ > 0;      // l'anteprima a pacchi vive in una cornice che vieta i collegamenti fra browser
 
 // ---- menu ----
 const TITOLO = [...'PAESAGGIO'].map((l, i) => `<i style="--i:${i}">${l}</i>`).join('');
@@ -35,7 +36,7 @@ function menu() {
     <button class="tasto enorme blu" data-v="rete"><b>${icona('bandiera')}</b><span>Gioca multiplayer</span></button>
     <button class="tasto enorme viola" data-v="mazzi"><b>${icona('mano')}</b><span>Crea mazzo</span></button></nav>
     <div class="piccoli"><button class="tondo" data-v="come">Come si gioca</button><button class="tondo" data-v="suono">${icona(opzioni.volume ? 'suono' : 'muto')}</button></div></div>`, 'menu');
-  e.addEventListener('click', (x) => { const v = x.target.closest('[data-v]')?.dataset.v; ({ ia: scegliIA, rete: rete, mazzi: () => mazzi(), come: comeSiGioca, suono: () => { volume(opzioni.volume ? 0 : 0.7); x.target.closest('button').innerHTML = icona(opzioni.volume ? 'suono' : 'muto'); } })[v]?.(); });
+  e.addEventListener('click', (x) => { const v = x.target.closest('[data-v]')?.dataset.v; ({ ia: scegliIA, rete: () => (SENZA_RETE ? avviso('In questa anteprima il multiplayer è spento: funziona nel gioco pubblicato su GitHub.') : rete()), mazzi: () => mazzi(), come: comeSiGioca, suono: () => { volume(opzioni.volume ? 0 : 0.7); x.target.closest('button').innerHTML = icona(opzioni.volume ? 'suono' : 'muto'); } })[v]?.(); });
 }
 async function conAttesa(p, testo = 'Un attimo…') { let v; const t = setTimeout(() => { v = el(`<div class="velo su attesa"><div class="girella"></div><b>${testo}</b></div>`); R.append(v); }, 250); try { return await p; } finally { clearTimeout(t); v?.remove(); } }
 

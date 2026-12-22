@@ -1,5 +1,6 @@
 // Costruisce il sito statico in dist/: `node costruisci.mjs`, con --servi lo serve anche su http://localhost:8080
 import { build } from 'esbuild';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -7,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, '../..');
-const DIST = path.join(QUI, 'dist');
+const PACCHI = process.argv.includes('--pacchi') ? 6 : 0;      // anteprima con pochi file: illustrazioni raggruppate
+const DIST = path.join(QUI, PACCHI ? 'dist-pacchi' : 'dist');
 
 function copia(da, a, filtro = () => true) {
   fs.mkdirSync(a, { recursive: true });
@@ -38,13 +40,25 @@ fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 motore();
 copia(path.join(QUI, 'node_modules/pyodide'), path.join(DIST, 'pyodide'),
-  (x) => /(pyodide\.asm\.(mjs|wasm)|pyodide-lock\.json|python_stdlib\.zip)$/.test(x));
-copia(path.join(QUI, 'arte'), path.join(DIST, 'arte'));
+  (x) => /(pyodide\.asm\.(mjs|wasm)|pyodide-lock\.json|python_stdlib\.zip)$/.test(x) && !(PACCHI && x.endsWith('.zip')));
+if (PACCHI) execFileSync('python3', ['-c', `import sys, json, zipfile
+z = zipfile.ZipFile(sys.argv[1])
+json.dump({i.filename: z.read(i).decode('utf8') for i in z.infolist() if not i.is_dir()}, open(sys.argv[2], 'w'), ensure_ascii=False)`,
+  path.join(QUI, 'node_modules/pyodide/python_stdlib.zip'), path.join(DIST, 'pyodide/libreria.json')]);
+if (!PACCHI) copia(path.join(QUI, 'arte'), path.join(DIST, 'arte'));
+else {
+  fs.mkdirSync(path.join(DIST, 'arte')); const file = fs.readdirSync(path.join(QUI, 'arte')).sort();
+  const pacco = (nome, k, l) => fs.writeFileSync(path.join(DIST, 'arte', nome + '.json'), JSON.stringify(Object.fromEntries(l.map((f) => [f.replace(`.${k}.webp`, ''), fs.readFileSync(path.join(QUI, 'arte', f)).toString('base64')]))));
+  pacco('piccole', 'p', file.filter((f) => f.endsWith('.p.webp'))); const g = file.filter((f) => f.endsWith('.g.webp'));
+  for (let i = 0; i < PACCHI; i++) pacco(`grandi-${i}`, 'g', g.filter((_, n) => n % PACCHI === i));
+}
 copia(path.join(QUI, 'suoni'), path.join(DIST, 'suoni'));
 // le pagine di prova (galleria, tavolo, carte, prova) servono solo in sviluppo
 const PROVE = process.argv.includes('--servi') || process.argv.includes('--prove');
 copia(path.join(QUI, 'pubblico'), DIST, (x) => PROVE || path.basename(x) === 'index.html');
-const comuni = { bundle: true, format: 'esm', target: 'es2022', minify: !process.argv.includes('--servi'), outdir: DIST,
+if (PACCHI) { const f = path.join(DIST, 'index.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</title>', `</title>
+<meta name="claude:search" content="Paesaggio, gioco di carte in italiano per una persona contro il computer. Si schierano creature, strutture e magie su tre isole volanti in stile cartone animato, si attacca in tre lane e si costruiscono i mazzi. Menu con partita contro l'AI e creazione del mazzo. Somiglia a Hearthstone, Magic Arena e Card Wars.">`)); }
+const comuni = { bundle: true, define: { __PACCHI__: String(PACCHI) }, format: 'esm', target: 'es2022', minify: !process.argv.includes('--servi'), outdir: DIST,
   loader: { '.woff2': 'file', '.woff': 'empty', '.glsl': 'text' }, logLevel: 'warning' };
 await build({ ...comuni, entryPoints: { 'motore.worker': path.join(QUI, 'src/motore.worker.js') },
   external: ['node:*', 'fs', 'path', 'url', 'crypto', 'child_process', 'vm', 'ws'] });
