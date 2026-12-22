@@ -6,13 +6,16 @@ D=sys.argv[1]; L=lambda f:[json.loads(l) for l in gzip.open(f'{D}/{f}','rt')]; C
 pct=lambda v,n:[round(100*v/n,2),round(98/math.sqrt(n),2),n]
 R={}; cas=L('casuali.jsonl.gz')
 # quante carte del secondo colore: mazzi casuali a due colori contro mazzi di un elemento
-F=[(0,0),(1,2),(3,4),(5,7),(8,30)]; b=collections.defaultdict(list)
-for p in cas:
+F=[(0,0),(1,2),(3,4),(5,7),(8,30)]
+def peso(P):
+  b=collections.defaultdict(list)
+  for p in P:
     if p['vincitore'] is None: continue
     for s in (0,1):
         g,h=p['gruppi'][s],p['gruppi'][1-s]
         if nc(g)==2 and nc(h)<2: k=min(sum(e in C[n].identita for n in p['mazzi'][s] if C[n].tipo!='Terreno') for e in g.split('+')); b[next(i for i,(a,z) in enumerate(F) if a<=k<=z)].append(p['vincitore']==s)
-R['secondo_colore']=[[*F[i],*pct(sum(b[i]),len(b[i]))] for i in range(5)]
+  return [[*F[i],*pct(sum(b[i]),len(b[i]))] for i in range(5)]
+R['secondo_colore']=peso(cas)
 def sfide(P):
     v=collections.Counter(); n=collections.Counter()
     for p in P:
@@ -31,7 +34,8 @@ def coppie(B):
     for k,x in d.items(): m=sum(x)/len(x); o[k]=[round(100*m,2),round(196*(sum((y-m)**2 for y in x)/len(x))**.5/len(x)**.5,2),len(x)]
     return o
 R['radura']={'oggi':sfide(base),'doppia':sfide(due),'jolly':sfide(jol),'guadagno_doppia':coppie(due),'guadagno_jolly':coppie(jol)}
-mc=L('controprova-mc.jsonl.gz'); R['mc']=sfide(mc)
+mc=L('controprova-mc.jsonl.gz'); R['mc']=sfide(mc); mcj=L('controprova-mc-jolly.jsonl.gz'); R['mc_jolly']=sfide(mcj)
+campo,liberi=L('jolly-campo.jsonl.gz'),L('jolly-quasi-un-colore.jsonl.gz'); R['jolly_campo']=sfide(campo); R['jolly_liberi']=peso(liberi)
 def soli(P):
     v=collections.Counter(); n=collections.Counter()
     for p in P:
@@ -46,6 +50,6 @@ def fra(P):
         if p['vincitore'] is None or not all(nc(x)==2 for x in g) or g[0]==g[1]: continue
         for s in (0,1): n[g[s]]+=1; v[g[s]]+=p['vincitore']==s
     return {x:pct(v[x],n[x]) for x in n}
-R['fra_coppie']=fra(cos+sec); R['partite']={'casuali':len(cas),'costruiti':len(cos),'secondo':len(sec),'radura':len(dop)+len(jol),'mc':len(mc),'generica':len(gen),'valori':len(L('valori-a.jsonl.gz'))+len(L('valori-b.jsonl.gz'))}
+R['fra_coppie']=fra(cos+sec); R['jolly_coppie']=fra(campo); R['partite']={'casuali':len(cas),'costruiti':len(cos),'secondo':len(sec),'radura':len(dop)+len(jol)+len(campo)+len(liberi),'mc':len(mc)+len(mcj),'generica':len(gen),'valori':len(L('valori-a.jsonl.gz'))+len(L('valori-b.jsonl.gz'))}
 json.dump(R,open(f'{D}/controprove.json','w'),ensure_ascii=False,indent=1)
 for k,x in R.items(): print(k,x)
