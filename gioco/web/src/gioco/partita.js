@@ -176,7 +176,7 @@ export class Partita {
   rispondi(r) { const d = this.domanda; if (!d) return; this.domanda = null; this.spegni(); this.chiudiDialogo(); delete this.r.dataset.domanda; this.arbitro.rispondi(d.n, r); }
   spegni() { this.t.spegni(); this.mira.clear(); this.sel = null; this.aiuto(''); this.frecce.svuota('s'); this.chiudiMenu(); this.mano.forEach((k) => k.e.classList.remove('giocabile', 'scelta')); this.r.querySelectorAll('.bersaglio,.usabile').forEach((e) => e.classList.remove('bersaglio', 'usabile')); this.pulsanti(); this.r.classList.remove('sceglie'); }
   pulsanti(a = null, b = null, tutto = null) {
-    const g = this.grande; g.querySelector('span').textContent = a ? a.t : this.vista && this.vista.di_turno !== this.io ? 'Turno avversario' : '…'; g.disabled = !a; g.className = 'grande ' + (a?.cl || ''); this.fa = a?.f; this.secondario.textContent = b?.t || ''; this.secondario.style.display = b ? '' : 'none'; this.fb = b?.f; const p = this.q('.passa-tutto'); p.style.display = tutto ? '' : 'none'; this.fc = tutto;
+    const g = this.grande; g.querySelector('span').textContent = a ? a.t : '…'; g.disabled = !a; g.className = 'grande ' + (a?.cl || ''); this.fa = a?.f; this.secondario.textContent = b?.t || ''; this.secondario.style.display = b ? '' : 'none'; this.fb = b?.f; const p = this.q('.passa-tutto'); p.style.display = tutto ? '' : 'none'; this.fc = tutto;
   }
 
   chiediAzione(d) {

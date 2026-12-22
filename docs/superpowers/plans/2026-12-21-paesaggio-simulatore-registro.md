@@ -220,3 +220,4 @@ Task 35: livelli dell'AI nel gioco, misurati a mazzi e posti scambiati. Prima: N
 Task 35: Ruling: il nuovo "Difficile" sta in gioco/motore/ia_forte.py e non nel simulatore, così le campagne restano ripetibili. Prova più lane e bersagli per carta, sceglie gli attaccanti uno per uno e simula le difese.
 Task 35: Ruling: scartata una valutazione con pesi stimati da 10.000 partite: prevede il vincitore nel 75% delle posizioni, ma chi la usa vince solo il 44,3% ±3,1. Scartati anche 2 e 3 turni di anticipo (65%, come uno).
 Task 35: tempi nel browser: mossa della persona 5 ms (mediana), risposta di Difficile 1,8 s al massimo.
+Task 35: corretti tre difetti visti negli screenshot: la nuvoletta dell'AI copriva le reliquie, il pulsante diceva "Turno avversario" nel proprio turno, senza WebGL la pagina restava vuota (ora c'è un avviso). Provata la build a pacchi fino al turno 6 contro Difficile, senza errori.

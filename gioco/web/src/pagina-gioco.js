@@ -97,4 +97,6 @@ function comeSiGioca() {
 }
 
 // avvio
-if (Q.has('prova')) { catalogo().then(() => { const l = Mazzi.tutti(S.cat); const t = (id) => l.find((m) => m.id === id); const [a, b, liv] = Q.get('prova').split(','); giocaIA(t(a || 'botanico'), t(b || 'sangue'), liv || 'normale'); }); } else if (Q.has('mazzo')) catalogo().then(() => costruisci({ id: 'prova', nome: 'Mazzo di prova', carte: [...Mazzi.tutti(S.cat).find((m) => m.id === Q.get('mazzo')).carte], terreno: Mazzi.tutti(S.cat).find((m) => m.id === Q.get('mazzo')).terreno })); else menu();
+const c3d = document.createElement('canvas'); const HA_3D = !!c3d.getContext('webgl2');
+if (!HA_3D) finestra('Qui il 3D è spento', '<p>Il tavolo di Paesaggio è in 3D e questo browser non riesce a disegnarlo (manca WebGL 2).</p><p>Aggiorna il browser, oppure attiva l’accelerazione grafica nelle sue impostazioni e ricarica la pagina.</p>', { tasti: [['Ricarica', () => { location.reload(); return false; }]] });
+else if (Q.has('prova')) { catalogo().then(() => { const l = Mazzi.tutti(S.cat); const t = (id) => l.find((m) => m.id === id); const [a, b, liv] = Q.get('prova').split(','); giocaIA(t(a || 'botanico'), t(b || 'sangue'), liv || 'normale'); }); } else if (Q.has('mazzo')) catalogo().then(() => costruisci({ id: 'prova', nome: 'Mazzo di prova', carte: [...Mazzi.tutti(S.cat).find((m) => m.id === Q.get('mazzo')).carte], terreno: Mazzi.tutti(S.cat).find((m) => m.id === Q.get('mazzo')).terreno })); else menu();
