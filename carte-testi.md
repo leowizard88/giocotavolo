@@ -14,10 +14,10 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Identità di mana** — Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.
 - **Coperto / scoperta** — Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1), salvo Bordello immane che ospita fino a due Omini. Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.
 - **Difensiva** — Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.
-- **Trascendenza** — Può attaccare creature con o senza Trascendenza. Non può essere attaccata né scelta come difensore contro creature senza Trascendenza. Solo creature con Trascendenza possono attaccare la lane dei Giardini superiori.
+- **Trascendenza** — Contro un attaccante con Trascendenza possono difendere solo creature con Trascendenza. Una creatura con Trascendenza può difendere contro qualunque attaccante. Solo creature con Trascendenza possono attaccare la lane di Giardini superiori.
 - **Incorruttibile** — Non può essere bersaglio di Magie o abilità avversarie. Può comunque essere attaccata e subire danni da combattimento ed effetti globali che colpiscono le creature scoperte; se è coperta, è immune anche agli effetti globali (vedi Coperto / scoperta).
 - **Rinvigorisci** — Ogni volta che ottieni vegetali da un effetto, ne ottieni 1 aggiuntivo per ciascun Rinvigorisci che hai. Permanente e cumulativo.
-- **Germoglia** — Le Strutture che controlli ottengono punti difesa aggiuntivi: +1 la prima volta che Germogli, +2 la seconda, +4 la terza, raddoppiando ogni volta. Vale solo per le Strutture in campo in quel momento.
+- **Germoglia** — Quando Germogli, le Strutture che controlli in quel momento possono subire colpi in più prima di cadere: 1 la prima volta che Germogli nella partita, 2 la seconda, 4 la terza, e così via raddoppiando. Le Strutture giocate dopo non ricevono il bonus.
 - **Primo colpo** — In combattimento infligge il suo danno prima del difensore; se il difensore muore, non infligge danno di risposta.
 - **Doppio colpo** — Attacca due volte nella stessa fase di combattimento, scegliendo di nuovo il difensore (o il giocatore) per il secondo colpo.
 - **Sospendi X turni** — La creatura si scopre, non attacca, non difende e le sue abilità attivate non possono essere usate per X turni del suo controllore. I contatori calano all'inizio del turno del controllore.
@@ -28,15 +28,17 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Furiosa** — Una creatura Furiosa deve attaccare in ogni fase di combattimento del suo controllore, se può farlo. Resta Furiosa finché resta in campo. Furiosa non modifica attacco o vita.
 - **Studia** — Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.
 - **Dolore** — Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.
-- **Rianimare** — Magia normale Rianimare (2 Sangue, 1 Generico): rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura. Da non confondere con Risveglio, l'abilità attivata data da Biblioliblioteca (regolamento 7.29).
+- **Rianimare** — Magia normale (2 Sangue, 1 Generico): rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura. Non va confusa con Risveglio, l'abilità attivata data da Biblioliblioteca.
 - **Risveglio** — Abilità attivata, nella fase Principale o Secondaria del proprio turno: si sacrifica questa creatura e si rimette in campo dal proprio cimitero una creatura a scelta, nella lane di questa creatura se è legale per lei, altrimenti in un'altra lane legale. La dà Biblioliblioteca. Non va confusa con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore. (Regolamento 7.29.)
-- **Ossessione** — Quando questa creatura va al cimitero, torna invece in campo scoperta nella stessa lane con attacco e vita massima dimezzati, arrotondati per difetto, minimo 1, senza counter e con malessere da evocazione. Se muore mentre è 1/1, va al cimitero definitivamente.
+- **Ossessione** — Quando questa creatura andrebbe al cimitero, torna invece in campo scoperta nella stessa lane, con attacco e vita massima dimezzati, arrotondati per difetto e con minimo 1. Si dimezzano i valori stampati più le modifiche permanenti; le aure e i bonus temporanei non contano. Torna senza counter e con mal d'evocazione. Va davvero al cimitero solo quando quei due valori sono entrambi 1 o meno. Esempio: un 7/1 torna 3/1, poi 1/1, poi va al cimitero.
 - **Marino** — Una creatura Marina può stare su un Terreno Marino anche se l'identità di mana non coincide. Un Terreno Marino (Lago di ghiacciavite, Fossa Aberrante) ospita solo creature Marine: le altre non possono entrarvi né restarvi. Marino non dà bonus di statistiche.
 - **Conoscenza / Espandi la conoscenza** — La conoscenza è un contatore del giocatore, parte da 0 e non ha capacità massima. «Espandi la conoscenza» significa: ottieni conoscenza pari a 1 più il numero di espansioni che hai già fatto in questa partita (prima espansione +1, seconda +2, terza +3, e così via: dopo sei espansioni hai ottenuto 21 conoscenze in totale, prima di eventuali spese). Espandere non costa vita. In qualunque momento, una volta per turno, puoi pagare X vita per guardare le prime X carte del tuo mazzo, dove X è un numero da 1 alla tua conoscenza attuale; la conoscenza non si spende per questo. La conoscenza si spende solo dove una carta lo dice (Cava di cristalloidi, Neroinina di Gulliver). A 20 o più, il Lago di ghiacciavite si trasforma in Fossa Aberrante.
 - **Ostruisci** — Guarda la mano di un giocatore avversario e scegli una carta: quel giocatore la scarta.
-- **Counter** — Annullare una carta mentre viene giocata, prima che entri in campo o si risolva. Vedi Pila di risposta.
+- **Counter** — Segnalino posato su una carta: +1/+1, Scudo, Sospensione, Accumulo, Memoria, Controllo, Sangue, Mina, durata di un Incantesimo. Un counter +1/+1 dà +1 attacco e +1 vita massima. Per annullare una carta si usa la parola Annulla.
+- **Annulla** — Parola chiave delle Magie che annullano una carta mentre viene giocata (Obliterare, Necronegoziare, Manipolazione). La carta annullata va al cimitero del proprietario senza risolversi e senza entrare in campo; i suoi effetti di entrata non scattano e i suoi costi non si rimborsano. Vedi Pila di risposta.
 - **Pila di risposta** — Quando una carta viene giocata o un'abilità attivata/innescata viene annunciata, l'avversario può rispondere con Magie rapide e token Cubo di pseudohumus legali; poi il primo giocatore può rispondere a sua volta, e così via. Le risposte si risolvono in ordine inverso (l'ultima annunciata si risolve per prima). Una carta annullata va al cimitero senza risolversi. Le Magie trappola, una volta rivelate, non sono rispondibili con Magie rapide. I costi si pagano all'annuncio e non vengono rimborsati se la carta viene annullata.
-- **Reliquia** — Magia che resta in campo dopo essere stata giocata, finché non viene distrutta o sacrificata. Non è una creatura né una Struttura: non occupa slot e non può essere attaccata.
+- **Reliquia** — Magia che resta nel Reliquiario dopo essere stata giocata, finché non viene distrutta o sacrificata. Non è una creatura né una Struttura: non occupa slot e non può essere attaccata.
+- **Reliquiario** — Zona di ogni giocatore, accanto alle lane, dove restano reliquie, oggetti e token oggetto. Non è una lane: non si può attaccare e non ha un limite di carte.
 - **Incantesimo** — Tipo di carta a sé, che si gioca come una Magia normale (fase principale o secondaria del proprio turno) su un Terreno bersaglio e resta attaccato a quel Terreno per la durata scritta sulla carta; poi va al cimitero. Ai fini di inneschi ed effetti che riguardano le Magie giocate, conta come una Magia; in campo non è una creatura, una Struttura né una reliquia, non occupa slot Struttura e non può essere attaccato. La durata si conta in turni del controllore del Terreno incantato: un contatore viene rimosso alla fine di ciascuno di quei turni e, rimosso l'ultimo, l'Incantesimo va al cimitero. Se il Terreno lascia il campo, l'Incantesimo va al cimitero.
 - **Leggendaria** — Massimo 1 copia nel mazzo. Se ne controlli già una con lo stesso nome, non puoi giocarne un'altra.
 - **Solace** — Abilità attivata dal cimitero, come scritto sulla carta.
@@ -64,9 +66,9 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Scudo** — Counter Scudo: se una creatura con un counter Scudo sta per subire danno o essere distrutta, rimuovi un counter Scudo da essa: previeni tutto quel danno oppure impedisci quella distruzione. Non impedisce sacrificio, esilio, riduzione della vita massima né effetti che mandano la creatura al cimitero senza distruggerla. Paladino di Combrance entra in campo con un counter Scudo.
 - **Bolla di sangue** — Token oggetto creato da Amuleto spinato ogni volta che una creatura del suo controllore va al cimitero. Attivata (in qualunque momento) — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
 - **Mazzo vuoto / pescare** — Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.
-- **Indistruttibile** — Una creatura Indistruttibile non può andare al cimitero per danni o per vita pari o inferiore a 0: se il danno la porterebbe a 0 vita o sotto, resta in campo a 1 vita. Sacrificio, esilio, rimbalzo in mano ed effetti che la mandano al cimitero senza infliggerle danno la rimuovono normalmente.
+- **Indistruttibile** — Questa creatura non va al cimitero per danno, per vita 0 o meno, né per effetti che dicono «distruggi»: resta in campo, a 1 vita se il motivo era il danno. Sacrificio, esilio, ritorno in mano ed effetti che la mandano al cimitero senza distruggerla né danneggiarla (per esempio Inciampare) la rimuovono normalmente.
 - **Salute** — La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero. Una creatura che acquisisce Salute (Giocattolo eterno) la conserva in modo permanente: alla fine del turno del suo controllore, se è coperta da una Struttura, ripristina tutta la sua vita.
-- **Comitato 3** — Quando la creatura entra in campo, il suo controllore sceglie tre creature che controlla, scoperte, diverse da lei, che hanno almeno un tipo in comune fra tutte e tre, e le sposta scoperte nella lane della creatura con Comitato, anche ignorando l'identità di mana. Queste tre creature formano il Comitato. Non si possono scegliere creature dell'avversario. Se il giocatore non controlla tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il suo controllo, la creatura con Comitato non va al cimitero: se un danno o una distruzione la manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che la mandano al cimitero senza danno né distruzione la rimuovono normalmente. (Regolamento 7.2.)
+- **Comitato 3** — Quando la creatura entra in campo, il suo controllore sceglie esattamente tre creature che controlla (non meno), scoperte, diverse da lei, che hanno almeno un tipo in comune fra tutte e tre, e le sposta scoperte nella lane della creatura con Comitato, anche ignorando l'identità di mana. Queste tre creature formano il Comitato, e ne fanno parte finché restano in campo sotto il suo controllo, anche se poi cambiano lane o entrano in una Struttura: una creatura del Comitato coperta non può essere bersaglio e continua a proteggere. Non si possono scegliere creature dell'avversario. Se il giocatore non controlla tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il suo controllo, la creatura con Comitato non va al cimitero: se un danno o una distruzione la manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che la mandano al cimitero senza danno né distruzione la rimuovono normalmente.
 - **Viaggiare** — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Usata da Studioso generico, Omino fantasma, Akranos sovrano dei cieli e Cervo felice.
 - **Omino bianco** — Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).
 - **Cubo di carne** — Token creatura 0/1 creato da Macina omini. Attivata (in qualunque momento) — Sacrifica questo token: guadagni 2 vita. Non è una carta del mazzo.
@@ -501,12 +503,12 @@ Trappola — Quando una creatura infligge danno letale a un'altra creatura, rive
 ### Obliterare
 Magia rapida · 1 Mente · stato: definitiva
 
-Rapida, Counter — Annulla una creatura o una Struttura avversaria mentre viene giocata: non entra in campo, i suoi effetti di entrata non si innescano e la carta va al cimitero del proprietario.
+Rapida, Annulla — Annulla una creatura o una Struttura avversaria mentre viene giocata: non entra in campo, i suoi effetti di entrata non si innescano e la carta va al cimitero del proprietario.
 
 ### Necronegoziare
 Magia rapida · 1 Mente · stato: definitiva
 
-Rapida, Counter — Annulla una Magia avversaria mentre viene giocata: non si risolve e va al cimitero del proprietario. Il proprietario della Magia annullata guadagna vita pari al costo totale di quella Magia. Chi annulla pesca una carta.
+Rapida, Annulla — Annulla una Magia avversaria mentre viene giocata: non si risolve e va al cimitero del proprietario. Il proprietario della Magia annullata guadagna vita pari al costo totale di quella Magia. Chi annulla pesca una carta.
 
 ### Nanoparticella involontaria
 Magia trappola · 1 Mente, 2 Generico · stato: definitiva
@@ -731,12 +733,12 @@ Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Ment
 ### Banca di mana
 Struttura · 4 Generico · stato: definitiva
 
-Continuo — Alla fine del tuo turno, conserva in questa Struttura fino a 3 mana non speso di qualsiasi colore invece di farlo bruciare; il resto brucia. Il mana conservato può essere speso in qualsiasi momento successivo e quello non speso si aggiunge alla tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, il mana conservato va perso.
+Continuo — Alla fine del turno avversario, conserva in questa Struttura fino a 3 mana non speso di qualsiasi colore invece di farlo bruciare; il resto brucia. Il mana conservato può essere speso in qualsiasi momento successivo e quello non speso si aggiunge alla tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, il mana conservato va perso.
 
 ### Manipolazione
 Magia rapida · 3 Mente, 1 Generico · stato: definitiva
 
-Rapida, Counter — Annulla una Magia o una creatura avversaria mentre viene giocata: non si risolve né entra in campo e va al cimitero del proprietario.
+Rapida, Annulla — Annulla una Magia o una creatura avversaria mentre viene giocata: non si risolve né entra in campo e va al cimitero del proprietario.
 
 ### Legge imparziale
 Magia reliquia · 2 Mente, 3 Generico · stato: definitiva
@@ -956,7 +958,7 @@ Reliquia. Innesco — All'inizio del tuo turno, metti un counter Accumulo su que
 ### Banca della memoria
 Magia reliquia · 4 Generico · stato: definitiva
 
-Reliquia. Innesco — Quando una creatura generica che controlli muore, metti un counter Memoria su questa reliquia. Continuo — Alla fine del tuo turno, conserva in questa reliquia mana generico non speso fino a un massimo pari ai counter Memoria su di essa, invece di farlo bruciare; il mana conservato si aggiunge alla tua riserva nella tua fase Produzioni. Attivata — Rimuovi un counter Memoria da questa reliquia: previeni 1 danno a una creatura bersaglio.
+Reliquia. Innesco — Quando una creatura generica che controlli muore, metti un counter Memoria su questa reliquia. Continuo — Alla fine del turno avversario, conserva in questa reliquia mana generico non speso fino a un massimo pari ai counter Memoria su di essa, invece di farlo bruciare; il mana conservato si aggiunge alla tua riserva nella tua fase Produzioni. Attivata — Rimuovi un counter Memoria da questa reliquia: previeni 1 danno a una creatura bersaglio.
 
 ### Gigante severo
 Creatura · Gigante · 10 Generico 10/10 · stato: definitiva
@@ -986,7 +988,7 @@ Letale.
 ### Becchino Benson
 Creatura · Non-morto · 2 Sangue, 1 Generico 1/3 · stato: definitiva
 
-Innesco — Quando questa creatura muore, puoi pagare 2 vita. Se lo fai, rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura.
+Innesco — Quando questa creatura muore, puoi pagare 2 vita. Se lo fai, rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura.
 
 ### Cubo d'erba
 Magia reliquia · 2 Botanico · stato: definitiva
@@ -1251,7 +1253,7 @@ Drenaggio. Incorruttibile.
 ### Omino obeso
 Creatura · Omino · 4 Generico 1/2 · stato: definitiva
 
-Continuo — Alla fine del tuo turno, se questa creatura è scoperta, puoi conservare 1 mana non speso su di essa fino alla tua prossima fase Produzioni; quel mana rientra nella tua riserva in quella fase. Innesco — Quando questa creatura va al cimitero, il mana conservato su di essa è perso e infliggi 1 danno all'avversario.
+Continuo — Alla fine del turno avversario, se questa creatura è scoperta, puoi conservare 1 mana non speso su di essa fino alla tua prossima fase Produzioni; quel mana rientra nella tua riserva in quella fase. Innesco — Quando questa creatura va al cimitero, il mana conservato su di essa è perso e infliggi 1 danno all'avversario.
 
 ### Omino bianco
 Creatura · Token Omino · — 1/2 · stato: token/forma
@@ -1326,12 +1328,12 @@ Primo colpo. Viaggiare.
 ### Giocattolo eterno
 Magia reliquia · 2 Luce, 1 Generico · stato: definitiva
 
-Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Scegli una modalità pagando Luce: 1: crea un token Miracolo a destra. 2: cura completamente una creatura scoperta bersaglio o rimuovi tutti i colpi da una Struttura bersaglio. 3: una creatura scoperta bersaglio acquisisce Salute finché resta in campo. 4: un Terreno bersaglio che controlli non può essere attaccato nel prossimo turno avversario.
+Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Scegli una modalità pagando Luce: 1: crea un token Miracolo nel Reliquiario. 2: cura completamente una creatura scoperta bersaglio o rimuovi tutti i colpi da una Struttura bersaglio. 3: una creatura scoperta bersaglio acquisisce Salute finché resta in campo. 4: la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario.
 
 ### Miracolo
 Magia oggetto · Token Miracolo · — · stato: token/forma
 
-Token fuori dal mazzo: non può stare nel mazzo. Attivata (fase principale o secondaria) — Consuma questo token: rimetti in campo dal tuo cimitero una creatura con costo convertito 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno. Non occupa slot e non può essere attaccato.
+Token fuori dal mazzo: non può stare nel mazzo. Attivata (fase principale o secondaria) — Consuma questo token: rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura; entra senza mal d'evocazione e torna al cimitero alla fine del turno. Non occupa slot e non può essere attaccato.
 
 ### Serie R.Z. Modello d'assalto base
 Creatura · Robot · 1 Meccanico, 1 Generico 2/1 · stato: definitiva
@@ -1346,7 +1348,7 @@ Nessuna abilità.
 ### Kit di disassemblaggio
 Magia oggetto · 2 Meccanico · stato: definitiva
 
-Magia oggetto. Resta in campo a destra. Quando entra, scegli una modalità: • Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2. • Infliggi 1 colpo a una Struttura bersaglio. In entrambi i casi, crea un token Rottami 0/1 in una tua lane a scelta.
+Magia oggetto. Resta nel Reliquiario. Quando entra, scegli una modalità: • Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2. • Infliggi 1 colpo a una Struttura bersaglio. In entrambi i casi, crea un token Rottami 0/1 in una tua lane a scelta.
 
 ### Mina a elettroni Zap
 Magia trappola · 1 Generico, 1 Meccanico · stato: definitiva

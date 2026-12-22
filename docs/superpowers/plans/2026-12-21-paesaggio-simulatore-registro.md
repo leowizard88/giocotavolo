@@ -264,3 +264,6 @@ Task 46: Ruling: 7.21 le keyword acquisite restano quando Ossessione riporta la 
 Task 46: Ruling: 2.3 l'ordine dei propri inneschi simultanei non viene chiesto alla persona: nel gioco vanno nell'ordine del tavolo (semplificazione nota).
 Task 46: Ruling: 3.13 nel turno avversario si può guardare il mazzo solo dentro una finestra di risposta già aperta per altri motivi (semplificazione nota).
 Task 46: L'IA rapida confronta ogni risposta con il risultato del passare, non più con il tavolo a pila aperta.
+Task 47: Dieci testi delle carte e sette voci del glossario allineati al regolamento, più le voci nuove Annulla e Reliquiario (`simulatore2/tests/test_testi_regolamento.py`); rigenerato `carte-testi.md`.
+Task 47: Ruling: la protezione di Giocattolo eterno (modo 4) sta sulla lane e non sul Terreno: resta anche se il Terreno viene sostituito (4.4).
+Task 47: Landa Laida dice ancora "punto difesa", che il regolamento (8.4) chiama "colpo": non è fra i 10 testi da aggiornare, resta da decidere.

@@ -1224,7 +1224,7 @@ def _giocattolo():
         elif modo == 3:
             b.keyword.add("Salute")
         else:
-            b.dati["protetto_turno"] = p.turno + 1
+            next(ln for ln in p.giocatori[g].lane if ln.terreno is b).protetta = p.turno + 1
 
     def modi(p, g, o):
         scoperte = [c for c in p.creature() if c.coperta_da is None]
@@ -1237,8 +1237,7 @@ def _giocattolo():
 
 
 def _protetto(p, g, cr, d):
-    t = p.giocatori[1 - g].lane[d.lane].terreno
-    return t is not None and t.dati.get("protetto_turno") == p.turno
+    return p.giocatori[1 - g].lane[d.lane].protetta == p.turno
 
 
 if _protetto not in combattimento.RESTRIZIONI_ATTACCO:

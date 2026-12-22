@@ -26,7 +26,8 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
         if not e.costo_alternativo or not keyword._puo_pagare_costo(p, g, e.costo_alternativo):
             raise AzioneIllegale(f"6.2: il costo alternativo di {carta.nome} non è pagabile")
         pagamento = {**(pagamento or {}), "costo": {}}
-    persiste = carta.tipo != "Magia oggetto" or "Resta in campo" in carta.testo     # 6.12: solo se il testo lo dice
+    # 6.11: un oggetto resta solo se il suo testo lo dice
+    persiste = carta.tipo != "Magia oggetto" or any(x in carta.testo for x in ("Resta in campo", "Resta nel Reliquiario"))
     if e.bersagli_possibili is not None and not bersagli and () not in e.bersagli_possibili(p, g, extra):
         raise AzioneIllegale(f"6.8: {carta.nome} vuole un bersaglio")
     voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane,

@@ -130,6 +130,7 @@ class Lane:
     incantesimi: list = field(default_factory=list)
     fede: object = None
     counter: dict = field(default_factory=dict)
+    protetta: int = -1            # il turno in cui questa lane non può essere attaccata; non dipende dal Terreno
     in_rimozione: bool = False    # 4.5 in corso: le creature aspettano di essere spostate
 
 

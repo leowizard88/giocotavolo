@@ -1,0 +1,72 @@
+"""I testi delle carte e il glossario dicono quello che dice il regolamento v2 ("Testi delle carte da aggiornare")."""
+import json
+import os
+
+import pytest
+from aiuti import CARTE, partita_vuota
+from paesaggio.carte import tutte  # noqa: F401
+from paesaggio.errori import AzioneIllegale
+from paesaggio.regole import abilita, campo
+from paesaggio.regole.combattimento import DichiarazioneAttacco, svolgi_combattimento
+from paesaggio.regole.pila import risolvi_cima
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+DATI = json.load(open(os.path.join(QUI, "..", "..", "carte-testi.json"), encoding="utf-8"))
+
+ATTESI = [
+    ("Obliterare", "Rapida, Annulla — Annulla una creatura"), ("Necronegoziare", "Rapida, Annulla — Annulla una Magia"),
+    ("Manipolazione", "Rapida, Annulla — Annulla una Magia"), ("Becchino Benson", "con costo totale 3 o inferiore"),
+    ("Miracolo", "con costo totale 3 o inferiore"), ("Banca di mana", "Alla fine del turno avversario, conserva"),
+    ("Banca della memoria", "Alla fine del turno avversario, conserva"),
+    ("Omino obeso", "Alla fine del turno avversario, se questa creatura è scoperta"),
+    ("Giocattolo eterno", "crea un token Miracolo nel Reliquiario"),
+    ("Giocattolo eterno", "la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario"),
+    ("Kit di disassemblaggio", "Resta nel Reliquiario."),
+]
+
+
+@pytest.mark.parametrize("nome, frase", ATTESI)
+def test_testo_aggiornato(nome, frase):
+    assert frase in CARTE[nome].testo
+
+
+@pytest.mark.parametrize("vecchia", ["Counter —", "costo convertito", "a destra"])
+def test_le_parole_vecchie_non_ci_sono_piu(vecchia):
+    assert [c["name"] for c in DATI["carte"] if vecchia in c["testo"]] == []
+
+
+@pytest.mark.parametrize("voce, frase, vietata", [
+    ("Germoglia", "colpi in più prima di cadere", "punti difesa"),
+    ("Trascendenza", "Una creatura con Trascendenza può difendere contro qualunque attaccante", "attaccata"),
+    ("Indistruttibile", "né per effetti che dicono «distruggi»", None),
+    ("Comitato 3", "anche se poi cambiano lane o entrano in una Struttura", None),
+    ("Counter", "Segnalino posato su una carta", "Annullare una carta mentre"),
+    ("Annulla", "va al cimitero", None),
+    ("Rianimare", "Magia normale", "Regolamento"),
+    ("Reliquiario", "restano reliquie, oggetti e token oggetto", None),
+])
+def test_glossario_come_il_regolamento(voce, frase, vietata):
+    testo = DATI["glossario"][voce]
+    assert frase in testo and (vietata is None or vietata not in testo)
+
+
+def test_giocattolo_protegge_la_lane_anche_se_il_terreno_viene_sostituito():
+    """La 4.4 permette di sostituire il Terreno: la protezione è della lane, come dice il testo nuovo."""
+    p = partita_vuota()
+    for g in (0, 1):
+        for i in range(3):
+            p.metti_terreno(g, i, CARTE["Cava di cristalli"]).dati["entrato_turno"] = 0
+    p.turno, p.fase, p.giocatore_di_turno = 3, "principale", 0
+    o = abilita.crea_token_oggetto(p, 0, CARTE["Giocattolo eterno"])
+    p.giocatori[0].mana = {"Luce": 4}
+    abilita.usa_attivata(p, 0, o, "modo", scelte=(4, p.giocatori[0].lane[1].terreno))
+    risolvi_cima(p)
+    p.giocatori[0].mano.append(CARTE["Praterie"])
+    campo.sostituisci_terreno(p, 0, CARTE["Praterie"], 1)
+    a = p.metti_creatura(1, 1, CARTE["Maiale"])
+    a.mal_evocazione = False
+    p.giocatore_di_turno, p.fase, p.turno = 1, "combattimento", 4
+    with pytest.raises(AzioneIllegale):
+        svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 1)], {})
+    p.turno = 6                                                          # vale solo per il prossimo turno avversario
+    svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 1)], {})

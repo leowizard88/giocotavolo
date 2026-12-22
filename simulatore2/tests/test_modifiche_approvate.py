@@ -19,6 +19,8 @@ CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2
 RADURE = {"Radura di sangue": "Sangue", "Radura di luce": "Luce", "Radura meccanica": "Meccanico",
           "Radura della mente": "Mente", "Radura botanica": "Botanico", "Radura generica": "Generico"}
 TESTI = {"Big EB 7600", "Omino divertente", "Pianura lancinante", "Fiume di sangue"}
+TESTI_REGOLAMENTO = {"Obliterare", "Necronegoziare", "Manipolazione", "Becchino Benson", "Miracolo", "Banca di mana",
+                     "Banca della memoria", "Omino obeso", "Giocattolo eterno", "Kit di disassemblaggio"}
 RIPETE_PRODUZIONE = {"Ominopoli", "Frutteto del tutto", "Sentiero dei miracoli"}
 
 
@@ -65,7 +67,7 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
         if nome != c.nome:                                  # un alias: la carta è già controllata col suo nome
             continue
         ora = CARTE[nome]
-        if c.nome in TESTI | RIPETE_PRODUZIONE:
+        if c.nome in TESTI | RIPETE_PRODUZIONE | TESTI_REGOLAMENTO:
             assert ora.testo != c.testo
             ora = dataclasses.replace(ora, testo=c.testo)
         for campo_ in dataclasses.fields(c):
