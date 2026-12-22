@@ -5,6 +5,7 @@ import { LUCE } from './bestiario-luce.js';
 import { MACCHINE } from './bestiario-macchine.js';
 import { OMBRE } from './bestiario-ombre.js';
 import { OMINI } from './bestiario-omini.js';
+import { NUOVI } from './bestiario-nuovi.js';
 
 const PRIMI = {
   Maiale: { c: 'bestia', taglia: 1.0, giro: 0, fa(m) {
@@ -51,4 +52,4 @@ const PRIMI = {
     occhi(m, { x: 0.10, y: 0.055, r: 0.062, colore: '#ffcf4a', pelle: '#4a7ae8', palpebra: 0.35, pupilla: 0.3 }); bocca(m, { x: 0.07, y: -0.115, l: 0.075, r: 0.010, c: '#24307a' }); due((s) => { m.osso('baffo' + s, 'testa', [0.06 + s * 0.09, 1.19, 0.36], 'coda', { k: 1.4 }); m.su('baffo' + s, () => m.metti(tubo([[0.06 + s * 0.09, 1.19, 0.36], [0.06 + s * 0.24, 1.14, 0.42], [0.06 + s * 0.34, 1.22, 0.36]], 0.014, 0.005, { seg: 5 }), { c: '#ffd0f0' })); }); ala(m, 'S', -1, [-0.30, 0.86, -0.08], { padre: 'corpo', tipo: 'membrana', l: 0.62, h: 0.34, c: ['#8a5ae0', '#f0a8ff'] }); ala(m, 'D', 1, [0.02, 0.74, -0.12], { padre: 'corpo', tipo: 'membrana', l: 0.62, h: 0.34, c: ['#8a5ae0', '#f0a8ff'] }); } },
 };
 
-export const BESTIARIO = { ...PRIMI, ...OMINI, ...BOSCO, ...MACCHINE, ...OMBRE, ...LUCE };
+export const BESTIARIO = { ...PRIMI, ...OMINI, ...BOSCO, ...MACCHINE, ...OMBRE, ...LUCE, ...NUOVI };

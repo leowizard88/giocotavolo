@@ -2,6 +2,7 @@
 import { arcata, dado } from './attrezzi.js';
 import { albero, alone, arco, blocco, casetta, cespuglio, chioma, ciminiera, cipresso, colline, colonna, corolla, cristallo, disco, erba, fili, fiori, figurina, foglie, fuoco, gruppoCristalli, ingranaggio, lanterna, misto, monte, nuvola, palla, pino, poligono, polvere, posa, sagoma, sasso, scala, spoglio, tettoFalda, tornito, tubo } from './cose.js';
 import { CHIARI } from './luoghi-chiari.js';
+import { NUOVI_LUOGHI } from './luoghi-nuovi.js';
 import { ROSSI } from './luoghi-rossi.js';
 import { VERDI } from './luoghi-verdi.js';
 import { VIOLA } from './luoghi-viola.js';
@@ -67,5 +68,5 @@ export const LUOGHI = {
 void [arcata, dado, arco, cipresso, colonna, corolla, disco, fili, foglie, gruppoCristalli, tettoFalda, albero];
 
 const GENERICO = LUOGHI.Praterie;
-Object.assign(LUOGHI, VERDI, ROSSI, CHIARI, VIOLA);
+Object.assign(LUOGHI, VERDI, ROSSI, CHIARI, VIOLA, NUOVI_LUOGHI);
 export const luogo = (nome) => LUOGHI[nome] || GENERICO;

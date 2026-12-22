@@ -130,10 +130,11 @@ export class Creatura {
       else if (o === 'cade') { const q = (t * 0.9 * k + s.i) % 1; ty = -s.giu * q * q; sm = Math.max(0.001, Math.min(1, q * 5) * (1 - Math.max(0, q - 0.85) * 6)); }
       else if (o === 'lancia') { const q = (t * 0.16 * k + s.f) % 1; a = [q < 0.06 ? 0.95 * (q / 0.06) ** 2 : 0.95 * (1 - Math.min(1, (q - 0.06) / 0.5)) ** 2 * Math.cos((q - 0.06) * 30) ** 2, 0, 0]; ks = 700; c = 40; }
       else if (o === 'falce') { const q = Math.sin(t * 1.5 * k); a = [0, 0.22 * q, 0.34 * q * Math.abs(q) - 0.10]; ks = 220; c = 14; }
+      else if (o === 'sale') { const q = 0.5 - 0.5 * Math.cos(t * 0.9 * k + s.f), z = Math.min(1, Math.max(0, q * 1.3 - 0.15)); ty = s.su * z * z * (3 - 2 * z); } // l'ascensore: si ferma un poco in alto e in basso
       else if (o === 'esce') { const q = 0.5 - 0.5 * Math.cos(t * 0.7 * k + s.f); pz = -0.30 + 0.34 * q; ty = 0.012 * Math.abs(Math.sin(t * 9)) * Math.sin(Math.PI * q); }
       else if (o === 'becca') { const q = Math.max(0, Math.sin(t * 0.8 * k + s.f)) ** 6; a = [q * (0.5 + 0.4 * Math.sin(t * 16)), 0.6 * Math.sin(t * 0.45 + s.f), 0]; ks = 240; c = 18; }
       if (o === 'gira') { const e = t * k; E.set(...(s.asse === 'y' ? [0, e, 0] : s.asse === 'x' ? [e, 0, 0] : [0, 0, e])); }
-      else if (o === 'fermo' || o === 'fumo' || o === 'cade' || o === 'esce') E.set(0, 0, 0); else if (o === 'galla') E.set(...a);
+      else if (o === 'fermo' || o === 'fumo' || o === 'cade' || o === 'esce' || o === 'sale') E.set(0, 0, 0); else if (o === 'galla') E.set(...a);
       else { const sp = o === 'ala' ? 0.02 : o === 'occhio' || o === 'corpo' ? 0 : 0.07; for (const j of [0, 1, 2]) [s.x[j], s.v[j]] = molla(s.x[j], s.v[j] + (j === 0 ? -az * sp : j === 2 ? ax * sp : 0), a[j], ks * lento, c, dt); if (o === 'corpo' && s.giro && !s.pronto) { s.x[1] = s.giro; s.pronto = true; } E.set(...s.x); }
       s.sq = s.sq === undefined ? sq : s.sq + (sq - s.sq) * Math.min(1, dt * 28); Q.setFromEuler(E); s.m.compose(PO.set(0, 0, 0), Q, SC.set(sa * sm, (o === 'occhio' ? s.sq : sa) * sm, sa * sm)); const e = s.m.elements, [x, y, z] = s.p; e[12] = x + px - (e[0] * x + e[4] * y + e[8] * z); e[13] = y + ty - (e[1] * x + e[5] * y + e[9] * z); e[14] = z + pz - (e[2] * x + e[6] * y + e[10] * z); if (s.padre >= 0) s.m.premultiply(this.ossa[s.padre].m);
     }
