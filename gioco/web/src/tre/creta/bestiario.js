@@ -1,7 +1,10 @@
 // Il bestiario: per ogni carta la sua creatura, ispirata all'illustrazione ma pensata per il tavolo.
 import { adesivo, ala, asta, bestia, blocco, bocca, C, catena, cordone, ciuffo, corno, due, foglia, guance, impugna, manto, massa, misto, occhi, omino, PI, poligono, ruota, S, sagoma, scala, sopracciglia, tondo, tornito, tratto, tubo } from './corpi.js';
+import { BOSCO } from './bestiario-bosco.js';
+import { MACCHINE } from './bestiario-macchine.js';
+import { OMINI } from './bestiario-omini.js';
 
-export const BESTIARIO = {
+const PRIMI = {
   Maiale: { c: 'bestia', taglia: 1.0, giro: 0, fa(m) {
     const P = bestia(m, { c: '#f0a0a0', b: '#ffc4b8', lungo: 0.36, r: [0.31, 0.29], y: 0.40, testa: [0.26, 0.25, 0.22], avanti: 0.30, su: 0.12, zampe: 0.2, gz: 0.08, passo: 0.17, zoccolo: '#8a5060', pancia: '#ffe0d2', giro: 0.72 }), [, y, z] = P.testa;
     m.su('testa', () => { m.palla([0, y - 0.045, z + 0.21], [0.115, 0.09, 0.075], { c: '#f08c94', k: 0.03 }); due((s) => adesivo(m, s * 0.042, y - 0.035, tondo(0.018, 0.028), { c: '#a04a5a', n: 12, anelli: 1 })); });
@@ -45,3 +48,5 @@ export const BESTIARIO = {
     [[0, 1.45, -0.02], [-0.16, 1.38, -0.06], [-0.30, 1.22, -0.10], [-0.42, 1.04, -0.08], [-0.42, 0.84, -0.1]].forEach(([x, y, z], i) => { const o = i < 3 ? 'testa' : 'corpo'; m.osso('crine' + i, o, [x, y, z], 'coda', { i, k: 1.3 }); m.su('crine' + i, () => m.metti(tornito([[0.001, 0], [0.075, 0.08], [0.06, 0.2], [0.001, 0.40]], { seg: 9 }), { t: [x, y, z], r: [-0.5, 0, 1.0 + i * 0.22], s: [1, 1, 0.5], c: '#e07ae0', b: '#ffd0f0' })); }); m.su('coda5', () => [[0.5, '#e07ae0'], [-0.2, '#ff9ad0'], [1.2, '#c88af0']].forEach(([r, c]) => m.metti(tornito([[0.001, 0], [0.07, 0.10], [0.001, 0.34]], { seg: 9 }), { t: [-0.60, 0.40, -0.04], r: [0, 0, 0.6 + r], s: [1, 1, 0.45], c, b: '#ffe0f4' })));
     occhi(m, { x: 0.10, y: 0.055, r: 0.062, colore: '#ffcf4a', pelle: '#4a7ae8', palpebra: 0.35, pupilla: 0.3 }); bocca(m, { x: 0.07, y: -0.115, l: 0.075, r: 0.010, c: '#24307a' }); due((s) => { m.osso('baffo' + s, 'testa', [0.06 + s * 0.09, 1.19, 0.36], 'coda', { k: 1.4 }); m.su('baffo' + s, () => m.metti(tubo([[0.06 + s * 0.09, 1.19, 0.36], [0.06 + s * 0.24, 1.14, 0.42], [0.06 + s * 0.34, 1.22, 0.36]], 0.014, 0.005, { seg: 5 }), { c: '#ffd0f0' })); }); ala(m, 'S', -1, [-0.30, 0.86, -0.08], { padre: 'corpo', tipo: 'membrana', l: 0.62, h: 0.34, c: ['#8a5ae0', '#f0a8ff'] }); ala(m, 'D', 1, [0.02, 0.74, -0.12], { padre: 'corpo', tipo: 'membrana', l: 0.62, h: 0.34, c: ['#8a5ae0', '#f0a8ff'] }); } },
 };
+
+export const BESTIARIO = { ...PRIMI, ...OMINI, ...BOSCO, ...MACCHINE };
