@@ -723,6 +723,11 @@ def _laghetto():
     return EffettiCarta()
 
 
+for _radura in ("Radura di sangue", "Radura di luce", "Radura meccanica", "Radura della mente", "Radura botanica",
+                "Radura generica"):                           # 1.7: nessun testo, solo 2 mana e 2 slot
+    carta(_radura)(EffettiCarta)
+
+
 def _tempio_restrizione(p, cr, s):
     t = _terreno_in(p, s)
     return t is None or t.carta.nome != "Grande tempio di Akranos" or cr.carta.leggendaria

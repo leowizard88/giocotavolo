@@ -21,6 +21,14 @@ Il documento è `docs/bilanciamento/Paesaggio-bilanciamento.pdf`. Qui ci sono le
 | `.comp`, `.sv` | Mazzi competitivi. Senza suffisso: mazzi casuali |
 | `.mc` | Mazzi competitivi giocati dall'IA Monte Carlo |
 
+## Le modifiche sono in vigore
+
+Le quattro modifiche approvate sono nel motore e in `carte-testi.json` dal Task 36. Le carte di prima sono in
+`carte-testi-prima.json`; per rifare le prove di questa cartella serve il commit `adad57f`, su cui si applica
+`motore-proposta.patch`. 8.000 partite di `a_chiesto` rigiocate sul motore ufficiale sono risultate identiche una per una.
+Nelle prove con `INIZ=neutro` i mazzi Generico partivano da Viadotto qualunque (1 slot), non dalla Radura generica (2 slot),
+che allora non esisteva: il numero giusto è nella campagna 3.
+
 ## Regole e testi della proposta
 
 `motore-proposta.patch` è la differenza fra il motore di questo repository e la copia usata per provare la proposta.

@@ -22,9 +22,9 @@ def terreno(p, g, lane, nome="Praterie"):
 
 
 def crea(p, g, lane, atk, vita, mal=False):
-    """Una creatura con le statistiche volute (Maiale 1/1 più modificatori permanenti)."""
+    """Una creatura con le statistiche volute (un Maiale più modificatori permanenti)."""
     cr = p.metti_creatura(g, lane, CARTE["Maiale"])
-    cr.attacco_perm, cr.vita_perm = atk - 1, vita - 1
+    cr.attacco_perm, cr.vita_perm = atk - cr.carta.attacco, vita - cr.carta.vita
     cr.mal_evocazione = mal
     return cr
 

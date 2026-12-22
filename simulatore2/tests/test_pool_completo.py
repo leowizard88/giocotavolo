@@ -7,9 +7,9 @@ from paesaggio.carte.registro import carte_implementate
 def test_carte_implementate_contiene_tutto_il_pool():
     mancanti = [n for n in CARTE if n not in carte_implementate(CARTE)]
     assert mancanti == []
-    assert len(CARTE) == 263
+    assert len(CARTE) == 269
 
 
-def test_il_pool_ha_241_carte_da_mazzo_e_i_token_fuori_mazzo():
+def test_il_pool_ha_247_carte_da_mazzo_e_i_token_fuori_mazzo():
     fuori = [c for c in CARTE.values() if "Token fuori dal mazzo" in c.testo or c.stato != "definitiva"]
-    assert len(CARTE) >= 241 and len(fuori) >= 0
+    assert sum(1 for n, c in CARTE.items() if n == c.nome and not c.fuori_mazzo) == 247 and len(fuori) >= 18

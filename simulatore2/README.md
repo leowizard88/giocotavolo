@@ -1,7 +1,7 @@
 # Simulatore di Paesaggio
 
 Un motore di regole che segue il regolamento v2 (le regole hanno il numero nel docstring di ogni funzione), con tutte
-le 263 carte del pool, due IA e gli strumenti per misurare formato, mazzi e carte.
+le 269 carte del pool, due IA e gli strumenti per misurare formato, mazzi e carte.
 
 ## Come si usa
 

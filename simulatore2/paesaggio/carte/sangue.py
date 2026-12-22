@@ -101,10 +101,12 @@ def _festa():
 
 
 def _danno_a_inizio_turno(solo_non_zombie):
+    """1 danno alle creature scoperte di questa lane, poi a quelle della lane avversaria di fronte (1.1)."""
     def effetto(p, t, ev):
         if not _inizio_proprio(ev, t):
             return
-        for cr in list(_lane(p, t).creature):
+        g, i = _pos(p, t)
+        for cr in list(p.giocatori[g].lane[i].creature) + list(p.giocatori[1 - g].lane[i].creature):
             if cr.coperta_da is None and not (solo_non_zombie and "Zombie" in cr.carta.sottotipi):
                 infliggi_danno(p, t, cr, 1)
         campo.controlla_morti(p)

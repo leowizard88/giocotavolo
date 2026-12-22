@@ -212,7 +212,7 @@ def test_mc_batte_rapida():
 
 def test_valuta_un_terreno_per_quanto_produce():
     valori = []
-    for nome in ("Praterie", "Serra di Yuva", "Boschi di sempricerna"):          # 1, 2 e 4 mana
+    for nome in ("Purghe di Porcupine", "Praterie", "Boschi di sempricerna"):    # 1, 2 e 3 mana
         p = scena()
         p.giocatori[0].lane[0].terreno.carta = CARTE[nome]
         valori.append(valuta(vista_di(p, 0)))

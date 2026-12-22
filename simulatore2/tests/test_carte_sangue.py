@@ -200,7 +200,7 @@ def test_castello_soffrire_danno_attacco_e_incorruttibile_alla_creatura_coperta(
     cr = crea(p, 0, 0, "Mecenate erbivoro")
     campo.copri(p, 0, cr, s)
     inizio_turno(p, 0)
-    assert cr.danno == 1 and attacco(cr) == 4 and keyword.ha_keyword(cr, "Incorruttibile")
+    assert cr.danno == 1 and attacco(cr) == cr.carta.attacco + 1 and keyword.ha_keyword(cr, "Incorruttibile")
     inizio_turno(p, 1)
     assert cr.danno == 1
 
@@ -246,7 +246,7 @@ def test_prigioni_di_saegan_si_libera_quando_la_struttura_cade():
 def test_prigioni_di_saegan_il_controllore_libera_pagando_vita_pari_al_costo():
     p = base()
     s = campo.entra_struttura(p, 0, CARTE["Prigioni di Saegan"], 0)
-    nemica = crea(p, 1, 0, "Mecenate erbivoro")                    # costo totale 3
+    nemica = crea(p, 1, 0, "Mecenate erbivoro")                    # costo totale 4
     from paesaggio.regole.mana import paga_vita
     paga_vita(p, 0, 1)
     aggiungi_mana(p, 0, {"Sangue": 3})
@@ -255,7 +255,7 @@ def test_prigioni_di_saegan_il_controllore_libera_pagando_vita_pari_al_costo():
     p.giocatore_di_turno = 1
     abilita.usa_attivata(p, 1, s, "libera", bersagli=[nemica])
     risolvi_cima(p)
-    assert "Imprigionata" not in nemica.stati and p.giocatori[1].vita == 19
+    assert "Imprigionata" not in nemica.stati and p.giocatori[1].vita == 22 - nemica.carta.costo_totale
 
 
 def test_prigioni_di_saegan_liberare_costa_minimo_1():
@@ -544,19 +544,13 @@ def test_zombie_token_e_1_su_1():
 
 # ---- Lo starter intero ---------------------------------------------------------------------------
 
-STARTER = {"Campi di fango": 1, "Caveau sinistro": 1, "Festa delle baccanti": 1, "Fiume di sangue": 1,
-           "Necropoli": 1, "Pianura lancinante": 1, "Castello soffrire": 1, "Granaio": 1,
-           "Prigioni di Saegan": 1, "Villa Morte": 1, "Becchino Benson": 2, "Fumatore incallito": 2,
-           "Muro di carne": 2, "Ragno delle fogne": 2, "Zombo": 2, "Amuleto spinato": 1,
-           "Contratto vampirico": 1, "Emomagia": 1, "Emorragia": 1, "Paura": 1, "Rianimare": 1,
-           "Sacrificio del sangue": 1, "Statua di sangue": 1, "Valanga di sangue": 1, "Vortice del terrore": 1}
-
 
 def test_lo_starter_sangue_e_legale_e_implementato():
     from paesaggio.carte.registro import verifica_mazzo
     from paesaggio.config import FormatoPartita
+    from paesaggio.esperimenti.mazzi import mazzo_starter
     from paesaggio.regole.preparazione import valida_mazzo
-    nomi = [n for n, k in STARTER.items() for _ in range(k)]
+    nomi, _ = mazzo_starter("Sangue")
     assert len(nomi) == 30
     valida_mazzo(nomi, CARTE, FormatoPartita())
     verifica_mazzo(nomi + ["Zombie", "Bolla di sangue"], CARTE)

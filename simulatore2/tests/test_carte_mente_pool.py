@@ -567,10 +567,10 @@ def test_cittadella_d_argento_rende_incorruttibili_le_generiche_scoperte():
     assert not keyword.ha_keyword(l, "Incorruttibile")
 
 
-def test_frutteto_del_tutto_produce_1_mana_a_scelta_e_ospita_qualsiasi_identita():
+def test_frutteto_del_tutto_produce_2_mana_a_scelta_e_ospita_qualsiasi_identita():
     p = base(); terreno_nuovo(p, 0, 0, "Frutteto del tutto")
     p.scegli = lambda p, g, tema, opzioni: "Sangue" if tema == "colore" else opzioni[0]
-    assert {k: v for k, v in produce(p, 0, 0).items() if v} == {"Sangue": 1}      # 1 mana in tutto, non 1 in più
+    assert {k: v for k, v in produce(p, 0, 0).items() if v} == {"Sangue": 2}      # 2 mana in tutto, non 2 in più
     assert 0 in campo.lane_legali(p, 0, CARTE["Drago marino"]) or True
     assert 0 in campo.lane_legali(p, 0, CARTE["Botanico zombie"])
 
@@ -1078,8 +1078,8 @@ def test_prototipo_dispari_poi_pari_ha_drenaggio_e_dispari_dispari_riflette_il_d
         p = base(); pr = crea(p, 0, 0, "Prototipo Biolib Mk Ultra: Insuccesso"); p.fase = "combattimento"
         it = iter(dadi); p.rng.randint = lambda a, b: next(it)
         svolgi_combattimento(p, [DichiarazioneAttacco(pr.uid, 0)], {})
-        assert p.giocatori[1].vita == 22 - 5
-        assert (p.giocatori[0].vita == 22 + 5) is drenaggio and (p.giocatori[0].vita == 22 - 5) is riflesso
+        assert p.giocatori[1].vita == 22 - pr.carta.attacco
+        assert (p.giocatori[0].vita > 22) is drenaggio and (p.giocatori[0].vita == 22 - pr.carta.attacco) is riflesso
 
 
 def test_sito_test_mine_radnite_prione_alle_evocate_6_mine_e_danno_a_fine_combattimento():
@@ -1162,10 +1162,11 @@ def test_il_terreno_iniziale_ha_le_condizioni_di_entrata():
     def mazzo(terreno):
         return [terreno, "Praterie", "Campo agricolo"] + ["Maiale"] * 4 + ["Agricoltore solitario"] * 4 + \
             ["Bombospino"] * 4 + ["Blob di liane"] * 4 + ["Bolle d'erba"] * 4 + ["Malumaca"] * 4 + ["Omino pazzo"] * 3
-    p = prepara_partita(FormatoPartita(), CARTE, (mazzo("Giardini superiori"), mazzo("Sito Test Mine Radnite")),
+    senza_radura = FormatoPartita(radura=False)             # con la Radura nessun Terreno iniziale ha condizioni
+    p = prepara_partita(senza_radura, CARTE, (mazzo("Giardini superiori"), mazzo("Sito Test Mine Radnite")),
                         (("Giardini superiori", 0), ("Sito Test Mine Radnite", 1)), 1)
     assert p.giocatori[0].lane[0].terreno.dati["mantenimento"]["tipo"] == "speciale"
     assert p.giocatori[1].lane[1].terreno.counter["Mina"] == 6
-    q = prepara_partita(FormatoPartita(), CARTE, (mazzo("Neroinina di Gulliver"), mazzo("Mercato")),
+    q = prepara_partita(senza_radura, CARTE, (mazzo("Neroinina di Gulliver"), mazzo("Mercato")),
                         (("Neroinina di Gulliver", 2), ("Mercato", 1)), 1)
     assert "mantenimento" in q.giocatori[0].lane[2].terreno.dati

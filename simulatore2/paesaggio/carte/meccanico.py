@@ -42,8 +42,9 @@ def crea_rottami(p, g, lane=None):
 
 @carta("Big EB 7600")
 def _big_eb():
-    def piu(p, t, cr):
-        return {"attacco": 1, "vita": 1} if cr.controllore == t.controllore else None
+    def piu(p, t, cr):                                        # solo nella sua lane (bilanciamento 2026-12-22)
+        nella_lane = cr.controllore == t.controllore and p.giocatori[cr.controllore].lane[cr.lane].terreno is t
+        return {"attacco": 1, "vita": 1} if nella_lane else None
 
     def fine(p, t, ev):
         g = t.controllore

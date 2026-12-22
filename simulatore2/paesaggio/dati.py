@@ -29,6 +29,7 @@ class CartaDef:
     testo: str
     stato: str
     alias: tuple
+    iniziale: bool = False       # regola 1.7: è una Radura, il Terreno da cui si comincia
 
     @cached_property
     def costo_totale(self):
@@ -124,7 +125,7 @@ def carica_carte(percorso):
             produzione=dict(c.get("produzione") or {}), slot=int(c.get("slot_struttura") or 0),
             sottotipi=tuple((c.get("sottotipo") or "").split()), difensiva=bool(c.get("difensiva")),
             testo=c.get("testo") or "", stato=c.get("stato") or "definitiva",
-            alias=tuple(c.get("alias") or ()),
+            alias=tuple(c.get("alias") or ()), iniziale=bool(c.get("iniziale")),
         )
         carte[d.nome] = d
         for a in d.alias:

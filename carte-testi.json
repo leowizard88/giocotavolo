@@ -1,6 +1,6 @@
 {
- "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci + carte Luce Akranos Leonardo 2026-12-20: 8 carte (Akranos impazzirà, Akranos sovrano dei cieli, Laghetto celeste, Grande tempio di Akranos, Guerriero disonesto, Guerriero divergente, Riposo cura completa, Sangue del martire) — pool 239 voci + carte Leonardo 2026-12-20 notte: Plasmic, Duplodiota, Cervo felice, Giocattolo eterno + token Miracolo fuori mazzo — pool 244 voci (226 giocabili, 18 fuori mazzo) + set Leonardo 2026-12-21: 15 carte (Serie R.Z., Volontario Esperimento BioLib, Kit di disassemblaggio, Mina a elettroni Zap, Serie S.Z., Prototipo Biolib Mk Ultra: Insuccesso, Stazione ferroviaria adiacente, Monastero di W.B., W.B. Monaco d'alluminio, Sito Test Mine Radnite, Axis 001 Macchina di Carne, Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo, Predicatore) + meccanica Fede — pool 259 voci (241 giocabili, 18 fuori mazzo) + decisioni Leonardo 2026-12-21: Ominopoli costo 0/produce 1 Mente, Biblioliblioteca Risveglio 7.29 (non Rianimare), Comitato 3 regolamento 7.2 senza furto controllo, Cava di cristalli ospita qualsiasi elemento, Cubo di carne sottotipo Carne — pool invariato 259 voci (241 giocabili, 18 fuori mazzo)",
- "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi. Formato: mazzo 30, vita 22, mano 5, primo pesca, limite mano 6. Capienza Struttura 1, entrare/uscire niente mana solo spostamento, creatura coperta non bersagliabile e immune agli effetti globali (solo le scoperte ne sono colpite). Foresta degli spiriti animali: con Cervo felice esiste una creatura Animale Luce, ma nessuna creatura Spirito, quindi i suoi effetti restano inerti nel pool attuale. Omini: nomi canonici completi di Leonardo ovunque (Omino del male, Omino del bene, Omino di cristallo, Omino fantasma, Coppia di omini, Omino amore, Omino triste, Omino pazzo, Omino per bene, Omino vampiro, Omino obeso, Re omino, Omino di omini, Macina omini, Stampante di omini, Catapulta di omini, Bordello immane, Affetto reciproco); tutte le creature del gruppo hanno tipo Omino. Ominopoli costa 0 e produce 1 Mente (decisione Leonardo 2026-12-21). Cubo di carne 0/1 (statistiche non dette: interpretazione dichiarata). Cava di cristalli: costo 0 come gli altri Terreni; ospita creature di qualsiasi elemento e qualsiasi identità di mana (decisione Leonardo 2026-12-21, scritta sul testo; restano i divieti Marino e Monastero di W.B.); il cristallo si crea in fase Produzioni e il bonus vale solo per effetti diversi dalla Cava stessa, +1 per evento di creazione. Cava di cristalli è Terreno leggendario: singleton nel mazzo e unico in campo (globale). Plasmic/Duplodiota/Cervo felice/Giocattolo eterno/Miracolo (Leonardo 2026-12-20 notte), interpretazioni dichiarate: Plasmic paga il solo costo di mana stampato della creatura copiata +2 generici (niente costi aggiuntivi né sconti, niente effetti di entrata; bersaglio un'altra tua creatura scoperta; attivabile anche coperto o con mal d'evocazione, che conserva con danno e counter; copia di leggendaria coesiste con l'originale). Duplodiota innesca anche coperto (innesco proprio, non bersaglio, come Anziano/magic_played nel simulatore); snapshot dei Duplodiota presenti alla morte, i nuovi token non innescano la stessa morte. Giocattolo eterno: una modalità per turno per copia; Salute acquisita è permanente e cura a fine turno del controllore solo se la creatura è coperta (coerente col glossario Salute; il bersaglio deve essere scoperto perché le coperte non sono bersagliabili); il Terreno protetto non riceve dichiarazioni di attacco nel prossimo turno (quello avversario). Miracolo è un token fuori mazzo che resta finché non viene consumato; la creatura rianimata (costo convertito <=3, lane legale, senza mal d'evocazione) torna al cimitero a fine turno con i normali inneschi di morte. Set Leonardo 2026-12-21, interpretazioni dichiarate: Kit di disassemblaggio è Magia oggetto persistente che resta a destra con effetto alla giocata (riuso Monti dei miracoli ripete l'effetto); bersaglio Robot/Bioguerriero scoperto proprio o avversario con vita attuale inferiore a 2 (coperte non bersagliabili, Incorruttibile avversaria no), Scudo impedisce la distruzione, 1 danno a Struttura = 1 colpo, token Rottami in entrambi i modi in una propria lane legale (Marino/Monastero rispettati, altrimenti nessun token). Mina a elettroni Zap: costo al posizionamento, massimo una trappola per Terreno, attacco annullato come Confinamento, sospensione anche se Scudo previene il danno, Sorpassare non la innesca. Serie S.Z. è Ingegnere di tipo (conta per Fonderia BioTech) ma non ha Upgrade. Prototipo: controllo avversario permanente, attacco in corso annullato, qualsiasi lane ignorando identità (Marino/Monastero rispettati), mal d'evocazione; Drenaggio solo per quel combattimento; danno riflesso solo sul danno al giocatore. Stazione: lane laterali adiacenti; Cavaliere di Kryo attacca sempre frontale. Monastero di W.B.: seconda scoperta illegale anche da effetti/token/rianimazione; uscire da una Struttura è bloccato se creerebbe la seconda scoperta; scoperta forzata (Struttura distrutta, sospensione) sposta l'eccesso in un'altra lane legale o al cimitero. W.B.: bonus globali solo a scoperte, avversarie incluse, sé escluso, Robot Spirito altrui prende entrambi i bonus; Doppio colpo permanente se entra nel Monastero. Sito Test Mine Radnite: Prione a ogni creatura evocata/creata lì; ogni Sito attaccato da/verso (Sorpassare incluso) innesca una volta per attaccante, counter rimossi con cap ai rimasti, più attaccanti innescano ciascuno, difensori no; danno e Prione a fine fase di combattimento, Prione anche con 0 counter rimossi o danno prevenuto da Scudo. Axis 001: costo aggiuntivo pagato alla giocata anche se counterata, sacrificio di una propria creatura Robot o Bioguerriero coperta o scoperta. Fante luriano: innesco alla scelta come difensore su Luria, cumulativo. Cavaliere di Kryo: difensore scelto dall'avversario; marcatura legata alla copia di Kryo; controllo per 2 turni quando la seconda distruzione della creatura marcata avverrebbe (ritorno a fine del prossimo turno del controllore di Kryo, lane originale se legale); danno diretto limitato a vita avversaria meno 1. Fede: contatore a fine turno del proprietario del Terreno, 2 turni senza distruzioni in lane = Credente, 3 totali = Devoto, una distruzione in lane (morte, sacrificio o Struttura distrutta) resetta ad Agnostico, zero creature o Terreno perso = Fede cade; nessun effetto proprio per ora. Foresta degli spiriti animali non è più inerte: esistono creature Spirito (W.B., Cavaliere di Kryo). Decisioni Leonardo 2026-12-21 applicate a fonte testi e simulatore-kill-v2: Ominopoli costo 0/produce 1 Mente; Biblioliblioteca concede Risveglio (regolamento 7.29), da non confondere con la Magia normale Rianimare; Comitato 3 secondo regolamento 7.2 (tre proprie creature scoperte diverse da Re omino, tipo in comune, spostate ignorando l'identità di mana, niente furto di controllo, protezione finché un membro resta sotto controllo); Cava di cristalli ospita qualsiasi elemento; Cubo di carne sottotipo Carne (non Token Carne).",
+ "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci + carte Luce Akranos Leonardo 2026-12-20: 8 carte (Akranos impazzirà, Akranos sovrano dei cieli, Laghetto celeste, Grande tempio di Akranos, Guerriero disonesto, Guerriero divergente, Riposo cura completa, Sangue del martire) — pool 239 voci + carte Leonardo 2026-12-20 notte: Plasmic, Duplodiota, Cervo felice, Giocattolo eterno + token Miracolo fuori mazzo — pool 244 voci (226 giocabili, 18 fuori mazzo) + set Leonardo 2026-12-21: 15 carte (Serie R.Z., Volontario Esperimento BioLib, Kit di disassemblaggio, Mina a elettroni Zap, Serie S.Z., Prototipo Biolib Mk Ultra: Insuccesso, Stazione ferroviaria adiacente, Monastero di W.B., W.B. Monaco d'alluminio, Sito Test Mine Radnite, Axis 001 Macchina di Carne, Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo, Predicatore) + meccanica Fede — pool 259 voci (241 giocabili, 18 fuori mazzo) + decisioni Leonardo 2026-12-21: Ominopoli costo 0/produce 1 Mente, Biblioliblioteca Risveglio 7.29 (non Rianimare), Comitato 3 regolamento 7.2 senza furto controllo, Cava di cristalli ospita qualsiasi elemento, Cubo di carne sottotipo Carne — pool invariato 259 voci (241 giocabili, 18 fuori mazzo) + modifiche approvate da Leonardo il 2026-12-22 (docs/bilanciamento): 6 Radure come Terreno iniziale, testi di Big EB 7600, Omino divertente, Pianura lancinante e Fiume di sangue, 27 creature e 27 Terreni ribilanciati — pool 265 voci (247 giocabili, 18 fuori mazzo)",
+ "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi. Formato: mazzo 30, vita 22, mano 5, primo pesca, limite mano 6. Capienza Struttura 1, entrare/uscire niente mana solo spostamento, creatura coperta non bersagliabile e immune agli effetti globali (solo le scoperte ne sono colpite). Foresta degli spiriti animali: con Cervo felice esiste una creatura Animale Luce, ma nessuna creatura Spirito, quindi i suoi effetti restano inerti nel pool attuale. Omini: nomi canonici completi di Leonardo ovunque (Omino del male, Omino del bene, Omino di cristallo, Omino fantasma, Coppia di omini, Omino amore, Omino triste, Omino pazzo, Omino per bene, Omino vampiro, Omino obeso, Re omino, Omino di omini, Macina omini, Stampante di omini, Catapulta di omini, Bordello immane, Affetto reciproco); tutte le creature del gruppo hanno tipo Omino. Ominopoli costa 0 e produce 2 Mente (bilanciamento 2026-12-22). Cubo di carne 0/1 (statistiche non dette: interpretazione dichiarata). Cava di cristalli: costo 0 come gli altri Terreni; ospita creature di qualsiasi elemento e qualsiasi identità di mana (decisione Leonardo 2026-12-21, scritta sul testo; restano i divieti Marino e Monastero di W.B.); il cristallo si crea in fase Produzioni e il bonus vale solo per effetti diversi dalla Cava stessa, +1 per evento di creazione. Cava di cristalli è Terreno leggendario: singleton nel mazzo e unico in campo (globale). Plasmic/Duplodiota/Cervo felice/Giocattolo eterno/Miracolo (Leonardo 2026-12-20 notte), interpretazioni dichiarate: Plasmic paga il solo costo di mana stampato della creatura copiata +2 generici (niente costi aggiuntivi né sconti, niente effetti di entrata; bersaglio un'altra tua creatura scoperta; attivabile anche coperto o con mal d'evocazione, che conserva con danno e counter; copia di leggendaria coesiste con l'originale). Duplodiota innesca anche coperto (innesco proprio, non bersaglio, come Anziano/magic_played nel simulatore); snapshot dei Duplodiota presenti alla morte, i nuovi token non innescano la stessa morte. Giocattolo eterno: una modalità per turno per copia; Salute acquisita è permanente e cura a fine turno del controllore solo se la creatura è coperta (coerente col glossario Salute; il bersaglio deve essere scoperto perché le coperte non sono bersagliabili); il Terreno protetto non riceve dichiarazioni di attacco nel prossimo turno (quello avversario). Miracolo è un token fuori mazzo che resta finché non viene consumato; la creatura rianimata (costo convertito <=3, lane legale, senza mal d'evocazione) torna al cimitero a fine turno con i normali inneschi di morte. Set Leonardo 2026-12-21, interpretazioni dichiarate: Kit di disassemblaggio è Magia oggetto persistente che resta a destra con effetto alla giocata (riuso Monti dei miracoli ripete l'effetto); bersaglio Robot/Bioguerriero scoperto proprio o avversario con vita attuale inferiore a 2 (coperte non bersagliabili, Incorruttibile avversaria no), Scudo impedisce la distruzione, 1 danno a Struttura = 1 colpo, token Rottami in entrambi i modi in una propria lane legale (Marino/Monastero rispettati, altrimenti nessun token). Mina a elettroni Zap: costo al posizionamento, massimo una trappola per Terreno, attacco annullato come Confinamento, sospensione anche se Scudo previene il danno, Sorpassare non la innesca. Serie S.Z. è Ingegnere di tipo (conta per Fonderia BioTech) ma non ha Upgrade. Prototipo: controllo avversario permanente, attacco in corso annullato, qualsiasi lane ignorando identità (Marino/Monastero rispettati), mal d'evocazione; Drenaggio solo per quel combattimento; danno riflesso solo sul danno al giocatore. Stazione: lane laterali adiacenti; Cavaliere di Kryo attacca sempre frontale. Monastero di W.B.: seconda scoperta illegale anche da effetti/token/rianimazione; uscire da una Struttura è bloccato se creerebbe la seconda scoperta; scoperta forzata (Struttura distrutta, sospensione) sposta l'eccesso in un'altra lane legale o al cimitero. W.B.: bonus globali solo a scoperte, avversarie incluse, sé escluso, Robot Spirito altrui prende entrambi i bonus; Doppio colpo permanente se entra nel Monastero. Sito Test Mine Radnite: Prione a ogni creatura evocata/creata lì; ogni Sito attaccato da/verso (Sorpassare incluso) innesca una volta per attaccante, counter rimossi con cap ai rimasti, più attaccanti innescano ciascuno, difensori no; danno e Prione a fine fase di combattimento, Prione anche con 0 counter rimossi o danno prevenuto da Scudo. Axis 001: costo aggiuntivo pagato alla giocata anche se counterata, sacrificio di una propria creatura Robot o Bioguerriero coperta o scoperta. Fante luriano: innesco alla scelta come difensore su Luria, cumulativo. Cavaliere di Kryo: difensore scelto dall'avversario; marcatura legata alla copia di Kryo; controllo per 2 turni quando la seconda distruzione della creatura marcata avverrebbe (ritorno a fine del prossimo turno del controllore di Kryo, lane originale se legale); danno diretto limitato a vita avversaria meno 1. Fede: contatore a fine turno del proprietario del Terreno, 2 turni senza distruzioni in lane = Credente, 3 totali = Devoto, una distruzione in lane (morte, sacrificio o Struttura distrutta) resetta ad Agnostico, zero creature o Terreno perso = Fede cade; nessun effetto proprio per ora. Foresta degli spiriti animali non è più inerte: esistono creature Spirito (W.B., Cavaliere di Kryo). Decisioni Leonardo 2026-12-21 applicate a fonte testi e simulatore-kill-v2: Ominopoli costo 0/produce 2 Mente (2 dal bilanciamento 2026-12-22); Biblioliblioteca concede Risveglio (regolamento 7.29), da non confondere con la Magia normale Rianimare; Comitato 3 secondo regolamento 7.2 (tre proprie creature scoperte diverse da Re omino, tipo in comune, spostate ignorando l'identità di mana, niente furto di controllo, protezione finché un membro resta sotto controllo); Cava di cristalli ospita qualsiasi elemento; Cubo di carne sottotipo Carne (non Token Carne).",
  "proxy_pool": {
   "Luce": "POOL LUCE AMPLIATO 2026-12-21 (set 15 carte): creature Luce Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo (Spirito, Trascendenza), Predicatore (Fede), W.B. Monaco d'alluminio (Meccanico/Luce, Robot Spirito) e Terreno Monastero di W.B. (1 Meccanico + 2 Luce). Esistono creature Spirito: Foresta degli spiriti animali può attivarsi. Resta assente una Struttura Luce propria. Lo starter Luce del simulatore usa Monastero/Stazione come splash Meccanico dichiarato per W.B.; lo starter Luce puro in starter_deck.py usa solo carte Luce/generiche.",
   "Meccanico": "POOL MECCANICO AMPLIATO 2026-12-21 (set 15 carte): creature Serie R.Z., Volontario Esperimento BioLib, Serie S.Z., Prototipo Biolib Mk Ultra, W.B. Monaco d'alluminio, Axis 001; Magie Kit di disassemblaggio e Mina a elettroni Zap; Terreni Stazione ferroviaria adiacente, Monastero di W.B. (anche Luce), Sito Test Mine Radnite (anche Sangue). Lo starter Meccanico del simulatore non usa più splash Botanico; lo starter Meccanico puro in starter_deck.py esclude Monastero/Sito/W.B. (splash).",
@@ -75,9 +75,112 @@
   "Agnostico": "Primo stato della Fede di un Terreno (0-1 turni senza distruzioni in lane). Vedi Fede.",
   "Credente": "Stato della Fede dopo 2 turni del proprietario senza distruzioni in quella lane. Vedi Fede.",
   "Devoto": "Stato della Fede dopo 3 turni totali del proprietario senza distruzioni in quella lane. Vedi Fede.",
-  "Bioguerriero": "Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot."
+  "Bioguerriero": "Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot.",
+  "Radura": "Il Terreno iniziale di ogni mazzo. Ogni mazzo contiene esattamente una Radura, dell'elemento che vuoi, e conta tra le 30 carte. Produce 2 mana di quell'elemento, ha 2 slot Struttura e nessun testo. In campo è un Terreno come gli altri: si può sostituire (regolamento 1.7 e 4.4)."
  },
  "carte": [
+  {
+   "name": "Radura di sangue",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "definitiva",
+   "iniziale": true
+  },
+  {
+   "name": "Radura di luce",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "definitiva",
+   "iniziale": true
+  },
+  {
+   "name": "Radura meccanica",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "definitiva",
+   "iniziale": true
+  },
+  {
+   "name": "Radura della mente",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Mente": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "definitiva",
+   "iniziale": true
+  },
+  {
+   "name": "Radura botanica",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "definitiva",
+   "iniziale": true
+  },
+  {
+   "name": "Radura generica",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Generico": 2
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "definitiva",
+   "iniziale": true
+  },
   {
    "name": "Praterie",
    "kind": "Terreno",
@@ -85,7 +188,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 1
+    "Botanico": 2
    },
    "slot_struttura": 3,
    "sottotipo": "",
@@ -101,7 +204,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 1
+    "Botanico": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -117,7 +220,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 1
+    "Botanico": 2
    },
    "slot_struttura": 3,
    "sottotipo": "",
@@ -149,7 +252,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 1
+    "Botanico": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -165,7 +268,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 2
+    "Botanico": 3
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -181,7 +284,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 1
+    "Botanico": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -248,7 +351,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Luce": 2
+    "Luce": 3
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -298,7 +401,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Meccanico": 1
+    "Meccanico": 2
    },
    "slot_struttura": 3,
    "sottotipo": "",
@@ -330,12 +433,12 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Meccanico": 3
+    "Meccanico": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Continuo — Le creature scoperte che controlli hanno +1/+1. Innesco — Alla fine del tuo turno, se controlli creature scoperte con attacco superiore a 3, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.",
+   "testo": "Continuo — Le creature scoperte in questa lane hanno +1/+1. Innesco — Alla fine del tuo turno, se controlli creature scoperte con attacco superiore a 3, in qualsiasi lane, scegli: distruggile tutte, oppure perdi 3 vita per ciascuna di esse.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -478,7 +581,7 @@
     "Botanico": 1,
     "Generico": 1
    },
-   "atk": 1,
+   "atk": 2,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -495,7 +598,7 @@
     "Botanico": 1,
     "Generico": 1
    },
-   "atk": 0,
+   "atk": 1,
    "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
@@ -528,7 +631,7 @@
    "cost": {
     "Botanico": 1
    },
-   "atk": 0,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -628,9 +731,9 @@
    "kind": "Creatura",
    "cost": {
     "Botanico": 2,
-    "Generico": 2
+    "Generico": 1
    },
-   "atk": 2,
+   "atk": 3,
    "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
@@ -1095,7 +1198,7 @@
    "cost": {
     "Botanico": 2
    },
-   "atk": 0,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -1265,9 +1368,9 @@
    "name": "Cannibale di pietra",
    "kind": "Creatura",
    "cost": {
-    "Generico": 4
+    "Generico": 5
    },
-   "atk": 3,
+   "atk": 2,
    "hp": 5,
    "produzione": {},
    "slot_struttura": 0,
@@ -1561,12 +1664,12 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Generico": 1
+    "Generico": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Produce 1 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.",
+   "testo": "Produce 2 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -1577,7 +1680,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 1
+    "Mente": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -1696,7 +1799,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 1
+    "Mente": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -1712,7 +1815,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 2
+    "Mente": 3
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -1877,7 +1980,7 @@
    "cost": {
     "Mente": 2
    },
-   "atk": 1,
+   "atk": 2,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -2290,12 +2393,12 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Sangue": 2
+    "Sangue": 3
    },
    "slot_struttura": 2,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — All'inizio del tuo turno, ogni creatura scoperta non Zombie in questa lane subisce 1 danno.",
+   "testo": "Terreno Marino e normale: può ospitare creature Marine e non Marine. Innesco — All'inizio del tuo turno, ogni creatura scoperta non Zombie in questa lane e nella lane avversaria di fronte subisce 1 danno.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2306,7 +2409,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Sangue": 1
+    "Sangue": 2
    },
    "slot_struttura": 3,
    "sottotipo": "",
@@ -2327,7 +2430,7 @@
    "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Innesco — All'inizio del tuo turno, ogni creatura scoperta in questa lane subisce 1 danno.",
+   "testo": "Innesco — All'inizio del tuo turno, ogni creatura scoperta in questa lane e nella lane avversaria di fronte subisce 1 danno.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2434,7 +2537,7 @@
    "cost": {
     "Sangue": 2
    },
-   "atk": 2,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -2566,7 +2669,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 4
+    "Botanico": 3
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -2645,7 +2748,7 @@
    "kind": "Creatura",
    "cost": {
     "Botanico": 4,
-    "Generico": 2
+    "Generico": 1
    },
    "atk": 6,
    "hp": 6,
@@ -2745,7 +2848,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Generico": 4
+    "Generico": 3
    },
    "slot_struttura": 3,
    "sottotipo": "",
@@ -2761,7 +2864,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Generico": 5
+    "Generico": 3
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -2777,12 +2880,12 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Generico": 1
+    "Generico": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "In fase Produzioni, produce 1 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.",
+   "testo": "In fase Produzioni, produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -2905,7 +3008,7 @@
    "cost": {
     "Sangue": 1
    },
-   "atk": 1,
+   "atk": 2,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -2922,7 +3025,7 @@
     "Sangue": 2,
     "Generico": 1
    },
-   "atk": 2,
+   "atk": 1,
    "hp": 3,
    "produzione": {},
    "slot_struttura": 0,
@@ -2955,7 +3058,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 4
+    "Botanico": 3
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -2968,9 +3071,10 @@
    "name": "Mecenate erbivoro",
    "kind": "Creatura",
    "cost": {
-    "Botanico": 3
+    "Botanico": 3,
+    "Generico": 1
    },
-   "atk": 3,
+   "atk": 2,
    "hp": 3,
    "produzione": {},
    "slot_struttura": 0,
@@ -3167,7 +3271,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Sangue": 1
+    "Sangue": 2
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -3198,10 +3302,10 @@
    "kind": "Creatura",
    "cost": {
     "Luce": 3,
-    "Generico": 1
+    "Generico": 2
    },
-   "atk": 4,
-   "hp": 4,
+   "atk": 3,
+   "hp": 3,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Umano Guerriero",
@@ -3214,9 +3318,10 @@
    "name": "Urlatore onesto",
    "kind": "Creatura",
    "cost": {
-    "Luce": 3
+    "Luce": 3,
+    "Generico": 1
    },
-   "atk": 3,
+   "atk": 1,
    "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
@@ -3393,7 +3498,7 @@
     "Mente": 1,
     "Generico": 1
    },
-   "atk": 1,
+   "atk": 2,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -3422,7 +3527,7 @@
    "kind": "Creatura",
    "cost": {
     "Luce": 1,
-    "Generico": 1
+    "Generico": 2
    },
    "atk": 0,
    "hp": 1,
@@ -3430,7 +3535,7 @@
    "slot_struttura": 0,
    "sottotipo": "Omino",
    "difensiva": false,
-   "testo": "Innesco — Quando questa creatura entra in campo, scegli uno: un Omino bersaglio che controlli diventa Indistruttibile finché resta in campo; oppure tutti gli Omini scoperti che controlli hanno un counter +1/+1; oppure rianima un Omino dal tuo cimitero in un Terreno legale.",
+   "testo": "Innesco — Quando questa creatura entra in campo, scegli uno: un Omino bersaglio che controlli diventa Indistruttibile finché resta in campo; oppure tutti gli Omini scoperti che controlli in questa lane, compreso questo, prendono un counter +1/+1; oppure rianima un Omino dal tuo cimitero in un Terreno legale.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -3468,7 +3573,7 @@
    "name": "Omino del bene",
    "kind": "Creatura",
    "cost": {},
-   "atk": 3,
+   "atk": 2,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -3502,7 +3607,7 @@
    "cost": {
     "Generico": 2
    },
-   "atk": 0,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -3516,7 +3621,7 @@
    "name": "Omino fantasma",
    "kind": "Creatura",
    "cost": {},
-   "atk": 0,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -3598,12 +3703,12 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Mente": 1
+    "Mente": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Costo di gioco: 0. Produce 1 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.",
+   "testo": "Costo di gioco: 0. Produce 2 Mente, 2 slot Struttura. Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -3852,7 +3957,7 @@
    "kind": "Creatura",
    "cost": {
     "Luce": 3,
-    "Generico": 3
+    "Generico": 5
    },
    "atk": 6,
    "hp": 6,
@@ -3871,7 +3976,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Luce": 3
+    "Luce": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -3887,7 +3992,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Luce": 4
+    "Luce": 3
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -3968,7 +4073,7 @@
    "cost": {
     "Generico": 1
    },
-   "atk": 0,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -3998,9 +4103,10 @@
    "name": "Cervo felice",
    "kind": "Creatura",
    "cost": {
-    "Luce": 2
+    "Luce": 2,
+    "Generico": 1
    },
-   "atk": 2,
+   "atk": 1,
    "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
@@ -4129,10 +4235,9 @@
    "name": "Prototipo Biolib Mk Ultra: Insuccesso",
    "kind": "Creatura",
    "cost": {
-    "Meccanico": 3,
-    "Generico": 1
+    "Meccanico": 3
    },
-   "atk": 5,
+   "atk": 6,
    "hp": 3,
    "produzione": {},
    "slot_struttura": 0,
@@ -4149,7 +4254,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Meccanico": 1
+    "Meccanico": 2
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -4165,8 +4270,8 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Meccanico": 1,
-    "Luce": 2
+    "Luce": 1,
+    "Meccanico": 1
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -4199,8 +4304,8 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Meccanico": 1,
-    "Sangue": 1
+    "Meccanico": 2,
+    "Sangue": 2
    },
    "slot_struttura": 0,
    "sottotipo": "",
@@ -4232,7 +4337,7 @@
     "Generico": 1,
     "Luce": 1
    },
-   "atk": 2,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
@@ -4246,10 +4351,10 @@
    "name": "Cavaliere di Dyo",
    "kind": "Creatura",
    "cost": {
-    "Generico": 2,
+    "Generico": 3,
     "Luce": 1
    },
-   "atk": 2,
+   "atk": 1,
    "hp": 3,
    "produzione": {},
    "slot_struttura": 0,
@@ -4264,10 +4369,10 @@
    "kind": "Creatura",
    "cost": {
     "Luce": 2,
-    "Generico": 1
+    "Generico": 2
    },
-   "atk": 3,
-   "hp": 2,
+   "atk": 2,
+   "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Spirito",
@@ -4282,7 +4387,7 @@
    "cost": {
     "Luce": 1
    },
-   "atk": 0,
+   "atk": 1,
    "hp": 1,
    "produzione": {},
    "slot_struttura": 0,

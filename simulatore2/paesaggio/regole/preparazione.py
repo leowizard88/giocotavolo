@@ -32,6 +32,8 @@ def valida_mazzo(nomi, carte, formato):
             massimo = 4
         if n > massimo:
             raise AzioneIllegale(f"1.4: {n} copie di {nome}, massimo {massimo}")
+    if formato.radura and (n := sum(q for nome, q in conta.items() if carte[nome].iniziale)) != 1:
+        raise AzioneIllegale(f"1.4: ogni mazzo contiene esattamente una Radura, qui ce ne sono {n}")
 
 
 def prepara_partita(formato, carte, mazzi, scelte_iniziali, seme, primo=None):
@@ -44,6 +46,8 @@ def prepara_partita(formato, carte, mazzi, scelte_iniziali, seme, primo=None):
         nomi = [carte[n].nome for n in mazzi[g]]
         if carte[nome_t].nome not in nomi or carte[nome_t].tipo != "Terreno":
             raise AzioneIllegale(f"1.7: {nome_t} non è un Terreno del mazzo")
+        if formato.radura and not carte[nome_t].iniziale:
+            raise AzioneIllegale(f"1.7: si comincia dalla Radura, non da {nome_t}")
         if formato.max_iniziale and sum(carte[nome_t].produzione.values()) > formato.max_iniziale:
             raise AzioneIllegale(f"1.7 (variante): il Terreno iniziale produce al massimo {formato.max_iniziale} mana")
         nomi.remove(carte[nome_t].nome)

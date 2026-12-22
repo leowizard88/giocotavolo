@@ -365,7 +365,7 @@ def test_fantasma_della_spazzatura_attacco_fino_a_piu_3():
     for _ in range(5):
         gioca(p, 0, "Pietra di Pulsar")
         risolvi_cima(p)
-    assert attacco(f) == 4                                      # 1 + 3, non di più
+    assert attacco(f) == f.carta.attacco + 3                    # non di più
 
 
 def test_fantasma_della_spazzatura_non_conta_le_magie_avversarie():
@@ -373,7 +373,7 @@ def test_fantasma_della_spazzatura_non_conta_le_magie_avversarie():
     f = crea(p, 0, 0, "Fantasma della spazzatura")
     p.giocatore_di_turno = 1
     gioca(p, 1, "Pietra di Pulsar")
-    assert attacco(f) == 1
+    assert attacco(f) == f.carta.attacco
 
 
 def test_soldato_di_pietra_incorruttibile_e_cristallo_alla_morte():
@@ -611,20 +611,13 @@ def test_porta_sul_futuro_con_il_mazzo_non_finito_non_vinci():
 
 # ---- Lo starter intero -----------------------------------------------------------------------
 
-STARTER = {"Agorà dell'agape": 1, "Cava di cristalloidi": 1, "Citta del risentimento": 1,
-           "Lago di ghiacciavite": 1, "Monti dei miracoli": 1, "Neroinina di Gulliver": 1,
-           "Viadotto qualunque": 1, "Sala studi": 1, "Torre di controllo": 1, "Anziano": 1,
-           "Drago volante dei novi pensieri": 2, "Fantamasma": 3, "Fantasma della spazzatura": 3,
-           "Soldato di pietra": 1, "Stregone della solitudine": 1, "Studioso generico": 2, "Bomba mentale": 1,
-           "Endocanalizzatore": 1, "Inciampare": 1, "Manipolazione": 1, "Multa mentale": 1,
-           "Pietra di Howller": 1, "Pietra di Pulsar": 1, "Porta sul futuro": 1}
-
 
 def test_lo_starter_mente_e_legale_e_implementato():
     from paesaggio.carte.registro import verifica_mazzo
     from paesaggio.config import FormatoPartita
+    from paesaggio.esperimenti.mazzi import mazzo_starter
     from paesaggio.regole.preparazione import valida_mazzo
-    nomi = [n for n, k in STARTER.items() for _ in range(k)]
+    nomi, _ = mazzo_starter("Mente")
     assert len(nomi) == 30
     valida_mazzo(nomi, CARTE, FormatoPartita())
     verifica_mazzo(nomi + ["Fossa Aberrante", "Cristallo di mana"], CARTE)

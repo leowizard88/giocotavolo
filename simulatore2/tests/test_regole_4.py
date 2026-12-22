@@ -74,7 +74,7 @@ def test_4_3_produce_dal_turno_dopo():
     assert p.giocatori[0].mana == {}
     p.turno += 2
     produci(p, 0)
-    assert p.giocatori[0].mana == {"Botanico": 1}
+    assert p.giocatori[0].mana == {"Botanico": 2}
 
 
 def test_4_4_sostituzione():

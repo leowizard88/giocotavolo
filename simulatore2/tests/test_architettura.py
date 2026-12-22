@@ -180,14 +180,14 @@ def test_continuo_aura_vale_per_le_scoperte_e_finche_la_sorgente_e_in_campo(regi
     a = p.metti_creatura(0, 0, CARTE["Maiale"])
     b = p.metti_creatura(0, 0, CARTE["Maiale"])
     emetti(p, Evento("qualcosa"))
-    assert attacco(a) == 2 and vita_massima(a) == 2
+    assert attacco(a) == a.carta.attacco + 1 and vita_massima(a) == a.carta.vita + 1
     s.coperte.append(b)
     b.coperta_da = s.uid                      # 8.1: una coperta non riceve l'aura
     emetti(p, Evento("qualcosa"))
-    assert attacco(b) == 1 and attacco(a) == 2
+    assert attacco(b) == b.carta.attacco and attacco(a) == a.carta.attacco + 1
     campo._cade(p, s)
     emetti(p, Evento("qualcosa"))
-    assert attacco(a) == 1 and vita_massima(a) == 1
+    assert attacco(a) == a.carta.attacco and vita_massima(a) == a.carta.vita
 
 
 def test_continuo_puo_dare_keyword(registro_pulito):
@@ -218,4 +218,4 @@ def test_continuo_non_si_somma_a_se_stesso_a_ogni_evento(registro_pulito):
     cr = p.metti_creatura(0, 0, CARTE["Maiale"])
     for _ in range(5):
         emetti(p, Evento("qualcosa"))
-    assert attacco(cr) == 2
+    assert attacco(cr) == cr.carta.attacco + 1

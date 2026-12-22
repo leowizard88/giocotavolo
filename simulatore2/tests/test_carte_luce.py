@@ -105,9 +105,9 @@ def test_angelus_novus_sotto_10_prima_del_danno_letale_resti_a_1():
 
 def test_angelus_novus_protegge_anche_dal_danno_diretto_in_combattimento():
     p = base()
-    p.giocatori[0].vita = 5
+    p.giocatori[0].vita = 3
     crea(p, 0, 0, "Angelus Novus")
-    att = crea(p, 1, 0, "Paladino di Combrance")                    # 4 danni
+    att = crea(p, 1, 0, "Paladino di Combrance")                    # 3 danni
     p.giocatore_di_turno, p.fase = 1, "combattimento"
     svolgi_combattimento(p, [DichiarazioneAttacco(att.uid, 0)], {})
     assert p.giocatori[0].vita == 1 and p.esito is None
@@ -165,11 +165,11 @@ def test_paladino_di_combrance_entra_con_scudo():
 
 def test_urlatore_onesto_da_piu_uno_attacco_agli_umani_scoperti_propri():
     p = base()
-    ur = crea(p, 0, 0, "Urlatore onesto")                           # Umano 3/2 anche lui
+    ur = crea(p, 0, 0, "Urlatore onesto")                           # Umano 1/2 anche lui
     pal = crea(p, 0, 0, "Paladino di Combrance")                    # Umano
     mai = crea(p, 0, 0, "Maiale")                                   # Bestia
     nem = crea(p, 1, 0, "Urlatore onesto")
-    assert attacco(ur) == 4 and attacco(pal) == 5 and attacco(mai) == mai.carta.attacco and attacco(nem) == 4
+    assert attacco(ur) == 2 and attacco(pal) == 4 and attacco(mai) == mai.carta.attacco and attacco(nem) == 2
 
 
 # ---- Akranos sovrano dei cieli --------------------------------------------------------
@@ -182,7 +182,7 @@ def test_akranos_gli_altri_attaccanti_luce_hanno_piu_uno_fino_a_fine_turno():
     p.fase = "combattimento"
     svolgi_combattimento(p, [DichiarazioneAttacco(ak.uid, 0), DichiarazioneAttacco(pal.uid, 1),
                              DichiarazioneAttacco(mai.uid, 2)], {})
-    assert (attacco(pal), vita_massima(pal)) == (5, 5)
+    assert (attacco(pal), vita_massima(pal)) == (pal.carta.attacco + 1, pal.carta.vita + 1)
     assert (attacco(mai), vita_massima(mai)) == (mai.carta.attacco, mai.carta.vita)
     assert (attacco(ak), vita_massima(ak)) == (6, 6)                # "gli altri": Akranos non si potenzia
 
@@ -287,10 +287,10 @@ def test_foresta_degli_spiriti_animali_continuo_spirito_coperta_potenzia_un_anim
     p = base("Foresta degli spiriti animali")
     cervo = crea(p, 0, 0, "Cervo felice")
     k = crea(p, 0, 0, "Cavaliere di Kryo")
-    assert (attacco(cervo), vita_massima(cervo)) == (2, 2)
+    assert (attacco(cervo), vita_massima(cervo)) == (1, 2)
     copri(p, k)
     emetti(p, Evento("inizio_fase", {"fase": "x", "giocatore": 0}))
-    assert (attacco(cervo), vita_massima(cervo)) == (3, 3)
+    assert (attacco(cervo), vita_massima(cervo)) == (2, 3)
 
 
 def test_foresta_degli_spiriti_animali_senza_animali_non_fa_nulla():
@@ -298,7 +298,7 @@ def test_foresta_degli_spiriti_animali_senza_animali_non_fa_nulla():
     k = crea(p, 0, 0, "Cavaliere di Kryo")
     copri(p, k)
     emetti(p, Evento("inizio_fase", {"fase": "x", "giocatore": 0}))
-    assert attacco(k) == 3
+    assert attacco(k) == k.carta.attacco
 
 
 def test_foresta_degli_spiriti_animali_innesco_cura_pari_al_danno_diretto_di_un_animale_spirito():
@@ -352,7 +352,7 @@ def test_sentiero_dei_miracoli_produce_un_elemento_a_scelta():
     p.giocatori[0].lane[1].terreno = None
     p.giocatori[0].lane[2].terreno = None
     produci(p, 0)
-    assert p.giocatori[0].mana == {"Mente": 1}
+    assert p.giocatori[0].mana == {"Mente": 2}
 
 
 def test_sentiero_dei_miracoli_ospita_creature_di_qualsiasi_identita():
@@ -598,6 +598,7 @@ def test_kryo_attacca_di_nuovo_la_marcata_la_controlla_per_due_turni_una_volta_s
     p = base()
     k = crea(p, 0, 0, "Cavaliere di Kryo")
     dif = crea(p, 1, 0, "Maiale")
+    dif.attacco_perm = -dif.carta.attacco                   # Kryo ha 1 vita: qui deve sopravvivere allo scambio
     _kryo_contro(p, dif)
     _kryo_contro(p, dif)
     assert dif.controllore == 0 and p.trova(dif.uid) is dif and k.dati["controllo_usato"]

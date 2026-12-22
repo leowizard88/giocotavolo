@@ -2,8 +2,10 @@
 
 Si giocano molte partite tra mazzi casuali di un solo elemento; poi una regressione lineare stima quanti punti di
 vittoria vale una copia di ogni carta, a parità del resto del mazzo."""
+import itertools
 import math
 import random
+from collections import Counter
 from dataclasses import dataclass
 
 from ..config import FormatoPartita
@@ -14,29 +16,34 @@ from .formato import _massimo_copie
 
 GENERICO = "Generico"
 GRUPPI = ELEMENTI + (GENERICO,)
+COPPIE = tuple("+".join(x) for x in itertools.combinations(ELEMENTI, 2))       # mazzi a due colori: "Sangue+Luce"
+TERNE = tuple("+".join(x) for x in itertools.combinations(ELEMENTI, 3))
 TERRENI = (5, 9)
 TEMPERATURA = 1.0            # punti di valore che moltiplicano per e la probabilità di entrare in un mazzo competitivo
 MIN_CREATURE = 10
 
 
+def colori(gruppo):
+    """Gli elementi di un gruppo: nessuno per Generico, più di uno per un mazzo misto ("Sangue+Luce")."""
+    return frozenset() if gruppo == GENERICO else frozenset(gruppo.split("+"))
+
+
+def radura_di(elemento, carte):
+    """La Radura di quell'elemento (1.7)."""
+    return min(c.nome for c in carte.values() if c.iniziale and not c.fuori_mazzo and elemento in c.produzione)
+
+
 def candidati(gruppo, carte):
-    """(Terreni, altre carte) che un mazzo di quel solo elemento può usare. Le carte generiche stanno in ogni gruppo;
-    il gruppo Generico può usare ogni Terreno, perché le creature generiche stanno in ogni lane (4.13)."""
-    uniche = {c.nome: c for c in carte.values() if not c.fuori_mazzo}
+    """(Terreni, altre carte) che un mazzo di quegli elementi può usare, senza le Radure. Le carte generiche stanno in
+    ogni gruppo; il gruppo Generico può usare ogni Terreno, perché le creature generiche stanno in ogni lane (4.13)."""
+    suoi = colori(gruppo)
+    uniche = {c.nome: c for c in carte.values() if not c.fuori_mazzo and not c.iniziale}
     ordinate = [uniche[n] for n in sorted(uniche)]
     if gruppo == GENERICO:
         return ([c for c in ordinate if c.tipo == "Terreno"],
                 [c for c in ordinate if c.tipo != "Terreno" and not c.identita])
-    return ([c for c in ordinate if c.tipo == "Terreno" and (gruppo in c.identita or not c.identita)],
-            [c for c in ordinate if c.tipo != "Terreno" and c.identita <= {gruppo}])
-
-
-def terreno_iniziale(gruppo, nomi, carte, rng=None):
-    """Il Terreno del mazzo che produce più mana utile (dell'elemento del gruppo); a parità, il totale più alto."""
-    def utile(n):
-        p = carte[n].produzione
-        return (p.get(gruppo, 0) if gruppo != GENERICO else sum(p.values()), sum(p.values()), n)
-    return max((n for n in nomi if carte[n].tipo == "Terreno"), key=utile)
+    return ([c for c in ordinate if c.tipo == "Terreno" and (suoi & c.identita or not c.identita)],
+            [c for c in ordinate if c.tipo != "Terreno" and c.identita <= suoi])
 
 
 def _estrai(rng, lista, valori):
@@ -60,35 +67,72 @@ def _puo_iniziare(c, gruppo, massimo):
     return (gruppo == GENERICO or gruppo in c.identita) and (not massimo or sum(c.produzione.values()) <= massimo)
 
 
-def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0):
+def _aggiungi_carte(nomi, altre, rng, n, terreni, valori):
+    """Riempie il mazzo fino a n carte: almeno MIN_CREATURE creature, copie casuali entro i limiti (1.4)."""
+    creature = _estrai(rng, [c for c in altre if c.tipo == "Creatura"], valori)
+    resto = _estrai(rng, [c for c in altre if c.tipo != "Creatura"], valori)
+    n_creature = rng.randint(MIN_CREATURE, min(n - terreni, 20))
+    minimo = 1 if valori is None else 3
+    for lista, limite in ((creature, terreni + n_creature), (resto, n), (creature, n)):
+        for c in lista:
+            if len(nomi) >= limite:
+                break
+            if c.nome not in nomi:
+                nomi += [c.nome] * min(rng.randint(minimo if _massimo_copie(c) > 1 else 1, _massimo_copie(c)),
+                                       limite - len(nomi))
+    return nomi
+
+
+def richiesta_di_mana(nomi, carte):
+    """{elemento: pallini di quell'elemento nei costi del mazzo}."""
+    conta = Counter()
+    for x in nomi:
+        conta.update({e: n for e, n in carte[x].costo.items() if e in ELEMENTI})
+    return conta
+
+
+def _terreni_misti(suoi, terreni, altre_carte, carte, k, rng, valori):
+    """k Terreni divisi fra i colori in proporzione ai costi del mazzo (metodo D'Hondt), Radura compresa: comincia dal
+    colore più richiesto. Un Terreno su quattro è libero, come farebbe chi vuole una carta per il suo testo."""
+    chiede = richiesta_di_mana(altre_carte, carte)
+    primo = max(sorted(suoi), key=lambda e: chiede[e])
+    scelti, fonti = [radura_di(primo, carte)], Counter({primo: 1})
+    ordine = _estrai(rng, terreni, valori)
+    while len(scelti) < k:
+        serve = max(sorted(suoi), key=lambda e: (max(chiede[e], 1) / (fonti[e] + 1)))
+        libero = rng.random() < 0.25
+        c = next((c for c in ordine if libero or serve in c.identita), ordine[0])
+        ordine.remove(c)
+        scelti.append(c.nome)
+        fonti.update(c.identita & suoi)
+    return scelti
+
+
+def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0, radura=True):
     """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4). Con
-    `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie."""
+    `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie.
+    Con `radura` il Terreno iniziale è la Radura (1.7) e conta fra i Terreni. Un gruppo misto la vuole."""
     terreni, altre = candidati(gruppo, carte)
     k = rng.randint(TERRENI[0], min(TERRENI[1], len(terreni)))
+    if len(colori(gruppo)) > 1:
+        resto = _aggiungi_carte([], altre, rng, n - k, 0, valori)
+        scelti = _terreni_misti(colori(gruppo), terreni, resto, carte, k, rng, valori)
+        return scelti + resto, scelti[0]
+    if radura:
+        iniziale = radura_di(gruppo, carte)
+        nomi = [iniziale] + [c.nome for c in _estrai(rng, terreni, valori)[:k - 1]]
+        return _aggiungi_carte(nomi, altre, rng, n, k, valori), iniziale
     if gruppo != GENERICO or max_iniziale:
         propri = [c for c in terreni if _puo_iniziare(c, gruppo, max_iniziale)]
         primo = _estrai(rng, propri, valori)[0]
         scelti = [primo] + _estrai(rng, [c for c in terreni if c is not primo], valori)[:k - 1]
     else:
         scelti = _estrai(rng, terreni, valori)[:k]
-    nomi = [c.nome for c in scelti]
     # senza valori il Terreno iniziale è estratto tra i propri: se fosse sempre il più ricco, il suo effetto non si
     # potrebbe separare dal valore della carta
     iniziali = [c for c in scelti if _puo_iniziare(c, gruppo, max_iniziale)]
     iniziale = rng.choice(iniziali).nome if valori is None else _iniziale_di_valore(gruppo, iniziali, valori)
-    creature = [c for c in altre if c.tipo == "Creatura"]
-    resto = [c for c in altre if c.tipo != "Creatura"]
-    creature, resto = _estrai(rng, creature, valori), _estrai(rng, resto, valori)
-    n_creature = rng.randint(MIN_CREATURE, min(n - k, 20))
-    minimo = 1 if valori is None else 3
-    for lista, limite in ((creature, k + n_creature), (resto, n), (creature, n)):
-        for c in lista:
-            if len(nomi) >= limite:
-                break
-            if c.nome not in nomi:
-                nomi += [c.nome] * min(rng.randint(minimo if _massimo_copie(c) > 1 else 1, _massimo_copie(c)),
-                                         limite - len(nomi))
-    return nomi, iniziale
+    return _aggiungi_carte([c.nome for c in scelti], altre, rng, n, k, valori), iniziale
 
 
 def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI, valori=None,
@@ -100,8 +144,8 @@ def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, grup
     for i in range(partite):
         rng = random.Random(f"casuali {seme} {i}")
         g = (rng.choice(gruppi), rng.choice(gruppi))
-        mazzi = tuple(mazzo_casuale(x, pool, rng, valori=valori and valori[x], max_iniziale=formato.max_iniziale)
-                      for x in g)
+        mazzi = tuple(mazzo_casuale(x, pool, rng, valori=valori and valori[x], max_iniziale=formato.max_iniziale,
+                                    radura=formato.radura) for x in g)
         out.append(Compito(formato, mazzi, seme * 1_000_003 + i, ia, carte=carte, contesto=contesto,
                            etichetta=g))
     return out
@@ -174,7 +218,9 @@ class ValoreCarta:
 
 def _regressione_gruppo(partite, gruppo):
     """({variabile: (punti, margine)}, {variabile: mazzi}, {variabile: copie}) per i mazzi del gruppo: "c:nome" le
-    copie nel mazzo, "i:nome" il Terreno iniziale, più chi inizia e il gruppo avversario."""
+    copie nel mazzo, "i:nome" il Terreno iniziale, più chi inizia e il gruppo avversario. Le Radure
+    restano fuori: ogni mazzo ne ha una, e una colonna costante renderebbe la stima indeterminata."""
+    senza = {c.nome for c in carte_predefinite().values() if c.iniziale}
     righe, presenze, copie = [], {}, {}
     for p in partite:
         if p["vincitore"] is None:
@@ -185,7 +231,9 @@ def _regressione_gruppo(partite, gruppo):
             x = {}
             for n in p["mazzi"][s]:
                 x["c:" + n] = x.get("c:" + n, 0) + 1
-            if "iniziali" in p:
+            for n in senza:
+                x.pop("c:" + n, None)
+            if "iniziali" in p and p["iniziali"][s] not in senza:
                 x["i:" + p["iniziali"][s]] = 1
             for k, v in x.items():
                 presenze[k] = presenze.get(k, 0) + 1
@@ -252,12 +300,10 @@ def valori_competitivi(partite, gruppi=GRUPPI):
 
 
 def mazzo_migliore(valori, gruppo, carte, terreni=7, creature=12, n=30):
-    """(nomi, Terreno iniziale): il mazzo con le carte di valore più alto, con almeno `creature` creature."""
-    ordine = sorted(valori, key=lambda v: (-v.punti, v.nome))
-    elenco_t = [v.nome for v in ordine if carte[v.nome].tipo == "Terreno"]
-    nomi = elenco_t[:terreni]
-    if gruppo != GENERICO and not any(gruppo in carte[x].identita for x in nomi):
-        nomi[-1] = next(x for x in elenco_t if gruppo in carte[x].identita)
+    """(nomi, Terreno iniziale): la Radura e le carte di valore più alto, con almeno `creature` creature."""
+    ordine = [v for v in sorted(valori, key=lambda v: (-v.punti, v.nome)) if not carte[v.nome].iniziale]
+    nomi = [radura_di(gruppo, carte)]
+    nomi += [v.nome for v in ordine if carte[v.nome].tipo == "Terreno"][:terreni - 1]
     altre = [v.nome for v in ordine if carte[v.nome].tipo != "Terreno"]
 
     def riempi(elenco, limite):
@@ -266,4 +312,4 @@ def mazzo_migliore(valori, gruppo, carte, terreni=7, creature=12, n=30):
                 nomi.append(x)
     riempi([x for x in altre if carte[x].tipo == "Creatura"], terreni + creature)
     riempi(altre, n)
-    return nomi, terreno_iniziale(gruppo, nomi, carte)
+    return nomi, nomi[0]

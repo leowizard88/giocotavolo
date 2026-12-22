@@ -76,24 +76,24 @@ def test_boschi_di_sempricerna_niente_vegetale_con_strutture():
 def test_boschi_di_sempricerna_un_umano_toglie_un_mana():
     p = base()
     terreno(p, 0, 0, "Boschi di sempricerna")
-    assert produzione(p, 0, 0) == {"Botanico": 4}
-    crea(p, 0, 0, "Mecenate erbivoro")
     assert produzione(p, 0, 0) == {"Botanico": 3}
+    crea(p, 0, 0, "Mecenate erbivoro")
+    assert produzione(p, 0, 0) == {"Botanico": 2}
 
 
 def test_campi_giurati_agricoltore_da_un_mana_in_piu():
     p = base()
     terreno(p, 0, 0, "Campi giurati")
-    assert produzione(p, 0, 0) == {"Botanico": 1}
-    crea(p, 0, 0, "Agricoltore solitario")
     assert produzione(p, 0, 0) == {"Botanico": 2}
+    crea(p, 0, 0, "Agricoltore solitario")
+    assert produzione(p, 0, 0) == {"Botanico": 3}
 
 
 def test_campi_giurati_agricoltore_in_un_altra_lane_non_conta():
     p = base()
     terreno(p, 0, 0, "Campi giurati")
     crea(p, 0, 1, "Agricoltore solitario")
-    assert produzione(p, 0, 0) == {"Botanico": 1}
+    assert produzione(p, 0, 0) == {"Botanico": 2}
 
 
 def test_campo_agricolo_vegetale_con_agricoltore():
@@ -343,7 +343,7 @@ def test_fauno_performativo_ciclo_1():
 def test_maiale_nessuna_abilita():
     p = base()
     m = campo.entra_creatura(p, 0, CARTE["Maiale"], 0)
-    assert (attacco(m), vita_massima(m)) == (1, 1)
+    assert (attacco(m), vita_massima(m)) == (2, 1)
 
 
 def test_malumaca_muore_cristallo_oppure_vegetale():
@@ -364,9 +364,9 @@ def test_mecenate_erbivoro_altre_botaniche_scoperte_nella_lane():
     bot = crea(p, 0, 0, "Maiale")
     altra_lane = crea(p, 0, 1, "Maiale")
     emetti(p, Evento("x"))
-    assert (attacco(bot), vita_massima(bot)) == (2, 2)
-    assert (attacco(me), vita_massima(me)) == (3, 3)           # non se stesso
-    assert (attacco(altra_lane), vita_massima(altra_lane)) == (1, 1)
+    assert (attacco(bot), vita_massima(bot)) == (3, 2)
+    assert (attacco(me), vita_massima(me)) == (2, 3)           # non se stesso
+    assert (attacco(altra_lane), vita_massima(altra_lane)) == (2, 1)
 
 
 def test_mecenate_erbivoro_non_buffa_le_non_botaniche_ne_le_coperte():
@@ -377,16 +377,16 @@ def test_mecenate_erbivoro_non_buffa_le_non_botaniche_ne_le_coperte():
     s.coperte.append(coperta)
     coperta.coperta_da = s.uid
     emetti(p, Evento("x"))
-    assert attacco(coperta) == 1
+    assert attacco(coperta) == coperta.carta.attacco
 
 
 def test_negania_dei_fiori_un_mana_in_piu_non_si_cumula():
     p = base()
     crea(p, 0, 0, "Negania dei Fiori")
-    assert produzione(p, 0, 0) == {"Botanico": 2}
+    assert produzione(p, 0, 0) == {"Botanico": 3}
     crea(p, 0, 0, "Negania dei Fiori")
-    assert produzione(p, 0, 0) == {"Botanico": 2}
-    assert produzione(p, 0, 1) == {"Botanico": 1}
+    assert produzione(p, 0, 0) == {"Botanico": 3}
+    assert produzione(p, 0, 1) == {"Botanico": 2}
 
 
 def test_negania_dei_fiori_solo_su_terreno_solo_botanico():
@@ -612,19 +612,13 @@ def test_cubo_di_pseudohumus_non_scatta_per_abilita_proprie():
 
 # ---- Lo starter intero -----------------------------------------------------------------
 
-STARTER = {"Boschi di sempricerna": 1, "Campi giurati": 1, "Campo agricolo": 1, "Mercato": 1, "Praterie": 1,
-           "Serra di Yuva": 1, "Falciatore per disabilitazioni": 1, "Fontana della beatitudine": 1,
-           "Sede del seme": 1, "Agricoltore solitario": 3, "Blob di liane": 1, "Fantasma silvestre": 1,
-           "Fauno performativo": 1, "Maiale": 2, "Malumaca": 2, "Mecenate erbivoro": 2, "Negania dei Fiori": 2,
-           "Piccolo uomo verdura": 2, "Banca della memoria": 1, "Cubo d'erba": 1, "Lilla oscuro": 1,
-           "Ritorno all'humus": 1, "Taglio viperico": 1}
-
 
 def test_lo_starter_botanico_e_legale_e_implementato():
     from paesaggio.carte.registro import verifica_mazzo
     from paesaggio.config import FormatoPartita
+    from paesaggio.esperimenti.mazzi import mazzo_starter
     from paesaggio.regole.preparazione import valida_mazzo
-    nomi = [n for n, k in STARTER.items() for _ in range(k)]
+    nomi, _ = mazzo_starter("Botanico")
     assert len(nomi) == 30
     valida_mazzo(nomi, CARTE, FormatoPartita())
     verifica_mazzo(nomi + ["Cristallo di mana", "Cubo di pseudohumus"], CARTE)

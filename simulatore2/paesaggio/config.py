@@ -10,6 +10,7 @@ class FormatoPartita:
     extra_secondo: int = 1       # 1.7
     primo_pesca: bool = True     # 1.8
     limite_mano: int = 6         # 1.9
+    radura: bool = True          # 1.4 e 1.7: ogni mazzo ha una Radura e comincia da quella (False: regola di prima)
     max_iniziale: int = 0        # variante di 1.7: mana massimo del Terreno iniziale (0: nessun limite)
     rampa: int = 0               # variante di 4.3: mana massimo al primo turno proprio, poi +1 a turno (0: nessuno)
     attacco_stanca: bool = False  # variante di 5.8: chi ha attaccato non difende nel turno avversario dopo

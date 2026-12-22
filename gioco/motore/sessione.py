@@ -63,6 +63,7 @@ def descrivi_carta(c):
             "attacco": c.attacco, "vita": c.vita, "produzione": dict(c.produzione), "slot": c.slot,
             "sottotipi": list(c.sottotipi), "testo": c.testo, "identita": sorted(c.identita),
             "keyword": sorted(c.keyword_stampate), "leggendaria": c.leggendaria, "difensiva": c.difensiva,
+            "iniziale": c.iniziale,
             "token": c.fuori_mazzo, "copie": 1 if c.leggendaria or c.tipo in ("Terreno", "Struttura") else 4}
 
 
@@ -80,8 +81,8 @@ def valida(nomi, terreno):
     carte = carte_predefinite()
     try:
         valida_mazzo(nomi, carte, FormatoPartita())
-        if terreno not in nomi or carte[terreno].tipo != "Terreno":
-            return {"ok": False, "motivo": "Scegli il Terreno iniziale tra i Terreni del mazzo."}
+        if terreno not in nomi or not carte[terreno].iniziale:
+            return {"ok": False, "motivo": "Si comincia dalla Radura del proprio mazzo."}
     except (AzioneIllegale, KeyError) as e:
         return {"ok": False, "motivo": str(e)}
     return {"ok": True, "motivo": ""}

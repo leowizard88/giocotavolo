@@ -1,10 +1,10 @@
 {
  "Botanico": {
-  "terreno": "Campo agricolo",
+  "terreno": "Radura botanica",
   "carte": {
+   "Radura botanica": 1,
    "Boschi di sempricerna": 1,
    "Campi giurati": 1,
-   "Campo agricolo": 1,
    "Mercato": 1,
    "Praterie": 1,
    "Serra di Yuva": 1,
@@ -28,14 +28,14 @@
   }
  },
  "Mente": {
-  "terreno": "Citta del risentimento",
+  "terreno": "Radura della mente",
   "carte": {
+   "Radura della mente": 1,
    "Agorà dell'agape": 1,
    "Cava di cristalloidi": 1,
    "Citta del risentimento": 1,
    "Lago di ghiacciavite": 1,
    "Monti dei miracoli": 1,
-   "Neroinina di Gulliver": 1,
    "Viadotto qualunque": 1,
    "Sala studi": 1,
    "Torre di controllo": 1,
@@ -57,13 +57,13 @@
   }
  },
  "Sangue": {
-  "terreno": "Fiume di sangue",
+  "terreno": "Radura di sangue",
   "carte": {
+   "Radura di sangue": 1,
    "Campi di fango": 1,
    "Caveau sinistro": 1,
    "Festa delle baccanti": 1,
    "Fiume di sangue": 1,
-   "Necropoli": 1,
    "Pianura lancinante": 1,
    "Castello soffrire": 1,
    "Granaio": 1,
@@ -87,9 +87,9 @@
   }
  },
  "Luce": {
-  "terreno": "Foresta degli spiriti animali",
+  "terreno": "Radura di luce",
   "carte": {
-   "Foresta degli spiriti animali": 1,
+   "Radura di luce": 1,
    "Luria (Citta)": 1,
    "Monti dei miracoli": 1,
    "Monastero di W.B.": 1,
@@ -120,13 +120,13 @@
   }
  },
  "Meccanico": {
-  "terreno": "Yorkweather City",
+  "terreno": "Radura meccanica",
   "carte": {
+   "Radura meccanica": 1,
    "Big EB 7600": 1,
    "Centrale di produzione R-13": 1,
    "Stazione ferroviaria adiacente": 1,
    "Sentiero dei miracoli": 1,
-   "Viadotto qualunque": 1,
    "Yorkweather City": 1,
    "Fonderia BioTech": 1,
    "Granaio": 1,
@@ -145,13 +145,13 @@
   }
  },
  "Omini": {
-  "terreno": "Ominopoli",
+  "terreno": "Radura della mente",
   "carte": {
+   "Radura della mente": 1,
    "Ominopoli": 1,
    "Monti dei miracoli": 1,
    "Luria (Citta)": 1,
    "Citta del risentimento": 1,
-   "Cava di cristalli": 1,
    "Praterie": 1,
    "Yorkweather City": 1,
    "Casa di cura": 1,

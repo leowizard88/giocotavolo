@@ -11,7 +11,7 @@ from paesaggio.regole import combattimento as C
 from paesaggio.regole.mana import produci
 from paesaggio.regole.preparazione import prepara_partita
 
-F = FormatoPartita()
+F = FormatoPartita(radura=False)          # le varianti del Terreno iniziale valgono con la regola di prima
 
 
 def mazzo(terreno):
@@ -55,7 +55,7 @@ def test_senza_rampa_produce_tutto():
     p.turno = 1
     p.metti_terreno(0, 0, CARTE["Grande tundra piangente"])
     produci(p, 0)
-    assert sum(p.giocatori[0].mana.values()) == 4
+    assert sum(p.giocatori[0].mana.values()) == 3
 
 
 def test_chi_ha_attaccato_non_difende_nel_turno_avversario():

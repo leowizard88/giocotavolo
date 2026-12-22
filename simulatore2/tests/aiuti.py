@@ -9,7 +9,7 @@ CREATURE_BOTANICO = ["Maiale", "Malumaca", "Agricoltore solitario", "Piccolo uom
                      "Mecenate erbivoro", "Bombospino", "Negania dei Fiori"]
 
 
-def mazzo_semplice(terreni=("Praterie", "Campo agricolo")):
+def mazzo_semplice(terreni=("Radura botanica", "Campo agricolo")):
     nomi = list(terreni)
     for n in CREATURE_BOTANICO:
         nomi += [n] * 4

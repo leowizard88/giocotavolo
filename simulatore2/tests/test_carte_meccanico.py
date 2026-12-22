@@ -76,13 +76,19 @@ def trappola_avversaria(p, nome, lane):
 
 # ---- Terreni -------------------------------------------------------------------------------------
 
-def test_big_eb_7600_da_piu_uno_piu_uno_alle_scoperte_proprie():
+def forte(cr):
+    """Attacco 4, sopra la soglia di Big EB 7600."""
+    cr.attacco_perm = 4 - cr.carta.attacco
+    return cr
+
+
+def test_big_eb_7600_da_piu_uno_piu_uno_alle_scoperte_proprie_della_sua_lane():
     p = base("Praterie")
     terreno(p, 0, 1, "Big EB 7600")
-    mio = crea(p, 0, 0, "Maiale")
-    suo = crea(p, 1, 0, "Maiale")
-    coperta = crea(p, 0, 2, "Maiale")
-    copri(p, coperta, struttura(p, 0, 2, "Granaio"))
+    mio = crea(p, 0, 1, "Maiale")
+    suo = crea(p, 1, 1, "Maiale")
+    coperta = crea(p, 0, 1, "Maiale")
+    copri(p, coperta, struttura(p, 0, 1, "Granaio"))
     emetti(p, Evento("inizio_fase", {"fase": "x", "giocatore": 0}))
     assert (attacco(mio), vita_massima(mio)) == (mio.carta.attacco + 1, mio.carta.vita + 1)
     assert attacco(suo) == suo.carta.attacco and attacco(coperta) == coperta.carta.attacco
@@ -91,15 +97,15 @@ def test_big_eb_7600_da_piu_uno_piu_uno_alle_scoperte_proprie():
 def test_big_eb_7600_a_fine_turno_distrugge_oppure_fa_perdere_3_vita_per_creatura_con_attacco_sopra_3():
     p = base("Praterie")
     terreno(p, 0, 1, "Big EB 7600")
-    a = crea(p, 0, 0, "Cannibale di pietra")                   # 3 + 1 = 4 > 3
-    b = crea(p, 0, 2, "Urlatore onesto")                 # 4 + 1 = 5 > 3
+    a = forte(crea(p, 0, 0, "Cannibale di pietra"))            # la punizione guarda tutte le lane
+    b = forte(crea(p, 0, 2, "Urlatore onesto"))
     p.scegli = lambda p, g, tema, opzioni: "distruggi"
     fine_turno(p, 0)
     assert p.trova(a.uid) is None and p.trova(b.uid) is None
     p2 = base("Praterie")
     terreno(p2, 0, 1, "Big EB 7600")
-    crea(p2, 0, 0, "Cannibale di pietra")
-    crea(p2, 0, 2, "Urlatore onesto")
+    forte(crea(p2, 0, 0, "Cannibale di pietra"))
+    forte(crea(p2, 0, 2, "Urlatore onesto"))
     p2.scegli = lambda p, g, tema, opzioni: "vita"
     vita = p2.giocatori[0].vita
     fine_turno(p2, 0)
@@ -109,9 +115,9 @@ def test_big_eb_7600_a_fine_turno_distrugge_oppure_fa_perdere_3_vita_per_creatur
 def test_big_eb_7600_distruggile_tutte_le_distrugge_tutte():
     p = base("Praterie")
     terreno(p, 0, 1, "Big EB 7600")
-    crea(p, 0, 0, "Cannibale di pietra")
-    crea(p, 0, 2, "Urlatore onesto")
-    pic = crea(p, 0, 0, "Maiale")                              # 1 + 1 = 2: non supera 3
+    forte(crea(p, 0, 0, "Cannibale di pietra"))
+    forte(crea(p, 0, 2, "Urlatore onesto"))
+    pic = crea(p, 0, 1, "Maiale")                              # 2 + 1 = 3: non supera 3
     p.scegli = lambda p, g, tema, opzioni: "distruggi"
     fine_turno(p, 0)
     assert [c.carta.nome for c in p.creature(0)] == ["Maiale"] and p.trova(pic.uid) is pic
@@ -120,7 +126,7 @@ def test_big_eb_7600_distruggile_tutte_le_distrugge_tutte():
 def test_big_eb_7600_senza_creature_forti_o_nel_turno_avversario_non_fa_nulla():
     p = base("Praterie")
     terreno(p, 0, 1, "Big EB 7600")
-    crea(p, 0, 0, "Cannibale di pietra")
+    forte(crea(p, 0, 0, "Cannibale di pietra"))
     vita = p.giocatori[0].vita
     p.scegli = lambda p, g, tema, opzioni: "vita"
     fine_turno(p, 1)

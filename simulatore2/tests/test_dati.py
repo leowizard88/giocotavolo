@@ -12,10 +12,10 @@ def nomi_unici():
     return {c.nome: c for c in CARTE.values()}
 
 
-def test_carica_259_voci():
+def test_carica_265_voci():
     carte = nomi_unici()
-    assert len(carte) == 259
-    assert sum(1 for c in carte.values() if not c.fuori_mazzo) == 241
+    assert len(carte) == 265
+    assert sum(1 for c in carte.values() if not c.fuori_mazzo) == 247
 
 
 def test_alias():
@@ -39,7 +39,7 @@ def test_identita():
 
 
 def test_costo_totale():
-    assert CARTE["Akranos sovrano dei cieli"].costo_totale == 6
+    assert CARTE["Akranos sovrano dei cieli"].costo_totale == 8
     assert CARTE["Gigante severo"].costo_totale == 10
 
 

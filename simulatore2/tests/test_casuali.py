@@ -5,7 +5,8 @@ import pytest
 
 from aiuti import CARTE
 from paesaggio.config import FormatoPartita
-from paesaggio.esperimenti.casuali import GENERICO, GRUPPI, candidati, gioca_casuali, mazzo_casuale, regressione
+from paesaggio.esperimenti.casuali import (COPPIE, GENERICO, GRUPPI, TERNE, candidati, colori, gioca_casuali,
+                                             mazzo_casuale, regressione, richiesta_di_mana)
 from paesaggio.regole.preparazione import valida_mazzo
 
 
@@ -80,12 +81,12 @@ def test_mazzo_pesato_preferisce_le_carte_di_valore():
     assert sum(forte in m for m in mazzi) > 55 and sum(debole in m for m in mazzi) < 5
 
 
-def test_il_terreno_iniziale_dei_mazzi_casuali_e_estratto_tra_i_propri():
+def test_senza_radura_il_terreno_iniziale_e_estratto_tra_i_propri():
     from collections import defaultdict
     visti = defaultdict(set)
     for s in range(150):
         for g in ("Meccanico", "Generico"):
-            nomi, iniziale = mazzo_casuale(g, CARTE, random.Random(s))
+            nomi, iniziale = mazzo_casuale(g, CARTE, random.Random(s), radura=False)
             assert iniziale in nomi and CARTE[iniziale].tipo == "Terreno"
             assert g == "Generico" or g in CARTE[iniziale].identita
             visti[g].add(iniziale)
@@ -125,7 +126,7 @@ def test_valori_per_mazzi_competitivi():
     from paesaggio.esperimenti.casuali import valori_competitivi
     partite = gioca_casuali(60, seme=8, processi=1)
     v = valori_competitivi(partite)
-    assert set(v) == set(GRUPPI) and all(any(k.startswith("iniziale:") for k in v[g]) for g in GRUPPI)
+    assert set(v) == set(GRUPPI) and not any(CARTE[n].iniziale for g in GRUPPI for n in v[g] if n in CARTE)
     righe = gioca_casuali(3, seme=9, processi=1, valori=v)
     assert len(righe) == 3
 
@@ -134,7 +135,40 @@ def test_mazzi_casuali_rispettano_il_tetto_iniziale():
     for s in range(40):
         for g in ("Luce", "Botanico", "Generico"):
             for valori in (None, {}):
-                nomi, iniziale = mazzo_casuale(g, CARTE, random.Random(s), valori=valori, max_iniziale=2)
+                nomi, iniziale = mazzo_casuale(g, CARTE, random.Random(s), valori=valori, max_iniziale=2,
+                                               radura=False)
                 assert sum(CARTE[iniziale].produzione.values()) <= 2 and iniziale in nomi
-    righe = gioca_casuali(8, seme=3, formato=FormatoPartita(max_iniziale=2, rampa=2), processi=1)
+    righe = gioca_casuali(8, seme=3, formato=FormatoPartita(max_iniziale=2, rampa=2, radura=False), processi=1)
     assert len(righe) == 8
+
+
+# ---- Task 37: Radura e mazzi misti ----
+
+@pytest.mark.parametrize("gruppo", GRUPPI)
+def test_ogni_mazzo_comincia_dalla_radura_del_suo_elemento(gruppo):
+    nomi, iniziale = mazzo_casuale(gruppo, CARTE, random.Random(4))
+    assert nomi[0] == iniziale and CARTE[iniziale].iniziale and CARTE[iniziale].produzione == {gruppo: 2}
+
+
+@pytest.mark.parametrize("gruppo", ["Sangue+Luce", "Mente+Botanico", "Sangue+Meccanico+Mente",
+                                    "Sangue+Luce+Meccanico+Mente+Botanico"])
+@pytest.mark.parametrize("valori", [None, {}])
+def test_mazzo_misto_valido_con_una_fonte_per_ogni_colore_che_usa(gruppo, valori):
+    suoi = colori(gruppo)
+    for s in range(30):
+        nomi, iniziale = mazzo_casuale(gruppo, CARTE, random.Random(s), valori=valori)
+        valida_mazzo(nomi, CARTE, FormatoPartita())
+        chiede = richiesta_di_mana(nomi, CARTE)
+        assert set(chiede) <= suoi and CARTE[iniziale].iniziale
+        assert chiede[next(iter(CARTE[iniziale].produzione))] == max(chiede.values())
+        assert all(CARTE[n].identita & suoi or not CARTE[n].identita for n in nomi)
+        assert sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 10
+        if len(suoi) == 2:                                          # con due colori forti c'è sempre anche il secondo
+            for e in suoi:
+                if chiede[e] >= 12:
+                    assert any(e in CARTE[n].identita for n in nomi if CARTE[n].tipo == "Terreno")
+
+
+def test_coppie_e_terne():
+    assert len(COPPIE) == 10 and len(TERNE) == 10 and "Sangue+Luce" in COPPIE
+    assert len(gioca_casuali(4, seme=2, processi=1, gruppi=COPPIE + TERNE)) == 4

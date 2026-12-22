@@ -35,10 +35,10 @@ def test_matrice_usa_i_mazzi_ricevuti_e_salta_le_speculari():
 
 def test_proposta_cambia_solo_quello_che_dice():
     pool, mazzi, formato = applica_proposta(CARTE, {
-        "carte": {"Zombo": {"vita": 2}, "Necropoli": {"produzione": {"Sangue": 2}}},
+        "carte": {"Zombo": {"vita": 2}, "Necropoli": {"produzione": {"Sangue": 4}}},
         "mazzi": {"Sangue": {"togli": {"Granaio": 1}, "metti": {"Zombo": 1}}}, "formato": {"mano": 6}})
     assert pool["Zombo"].vita == 2 and pool["Zombo"].attacco == CARTE["Zombo"].attacco
-    assert pool["Necropoli"].produzione == {"Sangue": 2}
+    assert pool["Necropoli"].produzione == {"Sangue": 4}
     assert CARTE["Zombo"].vita == 1                                  # la fonte non cambia
     assert [n for n in CARTE if pool[n] != CARTE[n]] == ["Necropoli", "Zombo"] or \
         {n for n in CARTE if pool[n] != CARTE[n]} == {"Necropoli", "Zombo"}

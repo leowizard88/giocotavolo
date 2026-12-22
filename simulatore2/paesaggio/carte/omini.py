@@ -206,7 +206,7 @@ def _divertente():
             if opzioni:
                 abilita.scegli(p, g, "omino_bersaglio", opzioni).keyword.add("Indistruttibile")
         elif modo == "counter":
-            for c in _scoperte_omini(p, g):
+            for c in [x for x in _scoperte_omini(p, g) if x.lane == cr.lane]:   # solo nella sua lane
                 c.attacco_perm += 1
                 c.vita_perm += 1
         else:

@@ -231,12 +231,12 @@ def test_omino_divertente_indistruttibile_a_un_omino():
     assert keyword.ha_keyword(altro, "Indistruttibile") and not keyword.ha_keyword(div, "Indistruttibile")
 
 
-def test_omino_divertente_counter_a_tutti_gli_omini_scoperti():
+def test_omino_divertente_counter_a_tutti_gli_omini_scoperti_della_sua_lane():
     p = base("Praterie")
-    a, b = crea(p, 0, 0, "Omino rosso"), crea(p, 0, 1, "Omino rosso")
-    mai = crea(p, 0, 2, "Maiale")
-    coperto = crea(p, 0, 0, "Omino rosso")
-    copri(p, coperto, struttura(p, 0, 0, "Granaio"))
+    a, b = crea(p, 0, 1, "Omino rosso"), crea(p, 0, 1, "Omino rosso")
+    mai = crea(p, 0, 1, "Maiale")
+    coperto = crea(p, 0, 1, "Omino rosso")
+    copri(p, coperto, struttura(p, 0, 1, "Granaio"))
     p.scegli = lambda p, g, tema, opz: "counter" if tema == "omino_divertente" else opz[0]
     div = crea(p, 0, 1, "Omino divertente")
     assert (a.attacco_perm, a.vita_perm) == (1, 1) and (b.attacco_perm, b.vita_perm) == (1, 1)

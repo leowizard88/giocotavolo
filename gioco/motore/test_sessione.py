@@ -121,6 +121,7 @@ def test_mazzi_e_catalogo():
     assert len(nomi) > 200 and {"Maiale", "Praterie"} <= nomi
     for m in MAZZI_PRONTI:
         assert valida(m["carte"], m["terreno"])["ok"], m
+        assert not valida(m["carte"], next(n for n in m["carte"] if s_carte()[n].tipo == "Terreno" and n != m["terreno"]))["ok"]
     assert not valida(["Maiale"] * 30, "Praterie")["ok"]
     json.dumps(c)
 

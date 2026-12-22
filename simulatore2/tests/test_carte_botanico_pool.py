@@ -132,7 +132,7 @@ def test_crescita_disumana_da_piu3_piu3_fino_a_fine_turno():
     m = crea(p, 1, 0, "Maiale")
     mana(p, 0, Botanico=2)
     gioca(p, 0, "Crescita disumana", [m])
-    assert (attacco(m), vita_massima(m)) == (4, 4)
+    assert (attacco(m), vita_massima(m)) == (m.carta.attacco + 3, m.carta.vita + 3)
 
 
 def test_deformazione_innaturale_piu3_attacco_e_vita_attuale_1():
@@ -260,7 +260,7 @@ def test_richiamo_della_natura_da_3_3_alle_scoperte_anche_pagando_4_vegetali():
     o = crea(p, 1, 0, "Maiale")
     p.giocatori[0].vegetali = 4
     gioca(p, 0, "Richiamo della natura", alternativo=True)
-    assert attacco(a) == 4 and attacco(o) == 1 and attacco(c) == 1
+    assert attacco(a) == a.carta.attacco + 3 and attacco(o) == o.carta.attacco and attacco(c) == c.carta.attacco
     assert p.giocatori[0].vegetali == 0
 
 
