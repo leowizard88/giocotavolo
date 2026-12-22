@@ -8,7 +8,9 @@ on:
     paths: ['gioco/**', 'simulatore2/paesaggio/**', 'carte-testi.json', '.github/workflows/gioco.yml']
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   costruisci:
     runs-on: ubuntu-latest
@@ -29,7 +31,9 @@ jobs:
     needs: costruisci
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    environment:
+      name: github-pages
+      url: ${{ steps.p.outputs.page_url }}
     steps:
       - id: p
         uses: actions/deploy-pages@v4
