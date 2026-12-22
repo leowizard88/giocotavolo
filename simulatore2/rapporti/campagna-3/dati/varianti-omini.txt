@@ -1,0 +1,9 @@
+ 55.7 (+0.0 ±0.0)  Bota 55 Ment 46 Sang 57 Luce 55 Mecc 65  -
+ 53.6 (-2.0 ±2.7)  Bota 55 Ment 48 Sang 49 Luce 56 Mecc 60  Omino fantasma>Omino di cristallo
+ 50.1 (-5.3 ±3.0)  Bota 52 Ment 40 Sang 56 Luce 48 Mecc 55  Omino blu>Omino obeso
+ 51.7 (-3.6 ±2.8)  Bota 51 Ment 44 Sang 57 Luce 50 Mecc 57  Omino del bene>Omino di cristallo
+ 54.0 (-1.8 ±2.3)  Bota 56 Ment 48 Sang 52 Luce 52 Mecc 62  Omino nero>Omino obeso
+ 52.6 (-2.8 ±3.2)  Bota 56 Ment 49 Sang 52 Luce 48 Mecc 58  Omino pazzo>Omino obeso
+ 52.0 (-3.4 ±2.9)  Bota 52 Ment 43 Sang 50 Luce 54 Mecc 61  Omino fantasma>Omino per bene
+ 55.8 (+0.4 ±3.1)  Bota 56 Ment 50 Sang 57 Luce 56 Mecc 60  Omino blu>Omino triste
+195 s

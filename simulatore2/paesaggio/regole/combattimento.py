@@ -218,6 +218,7 @@ def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
     if validi:
         callable_ = callable(scelte_difesa)
         scelte = scelte_difesa(p, list(validi.values())) if callable_ else scelte_difesa
+        scelti = []
         for uid, d in validi.items():
             scelta = scelte.get(uid)
             if isinstance(scelta, (list, tuple)):
@@ -239,8 +240,9 @@ def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
                 raise AzioneIllegale(f"5.8: {scelta.carta.nome} non può difendere questo attacco")
             scelta.ha_difeso = True
             difese[uid] = scelta.uid
-            emetti(p, Evento("difensore_scelto", {"difensore": scelta, "attaccante": possibili[uid],
-                                                  "giocatore": 1 - g, "lane": d.lane}))   # 5.8
+            scelti.append((scelta, possibili[uid], d.lane))
+        for scelta, cr, lane in scelti:                    # le difese si scelgono tutte insieme, poi scattano gli effetti
+            emetti(p, Evento("difensore_scelto", {"difensore": scelta, "attaccante": cr, "giocatore": 1 - g, "lane": lane}))
     finestra_azioni(p)                                     # passo 4, risposte (5.9)
     if p.esito is not None:
         return False

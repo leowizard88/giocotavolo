@@ -5,6 +5,7 @@ from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import iscrivi
 from paesaggio.regole.combattimento import (DichiarazioneAttacco, attaccanti_possibili, difensori_possibili,
                                             svolgi_combattimento)
+from paesaggio.regole.keyword import manda_al_cimitero
 from paesaggio.regole.pila import annuncia
 
 
@@ -502,3 +503,24 @@ def test_5_15_danno_diretto_solo_da_attaccante_non_difeso():
     iscrivi(p, "danno_diretto", 0, lambda p, e: dirette.append(e.dati["quantita"]))
     svolgi_combattimento(p, [att(a)], {a.uid: b})
     assert dirette == []
+
+
+def test_5_8_i_difensori_si_scelgono_tutti_insieme_prima_degli_effetti():
+    """L'effetto di una difesa toglie un altro attaccante: la difesa contro di lui era già scelta e il motore non si rompe."""
+    p = in_combattimento(partita_vuota())
+    for g in (0, 1):
+        terreno(p, g, 0)
+    primo, secondo = crea(p, 0, 0, 1, 4), crea(p, 0, 0, 1, 4)
+    da, db = crea(p, 1, 0, 1, 4), crea(p, 1, 0, 1, 4)
+    difese = []
+
+    def togli_il_secondo(pp, ev):
+        difese.append((ev.dati["difensore"].uid, ev.dati["attaccante"].uid, ev.dati["difensore"].ha_difeso, db.ha_difeso))
+        if len(difese) == 1:
+            manda_al_cimitero(pp, secondo)
+    iscrivi(p, "difensore_scelto", 1, togli_il_secondo)
+    vita = p.giocatori[1].vita
+    svolgi_combattimento(p, [att(primo), att(secondo)], {primo.uid: da, secondo.uid: db})
+    assert difese == [(da.uid, primo.uid, True, True), (db.uid, secondo.uid, True, True)]
+    assert p.giocatori[1].vita == vita and p.trova(secondo.uid) is None
+    assert (primo.danno, da.danno, db.danno) == (1, 1, 0)

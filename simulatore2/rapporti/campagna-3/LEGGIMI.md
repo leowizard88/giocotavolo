@@ -21,7 +21,9 @@ difetti del motore: alcune abilità non venivano mai proposte, le Magie che annu
 | `radura-generica.jsonl.gz` | Mazzi di un elemento e Generico con la Radura vera, stessi valori della campagna 2, seme 531 |
 | `taratura.jsonl.gz` | 6.000 partite che controllano se puri e misti sono costruiti con la stessa cura, seme 21 |
 | `*.json` | I numeri già pronti che il PDF legge |
-| `mazzi-pronti-1..5.txt` | I cinque giri di taratura dei mazzi pronti; il quinto è la verifica |
+| `mazzi-pronti-1..5.txt` | I cinque giri di taratura dei mazzi pronti con le regole di prima; il quinto è la verifica |
+| `mazzi-pronti-6..10.txt` | Gli stessi mazzi con le regole nuove (6), i giri di ritaratura (7, 8, 9) e la verifica finale su semi mai usati (10) |
+| `varianti-omini.txt`, `varianti-altri.txt` | Un mazzo contro gli altri cinque cambiando una carta alla volta, stessi semi (`varianti.py`) |
 
 ## Dati usati solo per stimare quanto vale ogni carta
 
