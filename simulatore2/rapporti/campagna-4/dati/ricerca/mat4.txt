@@ -1,0 +1,7 @@
+Botanico    40.8   Ment   22 Sang   41 Luce   36 Mecc   42 Omin   62
+Mente       53.5   Bota   78 Sang   30 Luce   59 Mecc   38 Omin   63
+Sangue      56.0   Bota   59 Ment   70 Luce   43 Mecc   50 Omin   58
+Luce        58.2   Bota   64 Ment   41 Sang   57 Mecc   58 Omin   71
+Meccanico   55.5   Bota   58 Ment   62 Sang   50 Luce   42 Omin   66
+Omini       36.0   Bota   38 Ment   37 Sang   42 Luce   29 Mecc   34
+margine per mazzo ±4.0 85 s
