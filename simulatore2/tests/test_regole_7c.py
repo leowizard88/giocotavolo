@@ -4,7 +4,9 @@ import pytest
 from aiuti import CARTE, partita_vuota
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
-from paesaggio.regole import campo, keyword
+from paesaggio.carte import tutte  # noqa: F401
+from paesaggio.regole import abilita, campo, keyword
+from paesaggio.regole.pila import risolvi_cima
 from paesaggio.regole.campo import colpi_necessari, vita_massima
 from paesaggio.regole.mana import aggiungi_mana, aggiungi_vegetali
 
@@ -513,12 +515,18 @@ def test_7_30_salute_acquisita_ha_effetto_solo_se_coperta():
 
 # ---- 7.29 Risveglio, 7.32 Sigilla, 7.33 Solace, 7.38 Upgrade, 7.39 Viaggiare ----
 
+def _risveglio(p, cr, carta):
+    abilita.usa_attivata(p, cr.controllore, cr, "Risveglio", scelte=carta)
+    risolvi_cima(p)
+    return next((c for c in p.creature(cr.controllore) if c.carta is carta and c is not cr), None)
+
+
 def test_7_29_risveglio_sacrifica_e_rimette_dal_cimitero_nella_stessa_lane():
     p = base()
     cr = crea(p, 0, 1)
     cr.keyword.add("Risveglio")
     p.giocatori[0].cimitero.append(CARTE["Malumaca"])
-    nuova = keyword.risveglio(p, 0, cr, CARTE["Malumaca"])
+    nuova = _risveglio(p, cr, CARTE["Malumaca"])
     assert p.trova(cr.uid) is None and nuova.lane == 1 and nuova.carta.nome == "Malumaca"
     assert CARTE["Malumaca"] not in p.giocatori[0].cimitero
 
@@ -529,20 +537,31 @@ def test_7_29_risveglio_altra_lane_se_la_stessa_non_e_legale():
     cr = crea(p, 0, 1, nome="Drago marino")
     cr.keyword.add("Risveglio")
     p.giocatori[0].cimitero.append(CARTE["Malumaca"])
-    nuova = keyword.risveglio(p, 0, cr, CARTE["Malumaca"])
-    assert nuova.lane != 1
+    assert _risveglio(p, cr, CARTE["Malumaca"]).lane != 1
 
 
 def test_7_29_risveglio_solo_nel_proprio_turno_e_con_la_keyword():
     p = base()
     cr = crea(p, 0, 1)
     p.giocatori[0].cimitero.append(CARTE["Malumaca"])
-    with pytest.raises(AzioneIllegale, match="7.29"):
-        keyword.risveglio(p, 0, cr, CARTE["Malumaca"])
+    with pytest.raises(AzioneIllegale, match="Risveglio"):
+        _risveglio(p, cr, CARTE["Malumaca"])
     cr.keyword.add("Risveglio")
     p.fase = "combattimento"
-    with pytest.raises(AzioneIllegale, match="7.29"):
-        keyword.risveglio(p, 0, cr, CARTE["Malumaca"])
+    with pytest.raises(AzioneIllegale, match="Risveglio"):
+        _risveglio(p, cr, CARTE["Malumaca"])
+
+
+def test_7_29_risveglio_si_paga_all_annuncio_e_l_avversario_puo_rispondere():
+    p = base()
+    cr = crea(p, 0, 1)
+    cr.keyword.add("Risveglio")
+    p.giocatori[0].cimitero.append(CARTE["Malumaca"])
+    abilita.usa_attivata(p, 0, cr, "Risveglio", scelte=CARTE["Malumaca"])
+    assert p.trova(cr.uid) is None and len(p.pila) == 1              # 3.7 e 6.6
+    p.giocatori[0].cimitero.remove(CARTE["Malumaca"])                # una risposta la toglie dal cimitero
+    risolvi_cima(p)
+    assert not [c for c in p.creature(0) if c.carta.nome == "Malumaca"]
 
 
 def test_7_32_sigilla_rievoca_pagando_2_sangue_e_sacrificando():

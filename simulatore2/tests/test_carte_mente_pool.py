@@ -412,14 +412,14 @@ def test_camera_di_prismi_deprime_e_impedisce_all_avversario_di_rivelare_trappol
     assert rivela_trappola(p, 1, t, lambda p: None, facoltativa=True) is True
 
 
-def test_biblioliblioteca_studia_e_da_trascendenza_e_rianimare_dopo_2_turni():
+def test_biblioliblioteca_studia_e_da_trascendenza_e_risveglio_dopo_2_turni():
     p = base()
     s = struttura(p, 0, 0, "Biblioliblioteca")
     m = crea(p, 0, 0, "Maiale")
     copri(p, m, s)
     m.dati["turni_coperta"] = 2
     campo.scopri(p, 0, m)
-    assert keyword.ha_keyword(m, "Trascendenza") and keyword.ha_keyword(m, "Rianimare")
+    assert keyword.ha_keyword(m, "Trascendenza") and keyword.ha_keyword(m, "Risveglio")
 
 
 def test_macchina_per_le_macchine_scarta_per_guardare_la_mano_e_da_ossessione():
@@ -730,6 +730,9 @@ def test_omino_obeso_conserva_1_mana_fino_alla_produzione_e_alla_morte_ferisce()
     p = base()
     o = crea(p, 0, 0, "Omino obeso")
     mana(p, 0, Generico=2)
+    emetti(p, Evento("prima_di_bruciare", {"giocatore": 1}))   # fine del proprio turno: il mana resta (3.6)
+    assert p.giocatori[0].mana == {"Generico": 2}
+    p.giocatore_di_turno = 1
     emetti(p, Evento("prima_di_bruciare", {"giocatore": 0}))
     assert p.giocatori[0].mana == {"Generico": 1}              # ne conserva uno solo
     emetti(p, Evento("inizio_fase", {"fase": "produzioni", "giocatore": 0}))
@@ -1054,7 +1057,10 @@ def test_banca_di_mana_conserva_fino_a_3_mana_spendibili_poi_e_restituiti():
     s = struttura(p, 0, 0, "Banca di mana")
     mana(p, 0, Botanico=2, Sangue=2)
     p.giocatore_di_turno = 0
-    emetti(p, Evento("prima_di_bruciare", {}))
+    emetti(p, Evento("prima_di_bruciare", {"giocatore": 1}))
+    assert sum(p.giocatori[0].mana.values()) == 4 and not s.dati.get("conservato")
+    p.giocatore_di_turno = 1                                   # si conserva quando sta per bruciare (3.6)
+    emetti(p, Evento("prima_di_bruciare", {"giocatore": 0}))
     assert sum(p.giocatori[0].mana.values()) == 1 and sum(s.dati["conservato"].values()) == 3
     p.giocatori[0].mana.clear()
     from paesaggio.regole.mana import puo_pagare, paga

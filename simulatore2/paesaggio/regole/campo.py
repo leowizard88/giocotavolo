@@ -1,6 +1,7 @@
 """Sezione 4: Terreni, Strutture, creature e copertura."""
 from ..errori import AzioneIllegale
 from ..eventi import Evento, emetti
+from ..stato import CartaInCampo
 from .mana import paga, puo_pagare
 from .turno import usa_spostamento
 
@@ -66,14 +67,37 @@ def gioca_terreno(p, g, carta, lane):
     return t
 
 
-def sostituisci_terreno(p, g, carta, lane):
-    """Regola 4.4."""
-    _controlla_terreno_giocabile(p, g, carta)
+def ostacolo_sostituzione(p, g, carta, lane):
+    """Regola 4.4: che cosa, nella lane, non può restare sul nuovo Terreno (una frase), oppure None se la sostituzione è
+    permessa. Le Strutture devono stare negli slot (4.6), la lane deve essere legale per ogni creatura, coperta o
+    scoperta (4.13), e un Terreno Aperto non può avere Magie trappola, token compresi (7.1)."""
+    from . import keyword as kw
     ln = p.giocatori[g].lane[lane]
     if ln.terreno is None:
-        raise AzioneIllegale(f"4.4: la lane {lane + 1} non ha un Terreno da sostituire")
-    if ln.strutture or ln.creature or ln.trappole:
-        raise AzioneIllegale(f"4.4: la lane {lane + 1} ha Strutture, creature o Magie trappola")
+        return f"la lane {lane + 1} non ha un Terreno da sostituire"
+    if len(ln.strutture) > carta.slot:
+        return f"{carta.nome} ha {carta.slot} slot per {len(ln.strutture)} Strutture"
+    if ln.trappole and carta.senza_trappole:
+        return f"{carta.nome} è Aperto e nella lane c'è una Magia trappola"
+    vecchio = ln.terreno
+    ln.terreno = CartaInCampo(carta, vecchio.uid, g, g, coperta=False)      # si guarda la lane come sarebbe
+    try:
+        for cr in ln.creature:
+            if not terreno_ospita(carta, cr.carta) or not all(r(p, cr, g, lane) for r in kw.RESTRIZIONI_LANE):
+                return f"{cr.carta.nome} non può stare su {carta.nome}"
+    finally:
+        ln.terreno = vecchio
+    return None
+
+
+def sostituisci_terreno(p, g, carta, lane):
+    """Regola 4.4: tutto ciò che sta nella lane resta com'è; il vecchio Terreno va al cimitero con counter, Fede e
+    Incantesimi. La 4.5 non si applica."""
+    _controlla_terreno_giocabile(p, g, carta)
+    ln = p.giocatori[g].lane[lane]
+    ostacolo = ostacolo_sostituzione(p, g, carta, lane)
+    if ostacolo is not None:
+        raise AzioneIllegale(f"4.4: {ostacolo}")
     _togli_dalla_mano(p, g, carta)
     vecchio = ln.terreno
     for inc in ln.incantesimi:
@@ -196,29 +220,25 @@ def _cade(p, s):
 
 # ---- Creature --------------------------------------------------------------
 
+def terreno_ospita(t, carta, movimento=False):
+    """Regole 4.13 e 7.20: la carta Terreno t condivide un elemento con la creatura, che se è generica sta ovunque.
+    movimento: la creatura arriva per spostamento o cambio di controllo, e il suo testo può ignorare l'identità."""
+    marina = "Marino" in carta.keyword_stampate
+    if t.terreno_marino and (marina or not t.terreno_anche_normale):       # 7.20: ospita solo creature Marine
+        return marina
+    return bool(t.ospita_tutti
+                or marina and "creature Marine di qualsiasi identità" in t.testo       # Laghetto celeste
+                or not carta.identita or carta.identita & t.identita
+                or movimento and "ignorando l'identità di mana" in carta.testo
+                or "Può essere giocata su qualsiasi Terreno" in carta.testo)
+
+
 def lane_legali(p, g, carta, movimento=False):
-    """Regole 4.13 e 7.20: la lane deve avere un Terreno e condividere un elemento con la creatura;
-    una creatura generica sta in qualunque lane con un Terreno."""
+    """Regole 4.13 e 7.20: le lane con un Terreno che ospita la creatura e senza restrizioni di carta (7.2)."""
     from . import keyword as kw
-    legali = []
-    for i, ln in enumerate(p.giocatori[g].lane):
-        if ln.terreno is None or not all(r(p, carta, g, i) for r in kw.RESTRIZIONI_LANE):
-            continue                                   # 7.2: restrizioni dei Terreni (Monastero di W.B.)
-        t = ln.terreno.carta
-        if t.terreno_marino and not t.terreno_anche_normale:      # 7.20: ospita solo creature Marine
-            if "Marino" in carta.keyword_stampate:
-                legali.append(i)
-        elif "Marino" in carta.keyword_stampate and t.terreno_marino:
-            legali.append(i)
-        elif t.ospita_tutti:
-            legali.append(i)
-        elif "Marino" in carta.keyword_stampate and "creature Marine di qualsiasi identità" in t.testo:
-            legali.append(i)                           # Laghetto celeste: le Marine ovunque
-        elif not carta.identita or carta.identita & t.identita \
-                or (movimento and "ignorando l'identità di mana" in carta.testo) \
-                or "Può essere giocata su qualsiasi Terreno" in carta.testo:   # spostamento, controllo, testo
-            legali.append(i)
-    return legali
+    return [i for i, ln in enumerate(p.giocatori[g].lane)
+            if ln.terreno is not None and terreno_ospita(ln.terreno.carta, carta, movimento)
+            and all(r(p, carta, g, i) for r in kw.RESTRIZIONI_LANE)]
 
 
 def gioca_creatura(p, g, carta, lane):

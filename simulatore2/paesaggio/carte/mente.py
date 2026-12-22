@@ -3,7 +3,7 @@ from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, espandi_conoscenza, guadagna_vita, paga
-from ..regole.pila import annulla, SONO_MAGIE
+from ..regole.pila import SONO_MAGIE, annulla, annullabili, fra_le_creature
 from ..regole.preparazione import Esito, controlla_fine, pesca
 from ..stato import CreaturaInCampo
 from .registro import Attivata, EffettiCarta, Modificatore, carta
@@ -158,7 +158,9 @@ def _torre():
                 cr.coperta_da = None
     return EffettiCarta(entra=lambda p, s: setattr(s, "capienza", 0),
                         inneschi={"magia_giocata": conta},
-                        attivate=[Attivata("controllo", prendi, counter="Controllo", counter_n=5)])
+                        attivate=[Attivata("controllo", prendi, counter="Controllo", counter_n=5,
+                                           bersagli_possibili=lambda p, g, s: fra_le_creature(mie=False, se=lambda p, g, c: (
+                                               keyword._puo_stare(p, c, g, s.lane)))(p, g))])
 
 
 # ---- Creature ----------------------------------------------------------------------------
@@ -271,7 +273,7 @@ def _bomba():
             cr.vita_perm += a - vm
             cr.danno = a - attuale
         campo.controlla_morti(p)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature(sue=False))
 
 
 @carta("Endocanalizzatore")
@@ -307,7 +309,7 @@ def _inciampare():
     def effetto(p, voce):
         for cr in voce.validi:
             keyword.manda_al_cimitero(p, cr)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Manipolazione")
@@ -316,7 +318,8 @@ def _manipolazione():
         for v in voce.validi:
             if v in p.pila and v.g != voce.g and (v.tipo in SONO_MAGIE or v.tipo == "creatura"):
                 annulla(p, v)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto,
+                        bersagli_possibili=lambda p, g, extra: annullabili(p, g, (*SONO_MAGIE, "creatura")))
 
 
 @carta("Multa mentale")

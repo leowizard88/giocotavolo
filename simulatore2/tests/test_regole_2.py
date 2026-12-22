@@ -3,7 +3,9 @@ import pytest
 from aiuti import CARTE, partita_vuota
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti, iscrivi
-from paesaggio.regole.turno import FASI, gioca_turno, puo_agire_fuori_turno, usa_spostamento
+from paesaggio.regole.mana import aggiungi_mana
+from paesaggio.regole.turno import (FASI, gioca_turno, pesca_a_pagamento, puo_agire_fuori_turno,
+                                    puo_pescare_a_pagamento, usa_spostamento)
 
 
 def test_2_2_ordine_fasi():
@@ -72,3 +74,78 @@ def test_2_mal_evocazione_finisce_al_proprio_turno():
     assert cr.mal_evocazione
     gioca_turno(p, azioni_fase=lambda p, fase: None)  # turno del giocatore 1
     assert not cr.mal_evocazione
+
+
+# ---- 2.6 pesca a pagamento ---------------------------------------------------------------------------
+
+def in_secondaria(mana, mazzo=3, fase="secondaria"):
+    p = partita_vuota()
+    p.turno, p.giocatore_di_turno, p.fase = 3, 0, fase
+    p.giocatori[0].mazzo = [CARTE["Maiale"]] * mazzo
+    aggiungi_mana(p, 0, mana)
+    return p
+
+
+def test_2_6_si_pagano_4_mana_di_qualsiasi_tipo_e_si_pesca_una_carta():
+    p = in_secondaria({"Generico": 1, "Botanico": 2, "Sangue": 2})
+    viste = []
+    iscrivi(p, "carta_pescata", 0, lambda p, e: viste.append(e.dati["giocatore"]))
+    pesca_a_pagamento(p, 0)
+    gio = p.giocatori[0]
+    assert [c.nome for c in gio.mano] == ["Maiale"] and len(gio.mazzo) == 2
+    assert sum(gio.mana.values()) == 1
+    assert viste == [0]                                    # è una pesca a tutti gli effetti
+    assert p.pila == []                                    # non passa dalla pila
+
+
+def test_2_6_una_volta_per_turno():
+    p = in_secondaria({"Botanico": 9})
+    pesca_a_pagamento(p, 0)
+    with pytest.raises(AzioneIllegale, match="2.6"):
+        pesca_a_pagamento(p, 0)
+    p.turno += 2
+    pesca_a_pagamento(p, 0)
+    assert len(p.giocatori[0].mano) == 2
+
+
+def test_2_6_solo_nella_propria_secondaria_a_pila_vuota_e_con_carte_nel_mazzo():
+    for fase in FASI:
+        p = in_secondaria({"Botanico": 4}, fase=fase)
+        assert puo_pescare_a_pagamento(p, 0) == (fase == "secondaria"), fase
+    p = in_secondaria({"Botanico": 4})
+    aggiungi_mana(p, 1, {"Botanico": 4})
+    p.giocatori[1].mazzo = [CARTE["Maiale"]]
+    assert not puo_pescare_a_pagamento(p, 1)               # non è il suo turno
+    p.pila.append(object())
+    assert not puo_pescare_a_pagamento(p, 0)
+    p.pila.clear()
+    p.giocatori[0].mazzo = []
+    with pytest.raises(AzioneIllegale, match="2.6"):
+        pesca_a_pagamento(p, 0)
+    assert p.esito is None and p.giocatori[0].mana == {"Botanico": 4}
+    p = in_secondaria({"Botanico": 3})
+    with pytest.raises(AzioneIllegale, match="2.6"):
+        pesca_a_pagamento(p, 0)
+
+
+def test_2_6_e_fra_le_azioni_legali_e_le_riduzioni_di_costo_non_contano():
+    from paesaggio.azioni import Azione, applica, azioni_legali
+    from paesaggio.carte import tutte  # noqa: F401
+    p = in_secondaria({"Mente": 3})
+    p.metti_terreno(0, 0, CARTE["Radura della mente"])
+    p.metti_creatura(0, 0, CARTE["Sentinella metaforica"])   # le carte Mente costano 1 mana generico in meno
+    assert Azione("pesca_pagata") not in azioni_legali(p, 0)
+    aggiungi_mana(p, 0, {"Mente": 1})
+    assert Azione("pesca_pagata") in azioni_legali(p, 0)
+    applica(p, Azione("pesca_pagata"))
+    assert len(p.giocatori[0].mano) == 1 and p.giocatori[0].mana == {}
+    assert Azione("pesca_pagata") not in azioni_legali(p, 0)
+
+
+def test_2_6_la_carta_pescata_si_puo_giocare_subito():
+    from paesaggio.azioni import Azione, applica, azioni_legali
+    from paesaggio.carte import tutte  # noqa: F401
+    p = in_secondaria({"Botanico": 9})
+    p.metti_terreno(0, 0, CARTE["Praterie"])
+    applica(p, Azione("pesca_pagata"))
+    assert Azione("gioca", carta="Maiale", lane=0) in azioni_legali(p, 0)

@@ -1,10 +1,12 @@
 """Resto del pool (Task 16): Mente, generiche e le altre carte non di uno starter."""
+from itertools import combinations
+
 from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, combattimento, keyword, pila
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, aggiungi_vegetali, espandi_conoscenza, guadagna_vita, perdi_vita
-from ..regole.pila import SONO_MAGIE, annulla, rivela_trappola
+from ..regole.pila import SONO_MAGIE, annulla, annullabili, fra_le_creature, rivela_trappola
 from ..regole.preparazione import pesca
 from ..stato import CartaInCampo, CreaturaInCampo, Giocatore
 from .registro import Attivata, EffettiCarta, Modificatore, carta
@@ -89,7 +91,7 @@ def _decafantasia():
     def effetto(p, voce):
         for b in map(_indice, voce.validi):
             keyword.ostruisci(p, voce.g, b, lambda mano: abilita.scegli(p, voce.g, "ostruisci", mano))
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=lambda p, g, extra: [(("g", 1 - g),)])
 
 
 @carta("Legge caldaica")
@@ -134,7 +136,7 @@ def _ansiolitico():
             for cr in voce.validi:
                 if isinstance(cr, CreaturaInCampo):
                     keyword.pacifizza(p, cr)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature(se=lambda p, g, c: _ha_reliquia(p, g)))
 
 
 @carta("Microrivelazione")
@@ -172,7 +174,9 @@ def _sfondacatrami():
             if isinstance(o, CartaInCampo) and o.carta.tipo == "Magia reliquia":
                 abilita.sacrifica_oggetto(p, o)
                 emetti(p, Evento("reliquia_distrutta", {"oggetto": o}))
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto,
+                        bersagli_possibili=lambda p, g, extra: [
+        (o.uid,) for h in (1 - g, g) for o in p.giocatori[h].zona_destra if o.carta.tipo == "Magia reliquia"])
 
 
 @carta("Cristallo di Botan")
@@ -187,9 +191,14 @@ def _cristallo_botan():
             _scarta(p, g, x)
         return True
 
+    def coppie(p, g, c):
+        mano = list(p.giocatori[g].mano)
+        mano.remove(c)
+        return [list(x) for x in dict.fromkeys(combinations(sorted(mano, key=lambda x: x.nome), 2))]
+
     def effetto(p, voce):
         aggiungi_mana(p, voce.g, {"Mente": 3})
-    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo)
+    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo, extra_possibili=coppie)
 
 
 @carta("Psicoemorragia")
@@ -199,7 +208,7 @@ def _psicoemorragia():
             g = cr.controllore
             infliggi_danno(p, voce.carta, cr, 3)
             keyword.macina(p, g, 2)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Severance")
@@ -209,7 +218,7 @@ def _severance():
         perdi_vita(p, g, (p.giocatori[g].vita + 1) // 2)
         for b in map(_indice, voce.validi):
             keyword.macina(p, b, (len(p.giocatori[b].mazzo) + 1) // 2)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=lambda p, g, extra: [(("g", 1 - g),), (("g", g),)])
 
 
 @carta("Elisir abietto")
@@ -217,7 +226,7 @@ def _elisir():
     def effetto(p, voce):
         for cr in voce.validi:
             cr.stati.add("Furiosa")
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Ripristino strutture")
@@ -244,7 +253,9 @@ def _pira():
                     gio.cimitero.remove(c)
                     gio.esilio.append(c)
                     break
-    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo)
+    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo, extra_possibili=lambda p, g, c: list(p.creature(g)),
+                        bersagli_possibili=lambda p, g, extra: [
+                            (("c", h, n),) for h in (1 - g, g) for n in dict.fromkeys(c.nome for c in p.giocatori[h].cimitero)])
 
 
 # ---- Reliquie e oggetti --------------------------------------------------------------------
@@ -338,7 +349,8 @@ def _obliterare():
         for v in voce.validi:
             if v in p.pila and v.g != voce.g and v.tipo in ("creatura", "struttura"):
                 annulla(p, v)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto,
+                        bersagli_possibili=lambda p, g, extra: annullabili(p, g, ("creatura", "struttura")))
 
 
 @carta("Necronegoziare")
@@ -349,7 +361,7 @@ def _necronegoziare():
                 annulla(p, v)
                 guadagna_vita(p, v.g, _costo_totale(v.carta), voce.carta)
                 pesca(p, voce.g)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=lambda p, g, extra: annullabili(p, g, SONO_MAGIE))
 
 
 @carta("Malattia del prione")
@@ -495,7 +507,7 @@ def _biblioliblioteca():
         cr = ev.dati["creatura"]
         if ev.dati["struttura"] is not s or not ev.dati["studio"]:
             return
-        cr.keyword |= {"Trascendenza", "Rianimare"}
+        cr.keyword |= {"Trascendenza", "Risveglio"}
         if "Studioso" in cr.carta.sottotipi:
             cr.attacco_perm += 1
             cr.vita_perm += 1
@@ -520,7 +532,9 @@ def _macchina():
                 if cr.dati.get("turni_coperta", 0) >= 2:
                     cr.keyword.add("Ossessione")
     return EffettiCarta(inneschi={"fine_turno": fine},
-                        attivate=[Attivata("guarda", guarda, una_volta_per_turno=True, costo_extra=costo)])
+                        attivate=[Attivata("guarda", guarda, una_volta_per_turno=True, costo_extra=costo,
+                                           scelte_possibili=lambda p, g, s: [
+                                               ("carta", n) for n in dict.fromkeys(c.nome for c in p.giocatori[g].mano)])])
 
 
 @carta("Trasmigratore")
@@ -539,7 +553,9 @@ def _trasmigratore():
             p.giocatori[g].lane[nuova].creature.append(cr)
             cr.lane = nuova
             emetti(p, Evento("creatura_spostata", {"creatura": cr}))
-    return EffettiCarta(attivate=[Attivata("sposta", sposta, rapida=True, sacrifica=True)])
+    return EffettiCarta(attivate=[Attivata("sposta", sposta, rapida=True, sacrifica=True,
+                                           bersagli_possibili=fra_le_creature(sue=False, se=lambda p, g, c: any(
+                                               i != c.lane for i in campo.lane_legali(p, g, c.carta, movimento=True))))])
 
 
 @carta("Pioggia")
@@ -886,7 +902,15 @@ def _costo_sacrifica_omini(n, somma):
         for s in scelti:
             keyword.sacrifica(p, s)
         return True
-    return costo
+
+    def gruppi(p, g, c):
+        """Ogni gruppo di n Omini; due gruppi uguali in tutto (nome, lane, attacco, vita) sono una scelta sola."""
+        visti = {}
+        for x in combinations([o for o in p.creature(g) if _omino(o)], n):
+            visti.setdefault(tuple(sorted((o.carta.nome, o.lane, campo.attacco(o), campo.vita_massima(o), o.danno)
+                                          for o in x)), list(x))
+        return list(visti.values())
+    return {"costo_aggiuntivo": costo, "extra_possibili": gruppi}
 
 
 @carta("Coppia di omini")
@@ -895,12 +919,12 @@ def _coppia():
         att, vita = p.effetti.pop("coppia", (0, 0))
         cr.attacco_perm += att
         cr.vita_perm += vita
-    return EffettiCarta(entra=entra, costo_aggiuntivo=_costo_sacrifica_omini(2, True))
+    return EffettiCarta(entra=entra, **_costo_sacrifica_omini(2, True))
 
 
 @carta("Omino di omini")
 def _omino_di_omini():
-    return EffettiCarta(costo_aggiuntivo=_costo_sacrifica_omini(3, False))
+    return EffettiCarta(**_costo_sacrifica_omini(3, False))
 
 
 @carta("Catapulta di omini")
@@ -920,7 +944,7 @@ def _catapulta():
 def _omino_obeso():
     def conserva(p, cr, ev):
         g = cr.controllore
-        if p.giocatore_di_turno != g or cr.coperta_da is not None or cr.dati.get("conservato"):
+        if ev.dati["giocatore"] != g or cr.coperta_da is not None or cr.dati.get("conservato"):
             return
         pool = p.giocatori[g].mana
         tipo = next((k for k, v in pool.items() if v > 0), None)
@@ -1003,7 +1027,8 @@ def _treno():
                 p.giocatori[g].lane[x.lane].strutture.append(x)
             emetti(p, Evento("strutture_scambiate", {"strutture": (s, altra)}))
             aggiungi_vegetali(p, g, 1)
-    return EffettiCarta(attivate=[Attivata("scambia", effetto, una_volta_per_turno=True, valida=valida)])
+    return EffettiCarta(attivate=[Attivata("scambia", effetto, una_volta_per_turno=True, valida=valida,
+                                           bersagli_possibili=lambda p, g, s: [(x.uid,) for x in p.strutture(g) if x is not s])])
 
 
 @carta("Vegefabbrica di vegetorture")
@@ -1037,6 +1062,7 @@ def _vegefabbrica():
                     infliggi_danno(p, s, cr, 1)
     return EffettiCarta(inneschi={"inizio_turno": inizio},
                         attivate=[Attivata("ruba", ruba, costo={"vegetali": 2}, rapida=True, valida=valida,
+                                           bersagli_possibili=fra_le_creature(mie=False),
                                            costo_extra=sacrificio)])
 
 
@@ -1100,7 +1126,10 @@ def _diffondi_attivata():
     def effetto(p, o, voce, scelte):
         for cr in voce.validi:
             _infetta_da_parassita(p, cr, o.dati["parassita_di"])
-    return Attivata("diffondi", effetto, costo={"vegetali": 1}, rapida=True, avversario=True, valida=valida)
+    def possibili(p, g, o):
+        return [(c.uid,) for c in p.creature(o.controllore) if c is not o and valida(p, g, o, [c], None)]
+    return Attivata("diffondi", effetto, costo={"vegetali": 1}, rapida=True, avversario=True, valida=valida,
+                    bersagli_possibili=possibili)
 
 
 def _infetta_da_parassita(p, cr, g):
@@ -1115,7 +1144,7 @@ def _parassita():
     def effetto(p, voce):
         for cr in voce.validi:
             _infetta_da_parassita(p, cr, voce.g)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Duplodiota")
@@ -1158,7 +1187,7 @@ def _axis():
         keyword._paga_costo(p, g, {"ingranaggi": 10})
         keyword.sacrifica(p, extra)
         return True
-    return EffettiCarta(costo_aggiuntivo=costo)
+    return EffettiCarta(costo_aggiuntivo=costo, extra_possibili=lambda p, g, c: list(p.creature(g)))
 
 
 def _modo_giocattolo(p, g, o, scelte, esegui):
@@ -1196,8 +1225,15 @@ def _giocattolo():
             b.keyword.add("Salute")
         else:
             b.dati["protetto_turno"] = p.turno + 1
+
+    def modi(p, g, o):
+        scoperte = [c for c in p.creature() if c.coperta_da is None]
+        return [(1, None), *[(2, ("uid", x.uid)) for x in (*[c for c in scoperte if c.danno],
+                                                          *[s for s in p.strutture() if s.colpi])],
+                *[(3, ("uid", c.uid)) for c in scoperte],
+                *[(4, ("uid", ln.terreno.uid)) for ln in p.giocatori[g].lane if ln.terreno is not None]]
     return EffettiCarta(attivate=[Attivata("modo", effetto, una_volta_per_turno=True, valida=valida,
-                                           costo_extra=_modo_giocattolo)])
+                                           costo_extra=_modo_giocattolo, scelte_possibili=modi)])
 
 
 def _protetto(p, g, cr, d):
@@ -1242,7 +1278,10 @@ def _miracolo():
         cr = campo.entra_creatura(p, g, scelte, campo._scegli_lane(p, g, scelte, legali))
         cr.mal_evocazione = False
         cr.dati["miracolo"] = True
-    return EffettiCarta(attivate=[Attivata("rianima", effetto, sacrifica=True, valida=valida)])
+    def possibili(p, g, o):
+        nomi = dict.fromkeys(c.nome for c in p.giocatori[g].cimitero)
+        return [("carta", n) for n in nomi if valida(p, g, o, (), p.carte[n])]
+    return EffettiCarta(attivate=[Attivata("rianima", effetto, sacrifica=True, valida=valida, scelte_possibili=possibili)])
 
 
 @carta("Plasmic")
@@ -1457,7 +1496,7 @@ if (_banca_leggi, _banca_consuma) not in _mana.RISERVE_EXTRA:
 def _banca():
     def conserva(p, s, ev):
         g = s.controllore
-        if p.giocatore_di_turno != g:
+        if ev.dati["giocatore"] != g:                      # 3.6: brucia alla fine del turno avversario
             return
         cons = s.dati.setdefault("conservato", {})
         libero = 3 - sum(cons.values())

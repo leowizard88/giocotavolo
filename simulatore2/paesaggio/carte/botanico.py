@@ -1,12 +1,14 @@
 """Starter Botanico (Task 10): gli effetti delle carte, scritti sul testo di carte-testi.json.
 I costi, le statistiche e la produzione si leggono dai dati, non si ricopiano qui."""
+from itertools import combinations
+
 from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword, mana
 from ..stato import CreaturaInCampo, Giocatore
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, aggiungi_vegetali, guadagna_vita
-from ..regole.pila import annulla, piazza_trappola, rivela_trappola
+from ..regole.pila import annulla, fra_le_creature, piazza_trappola, rivela_trappola
 from ..regole.preparazione import controlla_fine, pesca
 from .registro import Attivata, EffettiCarta, Modificatore, carta
 
@@ -76,17 +78,25 @@ def _mercato():
     def mana(p, t, voce, scelte):
         aggiungi_mana(p, t.controllore, {"Botanico": 1})
 
+    def valida(p, g, t, bersagli, c):
+        _, i = _pos(p, t)
+        return i is not None and c in p.giocatori[g].cimitero and "Agricoltore" in c.sottotipi and c.costo_totale <= 4 \
+            and i in campo.lane_legali(p, g, c)
+
+    def agricoltori(p, g, t):
+        nomi = dict.fromkeys(c.nome for c in p.giocatori[g].cimitero)
+        return [("carta", n) for n in nomi if valida(p, g, t, (), p.carte[n])]
+
     def rimetti(p, t, voce, scelte):
         g, i = _pos(p, t)
-        c = scelte
-        cimitero = p.giocatori[g].cimitero
-        if c in cimitero and "Agricoltore" in c.sottotipi and c.costo_totale <= 4 \
-                and i in campo.lane_legali(p, g, c):
-            cimitero.remove(c)
-            campo.entra_creatura(p, g, c, i)
-    return EffettiCarta(attivate=[Attivata("cura", cura, costo={"vegetali": 1}),
+        if valida(p, g, t, (), scelte):
+            p.giocatori[g].cimitero.remove(scelte)
+            campo.entra_creatura(p, g, scelte, i)
+    return EffettiCarta(attivate=[Attivata("cura", cura, costo={"vegetali": 1},
+                                           bersagli_possibili=fra_le_creature()),
                                   Attivata("mana", mana, costo={"vegetali": 1}, di_mana=True),
-                                  Attivata("rimetti", rimetti, costo={"vegetali": 2})])
+                                  Attivata("rimetti", rimetti, costo={"vegetali": 2}, valida=valida,
+                                           scelte_possibili=agricoltori)])
 
 
 @carta("Praterie")
@@ -136,7 +146,8 @@ def _falciatore():
                 infliggi_danno(p, s, b, n)
             campo.controlla_morti(p)
         return effetto
-    return EffettiCarta(attivate=[Attivata(f"danno{n}", colpo(n), costo={"vegetali": n}, rapida=True)
+    return EffettiCarta(attivate=[Attivata(f"danno{n}", colpo(n), costo={"vegetali": n}, rapida=True,
+                                           bersagli_possibili=fra_le_creature(giocatori=n == 3))
                                   for n in (1, 2, 3)])
 
 
@@ -280,7 +291,7 @@ def _banca():
             b.counter["Memoria"] = b.counter.get("Memoria", 0) + 1
 
     def conserva(p, b, ev):
-        if p.giocatore_di_turno != b.controllore:
+        if ev.dati["giocatore"] != b.controllore:          # 3.6: brucia alla fine del turno avversario
             return
         pool = p.giocatori[b.controllore].mana
         libero = b.counter.get("Memoria", 0) - b.dati.get("conservato", 0)
@@ -299,7 +310,8 @@ def _banca():
             cr.dati["previeni"] = cr.dati.get("previeni", 0) + 1
     return EffettiCarta(
         inneschi={"creatura_al_cimitero": conta, "prima_di_bruciare": conserva, "inizio_fase": restituisci},
-        attivate=[Attivata("previeni", previeni, counter="Memoria", rapida=True)])
+        attivate=[Attivata("previeni", previeni, counter="Memoria", rapida=True,
+                           bersagli_possibili=fra_le_creature())])
 
 
 @carta("Cubo d'erba")
@@ -462,7 +474,7 @@ def _crescita():
         for cr in voce.validi:
             cr.attacco_temp += 3
             cr.vita_temp += 3
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Deformazione innaturale")
@@ -471,7 +483,7 @@ def _deformazione():
         for cr in voce.validi:
             cr.attacco_temp += 3
             cr.danno = max(0, campo.vita_massima(cr) - 1)   # vita attuale 1
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Sacca di Poter")
@@ -488,7 +500,12 @@ def _sacca():
     def effetto(p, voce):
         for cr in voce.validi[:2 if voce.dati.get("seconda") else 1]:
             cr.danno = 0
-    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo)
+
+    def bersagli(p, g, extra):
+        scoperte = [c.uid for h in (g, 1 - g) for c in p.creature(h) if c.coperta_da is None]
+        return list(combinations(scoperte, 2)) if extra else [(u,) for u in scoperte]
+    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo, extra_possibili=lambda p, g, c: [None, True],
+                        bersagli_possibili=bersagli)
 
 
 @carta("Clessidra vegetale")
@@ -531,7 +548,7 @@ def _aggrovigliare():
     def effetto(p, voce):
         for cr in voce.validi:
             keyword.sospendi(p, cr, 3)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Semitrappola")
@@ -713,7 +730,7 @@ def _florealizzazione():
             cr.keyword.clear()
             for chiave in ("mantenimento", "attivate_extra", "attivate_turno", "keyword_turno"):
                 cr.dati.pop(chiave, None)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta(FIORE)

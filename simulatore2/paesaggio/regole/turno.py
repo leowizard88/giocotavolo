@@ -1,7 +1,8 @@
 """Sezione 2: turno e fasi."""
+from ..dati import GENERICO
 from ..errori import AzioneIllegale
 from ..eventi import Evento, emetti
-from .mana import brucia_mana, produci
+from .mana import brucia_mana, paga, produci, puo_pagare
 from .preparazione import applica_limite_mano, controlla_fine, deve_pescare, pesca
 
 FASI = ("pesca", "inizio", "mantenimenti_speciali", "produzioni", "mantenimenti_normali",
@@ -21,6 +22,27 @@ def usa_spostamento(p, g):
     if gio.spostamento_usato:
         raise AzioneIllegale(f"2.4: il giocatore {g} ha già usato lo spostamento del turno")
     gio.spostamento_usato = True
+
+
+COSTO_PESCA = {GENERICO: 4}                   # regola 2.6: 4 mana di qualsiasi tipo
+_PESCA_PAGATA = "pesca a pagamento"
+
+
+def puo_pescare_a_pagamento(p, g):
+    """Regola 2.6: nella propria fase Secondaria, a pila vuota, una volta per turno, con almeno una carta nel mazzo e
+    4 mana di qualsiasi tipo. Le riduzioni di costo non si applicano."""
+    return (p.giocatore_di_turno == g and p.fase == "secondaria" and not p.pila and bool(p.giocatori[g].mazzo)
+            and (p.turno, _PESCA_PAGATA) not in p.usi_turno and puo_pagare(p, g, COSTO_PESCA))
+
+
+def pesca_a_pagamento(p, g):
+    """Regola 2.6: si pagano 4 mana e si pesca 1 carta. Non è una Magia né un'abilità: non passa dalla pila."""
+    if not puo_pescare_a_pagamento(p, g):
+        raise AzioneIllegale("2.6: si pesca pagando 4 mana una volta per turno, nella propria fase Secondaria, a pila "
+                             "vuota e con almeno una carta nel mazzo")
+    paga(p, g, COSTO_PESCA)
+    p.usi_turno.add((p.turno, _PESCA_PAGATA))
+    return pesca(p, g)
 
 
 def _scarti_predefiniti(mano, n):

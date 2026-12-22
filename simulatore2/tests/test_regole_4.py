@@ -98,19 +98,82 @@ def test_4_4_sostituzione_conta_come_terreno_del_turno():
         sostituisci_terreno(p, 0, CARTE["Campo agricolo"], 1)
 
 
-def test_4_4_illegale_con_creatura_struttura_o_trappola():
-    for cosa in ("creatura", "struttura", "trappola"):
+def lane_occupata():
+    """L'esempio di 4.4: una lane con 2 Strutture e un Maiale (Botanico) su Campo agricolo."""
+    p = in_principale(partita_vuota())
+    terreno(p, 0, 0, "Campo agricolo")
+    s1, s2 = p.metti_struttura(0, 0, CARTE["Granaio"]), p.metti_struttura(0, 0, CARTE["Caverna"])
+    m = p.metti_creatura(0, 0, CARTE["Maiale"])
+    m.danno, s1.colpi = 1, 1
+    copri(p, 0, m, s1)
+    return p, s1, s2, m
+
+
+def test_4_4_esempio_del_regolamento_praterie_si_mercato_e_landa_laida_no():
+    p, s1, s2, m = lane_occupata()
+    p.giocatori[0].mano = [CARTE["Praterie"], CARTE["Mercato"], CARTE["Landa Laida"]]
+    with pytest.raises(AzioneIllegale, match="4.4.*slot"):
+        sostituisci_terreno(p, 0, CARTE["Mercato"], 0)
+    with pytest.raises(AzioneIllegale, match="4.4.*Maiale"):
+        sostituisci_terreno(p, 0, CARTE["Landa Laida"], 0)          # anche se il Maiale è coperto
+    assert len(p.giocatori[0].mano) == 3 and not p.giocatori[0].terreno_giocato
+    sostituisci_terreno(p, 0, CARTE["Praterie"], 0)
+    ln = p.giocatori[0].lane[0]
+    assert ln.terreno.carta.nome == "Praterie"
+    assert ln.strutture == [s1, s2] and ln.creature == [m]           # tutto resta com'era
+    assert m.coperta_da == s1.uid and s1.coperte == [m] and m.danno == 1 and s1.colpi == 1
+    assert p.giocatori[0].cimitero == [CARTE["Campo agricolo"]] and p.giocatori[0].terreno_giocato
+
+
+def test_4_4_una_radura_si_sostituisce_e_il_nuovo_terreno_produce_dal_turno_dopo():
+    p = in_principale(partita_vuota())
+    terreno(p, 0, 0, "Radura botanica")
+    p.metti_creatura(0, 0, CARTE["Maiale"])
+    p.giocatori[0].lane[0].counter["Prova"] = 2
+    p.giocatori[0].lane[0].fede = {"stadio": 2, "distrutto": False}
+    sostituisci_terreno(p, 0, CARTE["Praterie"], 0)
+    assert p.giocatori[0].lane[0].counter == {} and p.giocatori[0].lane[0].fede is None
+    produci(p, 0)
+    assert p.giocatori[0].mana == {}
+    p.turno += 2
+    produci(p, 0)
+    assert p.giocatori[0].mana == {"Botanico": 2}
+
+
+def test_4_4_con_una_trappola_il_nuovo_terreno_non_puo_essere_aperto():
+    from paesaggio.stato import CartaInCampo
+    for token in (False, True):
         p = in_principale(partita_vuota())
         terreno(p, 0, 0, "Praterie")
-        if cosa == "creatura":
-            p.metti_creatura(0, 0, CARTE["Maiale"])
-        elif cosa == "struttura":
-            p.metti_struttura(0, 0, CARTE["Granaio"])
-        else:
-            from paesaggio.stato import CartaInCampo
-            p.giocatori[0].lane[0].trappole.append(CartaInCampo(CARTE["Praterie"], p.uid(), 0, 0))
-        with pytest.raises(AzioneIllegale, match="4.4"):
-            sostituisci_terreno(p, 0, CARTE["Campo agricolo"], 0)
+        t = CartaInCampo(CARTE["Confinamento"], p.uid(), 0, 0, coperta=True, dati={"token": token})
+        p.giocatori[0].lane[0].trappole.append(t)
+        with pytest.raises(AzioneIllegale, match="4.4.*Aperto"):
+            sostituisci_terreno(p, 0, CARTE["Laghetto celeste"], 0)
+        sostituisci_terreno(p, 0, CARTE["Campo agricolo"], 0)
+        assert p.giocatori[0].lane[0].trappole == [t] and t.coperta
+
+
+def test_4_4_monastero_accetta_una_sola_creatura_scoperta():
+    p = in_principale(partita_vuota())
+    terreno(p, 0, 0, "Radura generica")
+    s = p.metti_struttura(0, 0, CARTE["Granaio"])
+    a, b = p.metti_creatura(0, 0, CARTE["Soldato di pietra"]), p.metti_creatura(0, 0, CARTE["Soldato di pietra"])
+    with pytest.raises(AzioneIllegale, match="4.4"):
+        sostituisci_terreno(p, 0, CARTE["Monastero di W.B."], 0)
+    copri(p, 0, a, s)
+    sostituisci_terreno(p, 0, CARTE["Monastero di W.B."], 0)
+    assert p.giocatori[0].lane[0].creature == [a, b]
+
+
+def test_4_4_le_azioni_legali_propongono_le_stesse_sostituzioni_che_il_motore_accetta():
+    from paesaggio.azioni import azioni_legali
+    from paesaggio.carte import tutte  # noqa: F401
+    p, *_ = lane_occupata()
+    terreno(p, 0, 1, "Mercato")
+    p.giocatori[0].mano = [CARTE["Praterie"], CARTE["Mercato"], CARTE["Landa Laida"]]
+    proposte = {(a.carta, a.lane) for a in azioni_legali(p, 0) if a.tipo == "terreno"}
+    assert proposte == {("Praterie", 0), ("Praterie", 1), ("Praterie", 2), ("Mercato", 1), ("Mercato", 2),
+                        ("Landa Laida", 1), ("Landa Laida", 2)}
 
 
 def test_4_4_incantesimi_vanno_al_cimitero_col_terreno_vecchio():

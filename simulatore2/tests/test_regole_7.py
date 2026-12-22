@@ -416,6 +416,35 @@ def test_7_21_ossessione_gia_1_su_1_va_al_cimitero():
     assert not in_campo(p, cr) and CARTE["Cavaliere di Dyo"] in p.giocatori[0].cimitero
 
 
+def test_7_21_esempio_del_regolamento_un_7_1_torna_3_1_poi_1_1_poi_va_al_cimitero():
+    p = partita_vuota()
+    terreno(p, 0, 0)
+    cr = crea(p, 0, 0, 7, 1, nome="Cavaliere di Dyo")
+    for atteso in ((3, 1), (1, 1)):
+        sacrifica(p, cr)
+        assert in_campo(p, cr) and (attacco(cr), vita_massima(cr)) == atteso
+    sacrifica(p, cr)
+    assert not in_campo(p, cr) and p.giocatori[0].cimitero == [CARTE["Cavaliere di Dyo"]]
+
+
+def test_7_21_le_aure_e_i_bonus_temporanei_non_contano():
+    """Con un'aura +1/+1 si dimezzano comunque i valori stampati più i permanenti, e la creatura prima o poi muore."""
+    from paesaggio.carte import tutte  # noqa: F401
+    p = partita_vuota()
+    terreno(p, 0, 0, "Big EB 7600")                               # +1/+1 alle creature scoperte della lane
+    cr = crea(p, 0, 0, 5, 4, nome="Cavaliere di Dyo")
+    emetti(p, Evento("prova", {}))                                # le aure si aggiornano dopo ogni evento
+    cr.attacco_temp, cr.vita_temp = 3, 3
+    assert (attacco(cr), vita_massima(cr)) == (9, 8)
+    sacrifica(p, cr)
+    assert (cr.carta.attacco + cr.attacco_perm, cr.carta.vita + cr.vita_perm) == (2, 2)
+    assert (attacco(cr), vita_massima(cr)) == (3, 3)              # 2/2 più l'aura
+    sacrifica(p, cr)
+    assert (attacco(cr), vita_massima(cr)) == (2, 2) and in_campo(p, cr)
+    sacrifica(p, cr)
+    assert not in_campo(p, cr)
+
+
 def test_7_21_ossessione_minimo_1():
     p = partita_vuota()
     terreno(p, 0, 0)

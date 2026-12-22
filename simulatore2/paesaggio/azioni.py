@@ -4,13 +4,11 @@ Le azioni sono dati immutabili (hashable): `azioni_legali` le elenca, `applica` 
 funzioni delle regole. L'elenco è un'ipotesi ragionevole (carte in mano pagabili, lane legali, bersagli
 plausibili dal testo); l'ultima parola spetta sempre al motore, che solleva AzioneIllegale se la
 regola vieta l'azione. Chi gioca la partita (esperimenti/partita.py) scarta l'azione rifiutata."""
-import functools
-import re
 from dataclasses import dataclass
 
 from .carte.registro import effetti_di, riduzione_costo
 from .errori import AzioneIllegale
-from .regole import abilita, campo, combattimento, keyword, pila
+from .regole import abilita, campo, combattimento, keyword, pila, turno
 from .regole.campo import FASI_PRINCIPALI
 from .regole.mana import puo_pagare
 from .regole.preparazione import controlla_fine
@@ -19,9 +17,10 @@ from .regole.preparazione import controlla_fine
 @dataclass(frozen=True)
 class Azione:
     """tipo: passa, terreno, gioca (creatura, Struttura, Magia), trappola, incantesimo, ciclo, copri, scopri,
-    viaggia, attivata, solace, esilio, attacco.
+    viaggia, attivata, solace, esilio, attacco, pesca_pagata.
     carta: nome della carta in mano (o nel cimitero/esilio); uid: l'oggetto in campo che agisce;
-    bersagli: uid (int), ("g", giocatore), ("v", posizione nella pila); scelte: scelta per l'abilità;
+    bersagli: uid (int), ("g", giocatore), ("v", posizione nella pila), ("c", giocatore, nome) per una carta in un
+    cimitero; scelte: scelta per l'abilità;
     extra: scelta per un costo aggiuntivo; dati: per l'attacco, le dichiarazioni (uid, lane, bersaglio)."""
     tipo: str
     carta: str = None
@@ -44,7 +43,7 @@ PASSA = Azione("passa")
 # Regola 6.2: nome della regola di riferimento per ogni tipo di azione (per il registro).
 REGOLA = {"passa": "2.2", "terreno": "4.2", "gioca": "6.2", "trappola": "6.14", "incantesimo": "6.13",
           "ciclo": "6.19", "copri": "4.20", "scopri": "4.20", "viaggia": "7.39", "attivata": "6.4",
-          "solace": "7.33", "esilio": "6.2", "attacco": "5.6", "difesa": "5.8"}
+          "solace": "7.33", "esilio": "6.2", "pesca_pagata": "2.6", "attacco": "5.6", "difesa": "5.8"}
 
 
 def _codifica(b):
@@ -59,6 +58,11 @@ def _decodifica(p, b):
         return o
     if isinstance(b, tuple) and b[0] == "g":
         return p.giocatori[b[1]]
+    if isinstance(b, tuple) and b[0] == "c":
+        carta = _carta_in(p.giocatori[b[1]].cimitero, b[2])
+        if carta is None:
+            raise AzioneIllegale(f"6.8: {b[2]} non è più nel cimitero")
+        return carta
     if isinstance(b, tuple) and b[0] == "v":
         if b[1] >= len(p.pila):
             raise AzioneIllegale("6.8: la voce bersaglio non è più nella pila")
@@ -70,61 +74,12 @@ def _carta_in(zona, nome):
     return next((c for c in zona if c.nome == nome), None)
 
 
-# ---- bersagli plausibili, dal testo -------------------------------------------------------------
+# ---- bersagli -----------------------------------------------------------------------------------
 
-@functools.lru_cache(maxsize=None)
-def _tipi_bersaglio(testo):
-    """Che cosa può essere bersaglio, leggendo il testo: insieme di 'creatura', 'giocatore', 'struttura',
-    'terreno', 'oggetto', 'voce'. Vuoto se la carta non ha bersagli."""
-    t = testo.lower()
-    if "bersaglio" not in t and "bersagli" not in t:
-        return set()
-    tipi = set()
-    for m in re.finditer(r"([^.;:]{0,60})\bbersagli\w*", t):
-        pezzo = m.group(0)
-        if "creatur" in pezzo or "omino" in pezzo or "robot" in pezzo:
-            tipi.add("creatura")
-        if "giocatore" in pezzo:
-            tipi.add("giocatore")
-        if "struttur" in pezzo:
-            tipi.add("struttura")
-        if "terreno" in pezzo:
-            tipi.add("terreno")
-        if "reliquia" in pezzo or "trappola" in pezzo or "oggetto" in pezzo:
-            tipi.add("oggetto")
-        if "magia" in pezzo or "abilità" in pezzo:
-            tipi.add("voce")
-    return tipi or {"creatura"}
-
-
-def _candidati(p, g, testo, solo_nel_testo=True):
-    """Elenco ordinato di bersagli singoli (codificati) plausibili per un testo."""
-    tipi = _tipi_bersaglio(testo)
-    t = testo.lower()
-    out = []
-    if "voce" in tipi and p.pila:
-        out += [("v", i) for i in range(len(p.pila))]
-    if "creatura" in tipi:
-        out += [c.uid for gi in (g, 1 - g) for c in p.creature(gi) if c.coperta_da is None]
-    if "giocatore" in tipi:
-        out += [("g", 1 - g), ("g", g)]
-    if "struttura" in tipi:
-        out += [s.uid for gi in (1 - g, g) for s in p.strutture(gi)]
-    if "terreno" in tipi:
-        out += [ln.terreno.uid for gi in (1 - g, g) for ln in p.giocatori[gi].lane if ln.terreno is not None]
-    if "oggetto" in tipi:
-        for gi in (1 - g, g):
-            gio = p.giocatori[gi]
-            out += [o.uid for ln in gio.lane for o in (*ln.trappole, *ln.incantesimi)]
-            out += [o.uid for o in gio.zona_destra]
-    return out
-
-
-def _varianti_bersagli(p, g, testo):
-    if not _tipi_bersaglio(testo):
-        return [()]
-    cand = _candidati(p, g, testo)
-    return [(b,) for b in cand] or [()]
+def _bersagli_magia(p, g, e, extra=None):
+    """Regola 8.2: i bersagli fra cui scegliere quando si annuncia una Magia. Elenco vuoto: vuole un bersaglio e non c'è,
+    quindi non si può giocare. Un oggetto o una reliquia entra comunque: il suo bersaglio si sceglie dopo."""
+    return [()] if e.bersagli_possibili is None else list(e.bersagli_possibili(p, g, extra))
 
 
 # ---- costi aggiuntivi ---------------------------------------------------------------------------
@@ -133,27 +88,13 @@ def _extra_possibili(p, g, carta, e):
     """Le scelte per il costo aggiuntivo che passano il controllo (senza pagare)."""
     if e.costo_aggiuntivo is None:
         return [None]
-    mie = [c for c in p.creature(g)]
-    mano = [c for c in p.giocatori[g].mano if c is not carta]
-    candidati = [None, *mie, *mano]
-    for n in (2, 3):
-        if len(mie) >= n:
-            candidati.append(list(mie[:n]))
-            candidati.append(list(mie[-n:]))
-    candidati.append(list(mano[:2]))
-    ok = []
-    for c in candidati:
-        try:
-            if e.costo_aggiuntivo(p, g, carta, c, None):
-                ok.append(c)
-        except Exception:                                  # la forma della scelta non è quella attesa
-            continue
-    return ok
+    candidati = [None] if e.extra_possibili is None else e.extra_possibili(p, g, carta)
+    return [c for c in candidati if e.costo_aggiuntivo(p, g, carta, c, None)]
 
 
 def _codifica_extra(x):
-    if x is None:
-        return None
+    if x is None or isinstance(x, bool):
+        return x
     if isinstance(x, list):
         return tuple(_codifica_extra(i) for i in x)
     if hasattr(x, "uid"):
@@ -192,6 +133,8 @@ def azioni_legali(p, g, risposta=False):
         _azioni_mano(p, g, res)
         _azioni_campo(p, g, res)
         _azioni_cimitero(p, g, res)
+        if turno.puo_pescare_a_pagamento(p, g):
+            res.append(Azione("pesca_pagata"))
     elif mio_turno and p.fase == "combattimento" and not p.pila and not risposta \
             and (p.turno, "combattimento") not in p.usi_turno:
         _azioni_attacco(p, g, res)
@@ -215,7 +158,7 @@ def _azioni_mano(p, g, res):
             if gio.terreno_giocato:
                 continue
             for i, ln in enumerate(gio.lane):
-                if ln.terreno is None or not (ln.strutture or ln.creature or ln.trappole):
+                if ln.terreno is None or campo.ostacolo_sostituzione(p, g, carta, i) is None:
                     res.append(Azione("terreno", carta=carta.nome, lane=i))
             continue
         if carta.ciclo:
@@ -249,8 +192,8 @@ def _azioni_mano(p, g, res):
                     for x in extras:
                         res.append(Azione("gioca", carta=carta.nome, lane=i, extra=_codifica_extra(x), alternativo=alt))
         elif t.startswith("Magia"):
-            for bers in _varianti_bersagli(p, g, carta.testo):
-                for x in extras:
+            for x in extras:
+                for bers in _bersagli_magia(p, g, e, x):
                     res.append(Azione("gioca", carta=carta.nome, bersagli=bers, extra=_codifica_extra(x),
                                       alternativo=alt))
 
@@ -282,8 +225,8 @@ def _azioni_rapide(p, g, res, gio):
             continue
         if not _puo_pagare_carta(p, g, carta, e):
             continue
-        for bers in _varianti_bersagli(p, g, carta.testo):
-            for x in _extra_possibili(p, g, carta, e):
+        for x in _extra_possibili(p, g, carta, e):
+            for bers in _bersagli_magia(p, g, e, x):
                 res.append(Azione("gioca", carta=carta.nome, bersagli=bers, extra=_codifica_extra(x)))
     _azioni_attivate(p, g, res, rapide=True)
 
@@ -309,14 +252,13 @@ def _scelte_possibili(p, g, o, att):
 
 
 def _azioni_attivate(p, g, res, rapide):
-    for o in _oggetti_di(p, g):
+    for o in (*_oggetti_di(p, g), *_oggetti_di(p, 1 - g)):
         try:
-            e = effetti_di(o.carta.nome, p.carte)
+            tutte = abilita.attivate_di(p, o)
         except Exception:
             continue
-        tutte = [*e.attivate, *o.dati.get("attivate_extra", ()), *o.dati.get("attivate_turno", ())]
         for att in tutte:
-            if att.dal_cimitero:
+            if att.dal_cimitero or (o.controllore != g and not att.avversario):
                 continue
             if rapide and not att.rapida:
                 continue
@@ -330,8 +272,7 @@ def _azioni_attivate(p, g, res, rapide):
                 continue
             if att.counter and o.counter.get(att.counter, 0) < att.counter_n:
                 continue
-            bers_vari = [(), *_varianti_bersagli(p, g, o.carta.testo)] if _tipi_bersaglio(o.carta.testo) else [()]
-            for bers in dict.fromkeys(bers_vari):
+            for bers in [()] if att.bersagli_possibili is None else att.bersagli_possibili(p, g, o):
                 for sc in _scelte_possibili(p, g, o, att):
                     res.append(Azione("attivata", uid=o.uid, nome=att.nome, bersagli=bers, scelte=sc))
 
@@ -349,12 +290,11 @@ def _azioni_cimitero(p, g, res):
     for permesso in p.effetti.get("gratis_da_esilio", {}).get(g, []):
         carta, turno = permesso[0], permesso[1]
         if turno == p.turno and carta in gio.esilio:
-            for bers in _varianti_bersagli(p, g, carta.testo):
-                if carta.tipo in ("Creatura", "Struttura"):
-                    for lane in range(3):
-                        res.append(Azione("esilio", carta=carta.nome, lane=lane))
-                else:
-                    res.append(Azione("esilio", carta=carta.nome, bersagli=bers))
+            if carta.tipo in ("Creatura", "Struttura"):
+                res += [Azione("esilio", carta=carta.nome, lane=lane) for lane in range(3)]
+            else:
+                res += [Azione("esilio", carta=carta.nome, bersagli=bers)
+                        for bers in _bersagli_magia(p, g, effetti_di(carta.nome, p.carte))]
 
 
 def dichiarazioni_possibili(p, g):
@@ -469,6 +409,8 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
         if carta is None:
             raise AzioneIllegale(f"6.2: {azione.carta} non è nel tuo esilio")
         abilita.gioca_gratis_da_esilio(p, g, carta, [_decodifica(p, b) for b in azione.bersagli], azione.lane)
+    elif t == "pesca_pagata":
+        turno.pesca_a_pagamento(p, g)
     elif t == "attacco":
         dichiarazioni = [combattimento.DichiarazioneAttacco(u, lane, bers) for (u, lane, bers) in azione.dati]
         combattimento.svolgi_combattimento(p, dichiarazioni, difesa if difesa is not None else {}, g=g)
@@ -482,7 +424,12 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
 
 
 def _decodifica_scelta(p, s):
-    """Le scelte di un'abilità si scrivono come dati: ("uid", n), ("g", i), ("carta", nome), ("modo", ...)."""
+    """Le scelte di un'abilità si scrivono come dati: ("uid", n) è un oggetto in campo, ("carta", nome) una carta; una
+    coppia può contenerli (per esempio modalità e bersaglio). Il resto resta com'è."""
     if isinstance(s, tuple) and len(s) == 2 and s[0] == "uid":
         return p.trova(s[1])
+    if isinstance(s, tuple) and len(s) == 2 and s[0] == "carta":
+        return p.carte[s[1]]
+    if isinstance(s, tuple):
+        return tuple(_decodifica_scelta(p, x) for x in s)
     return s

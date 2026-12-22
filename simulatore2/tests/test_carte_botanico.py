@@ -148,9 +148,9 @@ def test_mercato_non_rimette_chi_costa_piu_di_4():
     cap(p)
     p.giocatori[0].vegetali = 2
     p.giocatori[0].cimitero.append(CARTE["Maiale"])           # non Agricoltore
-    abilita.usa_attivata(p, 0, t, "rimetti", scelte=CARTE["Maiale"])
-    risolvi_cima(p)
-    assert p.giocatori[0].lane[1].creature == []
+    with pytest.raises(AzioneIllegale):
+        abilita.usa_attivata(p, 0, t, "rimetti", scelte=CARTE["Maiale"])
+    assert p.giocatori[0].lane[1].creature == [] and p.giocatori[0].vegetali == 2
 
 
 def test_praterie_vita_in_piu_solo_con_gli_slot_pieni():
@@ -228,9 +228,9 @@ def test_falciatore_da_uno_non_colpisce_i_giocatori_ne_creature_coperte():
     s = p.metti_struttura(1, 0, CARTE["Granaio"])
     s.coperte.append(nascosta)
     nascosta.coperta_da = s.uid
-    abilita.usa_attivata(p, 0, f, "danno1", bersagli=[nascosta])
-    risolvi_cima(p)
-    assert nascosta.danno == 0                                 # 4.21: non è un bersaglio valido
+    with pytest.raises(AzioneIllegale, match="8.2"):           # 4.21: non è un bersaglio valido
+        abilita.usa_attivata(p, 0, f, "danno1", bersagli=[nascosta])
+    assert nascosta.danno == 0
 
 
 def test_falciatore_e_difensiva():
@@ -441,7 +441,9 @@ def test_banca_della_memoria_conserva_mana_generico_e_lo_restituisce():
     banca = _reliquia_banca(p)
     banca.counter["Memoria"] = 2
     aggiungi_mana(p, 0, {"Generico": 5, "Botanico": 1})
-    emetti(p, Evento("prima_di_bruciare", {}))
+    emetti(p, Evento("prima_di_bruciare", {"giocatore": 1}))          # fine del proprio turno: non brucia, non conserva
+    assert p.giocatori[0].mana == {"Generico": 5, "Botanico": 1}
+    emetti(p, Evento("prima_di_bruciare", {"giocatore": 0}))          # fine del turno avversario (3.6)
     assert p.giocatori[0].mana == {"Generico": 3, "Botanico": 1} and banca.dati["conservato"] == 2
     inizio_produzioni(p)
     assert p.giocatori[0].mana["Generico"] == 5 and banca.dati["conservato"] == 0

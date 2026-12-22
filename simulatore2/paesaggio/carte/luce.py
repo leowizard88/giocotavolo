@@ -3,7 +3,7 @@ from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
 from ..regole.mana import aggiungi_mana, guadagna_vita, identita_di, perdi_vita
-from ..regole.pila import rivela_trappola
+from ..regole.pila import fra_le_creature, rivela_trappola
 from ..regole.preparazione import Esito
 from ..stato import CreaturaInCampo
 from .token import CRISTALLO_DI_MANA
@@ -90,7 +90,7 @@ def _impazzira():
         for cr in voce.validi:
             if isinstance(cr, CreaturaInCampo) and cr.carta.leggendaria:
                 cr.dati.setdefault("keyword_turno", set()).add("Indistruttibile")
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature(se=lambda p, g, c: c.carta.leggendaria))
 
 
 # ---- Terreni ----------------------------------------------------------------------------
@@ -130,8 +130,8 @@ def _foresta():
 def _monastero_restrizione(p, cr, g, lane):
     """Regola 7.2 (Monastero di W.B.): una seconda creatura scoperta nel Terreno è illegale."""
     ln = p.giocatori[g].lane[lane]
-    if ln.terreno is None or ln.terreno.carta.nome != "Monastero di W.B.":
-        return True
+    if ln.terreno is None or ln.terreno.carta.nome != "Monastero di W.B." or getattr(cr, "coperta_da", None) is not None:
+        return True                                          # una creatura coperta non è una seconda scoperta
     return not any(c is not cr and c.coperta_da is None for c in ln.creature)
 
 
@@ -219,7 +219,8 @@ def _architettare():
                 cimitero.remove(c)
                 p.giocatori[voce.g].mano.append(c)
                 return
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=lambda p, g, extra: [
+        (("c", g, n),) for n in dict.fromkeys(c.nome for c in p.giocatori[g].cimitero if c.tipo == "Struttura")])
 
 
 @carta("Confinamento")
@@ -256,7 +257,7 @@ def _riposo():
         for cr in voce.validi:
             if isinstance(cr, CreaturaInCampo):
                 cr.danno = 0
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Rosario")
@@ -266,7 +267,7 @@ def _rosario():
             if isinstance(cr, CreaturaInCampo):
                 cr.vita_perm += 1
                 campo.cura_creatura(p, cr, 1)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Sangue del martire")

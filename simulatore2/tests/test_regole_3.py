@@ -2,6 +2,7 @@ import pytest
 
 from aiuti import CARTE, partita_vuota
 from paesaggio.errori import AzioneIllegale
+from paesaggio.eventi import iscrivi
 from paesaggio.regole.mana import (aggiungi_mana, aggiungi_vegetali, brucia_mana, espandi_conoscenza,
                                    paga, paga_vita, produci, puo_pagare, rispetta_capacita)
 
@@ -38,12 +39,57 @@ def test_3_5_riduzione_minimo_zero():
     assert not puo_pagare(p, 0, {"Mente": 2, "Generico": 2}, riduzione=5)  # la parte elementale resta
 
 
-def test_3_6_mana_brucia_per_entrambi():
+def test_3_6_a_fine_turno_brucia_solo_il_mana_di_chi_non_e_di_turno():
     p = partita_vuota()
+    p.giocatore_di_turno = 0
     aggiungi_mana(p, 0, {"Mente": 2})
     aggiungi_mana(p, 1, {"Sangue": 1})
+    chi = []
+    iscrivi(p, "prima_di_bruciare", 0, lambda p, e: chi.append(e.dati["giocatore"]))
     brucia_mana(p)
-    assert sum(p.giocatori[0].mana.values()) == 0 and sum(p.giocatori[1].mana.values()) == 0
+    assert p.giocatori[0].mana == {"Mente": 2} and p.giocatori[1].mana == {}
+    assert chi == [1]
+
+
+def test_3_6_esempio_di_anna_e_bruno_su_turni_veri():
+    """Anna produce 6 mana, ne spende 4 e passa; nel turno di Bruno paga una Magia rapida da 2, oppure il mana
+    avanzato brucia quando Bruno finisce il turno."""
+    from paesaggio.regole.turno import gioca_turno
+    for risponde in (True, False):
+        p = partita_vuota()
+        for g in (0, 1):
+            p.giocatori[g].mazzo = [CARTE["Maiale"]] * 5
+        for lane in range(3):
+            p.metti_terreno(0, lane, CARTE["Praterie"])          # 2 mana ciascuno: 6
+        visti = []
+
+        def turno_di_anna(p, fase):
+            if fase == "principale":
+                assert sum(p.giocatori[0].mana.values()) == 6
+                paga(p, 0, {"Generico": 4})
+
+        def turno_di_bruno(p, fase):
+            if fase == "principale":
+                visti.append(sum(p.giocatori[0].mana.values()))
+                if risponde:
+                    paga(p, 0, {"Botanico": 2})
+                aggiungi_mana(p, 1, {"Sangue": 1})
+        gioca_turno(p, turno_di_anna)
+        gioca_turno(p, turno_di_bruno)
+        assert visti == [2]
+        assert p.giocatori[0].mana == {}                         # brucia alla fine del turno di Bruno
+        assert p.giocatori[1].mana == {"Sangue": 1}              # quello di Bruno resta per il turno di Anna
+        gioca_turno(p, lambda p, fase: None)
+        assert p.giocatori[1].mana == {} and sum(p.giocatori[0].mana.values()) == 6     # si riparte da zero
+
+
+def test_3_6_il_mana_ottenuto_nel_turno_avversario_brucia_alla_fine_di_quel_turno():
+    from paesaggio.regole.turno import gioca_turno
+    p = partita_vuota()
+    for g in (0, 1):
+        p.giocatori[g].mazzo = [CARTE["Maiale"]] * 5
+    gioca_turno(p, lambda p, fase: aggiungi_mana(p, 1, {"Luce": 1}) if fase == "secondaria" else None)
+    assert p.giocatori[1].mana == {}
 
 
 def test_3_8_vita_pagabile():

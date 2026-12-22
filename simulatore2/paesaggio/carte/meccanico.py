@@ -142,7 +142,8 @@ def _raffinamento():
     # La seconda frase ("le creature con Upgrade possono effettuare Upgrade pagando il costo indicato sulla
     # carta") non aggiunge nulla: Upgrade è già un'abilità della creatura (ledger, Task 14).
     return EffettiCarta(entra=lambda p, s: s.capacita.update(ingranaggi=20),
-                        attivate=[Attivata("counter", counter, costo={"ingranaggi": 3}, valida=valida)])
+                        attivate=[Attivata("counter", counter, costo={"ingranaggi": 3}, valida=valida,
+                                           scelte_possibili=lambda p, g, s: [("uid", c.uid) for c in s.coperte])])
 
 
 # ---- Creature -------------------------------------------------------------------------------
@@ -243,7 +244,12 @@ def _olio():
                 b.attacco_temp += 1
                 b.vita_temp += 1
                 b.dati.setdefault("keyword_turno", set()).add("Doppio colpo")
-    return EffettiCarta(effetto=effetto)
+
+    def bersagli(p, g, extra):
+        return [(b.uid,) for h in (g, 1 - g) for b in (
+            *[s for s in p.strutture(h) if s.carta.difensiva and s.colpi],
+            *[c for c in p.creature(h) if c.coperta_da is None and "Robot" in c.carta.sottotipi])]
+    return EffettiCarta(effetto=effetto, bersagli_possibili=bersagli)
 
 
 @carta("Kit di disassemblaggio")
@@ -262,7 +268,13 @@ def _kit():
             if fatto:
                 crea_rottami(p, voce.g)
             return
-    return EffettiCarta(effetto=effetto)
+
+    def bersagli(p, g, extra):
+        """Le due modalità; senza bersagli il Kit entra lo stesso."""
+        deboli = [c.uid for h in (1 - g, g) for c in p.creature(h) if c.coperta_da is None
+                  and {"Robot", "Bioguerriero"} & set(c.carta.sottotipi) and vita_massima(c) - c.danno < 2]
+        return [(u,) for u in (*deboli, *[s.uid for h in (1 - g, g) for s in p.strutture(h)])] or [()]
+    return EffettiCarta(effetto=effetto, bersagli_possibili=bersagli)
 
 
 @carta("Mina a elettroni Zap")

@@ -32,7 +32,9 @@ class Attivata:
     sacrifica: bool = False            # il costo include sacrificare la fonte
     counter_n: int = 1                 # quanti counter si tolgono
     counter: str = None                # il costo include togliere un counter di questo nome dalla fonte
-    scelte_possibili: object = None    # (p, g, oggetto) -> elenco delle `scelte` da provare (azioni legali)
+    scelte_possibili: object = None    # (p, g, oggetto) -> elenco delle `scelte` da provare (azioni legali), scritte come
+                                       # dati: ("uid", n) per un oggetto in campo, ("carta", nome), numeri, coppie di questi
+    bersagli_possibili: object = None  # (p, g, oggetto) -> elenco di bersagli (tuple); None: l'abilità non ne ha
 
 
 @dataclass
@@ -58,6 +60,9 @@ class EffettiCarta:
     riduzione_costo: object = None                        # (p, oggetto, g, carta) -> mana generico in meno
     vittoria: object = None                               # (p, oggetto) -> Esito|None, regola 1.2
     costo_alternativo: dict = None                        # risorse pagate invece del costo di mana ("puoi pagare")
+    extra_possibili: object = None                        # (p, g, carta) -> scelte per il costo aggiuntivo da proporre
+    bersagli_possibili: object = None                     # (p, g, extra) -> elenco di bersagli (tuple); None: la Magia
+                                                          # non ne ha
     cure_invertite: object = None                         # (p, oggetto, g, fonte) -> bool, regola 1.2
 
 

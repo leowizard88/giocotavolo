@@ -45,6 +45,9 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
         if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI or p.pila:
             raise AzioneIllegale(f"6.2: {carta.nome} si gioca solo nella fase Principale o Secondaria "
                                  f"del proprio turno, a pila vuota")
+    for b in bersagli:
+        if not bersaglio_valido(p, b, VocePila(g, carta, tipo, [], None)):
+            raise AzioneIllegale(f"8.2: {getattr(getattr(b, 'carta', b), 'nome', b)} non può essere bersaglio di {carta.nome}")
     if chiave_turno is not None and (p.turno, chiave_turno) in p.usi_turno:
         raise AzioneIllegale(f"6.4: {carta.nome} è già stata usata in questo turno")
     if tipo == "creatura":
@@ -86,6 +89,22 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
 def abilita_di_mana(p, g, mana):
     """Regola 6.3: un'abilità che aggiunge mana non passa dalla pila."""
     aggiungi_mana(p, g, mana)
+
+
+def fra_le_creature(mie=True, sue=True, giocatori=False, se=None):
+    """Regola 8.2: elenco dei bersagli fra le creature (e i giocatori) che chi annuncia può scegliere. se(p, g, creatura)
+    aggiunge la condizione scritta sulla carta. Fuori le coperte (4.21) e le Incorruttibili altrui (7.13)."""
+    def elenco(p, g, _=None):
+        fonte = VocePila(g, None, "abilita", [], None)
+        out = [(c.uid,) for h, si in ((1 - g, sue), (g, mie)) if si for c in p.creature(h)
+               if bersaglio_valido(p, c, fonte) and (se is None or se(p, g, c))]
+        return out + ([(("g", 1 - g),), (("g", g),)] if giocatori else [])
+    return elenco
+
+
+def annullabili(p, g, tipi):
+    """Regola 6.9: le carte avversarie che si stanno giocando adesso, di questi tipi di voce."""
+    return [(("v", i),) for i, v in enumerate(p.pila) if v.g != g and v.tipo in tipi and not v.annullata]
 
 
 def annulla(p, voce):

@@ -1,7 +1,7 @@
 """Livello che collega le carte al motore: giocare Magie, usare abilità attivate, token oggetto."""
 import copy
 
-from ..carte.registro import effetti_di
+from ..carte.registro import Attivata, effetti_di
 from ..carte.token import CRISTALLO_DI_MANA
 from ..errori import AzioneIllegale
 from ..eventi import Evento, emetti
@@ -27,6 +27,8 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
             raise AzioneIllegale(f"6.2: il costo alternativo di {carta.nome} non è pagabile")
         pagamento = {**(pagamento or {}), "costo": {}}
     persiste = carta.tipo != "Magia oggetto" or "Resta in campo" in carta.testo     # 6.12: solo se il testo lo dice
+    if e.bersagli_possibili is not None and not bersagli and () not in e.bersagli_possibili(p, g, extra):
+        raise AzioneIllegale(f"6.8: {carta.nome} vuole un bersaglio")
     voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane,
                     persiste=persiste)
     if alternativo:
@@ -67,11 +69,31 @@ def sacrifica_oggetto(p, o):
     campo.al_cimitero(p, o)
 
 
+# Regole di keyword che danno un'abilità attivata a qualunque creatura le abbia: nome della keyword -> Attivata.
+ATTIVATE_DI_KEYWORD = {}
+
+
+def attivate_di(p, oggetto):
+    """Le abilità attivate di un oggetto in campo: quelle della carta, quelle ricevute e quelle delle keyword."""
+    tutte = [*effetti_di(oggetto.carta.nome, p.carte).attivate, *oggetto.dati.get("attivate_extra", ()),
+             *oggetto.dati.get("attivate_turno", ())]
+    if isinstance(oggetto, CreaturaInCampo):
+        tutte += [a for k, a in ATTIVATE_DI_KEYWORD.items() if keyword.ha_keyword(oggetto, k)]
+    return tutte
+
+
+def _per_uid(x, trova):
+    """Le scelte di un'abilità con gli oggetti in campo ritrovati per uid (anche dentro una coppia)."""
+    if isinstance(x, tuple):
+        return tuple(_per_uid(i, trova) for i in x)
+    return trova(x.uid) or x if getattr(x, "uid", None) is not None else x
+
+
 def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     """Regole 6.3 e 6.4: paga tutti i costi subito, poi l'abilità passa dalla pila (di mana: subito)."""
-    e = effetti_di(oggetto.carta.nome, p.carte)
-    tutte = [*e.attivate, *oggetto.dati.get("attivate_extra", ()), *oggetto.dati.get("attivate_turno", ())]
-    att = next((a for a in tutte if a.nome == nome), None)
+    att = next((a for a in attivate_di(p, oggetto) if a.nome == nome), None)
+    if att is not None and att.bersagli_possibili is not None and not bersagli and scelte is None:
+        raise AzioneIllegale(f"6.8: {nome} vuole un bersaglio")
     if att is None:
         raise AzioneIllegale(f"6.4: {oggetto.carta.nome} non ha l'abilità {nome}")
     if oggetto.controllore != g and not att.avversario:
@@ -119,7 +141,7 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     def risolvi(p, voce):
         # L'oggetto si ritrova per uid: una copia della partita (simulazioni, ripristini) non deve toccare
         # l'oggetto di un'altra copia. Se ha lasciato il campo si usa l'ultima informazione.
-        att.effetto(p, p.trova(uid) or ultimo, voce, scelte)
+        att.effetto(p, p.trova(uid) or ultimo, voce, _per_uid(scelte, p.trova))
 
     if att.di_mana:
         risolvi(p, None)
@@ -128,6 +150,40 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     if any(f(p, g, att, costo) for f in COPIE_ATTIVATE):
         annuncia(p, g, oggetto.carta, bersagli=bersagli, effetto=risolvi, abilita=True, fonte=oggetto)
     return voce
+
+
+def _risveglio():
+    """Regola 7.29: si sceglie una creatura del proprio cimitero con almeno una lane legale (quella di chi si sacrifica
+    compresa), poi si sacrifica questa; se quella scelta non è più nel cimitero non torna niente."""
+    def lane(p, cr, carta):
+        ln = p.giocatori[cr.controllore].lane[cr.lane]
+        i = ln.creature.index(cr) if cr in ln.creature else None
+        if i is not None:                                  # si guarda il campo senza la creatura da sacrificare
+            ln.creature.pop(i)
+        try:
+            return campo.lane_legali(p, cr.controllore, carta)
+        finally:
+            if i is not None:
+                ln.creature.insert(i, cr)
+
+    def scelte(p, g, cr):
+        nomi = dict.fromkeys(c.nome for c in p.giocatori[g].cimitero if c.tipo == "Creatura")
+        return [("carta", n) for n in nomi if lane(p, cr, p.carte[n])]
+
+    def valida(p, g, cr, bersagli, carta):
+        return carta in p.giocatori[g].cimitero and carta.tipo == "Creatura" and bool(lane(p, cr, carta))
+
+    def effetto(p, cr, voce, carta):
+        g = cr.controllore
+        legali = campo.lane_legali(p, g, carta)
+        if carta not in p.giocatori[g].cimitero or not legali:
+            return
+        p.giocatori[g].cimitero.remove(carta)
+        campo.entra_creatura(p, g, carta, cr.lane if cr.lane in legali else campo._scegli_lane(p, g, carta, legali))
+    return Attivata("Risveglio", effetto, sacrifica=True, valida=valida, scelte_possibili=scelte)
+
+
+ATTIVATE_DI_KEYWORD["Risveglio"] = _risveglio()
 
 
 def scegli(p, g, tema, opzioni):

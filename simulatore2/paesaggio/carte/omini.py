@@ -3,6 +3,7 @@ from itertools import combinations
 
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
+from ..regole.pila import fra_le_creature
 from ..regole.mana import guadagna_vita
 from ..stato import CreaturaInCampo
 from .registro import Attivata, EffettiCarta, Modificatore, carta
@@ -330,7 +331,8 @@ def _regolatore():
                 if campo.cambia_controllo(p, cr, g):
                     cr.dati["controllo_temp"] = {"restituisci": originale[0], "lane": originale[1],
                                                  "fine_di": g, "salti": 0}
-    return EffettiCarta(attivate=[Attivata("controllo", effetto, sacrifica=True)])
+    return EffettiCarta(attivate=[Attivata("controllo", effetto, sacrifica=True,
+                                           bersagli_possibili=fra_le_creature(mie=False))])
 
 
 @carta("Macina omini")
@@ -346,7 +348,9 @@ def _macina():
 
     def effetto(p, o, voce, scelte):
         _metti_in_campo(p, o.controllore, p.carte[CUBO_DI_CARNE], o.dati["lane_macina"], token=True)
-    return EffettiCarta(attivate=[Attivata("macina", effetto, una_volta_per_turno=True, costo_extra=costo)])
+    return EffettiCarta(attivate=[Attivata("macina", effetto, una_volta_per_turno=True, costo_extra=costo,
+                                           scelte_possibili=lambda p, g, o: [("uid", c.uid) for c in p.creature(g)
+                                                                             if _omino(c)])])
 
 
 @carta("Stampante di omini")
@@ -373,7 +377,8 @@ def _duplicazione():
             if isinstance(cr, CreaturaInCampo) and cr.controllore == voce.g and cr.carta.costo_totale <= 3:
                 cr.dati["duplica"] = True
                 keyword.sospendi(p, cr, 2)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto,
+                        bersagli_possibili=fra_le_creature(sue=False, se=lambda p, g, c: c.carta.costo_totale <= 3))
 
 
 @carta("Affetto reciproco")
@@ -388,4 +393,4 @@ def _affetto():
                 if c is not b and c.coperta_da is None and set(c.carta.sottotipi) & set(b.carta.sottotipi):
                     c.attacco_temp += 1
                     c.vita_temp += 1
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature(sue=False))

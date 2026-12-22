@@ -115,10 +115,11 @@ def manda_al_cimitero(p, cr):
 
 def ossessione_ritorna(p, cr):
     """Regola 7.21: invece di andare al cimitero torna in campo scoperta, nella stessa lane, con attacco e
-    vita massima dimezzati (per difetto, minimo 1), senza counter e con mal d'evocazione. Se è già 1/1 ci va."""
+    vita massima dimezzati (per difetto, minimo 1), senza counter e con mal d'evocazione. Si dimezzano i valori stampati
+    più le modifiche permanenti, senza aure né bonus temporanei. Se sono entrambi 1 o meno ci va davvero."""
     if not ha_keyword(cr, "Ossessione"):
         return False
-    a, v = attacco(cr), vita_massima(cr)
+    a, v = cr.carta.attacco + cr.attacco_perm, cr.carta.vita + cr.vita_perm
     if a <= 1 and v <= 1:
         return False
     campo.scopri_forzata(p, cr)
@@ -468,7 +469,7 @@ def _mantenimenti(p, g, tipo):
     campo.controlla_morti(p)
 
 
-# ---- Abilità: Risveglio, Sigilla, Solace, Upgrade, Viaggiare ------------------
+# ---- Abilità: Sigilla, Solace, Upgrade, Viaggiare (Risveglio è in abilita.py) ----
 
 def _abilita_ok(p, g, cr, nome, regola):
     if not ha_keyword(cr, nome):
@@ -479,23 +480,6 @@ def _abilita_ok(p, g, cr, nome, regola):
         raise AzioneIllegale(f"7.12: {cr.carta.nome} è Imprigionata e non usa abilità attivate")
     if "Sospesa" in cr.stati:
         raise AzioneIllegale(f"7.35: {cr.carta.nome} è Sospesa e non usa abilità attivate")
-
-
-def risveglio(p, g, cr, carta):
-    """Regola 7.29: sacrifica cr e rimette in campo dal cimitero la creatura scelta, nella lane di cr se è
-    legale per lei, altrimenti in un'altra lane legale."""
-    _abilita_ok(p, g, cr, "Risveglio", "7.29")
-    if p.giocatore_di_turno != g or p.fase not in FASI_PRINCIPALI:
-        raise AzioneIllegale("7.29: Risveglio si usa nella fase Principale o Secondaria del proprio turno")
-    if carta not in p.giocatori[g].cimitero or carta.tipo != "Creatura":
-        raise AzioneIllegale(f"7.29: {carta.nome} non è una creatura del tuo cimitero")
-    legali = campo.lane_legali(p, g, carta)
-    if not legali:
-        raise AzioneIllegale(f"7.29: {carta.nome} non ha lane legali")
-    lane = cr.lane if cr.lane in legali else campo._scegli_lane(p, g, carta, legali)
-    sacrifica(p, cr)
-    p.giocatori[g].cimitero.remove(carta)
-    return campo.entra_creatura(p, g, carta, lane)
 
 
 def sigilla(p, g, carta, lane, sacrificio):

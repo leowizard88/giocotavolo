@@ -66,10 +66,11 @@ def paga(p, g, costo, riduzione=0):
 
 
 def brucia_mana(p):
-    """Regola 3.6: alla fine di ogni turno, per entrambi; prima si lasciano agire gli effetti che conservano mana."""
-    emetti(p, Evento("prima_di_bruciare", {}))
-    for gio in p.giocatori:
-        gio.mana = {}
+    """Regola 3.6: alla fine di ogni turno brucia il mana di chi non è di turno; quello avanzato a chi è di turno resta
+    fino alla fine del turno avversario. Prima agiscono gli effetti che conservano il mana di quel giocatore."""
+    g = 1 - p.giocatore_di_turno
+    emetti(p, Evento("prima_di_bruciare", {"giocatore": g}))
+    p.giocatori[g].mana = {}
 
 
 def paga_vita(p, g, n):

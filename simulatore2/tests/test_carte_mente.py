@@ -504,8 +504,8 @@ def test_inciampare_manda_al_cimitero_senza_danno():
 def test_inciampare_non_puo_bersagliare_un_incorruttibile():
     p = base()
     sasso = crea(p, 1, 0, "Soldato di pietra")
-    gioca(p, 0, "Inciampare", bersagli=[sasso])
-    risolvi_cima(p)
+    with pytest.raises(AzioneIllegale, match="8.2"):
+        gioca(p, 0, "Inciampare", bersagli=[sasso])
     assert p.trova(sasso.uid) is sasso
 
 

@@ -3,9 +3,9 @@ from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, guadagna_vita, paga_vita
-from ..regole.pila import rivela_trappola
+from ..regole.pila import fra_le_creature, rivela_trappola
 from ..regole.preparazione import controlla_fine
-from ..stato import CreaturaInCampo
+from ..stato import CreaturaInCampo, Giocatore
 from .registro import Attivata, EffettiCarta, Modificatore, carta
 
 ZOMBIE = "Zombie"
@@ -59,7 +59,10 @@ def _danno_a_bersagli(n):
             _perdi_vita(p, scelte[1], n)
             return
         for b in voce.validi:
-            infliggi_danno(p, o, b, n)
+            if isinstance(b, Giocatore):
+                _perdi_vita(p, b.idx, n)
+            else:
+                infliggi_danno(p, o, b, n)
         campo.controlla_morti(p)
     return effetto
 
@@ -92,7 +95,8 @@ def _caveau():
         if cr.controllore == g and cr.lane == i:
             t.counter["Contatore Sangue"] = t.counter.get("Contatore Sangue", 0) + 1
     return EffettiCarta(inneschi={"creatura_al_cimitero": conta},
-                        attivate=[Attivata("danno", _danno_a_bersagli(1), counter="Contatore Sangue", rapida=True)])
+                        attivate=[Attivata("danno", _danno_a_bersagli(1), counter="Contatore Sangue", rapida=True,
+                                           bersagli_possibili=fra_le_creature())])
 
 
 @carta("Festa delle baccanti")
@@ -184,8 +188,11 @@ def _prigioni():
                 cr.dati.pop("imprigionata_da", None)
     return EffettiCarta(
         muore=cade,
-        attivate=[Attivata("imprigiona", imprigiona, costo={"Sangue": 3}, condizione=ha_perso_vita),
+        attivate=[Attivata("imprigiona", imprigiona, costo={"Sangue": 3}, condizione=ha_perso_vita,
+                           bersagli_possibili=fra_le_creature()),
                   Attivata("libera", libera, avversario=True, valida=puo_liberare,
+                           bersagli_possibili=lambda p, g, s: [(c.uid,) for c in p.creature(g)
+                                                               if c.dati.get("imprigionata_da") == s.uid],
                            costo_fn=lambda p, g, s, bers: {"vita": max(1, bers[0].carta.costo_totale)})])
 
 
@@ -269,7 +276,7 @@ def _emomagia():
 
     def effetto(p, voce):
         guadagna_vita(p, voce.g, max(0, voce.dati.get("vita_sacrificata", 0)), voce.carta)
-    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo)
+    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo, extra_possibili=lambda p, g, c: list(p.creature(g)))
 
 
 @carta("Emorragia")
@@ -278,7 +285,7 @@ def _emorragia():
         for b in voce.validi:
             infliggi_danno(p, None, b, 3)
         campo.controlla_morti(p)
-    return EffettiCarta(effetto=effetto)
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Paura")
@@ -324,7 +331,9 @@ def _statua():
     def drenaggio(p, o, voce, scelte):
         for cr in voce.validi:
             cr.keyword.add("Drenaggio")
-    return EffettiCarta(attivate=[Attivata("drenaggio", drenaggio, costo_extra=costo, rapida=True)])
+    return EffettiCarta(attivate=[Attivata("drenaggio", drenaggio, costo_extra=costo, rapida=True,
+                                           bersagli_possibili=fra_le_creature(),
+                                           scelte_possibili=lambda p, g, o: [("uid", c.uid) for c in p.creature(g)])])
 
 
 @carta("Valanga di sangue")
@@ -371,4 +380,5 @@ def _zombie():
 
 @carta(BOLLA)
 def _bolla():
-    return EffettiCarta(attivate=[Attivata("danno", _danno_a_bersagli(3), sacrifica=True, rapida=True)])
+    return EffettiCarta(attivate=[Attivata("danno", _danno_a_bersagli(3), sacrifica=True, rapida=True,
+                                           bersagli_possibili=fra_le_creature(giocatori=True))])
