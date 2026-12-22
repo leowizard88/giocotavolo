@@ -63,6 +63,7 @@ export class Tavolo {
   disegna(dt = 0.016) {
     const t = TEMPO.value; this.par.x += (this.mouse.x - this.par.x) * Math.min(1, dt * 3); this.par.y += (this.mouse.y - this.par.y) * Math.min(1, dt * 3);
     for (const f of this.figure.values()) f.v.muovi?.(dt);
+    for (const l of [...this.lane[0], ...this.lane[1]]) l.palco.muovi(dt);
     const sc = this.scossa; this.scossa = Math.max(0, this.scossa - dt * 2.4); const d = this.dist, a = this.pendenza;
     this.cam.position.set(this.mira.x + this.par.x * 1.1 + Math.sin(t * 0.11) * 0.14 + Math.sin(t * 61) * sc * 0.16, this.mira.y + Math.sin(a) * d - this.par.y * 0.6 + Math.cos(t * 73) * sc * 0.16, this.mira.z + Math.cos(a) * d + this.par.y * 0.35);
     this.cam.lookAt(this.mira.x + this.par.x * 0.12, this.mira.y, this.mira.z); this.r.render(this.s, this.cam); for (const f of this.ascolta) f();
@@ -129,11 +130,11 @@ export class Tavolo {
 
   async cambiaTerreno(l, t, animato) {
     const p = l.palco, u = p.u, prima = l.terreno; l.terreno = t?.nome || null; l.uid = t?.uid ?? null; const mia = l.giro = Symbol('giro'), vale = () => l.giro === mia; const centro = l.g.getWorldPosition(V());
-    if (prima) { if (animato) { this.scossa = Math.max(this.scossa, 0.2); await anima(620, (q) => { if (vale()) { u.dip.value = 1 - q; u.spento.value = q; p.alza(1 - q); } }, 'entra'); } if (!vale()) return; u.dip.value = 0; u.spento.value = 0; p.alza(0); }
+    if (prima) { if (animato) { this.scossa = Math.max(this.scossa, 0.2); await anima(620, (q) => { if (vale()) { u.dip.value = 1 - q; u.spento.value = q; p.alza(1 - q); } }, 'entra'); } if (!vale()) return; p.togli(); u.dip.value = 0; u.spento.value = 0; p.alza(0); }
     if (!t) return; await p.dipingi(t.nome); if (!vale()) return; if (!animato) { u.dip.value = 1; u.cresce.value = 1; p.alza(1); return; }
     // il Terreno viene dipinto sulla tela, il fondale si alza e il soggetto prende corpo
     u.cresce.value = 0; this.scintille.spruzza(centro.clone().add(V(0, 0.2, 0.6)), { n: 26, colori: ['#ffdf9e', '#ffffff', '#e8a95a'], forza: 1.6, su: 1.3, r: 0.06, largo: 2.4, tipo: 1, vita: 1.4 });
-    anima(760, (q) => { if (vale()) p.alza(q); }, 'indietro', 420); await anima(1150, (q) => { if (vale()) u.dip.value = q; }, 'dolce'); this.scossa = Math.max(this.scossa, 0.12); await anima(620, (q) => { if (vale()) { u.cresce.value = q; u.lampo.value = 0.16 * (1 - q); } }, 'esce'); if (vale()) { u.dip.value = 1; u.cresce.value = 1; u.lampo.value = 0; p.alza(1); }
+    anima(760, (q) => { if (vale()) p.alza(q); }, 'indietro', 420); await anima(1150, (q) => { if (vale()) u.dip.value = q; }, 'dolce'); this.scossa = Math.max(this.scossa, 0.12); await anima(1100, (q) => { if (vale()) { u.cresce.value = q; u.lampo.value = 0.12 * (1 - q); } }, 'lineare'); if (vale()) { u.dip.value = 1; u.cresce.value = 1; u.lampo.value = 0; p.alza(1); }
   }
 
   // ---- animazioni ----
