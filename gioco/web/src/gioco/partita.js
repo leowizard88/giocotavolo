@@ -229,7 +229,7 @@ export class Partita {
   // attacco
   chiediAttacco(d) {
     if (this.pescaDopo) this.striscia('Prima decidi l’attacco, poi peschi');
-    this.att = d.attaccanti; this.attacchi.clear(); for (const u of d.obbligati) this.attacchi.set(u, d.attaccanti[u][0]); const pr = this.attaccoPronto; this.attaccoPronto = null; if (pr && d.attaccanti[pr.uid]) { const o = d.attaccanti[pr.uid]; this.attacchi.set(pr.uid, o.find((x) => pr.b != null && x[1] === pr.b) || o.find((x) => x[0] === pr.lane) || o[0]); } this.obbligati = new Set(d.obbligati); this.disegnaAttacco();
+    this.att = d.attaccanti; this.sceltaAtt = null; this.ultimo = null; this.attacchi.clear(); for (const u of d.obbligati) this.attacchi.set(u, d.attaccanti[u][0]); const pr = this.attaccoPronto; this.attaccoPronto = null; if (pr && d.attaccanti[pr.uid]) { const o = d.attaccanti[pr.uid]; this.attacchi.set(pr.uid, o.find((x) => pr.b != null && x[1] === pr.b) || o.find((x) => x[0] === pr.lane) || o[0]); } this.obbligati = new Set(d.obbligati); this.disegnaAttacco();
   }
   disegnaAttacco() {
     this.t.spegni(); this.mira.clear(); this.frecce.svuota('s'); this.r.classList.add('sceglie'); const n = this.attacchi.size, tot = Object.keys(this.att).length; this.aiuto(this.sceltaAtt ? 'Scegli che cosa attaccare' : n ? 'Tocca una creatura per aggiungerla o toglierla dall’attacco' : 'Tocca le creature che vuoi mandare all’attacco');
