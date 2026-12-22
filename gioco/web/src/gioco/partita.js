@@ -77,7 +77,7 @@ export class Partita {
       case 'danno_inflitto': await this.danno(d); break;
       case 'vita_persa': this.numero(this.lato(d.giocatore, '.cuore'), -d.quantita); this.scuoti(d.giocatore); if (!this.dopoColpo) suona('damage'); this.dopoColpo = false; this.vista = v; this.hud(v); await attendi(260); break;
       case 'vita_guadagnata': this.numero(this.lato(d.giocatore, '.cuore'), d.quantita); suona('magic', { v: 0.5, tono: 1.3 }); await attendi(200); break;
-      case 'creatura_al_cimitero': case 'creatura_esiliata': case 'struttura_caduta': { const u = (d.creatura || d.struttura).uid; this.frecce.togli('n' + u); if (t.figure.has(u)) { suona('destroy'); await t.svanisci(u); } break; }
+      case 'creatura_al_cimitero': case 'creatura_esiliata': case 'creatura_in_mano': case 'struttura_caduta': { const u = (d.creatura || d.struttura).uid; this.frecce.togli('n' + u); if (t.figure.has(u)) { suona('destroy'); await t.svanisci(u); } break; }
       case 'struttura_colpita': suona('impact', { v: 0.7 }); this.numeroSu(d.struttura.uid, '1 colpo', 'male'); await t.colpita(d.struttura.uid); break;
       case 'creatura_coperta': suona('cover'); await t.entraIn(d.creatura.uid, d.struttura.uid); break;
       case 'creatura_scoperta': case 'creatura_uscita': suona('cover', { tono: 1.2 }); break;
@@ -90,6 +90,10 @@ export class Partita {
       case 'carta_scartata': case 'ciclo': if (d.giocatore !== io) await this.mostraCarta(nome(d.carta), d.giocatore, tipo === 'ciclo' ? 'Scarta per un Cristallo' : 'Scarta', 700); break;
       case 'mano_guardata': if (d.carte) await this.guarda('La mano dell’avversario', d.carte); break;
       case 'macinato': this.numero(this.lato(d.giocatore, '.scorte'), `−${d.quantita} carte`); await attendi(300); break;
+      case 'counter_messi': suona('magic', { v: 0.6, tono: 1.25 }); this.numeroSu(d.creatura.uid, d.quantita > 1 ? `+${d.quantita}/+${d.quantita}` : '+1/+1', 'bene'); await t.bagliore(d.creatura.uid, ['#ffe9a8', '#ffffff'], 1); break;
+      case 'creatura_curata': suona('magic', { v: 0.4, tono: 1.3 }); this.numeroSu(d.creatura.uid, `+${d.quantita}`, 'bene'); await attendi(160); break;
+      case 'ingranaggi_ottenuti': this.numero(this.lato(d.giocatore, '.scorte'), `+${d.quantita} ${d.quantita > 1 ? 'ingranaggi' : 'ingranaggio'}`); await attendi(160); break;
+      case 'attacco_annullato': this.frecce.togli('n' + d.attaccante.uid); this.numeroSu(d.attaccante.uid, 'Annullato!', 'bene'); suona('cover', { tono: 0.8 }); await t.bagliore(d.attaccante.uid, ['#bfe6ff', '#ffffff'], 1); break;
       case 'voce_annullata': suona('defeat', { v: 0.3 }); this.striscia('Annullata!', 'avviso'); await attendi(300); break;
       case 'fine_turno': this.r.classList.remove('in-lotta'); break;
       default: break;
@@ -278,8 +282,8 @@ export class Partita {
 
   // scelte
   chiediScelta(d) {
-    const manda = (i) => this.rispondi({ scelta: i }); const o = d.opzioni; const c = this.cat[d.carta]; const titolo = d.tema === 'paga' ? `Mantenimento di ${d.carta}` : d.tema === 'rivela' ? `Riveli ${d.carta}?` : d.titolo || 'Scegli';
-    if (d.tema === 'paga') return this.dialogo({ titolo, testo: `Se non paghi, ${pulisci(d.carta)} va al cimitero.`, carta: c, opzioni: o.map((x, i) => ({ testo: i === 0 ? 'Paga' : 'Non pagare', extra: i === 0 && d.costo ? costoHtml(d.costo) : '', f: () => manda(i) })) });
+    const manda = (i) => this.rispondi({ scelta: i }); const o = d.opzioni; const c = this.cat[d.carta]; const titolo = d.tema === 'paga' ? (d.perche === 'educazione' ? `${d.carta} ti attacca` : d.perche === 'mantenimento' ? `Mantenimento di ${d.carta}` : `Paghi per ${d.carta}?`) : d.tema === 'rivela' ? `Riveli ${d.carta}?` : d.titolo || 'Scegli';
+    if (d.tema === 'paga') return this.dialogo({ titolo, testo: d.perche === 'educazione' ? 'Educazione: paghi 2 mana di qualsiasi tipo e questo attacco è annullato.' : d.perche === 'mantenimento' ? `Se non paghi, ${pulisci(d.carta)} va al cimitero.` : pulisci(c?.testo || ''), carta: c, opzioni: o.map((x, i) => ({ testo: pulisci(x.testo), extra: i === 0 && d.costo ? costoHtml(d.costo) : '', f: () => manda(i) })) });
     if (d.tema === 'pagamento') return this.dialogo({ titolo: 'Quale mana ti tieni?', testo: d.carta ? `La parte generica di ${pulisci(d.carta)} si paga con il mana che vuoi.` : 'La parte generica si paga con il mana che vuoi.', opzioni: o.map((x, i) => ({ testo: 'Tieni', extra: costoHtml(x.mana), f: () => manda(i) })) });
     if (d.tema === 'mana') { const pi = o.some((x, i) => x.nome && o.some((y, j) => j !== i && y.testo === x.testo)); return this.dialogo({ titolo: 'Ti manca mana', testo: `Per <b>${pulisci(d.carta || '')}</b> serve ${costoHtml(d.costo)}: puoi farlo adesso.`, opzioni: o.map((x, i) => ({ testo: pi && x.nome ? `${x.testo}: ${x.nome}` : x.testo, f: () => manda(i) })) }); }
     if (d.tema === 'rivela') return this.dialogo({ titolo, carta: c, opzioni: o.map((x, i) => ({ ...x, carta: null, f: () => manda(i) })) });

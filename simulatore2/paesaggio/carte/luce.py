@@ -237,9 +237,9 @@ def _pos_trappola(p, t):
 @carta("Ripristino creature")
 def _ripristino():
     def effetto(p, voce):
-        for cr in p.creature(voce.g):
+        for cr in list(p.creature(voce.g)):
             if cr.coperta_da is None:
-                cr.danno = 0
+                campo.cura_creatura(p, cr)
     return EffettiCarta(effetto=effetto)
 
 
@@ -248,7 +248,7 @@ def _riposo():
     def effetto(p, voce):
         for cr in voce.validi:
             if isinstance(cr, CreaturaInCampo):
-                cr.danno = 0
+                campo.cura_creatura(p, cr)
     return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 

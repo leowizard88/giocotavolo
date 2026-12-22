@@ -74,6 +74,9 @@ AGGANCI = ("osservatore", "verifica", "rispondi", "scegli", "scegli_lane", "sceg
            "scegli_scarti", "ordina_inneschi", "ordina_scambi", "scegli_pagamento", "prima_di_pagare")
 
 
+CAPACITA_BASE = {"ingranaggi": 5}                          # 3.11
+
+
 @dataclass
 class CartaInCampo:
     """Terreni, Magie trappola, Incantesimi, reliquie, oggetti, token oggetto."""
@@ -158,6 +161,7 @@ class Giocatore:
     mana: dict = field(default_factory=dict)
     spostamento_usato: bool = False
     terreno_giocato: bool = False
+    pescate_turno: tuple = (-1, 0)     # 6.4: (turno, carte pescate in quel turno)
 
 
 @dataclass
@@ -274,9 +278,10 @@ class Partita:
         return None
 
     def capacita(self, g, risorsa):
-        """Regole 3.10-3.11: somma delle capacità dei contenitori in campo del giocatore."""
+        """Regole 3.10 e 3.11: la somma delle capacità dei contenitori in campo del giocatore, più 5 ingranaggi che
+        ognuno tiene anche senza contenitori."""
         gio = self.giocatori[g]
-        tot = 0
+        tot = CAPACITA_BASE.get(risorsa, 0)
         for ln in gio.lane:
             for o in (*ln.strutture, *ln.creature):
                 tot += o.capacita.get(risorsa, 0)

@@ -34,7 +34,7 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
                     persiste=persiste)
     if alternativo:
         keyword._paga_costo(p, g, e.costo_alternativo, carta)
-    if e.costo_aggiuntivo is not None:
+    if e.costo_aggiuntivo is not None and p.esito is None:
         e.costo_aggiuntivo(p, g, carta, extra, voce)
     return voce
 
@@ -136,6 +136,8 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
             keyword.sacrifica(p, oggetto)
         else:
             sacrifica_oggetto(p, oggetto)
+    if p.esito is not None:                                # 1.10: ha perso mentre pagava, l'abilità non parte
+        return None
 
     uid = oggetto.uid
     ultimo = copy.deepcopy(oggetto, {id(oggetto.carta): oggetto.carta})   # ultima informazione se lascia il campo

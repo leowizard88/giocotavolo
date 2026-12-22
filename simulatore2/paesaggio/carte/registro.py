@@ -51,6 +51,7 @@ class EffettiCarta:
     effetto: object = None                                # (p, voce): risoluzione di una Magia
     entra: object = None                                  # (p, oggetto): quando la carta entra in campo
     muore: object = None                                  # (p, creatura): quando una creatura va al cimitero
+    lascia: object = None                                 # (p, creatura): quando lascia il campo (vedi LASCIA_CAMPO)
     inneschi: dict = field(default_factory=dict)          # tipo_evento -> (p, oggetto, evento)
     attivate: list = field(default_factory=list)
     continui: list = field(default_factory=list)
@@ -152,15 +153,19 @@ def _oggetti_in_campo(p):
 
 _ENTRA = re.compile(r"Innesco — Quando (?:questa [a-zA-Z]+ |questo [a-zA-Z]+ )?(?:entra in campo|viene giocat[ao])")
 _MUORE = re.compile(r"Innesco — Quando [^,.]*?(?:va al cimitero|muore|viene distrutt[ao])")
+_LASCIA = re.compile(r"Innesco — Quando [^.]*?lascia il campo")
+_MOMENTI = {"entra": _ENTRA, "muore": _MUORE, "lascia": _LASCIA}
+# Una creatura lascia il campo in uno di questi tre modi. Il ritorno di Ossessione non è fra questi (7.21) e nemmeno un
+# cambio di controllo. Una carta che ascolta "lascia_campo" li ascolta tutti.
+LASCIA_CAMPO = frozenset({"creatura_al_cimitero", "creatura_esiliata", "creatura_in_mano"})
 
 
 def e_innesco(carta, momento):
-    """Regola 6.5: se quell'effetto è l'"Innesco" scritto sulla carta. momento: "entra", "muore" o un tipo di evento."""
+    """Regola 6.5: se quell'effetto è l'"Innesco" scritto sulla carta. momento: "entra", "muore", "lascia" o un tipo di evento."""
     e = _EFFETTI[carta.nome]
     if momento in e.fuori_pila or carta.tipo == "Magia trappola":
         return False
-    return bool({"entra": _ENTRA, "muore": _MUORE}[momento].search(carta.testo)) if momento in ("entra", "muore") \
-        else "Innesco —" in carta.testo
+    return bool(_MOMENTI[momento].search(carta.testo)) if momento in _MOMENTI else "Innesco —" in carta.testo
 
 
 _E_INNESCO = {}             # (nome, momento) -> bool: il testo di una carta non cambia
@@ -170,7 +175,7 @@ def _innesco(funzione, momento, oggetto, evento):
     chiave = (oggetto.carta.nome, momento)
     if chiave not in _E_INNESCO:
         _E_INNESCO[chiave] = e_innesco(oggetto.carta, momento)
-    return Innesco(funzione, oggetto, evento, solo_oggetto=momento in ("entra", "muore"), in_pila=_E_INNESCO[chiave],
+    return Innesco(funzione, oggetto, evento, solo_oggetto=momento in _MOMENTI, in_pila=_E_INNESCO[chiave],
                    trappola=oggetto.carta.tipo == "Magia trappola", annuncio=_EFFETTI[chiave[0]].annuncio.get(momento))
 
 
@@ -191,12 +196,18 @@ def _fornitore_carte(p, evento):
         f = e.inneschi.get(tipo)
         if f is not None:                                 # una trappola coperta ascolta, poi decide se rivelarsi
             risultato.append((o.controllore, _innesco(f, tipo, o, evento)))
+        if tipo in LASCIA_CAMPO and "lascia_campo" in e.inneschi:
+            risultato.append((o.controllore, _innesco(e.inneschi["lascia_campo"], "lascia_campo", o, evento)))
     cr = evento.dati.get("creatura")
     if cr is not None and tipo in ("creatura_entrata", "creatura_al_cimitero"):
         e, momento = _EFFETTI.get(cr.carta.nome), "entra" if tipo == "creatura_entrata" else "muore"
         f = getattr(e, momento, None)
         if f is not None:
             risultato.append((cr.controllore, _innesco(f, momento, cr, evento)))
+    if cr is not None and tipo in LASCIA_CAMPO:
+        f = getattr(_EFFETTI.get(cr.carta.nome), "lascia", None)
+        if f is not None:
+            risultato.append((cr.controllore, _innesco(f, "lascia", cr, evento)))
     st = evento.dati.get("struttura")
     if st is not None and tipo in ("struttura_giocata", "struttura_caduta"):
         e, momento = _EFFETTI.get(st.carta.nome), "entra" if tipo == "struttura_giocata" else "muore"

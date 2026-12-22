@@ -130,7 +130,7 @@ def test_3_12_contenitore_rimosso():
     p.giocatori[0].ingranaggi = 8
     p.giocatori[0].lane[0].strutture.remove(s)
     rispetta_capacita(p, 0)
-    assert p.giocatori[0].ingranaggi == 0
+    assert p.giocatori[0].ingranaggi == 5                      # 3.11: 5 si tengono anche senza contenitori
 
 
 def test_3_13_espandi_conoscenza():

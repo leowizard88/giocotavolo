@@ -94,7 +94,8 @@ CONDIZIONI_TESTO = []
 
 
 def pesca(p, g, n=1, origine=None):
-    """Pesca n carte dalla cima del mazzo (ultima posizione). Regola 1.11."""
+    """Pesca n carte dalla cima del mazzo (ultima posizione). Regola 1.11. Ogni carta segnala "carta_pescata" con
+    l'ordinale: 1 se è la prima che g pesca in questo turno (6.4). Finita la pesca segnala "pesca_finita"."""
     gio = p.giocatori[g]
     pescate = []
     for _ in range(n):
@@ -105,7 +106,12 @@ def pesca(p, g, n=1, origine=None):
         c = gio.mazzo.pop()
         gio.mano.append(c)
         pescate.append(c)
-        emetti(p, Evento("carta_pescata", {"giocatore": g, "carta": c, "origine": origine}))
+        turno, quante = gio.pescate_turno
+        gio.pescate_turno = (p.turno, quante + 1 if turno == p.turno else 1)
+        emetti(p, Evento("carta_pescata", {"giocatore": g, "carta": c, "origine": origine,
+                                           "ordinale": gio.pescate_turno[1]}))
+    if pescate:
+        emetti(p, Evento("pesca_finita", {"giocatore": g, "quante": len(pescate), "origine": origine}))
     return pescate
 
 

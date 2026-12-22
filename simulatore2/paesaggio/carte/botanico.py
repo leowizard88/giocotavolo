@@ -503,7 +503,7 @@ def _sacca():
 
     def effetto(p, voce):
         for cr in voce.validi[:2 if voce.dati.get("seconda") else 1]:
-            cr.danno = 0
+            campo.cura_creatura(p, cr)
 
     def bersagli(p, g, extra):
         scoperte = [c.uid for h in (g, 1 - g) for c in p.creature(h) if c.coperta_da is None]

@@ -90,12 +90,13 @@ def gioca_robot_con_centrale(p, g, carta_robot, lane, sacrificate):
         raise AzioneIllegale(f"3.2: il giocatore {g} non può pagare {costo}")
     for c in sacrificate:
         keyword.sacrifica(p, c)
+    if p.esito is not None:                                # 1.10: ha perso mentre pagava
+        return None
 
     def entra(p, voce):
         cr = campo.entra_creatura(p, g, carta_robot, lane)
         if cr is not None:
-            cr.attacco_perm += n
-            cr.vita_perm += n
+            campo.metti_counter(p, cr, n)
     return annuncia(p, g, carta_robot, pagamento={"costo": costo}, lane=lane, effetto=entra)
 
 
@@ -148,8 +149,7 @@ def _raffinamento():
                 and scelte.dati.get("turni_coperta", 0) >= 2)
 
     def counter(p, s, voce, scelte):
-        scelte.attacco_perm += 1
-        scelte.vita_perm += 1
+        campo.metti_counter(p, scelte)
     # La seconda frase ("le creature con Upgrade possono effettuare Upgrade pagando il costo indicato sulla
     # carta") non aggiunge nulla: Upgrade è già un'abilità della creatura (ledger, Task 14).
     return EffettiCarta(entra=lambda p, s: s.capacita.update(ingranaggi=20),

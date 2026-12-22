@@ -158,7 +158,9 @@ def _aggiungi_risorsa(p, g, risorsa, n):
     if totale > cap:
         emetti(p, Evento(f"eccesso_{risorsa}", {"giocatore": g, "eccesso": totale - cap}))
         cap = p.capacita(g, risorsa)                       # un innesco può aver tolto un contenitore
+    prima = getattr(gio, risorsa)
     setattr(gio, risorsa, min(cap, totale))
+    return max(0, getattr(gio, risorsa) - prima)
 
 
 # Regola 3.10: carte che aggiungono vegetali a ogni effetto che ne produce: funzioni (p, g) -> quanti in più.
@@ -175,9 +177,12 @@ def aggiungi_vegetali(p, g, n, da_effetto=True):
 
 
 def aggiungi_ingranaggi(p, g, n):
-    """Regola 3.11."""
-    if n > 0:
-        _aggiungi_risorsa(p, g, "ingranaggi", n)
+    """Regola 3.11: quelli oltre la capacità si perdono e non contano come ottenuti. Segnala "ingranaggi_ottenuti" con
+    quanti ne ha tenuti e li restituisce."""
+    ottenuti = _aggiungi_risorsa(p, g, "ingranaggi", n) if n > 0 else 0
+    if ottenuti:
+        emetti(p, Evento("ingranaggi_ottenuti", {"giocatore": g, "quantita": ottenuti}))
+    return ottenuti
 
 
 def rispetta_capacita(p, g):

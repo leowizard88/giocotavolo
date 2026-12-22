@@ -18,7 +18,7 @@ from paesaggio.regole.preparazione import prepara_partita, valida_mazzo
 CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2")
 TESTI = {"Big EB 7600", "Omino divertente", "Pianura lancinante", "Fiume di sangue"}
 TESTI_REGOLAMENTO = {"Obliterare", "Necronegoziare", "Manipolazione", "Becchino Benson", "Miracolo", "Banca di mana",
-                     "Banca della memoria", "Omino obeso", "Giocattolo eterno", "Kit di disassemblaggio"}
+                     "Banca della memoria", "Omino obeso", "Giocattolo eterno", "Kit di disassemblaggio", "Landa Laida"}
 RIPETE_PRODUZIONE = {"Ominopoli", "Frutteto del tutto", "Sentiero dei miracoli"}
 
 

@@ -82,6 +82,8 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Devoto** — Stato della Fede dopo 3 turni totali del proprietario senza distruzioni in quella lane. Vedi Fede.
 - **Bioguerriero** — Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot.
 - **Radura** — Il Terreno iniziale di ogni mazzo, uguale per tutti. Ogni mazzo contiene esattamente una Radura, che conta tra le 30 carte. In fase Produzioni produce 2 mana di un elemento a tua scelta, diverso ogni volta se vuoi; ha 2 slot Struttura e ospita creature di qualsiasi identità di mana. In campo è un Terreno come gli altri: si può sostituire (regolamento 1.7 e 4.4).
+- **Ingranaggi** — Risorsa Meccanico del giocatore, che resta da un turno all'altro. Ogni giocatore ne può tenere 5 anche senza contenitori; Fonderia BioTech ne contiene altri 10 e Raffinamento BioTech altri 20. Quelli oltre la capacità si perdono e non contano come ottenuti.
+- **Educazione** — Ogni volta che questa creatura attacca, il giocatore attaccato può pagare 2 mana di qualsiasi tipo per annullare quell'attacco: lo decide prima di scegliere i difensori. Con Doppio colpo, chi paga annulla anche il secondo attacco. Resta finché la creatura è in campo.
 
 ## Carte
 
@@ -788,7 +790,7 @@ Continuo — Questo Terreno non può essere bersaglio di Incantesimi.
 ### Landa Laida
 Terreno · produce 2 Sangue, 2 slot Struttura · stato: definitiva
 
-Continuo — Le Strutture in questa lane hanno 1 punto difesa in meno, minimo 1. Innesco — Ogni volta che una Struttura in questa lane viene distrutta, crea in questa lane un token creatura Zombie 1/1.
+Continuo — Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1. Innesco — Ogni volta che una Struttura in questa lane viene distrutta, crea in questa lane un token creatura Zombie 1/1.
 
 ### Sacrificio del sangue
 Magia normale · 1 Sangue · stato: definitiva

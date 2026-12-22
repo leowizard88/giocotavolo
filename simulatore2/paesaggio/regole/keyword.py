@@ -1,6 +1,6 @@
 """Sezione 7: keyword. Ogni funzione porta nella docstring la regola che applica."""
 from ..errori import AzioneIllegale
-from ..eventi import FORNITORI, Evento, emetti
+from ..eventi import DOPO_EVENTO, FORNITORI, Evento, emetti
 from ..stato import CreaturaInCampo
 from . import campo
 from .campo import FASI_PRINCIPALI, attacco, vita_massima
@@ -104,13 +104,23 @@ def vita_zero(p, cr):
 
 
 def sacrifica(p, cr):
-    """Regole 7.14, 7.21, 7.31: il sacrificio rimuove anche Indistruttibile e Scudo; vale solo Ossessione."""
-    campo._muori(p, cr)
+    """Regole 7.14, 7.21, 7.31: il sacrificio rimuove anche Indistruttibile e Scudo; vale solo Ossessione. Non è una
+    distruzione (8.9)."""
+    campo._muori(p, cr, distrutta=False)
 
 
 def manda_al_cimitero(p, cr):
-    """Regole 7.14, 7.31: un effetto che manda al cimitero senza distruggere né danneggiare (Inciampare)."""
-    campo._muori(p, cr)
+    """Regole 7.14, 7.31 e 8.9: un effetto che manda al cimitero senza distruggere né danneggiare (Inciampare)."""
+    campo._muori(p, cr, distrutta=False)
+
+
+def danno_che_esilia(p, fonte, cr, n):
+    """Regole 6.18 e 7.21: n danni; se per questi danni la creatura andrebbe al cimitero va invece in esilio, quindi non
+    torna con Ossessione."""
+    cr.dati["esilia_se_muore"] = True
+    infliggi_danno(p, fonte, cr, n)
+    campo.controlla_morti(p)
+    cr.dati.pop("esilia_se_muore", None)
 
 
 def ossessione_ritorna(p, cr):
@@ -211,19 +221,17 @@ def _fine_turno(p, evento):
                 lane = ct["lane"] if ct["lane"] in campo.lane_legali(p, ct["restituisci"], cr.carta,
                                                                       movimento=True) else None
                 campo.cambia_controllo(p, cr, ct["restituisci"], lane=lane)
-    for cr in p.creature(g):
+    for cr in list(p.creature(g)):
         if cr.coperta_da is None:
             continue
         cr.dati["turni_coperta"] = cr.dati.get("turni_coperta", 0) + 1
         s = p.trova(cr.coperta_da)
-        if (s is not None and s.dati.get("salute")) or "Salute" in cr.keyword:
-            cr.danno = 0
+        if (s is not None and s.dati.get("salute")) or ha_keyword(cr, "Salute"):
+            campo.cura_creatura(p, cr)                     # 7.30 e 8.7: è una cura
     for ln in p.giocatori[g].lane:
         if not isinstance(ln.fede, dict):
             continue
-        if not ln.creature:
-            ln.fede = None
-        elif ln.fede["distrutto"]:
+        if ln.fede["distrutto"]:
             ln.fede.update(stadio=1, distrutto=False)
         else:
             ln.fede["stadio"] = min(3, ln.fede["stadio"] + 1)
@@ -303,12 +311,40 @@ NOMI_FEDE = {1: "Agnostico", 2: "Credente", 3: "Devoto"}
 
 
 def dai_fede(p, g, lane):
-    """Regola 7.8: solo un Terreno con creature nella sua lane; parte da Agnostico."""
+    """Regola 7.8: solo un Terreno con creature nella sua lane; parte da Agnostico, e se ha già Fede tiene il suo stadio."""
     ln = p.giocatori[g].lane[lane]
     if ln.terreno is None or not ln.creature:
         raise AzioneIllegale(f"7.8: la lane {lane + 1} non può avere Fede senza un Terreno e creature")
     if not isinstance(ln.fede, dict):
         ln.fede = {"stadio": 1, "distrutto": False}
+    ln.fede["propria"] = True                              # resta anche se finisce un effetto continuo che la dava
+
+
+# Regola 7.8: effetti continui che danno Fede a un Terreno finché durano: funzioni (p, g, lane) -> stadio minimo (1: la dà e
+# basta) oppure 0.
+FONTI_FEDE = []
+
+
+def aggiorna_fede(p):
+    """Regola 7.8, dopo ogni evento: la Fede scompare appena nella lane non restano creature, oppure se la dava solo un
+    effetto continuo che è finito; un effetto continuo può darla e può impedirle di scendere sotto uno stadio."""
+    for g in (0, 1):
+        for i, ln in enumerate(p.giocatori[g].lane):
+            if ln.terreno is None or not ln.creature:
+                if isinstance(ln.fede, dict):
+                    ln.fede = None
+                continue
+            minimo = max((f(p, g, i) for f in FONTI_FEDE), default=0)
+            if minimo and not isinstance(ln.fede, dict):
+                ln.fede = {"stadio": 1, "distrutto": False, "propria": False}
+            elif not minimo and isinstance(ln.fede, dict) and not ln.fede.get("propria", True):
+                ln.fede = None
+            if minimo:
+                ln.fede["stadio"] = max(ln.fede["stadio"], minimo)
+
+
+if aggiorna_fede not in DOPO_EVENTO:
+    DOPO_EVENTO.insert(0, aggiorna_fede)                   # prima degli effetti continui, che possono leggerla
 
 
 def stadio_fede(p, g, lane):
@@ -450,7 +486,7 @@ def _perdi_oggetto(p, o):
             campo.rimuovi_terreno(p, g, i)
             return
         if o in ln.strutture:
-            campo._cade(p, o)
+            campo._cade(p, o, distrutta=False)             # 7.19: va al cimitero, non è distrutta
             return
         for lista in (ln.trappole, ln.incantesimi):
             if o in lista:

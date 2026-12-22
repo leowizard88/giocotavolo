@@ -16,6 +16,7 @@ class VistaCreatura:
     stati: tuple
     pronta: bool         # può attaccare (senza mal d'evocazione, non Sospesa, Imprigionata o Pacifizzata)
     coperta: bool
+    mantenibile: bool = True   # False se gli ingranaggi non basteranno per il suo prossimo mantenimento (7.19)
 
 
 @dataclass(frozen=True)
@@ -76,16 +77,30 @@ def _keyword(cr):
     return tuple(sorted(nomi))
 
 
-def _creatura(p, cr):
+def _non_mantenibili(p, gio):
+    """Le creature il cui mantenimento in ingranaggi non si potrà pagare, con quelli che ci sono adesso. Gli ingranaggi e i
+    mantenimenti li vedono tutti; il mana invece torna a ogni turno, quindi non si conta."""
+    restano, fuori = gio.ingranaggi, set()
+    for cr in p.creature(gio.idx):
+        m = cr.dati.get("mantenimento")
+        n = 0 if not m or m.get("costo_fn") or cr.coperta_da is not None else m["costo"].get("ingranaggi", 0)
+        if n > restano:
+            fuori.add(cr.uid)
+        else:
+            restano -= n
+    return fuori
+
+
+def _creatura(p, cr, mantenibile=True):
     pronta = (cr.coperta_da is None and not cr.mal_evocazione and "Pacifizzata" not in cr.stati
               and "Sospesa" not in cr.stati and "Imprigionata" not in cr.stati)
     return VistaCreatura(cr.uid, cr.carta.nome, campo.attacco(cr), max(0, campo.vita_massima(cr) - cr.danno),
                          campo.vita_massima(cr), _keyword(cr), tuple(sorted(cr.stati)), pronta,
-                         cr.coperta_da is not None)
+                         cr.coperta_da is not None, mantenibile)
 
 
-def _lane(p, ln, mia):
-    creature = tuple(_creatura(p, c) for c in ln.creature if mia or c.coperta_da is None)
+def _lane(p, ln, mia, non_mantenibili=frozenset()):
+    creature = tuple(_creatura(p, c, c.uid not in non_mantenibili) for c in ln.creature if mia or c.coperta_da is None)
     return VistaLane(
         terreno=ln.terreno.carta.nome if ln.terreno is not None else None,
         produzione=tuple(sorted(ln.terreno.carta.produzione.items())) if ln.terreno is not None else (),
@@ -100,12 +115,13 @@ def _lane(p, ln, mia):
 
 
 def _giocatore(p, gio, mia):
+    fuori = _non_mantenibili(p, gio)
     return VistaGiocatore(
         idx=gio.idx, vita=gio.vita, carte_in_mano=len(gio.mano), carte_nel_mazzo=len(gio.mazzo),
         cimitero=tuple(c.nome for c in gio.cimitero), esilio=tuple(c.nome for c in gio.esilio),
         mana=tuple(sorted((k, v) for k, v in gio.mana.items() if v)),
         vegetali=gio.vegetali, ingranaggi=gio.ingranaggi, conoscenza=gio.conoscenza,
-        lane=tuple(_lane(p, ln, mia) for ln in gio.lane),
+        lane=tuple(_lane(p, ln, mia, fuori) for ln in gio.lane),
         reliquiario=tuple(o.carta.nome for o in gio.reliquiario),
         mano=tuple(c.nome for c in gio.mano) if mia else (),
         elementi_mano=tuple(sorted({e for c in gio.mano if c.tipo != "Terreno" for e in c.identita})) if mia else ())

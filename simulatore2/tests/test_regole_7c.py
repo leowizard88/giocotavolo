@@ -164,7 +164,7 @@ def test_7_8_fede_torna_agnostica_se_c_e_una_distruzione():
     crea(p, 0, 1)
     keyword.dai_fede(p, 0, 1)
     fine_turno(p, 0)
-    keyword.sacrifica(p, cr)
+    keyword.distruggi(p, cr)                                   # un sacrificio non è una distruzione (8.9)
     fine_turno(p, 0)
     assert keyword.stadio_fede(p, 0, 1) == "Agnostico"
 

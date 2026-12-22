@@ -514,8 +514,7 @@ def _biblioliblioteca():
             return
         cr.keyword |= {"Trascendenza", "Risveglio"}
         if "Studioso" in cr.carta.sottotipi:
-            cr.attacco_perm += 1
-            cr.vita_perm += 1
+            campo.metti_counter(p, cr)
     return EffettiCarta(entra=lambda p, s: s.dati.update(studia=True), inneschi={"creatura_scoperta": esce})
 
 
@@ -715,7 +714,7 @@ def _landa():
     def zombie(p, t, ev):
         s = ev.dati["struttura"]
         g, i = _lane_di(p, t)
-        if g is not None and s.controllore == g and s.lane == i:
+        if g is not None and ev.dati["distrutta"] and s.controllore == g and s.lane == i:
             campo.entra_creatura(p, g, p.carte["Zombie"], i, token=True)
     return EffettiCarta(inneschi={"struttura_caduta": zombie})
 
@@ -813,16 +812,13 @@ def _tempesta():
         scoperte = [c for c in p.creature() if c.coperta_da is None]
         for s in list(p.strutture()):
             ln = p.giocatori[s.controllore].lane[s.lane]
-            keyword.nota_distruzione(p, s.controllore, s.lane)
             for cr in list(s.coperte):
                 campo.scopri_forzata(p, cr)
             s.coperte = []
             ln.strutture.remove(s)
             _in_mano(p, s)
         for cr in scoperte:
-            p.giocatori[cr.controllore].lane[cr.lane].creature.remove(cr)
-            if not cr.token:
-                _in_mano(p, cr)
+            campo.torna_in_mano(p, cr)
     return EffettiCarta(effetto=effetto)
 
 
@@ -848,8 +844,7 @@ def _guerriero_divergente():
 
     def muore(p, cr, b):
         if b is not None:
-            b.attacco_perm += 1
-            b.vita_perm += 1
+            campo.metti_counter(p, b)
     return EffettiCarta(entra=lambda p, cr: cr.counter.__setitem__("Scudo", cr.counter.get("Scudo", 0) + 1),
                         muore=muore, annuncio={"muore": annuncio})
 
@@ -970,9 +965,8 @@ def _evolving(forma, passo, prossima, ingranaggi):
         cr.dati["esperienza"] = cr.dati.get("esperienza", 0) + passo
         if cr.dati["esperienza"] >= 100:
             cr.dati["esperienza"] = 0
-            cr.attacco_perm += 1
-            cr.vita_perm += 1
             cr.dati["upgrade_pronto"] = True
+            campo.metti_counter(p, cr)
 
     def attacca(p, cr, ev):
         if ev.dati["attaccante"] is cr:
@@ -1168,7 +1162,7 @@ def _wb_monaco():
     def entra(p, m):
         for cr in [c for c in p.creature() if c is not m and c.coperta_da is None]:
             if "Robot" in cr.carta.sottotipi:
-                cr.danno = 0
+                campo.cura_creatura(p, cr)
                 cr.attacco_perm += 1
                 cr.vita_perm += 1
             if "Spirito" in cr.carta.sottotipi:
@@ -1221,7 +1215,7 @@ def _giocattolo():
             abilita.crea_token_oggetto(p, g, p.carte["Miracolo"])
         elif modo == 2:
             if isinstance(b, CreaturaInCampo):
-                b.danno = 0
+                campo.cura_creatura(p, b)
             else:
                 campo.cura_struttura(p, b)
         elif modo == 3:

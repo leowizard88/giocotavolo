@@ -210,10 +210,10 @@ def test_centrale_di_produzione_r13_non_vale_per_creature_non_robot_o_non_copert
 
 # ---- Strutture ----------------------------------------------------------------------------------------
 
-def test_fonderia_biotech_un_ingranaggio_a_turno_due_con_ingegnere_coperto_e_contiene_10():
+def test_fonderia_biotech_un_ingranaggio_a_turno_due_con_ingegnere_coperto_e_ne_contiene_altri_10():
     p = base("Praterie")
     f = struttura(p, 0, 0, "Fonderia BioTech")
-    assert p.capacita(0, "ingranaggi") == 10
+    assert p.capacita(0, "ingranaggi") == 15              # 3.11: i 5 di tutti più 10
     inizio_turno(p, 0)
     assert p.giocatori[0].ingranaggi == 1
     ing = crea(p, 0, 0, "Ingegnere")
@@ -234,10 +234,10 @@ def test_fonderia_biotech_con_un_ingegnere_non_coperto_da_lei_ne_ottiene_uno():
     assert p.giocatori[0].ingranaggi == 1
 
 
-def test_raffinamento_biotech_contiene_20_e_da_un_counter_a_robot_coperto_da_due_turni_per_3_ingranaggi():
+def test_raffinamento_biotech_contiene_altri_20_e_da_un_counter_a_robot_coperto_da_due_turni_per_3_ingranaggi():
     p = base("Praterie")
     r = struttura(p, 0, 0, "Raffinamento BioTech")
-    assert p.capacita(0, "ingranaggi") == 20
+    assert p.capacita(0, "ingranaggi") == 25              # 3.11: i 5 di tutti più 20
     robot = crea(p, 0, 0, "Serie R.Z. Modello d'assalto base")
     copri(p, robot, r)
     p.giocatori[0].ingranaggi = 5

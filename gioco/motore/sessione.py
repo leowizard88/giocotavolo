@@ -23,19 +23,19 @@ from paesaggio.eventi import Evento, Innesco, emetti
 from paesaggio.ia.rapida import IARapida
 from paesaggio.impronta import impronta
 from paesaggio.regole import abilita, campo, keyword
-from paesaggio.regole.combattimento import attaccano_prima, difensori_possibili
+from paesaggio.regole.combattimento import COSTO_EDUCAZIONE, attaccano_prima, difensori_possibili
 from paesaggio.regole.pila import finestra_fine_fase
 from paesaggio.regole.preparazione import Esito, controlla_fine, valida_mazzo
 from paesaggio.regole.mana import puo_pagare
 from paesaggio.regole.turno import COSTO_PESCA, FASI, chiudi_turno, inizia_turno, svolgi_fase
-from paesaggio.stato import Partita
+from paesaggio.stato import CreaturaInCampo, Partita
 
 from ia_forte import IAForte
 
 FASI_DI_AZIONE = ("principale", "combattimento", "secondaria")
 RADURE = -2                                                       # fase_i mentre si sceglie dove mettere la Radura (1.7)
 MUTI = {"inizio_fase", "prima_di_bruciare", "mantenimento_speciale", "mantenimento_normale", "produzioni",
-        "fine_combattimento", "voce_risolta"}                   # eventi senza un'animazione propria
+        "fine_combattimento", "voce_risolta", "pesca_finita", "lane_attaccata"}                   # eventi senza un'animazione propria
 STATO = ("fase_i", "dentro", "a_fine_fase", "salta", "azioni_ia", "rifiutate", "scelta_ia", "silenzio", "sempre")
 _PAGA = re.compile(r"[Pp]ag[^.:]*?(\d+) mana (Sangue|Luce|Meccanico|Mente|Botanico)")
 
@@ -469,13 +469,20 @@ class Sessione:
     def _si_no(self, p, g, tema, o):
         if g not in self.umani:
             return self.ia[g].sceglie_pagare(p, g, o) if tema == "paga" else self.ia[g].rivela(p, g, o)
-        costo = None
-        m = getattr(o, "dati", {}).get("mantenimento") if tema == "paga" else None
-        if m:
-            costo = dict(m["costo_fn"](p, o)) if m.get("costo_fn") else dict(m["costo"])
+        costo, perche, si, no = None, None, "Rivela", "Tieni coperta"
+        if tema == "paga":
+            m, si, no = getattr(o, "dati", {}).get("mantenimento"), "Paga", "Non pagare"
+            if isinstance(o, CreaturaInCampo) and o.controllore != g:                    # 7.40
+                costo, perche, si, no = dict(COSTO_EDUCAZIONE), "educazione", "Annulla l'attacco", "Lascia passare"
+            elif m and p.fase.startswith("mantenimenti"):                               # 7.19
+                costo = dict(m["costo_fn"](p, o)) if m.get("costo_fn") else dict(m["costo"])
+                if m.get("cumulativo"):
+                    costo = {k: n * 2 ** m.get("pagati", 0) for k, n in costo.items()}
+                perche = "mantenimento"
+            else:                                                                        # un "puoi pagare" di una carta
+                perche = "effetto"
         r = self._chiedi(g, {"tipo": "scelta", "tema": tema, "carta": _nome(o), "uid": _uid(o), "costo": costo,
-                             "opzioni": [{"testo": "Paga" if tema == "paga" else "Rivela"},
-                                         {"testo": "Non pagare" if tema == "paga" else "Tieni coperta"}]})
+                             "perche": perche, "opzioni": [{"testo": si}, {"testo": no}]})
         return r.get("scelta", 0) == 0
 
     def _scarti(self, p, g, mano, n):

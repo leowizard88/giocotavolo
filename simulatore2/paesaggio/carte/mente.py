@@ -22,15 +22,6 @@ def _lane(p, t):
     return None if g is None else p.giocatori[g].lane[i]
 
 
-def _prima_volta(p, chiave):
-    """True la prima volta in questo turno per la chiave (regola 6.4 per gli inneschi "la prima volta")."""
-    k = (p.turno, chiave)
-    if k in p.usi_turno:
-        return False
-    p.usi_turno.add(k)
-    return True
-
-
 def _perdi_vita(p, fonte, g, n):
     p.giocatori[g].vita -= n
     emetti(p, Evento("vita_persa", {"giocatore": g, "quantita": n, "pagata": False}))
@@ -139,8 +130,7 @@ def _sala_studi():
             return
         cr.keyword |= {"Trascendenza", "Dolore"}
         if "Studioso" in cr.carta.sottotipi:
-            cr.attacco_perm += 1
-            cr.vita_perm += 1
+            campo.metti_counter(p, cr)
     return EffettiCarta(entra=lambda p, s: s.dati.update(studia=True),
                         inneschi={"creatura_scoperta": esce})
 
@@ -169,7 +159,7 @@ def _torre():
 def _anziano():
     def osserva(p, cr, ev):
         g = cr.controllore
-        if ev.dati["giocatore"] == g and _prima_volta(p, ("anziano", cr.uid)):
+        if ev.dati["giocatore"] == g and ev.dati["ordinale"] == 1:         # 6.4
             keyword.osserva(p, g, 1, lambda viste: viste[:1] if abilita.scegli(p, g, "osserva_in_fondo",
                                                                                 [False, True]) else [])
     return EffettiCarta(inneschi={"carta_pescata": osserva})
@@ -220,7 +210,7 @@ def _stregone():
 
     def sposta(p, cr, ev):
         g = cr.controllore
-        if ev.dati["giocatore"] != g or not _prima_volta(p, ("stregone", cr.uid)):
+        if ev.dati["giocatore"] != g or ev.dati["ordinale"] != 1:          # 6.4
             return
         opzioni = [None]
         for c in p.creature(g):

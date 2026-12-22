@@ -1,8 +1,9 @@
 """Sezione 5: combattimento."""
 from dataclasses import dataclass
 
+from ..dati import GENERICO
 from ..errori import AzioneIllegale
-from ..eventi import Evento, emetti
+from ..eventi import FORNITORI, Evento, emetti
 from .campo import attacco, colpisci_struttura, controlla_morti
 from .keyword import infliggi_danno
 from .mana import guadagna_vita
@@ -183,7 +184,8 @@ def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
     if not _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, 0):
         return
     # Regola 7.6: dopo tutti i primi scambi, il secondo attacco di chi ha Doppio colpo (passi 5.7 a 5.12).
-    doppi = [d for d in dichiarazioni if d.attaccante_uid in possibili
+    # Un attacco annullato (5.7) non ne ha un secondo: chi paga per Educazione li annulla tutti e due (7.40).
+    doppi = [d for d in dichiarazioni if d.attaccante_uid in possibili and not d.annullato
              and p.trova(d.attaccante_uid) is possibili[d.attaccante_uid]
              and _ha(possibili[d.attaccante_uid], "Doppio colpo")]
     if doppi:
@@ -198,6 +200,40 @@ def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
     emetti(p, Evento("fine_combattimento", {"giocatore": g, "scambi": list(p.scambi)}))   # passo 6 (5.13)
 
 
+def _attacca_ancora(p, possibili, d):
+    """Regola 5.7: se l'attaccante ha lasciato il campo o è stato Sospeso, il suo attacco finisce senza danno."""
+    cr = possibili[d.attaccante_uid]
+    return p.trova(d.attaccante_uid) is cr and "Sospesa" not in cr.stati
+
+
+COSTO_EDUCAZIONE = {GENERICO: 2}                           # 7.40: 2 mana di qualsiasi tipo
+
+
+def _educazione(p, ev):
+    """Regola 7.40: nel passo 2, prima di scegliere i difensori, chi è attaccato può pagare 2 mana per annullare."""
+    from . import keyword as kw
+    d, cr, g = ev.dati["attacco"], ev.dati["attaccante"], 1 - ev.dati["giocatore"]
+    if d.annullato or not _ha(cr, "Educazione") or p.trova(cr.uid) is not cr:
+        return
+    if kw.puo_pagare_ora(p, g, COSTO_EDUCAZIONE, cr) is None:
+        return
+    if p.sceglie_pagare is not None and not p.sceglie_pagare(p, g, cr):
+        return
+    kw._paga_costo(p, g, COSTO_EDUCAZIONE, cr)
+    d.annullato = True
+    emetti(p, Evento("attacco_annullato", {"attacco": d, "attaccante": cr, "giocatore": g}))
+
+
+def _fornitore_educazione(p, evento):
+    if evento.tipo != "attacco_dichiarato" or not _ha(evento.dati["attaccante"], "Educazione"):
+        return []
+    return [(evento.dati["giocatore"], _educazione)]
+
+
+if _fornitore_educazione not in FORNITORI:
+    FORNITORI.append(_fornitore_educazione)
+
+
 def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
     """Passi 5.7-5.12 per un attacco (w=0) o per il secondo attacco di Doppio colpo (w=1).
     Restituisce False se la partita è finita."""
@@ -208,12 +244,18 @@ def _ondata(p, g, dichiarazioni, possibili, scelte_difesa, ordine, w):
                                                 "sorpassare": _ha(cr, "Sorpassare")}))
         if p.esito is not None:
             return False
+    for lane in range(3):                                  # chi guarda gli attacchi a una lane tutti insieme (7.34)
+        insieme = [d for d in dichiarazioni if d.lane == lane and not d.annullato and _attacca_ancora(p, possibili, d)
+                   and not _ha(possibili[d.attaccante_uid], "Sorpassare")]
+        if insieme:
+            emetti(p, Evento("lane_attaccata", {"giocatore": g, "lane": lane, "attacchi": insieme}))
+            if p.esito is not None:
+                return False
     controlla_morti(p)
     if controlla_fine(p) is not None:
         return False
     validi = {d.attaccante_uid: d for d in dichiarazioni
-              if not d.annullato and p.trova(d.attaccante_uid) is possibili[d.attaccante_uid]
-              and "Sospesa" not in possibili[d.attaccante_uid].stati}
+              if not d.annullato and _attacca_ancora(p, possibili, d)}
     difese = {}                                            # passo 3, difensori (5.8)
     if validi:
         callable_ = callable(scelte_difesa)

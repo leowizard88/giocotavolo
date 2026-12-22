@@ -3,7 +3,9 @@ le alternative su un mondo copiato e poi fare davvero quella migliore; `predefin
 from itertools import combinations
 
 from ..regole import campo
-from ..regole.mana import _piano
+from ..regole.combattimento import DichiarazioneAttacco, difensori_possibili
+from ..regole.mana import _piano, puo_pagare
+from ..stato import CreaturaInCampo
 
 TEMI_DI_PERDITA = {"distruggi", "sacrifica", "scarta", "in_fondo", "osserva_in_fondo", "contratto"}
 VITA_DI_SICUREZZA = 8
@@ -104,8 +106,30 @@ def lane_predefinita(p, g, legali):
     return min(legali, key=chiave)
 
 
+def _attacco_da_annullare(p, g, cr):
+    """Regola 7.40: 2 mana avanzati, che brucerebbero comunque (3.6), per annullare un attacco. Si pagano, salvo se
+    l'attacco non fa danno, se una propria creatura può fermarla e vincere lo scambio, o se servono per una rapida che vale
+    di più."""
+    forza, vita = campo.attacco(cr), campo.vita_massima(cr) - cr.danno
+    if forza <= 0:
+        return False
+    lane = dict(p.attacchi_in_corso).get(cr.uid, cr.lane)
+    if any(campo.attacco(c) >= vita and campo.vita_massima(c) - c.danno > forza
+           for c in difensori_possibili(p, DichiarazioneAttacco(cr.uid, lane))):
+        return False
+    gio, resta = p.giocatori[g], sum(p.giocatori[g].mana.values()) - 2
+    return not any(c.tipo == "Magia rapida" and puo_pagare(p, g, c.costo) and c.costo_totale > max(resta, forza)
+                   for c in gio.mano)
+
+
 def paga_predefinito(p, g, o):
-    """Si paga un mantenimento o un "puoi pagare", salvo quando la vita è agli sgoccioli."""
+    """Si paga un mantenimento o un "puoi pagare", salvo quando la vita è agli sgoccioli. Un costo che non chiede vita si
+    paga comunque se tiene in campo una propria carta."""
+    if isinstance(o, CreaturaInCampo) and o.controllore != g:
+        return _attacco_da_annullare(p, g, o)
+    m = getattr(o, "dati", {}).get("mantenimento")
+    if m and p.fase.startswith("mantenimenti") and not m.get("costo_fn") and "vita" not in m["costo"]:
+        return True
     return p.giocatori[g].vita > 3
 
 

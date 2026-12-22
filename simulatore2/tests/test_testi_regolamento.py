@@ -22,6 +22,7 @@ ATTESI = [
     ("Giocattolo eterno", "crea un token Miracolo nel Reliquiario"),
     ("Giocattolo eterno", "la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario"),
     ("Kit di disassemblaggio", "Resta nel Reliquiario."),
+    ("Landa Laida", "Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1."),
 ]
 
 

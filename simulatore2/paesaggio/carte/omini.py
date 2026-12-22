@@ -213,8 +213,7 @@ def _divertente():
                 omino.keyword.add("Indistruttibile")
         elif modo == "counter":
             for c in [x for x in _scoperte_omini(p, g) if x.lane == cr.lane]:   # solo nella sua lane
-                c.attacco_perm += 1
-                c.vita_perm += 1
+                campo.metti_counter(p, c)
         else:
             cimitero = p.giocatori[g].cimitero
             opzioni = [c for c in cimitero if c.tipo == "Creatura" and "Omino" in c.sottotipi]

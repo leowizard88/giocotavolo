@@ -204,22 +204,24 @@ def cura_struttura(p, s):
     s.colpi = 0
 
 
-def _cade(p, s):
-    """Regola 4.10."""
+def _cade(p, s, distrutta=True):
+    """Regola 4.10. distrutta: False se va al cimitero senza essere distrutta (8.9), per esempio per un mantenimento non
+    pagato: non si previene e per la Fede non conta."""
     ln = p.giocatori[s.controllore].lane[s.lane]
     if s not in ln.strutture:
         return
-    if any(f(p, s) for f in PREVENZIONI_STRUTTURA):
-        s.colpi = max(0, colpi_necessari(s, p) - 1)
-        return
     from . import keyword as kw
-    kw.nota_distruzione(p, s.controllore, s.lane)
+    if distrutta:
+        if any(f(p, s) for f in PREVENZIONI_STRUTTURA):
+            s.colpi = max(0, colpi_necessari(s, p) - 1)
+            return
+        kw.nota_distruzione(p, s.controllore, s.lane)
     ln.strutture.remove(s)
     for cr in list(s.coperte):
         scopri_forzata(p, cr)                          # 7.3, 7.25, 7.36: si scopre senza altri effetti
     s.coperte = []
     al_cimitero(p, s)
-    emetti(p, Evento("struttura_caduta", {"struttura": s}))
+    emetti(p, Evento("struttura_caduta", {"struttura": s, "distrutta": distrutta}))
 
 
 # ---- Creature --------------------------------------------------------------
@@ -288,9 +290,23 @@ def vita_massima(cr):
     return cr.carta.vita + cr.vita_perm + cr.vita_temp + cr.dati.get("aura_vita", 0)
 
 
-def cura_creatura(p, cr, n):
-    """Regola 4.16: curare toglie danno senza superare la vita massima."""
-    cr.danno = max(0, cr.danno - n)
+def cura_creatura(p, cr, n=None):
+    """Regole 4.16 e 8.7: curare toglie danno senza superare la vita massima; senza n lo toglie tutto. È una cura solo se
+    c'era danno da togliere: allora segnala "creatura_curata". Restituisce il danno tolto."""
+    tolto = max(0, cr.danno if n is None else min(cr.danno, n))
+    if tolto:
+        cr.danno -= tolto
+        emetti(p, Evento("creatura_curata", {"creatura": cr, "quantita": tolto}))
+    return tolto
+
+
+def metti_counter(p, cr, n=1, fonte=None):
+    """Regola 8.13: n counter +1/+1 messi insieme. Sono modifiche permanenti; segnala "counter_messi"."""
+    if n <= 0:
+        return
+    cr.attacco_perm += n
+    cr.vita_perm += n
+    emetti(p, Evento("counter_messi", {"creatura": cr, "quantita": n, "fonte": fonte}))
 
 
 def controlla_morti(p):
@@ -311,13 +327,17 @@ def controlla_morti(p):
         kw.vita_zero(p, morte)
 
 
-def _muori(p, cr):
+def _muori(p, cr, distrutta=True):
     """Regole 4.17 e 4.22: i token vanno al cimitero il tempo di far scattare gli effetti, poi scompaiono.
-    Qualunque via verso il cimitero passa di qui, quindi vale la sostituzione di Ossessione (7.21)."""
+    Qualunque via verso il cimitero passa di qui, quindi vale la sostituzione di Ossessione (7.21). distrutta: False se è
+    un sacrificio o un effetto che la manda al cimitero (8.9), che per la Fede non sono distruzioni (7.8)."""
     from . import keyword as kw
+    if cr.dati.pop("esilia_se_muore", None):               # 6.18: un effetto la esilia invece di farla andare al cimitero
+        return esilia(p, cr)
     if kw.ossessione_ritorna(p, cr):
         return
-    kw.nota_distruzione(p, cr.controllore, cr.lane)
+    if distrutta:
+        kw.nota_distruzione(p, cr.controllore, cr.lane)
     ln = p.giocatori[cr.controllore].lane[cr.lane]
     if cr.coperta_da is not None:
         s = p.trova(cr.coperta_da)
@@ -340,6 +360,18 @@ def esilia(p, cr):
     if not cr.token:
         p.giocatori[cr.proprietario].esilio.append(cr.carta)
     emetti(p, Evento("creatura_esiliata", {"creatura": cr}))
+
+
+def torna_in_mano(p, cr):
+    """Regola 4.22: la carta torna in mano al proprietario; un token scompare. Non passa dal cimitero."""
+    ln = p.giocatori[cr.controllore].lane[cr.lane]
+    scopri_forzata(p, cr)
+    if cr not in ln.creature:
+        return
+    ln.creature.remove(cr)
+    if not cr.token:
+        p.giocatori[cr.proprietario].mano.append(cr.carta)
+    emetti(p, Evento("creatura_in_mano", {"creatura": cr}))
 
 
 def cambia_controllo(p, cr, nuovo, lane=None):

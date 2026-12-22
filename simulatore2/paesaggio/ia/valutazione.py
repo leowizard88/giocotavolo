@@ -13,13 +13,15 @@ def _vita(v):
 
 def _creatura(c):
     base = 1.15 * c.attacco + 0.9 * c.vita + 0.12 * c.vita_massima
-    bonus = 0.6 * len(c.keyword)
+    bonus = 0.6 * len(c.keyword) - (0.9 + 0.3 * c.attacco if "Educazione" in c.keyword else 0)     # 7.40: è un peso
     if {"Letale", "Primo colpo", "Doppio colpo", "Indistruttibile"} & set(c.keyword):
         bonus += 1.5
     if {"Imprigionata", "Sospesa"} & set(c.stati):
         base *= 0.2
     elif "Pacifizzata" in c.stati:
         base *= 0.6
+    if not c.mantenibile:                                  # 7.19: al prossimo mantenimento va al cimitero
+        return 0.35 * (CREATURA * base + bonus)
     return CREATURA * base + bonus + (0.5 if c.pronta else 0.0)
 
 

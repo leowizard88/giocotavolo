@@ -455,6 +455,8 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
     g = p.giocatore_di_turno if g is None else g
     for a in azione.mana:
         applica(p, a, g=g, risolvi=False)
+    if p.esito is not None:                                # 1.10: ha perso facendo il mana per pagare
+        return None
     gio = p.giocatori[g]
     t = azione.tipo
     if t == "passa":

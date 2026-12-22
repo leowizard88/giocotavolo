@@ -344,3 +344,39 @@ def test_con_chiedimi_sempre_la_partita_arriva_in_fondo(seme):
             a["sempre"] = rng.random() < 0.7
         s.rispondi(d["n"], a)
     assert r["fine"] and len(tipi) >= 4
+
+
+# ---- 7.40 Educazione ------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("paga", [True, False])
+def test_7_40_chi_e_attaccato_da_una_creatura_educata_sceglie_se_annullare(paga):
+    from paesaggio.regole import campo
+    from paesaggio.regole.mana import aggiungi_mana
+    s, g = tavolo("combattimento")
+    cr = campo.entra_creatura(s.p, g, s.carte["Maiale"], 1)
+    cr.mal_evocazione = False
+    cr.keyword.add("Educazione")
+    aggiungi_mana(s.p, 1 - g, {"Mente": 3})
+    d = parti(s)
+    assert (d["g"], d["tipo"]) == (g, "attacco")
+    s.rispondi(d["n"], {"attacchi": [[cr.uid, 1, "giocatore"]]})
+    d = s.avanza()["domanda"]
+    assert (d["g"], d["tema"], d["perche"], d["uid"], d["costo"]) == (1 - g, "paga", "educazione", cr.uid, {"Generico": 2})
+    assert [o["testo"] for o in d["opzioni"]] == ["Annulla l'attacco", "Lascia passare"]
+    s.rispondi(d["n"], {"scelta": 0 if paga else 1})
+    tipi = [x["tipo"] for x in s.pacchetto(s.avanza(), g)["passi"]]
+    assert ("attacco_annullato" in tipi, "danno_diretto" in tipi) == (paga, not paga)
+
+
+def test_un_pagamento_che_non_e_un_mantenimento_lo_dice():
+    """Multa mentale chiede 1 mana a chi pesca: non è il suo mantenimento, e se non si paga non va al cimitero."""
+    from paesaggio.regole.mana import aggiungi_mana
+    s, g = tavolo("secondaria")
+    o = abilita.crea_token_oggetto(s.p, 1 - g, s.carte["Multa mentale"])
+    aggiungi_mana(s.p, g, {"Mente": 5})
+    d = parti(s)
+    a = next(a for a in d["azioni"] if a["tipo"] == "pesca_pagata")
+    s.rispondi(d["n"], {"azione": a["i"]})
+    d = s.avanza()["domanda"]
+    assert (d["g"], d["tema"], d["perche"], d["uid"]) == (g, "paga", "effetto", o.uid)
+    assert d["costo"] is None

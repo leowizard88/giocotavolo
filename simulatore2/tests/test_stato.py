@@ -77,7 +77,9 @@ def test_invariante_capacita_vegetali():
 
 def test_invariante_capacita_ingranaggi():
     p = partita_vuota()
-    p.giocatori[1].ingranaggi = 1
+    p.giocatori[1].ingranaggi = 5
+    assert not any(v.startswith("3.11") for v in controlla_invarianti(p))
+    p.giocatori[1].ingranaggi = 6
     assert any(v.startswith("3.11") for v in controlla_invarianti(p))
 
 
