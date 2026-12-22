@@ -5,7 +5,7 @@ import { anima, attendi, avanza, mescola } from './anima.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
 import { piano, pulviscolo } from './sfondo.js';
-import { haModello, larghezza, Modello } from './modello.js';
+import { Creatura, haCreatura, larghezza } from './creatura.js';
 import { Tavoletta } from './tavoletta.js';
 import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
 
@@ -35,7 +35,7 @@ function stringi(l, larghe) {
 
 export class Tavolo {
   constructor(tela, { sfondo = 'notte', qualita = 1 } = {}) {
-    this.tela = tela; this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' });
+    this.tela = tela; this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, stencil: true, powerPreference: 'high-performance' });
     this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.r.setClearColor('#08090d'); this.qualita = qualita; luciRiflesse(this.r); conNitidezza(Math.min(8, this.r.capabilities.getMaxAnisotropy()));
     const s = this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 16 / 9, 1, 120);
     this.sfondo = sfondo; s.add(piano(sfondo), pulviscolo()); const luce = new THREE.DirectionalLight('#ffe3bd', 1.6); luce.position.set(-6, 12, 7); s.add(luce, new THREE.AmbientLight('#8c93b0', 0.35));
@@ -99,7 +99,7 @@ export class Tavolo {
 
   // ---- tavolette ----
   async nuovaFigura(tipo, dati, g, lane) {
-    const nome = dati.nome, c = CARTE[nome] || {}; const come = { elemento: c.e, fase: numero(dati.uid) * 6.28, leggendaria: c.l }, v = tipo === 'creatura' && haModello(nome) ? new Modello(nome, come) : new Tavoletta(tipo, come); await v.dipingi(nome);
+    const nome = dati.nome, c = CARTE[nome] || {}; const come = { elemento: c.e, fase: numero(dati.uid) * 6.28, leggendaria: c.l }, v = tipo === 'creatura' && haCreatura(nome) ? new Creatura(nome, come) : new Tavoletta(tipo, come); await v.dipingi(nome);
     if (this.figure.has(dati.uid)) { v.libera(); return this.figure.get(dati.uid); }
     if (v.modello) v.lato = g === this.io ? 1 : -1;
     const r = new THREE.Group(), p = v.o, s = tipo === 'creatura' ? SC : SS; p.scale.setScalar(s); r.add(p); const om = v.modello ? ombraTonda(v.raggio * 3.3, v.raggio * 1.7) : ombra(v.larg * 3.1, 1.5); om.position.set(v.modello ? 0.04 : 0.1, 0.012, v.modello ? 0 : 0.12); r.add(om);
@@ -122,7 +122,7 @@ export class Tavolo {
       const v = vista.giocatori[g].lane[i], l = this.gruppoLane(g, i); const nome = v.terreno?.nome || null;
       if (nome !== l.terreno || (v.terreno?.uid ?? null) !== l.uid) lavori.push(this.cambiaTerreno(l, v.terreno, animato));
       const cre = v.creature.filter((c) => !c.nascosta && c.coperta_da == null), str = v.strutture;
-      const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo), cre.map((c) => larghezza(c.nome))); const ps = allungati(str.map((_, k) => ({ x: (k - (n - 1) / 2) * Math.min(2.0, 4.9 / Math.max(1, n)), z: cre.length ? -1.02 : -0.3, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
+      const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo), cre.map((c) => (haCreatura(c.nome) ? larghezza(c.nome) : 1.4))); const ps = allungati(str.map((_, k) => ({ x: (k - (n - 1) / 2) * Math.min(2.0, 4.9 / Math.max(1, n)), z: cre.length ? -1.02 : -0.3, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
       cre.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('creatura', c, g, i, l, pc[k], animato)); });
       str.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('struttura', c, g, i, l, ps[k], animato)); });
     }
@@ -131,7 +131,7 @@ export class Tavolo {
   }
   async metti(tipo, dati, g, lane, l, posto, animato) {
     let f = this.figure.get(dati.uid); if (f && f.nome !== dati.nome) { this.togli(dati.uid); f = null; }
-    if (!f) { f = await this.nuovaFigura(tipo, dati, g, lane); l.g.add(f.r); this.sistema(f, posto, true); if (animato) await this.arriva(f); this.stato(f, dati); return; }
+    if (!f) { f = await this.nuovaFigura(tipo, dati, g, lane); f.v.ambiente?.(l.palco.u); l.g.add(f.r); this.sistema(f, posto, true); if (animato) await this.arriva(f); this.stato(f, dati); return; }
     if (f.r.parent !== l.g) { await this.trasloca(f, l, posto, animato); } else await this.sistema(f, posto, !animato);
     f.g = g; f.lane = lane; f.presa.userData.g = g; this.stato(f, dati);
   }
@@ -173,17 +173,17 @@ export class Tavolo {
   }
   async trasloca(f, l, posto, animato) {
     const da = f.r.getWorldPosition(V()); l.g.attach(f.r); const loc = f.r.position.clone(); f.posto = posto; if (!animato) { f.r.position.set(posto.x, 0, posto.z); f.r.scale.setScalar(posto.s); return; }
-    const s0 = f.r.scale.x; this.scintille.spruzza(da, { n: 8, colori: ['#fff'], forza: 1, su: 0.6 }); await anima(520, (t) => { f.r.position.set(mescola(loc.x, posto.x, t), Math.sin(t * Math.PI) * 1.5, mescola(loc.z, posto.z, t)); f.r.scale.setScalar(mescola(s0, posto.s, t)); }); f.r.rotation.set(0, 0, 0); sbuffo(this.s, f.r.getWorldPosition(V()).add(V(0, 0.05, 0.3)), { r: 0.7 });
+    const s0 = f.r.scale.x; f.v.ambiente?.(l.palco.u); this.scintille.spruzza(da, { n: 8, colori: ['#fff'], forza: 1, su: 0.6 }); await anima(520, (t) => { f.r.position.set(mescola(loc.x, posto.x, t), Math.sin(t * Math.PI) * 1.5, mescola(loc.z, posto.z, t)); f.r.scale.setScalar(mescola(s0, posto.s, t)); }); f.r.rotation.set(0, 0, 0); sbuffo(this.s, f.r.getWorldPosition(V()).add(V(0, 0.05, 0.3)), { r: 0.7 });
   }
   /* L'attaccante si alza, piomba sul bersaglio (un'altra tavoletta o il giocatore), colpisce e torna. `alColpo` parte al contatto. */
   async attacca(uid, bersaglio, alColpo) {
     const f = this.figure.get(uid); if (!f) { alColpo?.(); return; }
     const dest = typeof bersaglio === 'number' ? this.puntoDi(bersaglio, 0.35) : this.puntoGiocatore(bersaglio.giocatore); if (!dest) { alColpo?.(); return; }
     const p = f.p, s = f.s, loc = f.r.parent.worldToLocal(dest.clone()), base = f.r.position.clone(), dir = loc.clone().sub(base), lung = Math.max(0.01, dir.length()); const fermata = typeof bersaglio === 'number' ? Math.max(0, 1 - 0.9 / Math.max(lung, 0.95)) : 0.93; const piega = Math.sign(dir.x || 1) * Math.min(0.32, Math.abs(dir.x) / lung * 0.4);
-    const vivo = f.v.modello ? 1 : 0, verso = Math.sign(dir.x) * Math.min(1, Math.abs(dir.x) / lung * 1.6); if (vivo) { f.v.gesto('carica', verso); await attendi(110); } f.om.visible = false; await anima(300, (t) => { f.r.position.set(base.x - dir.x / lung * 0.3 * t, 0.95 * t, base.z - dir.z / lung * 0.35 * t); p.rotation.z = -piega * 0.5 * t; p.scale.setScalar(s * (1 + 0.12 * t)); }, 'esce'); this.suono?.('attack'); if (vivo) f.v.gesto('colpo', verso);
+    const vivo = f.v.modello ? 1 : 0, verso = Math.sign(dir.x) * Math.min(1, Math.abs(dir.x) / lung * 1.6); if (vivo) { f.v.volta(Math.atan2(dir.x, dir.z)); f.v.gesto('carica', verso); await attendi(160); } f.om.visible = false; await anima(300, (t) => { f.r.position.set(base.x - dir.x / lung * 0.3 * t, 0.95 * t, base.z - dir.z / lung * 0.35 * t); p.rotation.z = -piega * 0.5 * t; p.scale.setScalar(s * (1 + 0.12 * t)); }, 'esce'); this.suono?.('attack'); if (vivo) f.v.gesto('colpo', verso);
     const q0 = f.r.position.clone(); await anima(150 + Math.min(120, lung * 11), (t) => { f.r.position.set(mescola(q0.x, base.x + dir.x * fermata, t), mescola(q0.y, 0.25 + dir.y * 0.2, t), mescola(q0.z, base.z + dir.z * fermata, t)); p.rotation.z = mescola(-piega * 0.5, piega, t); p.rotation.x = (vivo ? 0.12 : 0.35) * t * Math.sign(-dir.z || 1); }, 'entra'); if (vivo) f.v.urto(-1.6);
     impatto(this.s, this.cam, dest.clone().add(V(0, 0.2, 0.3)), { s: 1.5 }); this.scintille.spruzza(dest, { n: 26, colori: ['#fff3d6', '#ffc66b', '#ff8a4a'], forza: 3.4, su: 2, vita: 0.55, r: 0.06, tipo: 0 }); this.scossa = Math.max(this.scossa, 0.45); this.suono?.('impact'); alColpo?.();
-    const q = f.r.position.clone(), z = p.rotation.z, x = p.rotation.x; if (vivo) { await attendi(90); f.v.gesto('riposo'); } await anima(420, (t) => { f.r.position.set(mescola(q.x, base.x, t), mescola(q.y, 0, t) + Math.sin(t * Math.PI) * 0.45, mescola(q.z, base.z, t)); p.rotation.z = z * (1 - t); p.rotation.x = x * (1 - t); p.scale.setScalar(s * mescola(1.12, 1, t)); }, 'dolce', 60);
+    const q = f.r.position.clone(), z = p.rotation.z, x = p.rotation.x; if (vivo) { await attendi(90); f.v.gesto('riposo'); f.v.volta(null); } await anima(420, (t) => { f.r.position.set(mescola(q.x, base.x, t), mescola(q.y, 0, t) + Math.sin(t * Math.PI) * 0.45, mescola(q.z, base.z, t)); p.rotation.z = z * (1 - t); p.rotation.x = x * (1 - t); p.scale.setScalar(s * mescola(1.12, 1, t)); }, 'dolce', 60);
     f.r.position.set(f.posto.x, 0, f.posto.z); p.rotation.set(0, 0, 0); p.scale.setScalar(s); f.om.visible = true;
   }
   async colpita(uid) { const f = this.figure.get(uid); if (!f || f.via) return; const p = f.p; if (f.v.modello) { f.v.gesto('subisce', Math.random() < 0.5 ? -1 : 1); f.v.urto(-2.4); f.u.fremito.value = 0.03; await anima(260, (t, q) => { f.u.lampo.value = 0.6 * (1 - Math.min(1, q * 2)); f.u.brace.value = 0.35 * (1 - t); f.u.fremito.value = 0.03 * (1 - t); }); if (!f.via) f.v.gesto('riposo'); f.u.lampo.value = f.u.brace.value = f.u.fremito.value = 0; return; } await anima(340, (t, q) => { f.u.lampo.value = 0.55 * (1 - Math.min(1, q * 2.4)); p.position.x = Math.sin(q * 38) * 0.09 * (1 - t); p.rotation.x = -0.16 * Math.sin(Math.min(1, q * 1.4) * Math.PI); }); p.position.x = 0; p.rotation.x = 0; f.u.lampo.value = 0; }
