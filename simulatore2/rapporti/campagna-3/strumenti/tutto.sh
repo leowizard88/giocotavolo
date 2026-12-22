@@ -8,3 +8,5 @@ python3 $S/misti.py $O/casuali-veri.jsonl.gz ${4:-15000} 911 2,3,1,1,2 - veri > 
 python3 $S/jollycampo.py $O/jolly-campo.jsonl.gz ${4:-15000} 913 2,3,2,1,1 $P > $O/jolly-campo.txt 2>&1
 python3 $S/mcveri.py $O/mc-oggi.jsonl.gz ${5:-1500} 14 $P > $O/mc-oggi.txt 2>&1
 python3 $S/mcveri.py $O/mc-jolly.jsonl.gz ${5:-1500} 14 $P jolly > $O/mc-jolly.txt 2>&1
+python3 $S/jollycampo.py $O/jolly-coppie.jsonl.gz ${4:-15000} 914 0,1,0,0,0 $P > $O/jolly-coppie.txt 2>&1
+python3 $S/ritocco.py $O/ritocco-sangue-mente.jsonl.gz ${4:-15000} 914 $P Sangue+Mente Psicoemorragia=Generico+1 > $O/ritocco.txt 2>&1

@@ -1,7 +1,10 @@
 // I luoghi: per ogni Terreno, i suoi colori, la sua luce e le cose che ci vivono.
 import { arcata, dado } from './attrezzi.js';
 import { albero, alone, arco, blocco, casetta, cespuglio, chioma, ciminiera, cipresso, colline, colonna, corolla, cristallo, disco, erba, fili, fiori, figurina, foglie, fuoco, gruppoCristalli, ingranaggio, lanterna, misto, monte, nuvola, palla, pino, poligono, polvere, posa, sagoma, sasso, scala, spoglio, tettoFalda, tornito, tubo } from './cose.js';
+import { CHIARI } from './luoghi-chiari.js';
+import { ROSSI } from './luoghi-rossi.js';
 import { VERDI } from './luoghi-verdi.js';
+import { VIOLA } from './luoghi-viola.js';
 
 const S = Math.sin, C = Math.cos;
 export const LUOGHI = {
@@ -64,5 +67,5 @@ export const LUOGHI = {
 void [arcata, dado, arco, cipresso, colonna, corolla, disco, fili, foglie, gruppoCristalli, tettoFalda, albero];
 
 const GENERICO = LUOGHI.Praterie;
-Object.assign(LUOGHI, VERDI);
+Object.assign(LUOGHI, VERDI, ROSSI, CHIARI, VIOLA);
 export const luogo = (nome) => LUOGHI[nome] || GENERICO;

@@ -11,6 +11,8 @@ Il documento è `docs/bilanciamento/Paesaggio-piu-colori.pdf`. Tutte le partite 
 | `quasi-oggi.jsonl.gz`, `quasi-jolly.jsonl.gz` | 12.000 partite ciascuno: mazzi a due colori anche con pochissime carte del secondo, con la Radura di oggi e con la jolly. Stessi mazzi, seme 912 |
 | `radure.jsonl.gz` | 6.000 coppie di mazzi, ognuna giocata con tre Radure diverse, stessi semi, seme 12 |
 | `jolly-campo.jsonl.gz` | 15.000 partite con la Radura jolly in ogni mazzo misto, seme 913 |
+| `jolly-coppie.jsonl.gz` | 15.000 partite fra sole coppie con la Radura jolly, seme 914: dice se una coppia esce di fascia |
+| `ritocco-sangue-mente.jsonl.gz` | Le 2.769 partite della riga sopra in cui gioca Sangue+Mente, rigiocate con una sua carta a costo più alto di 1 (`ritocco.py`). La differenza è −0,6 ± 0,8: il ritocco non serve |
 | `mc-oggi.jsonl.gz`, `mc-jolly.jsonl.gz` | 1.500 partite ciascuno con l'IA Monte Carlo. Stessi mazzi, seme 14 |
 | `radura-generica.jsonl.gz` | Mazzi di un elemento e Generico con la Radura vera, stessi valori della campagna 2, seme 531 |
 | `taratura.jsonl.gz` | 6.000 partite che controllano se puri e misti sono costruiti con la stessa cura, seme 21 |
