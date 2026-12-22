@@ -21,9 +21,10 @@ def PESO_TESTO(peso, num):
 
 
 def MC_JOLLY(mc, mcj, gm, num, piu):
-    assert gm["2,1"][0] > 0 and gm["3,1"][0] - gm["3,1"][1] > 0
-    return (f"Anche l'IA più forte migliora: {piu(gm['2,1'][0])} ± {num(gm['2,1'][1])} punti con due colori contro uno, {piu(gm['3,1'][0])} ± {num(gm['3,1'][1])} con tre. "
-            f"Il suo campione è piccolo: conferma la direzione, non la misura precisa.")
+    fuori = [k for k in ("2,1", "3,1", "3,2") if abs(gm[k][0]) > gm[k][1]]
+    assert fuori == ["3,1"]
+    return (f"Con l'IA più forte la jolly sposta {piu(gm['2,1'][0])} ± {num(gm['2,1'][1])} punti con due colori contro uno, {piu(gm['3,1'][0])} ± {num(gm['3,1'][1])} con tre contro uno, "
+            f"{piu(gm['3,2'][0])} ± {num(gm['3,2'][1])} con tre contro due. Il campione è piccolo: solo il secondo numero esce dal margine, gli altri due non dicono niente.")
 
 
 def PROPOSTA(X, num):
@@ -34,12 +35,12 @@ def PROPOSTA(X, num):
     return [
         "<b>Una Radura unica per tutti i mazzi, con questo testo:</b> «In fase Produzioni, produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.» "
         "Restano uguali i 2 slot Struttura, il conteggio nelle 30 carte e la possibilità di sostituirla.",
-        f"<b>Non si può sfruttare.</b> Ho provato mazzi quasi di un colore con poche carte del secondo: con questa Radura vincono {num(peso[1][2])} volte su 100 con una o due carte, {num(peso[2][2])} con tre o quattro, "
-        f"contro {num(peso[0][2])} di chi non ne ha nessuna. Aggiungere un colore non regala niente.",
+        f"<b>Nelle prove non si è potuta sfruttare.</b> Ho provato mazzi quasi di un colore con poche carte del secondo: con questa Radura vincono {num(peso[1][2])} volte su 100 con una o due carte, {num(peso[2][2])} con tre o quattro, "
+        f"contro {num(peso[0][2])} di chi non ne ha nessuna. In queste prove aggiungere un colore non regala niente.",
         f"<b>Non risolve tutto.</b> Con tre colori si vince {num(X['jolly_campo']['3,1'][0])} volte su 100 contro un colore, con quattro {num(X['jolly_campo']['4,1'][0])}: restano mazzi da divertimento, non da torneo.",
-        f"<b>Un effetto da tenere d'occhio.</b> Fra sole coppie, {bello(g)} sale a {num(v[0])} ± {num(v[1])}: fuori fascia. Contro i mazzi di un colore invece fa {num(uno[g][0])} ± {num(uno[g][1])}, quindi non domina il gioco. "
+        f"<b>Un effetto da tenere d'occhio.</b> Fra sole coppie, {bello(g)} sale a {num(v[0])} ± {num(v[1])}: fuori fascia. Contro i mazzi di un colore invece fa {num(uno[g][0])} ± {num(uno[g][1])}: il campione è troppo piccolo per dire se è forte anche lì. "
         f"Le altre nove vanno da {num(basse[0])} a {num(sorted(x[0] for x in jc.values())[-2])}: dentro la fascia, tenendo conto del margine. Ho provato ad alzare di 1 il costo di Psicoemorragia, la sua carta più usata: la coppia cambia di {num(rit[0], segno=True)} ± {num(rit[1])}, cioè quasi niente. "
-        "Il vantaggio viene dall'insieme, quindi non ti propongo un ritocco: lo valuterei dopo partite vere.",
+        "Questo ritocco non la corregge e la causa non è isolata: non ti propongo una correzione, va misurata meglio o vista in partite vere.",
         "<b>Una carta ci rimette.</b> Negania dei Fiori ha un bonus se il suo Terreno produce solo Botanico: su questa Radura lo perderebbe.",
     ]
 
@@ -92,7 +93,7 @@ CAMBI = PROPOSTA(X, num)
 # 5. coppie, elementi, terzetti
 lo, hi = min(coppie.items(), key=lambda x: x[1][0]), max(coppie.items(), key=lambda x: x[1][0])
 assert all(45 <= v[0] <= 55 for v in coppie.values())
-COPPIE = f"Confrontate solo fra loro, le dieci coppie vanno da {num(lo[1][0])} a {num(hi[1][0])}: tutte in fascia. La migliore è {bello(hi[0])}, la più debole {bello(lo[0])}. Non serve correggere nessuna coppia."
+COPPIE = f"Confrontate solo fra loro, le dieci coppie vanno da {num(lo[1][0])} a {num(hi[1][0])}: tutte in fascia. La migliore è {bello(hi[0])}, la più debole {bello(lo[0])}. Con la Radura di oggi non serve correggere nessuna coppia."
 
 u, un = X["un_colore"], X["un_colore_nuovi"]
 assert all(45 <= v[0] <= 55 for v in u.values())
@@ -106,6 +107,8 @@ TRE = f"Oggi nessun terzetto arriva alla pari contro il resto. Il migliore è {b
 q = X["parita_oggi"]
 assert abs(mc["2,1"][0] - due[0]) < 2 * mc["2,1"][1] and abs(mc["3,1"][0] - tre[0]) < 2 * mc["3,1"][1]
 LIMITI = [
+    "<b>Prima delle ultime regole.</b> Tutte queste partite sono state giocate prima dei cambi alle regole 2.6, 3.6, 4.4 e 7.21. Dopo ho anche scoperto che nel programma alcune carte non facevano tutto quello che dice il testo "
+    "(per esempio Obliterare, Necronegoziare, Manipolazione, Giocattolo eterno, Mercato) e che l'IA non usava quasi mai i Cristalli di mana. I confronti fra numeri di colori restano indicativi, i decimali no: vanno rimisurati.",
     f"<b>Le partite.</b> {mila(n_['costruiti'])} con mazzi costruiti scegliendo le carte migliori, {mila(n_['casuali-veri'])} con mazzi a caso, {mila(n_['quasi-oggi'] + n_['quasi-jolly'])} per il peso del secondo colore, {mila(n_['radure'] + n_['jolly-campo'])} per le Radure, "
     f"{mila(n_['mc-oggi'] + n_['mc-jolly'])} con l'IA più forte. Le altre misurano le coppie, i mazzi di un colore e la cura con cui sono costruiti i mazzi. In più, altre 110.000 partite servono solo a stimare quanto vale ogni carta.",
     "<b>Davvero misti.</b> Ogni colore ha un minimo di carte, Terreni esclusi: 5 nei mazzi a due colori, 4 in quelli a tre, 3 negli altri.",
@@ -117,7 +120,7 @@ LIMITI = [
 
 storia = [
     p("Mazzi di più colori", TIT), Spacer(1, 3),
-    p(f"{mila(totale)} partite simulate. Dove non è scritto altro, valgono le regole e le carte in vigore", NOTA),
+    p(f"{mila(totale)} partite simulate. Dove non è scritto altro, valgono le regole e le carte in vigore quando sono state giocate, prima dei cambi a 2.6, 3.6, 4.4 e 7.21", NOTA),
     Spacer(1, 6),
     p(RISPOSTA, GRANDE),
     p("Quanto vince contro un mazzo a un colore", H1),

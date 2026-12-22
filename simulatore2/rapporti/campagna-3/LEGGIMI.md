@@ -1,6 +1,10 @@
 # Campagna 3: mazzi da uno a cinque colori
 
-Il documento è `docs/bilanciamento/Paesaggio-piu-colori.pdf`. Tutte le partite sono giocate con le regole e le carte in vigore, Radura compresa.
+Il documento è `docs/bilanciamento/Paesaggio-piu-colori.pdf`. Tutte le partite sono giocate con le regole e le carte in vigore in quel momento, Radura compresa.
+
+**Attenzione: numeri precedenti al regolamento di oggi.** Dopo questa campagna sono cambiate le regole 2.6, 3.6, 4.4 e 7.21 e sono stati corretti
+difetti del motore: alcune abilità non venivano mai proposte, le Magie che annullano non annullavano, l'IA non usava quasi mai i Cristalli di mana
+(registro, Task 44, 45 e 49). Le carte interessate qui valgono meno del loro testo. I mazzi pronti sono stati rigiocati e ritarati dopo.
 
 ## Dati su cui si regge il documento
 
