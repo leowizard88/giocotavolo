@@ -42,13 +42,34 @@ def _riassunto(p):
               for ln in g.lane]) for g in p.giocatori]
 
 
-@pytest.mark.parametrize("seme", range(8))
-def test_la_stessa_partita_nel_simulatore_e_nel_gioco(seme):
-    """Due IA uguali con gli stessi mazzi e lo stesso seme: turni, vincitore, motivo e tavolo finale identici."""
-    a, b = random.Random(seme).sample(MAZZI_PRONTI, 2)
-    mazzi = ((a["carte"], a["terreno"]), (b["carte"], b["terreno"]))
-    e = gioca_partita(FormatoPartita(), carte_predefinite(), mazzi, seme, ia=IARapida, registra=False)
-    s = Sessione({"giocatori": [{"tipo": "ia", "mazzo": m["id"], "livello": "normale"} for m in (a, b)], "seme": seme})
+def _uguali(mazzi, seme):
+    """La stessa partita fra due IA uguali, giocata dal simulatore e dal gioco: turni, vincitore, motivo e tavolo finale."""
+    e = gioca_partita(FormatoPartita(), carte_predefinite(), tuple((m["carte"], m["terreno"]) for m in mazzi), seme, ia=IARapida, registra=False)
+    s = Sessione({"giocatori": [{"tipo": "ia", "mazzo": m, "livello": "normale"} for m in mazzi], "seme": seme})
     fine = s.avanza()["fine"]
     assert (fine["vincitore"], fine["turni"], fine["motivo"]) == (e.vincitore, e.turni, e.motivo)
     assert _riassunto(s.p) == _riassunto(e.partita)
+
+
+@pytest.mark.parametrize("seme", range(8))
+def test_la_stessa_partita_nel_simulatore_e_nel_gioco(seme):
+    """Due IA uguali con gli stessi mazzi e lo stesso seme."""
+    _uguali([{"carte": m["carte"], "terreno": m["terreno"]} for m in random.Random(seme).sample(MAZZI_PRONTI, 2)], seme)
+
+
+# Due mazzi trovati per caso: mentre un'IA fa mana per pagare una carta (6.3) si apre una finestra, e lì gioca proprio quella.
+OMINI = (("Radura", 1), ("Cava di cristalloidi", 1), ("Monti dei miracoli", 1), ("Ominopoli", 1), ("Omino amore", 1),
+         ("Omino blu", 2), ("Omino del bene", 2), ("Omino di cristallo", 2), ("Omino fantasma", 2), ("Omino nero", 2),
+         ("Omino obeso", 1), ("Omino pazzo", 1), ("Re omino", 1), ("Affetto reciproco", 1), ("Duplicazione", 1),
+         ("Grande tempio di Akranos", 1), ("Omino del bene", 1), ("Boschi di sempricerna", 1), ("Re omino", 1),
+         ("Omino del bene", 1), ("Omino del male", 1), ("Omino fantasma", 1), ("Omino del male", 1),
+         ("Soldato di pietra", 1), ("Omino pazzo", 1))
+SANGUE = (("Radura", 1), ("Caveau sinistro", 1), ("Festa delle baccanti", 1), ("Fiume di sangue", 1),
+          ("Lande di cemento", 1), ("Pianura lancinante", 1), ("Cannibale di pietra", 4), ("Duplodiota", 3),
+          ("Fumatore incallito", 2), ("Ragno delle fogne", 3), ("Zombo", 2), ("Amuleto spinato", 4), ("Emorragia", 4),
+          ("Sacrificio del sangue", 1), ("Valanga di sangue", 1))
+
+
+def test_una_carta_giocata_mentre_si_fa_il_mana_per_pagarla_non_ferma_la_partita():
+    """Difetto trovato il 22 dicembre: l'IA provava a giocarla una seconda volta e la partita si fermava, nel simulatore e nel gioco."""
+    _uguali([{"carte": [n for n, q in m for _ in range(q)], "terreno": "Radura"} for m in (OMINI, SANGUE)], 5510202001)

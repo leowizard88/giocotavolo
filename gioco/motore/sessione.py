@@ -670,6 +670,8 @@ class Sessione:
         if az is None:
             return False
         az = self._prima_il_mana(p, g, az)
+        if az is None:
+            return True
         applica(p, az, g=g, risolvi=False)
         if az.tipo != "conoscenza":
             self._annuncia("risposta", g=g, carta=self._carta_azione(p, az))
@@ -928,14 +930,18 @@ class Sessione:
         return az.tipo != "attacco"
 
     def _prima_il_mana(self, p, g, az):
-        """Regola 6.3: le abilità di mana che un'IA usa per pagare, una alla volta, così chi guarda le vede."""
+        """Regola 6.3: le abilità di mana che un'IA usa per pagare, una alla volta, così chi guarda le vede. Restituisce la
+        mossa che resta, o None se intanto si è aperta una finestra e la carta non si può più giocare (come `applica`)."""
         for m in az.mana:
             self._annuncia("mossa", g=g, azione=m.tipo, carta=self._carta_azione(p, m), uid=m.uid, lane=None, bersagli=[])
             applica(p, m, g=g, risolvi=False)
-        return replace(az, mana=())
+        resta = replace(az, mana=())
+        return resta if not az.mana or p.esito is not None or possibile(p, resta, g) else None
 
     def _applica(self, p, g, az):
         az = self._prima_il_mana(p, g, az)
+        if az is None:
+            return
         if az.tipo != "attacco":
             self._annuncia("mossa", segreto_di=g if az.tipo == "trappola" else None, g=g, azione=az.tipo, carta=self._carta_azione(p, az), uid=az.uid, lane=az.lane,
                            bersagli=[self._bersaglio(p, b) for b in az.bersagli])

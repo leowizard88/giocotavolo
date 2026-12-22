@@ -2,7 +2,7 @@
 import random
 from dataclasses import dataclass, field
 
-from ..azioni import PASSA, Azione, applica, azioni_per_ia, fai_mana, puo_arrivarci
+from ..azioni import PASSA, Azione, applica, azioni_per_ia, fai_mana, possibile, puo_arrivarci
 from ..carte import tutte  # noqa: F401  (registra le carte)
 from ..carte.registro import verifica_mazzo
 from ..errori import AzioneIllegale, CicloInfinito, ConflittoRegole
@@ -181,17 +181,6 @@ def prova(p, azione, g, difesa=None, risolvi=True):
     except AzioneIllegale:
         _ripristina(p, copia)
         return False
-    return True
-
-
-def possibile(p, azione, g):
-    """Se il motore accetta l'azione come risposta, provata su una copia nuda (i costi si pagano, niente si risolve)."""
-    try:
-        applica(p.copia_nuda(), azione, g=g, risolvi=False, difesa={})
-    except AzioneIllegale:
-        return False
-    except (CicloInfinito, ConflittoRegole):
-        pass
     return True
 
 

@@ -7,7 +7,7 @@ regola vieta l'azione. Chi gioca la partita (esperimenti/partita.py) scarta l'az
 from dataclasses import dataclass, replace
 
 from .carte.registro import effetti_di, riduzione_costo
-from .errori import AzioneIllegale
+from .errori import AzioneIllegale, CicloInfinito, ConflittoRegole
 from .regole import abilita, campo, combattimento, keyword, pila, turno
 from .regole.campo import FASI_PRINCIPALI
 from .regole.mana import guarda_mazzo, manca, puo_pagare, quante_guardare
@@ -447,15 +447,32 @@ def _chiudi(p, risolvi):
     controlla_fine(p)
 
 
+def possibile(p, azione, g):
+    """Se il motore accetta l'azione come risposta, provata su una copia nuda (i costi si pagano, niente si risolve)."""
+    try:
+        applica(p.copia_nuda(), azione, g=g, risolvi=False, difesa={})
+    except AzioneIllegale:
+        return False
+    except (CicloInfinito, ConflittoRegole):
+        pass
+    return True
+
+
 def applica(p, azione, g=None, risolvi=True, difesa=None):
     """Esegue l'azione per il giocatore g (di turno, se non indicato). Solleva AzioneIllegale se le regole la
     vietano; in quel caso lo stato può essere stato toccato a metà: chi chiama lavora su una copia di
     sicurezza (vedi esperimenti/partita.py). difesa: i difensori scelti (dizionario o funzione) per un attacco. Con risolvi=False non apre la finestra di risposte (per le risposte
-    date dentro una finestra già aperta)."""
+    date dentro una finestra già aperta).
+    Il mana di `azione.mana` si fa prima (6.3). Può far scattare un effetto e aprire una finestra di risposta: se dopo la carta non
+    si può più giocare (è già stata giocata lì, il bersaglio non c'è più, il mana è stato speso) la mossa finisce col mana fatto."""
     g = p.giocatore_di_turno if g is None else g
+    if azione.mana and p.rispondi is not None and not possibile(p, azione, g):
+        raise AzioneIllegale(f"6.3: {azione.carta} non si può giocare nemmeno facendo mana")
     for a in azione.mana:
         applica(p, a, g=g, risolvi=False)
     if p.esito is not None:                                # 1.10: ha perso facendo il mana per pagare
+        return None
+    if azione.mana and p.rispondi is not None and not possibile(p, replace(azione, mana=()), g):
         return None
     gio = p.giocatori[g]
     t = azione.tipo

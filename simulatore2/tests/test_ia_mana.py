@@ -2,8 +2,9 @@
 import pytest
 
 from aiuti import CARTE, partita_vuota
-from paesaggio.azioni import applica, azioni_per_ia
+from paesaggio.azioni import Azione, applica, azioni_per_ia
 from paesaggio.carte import tutte  # noqa: F401
+from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
 from paesaggio.esperimenti.partita import _installa, sceglie_risposta
 from paesaggio.ia.montecarlo import IAMonteCarlo
@@ -102,3 +103,50 @@ def test_una_persona_non_vede_le_azioni_con_il_mana_dentro():
     aggiungi_mana(p, 0, {"Botanico": 1})
     abilita.crea_cristalli(p, 0, 1, "prova")
     assert all(a.mana == () for a in azioni_legali(p, 0)) and any(a.mana for a in azioni_per_ia(p, 0))
+
+
+# ---- 6.3: fra il mana e la carta si può aprire una finestra di risposta -------------------------------------------------
+
+def _mossa_col_mana(nel_mezzo):
+    """Il giocatore 0 vuole giocare un'Emorragia dopo aver fatto mana con un Cristallo, ma in campo c'è una creatura già a 0 vita:
+    muore in quel momento, e mentre muore succede `nel_mezzo(p, bersaglio)`, come in una finestra di risposta."""
+    p = scena("secondaria", di_turno=1)
+    carta = CARTE["Emorragia"]
+    p.giocatori[0].mano = [carta]
+    bersaglio = p.metti_creatura(1, 0, CARTE["Paladino di Combrance"])
+    aggiungi_mana(p, 0, dict(carta.costo))
+    abilita.crea_cristalli(p, 0, 1, "prova")
+    p.metti_creatura(1, 1, CARTE["Maiale"]).vita_temp -= 50
+    fatto = []
+
+    def osservatore(pp, ev):
+        if ev.tipo == "creatura_al_cimitero" and not fatto:
+            fatto.append(1)
+            nel_mezzo(pp, bersaglio)
+
+    p.osservatore, p.rispondi = osservatore, lambda pp, g: False
+    mana = Azione("attivata", uid=p.giocatori[0].reliquiario[0].uid, nome="mana", scelte="Sangue")
+    return p, Azione("gioca", carta=carta.nome, bersagli=(bersaglio.uid,), mana=(mana,)), fatto
+
+
+def test_se_la_carta_e_gia_stata_giocata_la_mossa_si_ferma_al_mana():
+    p, az, fatto = _mossa_col_mana(lambda pp, b: applica(pp, Azione("gioca", carta="Emorragia", bersagli=(b.uid,)), g=0, risolvi=False))
+    applica(p, az, g=0, risolvi=False)
+    assert fatto and p.giocatori[0].mano == [] and p.giocatori[0].reliquiario == []
+    assert [v.carta.nome for v in p.pila].count("Emorragia") == 1
+
+
+def test_se_il_bersaglio_non_c_e_piu_la_carta_resta_in_mano_e_il_mana_resta_fatto():
+    p, az, fatto = _mossa_col_mana(lambda pp, b: campo._muori(pp, b))
+    prima = sum(p.giocatori[0].mana.values())
+    applica(p, az, g=0, risolvi=False)
+    assert fatto and [c.nome for c in p.giocatori[0].mano] == ["Emorragia"] and p.pila == []
+    assert sum(p.giocatori[0].mana.values()) == prima + 1 and p.giocatori[0].reliquiario == []
+
+
+def test_una_mossa_vietata_dall_inizio_e_rifiutata_senza_toccare_il_mana():
+    p, az, _ = _mossa_col_mana(lambda pp, b: None)
+    p.giocatori[0].mano = []
+    with pytest.raises(AzioneIllegale):
+        applica(p, az, g=0, risolvi=False)
+    assert len(p.giocatori[0].reliquiario) == 1
