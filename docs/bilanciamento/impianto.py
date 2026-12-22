@@ -35,7 +35,8 @@ CEL, CELB, CELC, CELR = stile("c", fontSize=8.2, leading=10.4), stile("cb", font
 TES = stile("tes", fontName="TS", fontSize=7.6, leading=9.4, textColor=GRIGIO)
 TESC = stile("tesc", fontName="TS", fontSize=7.6, leading=9.4, textColor=GRIGIO, alignment=TA_CENTER)
 
-p = lambda t, s=P: Paragraph(t, s)
+apo = lambda t: str(t).replace("'", "’")
+p = lambda t, s=P: Paragraph(apo(t), s)
 def num(x, d=1, segno=True):
     s = f"{abs(x):.{d}f}".replace(".", ",")
     return (("+" if x > 0 else "−" if x < 0 else "") if segno else ("−" if x < 0 else "")) + s
@@ -47,8 +48,8 @@ def tabella(testa, righe, larghi, centro=(), grassetto=(), righello=True, piccol
         if not isinstance(x, (str, int, float)):
             return x
         if testata:
-            return Paragraph(str(x), TESC if i in centro else TES)
-        return Paragraph(str(x), CELB if i in grassetto and i not in centro else CELC if i in centro else CEL)
+            return Paragraph(apo(x), TESC if i in centro else TES)
+        return Paragraph(apo(x), CELB if i in grassetto and i not in centro else CELC if i in centro else CEL)
     dati = [[cella(x, i, True) for i, x in enumerate(testa)]] + [[cella(x, i) for i, x in enumerate(r)] for r in righe]
     t = Table(dati, colWidths=[w * LARGO for w in larghi], repeatRows=1, hAlign="LEFT")
     s = [("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LINEBELOW", (0, 0), (-1, 0), 0.9, INCHIOSTRO), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
@@ -73,7 +74,7 @@ class Riquadro(Flowable):
             hh = c.wrap(self.l - 2 * self.s - 4, 9999)[1]; c.drawOn(self.canv, self.s + 2, y - hh); y -= hh + c.getSpaceAfter()
 
 def testo(d, x, y, s, corpo=7.6, font="T", colore=GRIGIO, ancora="start"):
-    d.add(String(x, y, s, fontName=font, fontSize=corpo, fillColor=colore, textAnchor=ancora))
+    d.add(String(x, y, apo(s), fontName=font, fontSize=corpo, fillColor=colore, textAnchor=ancora))
 
 def barra(d, x0, x1, y, h, colore):
     """Barra orizzontale sottile, punta arrotondata dal lato del dato, base dritta."""

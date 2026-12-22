@@ -1322,6 +1322,20 @@ def _e_token(o):
     return bool(getattr(o, "token", False) or o.dati.get("token", False))
 
 
+def _toglie_dal_campo(p, uid):
+    """Toglie dal campo, senza eventi, l'oggetto che il ripristino riporta altrove. Falso se non è in campo."""
+    for gio in p.giocatori:
+        for ln in gio.lane:
+            for s in ln.strutture:
+                s.coperte = [c for c in s.coperte if c.uid != uid]
+            for zona in (ln.creature, ln.strutture, ln.trappole, ln.incantesimi):
+                for o in zona:
+                    if o.uid == uid:
+                        zona.remove(o)
+                        return True
+    return False
+
+
 def _copia_lane(p, ln):
     carte = p.carte
     p.carte = None
@@ -1345,11 +1359,12 @@ def _ripristino():
         uid_ora = {o.uid for o in _oggetti_lane(ora)}
         for o in _oggetti_lane(ora):
             if o.uid not in uid_prima and not _e_token(o):
-                gio.cimitero.append(o.carta)                # ciò che non c'era va al cimitero (i token scompaiono)
+                p.giocatori[getattr(o, "proprietario", g)].cimitero.append(o.carta)   # ciò che non c'era va al cimitero
         nuova = _copia_lane(p, prima)
         for o in _oggetti_lane(nuova):
-            if o.uid not in uid_ora and not _e_token(o):
-                _toglie_carta(gio, o.carta)                 # la carta torna dalla zona in cui è finita
+            if o.uid in uid_ora or _toglie_dal_campo(p, o.uid) or _e_token(o):
+                continue                                    # era ancora in campo, magari in un'altra lane
+            _toglie_carta(p.giocatori[getattr(o, "proprietario", g)], o.carta)   # torna dalla zona in cui è finita
         gio.lane[i] = nuova
         for o in (*nuova.creature, *nuova.strutture):
             o.lane = i

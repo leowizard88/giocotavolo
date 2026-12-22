@@ -33,7 +33,7 @@ def valore(camp, nome):
     return st.mean(v[1] for v in x), math.sqrt(sum(v[2] ** 2 for v in x)) / len(x)
 
 # ---------------------------------------------------------------- pagina 1: verdetto
-agg(p("Paesaggio, analisi di bilanciamento", stile("tit", fontName="GB", fontSize=27, leading=31, spaceAfter=3)))
+agg(p("Paesaggio, analisi di bilanciamento", stile("tit", fontName="GB", fontSize=27, leading=31, spaceAfter=9)))
 agg(p(R["sottotitolo"], stile("sot", fontSize=10.5, leading=15, textColor=GRIGIO, spaceAfter=12)))
 for t in R["testi"]["verdetto"]:
     agg(p(t, GRANDE))
@@ -80,6 +80,7 @@ def incroci(d):
     return tabella(["Riga contro colonna"] + E, righe, [0.22] + [0.13] * 6, centro=range(1, 7), grassetto=(0,), sfondi=sf)
 agg(insieme(p("<b>Oggi</b>, mazzi competitivi"), incroci(primac)))
 agg(insieme(spazio(8), p("<b>Con le modifiche</b>, mazzi competitivi"), incroci(dopoc), spazio(3), p(R["testi"]["incroci_nota"], PICCOLO)))
+agg(insieme(p("Quanto conta ogni gruppo di modifiche", H2), p(R["testi"]["gruppi"]), tabella(["Gioco provato", "Distanza elementi", "Più forte", "Più debole", "Rimonte"], R["tab_gruppi"], [0.44, 0.16, 0.15, 0.15, 0.1], centro=(1, 2, 3, 4), grassetto=(0,)), spazio(3), p(R["testi"]["gruppi_nota"], PICCOLO)))
 F.extend(sezione())
 
 # ---------------------------------------------------------------- Terreno iniziale
@@ -97,7 +98,7 @@ F.extend(sezione())
 agg(p("Le regole", H1))
 agg(p(R["testi"]["regole"]))
 agg(p("Da cambiare", H2))
-agg(tabella(["Regola", "Oggi", "Proposta", "Prova"], R["regole_si"], [0.12, 0.26, 0.27, 0.35], grassetto=(0,)))
+agg(tabella(["Regola", "Oggi", "Proposta", "Prova"], R["regole_si"], [0.08, 0.25, 0.4, 0.27], grassetto=(0,)))
 agg(p("Provate e scartate", H2))
 agg(tabella(["Idea", "Che cosa succede", "Verdetto"], R["regole_no"], [0.27, 0.5, 0.23], grassetto=(2,)))
 agg(spazio(4)); agg(p(R["testi"]["regole_nota"], PICCOLO))
@@ -149,6 +150,8 @@ for titolo, filtro in (("Creature troppo forti", lambda n: CAT[n]["tipo"] == "Cr
     agg(p(titolo, H2))
     agg(tabella(["Carta", "Costo oggi", "Costo dopo", "Att/vita oggi", "Att/vita dopo", "Valore oggi", "Valore dopo"], [riga_carta(n) for n in ns], [0.31, 0.15, 0.15, 0.1, 0.1, 0.095, 0.095], centro=(3, 4, 5, 6), grassetto=(0,), piccola=True))
 agg(spazio(4)); agg(p(R["testi"]["carte_nota"], PICCOLO))
+agg(p("Da tenere d'occhio", H2))
+for t in R["testi"]["occhio"]: agg(p(t))
 agg(p("Carte che non so giudicare", H2)); agg(p(R["testi"]["non_valutate"]))
 F.extend(sezione())
 

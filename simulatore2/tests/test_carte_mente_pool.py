@@ -980,6 +980,47 @@ def test_ripristino_del_paesaggio_riporta_la_lane_allo_stato_di_fine_turno_prece
     assert p.giocatori[0].lane[0].strutture[0].colpi == 0
 
 
+def _ripristina_lane_0(p):
+    mana(p, 0, Generico=3)
+    p.scegli = lambda p, g, tema, opzioni: 0 if tema == "lane" else opzioni[0]
+    gioca(p, 0, "Ripristino del Paesaggio")
+
+
+def test_ripristino_del_paesaggio_non_duplica_una_creatura_che_ha_cambiato_lane():
+    p = base(); principale(p)
+    p.giocatori[0].mano.append(CARTE["Ripristino del Paesaggio"])
+    c = crea(p, 0, 0, "Maiale"); altro = CARTE["Maiale"]; p.giocatori[0].cimitero.append(altro)
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    s = struttura(p, 0, 1, "Granaio")
+    p.giocatori[0].lane[0].creature.remove(c); p.giocatori[0].lane[1].creature.append(c); c.lane = 1; copri(p, c, s)
+    _ripristina_lane_0(p)
+    vive = [x for x in p.creature() if x.uid == c.uid]
+    assert len(vive) == 1 and vive[0].lane == 0 and p.giocatori[0].lane[1].creature == []
+    assert vive[0].coperta_da is None and s.coperte == []
+    assert p.giocatori[0].cimitero.count(altro) == 1                 # una copia estranea nel cimitero non si tocca
+
+
+def test_ripristino_del_paesaggio_riprende_la_creatura_passata_all_avversario():
+    p = base(); principale(p)
+    p.giocatori[0].mano.append(CARTE["Ripristino del Paesaggio"])
+    c = crea(p, 0, 0, "Maiale")
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    campo.cambia_controllo(p, c, 1)
+    _ripristina_lane_0(p)
+    vive = [x for x in p.creature() if x.uid == c.uid]
+    assert len(vive) == 1 and vive[0].controllore == 0 and vive[0].lane == 0
+
+
+def test_ripristino_del_paesaggio_manda_ogni_carta_al_cimitero_del_proprietario():
+    p = base(); principale(p)
+    p.giocatori[0].mano.append(CARTE["Ripristino del Paesaggio"])
+    emetti(p, Evento("fine_turno", {"giocatore": 0}))
+    c = crea(p, 1, 0, "Maiale"); campo.cambia_controllo(p, c, 0, lane=0)
+    _ripristina_lane_0(p)
+    assert c not in p.creature() and CARTE["Maiale"] in p.giocatori[1].cimitero
+    assert CARTE["Maiale"] not in p.giocatori[0].cimitero
+
+
 def test_levitazione_cambia_il_bersaglio_di_una_magia_avversaria():
     p = base()
     t = trappola(p, 1, "Levitazione")
