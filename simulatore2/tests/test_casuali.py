@@ -172,3 +172,24 @@ def test_mazzo_misto_valido_con_una_fonte_per_ogni_colore_che_usa(gruppo, valori
 def test_coppie_e_terne():
     assert len(COPPIE) == 10 and len(TERNE) == 10 and "Sangue+Luce" in COPPIE
     assert len(gioca_casuali(4, seme=2, processi=1, gruppi=COPPIE + TERNE)) == 4
+
+
+@pytest.mark.parametrize("gruppo, minimo", [("Sangue+Luce", 5), ("Mente+Botanico", 7), ("Sangue+Meccanico+Mente", 4),
+                                            ("Sangue+Luce+Meccanico+Mente+Botanico", 3)])
+@pytest.mark.parametrize("valori", [None, {c.nome: 3.0 for c in CARTE.values() if not c.identita}])
+def test_mazzo_davvero_misto_ha_un_minimo_di_carte_per_ogni_colore(gruppo, minimo, valori):
+    for s in range(25):
+        nomi, terreno = mazzo_casuale(gruppo, CARTE, random.Random(s), valori=valori, minimo=minimo)
+        valida_mazzo(nomi, CARTE, FormatoPartita())
+        assert len(nomi) == 30 and sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 10
+        for e in colori(gruppo):
+            assert sum(e in CARTE[n].identita for n in nomi if CARTE[n].tipo != "Terreno") >= minimo
+            assert any(e in CARTE[n].produzione for n in nomi)
+
+
+def test_il_minimo_per_colore_arriva_alle_partite_secondo_il_numero_di_colori():
+    r = gioca_casuali(4, seme=2, gruppi=("Sangue+Luce", "Botanico"), processi=1, minimo={2: 6})
+    for p in r:
+        for g, m in zip(p["gruppi"], p["mazzi"]):
+            if "+" in g:
+                assert all(sum(e in CARTE[n].identita for n in m if CARTE[n].tipo != "Terreno") >= 6 for e in g.split("+"))

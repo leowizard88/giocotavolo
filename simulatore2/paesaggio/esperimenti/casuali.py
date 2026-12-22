@@ -72,8 +72,10 @@ def _aggiungi_carte(nomi, altre, rng, n, terreni, valori):
     creature = _estrai(rng, [c for c in altre if c.tipo == "Creatura"], valori)
     resto = _estrai(rng, [c for c in altre if c.tipo != "Creatura"], valori)
     n_creature = rng.randint(MIN_CREATURE, min(n - terreni, 20))
+    gia = {c.nome for c in creature}
+    fino = len(nomi) + max(0, n_creature - sum(x in gia for x in nomi))
     minimo = 1 if valori is None else 3
-    for lista, limite in ((creature, terreni + n_creature), (resto, n), (creature, n)):
+    for lista, limite in ((creature, min(fino, n)), (resto, n), (creature, n)):
         for c in lista:
             if len(nomi) >= limite:
                 break
@@ -91,16 +93,18 @@ def richiesta_di_mana(nomi, carte):
     return conta
 
 
-def _terreni_misti(suoi, terreni, altre_carte, carte, k, rng, valori):
+def _terreni_misti(suoi, terreni, altre_carte, carte, k, rng, valori, fonti_minime=0):
     """k Terreni divisi fra i colori in proporzione ai costi del mazzo (metodo D'Hondt), Radura compresa: comincia dal
-    colore più richiesto. Un Terreno su quattro è libero, come farebbe chi vuole una carta per il suo testo."""
+    colore più richiesto. Un Terreno su quattro è libero, come farebbe chi vuole una carta per il suo testo.
+    Prima di tutto ogni colore ha `fonti_minime` Terreni suoi."""
     chiede = richiesta_di_mana(altre_carte, carte)
     primo = max(sorted(suoi), key=lambda e: chiede[e])
     scelti, fonti = [radura_di(primo, carte)], Counter({primo: 1})
     ordine = _estrai(rng, terreni, valori)
     while len(scelti) < k:
-        serve = max(sorted(suoi), key=lambda e: (max(chiede[e], 1) / (fonti[e] + 1)))
-        libero = rng.random() < 0.25
+        scoperti = [e for e in sorted(suoi) if fonti[e] < fonti_minime]
+        serve = max(scoperti or sorted(suoi), key=lambda e: (max(chiede[e], 1) / (fonti[e] + 1)))
+        libero = not scoperti and rng.random() < 0.25
         c = next((c for c in ordine if libero or serve in c.identita), ordine[0])
         ordine.remove(c)
         scelti.append(c.nome)
@@ -108,15 +112,33 @@ def _terreni_misti(suoi, terreni, altre_carte, carte, k, rng, valori):
     return scelti
 
 
-def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0, radura=True):
+def _quote(suoi, altre, rng, minimo, valori, posti):
+    """Almeno `minimo` carte per ogni colore, scelte come il resto del mazzo: senza, un mazzo "a due colori" può
+    finire con una sola carta del secondo. Restano i posti per MIN_CREATURE creature su `posti` carte."""
+    nomi, sue, creature = [], {c.nome: c.identita for c in altre}, {c.nome for c in altre if c.tipo == "Creatura"}
+    for e in sorted(suoi):
+        for c in _estrai(rng, [c for c in altre if e in c.identita and c.nome not in nomi], valori):
+            manca = minimo - sum(e in sue[x] for x in nomi)
+            if manca <= 0:
+                break
+            if c.nome not in creature:
+                manca = min(manca, posti - MIN_CREATURE - sum(x not in creature for x in nomi))
+            nomi += [c.nome] * min(rng.randint(1, _massimo_copie(c)), manca)
+    return nomi
+
+
+def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0, radura=True, minimo=0):
     """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4). Con
     `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie.
-    Con `radura` il Terreno iniziale è la Radura (1.7) e conta fra i Terreni. Un gruppo misto la vuole."""
+    Con `radura` il Terreno iniziale è la Radura (1.7) e conta fra i Terreni. Un gruppo misto la vuole.
+    `minimo`: carte di ogni colore, Terreni esclusi, che un mazzo misto deve avere."""
     terreni, altre = candidati(gruppo, carte)
     k = rng.randint(TERRENI[0], min(TERRENI[1], len(terreni)))
     if len(colori(gruppo)) > 1:
-        resto = _aggiungi_carte([], altre, rng, n - k, 0, valori)
-        scelti = _terreni_misti(colori(gruppo), terreni, resto, carte, k, rng, valori)
+        primi = _quote(colori(gruppo), altre, rng, minimo, valori, n - k) if minimo else []
+        resto = _aggiungi_carte(primi, altre, rng, n - k, 0, valori)
+        scelti = _terreni_misti(colori(gruppo), terreni, resto, carte, k, rng, valori,
+                                 min(2, k // len(colori(gruppo))) if minimo else 0)
         return scelti + resto, scelti[0]
     if radura:
         iniziale = radura_di(gruppo, carte)
@@ -136,8 +158,9 @@ def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0, radura=
 
 
 def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI, valori=None,
-                    contesto=None):
-    """`valori`: {gruppo: {nome: punti}} per mazzi competitivi; `contesto`: regole cambiate (vedi Compito)."""
+                    contesto=None, minimo=None):
+    """`valori`: {gruppo: {nome: punti}} per mazzi competitivi; `contesto`: regole cambiate (vedi Compito);
+    `minimo`: {numero di colori: carte di ogni colore} per mazzi davvero misti."""
     pool = carte or carte_predefinite()
     formato = formato or FormatoPartita()
     out = []
@@ -145,16 +168,16 @@ def compiti_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, grup
         rng = random.Random(f"casuali {seme} {i}")
         g = (rng.choice(gruppi), rng.choice(gruppi))
         mazzi = tuple(mazzo_casuale(x, pool, rng, valori=valori and valori[x], max_iniziale=formato.max_iniziale,
-                                    radura=formato.radura) for x in g)
+                                    radura=formato.radura, minimo=(minimo or {}).get(len(colori(x)), 0)) for x in g)
         out.append(Compito(formato, mazzi, seme * 1_000_003 + i, ia, carte=carte, contesto=contesto,
                            etichetta=g))
     return out
 
 
 def gioca_casuali(partite, seme=0, carte=None, formato=None, ia=IARapida, gruppi=GRUPPI, processi=4,
-                  valori=None, contesto=None):
+                  valori=None, contesto=None, minimo=None):
     """Una riga per partita: gruppi, mazzi, vincitore, primo, misure, carte viste in mano e carte giocate."""
-    compiti = compiti_casuali(partite, seme, carte, formato, ia, gruppi, valori, contesto)
+    compiti = compiti_casuali(partite, seme, carte, formato, ia, gruppi, valori, contesto, minimo)
     return [{"gruppi": list(c.etichetta), "mazzi": [list(m[0]) for m in c.mazzi], "iniziali": [m[1] for m in c.mazzi],
              "vincitore": e.vincitore, "primo": e.primo, "misure": e.misure,
              "mani": [sorted(set(m)) for m in e.dati_carte.get("mani", ((), ()))],
