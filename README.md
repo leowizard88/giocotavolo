@@ -1,6 +1,6 @@
 # Paesaggio
 
-Gioco di carte per due persone: tre lane a testa, creature, Strutture e magie. Ogni Terreno è un dipinto che, giocato, diventa il palcoscenico della sua lane. Si gioca nel browser, su computer e telefono.
+Gioco di carte per due persone: tre lane a testa, creature, Strutture e magie. Ogni Terreno, giocato, apre un piccolo mondo animato nella sua lane; creature e Strutture sono modelli 3D in stile cartone. Si gioca nel browser, su computer e telefono.
 
 ## Giocare
 
