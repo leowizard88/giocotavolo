@@ -4,8 +4,9 @@
 .partita::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 14vw 2vw rgba(150,16,26,0);z-index:30}
 .partita.ferita::after{animation:ferita .7s}@keyframes ferita{20%{box-shadow:inset 0 0 14vw 3vw rgba(150,16,26,.7)}}
 .segni,.frecce{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible}.segni{z-index:4}.frecce{z-index:12}
-.freccia .orlo{fill:rgba(12,8,5,.72);stroke:rgba(12,8,5,.72);stroke-width:5;stroke-linejoin:round}.freccia .corpo{fill:#b3262e}.freccia .luce{fill:none;stroke:#ffb59a;stroke-width:1.6;stroke-linecap:round}
-.freccia.difesa .corpo{fill:#3b6aa3}.freccia.difesa .luce{stroke:#cfe6ff}.freccia.magia .corpo{fill:#6c55b8}.freccia.magia .luce{stroke:#e3d8ff}
+.freccia{--c:#a81d27;--l:#ff9a7c;filter:drop-shadow(0 0 7px var(--c)) drop-shadow(0 5px 6px rgba(0,0,0,.6))}.freccia .orlo{fill:none;stroke:#140c08;stroke-width:6;stroke-linejoin:round}.freccia .corpo{fill:var(--c);stroke:#e2bd74;stroke-width:1.8;stroke-linejoin:round}.freccia .luce{fill:none;stroke:var(--l);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:14 9;animation:scorre .7s linear infinite}.freccia .perno{fill:var(--c);stroke:#e2bd74;stroke-width:1.8}
+@keyframes scorre{to{stroke-dashoffset:-23}}
+.freccia.difesa{--c:#2c5488;--l:#bfe0ff}.freccia.magia{--c:#5a43a8;--l:#dccfff}
 /* valori sulle tavolette */
 .segno{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .numeri{position:absolute;left:50%;top:0;transform:translate(-50%,-50%) scale(var(--s,1));display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2.5)}

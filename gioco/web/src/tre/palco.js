@@ -64,7 +64,9 @@ export class Palco {
   }
   materiale() { return new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, uniforms: { colore: { value: null }, forma: { value: null }, piega: { value: new THREE.Vector3(0.3, 0.66, 1) }, suolo: { value: SUOLO }, dip: { value: 0 }, cresce: { value: 1 }, uTempo: TEMPO, seme: { value: this.seme }, lampo: { value: 0 }, moto: { value: 1 }, spento: { value: 0 }, tono: { value: new THREE.Color('#ffffff') } } }); }
   /* 0: tela stesa sul tavolo, 1: fondale in piedi */
-  alza(t) { this.corpo.scale.y = BASSO + (1 - BASSO) * t; }
+  alza(t) { this.quanto = t; this.corpo.scale.y = (BASSO + (1 - BASSO) * t) * (this.lungo || 1); }
+  /* sugli schermi in verticale il palcoscenico è più profondo e più alto */
+  allunga(k) { this.lungo = k; this.corpo.scale.z = k; this.alza(this.quanto); }
   get u() { return this.tela.material.uniforms; }
   async dipingi(nome) { const q = await quadro(nome); this.u.colore.value = q.colore; this.u.forma.value = q.forma; this.u.piega.value.set(...q.p); }
   accendi(colore, alfa = 1) { this.alone.visible = !!colore; if (colore) { this.mAlone.uniforms.c.value.set(colore); this.mAlone.uniforms.al.value = alfa; } }

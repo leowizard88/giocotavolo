@@ -12,12 +12,15 @@ const PASSO_X = 6.35, FILA = [2.95, -2.5], SC = 1, SS = 1;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const numero = (uid) => ((uid * 2654435761) >>> 0) / 4294967296;
 
-/* posti in una lane per n creature: una fila finché ci stanno, poi due file più piccole */
-function posti(n) {
-  if (n <= 4) { const s = [1.3, 1.3, 1.3, 1.1, 0.9][n], passo = [0, 0, 2.3, 1.7, 1.36][n]; return [...Array(n)].map((_, i) => ({ x: (i - (n - 1) / 2) * passo, z: 1.02, s })); }
+/* posti in una lane per n creature: una fila finché ci stanno, poi due file più piccole. Con le Strutture alle spalle stanno più avanti e più basse. */
+function posti(n, dietro) {
+  if (n <= 4) { const s = [1.3, 1.3, 1.3, 1.1, 0.9][n], passo = [0, 0, 2.3, 1.7, 1.36][n]; return [...Array(n)].map((_, i) => ({ x: (i - (n - 1) / 2) * passo, z: dietro ? 1.22 : 1.02, s: dietro ? Math.min(1.12, s) : s })); }
   const su = Math.floor(n / 2), giu = n - su, s = Math.max(0.52, 0.84 - 0.08 * Math.max(0, giu - 3)); const fila = (k, z) => [...Array(k)].map((_, i) => ({ x: (i - (k - 1) / 2) * Math.min(1.7, 5.1 / k), z, s }));
   return [...fila(giu, 1.42), ...fila(su, 0.02)];
 }
+
+/* in verticale c'è più profondità che larghezza: le tavolette arretrano e, se sono poche, crescono */
+function allungati(l, k) { if (k === 1) return l; const m = l.length === 1 ? 1.4 : l.length === 2 ? 1.17 : 1.06; return l.map((p) => ({ x: p.x * (l.length === 2 ? 1.14 : 1.03), z: p.z * k, s: p.s * m })); }
 
 export class Tavolo {
   constructor(tela, { sfondo = 'notte', qualita = 1 } = {}) {
@@ -44,7 +47,8 @@ export class Tavolo {
     const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight; const pr = Math.min(window.devicePixelRatio || 1, 2) * this.qualita;
     this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.w = w; this.h = h; const asp = w / h; this.cam.aspect = asp; if (asp > 1.3) this.cam.setViewOffset(w, h, w * 0.024, h * 0.012, w, h); else this.cam.clearViewOffset();
     // la scena intera (19 unità di larghezza) deve stare fra i ritratti e la mano
-    const alt = asp > 1.45 ? 1 : 1.45 / asp; this.dist = 26.6 * alt * (asp < 1 ? 0.93 : 1); this.pendenza = asp < 1 ? 1.15 : 0.93; this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
+    const alt = asp > 1.45 ? 1 : 1.45 / asp; this.dist = 26.6 * alt * (asp < 1 ? 0.975 : 1); this.pendenza = asp < 1 ? 1.15 : 0.93; this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
+    const k = asp < 0.8 ? Math.min(1.75, 1 + (0.8 - asp) * 1.9) : 1; if (k !== this.lungo) { this.lungo = k; this.mira.z = 0.35 + (k - 1) * 1.1; for (const riga of [0, 1]) for (const l of this.lane[riga]) { l.g.position.z = FILA[riga] * k; l.palco.allunga(k); l.presa.scale.z = k; } if (this.vista) this.applica(this.vista, { animato: false }); }
     PUNTO.value = h * pr / Math.tan(this.cam.fov * Math.PI / 360) * 0.5;
   }
 
@@ -68,6 +72,8 @@ export class Tavolo {
   gruppoLane(g, lane) { return this.lane[g === this.io ? 0 : 1][lane]; }
   schermo(p) { const v = p.clone().project(this.cam); return { x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h }; }
   puntoDi(uid, alto = 0.5) { const f = this.figure.get(uid); if (!f) return null; const p = f.r.getWorldPosition(V()); p.y += f.alt * alto; return p; }
+  /* dove sta il sigillo dei numeri: al piede delle creature, in cima al tetto delle Strutture */
+  puntoSegno(f) { const p = f.r.getWorldPosition(V()), s = f.posto.s || 1; if (f.tipo === 'struttura') { p.y += f.v.alt * 0.86 * s; p.z -= f.v.alt * 0.52 * s; } else { p.y += 0.1; p.z += 0.2; } return p; }
   puntoLane(g, lane) { const p = this.gruppoLane(g, lane).g.getWorldPosition(V()); p.y += 0.3; return p; }
   puntoGiocatore(g) { return g === this.io ? V(-7.9, 0.8, 6.6) : V(-7.9, 1.4, -6.2); }
 
@@ -95,12 +101,12 @@ export class Tavolo {
   // ---- la vista del motore ----
   /* Porta il tavolo allo stato della vista. `animato: false` per la prima apertura o dopo un salto. */
   async applica(vista, { animato = true } = {}) {
-    this.io = vista.io; const lavori = []; const presenti = new Set();
+    this.io = vista.io; this.vista = vista; const lavori = []; const presenti = new Set();
     for (const g of [0, 1]) for (let i = 0; i < 3; i++) {
       const v = vista.giocatori[g].lane[i], l = this.gruppoLane(g, i); const nome = v.terreno?.nome || null;
       if (nome !== l.terreno || (v.terreno?.uid ?? null) !== l.uid) lavori.push(this.cambiaTerreno(l, v.terreno, animato));
       const cre = v.creature.filter((c) => !c.nascosta && c.coperta_da == null), str = v.strutture;
-      const pc = posti(cre.length), n = str.length; const ps = str.map((_, k) => ({ x: (k - (n - 1) / 2) * Math.min(2.1, 5 / Math.max(1, n)), z: -0.55, s: n > 2 ? 0.86 : 1.02 }));
+      const n = str.length, pc = allungati(posti(cre.length, n > 0), this.lungo); const ps = allungati(str.map((_, k) => ({ x: (k - (n - 1) / 2) * Math.min(2.0, 4.9 / Math.max(1, n)), z: cre.length ? -1.02 : -0.3, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
       cre.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('creatura', c, g, i, l, pc[k], animato)); });
       str.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('struttura', c, g, i, l, ps[k], animato)); });
     }

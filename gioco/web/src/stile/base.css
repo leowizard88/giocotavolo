@@ -1,6 +1,8 @@
 :root{--notte:#0c0b0e;--ink:#1a130d;--avorio:#efe5cd;--spento:#a89a80;--oro:#d3ab62;--oro2:#8f6c36;--sangue:#7a1420;--linea:rgba(211,171,98,.42);--u:min(1vw,1.78vh);--titolo:'Cormorant',serif;--sc:'Alegreya SC',serif;--testo:'Alegreya',serif;
   --lastra:linear-gradient(rgba(38,33,34,.94),rgba(19,16,18,.96));--smalto:linear-gradient(#3a4256,#1d2130)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* cifre alte ovunque: quelle basse scambiano lo zero per una o (la scorciatoia font: le azzererebbe) */
+*{font-variant-numeric:lining-nums!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--notte);color:var(--avorio);font-family:var(--testo);font-size:16px;touch-action:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #f0d08a;outline-offset:3px}
