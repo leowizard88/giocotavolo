@@ -42,7 +42,7 @@ const FORME = {
   },
   // tronco di cono arrotondato, in piedi: centro della base, altezza, raggio sotto e sopra
   y([cx, cy, cz], h, r1, r2 = r1, q = 0.04, r = NO) {
-    const H = h / 2; const R = max(r1, r2); const g = r[0] || r[1] || r[2]; const RR = g ? hypot(R, H) : 0;
+    const H = h / 2; q = min(q, H * 0.7); const R = max(r1, r2); const g = r[0] || r[1] || r[2]; const RR = g ? hypot(R, H) : 0;
     const my = cy + (g ? 0 : H);
     return { bb: g ? [cx - RR, my - RR, cz - RR, cx + RR, my + RR, cz + RR] : [cx - R, cy, cz - R, cx + R, cy + h, cz + R], f: (x, y, z) => {
       x -= cx; y -= my; z -= cz; if (g) [x, y, z] = gira(x, y, z, r);
