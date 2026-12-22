@@ -1,8 +1,11 @@
-"""cerca.py MAZZI.json VALORI.pkl USCITA.json SEME [--giri N] [--solo Nome,Nome] [--casuali N]: cerca mazzi pronti più forti.
+"""cerca.py MAZZI.json VALORI.pkl USCITA.json SEME [--giri N] [--solo Nome,Nome] [--casuali N] [--senza CARTE.json]
+[--base ALTRI.json]: cerca mazzi pronti più forti.
 
 Per ogni mazzo pronto: molti mazzi costruiti con i valori misurati delle carte (più copie delle migliori) più quello di
 partenza, poi giri di ritocchi (da 1 a 5 copie cambiate) sui due migliori. Ogni volta si gioca contro tutti gli altri mazzi di
 MAZZI.json e passano solo i migliori, con più partite. Tutti i candidati giocano sugli stessi semi.
+--senza toglie dal pool un elenco di carte (il controllo delle carte nuove); --base dà il mazzo da cui partire; un nome come
+"Luce+Meccanico" cerca un mazzo a due colori contro tutti quelli di MAZZI.json.
 Il risultato di chi vince la ricerca è gonfiato dalla scelta: va rimisurato con mat.py su semi mai usati."""
 import argparse, collections, json, os, pickle, random, time
 from paesaggio.carte.registro import verifica_mazzo
@@ -14,11 +17,12 @@ from paesaggio.ia.rapida import IARapida
 from paesaggio.regole.preparazione import valida_mazzo
 
 A = argparse.ArgumentParser(); A.add_argument('mazzi'); A.add_argument('valori'); A.add_argument('uscita'); A.add_argument('seme', type=int)
-A.add_argument('--giri', type=int, default=2); A.add_argument('--solo', default=''); A.add_argument('--casuali', type=int, default=28); A.add_argument('--processi', type=int, default=4); a = A.parse_args()
+A.add_argument('--giri', type=int, default=2); A.add_argument('--solo', default=''); A.add_argument('--casuali', type=int, default=28); A.add_argument('--processi', type=int, default=4); A.add_argument('--senza', default=''); A.add_argument('--base', default=''); a = A.parse_args()
 C, F, M, V = carte_predefinite(), FormatoPartita(), json.load(open(a.mazzi)), pickle.load(open(a.valori, 'rb'))
-SENZA_OMINI = {n: c for n, c in C.items() if c.identita or not c.nome.startswith('Omino')}     # gli Omini generici stanno solo nel loro mazzo
+VIETATE = set(json.load(open(a.senza))) if a.senza else set(); BASE = json.load(open(a.base)) if a.base else M; POOL = {n: c for n, c in C.items() if c.nome not in VIETATE}
+SENZA_OMINI = {n: c for n, c in POOL.items() if c.identita or not c.nome.startswith('Omino')}     # gli Omini generici stanno solo nel loro mazzo
 R = nome_radura(C); rng = random.Random(f'cerca {a.seme}'); t0 = time.time(); seme_n = [a.seme * 10_000_000]
-if os.path.exists(a.uscita): M.update(json.load(open(a.uscita)))
+if os.path.exists(a.uscita) and not a.senza: M.update({k: v for k, v in json.load(open(a.uscita)).items() if k in M})
 FATTI = set(json.load(open(a.uscita))) if os.path.exists(a.uscita) else set()
 
 
@@ -40,13 +44,14 @@ def gioca(nome, liste, per_avversario):
 def pozzo(nome):
     """(Terreni, altre carte, valori) da cui il mazzo può prendere. Gli Omini sono di ogni elemento: contano sottotipo e testo."""
     if nome in V: return (*candidati(nome, SENZA_OMINI), V[nome])
-    tutte = [c for c in C.values() if not c.fuori_mazzo and not c.iniziale]; val = {n: max(v[n] for v in V.values() if n in v) for n in {n for v in V.values() for n in v}}
+    if '+' in nome: return (*candidati(nome, SENZA_OMINI), {n: v for e in nome.split('+') for n, v in V[e].items()})
+    tutte = [c for c in POOL.values() if not c.fuori_mazzo and not c.iniziale]; val = {n: max(v[n] for v in V.values() if n in v) for n in {n for v in V.values() for n in v}}
     altre = [c for c in tutte if c.tipo != 'Terreno' and ('Omin' in c.testo or 'Omin' in c.nome or not c.identita)]
     return [c for c in tutte if c.tipo == 'Terreno'], altre, val
 
 
 def valido(m):
-    try: valida_mazzo(m, C, F); verifica_mazzo(m, C); return m.count(R) == 1
+    try: valida_mazzo(m, C, F); verifica_mazzo(m, C); return m.count(R) == 1 and not VIETATE & set(m)
     except Exception: return False
 
 
@@ -74,15 +79,15 @@ def passa(nome, liste, prove):
 
 for nome in (a.solo.split(',') if a.solo else list(M)):
     if nome in FATTI: continue
-    base = M[nome]['carte']; terreni, altre, val = pozzo(nome); L = [base]
-    if nome in V:
+    terreni, altre, val = pozzo(nome); L = [BASE[nome]['carte']] if nome in BASE else []
+    if nome in V or '+' in nome:
         for i in range(a.casuali):
             forza = rng.choice((1.0, 1.5, 2.5)); L.append(mazzo_casuale(nome, SENZA_OMINI, rng, valori={k: v * forza for k, v in val.items()})[0])
-    else: L += [ritocca(nome, ritocca(nome, base)) for _ in range(a.casuali)]
+    else: L += [ritocca(nome, ritocca(nome, L[0])) for _ in range(a.casuali)]
     L, voti = passa(nome, [m for m in L if valido(m)], [(8, 8), (30, 3)]); print(f'{nome} partenza {voti} {round(time.time() - t0)} s', flush=True)
     for g in range(a.giri):
         L, voti = passa(nome, L + [ritocca(nome, rng.choice(L[:2])) for _ in range(15)], [(16, 5), (50, 3)]); print(f'{nome} giro {g + 1} {voti} {round(time.time() - t0)} s', flush=True)
     fine = dict(json.load(open(a.uscita))) if os.path.exists(a.uscita) else {}; fine[nome] = {'carte': sorted(L[0], key=lambda c: (c != R, C[c].tipo != 'Terreno', C[c].tipo != 'Struttura', C[c].tipo != 'Creatura', c)), 'terreno': R}
-    M[nome] = fine[nome]                                    # chi viene dopo affronta già il mazzo nuovo
+    if nome in M and not VIETATE: M[nome] = fine[nome]       # chi viene dopo affronta già il mazzo nuovo
     json.dump(fine, open(a.uscita + '.tmp', 'w'), ensure_ascii=False, indent=0); os.replace(a.uscita + '.tmp', a.uscita)
     print('  ' + ', '.join(f'{n} {q}' for n, q in collections.Counter(fine[nome]['carte']).items()), flush=True)
