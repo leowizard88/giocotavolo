@@ -1,0 +1,823 @@
+{
+ "partite": 60000,
+ "colori": {
+  "1": [
+   56.89,
+   0.75,
+   16980
+  ],
+  "2": [
+   53.61,
+   0.57,
+   29978
+  ],
+  "0": [
+   55.79,
+   1.58,
+   3854
+  ],
+  "4": [
+   39.48,
+   1.01,
+   9381
+  ],
+  "5": [
+   35.13,
+   1.56,
+   3937
+  ],
+  "3": [
+   44.66,
+   0.75,
+   16898
+  ]
+ },
+ "matrice": {
+  "1,2": [
+   53.9,
+   1.0,
+   10366
+  ],
+  "2,1": [
+   46.1,
+   1.0,
+   10366
+  ],
+  "0,2": [
+   54.7,
+   2.2,
+   1992
+  ],
+  "2,0": [
+   45.3,
+   2.2,
+   1992
+  ],
+  "2,4": [
+   61.4,
+   1.4,
+   5180
+  ],
+  "4,2": [
+   38.6,
+   1.4,
+   5180
+  ],
+  "5,5": [
+   50.0,
+   8.5,
+   132
+  ],
+  "2,2": [
+   50.0,
+   0.6,
+   30582
+  ],
+  "3,3": [
+   50.0,
+   1.7,
+   3510
+  ],
+  "5,1": [
+   30.5,
+   3.7,
+   706
+  ],
+  "1,5": [
+   69.5,
+   3.7,
+   706
+  ],
+  "5,2": [
+   34.4,
+   2.2,
+   2052
+  ],
+  "2,5": [
+   65.6,
+   2.2,
+   2052
+  ],
+  "1,1": [
+   50.0,
+   1.6,
+   3598
+  ],
+  "2,3": [
+   56.4,
+   1.0,
+   10388
+  ],
+  "3,2": [
+   43.6,
+   1.0,
+   10388
+  ],
+  "3,4": [
+   56.2,
+   2.4,
+   1716
+  ],
+  "4,3": [
+   43.8,
+   2.4,
+   1716
+  ],
+  "1,3": [
+   61.1,
+   1.7,
+   3419
+  ],
+  "3,1": [
+   38.9,
+   1.7,
+   3419
+  ],
+  "5,3": [
+   38.4,
+   3.7,
+   713
+  ],
+  "3,5": [
+   61.6,
+   3.7,
+   713
+  ],
+  "4,4": [
+   50.0,
+   3.4,
+   850
+  ],
+  "1,0": [
+   47.4,
+   3.7,
+   713
+  ],
+  "0,1": [
+   52.6,
+   3.7,
+   713
+  ],
+  "0,4": [
+   60.0,
+   5.1,
+   365
+  ],
+  "4,0": [
+   40.0,
+   5.1,
+   365
+  ],
+  "4,1": [
+   35.0,
+   2.3,
+   1776
+  ],
+  "1,4": [
+   65.0,
+   2.3,
+   1776
+  ],
+  "3,0": [
+   43.2,
+   3.8,
+   662
+  ],
+  "0,3": [
+   56.8,
+   3.8,
+   662
+  ],
+  "4,5": [
+   54.4,
+   5.3,
+   344
+  ],
+  "5,4": [
+   45.6,
+   5.3,
+   344
+  ],
+  "0,5": [
+   73.8,
+   8.9,
+   122
+  ],
+  "5,0": [
+   26.2,
+   8.9,
+   122
+  ],
+  "0,0": [
+   50.0,
+   7.8,
+   156
+  ]
+ },
+ "gruppi": {
+  "Mente": [
+   57.25,
+   1.55,
+   3986
+  ],
+  "Mente+Botanico": [
+   46.41,
+   1.29,
+   5773
+  ],
+  "Generico": [
+   55.79,
+   1.58,
+   3854
+  ],
+  "Sangue+Botanico": [
+   53.27,
+   1.29,
+   5801
+  ],
+  "Luce+Botanico": [
+   49.66,
+   1.28,
+   5826
+  ],
+  "Sangue+Meccanico+Mente+Botanico": [
+   41.55,
+   2.16,
+   2058
+  ],
+  "Sangue+Luce": [
+   55.93,
+   1.28,
+   5831
+  ],
+  "Meccanico+Botanico": [
+   50.07,
+   1.3,
+   5714
+  ],
+  "Luce+Mente": [
+   49.42,
+   1.28,
+   5821
+  ],
+  "Luce": [
+   55.24,
+   1.54,
+   4046
+  ],
+  "Sangue+Meccanico": [
+   54.73,
+   1.31,
+   5628
+  ],
+  "Sangue+Luce+Mente+Botanico": [
+   40.93,
+   2.21,
+   1969
+  ],
+  "Sangue+Mente": [
+   55.68,
+   1.29,
+   5733
+  ],
+  "Sangue+Luce+Meccanico+Mente+Botanico": [
+   35.13,
+   1.56,
+   3937
+  ],
+  "Botanico": [
+   54.0,
+   1.57,
+   3913
+  ],
+  "Luce+Meccanico+Mente": [
+   42.86,
+   2.21,
+   1967
+  ],
+  "Luce+Meccanico+Botanico": [
+   45.27,
+   2.17,
+   2039
+  ],
+  "Luce+Mente+Botanico": [
+   41.76,
+   2.23,
+   1935
+  ],
+  "Sangue+Meccanico+Mente": [
+   50.93,
+   2.2,
+   1981
+  ],
+  "Sangue+Luce+Botanico": [
+   46.38,
+   2.22,
+   1945
+  ],
+  "Sangue+Meccanico+Botanico": [
+   44.88,
+   2.16,
+   2050
+  ],
+  "Luce+Meccanico": [
+   51.07,
+   1.3,
+   5682
+  ],
+  "Sangue+Luce+Meccanico+Botanico": [
+   40.81,
+   2.15,
+   2073
+  ],
+  "Luce+Meccanico+Mente+Botanico": [
+   36.03,
+   2.22,
+   1951
+  ],
+  "Meccanico+Mente": [
+   52.65,
+   1.3,
+   5689
+  ],
+  "Sangue+Luce+Meccanico": [
+   47.13,
+   2.16,
+   2054
+  ],
+  "Sangue+Luce+Mente": [
+   48.29,
+   2.18,
+   2021
+  ],
+  "Sangue+Luce+Meccanico+Mente": [
+   41.43,
+   2.19,
+   1996
+  ],
+  "Meccanico": [
+   52.93,
+   1.55,
+   4017
+  ],
+  "Sangue": [
+   60.08,
+   1.57,
+   3920
+  ],
+  "Meccanico+Mente+Botanico": [
+   43.53,
+   2.19,
+   2008
+  ],
+  "Sangue+Mente+Botanico": [
+   43.96,
+   2.15,
+   2070
+  ]
+ },
+ "entro": {
+  "1": {
+   "Mente": [
+    51.26,
+    4.16,
+    556
+   ],
+   "Luce": [
+    49.13,
+    4.08,
+    578
+   ],
+   "Sangue": [
+    55.73,
+    4.08,
+    576
+   ],
+   "Meccanico": [
+    48.05,
+    4.03,
+    591
+   ],
+   "Botanico": [
+    46.09,
+    4.0,
+    601
+   ]
+  },
+  "2": {
+   "Sangue+Luce": [
+    54.9,
+    1.84,
+    2845
+   ],
+   "Luce+Botanico": [
+    46.88,
+    1.85,
+    2816
+   ],
+   "Meccanico+Botanico": [
+    48.42,
+    1.88,
+    2716
+   ],
+   "Luce+Mente": [
+    47.49,
+    1.86,
+    2771
+   ],
+   "Sangue+Botanico": [
+    50.56,
+    1.87,
+    2753
+   ],
+   "Luce+Meccanico": [
+    49.51,
+    1.9,
+    2670
+   ],
+   "Meccanico+Mente": [
+    51.01,
+    1.89,
+    2678
+   ],
+   "Sangue+Meccanico": [
+    52.42,
+    1.86,
+    2764
+   ],
+   "Sangue+Mente": [
+    54.77,
+    1.86,
+    2770
+   ],
+   "Mente+Botanico": [
+    43.88,
+    1.87,
+    2737
+   ]
+  },
+  "3": {
+   "Luce+Meccanico+Mente": [
+    47.26,
+    5.41,
+    328
+   ],
+   "Luce+Meccanico+Botanico": [
+    50.61,
+    5.39,
+    330
+   ],
+   "Sangue+Luce+Botanico": [
+    52.38,
+    5.52,
+    315
+   ],
+   "Sangue+Meccanico+Botanico": [
+    47.66,
+    5.47,
+    321
+   ],
+   "Luce+Mente+Botanico": [
+    47.23,
+    5.59,
+    307
+   ],
+   "Sangue+Luce+Meccanico": [
+    48.33,
+    5.66,
+    300
+   ],
+   "Sangue+Mente+Botanico": [
+    51.2,
+    5.36,
+    334
+   ],
+   "Sangue+Luce+Mente": [
+    54.55,
+    5.58,
+    308
+   ],
+   "Sangue+Meccanico+Mente": [
+    50.17,
+    5.67,
+    299
+   ],
+   "Meccanico+Mente+Botanico": [
+    50.61,
+    5.39,
+    330
+   ]
+  },
+  "4": {
+   "Sangue+Luce+Mente+Botanico": [
+    50.39,
+    8.7,
+    127
+   ],
+   "Luce+Meccanico+Mente+Botanico": [
+    42.14,
+    8.28,
+    140
+   ],
+   "Sangue+Luce+Meccanico+Mente": [
+    47.97,
+    8.84,
+    123
+   ],
+   "Sangue+Meccanico+Mente+Botanico": [
+    50.35,
+    8.25,
+    141
+   ],
+   "Sangue+Luce+Meccanico+Botanico": [
+    59.26,
+    8.43,
+    135
+   ]
+  }
+ },
+ "elementi": {
+  "1": {
+   "Sangue": 60.1,
+   "Luce": 55.2,
+   "Meccanico": 52.9,
+   "Mente": 57.2,
+   "Botanico": 54.0
+  },
+  "2": {
+   "Sangue": 54.9,
+   "Luce": 51.5,
+   "Meccanico": 52.1,
+   "Mente": 51.0,
+   "Botanico": 49.9
+  },
+  "3": {
+   "Sangue": 46.9,
+   "Luce": 45.3,
+   "Meccanico": 45.8,
+   "Mente": 45.2,
+   "Botanico": 44.3
+  },
+  "4": {
+   "Sangue": 41.2,
+   "Luce": 39.8,
+   "Meccanico": 40.0,
+   "Mente": 40.0,
+   "Botanico": 39.8
+  }
+ },
+ "misure": {
+  "0": {
+   "partite": 78,
+   "durata_mediana": 7.0,
+   "primo_vince_pct": 53.85,
+   "primo_vince_margine": 11.06,
+   "turni_a_vuoto_pct": 7.74,
+   "mana_rovinato_pct": 1.32,
+   "rimonte_pct": 0.0,
+   "rimonte_campione": 13,
+   "interazione_media": 2.12,
+   "cambi_testa_media": 0.86,
+   "deciso_pct": 45.36,
+   "stallo_pct": 0.0,
+   "fine": {
+    "vita": 100.0
+   },
+   "n": 78,
+   "primo": 53.8,
+   "m_primo": 11.1
+  },
+  "1": {
+   "partite": 1801,
+   "durata_mediana": 7.0,
+   "primo_vince_pct": 50.64,
+   "primo_vince_margine": 2.31,
+   "turni_a_vuoto_pct": 7.16,
+   "mana_rovinato_pct": 1.4,
+   "rimonte_pct": 14.4,
+   "rimonte_campione": 375,
+   "interazione_media": 2.13,
+   "cambi_testa_media": 0.96,
+   "deciso_pct": 46.28,
+   "stallo_pct": 1.33,
+   "fine": {
+    "mazzo": 1.8323153803442531,
+    "pareggio": 0.1110494169905608,
+    "vita": 98.05663520266519
+   },
+   "n": 1801,
+   "primo": 50.6,
+   "m_primo": 2.3
+  },
+  "2": {
+   "partite": 15310,
+   "durata_mediana": 8.0,
+   "primo_vince_pct": 50.74,
+   "primo_vince_margine": 0.79,
+   "turni_a_vuoto_pct": 9.52,
+   "mana_rovinato_pct": 2.11,
+   "rimonte_pct": 15.75,
+   "rimonte_campione": 3320,
+   "interazione_media": 2.02,
+   "cambi_testa_media": 0.96,
+   "deciso_pct": 45.6,
+   "stallo_pct": 2.04,
+   "fine": {
+    "mazzo": 2.148922273024167,
+    "pareggio": 0.124101894186806,
+    "testo": 0.039190071848465055,
+    "vita": 97.68778576094056
+   },
+   "n": 15310,
+   "primo": 50.7,
+   "m_primo": 0.8
+  },
+  "3": {
+   "partite": 1757,
+   "durata_mediana": 8.0,
+   "primo_vince_pct": 49.57,
+   "primo_vince_margine": 2.34,
+   "turni_a_vuoto_pct": 14.38,
+   "mana_rovinato_pct": 2.51,
+   "rimonte_pct": 14.46,
+   "rimonte_campione": 401,
+   "interazione_media": 1.82,
+   "cambi_testa_media": 0.88,
+   "deciso_pct": 44.43,
+   "stallo_pct": 2.79,
+   "fine": {
+    "mazzo": 1.9351166761525327,
+    "pareggio": 0.11383039271485487,
+    "testo": 0.11383039271485487,
+    "vita": 97.83722253841776
+   },
+   "n": 1757,
+   "primo": 49.6,
+   "m_primo": 2.3
+  },
+  "4": {
+   "partite": 425,
+   "durata_mediana": 9.0,
+   "primo_vince_pct": 48.71,
+   "primo_vince_margine": 4.75,
+   "turni_a_vuoto_pct": 18.64,
+   "mana_rovinato_pct": 2.36,
+   "rimonte_pct": 23.15,
+   "rimonte_campione": 108,
+   "interazione_media": 1.84,
+   "cambi_testa_media": 0.79,
+   "deciso_pct": 44.0,
+   "stallo_pct": 4.24,
+   "fine": {
+    "mazzo": 3.764705882352941,
+    "vita": 96.23529411764706
+   },
+   "n": 425,
+   "primo": 48.7,
+   "m_primo": 4.8
+  },
+  "5": {
+   "partite": 66,
+   "durata_mediana": 8.0,
+   "primo_vince_pct": 43.94,
+   "primo_vince_margine": 11.97,
+   "turni_a_vuoto_pct": 22.26,
+   "mana_rovinato_pct": 3.82,
+   "rimonte_pct": 33.33,
+   "rimonte_campione": 15,
+   "interazione_media": 1.44,
+   "cambi_testa_media": 0.86,
+   "deciso_pct": 50.29,
+   "stallo_pct": 1.52,
+   "fine": {
+    "mazzo": 1.5151515151515151,
+    "vita": 98.48484848484848
+   },
+   "n": 66,
+   "primo": 43.9,
+   "m_primo": 12.1
+  }
+ },
+ "terreni": {
+  "0,5": [
+   52.1,
+   810
+  ],
+  "0,6": [
+   55.2,
+   810
+  ],
+  "0,7": [
+   57.7,
+   794
+  ],
+  "0,8": [
+   59.2,
+   792
+  ],
+  "0,9": [
+   53.7,
+   804
+  ],
+  "1,5": [
+   54.8,
+   4173
+  ],
+  "1,6": [
+   54.4,
+   4104
+  ],
+  "1,7": [
+   55.8,
+   4049
+  ],
+  "1,8": [
+   56.4,
+   4171
+  ],
+  "1,9": [
+   57.0,
+   4081
+  ],
+  "2,5": [
+   48.9,
+   12021
+  ],
+  "2,6": [
+   51.0,
+   12035
+  ],
+  "2,7": [
+   51.6,
+   12339
+  ],
+  "2,8": [
+   52.9,
+   12089
+  ],
+  "2,9": [
+   54.4,
+   12076
+  ],
+  "3,5": [
+   42.3,
+   4098
+  ],
+  "3,6": [
+   44.8,
+   4074
+  ],
+  "3,7": [
+   46.6,
+   4135
+  ],
+  "3,8": [
+   46.6,
+   4025
+  ],
+  "3,9": [
+   47.7,
+   4076
+  ],
+  "4,5": [
+   37.6,
+   1991
+  ],
+  "4,6": [
+   39.9,
+   2047
+  ],
+  "4,7": [
+   41.4,
+   2031
+  ],
+  "4,8": [
+   42.0,
+   2107
+  ],
+  "4,9": [
+   40.8,
+   2055
+  ],
+  "5,5": [
+   32.8,
+   817
+  ],
+  "5,6": [
+   33.0,
+   817
+  ],
+  "5,7": [
+   34.5,
+   788
+  ],
+  "5,8": [
+   36.9,
+   823
+  ],
+  "5,9": [
+   40.7,
+   824
+  ]
+ }
+}

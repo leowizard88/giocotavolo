@@ -1,0 +1,20 @@
+"""misti.py OUT PARTITE SEME PESI [VALORI.pkl]: partite fra mazzi di uno, due, tre, quattro e cinque colori. PESI es. 2,3,1,1,2"""
+import sys, json, gzip, os, time, pickle, itertools
+from paesaggio.dati import ELEMENTI
+from paesaggio.esperimenti.casuali import gioca_casuali, GRUPPI
+out,n,seme=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); w=[int(x) for x in sys.argv[4].split(',')]
+G=list(GRUPPI)*w[0]
+for k in (2,3,4,5): G+=["+".join(x) for x in itertools.combinations(ELEMENTI,k)]*w[k-1]
+V=pickle.load(open(sys.argv[5],'rb')) if len(sys.argv)>5 else None
+B=2000; parti=[]; t=time.time()
+for k in range(0,n,B):
+    q=f"{out}.p{k//B}"; parti.append(q)
+    if not os.path.exists(q):
+        with gzip.open(q+'.tmp','wt') as f:
+            for r in gioca_casuali(min(B,n-k),seme=seme*1000+k//B,gruppi=G,valori=V): f.write(json.dumps(r,ensure_ascii=False)+"\n")
+        os.replace(q+'.tmp',q)
+    print(k+B,round(time.time()-t),flush=True)
+with open(out,'wb') as f:
+    for q in parti: f.write(open(q,'rb').read())
+for q in parti: os.remove(q)
+print('fine')
