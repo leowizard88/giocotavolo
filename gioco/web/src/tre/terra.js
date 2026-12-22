@@ -16,7 +16,7 @@ export function crosta({ sopra = '#8ccf6a', sopra2 = '#4f9c5a', terra = '#a8704f
   const o = (x, z) => ondula * (Math.sin(x * 1.7 + seme) * Math.cos(z * 2.1 + seme * 2) + 0.5 * Math.sin(x * 3.3 + z * 2.7));
   const punte = []; for (let i = 0; i < 9; i++) { const x = caso(-L * 0.7, L * 0.7), z = caso(-P * 0.6, P * 0.6); const h = caso(0.35, 0.95) * (1 - Math.hypot(x / L, z / P) * 0.5); punte.push(['c', [x, -0.75, z], [x * 0.9, -0.8 - h, z * 0.9], caso(0.28, 0.45), 0.04]); }
   return [
-    { c: terra, c2: terra2, k: 0.22, f: [['b', [0, -0.46, 0], [L - 0.05, 0.4, P - 0.05], 0.38], ...punte], gonfia: (x, y, z) => 0.05 * Math.sin(y * 13 + Math.sin(x * 2 + z * 1.5)) + 0.03 * Math.sin(x * 5 + z * 4), passo: 0.085 },
+    { c: terra, c2: terra2, k: 0.22, f: [['b', [0, -0.46, 0], [L - 0.05, 0.4, P - 0.05], 0.38], ...punte], gonfia: (x, y, z) => 0.05 * Math.sin(y * 13 + Math.sin(x * 2 + z * 1.5)) + 0.03 * Math.sin(x * 5 + z * 4), n: (buca || []).map((q) => (q[0] === 'e' ? ['e', q[1], q[2].map((v, i) => (i === 1 ? v : v * 0.9))] : q)), kn: 0.05, passo: 0.085 },
     { c: sopra, c2: sopra2, k: 0.12, f: [['b', [0, -spess * 0.5, 0], [L + 0.05, spess, P + 0.05], bordo * 0.3], ...colate], gonfia: (x, y, z) => (y > -0.1 ? o(x, z) : 0), n: buca || [], kn: 0.1, passo: 0.06 },
     ...roc,
   ];
