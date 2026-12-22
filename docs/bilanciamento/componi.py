@@ -24,7 +24,7 @@ terreni = [x for x in PRO if CAT[x]["tipo"] == "Terreno"]; creature = [x for x i
 PEN = leggi("pendenze.json"); val = lambda a, v, c: PEN["a"] * a + PEN["a2"] * a * a + PEN["v"] * v + PEN["v2"] * v * v + PEN["c"] * c + PEN["c2"] * c * c
 def verso(x):
     c, q = CAT[x], PRO[x]; return val(q.get("attacco", c["attacco"]), q.get("vita", c["vita"]), sum(q.get("costo", c["costo"]).values())) - val(c["attacco"], c["vita"], c["costo_totale"])
-R = dict(prima=pr, dopo=do, prima_comp=prc, dopo_comp=doc, catalogo=cat, proposta=prop, su=[x for x in creature if verso(x) > 0], giu=[x for x in creature if verso(x) <= 0], testo_cambiato=list(leggi("testi_carte.json")))
+R = dict(prima=pr, dopo=do, prima_comp=prc, dopo_comp=doc, catalogo=cat, proposta=prop, su=[x for x in creature if verso(x) > 0], giu=[x for x in creature if verso(x) <= 0], testo_cambiato=[x[0] for x in leggi("testi_carte.json")], testi_carte=leggi("testi_carte.json"))
 R["mana_iniziale"], R["mana_pescato"] = leggi("mana.json")
 R["keyword"] = [(k, v) for k, v, _ in KW]
 vit = prop.get("formato", {}).get("vita")

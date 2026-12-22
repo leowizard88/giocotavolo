@@ -9,7 +9,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import BaseDocTemplate, PageBreak, Flowable, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import BaseDocTemplate, CondPageBreak, PageBreak, Flowable, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table, TableStyle
 
 QUI = Path(__file__).parent
 for nome, file in {"T": "tab-400", "TM": "tab-500", "TS": "tab-600", "TB": "tab-700", "TI": "inter-400i", "G": "grandstander-700", "GB": "grandstander-800"}.items():
@@ -105,11 +105,11 @@ def barre(voci, largo=LARGO, sx=150, colore="#6a4ce2", unita="", mx=None, mn=0, 
         y = h - riga * (i + 1) + 3; testo(d, 0, y + 2, v[0], 8.4, "T", INCHIOSTRO); barra(d, X(0), X(v[1]), y, 9, v[2] if len(v) > 2 else colore); testo(d, X(v[1]) + (4 if v[1] >= 0 else -4), y + 1.7, num(v[1], d_, segno) + unita, 7.8, "TM", INCHIOSTRO, "start" if v[1] >= 0 else "end")
     return d
 
-def curva(serie, largo=LARGO * 0.62, alto=170, xs=(1, 2, 3, 4, 5, 6), titolo_x="", titolo_y="", ymin=None, ymax=None):
+def curva(serie, largo=LARGO * 0.62, alto=170, xs=(1, 2, 3, 4, 5, 6), titolo_x="", titolo_y="", ymin=None, ymax=None, passi=4):
     """Linee con punti: serie = [(nome, [valori], colore)]; il nome sta in fondo alla linea."""
     d = Drawing(largo, alto); x0, y0, x1, y1 = 30, 26, largo - 96, alto - 16; vv = [v for s in serie for v in s[1] if v is not None]; a = ymin if ymin is not None else min(vv); b = ymax if ymax is not None else max(vv); X = lambda i: x0 + (i / (len(xs) - 1)) * (x1 - x0); Y = lambda v: y0 + (v - a) / (b - a) * (y1 - y0)
-    for k in range(5):
-        v = a + (b - a) * k / 4; d.add(Line(x0, Y(v), x1, Y(v), strokeColor=FILO, strokeWidth=0.6)); testo(d, x0 - 5, Y(v) - 2.6, num(v, 0 if float(v).is_integer() else 1, False), 7.4, ancora="end")
+    for k in range(passi + 1):
+        v = a + (b - a) * k / passi; d.add(Line(x0, Y(v), x1, Y(v), strokeColor=FILO, strokeWidth=0.6)); testo(d, x0 - 5, Y(v) - 2.6, num(v, 0 if float(v).is_integer() else 1, False), 7.4, ancora="end")
     for i, x in enumerate(xs):
         testo(d, X(i), y0 - 12, str(x), 7.6, ancora="middle")
     testo(d, (x0 + x1) / 2, 2, titolo_x, 7.8, ancora="middle"); testo(d, 0, alto - 7, titolo_y, 7.8)
@@ -131,8 +131,11 @@ class Documento(BaseDocTemplate):
     def piede(self, c, _):
         c.saveState(); c.setFont("T", 7.6); c.setFillColor(GRIGIO); c.drawString(MARGINE, 9.5 * mm, "Paesaggio, analisi di bilanciamento"); c.drawRightString(L - MARGINE, 9.5 * mm, str(self.page)); c.restoreState()
     def afterFlowable(self, f):
-        if isinstance(f, Paragraph) and f.style.name in ("h1", "h2"):
-            k = f"s{id(f)}"; self.canv.bookmarkPage(k); self.canv.addOutlineEntry(f.getPlainText(), k, 0 if f.style.name == "h1" else 1, True)
+        if isinstance(f, Paragraph) and f.style.name in ("tit", "h1", "h2"):
+            k = f"s{id(f)}"; self.canv.bookmarkPage(k); self.canv.addOutlineEntry(f.getPlainText(), k, 1 if f.style.name == "h2" else 0, True)
 insieme = lambda *x: KeepTogether(list(x))
 spazio = lambda h=6: Spacer(1, h)
+def sezione():
+    """Salta pagina solo se resta meno di metà foglio."""
+    return [Spacer(1, 16), CondPageBreak(125 * mm)]
 __all__ = [n for n in dir() if not n.startswith("_")] + ["CELR"]

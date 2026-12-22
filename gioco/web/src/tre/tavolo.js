@@ -14,7 +14,7 @@ const numero = (uid) => ((uid * 2654435761) >>> 0) / 4294967296;
 
 /* posti in una lane per n figure: una fila finché ci stanno, poi due file più piccole */
 function posti(n, larg = 2.15) {
-  if (n <= 4) { const s = [1.32, 1.32, 1.22, 1.08, 0.94][n]; const passo = [0, 0, 1.9, 1.5, 1.16][n]; return [...Array(n)].map((_, i) => ({ x: (i - (n - 1) / 2) * passo, z: 0.78, s })); }
+  if (n <= 4) { const s = [1.32, 1.32, 1.2, 1, 0.92][n]; const passo = [0, 0, 1.9, 1.56, 1.17][n]; return [...Array(n)].map((_, i) => ({ x: (i - (n - 1) / 2) * passo, z: 0.78, s })); }
   const su = Math.floor(n / 2), giu = n - su; const fila = (k, z, sf) => [...Array(k)].map((_, i) => ({ x: (i - (k - 1) / 2) * Math.min(1.5, larg * 2.05 / k) + sf, z, s: Math.max(0.6, 0.86 - 0.07 * Math.max(0, k - 3)) }));
   return [...fila(giu, 1.36, su === giu ? -0.3 : 0), ...fila(su, 0.05, su === giu ? 0.3 : 0)];
 }
