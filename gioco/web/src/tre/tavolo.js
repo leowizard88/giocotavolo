@@ -3,13 +3,13 @@ import * as THREE from 'three';
 import CARTE from '../dati/carte.json';
 import { anima, attendi, avanza, mescola } from './anima.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
-import { DAVANTI, LARGO, Palco } from './palco.js';
+import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
 import { piano, pulviscolo } from './sfondo.js';
 import { haModello, Modello } from './modello.js';
 import { Tavoletta } from './tavoletta.js';
-import { conNitidezza, luciRiflesse, ombra, PUNTO, TEMPO } from './tele.js';
+import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
 
-const PASSO_X = 6.35, FILA = [2.95, -2.5], SC = 1, SS = 1;
+const FILA = [2.75, -2.18], SC = 1, SS = 1;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const numero = (uid) => ((uid * 2654435761) >>> 0) / 4294967296;
 
@@ -28,7 +28,7 @@ export class Tavolo {
     this.tela = tela; this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' });
     this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.r.setClearColor('#08090d'); this.qualita = qualita; luciRiflesse(this.r); conNitidezza(Math.min(8, this.r.capabilities.getMaxAnisotropy()));
     const s = this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 16 / 9, 1, 120);
-    s.add(piano(sfondo), pulviscolo()); const luce = new THREE.DirectionalLight('#ffe3bd', 1.6); luce.position.set(-6, 12, 7); s.add(luce, new THREE.AmbientLight('#8c93b0', 0.35));
+    this.sfondo = sfondo; s.add(piano(sfondo), pulviscolo()); const luce = new THREE.DirectionalLight('#ffe3bd', 1.6); luce.position.set(-6, 12, 7); s.add(luce, new THREE.AmbientLight('#8c93b0', 0.35));
     this.scintille = new Scintille(); s.add(this.scintille.o);
     this.figure = new Map(); this.lane = [[], []]; this.mira = V(0, 0, 0.35); this.scossa = 0; this.mouse = { x: 0, y: 0 }; this.par = { x: 0, y: 0 }; this.raggio = new THREE.Raycaster(); this.prese = []; this.ascolta = new Set();
     for (const riga of [0, 1]) for (let i = 0; i < 3; i++) this.lane[riga].push(this.nuovaLane(riga, i));
@@ -38,9 +38,9 @@ export class Tavolo {
 
   /* riga 0: la mia (in basso); riga 1: l'avversario */
   nuovaLane(riga, i) {
-    const palco = new Palco(riga * 3 + i), g = palco.g; g.position.set((i - 1) * PASSO_X, 0, FILA[riga]); this.s.add(g);
-    const om = ombra(LARGO * 2.7, DAVANTI * 2.9); om.position.set(0, -0.98, 0.45); g.add(om);
-    const presa = new THREE.Mesh(new THREE.BoxGeometry(LARGO * 2, 0.5, DAVANTI * 1.75)); presa.position.set(0, -0.1, 0.25); presa.visible = false; g.add(presa); presa.userData = { tipo: 'lane', riga, lane: i };
+    const palco = new Palco(riga * 3 + i, this.sfondo), g = palco.g; g.position.set((i - 1) * PASSO_X, 0, FILA[riga]); this.s.add(g);
+    const om = ombra(LARGO * 2.55, (DAVANTI - DIETRO) * 1.35); om.position.set(0.1, -1.02, (DAVANTI + DIETRO) / 2 + 0.2); g.add(om);
+    const presa = new THREE.Mesh(new THREE.BoxGeometry(LARGO * 2, 0.5, DAVANTI - DIETRO)); presa.position.set(0, -0.1, (DAVANTI + DIETRO) / 2); presa.visible = false; g.add(presa); presa.userData = { tipo: 'lane', riga, lane: i };
     this.prese.push(presa); return { g, palco, luce: palco, presa, riga, i, terreno: null, uid: null };
   }
 
@@ -76,8 +76,10 @@ export class Tavolo {
   schermo(p) { const v = p.clone().project(this.cam); return { x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h }; }
   puntoDi(uid, alto = 0.5) { const f = this.figure.get(uid); if (!f) return null; const p = f.r.getWorldPosition(V()); p.y += f.alt * alto; return p; }
   /* dove sta il sigillo dei numeri: al piede delle creature, in cima al tetto delle Strutture */
-  puntoSegno(f) { const p = f.r.getWorldPosition(V()), s = f.posto.s || 1; if (f.tipo === 'struttura') { p.y += f.v.alt * 0.86 * s; p.z -= f.v.alt * 0.52 * s; } else if (f.v.modello) { p.y += 0.06 * s; p.z += f.v.raggio * 0.98 * s; } else { p.y += 0.1; p.z += 0.2; } return p; }
+  puntoSegno(f) { const p = f.r.getWorldPosition(V()), s = f.posto.s || 1; if (f.tipo === 'struttura') { p.y += f.v.alt * 0.86 * s; p.z -= f.v.alt * 0.52 * s; } else if (f.v.modello) { p.y += 0.05 * s; p.z += 0.34 * s; } else { p.y += 0.1; p.z += 0.2; } return p; }
   puntoLane(g, lane) { const p = this.gruppoLane(g, lane).g.getWorldPosition(V()); p.y += 0.3; return p; }
+  /* l'angolo in alto a destra della cornice, dove sta il sigillo della produzione */
+  puntoResa(g, lane) { const p = this.gruppoLane(g, lane).g.getWorldPosition(V()); return p.add(V(LARGO - 0.16, 0.08, (DIETRO + 0.16) * (this.lungo || 1))); }
   puntoGiocatore(g) { return g === this.io ? V(-7.9, 0.8, 6.6) : V(-7.9, 1.4, -6.2); }
 
   scegli(x, y, buono = () => true) {
@@ -90,7 +92,7 @@ export class Tavolo {
     const nome = dati.nome, c = CARTE[nome] || {}; const come = { elemento: c.e, fase: numero(dati.uid) * 6.28, leggendaria: c.l }, v = tipo === 'creatura' && haModello(nome) ? new Modello(nome, come) : new Tavoletta(tipo, come); await v.dipingi(nome);
     if (this.figure.has(dati.uid)) { v.libera(); return this.figure.get(dati.uid); }
     if (v.modello) v.lato = g === this.io ? 1 : -1;
-    const r = new THREE.Group(), p = v.o, s = tipo === 'creatura' ? SC : SS; p.scale.setScalar(s); r.add(p); const om = v.modello ? ombra(v.raggio * 3.1, v.raggio * 2.9) : ombra(v.larg * 3.1, 1.5); om.position.set(0.1, 0.012, v.modello ? 0.08 : 0.12); r.add(om);
+    const r = new THREE.Group(), p = v.o, s = tipo === 'creatura' ? SC : SS; p.scale.setScalar(s); r.add(p); const om = v.modello ? ombraTonda(v.raggio * 3.3, v.raggio * 1.7) : ombra(v.larg * 3.1, 1.5); om.position.set(v.modello ? 0.04 : 0.1, 0.012, v.modello ? 0 : 0.12); r.add(om);
     const alt = v.alt * 0.86 * s, presa = new THREE.Mesh(new THREE.BoxGeometry(v.larg * 2.2, alt, 0.8)); presa.position.set(0, alt / 2, -0.35); presa.visible = false; presa.userData = { tipo, uid: dati.uid, g }; r.add(presa); this.prese.push(presa);
     const f = { uid: dati.uid, tipo, nome, g, lane, r, p, v, u: v.u, om, presa, luce: v, alt, larg: v.larg, s, posto: { x: 0, z: 0, s: 1 }, nuovo: true }; this.figure.set(dati.uid, f); return f;
   }
@@ -130,11 +132,11 @@ export class Tavolo {
 
   async cambiaTerreno(l, t, animato) {
     const p = l.palco, u = p.u, prima = l.terreno; l.terreno = t?.nome || null; l.uid = t?.uid ?? null; const mia = l.giro = Symbol('giro'), vale = () => l.giro === mia; const centro = l.g.getWorldPosition(V());
-    if (prima) { if (animato) { this.scossa = Math.max(this.scossa, 0.2); await anima(620, (q) => { if (vale()) { u.dip.value = 1 - q; u.spento.value = q; p.alza(1 - q); } }, 'entra'); } if (!vale()) return; p.togli(); u.dip.value = 0; u.spento.value = 0; p.alza(0); }
-    if (!t) return; await p.dipingi(t.nome); if (!vale()) return; if (!animato) { u.dip.value = 1; u.cresce.value = 1; p.alza(1); return; }
-    // il Terreno viene dipinto sulla tela, il fondale si alza e il soggetto prende corpo
+    if (prima) { if (animato) { this.scossa = Math.max(this.scossa, 0.2); await anima(620, (q) => { if (vale()) { u.dip.value = 1 - q; u.spento.value = Math.min(1, q * 2); u.cresce.value = 1 - q; } }, 'dolce'); } if (!vale()) return; p.togli(); u.dip.value = 0; u.spento.value = 0; }
+    if (!t) return; await p.dipingi(t.nome); if (!vale()) return; if (!animato) { u.dip.value = 1; u.cresce.value = 1; return; }
+    // la nebbia si apre, il suolo si dipinge e le cose spuntano una dopo l'altra
     u.cresce.value = 0; this.scintille.spruzza(centro.clone().add(V(0, 0.2, 0.6)), { n: 26, colori: ['#ffdf9e', '#ffffff', '#e8a95a'], forza: 1.6, su: 1.3, r: 0.06, largo: 2.4, tipo: 1, vita: 1.4 });
-    anima(760, (q) => { if (vale()) p.alza(q); }, 'indietro', 420); await anima(1150, (q) => { if (vale()) u.dip.value = q; }, 'dolce'); this.scossa = Math.max(this.scossa, 0.12); await anima(1100, (q) => { if (vale()) { u.cresce.value = q; u.lampo.value = 0.12 * (1 - q); } }, 'lineare'); if (vale()) { u.dip.value = 1; u.cresce.value = 1; u.lampo.value = 0; p.alza(1); }
+    await anima(1000, (q) => { if (vale()) u.dip.value = q; }, 'dolce'); this.scossa = Math.max(this.scossa, 0.12); await anima(1100, (q) => { if (vale()) { u.cresce.value = q; u.lampo.value = 0.12 * (1 - q); } }, 'lineare'); if (vale()) { u.dip.value = 1; u.cresce.value = 1; u.lampo.value = 0; }
   }
 
   // ---- animazioni ----

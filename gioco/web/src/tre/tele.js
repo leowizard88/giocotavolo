@@ -64,7 +64,9 @@ export const ebano = () => una('ebano', () => new THREE.MeshStandardMaterial({ c
 export const smalto = (elemento) => una('smalto' + elemento, () => new THREE.MeshPhysicalMaterial({ color: SMALTI[elemento] || SMALTI.Generico, metalness: 0.15, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.18, envMap: ambiente, envMapIntensity: 0.7 }));
 
 /* ombra morbida di un oggetto appoggiato */
-let mOmbra = null; const gOmbra = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+let mOmbra = null, mTonda = null; const gOmbra = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+/* ombra di contatto sotto i piedi: tonda e morbida */
+export function ombraTonda(w, h) { mTonda ||= new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 v; void main(){ v=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'varying vec2 v; void main(){ float a=exp(-dot(v,v)*3.2)-0.04; if(a<0.01) discard; gl_FragColor=vec4(0.03,0.025,0.05,a*0.62); }' }); const o = new THREE.Mesh(gOmbra, mTonda); o.scale.set(w, 1, h); o.renderOrder = 2; return o; }
 export function ombra(w, h, alfa = 0.62) {
   mOmbra ||= new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: {}, vertexShader: 'varying vec2 v; void main(){ v=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
     fragmentShader: 'varying vec2 v; void main(){ vec2 q=max(abs(v)-0.45,0.0)/0.55; float a=1.0-min(1.0,length(q)); gl_FragColor=vec4(0.03,0.02,0.015,a*a*ALFA); }', defines: { ALFA: alfa.toFixed(2) } });
