@@ -1,5 +1,4 @@
 // Costruisce il sito statico in dist/: `node costruisci.mjs`, con --servi lo serve anche su http://localhost:8080
-import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -38,6 +37,8 @@ function motore() {
 
 // --stampa-motore: scrive solo il pacchetto del motore (lo usa gioco/motore/test_uguali.py)
 if (process.argv.includes('--stampa-motore')) { await new Promise((r) => process.stdout.write(motore(), r)); process.exit(0); }
+// esbuild solo da qui: la riga sopra deve funzionare anche prima di npm ci (le prove su GitHub girano prima)
+const { build } = await import('esbuild');
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
