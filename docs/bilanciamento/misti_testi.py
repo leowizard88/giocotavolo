@@ -9,7 +9,7 @@ fra = X["fra_coppie"]
 ins = X["sfide_insieme"]
 rad = X["radura"]
 n_ = X["partite"]
-totale = sum(n_.values())
+totale = sum(v for k, v in n_.items() if k not in ("campo", "mc_oggi"))
 vuoto = {k: B["misure"][str(k)]["turni_a_vuoto_pct"] for k in range(1, 6)}
 durata = {k: B["misure"][str(k)]["durata_mediana"] for k in range(1, 6)}
 
@@ -57,7 +57,20 @@ PERCHE = (f"Un turno è a vuoto quando chi gioca non riesce a fare nulla. Con un
 gd, gj = rad["guadagno_doppia"], rad["guadagno_jolly"]
 EFFETTO = [[nome, *[f"{num(rad[v][k][0])}" for v in ("oggi", "doppia", "jolly")]] for nome, k in (("2 colori contro 1", "2,1"), ("3 colori contro 1", "3,1"), ("3 colori contro 2", "3,2"))]
 MARG = max(v[1] for v in (*gd.values(), *gj.values()))
-RADURE, CAMBI, MONTE = scelte(rad, gd, gj, X["mc"], num, due, tre)
+campo, lib, mc, mcj = X["jolly_campo"], X["jolly_liberi"], X["mc"], X["mc_jolly"]
+piu = lambda v: num(v, segno=True)
+poche = [v for a, z, v, m, n in lib if z <= 4]
+assert gd["2,1"][0] > 0 and gj["2,1"][0] > gj["2,1"][1] and gj["3,1"][0] > gj["3,1"][1]
+assert 48 < campo["2,1"][0] < 52 and 40 < campo["3,1"][0] < 46
+RADURE = [
+    f"La Radura di oggi dà 2 mana di un elemento solo. Ho provato a cambiarla nei mazzi misti. La <b>Radura doppia</b> dà 1 mana di un elemento e 1 di un altro: aiuta poco ({piu(gd['2,1'][0])} punti con due colori). "
+    f"La <b>Radura jolly</b> dà 2 mana di un elemento scelto ogni turno, come già fanno Sentiero dei miracoli e Frutteto del tutto: {piu(gj['2,1'][0])} punti con due colori, {piu(gj['3,1'][0])} con tre.",
+    f"Rifatta con {mila(n_['campo'])} partite nuove, la jolly porta due colori a {num(campo['2,1'][0])} contro uno e tre colori a {num(campo['3,1'][0])}. " + ABUSO,
+]
+
+assert abs(mc["2,1"][0] - due) < 4 and abs(mc["3,1"][0] - tre) < 5
+MONTE = (f"<b>L'IA.</b> Quasi tutte le partite le gioca un'IA veloce. Un'IA più forte, su {mila(n_['mc_oggi'])} partite, dà gli stessi risultati: due colori contro uno {num(mc['2,1'][0])} ± {num(mc['2,1'][1])}, tre contro uno {num(mc['3,1'][0])} ± {num(mc['3,1'][1])}. "
+         f"Con la Radura jolly: {num(mcj['2,1'][0])} e {num(mcj['3,1'][0])}.")
 
 LIMITI = [
     f"<b>Le partite.</b> {mila(n_['casuali'])} con mazzi a caso, di cui qui contano le {mila(C['partite'])} fra mazzi davvero misti o di un colore; {mila(n_['costruiti'])} e {mila(n_['secondo'])} con mazzi costruiti; {mila(n_['radura'])} per le Radure; {mila(n_['generica'])} per la Radura generica; {mila(n_['mc'])} con l'IA più forte; altre {mila(n_['valori'])} servono solo a stimare quanto vale ogni carta.",

@@ -50,6 +50,6 @@ def fra(P):
         if p['vincitore'] is None or not all(nc(x)==2 for x in g) or g[0]==g[1]: continue
         for s in (0,1): n[g[s]]+=1; v[g[s]]+=p['vincitore']==s
     return {x:pct(v[x],n[x]) for x in n}
-R['fra_coppie']=fra(cos+sec); R['jolly_coppie']=fra(campo); R['partite']={'casuali':len(cas),'costruiti':len(cos),'secondo':len(sec),'radura':len(dop)+len(jol)+len(campo)+len(liberi),'mc':len(mc)+len(mcj),'generica':len(gen),'valori':len(L('valori-a.jsonl.gz'))+len(L('valori-b.jsonl.gz'))}
+R['fra_coppie']=fra(cos+sec); R['jolly_coppie']=fra(campo); R['partite']={'casuali':len(cas),'costruiti':len(cos),'secondo':len(sec),'radura':len(dop)+len(jol)+len(campo)+len(liberi),'campo':len(campo),'mc_oggi':len(mc),'mc':len(mc)+len(mcj),'generica':len(gen),'valori':len(L('valori-a.jsonl.gz'))+len(L('valori-b.jsonl.gz'))}
 json.dump(R,open(f'{D}/controprove.json','w'),ensure_ascii=False,indent=1)
 for k,x in R.items(): print(k,x)
