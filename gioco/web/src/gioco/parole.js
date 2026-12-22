@@ -1,4 +1,66 @@
-// Che cosa fa ogni parola chiave, in breve (dal regolamento, capitolo 7).
+// Che cosa fa ogni parola chiave, in breve (dal regolamento, capitolo 7 e glossario). L'ordine è quello in cui si leggono accanto alla carta.
 export const SPIEGA = {
-  Indistruttibile: 'Danni e distruzioni non la tolgono dal campo: resta a 1 vita.', 'Primo colpo': 'Colpisce per prima: se uccide, non riceve danno.', 'Doppio colpo': 'Attacca due volte, e serve un secondo difensore.', Sorpassare: 'Attacca direttamente il giocatore: nessuno può difendere.', Trascendenza: 'Solo chi ha Trascendenza può fermarla.', Furtivo: 'Può attaccare qualunque lane.', Letale: 'Chi riceve almeno 1 danno da lei muore.', Drenaggio: 'Guadagni vita pari al danno che infligge.', Ossessione: 'Quando muore torna con attacco e vita dimezzati, finché non è 1/1.', Incorruttibile: 'Magie e abilità avversarie non possono sceglierla.', Marino: 'Può stare sui Terreni Marini.', Furiosa: 'Deve attaccare ogni turno, se può.', Viaggiare: 'Una volta per turno può cambiare lane.', Pacifizzata: 'Non può attaccare, ma può difendere.', Leggendaria: 'Una sola copia nel mazzo e una sola in campo.', Dolore: 'Quando subisce danno perde 1 attacco e peschi una carta.', Imprigionata: 'Non attacca, non difende e non si sposta.', Sospesa: 'Ferma finché ha counter Sospensione.', Infetta: 'Subisce 1 danno all’inizio di ogni tuo turno.', Prione: 'Ogni turno perde 1 attacco e subisce 1 danno. È contagiosa.', Depressa: 'Per uscire dalla Struttura deve ripagare il suo costo.',
+  Rapida: 'La giochi in qualunque momento, anche nel turno avversario e in risposta a una carta.',
+  Leggendaria: 'Una sola copia nel mazzo e una sola in campo con lo stesso nome.',
+  Trascendenza: 'Quando attacca può fermarla solo chi ha Trascendenza. Può difendere contro chiunque.',
+  Sorpassare: 'Attacca direttamente il giocatore: nessuno può difendere e le trappole della lane non scattano. Non colpisce Strutture.',
+  Furtivo: 'Può attaccare qualunque lane avversaria. Difende solo contro chi arriva dalla lane davanti a lei.',
+  'Primo colpo': 'In combattimento colpisce per prima: se uccide, non riceve danno.',
+  'Doppio colpo': 'Attacca due volte lo stesso bersaglio. Per il secondo attacco serve un altro difensore.',
+  Letale: 'Se infligge almeno 1 danno a una creatura, quella va al cimitero.',
+  Drenaggio: 'Ogni volta che infligge danno, il suo controllore guadagna altrettanta vita.',
+  Incorruttibile: 'Magie e abilità avversarie non possono sceglierla come bersaglio.',
+  Indistruttibile: 'Danni e distruzioni non la mandano al cimitero: resta in campo a 1 vita.',
+  Scudo: 'Un counter Scudo si toglie e previene tutto il danno di un colpo, oppure una distruzione.',
+  Ossessione: 'Quando andrebbe al cimitero torna in campo con attacco e vita dimezzati, finché non è 1/1.',
+  Comitato: 'Quando entra scegli tre tue creature scoperte che abbiano fra loro un tipo in comune: la raggiungono nella lane. Finché ne resta una in campo, danno e distruzione non la mandano al cimitero.',
+  Dolore: 'Ogni volta che subisce danno perde 1 attacco per sempre e il suo controllore pesca una carta.',
+  Marino: 'Può stare sui Terreni Marini anche se l’identità di mana non coincide. Un Terreno Marino ospita solo creature Marine.',
+  Viaggiare: 'Una volta per turno può passare in un’altra tua lane legale. Non usa lo spostamento del turno.',
+  Furiosa: 'Deve attaccare in ogni tuo combattimento, se può.',
+  Pacifizzata: 'Non può attaccare. Può difendere e usare le sue abilità.',
+  Imprigionata: 'Non attacca, non difende, non si sposta e non usa abilità attivate. Si libera solo come dice la carta che la imprigiona.',
+  Sospesa: 'Non attacca, non difende e non usa abilità attivate. Toglie un counter Sospensione all’inizio di ogni turno del suo controllore.',
+  Infetta: 'All’inizio di ogni turno del suo controllore subisce 1 danno.',
+  Prione: 'All’inizio di ogni turno del suo controllore perde 1 attacco e subisce 1 danno. Passa alle creature con cui combatte.',
+  Depressa: 'Per uscire dalla Struttura deve ripagare il suo costo, oltre a usare lo spostamento del turno.',
+  Studia: 'Dentro la Struttura non può uscire per 2 tuoi turni. Quando esce è Studiata e guadagna ciò che dice la Struttura.',
+  'Patto di sangue': 'Dentro la Struttura non può uscire per 3 tuoi turni. Quando esce, la sua vita massima cala di 1.',
+  Salute: 'Se è dentro la Struttura, torna alla vita massima alla fine del turno del suo controllore.',
+  Risveglio: 'Nel tuo turno sacrifichi questa creatura e rimetti in campo una creatura dal tuo cimitero.',
+  Upgrade: 'Paghi gli ingranaggi indicati e diventa la forma successiva. Conserva lane, counter e danno.',
+  Solace: 'Un’abilità che si usa quando la carta è nel cimitero.',
+  Sigilla: 'Quando una tua creatura in quella lane va al cimitero, puoi rievocarla pagando 2 mana Sangue e sacrificando un’altra tua creatura.',
+  Difensiva: 'Questa Struttura cade con 3 colpi invece di 2.',
+  Aperto: 'Questo Terreno non può avere Magie trappola.',
+  Mantenimento: 'Un costo da pagare in ogni tuo turno. Se non lo paghi, la carta va al cimitero.',
+  Annulla: 'Ferma una carta mentre viene giocata: va al cimitero senza effetto e i costi non si rimborsano.',
+  Germoglia: 'Le tue Strutture in campo reggono più colpi: 1 in più la prima volta nella partita, 2 la seconda, 4 la terza.',
+  Rinvigorisci: 'Ogni volta che un effetto ti dà vegetali ne ottieni 1 in più, per tutta la partita.',
+  Conoscenza: 'Espandere la conoscenza ne dà 1 la prima volta, 2 la seconda, 3 la terza. Una volta per turno puoi pagare X vita per guardare le prime X carte del tuo mazzo.',
+  Osserva: 'Guardi le prime carte del tuo mazzo e metti in fondo quelle che vuoi.',
+  Macina: 'Quel giocatore mette nel cimitero le prime carte del suo mazzo.',
+  Ostruisci: 'Guardi la mano dell’avversario e scegli una carta che scarta.',
+  Ciclo: 'Invece di giocarla puoi scartarla, nel tuo turno, per creare un Cristallo di mana.',
+  Vegetali: 'Una risorsa che resta da un turno all’altro. Ne tieni quanti ne contengono le tue carte in campo.',
+  Ingranaggi: 'Una risorsa che resta da un turno all’altro e paga gli Upgrade. Ne tieni quanti ne contengono le tue Strutture.',
+  Fede: 'Uno stato del Terreno: cresce ogni turno in cui in quella lane non viene distrutto niente.',
+  'Cristallo di mana': 'Un token nel Reliquiario: lo sacrifichi e ottieni 1 mana di un elemento a scelta.',
+  'Bolla di sangue': 'Un token nel Reliquiario: lo sacrifichi e infliggi 3 danni a una creatura o a un giocatore.',
+  Reliquia: 'Resta nel tuo Reliquiario, accanto alle lane. Non occupa slot e non può essere attaccata.',
+  Incantesimo: 'Resta su un Terreno per il numero di turni scritto sulla carta.',
+  Trappola: 'La metti coperta su un tuo Terreno pagando subito il costo. Si rivela quando succede ciò che dice.',
 };
+/* come si riconosce ciascuna parola dentro il testo di una carta, quando non basta il nome */
+const FORME = {
+  Rapida: /^Rapida\b/, Vegetali: /\bvegetal[ei]\b/, Ingranaggi: /\bingranaggi?o?\b/,
+  Comitato: /\bComitato\b/, Scudo: /\bScudo\b/, Pacifizzata: /\bPacifizza(?:ta|re)?\b/i, Imprigionata: /\bImprigiona(?:ta|re)?\b/i, Sospesa: /\bSospe(?:sa|ndi|nsione)\b/, Infetta: /\bInfett[ae]\b/, Depressa: /\bDepress[ae]\b/,
+  Studia: /\bStudi(?:a|ando|ato|ata|ate)\b/, Aperto: /\bApert[oa]\b/, Mantenimento: /\bMantenimento\b/i, Annulla: /\b[Aa]nnulla\b/, Germoglia: /\bGermogli[ae]?\b/, Conoscenza: /\bconoscenz[ae]\b/i, Osserva: /\bOsserva \d/, Macina: /\bMacina \d/,
+  Ciclo: /\bCiclo \d/, 'Cristallo di mana': /\bCristall[oi] di mana\b/, 'Bolla di sangue': /\bBoll[ae] di sangue\b/, Reliquia: /^Reliquia\b/, Incantesimo: /^Incantesimo\b/, Marino: /\bMarin[oae]\b/, Leggendaria: /^Leggendaria\b/, Trappola: /^(?:Token t|T)rappola\b/, Upgrade: /\bUpgrade\b/, Fede: /\bFede\b/,
+};
+/* le voci da spiegare per una carta: ciò che ha stampato, ciò che ha acquisito in campo, ciò che nomina il suo testo */
+export function parole(c, stat = null) {
+  const ha = new Set([...(c.keyword || []), ...(stat?.keyword || []), ...(stat?.stati || [])]); if (c.tipo === 'Magia rapida') ha.add('Rapida'); if (c.leggendaria) ha.add('Leggendaria'); if (c.difensiva) ha.add('Difensiva'); if (stat?.counter?.Scudo) ha.add('Scudo');
+  const nominata = (k) => (FORME[k] || new RegExp(`\\b${k}\\b`)).test(c.testo); const nuove = new Set([...(stat?.keyword || []), ...(stat?.stati || [])].filter((k) => !(c.keyword || []).includes(k) && !nominata(k)));
+  return Object.keys(SPIEGA).filter((k) => k !== c.nome && (ha.has(k) || nominata(k))).map((k) => ({ nome: k, testo: SPIEGA[k], nuova: nuove.has(k) }));
+}

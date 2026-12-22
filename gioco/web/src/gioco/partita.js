@@ -7,7 +7,7 @@ import { COLORI } from '../tre/effetti.js';
 import { quadro } from '../tre/tele.js';
 import { Tavolo } from '../tre/tavolo.js';
 import { Frecce } from './frecce.js';
-import { SPIEGA } from './parole.js';
+import { riempiLente } from './lente.js';
 
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const pulisci = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -298,8 +298,8 @@ export class Partita {
     this.suTasto = (e) => { if (e.key === 'Escape' && (this.sel || this.mnu)) this.annulla(); if ((e.key === ' ' || e.key === 'Enter') && !this.dlg && this.fa && !e.repeat) { e.preventDefault(); this.fa(); } }; addEventListener('keydown', this.suTasto); r.addEventListener('contextmenu', (e) => { e.preventDefault(); if (this.sel) this.annulla(); });
     r.addEventListener('pointerdown', (e) => {
       if (e.button) return; const p = q(e); const im = e.target.closest('.in-mano'); this.nascondiLente();
-      if (im) { const k = im._k; this.pre = { k, x: p.x, y: p.y, id: e.pointerId, t: performance.now() }; if (e.pointerType !== 'mouse') this.toccoLente = setTimeout(() => this.mostraLente(k.c, p), 420); e.preventDefault(); return; }
-      if (e.target.closest('button,.velo,.menu-figura')) return; const c = this.sotto(p, e.target); if (c?.uid != null && this.azioniAttive()) { this.pre = { uid: c.uid, x: p.x, y: p.y, id: e.pointerId }; } if (e.pointerType !== 'mouse' && c) this.toccoLente = setTimeout(() => this.ispeziona(c, p), 420);
+      if (im) { const k = im._k; this.pre = { k, x: p.x, y: p.y, id: e.pointerId, t: performance.now() }; if (e.pointerType !== 'mouse') this.toccoLente = setTimeout(() => this.mostraLente(k.c), 420); e.preventDefault(); return; }
+      if (e.target.closest('button,.velo,.menu-figura')) return; const c = this.sotto(p, e.target); if (c?.uid != null && this.azioniAttive()) { this.pre = { uid: c.uid, x: p.x, y: p.y, id: e.pointerId }; } if (e.pointerType !== 'mouse' && c) this.toccoLente = setTimeout(() => this.ispeziona(c), 420);
     });
     this.suMosso = (e) => { const p = q(e); this.t.mouse = { x: p.x / this.t.w * 2 - 1, y: p.y / this.t.h * 2 - 1 }; this.muovi(p, e); }; addEventListener('pointermove', this.suMosso);
     this.suLasciato = (e) => { clearTimeout(this.toccoLente); this.lascia(q(e), e); }; addEventListener('pointerup', this.suLasciato);
@@ -314,7 +314,7 @@ export class Partita {
     const pre = this.pre;
     if (pre && !this.trascina && Math.hypot(p.x - pre.x, p.y - pre.y) > 9) { clearTimeout(this.toccoLente); this.nascondiLente(); const attivo = this.azioniAttive(); if (pre.k && attivo && !this.scartando) { const l = this.azioniDi({ nome: pre.k.nome }); if (l.length) this.inizia({ k: pre.k, nome: pre.k.nome }, l); else { this.pre = null; this.striscia(this.perche(pre.k), 'avviso'); } } else if (pre.uid != null && attivo) { const l = this.azioniDi({ uid: pre.uid }); const cr = this.mieCreature().find((c) => c.uid === pre.uid); if (l.length || (cr && this.puoAttaccare && !cr.mal)) this.inizia({ uid: pre.uid, cr }, l); else this.pre = null; } }
     if (this.trascina) { const T = this.trascina; T.p = p; const sotto = this.sotto(p, document.elementFromPoint(e.clientX, e.clientY)); if (T.k) { const fuori = p.y < this.t.h * 0.76; T.k.e.style.setProperty('--dx', p.x + 'px'); T.k.e.style.setProperty('--dy', p.y + 'px'); T.k.e.classList.toggle('mira', fuori && T.conMira); } const ks = this.chiavi(sotto).filter((k) => T.valide.has(k)); const ora = ks[0] || null; if (ora !== T.sopra) { if (T.sopra) this.illumina(T.sopra, T.colori.get(T.sopra)); T.sopra = ora; if (ora) { this.illumina(ora, '#ffffff'); suona('hover', { v: 2 }); } } return; }
-    if (this.dlg || e.pointerType !== 'mouse') return; const c = this.sotto(p, e.target); const k = c ? (c.uid != null ? 'u' + c.uid : c.tipo === 'lane' ? `l${c.g}${c.lane}` : '') : ''; const nomeEl = e.target.closest?.('[data-nome]'); const kk = nomeEl ? 'n' + nomeEl.dataset.nome : k; this.r.style.cursor = c && this.chiavi(c).some((x) => this.mira.has(x)) ? 'pointer' : ''; if (kk !== this.sopraK) { this.sopraK = kk; clearTimeout(this.tl); this.nascondiLente(); if (kk && !e.target.closest?.('.in-mano')) this.tl = setTimeout(() => (nomeEl ? this.mostraLente(this.cat[nomeEl.dataset.nome], p) : this.ispeziona(c, p)), c?.tipo === 'lane' ? 650 : 260); }
+    if (e.pointerType !== 'mouse') return; const c = this.dlg ? null : this.sotto(p, e.target); const k = c ? (c.uid != null ? 'u' + c.uid : c.tipo === 'lane' ? `l${c.g}${c.lane}` : '') : ''; const nomeEl = e.target.closest?.(this.dlg ? '.velo [data-nome]' : '[data-nome]'); const kk = nomeEl ? 'n' + nomeEl.dataset.nome : k; this.r.style.cursor = c && this.chiavi(c).some((x) => this.mira.has(x)) ? 'pointer' : ''; if (kk !== this.sopraK) { this.sopraK = kk; clearTimeout(this.tl); this.nascondiLente(); if (kk) this.tl = setTimeout(() => (nomeEl ? this.mostraLente(this.cat[nomeEl.dataset.nome], null, nomeEl) : this.ispeziona(c)), c?.tipo === 'lane' ? 480 : 140); }
   }
   /* comincia a trascinare una carta o una creatura */
   inizia(f, l) {
@@ -343,9 +343,13 @@ export class Partita {
   perche(k) { const v = this.vista.giocatori[this.io], c = k.c; if (this.domanda?.tipo === 'risposta') return 'Ora puoi giocare solo carte Rapide'; if (c.tipo === 'Terreno') return v.terreno_giocato ? 'Hai già giocato un Terreno in questo turno' : 'Non puoi giocare questo Terreno ora'; const tot = Object.values(v.mana).reduce((a, b) => a + b, 0); if (tot < c.costo_totale) return `Servono ${c.costo_totale} mana: ne hai ${tot}`; for (const [e, n] of Object.entries(c.costo)) if (e !== 'Generico' && (v.mana[e] || 0) < n) return `Ti manca mana ${e}`; return 'Non c’è un bersaglio o una lane adatta'; }
 
   // ---- lente ----
-  ispeziona(c, p) { if (!c) return; if (c.uid != null) { const n = c.nome || this.nomeDi(c.uid); const f = this.vista.giocatori.flatMap((g) => g.lane.flatMap((l) => l.creature)).find((x) => x.uid === c.uid); if (n && this.cat[n]) this.mostraLente(this.cat[n], p, f); } else if (c.tipo === 'lane') { const t = this.vista.giocatori[c.g].lane[c.lane].terreno; if (t) this.mostraLente(this.cat[t.nome], p); } }
+  ispeziona(c) { if (!c) return; if (c.uid != null) { const n = c.nome || this.nomeDi(c.uid); const f = this.vista.giocatori.flatMap((g) => g.lane.flatMap((l) => l.creature)).find((x) => x.uid === c.uid); if (n && this.cat[n]) this.mostraLente(this.cat[n], f); } else if (c.tipo === 'lane') { const t = this.vista.giocatori[c.g].lane[c.lane].terreno; if (t) this.mostraLente(this.cat[t.nome]); } }
   nomeDi(uid) { return this.t.figure.get(uid)?.nome; }
-  mostraLente(c, p, stat) { if (!c || this.trascina || this.dlg) return; this.lente.innerHTML = ''; const k = carta(c, { stat: stat && stat.attacco != null ? stat : null }); this.lente.append(k); const n = [...new Set([...(stat?.keyword || c.keyword || []), ...(stat?.stati || [])])].filter((x) => SPIEGA[x]); if (n.length) this.lente.append(el(`<ul>${n.map((x) => `<li>${icona(x)}<b>${x}</b> ${SPIEGA[x]}</li>`).join('')}</ul>`)); this.lente.className = 'lente su ' + (p.x < this.t.w / 2 ? 'dx' : 'sx'); this.lenteTocco = !!this.pre && !matchMedia('(hover:hover)').matches; }
+  /* sempre a sinistra; passa a destra solo in una finestra, se coprirebbe proprio la carta indicata */
+  mostraLente(c, stat = null, da = null) {
+    if (!c || this.trascina) return; const l = this.lente; riempiLente(l, c, stat); l.className = 'lente su'; const mia = this.dlg && da?.getBoundingClientRect(); if (mia && mia.left < l.getBoundingClientRect().right) l.classList.add('dx');
+    this.lenteTocco = !!this.pre && !matchMedia('(hover:hover)').matches;
+  }
   nascondiLente() { clearTimeout(this.tl); this.lente.classList.remove('su'); this.lenteTocco = false; }
 
   // ---- menu e fine ----
