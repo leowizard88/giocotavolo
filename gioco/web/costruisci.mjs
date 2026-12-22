@@ -49,7 +49,7 @@ if (!PACCHI) copia(path.join(QUI, 'arte'), path.join(DIST, 'arte'));
 else {
   fs.mkdirSync(path.join(DIST, 'arte')); const file = fs.readdirSync(path.join(QUI, 'arte')).sort();
   const pacco = (nome, k, l) => fs.writeFileSync(path.join(DIST, 'arte', nome + '.json'), JSON.stringify(Object.fromEntries(l.map((f) => [f.replace(`.${k}.webp`, ''), fs.readFileSync(path.join(QUI, 'arte', f)).toString('base64')]))));
-  pacco('piccole', 'p', file.filter((f) => f.endsWith('.p.webp'))); pacco('rilievi', 'r', file.filter((f) => f.endsWith('.r.webp'))); const primi = /^(grande_tundra_piangente|praterie|luria_citta|monti_dei_miracoli|boschi_di_sempricerna)\./; const g = file.filter((f) => f.endsWith('.g.webp') && !primi.test(f)), menu = file.filter((f) => f.endsWith('.g.webp') && primi.test(f)); if (menu.length !== 5) throw new Error('mancano i quadri del menu');
+  pacco('piccole', 'p', file.filter((f) => f.endsWith('.p.webp'))); pacco('rilievi', 'r', file.filter((f) => f.endsWith('.r.webp'))); pacco('figure', 'c', file.filter((f) => f.endsWith('.c.webp'))); pacco('forme', 'f', file.filter((f) => f.endsWith('.f.webp'))); const primi = /^(grande_tundra_piangente|praterie|luria_citta|monti_dei_miracoli|boschi_di_sempricerna)\./; const g = file.filter((f) => f.endsWith('.g.webp') && !primi.test(f)), menu = file.filter((f) => f.endsWith('.g.webp') && primi.test(f)); if (menu.length !== 5) throw new Error('mancano i quadri del menu');
   for (let i = 0; i < PACCHI; i++) pacco(`grandi-${i}`, 'g', [...(i ? [] : menu), ...g.filter((_, n) => n % PACCHI === i)]);
 }
 copia(path.join(QUI, 'suoni'), path.join(DIST, 'suoni'));

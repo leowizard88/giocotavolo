@@ -1,0 +1,7 @@
+{"maiale":{"carattere":"bestia","alto":1.15,"snodi":[["testa",32,56,14,60,12],["coda",80,52,87,47,6],["zampa",41,68,41,76,5],["zampa",74,68,78,76,6]]},
+"cervo_felice":{"carattere":"bestia","alto":1.7,"vola":0.12,"snodi":[["testa",57,48,56,30,15],["coda",32,54,24,51,6],["zampa",55,57,64,62,8],["zampa",33,62,20,74,9]]},
+"omino_divertente":{"carattere":"allegro","alto":1.6,"snodi":[["testa",46,47,46,22,24],["braccio",30,50,24,62,9],["braccio",66,50,72,62,9]]},
+"angelus_novus":{"carattere":"volante","alto":1.9,"vola":0.35,"snodi":[["testa",33,35,32,25,9],["ala",28,36,12,18,13],["ala",40,32,55,20,12],["lembo",45,50,68,75,20]]},
+"golem_schizofrenico":{"carattere":"pietra","alto":2.1,"snodi":[["testa",50,25,51,10,17],["braccio",30,32,18,16,14],["braccio",72,35,76,75,11]]},
+"omino_fantasma":{"carattere":"spettro","alto":1.7,"vola":0.3,"snodi":[["testa",50,26,50,19,9],["braccio",44,29,38,26,5],["braccio",57,29,63,26,5],["lembo",51,38,53,58,12]]},
+"zombo":{"carattere":"zombie","alto":1.9,"snodi":[["testa",42,18,32,17,15],["braccio",38,42,30,62,10],["braccio",70,45,75,55,8]]}}

@@ -7,7 +7,7 @@ export const elementiDi = (c) => { const e = ORDINE.filter((x) => (c.identita ||
 /* Nella versione a pacchi (costruisci.mjs --pacchi) le illustrazioni arrivano in pochi file: prima le piccole, poi le grandi in sottofondo. */
 const PACCHI = typeof __PACCHI__ === 'undefined' ? 0 : __PACCHI__; const pronte = new Map();
 async function apriPacco(file, k) { for (const [f, b] of Object.entries(await (await fetch(`arte/${file}.json`)).json())) pronte.set(`${f}.${k}`, URL.createObjectURL(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'image/webp' }))); }
-export async function caricaArte() { if (!PACCHI) return; await Promise.all([apriPacco('piccole', 'p'), apriPacco('rilievi', 'r')]); (async () => { for (let i = 0; i < PACCHI; i++) await apriPacco(`grandi-${i}`, 'g').catch(console.error); })(); }
+export async function caricaArte() { if (!PACCHI) return; await Promise.all([apriPacco('piccole', 'p'), apriPacco('rilievi', 'r')]); (async () => { await Promise.all([apriPacco('forme', 'f'), apriPacco('figure', 'c')]).catch(console.error); for (let i = 0; i < PACCHI; i++) await apriPacco(`grandi-${i}`, 'g').catch(console.error); })(); }
 export const urlArte = (nome, k = 'g') => { const f = ARTE[nome]?.f; return f ? pronte.get(`${f}.${k}`) || pronte.get(`${f}.p`) || `arte/${f}.${k}.webp` : ''; };
 /* L'indirizzo di un'illustrazione quando c'è davvero: a pacchi aspetta che arrivi, al massimo `limite` millisecondi, poi si accontenta della piccola. */
 export async function arteCerta(nome, k = 'g', limite = 2500) {
