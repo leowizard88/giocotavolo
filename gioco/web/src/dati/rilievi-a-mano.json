@@ -299,5 +299,10 @@
 0.7,
 1
 ]
-}
+},
+"Dreamland Deponia": {"p": [0.16, 0.6, 1.0]},
+"Via Boiardo 27": {"p": [0.16, 0.7, 1.0]},
+"Lago di pesci titanio": {"p": [0.16, 0.64, 1.0]},
+"Poste comunali": {"p": [0.16, 0.69, 1.0]},
+"Ponte sconveniente": {"p": [0.16, 0.62, 1.0]}
 }
