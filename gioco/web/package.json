@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "node costruisci.mjs",
-    "dev": "node costruisci.mjs --servi"
+    "costruisci": "node costruisci.mjs",
+    "start": "node costruisci.mjs --servi"
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "^5.3.1",
