@@ -352,16 +352,16 @@ export class Partita {
   }
   /* comincia a trascinare una carta o una creatura */
   inizia(f, l) {
-    this.chiudiMenu(); const T = this.trascina = { ...f, l, valide: new Map(), colori: new Map() }; suona('drag'); this.t.spegni(); this.r.classList.add('sceglie'); const metti = (k, a, col) => { if (!T.valide.has(k)) T.valide.set(k, []); T.valide.get(k).push(a); T.colori.set(k, col); };
-    for (const a of l) { if (a.lane != null) metti(`l${this.io}-${a.lane}`, a, '#ffe2a0'); else if (a.bersagli.length) metti(chiaveB(a.bersagli[0]), a, '#ffe2a0'); }
+    this.chiudiMenu(); const T = this.trascina = { ...f, l, valide: new Map(), colori: new Map(), altrove: false }; suona('drag'); this.t.spegni(); this.r.classList.add('sceglie'); const metti = (k, a, col) => { if (!T.valide.has(k)) T.valide.set(k, []); T.valide.get(k).push(a); T.colori.set(k, col); };
+    for (const a of l) { if (a.lane != null) metti(`l${this.io}-${a.lane}`, a, '#ffe2a0'); else if (a.bersagli.length) { if (sulTavolo(a.bersagli[0])) metti(chiaveB(a.bersagli[0]), a, '#ffe2a0'); else T.altrove = true; } }
     if (f.cr && this.puoAttaccare && !f.cr.mal) { const lanes = f.cr.keyword.includes('Furtivo') ? [0, 1, 2] : [f.cr.lane]; metti('g' + (1 - this.io), 'attacco', '#ff7a5a'); for (const i of lanes) { metti(`l${1 - this.io}-${i}`, 'attacco', '#ff7a5a'); for (const c of this.vista.giocatori[1 - this.io].lane[i].strutture) metti('u' + c.uid, 'attacco', '#ff7a5a'); } }
-    T.conMira = !!T.k && l.some((a) => a.lane == null && a.bersagli.length); for (const [k, c] of T.colori) this.illumina(k, c); if (T.k) { T.k.e.classList.add('presa'); this.r.classList.add('porta'); } this.frecce.metti('trascina', () => (T.uid != null ? this.schermoDi(T.uid) : T.k.e.classList.contains('mira') ? this.centro(this.lato(this.io, '.ritratto')) : null), () => T.p, f.cr ? 'attacco' : 'magia'); this.aiuto(T.k && !T.valide.size ? 'Lascia la carta sul tavolo per giocarla' : '');
+    T.conMira = !!T.k && l.some((a) => a.lane == null && a.bersagli.length && sulTavolo(a.bersagli[0])); for (const [k, c] of T.colori) this.illumina(k, c); if (T.k) { T.k.e.classList.add('presa'); this.r.classList.add('porta'); } this.frecce.metti('trascina', () => (T.uid != null ? this.schermoDi(T.uid) : T.k.e.classList.contains('mira') ? this.centro(this.lato(this.io, '.ritratto')) : null), () => T.p, f.cr ? 'attacco' : 'magia'); this.aiuto(T.k && !T.valide.size ? 'Lascia la carta sul tavolo per giocarla' : '');
   }
   lascia(p, e) {
     const pre = this.pre; this.pre = null; const T = this.trascina;
     if (T) {
       this.trascina = null; this.frecce.togli('trascina'); this.r.classList.remove('porta'); if (T.k) T.k.e.classList.remove('presa', 'mira'); const c = this.sotto(p, document.elementFromPoint(e.clientX, e.clientY)); const ks = this.chiavi(c).filter((k) => T.valide.has(k)); const d = this.domanda; if (!d) return;
-      const prove = ks.flatMap((k) => T.valide.get(k)); if (prove.includes('attacco')) { this.attaccoPronto = { uid: T.uid, b: c?.uid ?? null, lane: c?.lane ?? (c?.uid != null ? this.t.figure.get(c.uid)?.lane : null) }; return this.rispondi({ passa: true }); } const az = [...new Set(prove)]; if (az.length) return this.restringi(az, T.k ? { k: T.k } : { uid: T.uid }); if (T.k && !T.valide.size && p.y < this.t.h * 0.72) return this.restringi(T.l, { k: T.k }); return this.annulla();
+      const prove = ks.flatMap((k) => T.valide.get(k)); if (prove.includes('attacco')) { this.attaccoPronto = { uid: T.uid, b: c?.uid ?? null, lane: c?.lane ?? (c?.uid != null ? this.t.figure.get(c.uid)?.lane : null) }; return this.rispondi({ passa: true }); } const az = [...new Set(prove)]; if (az.length) return this.restringi(az, T.k ? { k: T.k } : { uid: T.uid }); if (T.k && p.y < this.t.h * 0.72 && (T.altrove || !T.valide.size)) return this.restringi(T.l, { k: T.k }); return this.annulla();
     }
     if (this.lenteTocco) { this.nascondiLente(); return; }
     if (pre?.k) { const k = pre.k; if (this.scartando) return this.scartando(k); if (this.sel) return this.annulla(); if (!this.azioniAttive()) return; const l = this.azioniDi({ nome: k.nome }); if (!l.length) return this.striscia(this.perche(k), 'avviso'); suona('click'); const tutte = l.every((a) => a.lane == null && !a.bersagli.length); if (tutte && l.length === 1) return this.conferma(k, l); return this.restringi(l, { k }); }
@@ -399,5 +399,7 @@ export class Partita {
 function chiedimiSempre() { try { return localStorage.getItem('paesaggio.sempre') === '1'; } catch { return false; } }
 /* il motivo si dice solo quando non è la vita a zero */
 function perche(m = '') { if (m.startsWith('1.11')) return 'Il mazzo è finito. '; const x = /^1\.2: (.*)$/.exec(m); return x ? pulisci(x[1]) + '. ' : ''; }
+/* un bersaglio in arrivo (nella pila) o nel cimitero non è sul tavolo: trascinando non lo si può toccare */
+const sulTavolo = (b) => b.uid != null || b.giocatore != null;
 function chiaveB(b) { return !b ? '' : b.uid != null ? 'u' + b.uid : b.giocatore != null ? 'g' + b.giocatore : b.cimitero != null ? `c${b.cimitero}${b.nome}` : 'p' + b.pila; }
 function costoHtml(c) { return `<span class="prezzo">${Object.entries(c).map(([k, n]) => (ORDINE.includes(k) ? gemma(k, n) : `<b>${n} ${k}</b>`)).join('')}</span>`; }
