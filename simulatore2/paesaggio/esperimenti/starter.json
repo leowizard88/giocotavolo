@@ -3,20 +3,19 @@
   "terreno": "Radura",
   "carte": {
    "Radura": 1,
-   "Campo agricolo": 1,
+   "Boschi di sempricerna": 1,
+   "Cittadella d'argento": 1,
    "Grande tundra piangente": 1,
    "Lande di cemento": 1,
-   "Praterie": 1,
-   "Sentiero dei miracoli": 1,
    "Serra di Yuva": 1,
-   "Bolle d'erba": 1,
    "Cannibale di pietra": 1,
    "Duplodiota": 4,
-   "Grande uomo verdura": 3,
+   "Grande uomo verdura": 2,
    "Maiale": 4,
-   "Malumaca": 4,
    "Mecenate erbivoro": 4,
-   "Richiamo della natura": 2
+   "Negania dei Fiori": 2,
+   "Confinamento": 4,
+   "Ripristino del Paesaggio": 3
   }
  },
  "Mente": {

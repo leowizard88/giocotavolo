@@ -6,7 +6,8 @@ Partite giocate il 22 dicembre 2026 con le regole e le 33 carte nuove di quel gi
 
 | File in `dati` | Contenuto |
 |---|---|
-| `mazzi-prima.json`, `mazzi-nuovi.json` | Le liste di prima e quelle nuove, che stanno anche in `paesaggio/esperimenti/starter.json` |
+| `mazzi-prima.json`, `mazzi-nuovi.json` | Le liste di prima e quelle rifatte il 22 dicembre (Task 56), prima del ritocco di cinque carte |
+| `mazzi-finali.json` | Le liste di oggi, uguali a `paesaggio/esperimenti/starter.json`: Meccanico e Botanico ritoccati (Task 59) |
 | `mazzi-nuovi-verifica.txt` | 6.000 partite su semi mai usati (607): ogni mazzo contro gli altri cinque, margine 2,2 |
 | `nuovi-contro-vecchi.txt` | Ogni mazzo nuovo contro i sei vecchi, 300 partite ciascuno, margine 5,7 |
 | `ricerca/` | I giri della ricerca (`cerca*.log`) e le verifiche dopo ogni giro (`mat*.txt`) |
@@ -15,6 +16,24 @@ Metodo: prima si misura quanto vale una copia di ogni carta, poi `cerca.py` cost
 e tiene quelle che vincono di più contro gli altri cinque mazzi. Trovate le liste più forti, `--mira 50` cerca quella più vicina alla
 parità e `--piatto` quella senza scontri a senso unico. La percentuale di chi vince una ricerca è gonfiata dalla scelta, quindi
 contano solo le verifiche su semi mai usati.
+
+### Ritocco della sera del 22 dicembre
+
+Cinque carte nuove sono cambiate dopo le prove (`dati/ritocco-sera/`). Con il Lago di pesci titanio nuovo il Meccanico era sceso al
+42,5%.
+
+| Mazzo | Rifatti (607) | Con le carte cambiate | Meccanico nuovo (`mat608.txt`) | Anche Botanico nuovo (`mat609.txt`) |
+|---|---|---|---|---|
+| Botanico | 47,3 | 48,4 | 43,1 | 46,5 |
+| Mente | 51,0 | 52,5 | 52,8 | 50,1 |
+| Sangue | 52,2 | 52,1 | 52,3 | 53,0 |
+| Luce | 48,7 | 52,0 | 48,5 | 51,1 |
+| Meccanico | 46,8 | 42,5 | 51,7 | 50,9 |
+| Omini | 54,0 | 52,4 | 51,5 | 48,2 |
+
+Ogni colonna sono 6.000 partite, margine 2,2. La prima lista Meccanico era in pari ma batteva il Botanico 58 a 42, quindi il Botanico
+è stato cercato con `--pari`, che guarda l'equilibrio di tutti e sei i mazzi insieme. `valori-ritoccati.pkl` sono i valori delle carte
+con le cinque correzioni misurate sulle carte cambiate (Lago -2,7, Bestione +3,4, Rendere luce +1,4, Alba +0,2, Abaco +0,1).
 
 ## Quanto vale ogni carta
 
