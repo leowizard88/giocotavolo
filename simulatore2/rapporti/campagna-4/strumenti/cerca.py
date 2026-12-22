@@ -6,6 +6,7 @@ partenza, poi giri di ritocchi (da 1 a 5 copie cambiate) sui due migliori. Ogni 
 MAZZI.json e passano solo i migliori, con più partite. Tutti i candidati giocano sugli stessi semi.
 --mira 50 cerca il mazzo più vicino a quella percentuale invece del più forte (per pareggiare i mazzi).
 --piatto 0.5 preferisce i mazzi senza scontri a senso unico (conta quanto ogni avversario si allontana dal 50%).
+--pari MATRICE.txt (quello che stampa mat.py) sceglie il mazzo che porta più vicini al 50% tutti i mazzi, non solo il proprio.
 --senza toglie dal pool un elenco di carte (il controllo delle carte nuove); --base dà il mazzo da cui partire; un nome come
 "Luce+Meccanico" cerca un mazzo a due colori contro tutti quelli di MAZZI.json.
 Il risultato di chi vince la ricerca è gonfiato dalla scelta: va rimisurato con mat.py su semi mai usati."""
@@ -19,12 +20,16 @@ from paesaggio.ia.rapida import IARapida
 from paesaggio.regole.preparazione import valida_mazzo
 
 A = argparse.ArgumentParser(); A.add_argument('mazzi'); A.add_argument('valori'); A.add_argument('uscita'); A.add_argument('seme', type=int)
-A.add_argument('--giri', type=int, default=2); A.add_argument('--solo', default=''); A.add_argument('--casuali', type=int, default=28); A.add_argument('--processi', type=int, default=4); A.add_argument('--senza', default=''); A.add_argument('--mira', type=float, default=0); A.add_argument('--piatto', type=float, default=0); A.add_argument('--base', default=''); a = A.parse_args()
+A.add_argument('--giri', type=int, default=2); A.add_argument('--solo', default=''); A.add_argument('--casuali', type=int, default=28); A.add_argument('--processi', type=int, default=4); A.add_argument('--senza', default=''); A.add_argument('--mira', type=float, default=0); A.add_argument('--piatto', type=float, default=0); A.add_argument('--base', default=''); A.add_argument('--pari', default=''); a = A.parse_args()
 C, F, M, V = carte_predefinite(), FormatoPartita(), json.load(open(a.mazzi)), pickle.load(open(a.valori, 'rb'))
 VIETATE = set(json.load(open(a.senza))) if a.senza else set(); BASE = json.load(open(a.base)) if a.base else M; POOL = {n: c for n, c in C.items() if c.nome not in VIETATE}
 SENZA_OMINI = {n: c for n, c in POOL.items() if c.identita or not c.nome.startswith('Omino')}     # gli Omini generici stanno solo nel loro mazzo
 R = nome_radura(C); rng = random.Random(f'cerca {a.seme}'); t0 = time.time(); seme_n = [a.seme * 10_000_000]
 if os.path.exists(a.uscita) and not a.senza: M.update({k: v for k, v in json.load(open(a.uscita)).items() if k in M})
+PARI = {}                              # {mazzo: {avversario: % di vittorie}}, dalle righe di mat.py
+for riga in open(a.pari) if a.pari else ():
+    w = riga.split()
+    if w and w[0] in M: PARI[w[0]] = {next(e for e in M if e.startswith(s)): float(x) for s, x in zip(w[2::2], w[3::2])}
 FATTI = set(json.load(open(a.uscita))) if os.path.exists(a.uscita) else set()
 
 
@@ -41,7 +46,14 @@ def gioca(nome, liste, per_avversario):
         v, mio, e = c.etichetta
         if r.vincitore is not None: tot[v, e] += 1; vinte[v, e] += r.vincitore == mio
     q = [[100 * vinte[v, e] / max(1, tot[v, e]) for e in altri] for v in range(len(liste))]
-    return [(sum(x) / len(x), (sum((y - 50) ** 2 for y in x) / len(x)) ** 0.5) for x in q]
+    return [(sum(x) / len(x), (sum((y - 50) ** 2 for y in x) / len(x)) ** 0.5, squilibrio(nome, dict(zip(altri, x)))) for x in q]
+
+
+def squilibrio(nome, x):
+    """Quanto i sei mazzi restano lontani dal 50% se questo vince x[e] contro e e gli altri scontri restano quelli di --pari."""
+    if not PARI: return 0
+    medie = [sum(x.values()) / len(x)] + [(100 - x[e] + sum(v for f, v in PARI[e].items() if f != nome)) / len(PARI[e]) for e in x]
+    return (sum((m - 50) ** 2 for m in medie) / len(medie)) ** 0.5
 
 
 def pozzo(nome):
@@ -76,7 +88,7 @@ def ritocca(nome, m):
 def passa(nome, liste, prove):
     """Successive scelte: [(partite per avversario, quanti passano), ...]"""
     for n, q in prove:
-        p = gioca(nome, liste, n); ordine = sorted(range(len(liste)), key=lambda i: (abs(p[i][0] - a.mira) if a.mira else -p[i][0]) + a.piatto * p[i][1])[:q]; liste = [liste[i] for i in ordine]; voti = [round(p[i][0], 1) for i in ordine] + [round(p[ordine[0]][1])]
+        p = gioca(nome, liste, n); ordine = sorted(range(len(liste)), key=lambda i: (p[i][2] if PARI else abs(p[i][0] - a.mira) if a.mira else -p[i][0]) + a.piatto * p[i][1])[:q]; liste = [liste[i] for i in ordine]; voti = [round(p[i][0], 1) for i in ordine] + [round(p[ordine[0]][1])] + ([round(p[ordine[0]][2], 1)] if PARI else [])
     return liste, voti
 
 
@@ -89,7 +101,7 @@ for nome in (a.solo.split(',') if a.solo else list(M)):
     else: L += [ritocca(nome, ritocca(nome, L[0])) for _ in range(a.casuali)]
     L, voti = passa(nome, [m for m in L if valido(m)], [(8, 8), (30, 3)]); print(f'{nome} partenza {voti} {round(time.time() - t0)} s', flush=True)
     for g in range(a.giri):
-        L, voti = passa(nome, L + [ritocca(nome, rng.choice(L[:2])) for _ in range(15)], [(16, 5), (80 if a.mira else 50, 3)]); print(f'{nome} giro {g + 1} {voti} {round(time.time() - t0)} s', flush=True)
+        L, voti = passa(nome, L + [ritocca(nome, rng.choice(L[:2])) for _ in range(15)], [(16, 5), (80 if a.mira or PARI else 50, 3)]); print(f'{nome} giro {g + 1} {voti} {round(time.time() - t0)} s', flush=True)
     fine = dict(json.load(open(a.uscita))) if os.path.exists(a.uscita) else {}; fine[nome] = {'carte': sorted(L[0], key=lambda c: (c != R, C[c].tipo != 'Terreno', C[c].tipo != 'Struttura', C[c].tipo != 'Creatura', c)), 'terreno': R}
     if nome in M and not VIETATE: M[nome] = fine[nome]       # chi viene dopo affronta già il mazzo nuovo
     json.dump(fine, open(a.uscita + '.tmp', 'w'), ensure_ascii=False, indent=0); os.replace(a.uscita + '.tmp', a.uscita)
