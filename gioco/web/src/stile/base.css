@@ -1,0 +1,16 @@
+:root{--china:#2a1638;--carta:#fff8ea;--panna:#fff1d6;--viola:#7a55d6;--u:min(1vw,1.78vh)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#62bfe0;color:var(--china);font-family:'Alegreya Sans',sans-serif;font-size:16px;touch-action:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.icona{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
+h1,h2,h3{font-family:'Grandstander',cursive;font-weight:800;margin:0;line-height:1}
+/* tasto di caramella */
+.grande,.opz,.secondario,.tasto{font-family:'Grandstander',cursive;font-weight:800;color:#fffdf4;--a:#ffd34d;--b:#ee8a2b;background:linear-gradient(var(--a),var(--b));border:calc(var(--u)*.26) solid var(--china);border-radius:calc(var(--u)*1.7);box-shadow:0 calc(var(--u)*.42) 0 var(--china),inset 0 calc(var(--u)*.24) 0 rgba(255,255,255,.55),inset 0 calc(var(--u)*-.3) 0 rgba(42,22,56,.16);transition:transform .12s,box-shadow .12s,filter .15s;position:relative;user-select:none;-webkit-user-select:none}
+.grande span,.opz span,.tasto span{paint-order:stroke;-webkit-text-stroke:.22em var(--china);line-height:1;display:inline-block;padding-top:.16em}
+.grande:hover:not(:disabled),.opz:hover,.secondario:hover,.tasto:hover{transform:translateY(calc(var(--u)*-.16));filter:brightness(1.07) saturate(1.08)}
+.grande:active:not(:disabled),.opz:active,.secondario:active,.tasto:active{transform:translateY(calc(var(--u)*.34));box-shadow:0 calc(var(--u)*.08) 0 var(--china),inset 0 calc(var(--u)*.24) 0 rgba(255,255,255,.4)}
+:focus-visible{outline:calc(var(--u)*.24) solid #fff;outline-offset:calc(var(--u)*.2)}
+.opz{font-size:calc(var(--u)*1.5);padding:calc(var(--u)*.7) calc(var(--u)*1.7);display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+.opz .gemma{width:1.9em;height:1.9em}.prezzo{display:inline-flex}.prezzo .gemma{width:1.9em;height:1.9em}
+.secondario{--a:#fff8ea;--b:#e6d3f2;color:var(--china);font-size:calc(var(--u)*1.15);padding:calc(var(--u)*.62) calc(var(--u)*1.2) calc(var(--u)*.46);border-radius:calc(var(--u)*1.3)}
+.rosso{--a:#ff8a7a;--b:#d23350}.blu{--a:#7fcaff;--b:#3a74d6}.viola{--a:#c4a2ff;--b:#7447d0}.grigio{--a:#cfd6e4;--b:#8a93ad}.pronto{--a:#a8ec63;--b:#3ba155}

@@ -9,6 +9,7 @@ import random
 
 from paesaggio.azioni import PASSA, Azione, applica, azioni_legali, dichiarazioni_possibili
 from paesaggio.carte import tutte  # noqa: F401  (registra gli effetti)
+from paesaggio.carte.registro import effetti_di
 from paesaggio.config import FormatoPartita
 from paesaggio.errori import AzioneIllegale, CicloInfinito, ConflittoRegole
 from paesaggio.esperimenti.esegui import carte_predefinite
@@ -445,11 +446,16 @@ class Sessione:
         for i, a in enumerate(azioni):
             d = {"i": i, "tipo": a.tipo, "carta": self._carta_azione(p, a), "uid": a.uid, "lane": a.lane,
                  "bersagli": [self._bersaglio(p, b) for b in a.bersagli], "nome": a.nome,
-                 "extra": self._extra(p, a.extra)}
+                 "extra": self._extra(p, a.extra), "paga": self._paga_altro(a)}
             if a.scelte is not None:
                 d["scelta"] = self._descrivi_scelta(p, a.scelte)
             out.append(d)
         return out
+
+    @staticmethod
+    def _paga_altro(a):
+        """Regola 6.2: le risorse pagate al posto del mana, se l'azione usa il costo alternativo."""
+        return dict(effetti_di(a.carta).costo_alternativo) if a.alternativo else None
 
     def _descrivi_scelta(self, p, x):
         if isinstance(x, int) and not isinstance(x, bool):
@@ -503,9 +509,9 @@ class Sessione:
                 "domanda": d if d is not None and d["g"] == g else None, "in_attesa": None if d is None else d["g"],
                 "fine": r["fine"], "errore": r["errore"] if d is not None and d["g"] == g else None, "vista": r["viste"][g]}
 
-    def rispondi(self, n, risposta):
-        """La risposta alla domanda numero n; quelle a domande vecchie si ignorano."""
-        if self.domanda is None or n != self.domanda["n"]:
+    def rispondi(self, n, risposta, da=None):
+        """La risposta alla domanda numero n; si ignorano quelle a domande vecchie o date da un altro giocatore."""
+        if self.domanda is None or n != self.domanda["n"] or (da is not None and da != self.domanda["g"]):
             return False
         self.domanda = None
         self._risposte.append(risposta)

@@ -1,5 +1,5 @@
 // Animazioni a promesse: `await anima(400, (t) => ..., 'molla')`. Con `ritmo.v` si accelera tutto.
-export const ritmo = { v: 1 };
+export const ritmo = { v: 1, base: Number(new URLSearchParams(globalThis.location?.search || '').get('ritmo')) || 1 };
 const attive = new Set();
 export const CURVE = {
   lineare: (t) => t,
@@ -17,7 +17,7 @@ export function anima(ms, fn, curva = 'dolce', ritardo = 0) {
 export const attendi = (ms) => anima(ms, () => {});
 export function avanza(dt) {
   for (const a of attive) {
-    a.t += dt * ritmo.v; if (a.t < 0) continue;
+    a.t += dt * ritmo.v * ritmo.base; if (a.t < 0) continue;
     const t = Math.min(1, a.t / a.d);
     try { a.fn(a.c(t), t); } catch (e) { console.error(e); }
     if (t >= 1) { attive.delete(a); a.si(); }

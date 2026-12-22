@@ -252,3 +252,21 @@ def test_silenzio_fino_a_fine_turno():
                 s.rispondi(d["n"], {"passa": True, "silenzio": True})
             else:
                 s.rispondi(d["n"], risposta_a_caso(d, rng))
+
+
+def test_l_azione_dice_se_si_paga_il_costo_alternativo():
+    """Chi gioca deve vedere che la carta si paga in vegetali e non in mana."""
+    from paesaggio.azioni import Azione
+    s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "botanico"}, {"tipo": "ia", "mazzo": "sangue"}], "seme": 1})
+    a, b = s._descrivi_azioni(s.p, 0, [Azione("gioca", carta="Richiamo della natura", alternativo=True),
+                                      Azione("gioca", carta="Richiamo della natura")])
+    assert a["paga"] == {"vegetali": 4} and b["paga"] is None
+
+
+def test_risponde_solo_chi_ha_ricevuto_la_domanda():
+    """In rete l'altro giocatore non può rispondere al posto mio."""
+    s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "sangue"}, {"tipo": "umano", "mazzo": "luce"}], "seme": 3})
+    d = s.avanza()["domanda"]
+    assert s.rispondi(d["n"], {"passa": True}, 1 - d["g"]) is False
+    assert s.domanda is not None
+    assert s.rispondi(d["n"], {"passa": True}, d["g"]) is True

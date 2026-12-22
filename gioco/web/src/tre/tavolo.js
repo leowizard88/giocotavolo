@@ -57,7 +57,7 @@ export class Tavolo {
 
   giro(ora) {
     if (!this.vivo) return; requestAnimationFrame(this.giro);
-    const dt = Math.min(0.06, (ora - this.orologio) / 1000); this.orologio = ora; TEMPO.value += dt; avanza(dt); this.disegna(dt); this.regola(dt);
+    const vero = Math.min(0.4, (ora - this.orologio) / 1000), dt = Math.min(0.06, vero); this.orologio = ora; TEMPO.value += dt; avanza(vero); this.disegna(dt); this.regola(dt);
   }
   /* se il dispositivo non regge, si abbassa la risoluzione e poi si tolgono le ombre morbide */
   regola(dt) { this.media = mescola(this.media || dt, dt, 0.03); if (this.media > 0.036 && TEMPO.value > 6 && ++this.lenti > 90 && this.qualita > 0.5) { this.qualita *= 0.8; this.lenti = 0; this.media = 0.016; this.ridimensiona(); } }

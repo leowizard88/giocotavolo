@@ -40,6 +40,7 @@ motore();
 copia(path.join(QUI, 'node_modules/pyodide'), path.join(DIST, 'pyodide'),
   (x) => /(pyodide\.asm\.(mjs|wasm)|pyodide-lock\.json|python_stdlib\.zip)$/.test(x));
 copia(path.join(QUI, 'arte'), path.join(DIST, 'arte'));
+copia(path.join(QUI, 'suoni'), path.join(DIST, 'suoni'));
 if (fs.existsSync(path.join(QUI, 'pubblico'))) copia(path.join(QUI, 'pubblico'), DIST);
 const comuni = { bundle: true, format: 'esm', target: 'es2022', minify: !process.argv.includes('--servi'), outdir: DIST,
   loader: { '.woff2': 'file', '.woff': 'empty', '.glsl': 'text' }, logLevel: 'warning' };

@@ -28,8 +28,9 @@ class Api:
     def avanza(self):
         r = self.s.avanza()
         return {str(g): self.s.pacchetto(r, g) for g in self.s._spettatori()}
-    def rispondi(self, n, risposta):
-        self.s.rispondi(n, risposta)
+    def rispondi(self, n, risposta, da=None):
+        if not self.s.rispondi(n, risposta, da):
+            return {}
         return self.avanza()
     def arrendi(self, g):
         self.s.arrendi(g)
