@@ -81,14 +81,16 @@ export function dorsale({ z = -1.5, h = 0.5, minimo = 0.12, f = 0.8, seme = 1, s
 
 // ---- il banco: raccoglie i pezzi e i loro colori ----
 export class Banco {
-  constructor(scena = null, seme = 1) { this.pos = []; this.nor = []; this.col = []; this.bas = []; this.ext = []; this.idx = []; this.M = new THREE.Matrix4(); this.scena = scena || this; this.mobili = scena ? scena.mobili : []; this.R = dado(seme); this.seme = seme; }
+  constructor(scena = null, seme = 1) { this.pos = []; this.nor = []; this.col = []; this.bas = []; this.ext = []; this.sti = []; this.idx = []; this.M = new THREE.Matrix4(); this.scena = scena || this; this.mobili = scena ? scena.mobili : []; this.R = dado(seme); this.seme = seme; }
   /* tutto quello che si mette dentro `fn` sta in questo riferimento */
   dentro(t, fn) { const M = this.M; this.M = M.clone().multiply(matrice(t)); fn(this); this.M = M; return this; }
   metti(g, { t = [0, 0, 0], s = 1, r = [0, 0, 0], c = '#888888', b = null, vento = 0, luce = 0, lucido = 0, macchia = 0.10, base = null, fase = null, gira = false } = {}) {
     const m = this.M.clone().multiply(matrice({ t, s, r })), N = new THREE.Matrix3().getNormalMatrix(m), p = g.attributes.position, n = g.attributes.normal, i0 = this.pos.length / 3, v = V(), o = V(); g.computeBoundingBox(); const y0 = g.boundingBox.min.y, yh = Math.max(1e-4, g.boundingBox.max.y - y0), A = typeof c === 'function' ? null : rgb(c), B = b ? rgb(b) : A; o.set(0, 0, 0).applyMatrix4(this.M); const bx = base ? base[0] : o.x || t[0], bz = base ? base[1] : o.z || t[2]; const piede = V(...t).applyMatrix4(this.M), fa = fase ?? this.R(); void bx; void bz;
     const an = this.ancora || [piede.x, this.radica ? 0 : piede.y, piede.z];
+    // quanto si allunga in profondità sugli schermi in verticale (esponente): gli oggetti poco, colline e prati per intero, il sole per niente
+    const bb = g.boundingBox, lontano = bb.max.x - bb.min.x > 2.4 || bb.min.z > 0.3 || bb.max.z < -0.3, orfano = this.ancora && this.scena === this && Math.hypot(an[0], an[2]) < 0.001, st = this.stira ?? ((this.ancora ? orfano : lontano) ? 1 : 0.3);
     for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i); const q = (v.y - y0) / yh, k = 1 + macchia * (rumore(v.x * 6 / 1 + this.seme, v.y * 6, v.z * 6) - 0.5) * 2, C = A ? A.map((x, j) => (x + (B[j] - x) * q) * k) : rgb(c(v, q, i)); v.applyMatrix4(m); this.pos.push(v.x, v.y, v.z); const w = Math.max(0, v.y - an[1]); o.fromBufferAttribute(n, i).applyMatrix3(N).normalize(); this.nor.push(o.x, o.y, o.z); this.col.push(...C); this.bas.push(an[0], an[1], an[2], this.fase ?? fa); this.ext.push(vento * w, luce, lucido, gira ? 1 : 0);
+      v.fromBufferAttribute(p, i); const q = (v.y - y0) / yh, k = 1 + macchia * (rumore(v.x * 6 / 1 + this.seme, v.y * 6, v.z * 6) - 0.5) * 2, C = A ? A.map((x, j) => (x + (B[j] - x) * q) * k) : rgb(c(v, q, i)); v.applyMatrix4(m); this.pos.push(v.x, v.y, v.z); const w = Math.max(0, v.y - an[1]); o.fromBufferAttribute(n, i).applyMatrix3(N).normalize(); this.nor.push(o.x, o.y, o.z); this.col.push(...C); this.bas.push(an[0], an[1], an[2], this.fase ?? fa); this.ext.push(vento * w, luce, lucido, gira ? 1 : 0); this.sti.push(st);
     }
     if (g.index) for (let i = 0; i < g.index.count; i++) this.idx.push(i0 + g.index.getX(i)); else for (let i = 0; i < p.count; i++) this.idx.push(i0 + i); return this;
   }
@@ -96,6 +98,6 @@ export class Banco {
   insieme(x, z, fn) { const a = this.ancora, f = this.fase, p = V(x, 0, z).applyMatrix4(this.M); this.ancora = [p.x, p.y, p.z]; this.fase = this.R(); fn(this); this.ancora = a; this.fase = f; return this; }
   /* un pezzo che si muove per conto suo: `muovi(oggetto, tempo)` */
   mobile(t, fn, muovi) { const q = new Banco(this.scena, this.seme + this.mobili.length + 1); fn(q); this.mobili.push({ banco: q, m: this.M.clone().multiply(matrice(t)), muovi }); return this; }
-  geometria() { const g = new THREE.BufferGeometry(), f = (k, n) => new THREE.Float32BufferAttribute(k, n); g.setAttribute('position', f(this.pos, 3)); g.setAttribute('normal', f(this.nor, 3)); g.setAttribute('color', f(this.col, 3)); g.setAttribute('base', f(this.bas, 4)); g.setAttribute('ext', f(this.ext, 4)); g.setIndex(this.idx); return g; }
+  geometria() { const g = new THREE.BufferGeometry(), f = (k, n) => new THREE.Float32BufferAttribute(k, n); g.setAttribute('position', f(this.pos, 3)); g.setAttribute('normal', f(this.nor, 3)); g.setAttribute('color', f(this.col, 3)); g.setAttribute('base', f(this.bas, 4)); g.setAttribute('ext', f(this.ext, 4)); g.setAttribute('stira', f(this.sti, 1)); g.setIndex(this.idx); return g; }
 }
 export function matrice({ t = [0, 0, 0], s = 1, r = [0, 0, 0] } = {}) { const k = Array.isArray(s) ? s : [s, s, s]; return new THREE.Matrix4().compose(V(...t), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), V(...k)); }
