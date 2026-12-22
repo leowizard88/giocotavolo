@@ -158,6 +158,22 @@ def test_4_5_senza_lane_legale_la_creatura_va_al_cimitero():
     assert CARTE["Maiale"] in p.giocatori[0].cimitero
 
 
+def test_4_5_durante_la_rimozione_chi_aspetta_non_viola_gli_invarianti():
+    from paesaggio.invarianti import controlla_invarianti
+    p = in_principale(partita_vuota())
+    terreno(p, 0, 0, "Praterie")
+    terreno(p, 0, 1, "Luria (Citta)")
+    p.metti_creatura(0, 0, CARTE["Maiale"])                  # Botanico: nessuna lane legale, muore per prima
+    attende = p.metti_creatura(0, 0, CARTE["Cannibale di pietra"])    # generica: si sposta dopo
+    visti = []
+    p.verifica = lambda p: visti.append((attende.lane, controlla_invarianti(p)))
+    rimuovi_terreno(p, 0, 0)
+    assert (0, []) in visti                                  # un innesco è scattato mentre aspettava
+    assert all(v == [] for _, v in visti) and attende.lane == 1
+    p.metti_creatura(0, 0, CARTE["Cannibale di pietra"])     # finita la rimozione, l'eccezione non vale più
+    assert any(v.startswith("4.5") for v in controlla_invarianti(p))
+
+
 def test_4_5_la_scelta_della_lane_spetta_al_controllore():
     p = in_principale(partita_vuota())
     for i in range(3):

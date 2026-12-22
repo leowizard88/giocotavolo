@@ -105,6 +105,7 @@ def rimuovi_terreno(p, g, lane):
     al_cimitero(p, terreno)
     ln.terreno = None
     ln.counter, ln.fede = {}, None
+    ln.in_rimozione = True                                 # gli inneschi possono scattare fra una creatura e l'altra
     for cr in list(ln.creature):
         if cr not in ln.creature:                          # un innesco l'ha già tolta o spostata
             continue
@@ -116,6 +117,7 @@ def rimuovi_terreno(p, g, lane):
         ln.creature.remove(cr)
         p.giocatori[cr.controllore].lane[nuova].creature.append(cr)
         cr.lane = nuova
+    ln.in_rimozione = False
     emetti(p, Evento("terreno_rimosso", {"giocatore": g, "lane": lane, "terreno": terreno}))
 
 

@@ -5,7 +5,7 @@ def controlla_invarianti(p):
     v = []
     for g in p.giocatori:
         for i, ln in enumerate(g.lane):
-            if ln.terreno is None and (ln.creature or ln.strutture or ln.trappole or ln.incantesimi):
+            if ln.terreno is None and (ln.creature and not ln.in_rimozione or ln.strutture or ln.trappole or ln.incantesimi):
                 v.append(f"4.5: giocatore {g.idx}, lane {i + 1}: carte in una lane senza Terreno")
             if ln.terreno is not None and len(ln.strutture) > ln.terreno.carta.slot:
                 v.append(f"4.6: giocatore {g.idx}, lane {i + 1}: {len(ln.strutture)} Strutture su {ln.terreno.carta.slot} slot")
