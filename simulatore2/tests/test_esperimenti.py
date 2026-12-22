@@ -1,11 +1,14 @@
 """Task 20: misure per partita, matrice degli starter, formati, confronto A/B e statistiche delle carte."""
 import dataclasses
 
+import pytest
+
 from aiuti import CARTE
 from paesaggio.config import FormatoPartita
 from paesaggio.esperimenti.ab import Variante, confronto_ab
 from paesaggio.esperimenti.formato import adatta_mazzo, confronta_formati, formati_di_partenza
-from paesaggio.esperimenti.mazzi import matrice_starter, mazzo_starter
+from paesaggio.carte.registro import verifica_mazzo
+from paesaggio.esperimenti.mazzi import STARTER_DECKS, matrice_starter, mazzo_starter
 from paesaggio.esperimenti.misure import aggrega, margine95, misure_partita, statistiche_carte
 from paesaggio.esperimenti.partita import EsitoPartita
 from paesaggio.ia.rapida import IARapida
@@ -111,6 +114,18 @@ def test_formati_di_partenza_sono_dieci():
     assert len(fs) == 10
     assert {(f.vita, f.carte_mazzo, f.mano) for f in fs} == {(22, 30, 5), (20, 40, 5), (25, 30, 6), (20, 30, 5), (22, 40, 6)}
     assert {f.primo_pesca for f in fs} == {True, False}
+
+
+@pytest.mark.parametrize("nome", STARTER_DECKS)
+def test_ogni_mazzo_pronto_arriva_a_40_carte_anche_se_ha_gia_tutte_le_copie(nome):
+    """Difetto trovato il 22 dicembre: con molte carte già in 4 copie (1.4) il confronto fra formati si fermava."""
+    nomi, terreno = mazzo_starter(nome)
+    nuovi = adatta_mazzo(nomi, 40, CARTE)
+    valida_mazzo(nuovi, CARTE, FormatoPartita(carte_mazzo=40))
+    verifica_mazzo(nuovi, CARTE)
+    assert nuovi[:30] == list(nomi) and nuovi.count(terreno) == 1
+    colori = {e for n in nomi for e in CARTE[n].identita}
+    assert all(CARTE[n].identita <= colori and CARTE[n].tipo != "Terreno" for n in nuovi[30:])
 
 
 def test_confronta_formati_piccolo():

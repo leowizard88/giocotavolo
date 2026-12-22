@@ -154,3 +154,16 @@ def test_7_8_il_tavolo_dice_lo_stadio_della_fede_e_quali_lane_non_si_attaccano()
     p.turno += 2                                                                  # il turno protetto è passato
     lane = lane_viste(1)
     assert lane[i]["fede"] == {"nome": "Devoto", "stadio": 3} and not lane[altra]["protetta"]
+
+
+def test_il_ritratto_di_ogni_mazzo_pronto_e_una_sua_carta():
+    """Il menu mostra ogni mazzo pronto con il volto di una sua carta: rifatti i mazzi, il volto non deve restare indietro."""
+    import re
+    from pathlib import Path
+
+    from paesaggio.esperimenti.mazzi import STARTER_DECKS
+    testo = (Path(__file__).parents[1] / "web/src/gioco/mazzi.js").read_text(encoding="utf-8")
+    volti = dict(re.findall(r"(\w+): '([^']+)'", re.search(r"const VOLTI = \{(.+?)\};", testo).group(1)))
+    assert {k.lower() for k in STARTER_DECKS} == set(volti)
+    for k, m in STARTER_DECKS.items():
+        assert volti[k.lower()] in m["carte"], k

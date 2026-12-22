@@ -331,14 +331,16 @@ def test_nessun_pacchetto_svela_le_carte_dell_altro(seme):
     """Ciò che arriva al giocatore g (passi, domanda, vista) non nomina mai una carta dell'altro ancora segreta."""
     rng = random.Random(seme)
     a, b = [("mente", "sangue"), ("sangue", "luce"), ("botanico", "mente"), ("omini", "meccanico")][seme]
-    tr = [n for n, c in s_carte().items() if c.tipo == "Magia trappola" and not c.fuori_mazzo][:8]
-    carte = {}
-    for i, k in enumerate((a, b)):                          # nel mazzo di ciascuno anche quattro trappole tutte sue
-        m = next(m for m in MAZZI_PRONTI if m["id"] == k)
-        nomi = list(m["carte"])
-        togli = [n for n in nomi if s_carte()[n].tipo not in ("Terreno", "Struttura")][:4]
-        for n, t in zip(togli, tr[4 * i:4 * i + 4]):
-            nomi[nomi.index(n)] = t
+    C, pronti = s_carte(), {m["id"]: list(m["carte"]) for m in MAZZI_PRONTI}
+    carte, usate = {}, set(pronti[a]) | set(pronti[b])
+    for k in (a, b):                                        # nel mazzo di ciascuno anche otto trappole tutte sue, che può pagare
+        nomi, produce = pronti[k], {e for n in pronti[k] for e in C[n].produzione}
+        sue = [n for n, c in C.items() if c.tipo == "Magia trappola" and not c.fuori_mazzo and n not in usate
+               and {e for e in c.costo if e != "Generico"} <= produce][:4]
+        usate |= set(sue)
+        togli = [n for n in nomi if C[n].tipo not in ("Terreno", "Struttura")][:8]
+        for i, n in enumerate(togli[:4 * len(sue)]):
+            nomi[nomi.index(n)] = sue[i % len(sue)]
         carte[k] = nomi
     mazzi = [{"carte": carte[k], "terreno": next(m["terreno"] for m in MAZZI_PRONTI if m["id"] == k)} for k in (a, b)]
     carte = {k: set(v) for k, v in carte.items()}

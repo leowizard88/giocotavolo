@@ -23,12 +23,17 @@ def _massimo_copie(carta):
 
 def adatta_mazzo(nomi, n, carte):
     """Porta la lista di nomi a n carte aggiungendo copie delle carte non Terreno già presenti, una alla volta
-    dalla più numerosa, nel rispetto del massimo di copie (1.4). Se ne servono meno, toglie dalle più numerose."""
+    dalla più numerosa, nel rispetto del massimo di copie (1.4). Se tutte sono già al massimo, entra un'altra
+    carta degli elementi del mazzo, la meno costosa. Se ne servono meno, toglie dalle più numerose."""
     nomi = list(nomi)
     conta = Counter(nomi)
     while len(nomi) < n:
         candidati = sorted((c for c in conta if carte[c].tipo != "Terreno" and conta[c] < _massimo_copie(carte[c])),
                            key=lambda c: (-conta[c], c))
+        if not candidati:
+            colori = {e for c in nomi for e in carte[c].identita}
+            candidati = sorted((c.nome for c in carte.values() if c.nome not in conta and c.tipo != "Terreno" and not c.fuori_mazzo
+                                and c.identita and c.identita <= colori), key=lambda c: (carte[c].costo_totale, c))
         if not candidati:
             raise AzioneIllegale(f"1.4: il mazzo non si può portare a {n} carte senza superare le copie massime")
         conta[candidati[0]] += 1
