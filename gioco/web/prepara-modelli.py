@@ -56,6 +56,9 @@ def forma(m, luce, prof, gonfia):
 
 def modello(nome, ritagli, q):
     im = cv2.imread(str(ARTE / f"{nome}.webp")).astype("float32") / 255
+    if q.get("chiaro"):                                                # figure troppo buie per stare sul tavolo: solo la luce, non le tinte
+        su = im.max(2, keepdims=True).clip(1e-3)
+        im = im * su ** (q["chiaro"] - 1)
     m = cv2.imread(str(ritagli / f"{nome}.png"), 0).astype("float32") / 255
     h, w = im.shape[:2]
     if m.shape != (h, w):

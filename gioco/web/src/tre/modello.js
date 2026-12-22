@@ -73,10 +73,12 @@ const POSE = {
 const molla = (x, v, a, k, c, dt) => { v += (k * (a - x) - c * v) * dt; return [x + v * dt, v]; };
 
 let mLuce = null, gLuce = null;
+const misura = (m) => { const k = Math.min(1, 2.55 / (m.h * 1.32 * m.a)); return [m.h * 1.32 * m.a * k, m.h * 1.32 * k]; };
+export const larghezza = (nome) => (haModello(nome) ? misura(MODELLI[ARTE[nome].f])[0] : 1.4);
 export class Modello {
   constructor(nome, { fase = 0 } = {}) {
     const m = this.m = MODELLI[ARTE[nome].f], C = this.C = CARATTERI[m.c] || CARATTERI.vivo; this.modello = true; this.fase = fase; this.lato = 1;
-    let h = m.h * 1.32, w = h * m.a; if (w > 2.55) { h *= 2.55 / w; w = 2.55; } this.mis = [w, h]; const largo = Math.min(w, h * 1.25), raggio = Math.min(0.62, Math.max(0.3, largo * (m.a > 1 ? 0.30 : 0.33)));
+    const [w, h] = misura(m); this.mis = [w, h]; const largo = Math.min(w, h * 1.25), raggio = Math.min(0.62, Math.max(0.3, largo * (m.a > 1 ? 0.30 : 0.33)));
     this.o = new THREE.Group(); const c = this.corpo = new THREE.Group(); c.rotation.x = INCLINA; c.position.set(0, 0.02, 0); this.volo = m.v || 0; this.o.add(c);
     const S = m.s.map((s) => ({ tipo: s[0], a: [(s[1] - 0.5) * w, (s[2] - m.p) * h], b: [(s[3] - 0.5) * w, (s[4] - m.p) * h], r: s[5] * w, k: s[6] ?? 1, x: [0, 0, 0], v: [0, 0, 0], f: fase * 1.7 + s[1] * 5 })); this.snodi = S.slice(0, SNODI); const vuoto = () => [...Array(SNODI)].map(() => new THREE.Vector4());
     const u = this.u = { colore: { value: null }, forma: { value: null }, mis: { value: new THREE.Vector2(w, h) }, passo: { value: new THREE.Vector2(0.004, 0.004) }, piede: { value: m.p }, spesso: { value: SPESSO * Math.min(1.25, Math.max(w, h) / 1.7) * (m.g || 1) }, snodo: { value: vuoto() }, giro: { value: vuoto() }, onda: { value: [...Array(SNODI)].map(() => new THREE.Vector2()) }, piega: { value: V() }, stira: { value: V(1, 1, 1) }, fremito: { value: 0 }, morbido: { value: C.m ?? 0.010 }, taglio: { value: m.t ? 1 : 0 }, uTempo: TEMPO, fase: { value: fase }, lampo: { value: 0 }, grigio: { value: 0 }, vita: { value: 1 }, muore: { value: 0 }, nasce: { value: 1 }, mal: { value: 1 }, velo: { value: 1 }, lucido: { value: ['robot'].includes(m.c) || m.l ? 1 : 0 }, brace: { value: 0 }, tinta: { value: new THREE.Color('#fff') }, acceso: { value: new THREE.Color(0, 0, 0) }, forza: { value: 0 }, sporge: { value: 0.1 } };

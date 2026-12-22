@@ -5,7 +5,7 @@ import { anima, attendi, avanza, mescola } from './anima.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
 import { piano, pulviscolo } from './sfondo.js';
-import { haModello, Modello } from './modello.js';
+import { haModello, larghezza, Modello } from './modello.js';
 import { Tavoletta } from './tavoletta.js';
 import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
 
@@ -22,6 +22,16 @@ function posti(n, dietro) {
 
 /* in verticale c'è più profondità che larghezza: le tavolette arretrano e, se sono poche, crescono */
 function allungati(l, k) { if (k === 1) return l; const m = l.length === 1 ? 1.4 : l.length === 2 ? 1.17 : 1.06; return l.map((p) => ({ x: p.x * (l.length === 2 ? 1.14 : 1.03), z: p.z * k, s: p.s * m })); }
+
+/* ognuna occupa quanto è larga: chi è grosso prende più posto, e se non basta la fila intera si rimpicciolisce */
+function stringi(l, larghe) {
+  const file = new Map(); l.forEach((p, i) => { if (!file.has(p.z)) file.set(p.z, []); file.get(p.z).push(i); });
+  for (const q of file.values()) {
+    if (q.length < 2) continue; const w = q.map((i) => Math.max(0.95, larghe[i] * SC * 0.9) * l[i].s), W = w.reduce((a, b) => a + b, 0), A = LARGO * 2 - 0.35, f = Math.min(1, Math.max(0.6, A / W)), agio = Math.min(0.5, Math.max(0, A - W * f) / q.length); let x = -(W * f + agio * (q.length - 1)) / 2;
+    q.forEach((i, k) => { l[i].s *= f; l[i].x = x + w[k] * f / 2; x += w[k] * f + agio; });
+  }
+  return l;
+}
 
 export class Tavolo {
   constructor(tela, { sfondo = 'notte', qualita = 1 } = {}) {
@@ -112,7 +122,7 @@ export class Tavolo {
       const v = vista.giocatori[g].lane[i], l = this.gruppoLane(g, i); const nome = v.terreno?.nome || null;
       if (nome !== l.terreno || (v.terreno?.uid ?? null) !== l.uid) lavori.push(this.cambiaTerreno(l, v.terreno, animato));
       const cre = v.creature.filter((c) => !c.nascosta && c.coperta_da == null), str = v.strutture;
-      const n = str.length, pc = allungati(posti(cre.length, n > 0), this.lungo); const ps = allungati(str.map((_, k) => ({ x: (k - (n - 1) / 2) * Math.min(2.0, 4.9 / Math.max(1, n)), z: cre.length ? -1.02 : -0.3, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
+      const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo), cre.map((c) => larghezza(c.nome))); const ps = allungati(str.map((_, k) => ({ x: (k - (n - 1) / 2) * Math.min(2.0, 4.9 / Math.max(1, n)), z: cre.length ? -1.02 : -0.3, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
       cre.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('creatura', c, g, i, l, pc[k], animato)); });
       str.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('struttura', c, g, i, l, ps[k], animato)); });
     }
