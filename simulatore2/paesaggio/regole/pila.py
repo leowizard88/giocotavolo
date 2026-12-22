@@ -157,18 +157,25 @@ def risolvi_cima(p):
     return voce
 
 
+def _risposta(p, g):
+    return p.rispondi is not None and bool(p.rispondi(p, g))
+
+
 def finestra_risposte(p):
     """Regola 6.6: le risposte si alternano; quando entrambi passano uno dopo l'altro si risolve l'ultima
-    cosa annunciata, e poi risponde per primo il giocatore di turno. p.rispondi(p, g) annuncia una risposta
-    e restituisce True, oppure passa e restituisce False."""
+    cosa annunciata, e poi risponde per primo il giocatore di turno. p.rispondi(p, g) fa un gesto e restituisce
+    True, oppure passa e restituisce False. Un gesto che non va nella pila (mana, 3.13) non è un passo: tocca
+    ancora a chi l'ha fatto."""
     if not p.pila:
         return
     chi = 1 - p.pila[-1].g
     passati = 0
     while p.pila and p.esito is None:
         prima = len(p.pila)
-        if p.rispondi is not None and p.rispondi(p, chi) and len(p.pila) > prima:
+        if _risposta(p, chi):
             passati = 0
+            if len(p.pila) == prima:
+                continue
         else:
             passati += 1
         chi = 1 - chi
@@ -187,8 +194,7 @@ def finestra_azioni(p):
     chi = p.giocatore_di_turno
     passati = 0
     while passati < 2 and p.esito is None:
-        prima = len(p.pila)
-        if p.rispondi is not None and p.rispondi(p, chi) and len(p.pila) > prima:
+        if _risposta(p, chi):
             finestra_risposte(p)
             passati = 0
             chi = p.giocatore_di_turno

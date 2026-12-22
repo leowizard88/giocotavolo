@@ -241,3 +241,74 @@ def test_ia_sceglie_il_terreno_che_produce_di_piu():
         az = IARapida(s, 0, None).agisce(p, 0, [a for a in azioni_legali(p, 0) if a.tipo in ("terreno", "passa")])
         scelti.append(az.carta)
     assert scelti == ["Grande tundra piangente"] * 6
+
+
+# ---- le regole 2.6, 3.6 e 6.6 nelle decisioni delle IA ---------------------------------------------------------------
+
+def _in_risposta(carta_nemica, mia="Obliterare", bersaglio=0):
+    """Tocca al giocatore 1, che gioca una carta; il giocatore 0 ha in mano una rapida e il mana avanzato dal suo turno."""
+    from paesaggio.regole.pila import annuncia
+    p = partita_vuota()
+    p.turno, p.giocatore_di_turno, p.fase = 6, 1, "principale"
+    for g in (0, 1):
+        p.giocatori[g].mazzo = [CARTE["Maiale"]] * 12
+        for i in range(3):
+            p.metti_terreno(g, i, CARTE["Cava di cristalli"])
+        p.giocatori[g].mana = {"Mente": 4, "Sangue": 4, "Luce": 4, "Meccanico": 4, "Botanico": 4, "Generico": 4}
+    p.giocatori[0].mano = [CARTE[mia]]
+    c = CARTE[carta_nemica]
+    p.giocatori[1].mano = [c]
+    annuncia(p, 1, c, lane=0 if c.tipo in ("Creatura", "Struttura") else None)
+    return p
+
+
+def test_ia_annulla_una_creatura_forte():
+    forte = max((c for c in CARTE.values() if c.tipo == "Creatura" and not c.fuori_mazzo and c.solo_keyword),
+                key=lambda c: c.attacco + c.vita).nome
+    for seme in range(8):
+        p = _in_risposta(forte)
+        a = IARapida(seme, 0, [forte] * 30).agisce(p, 0, azioni_legali(p, 0, risposta=True), risposta=True)
+        assert a.carta == "Obliterare" and a.bersagli == (("v", 0),)
+
+
+def test_ia_non_risponde_solo_perche_la_carta_avversaria_fara_danno():
+    """Una rapida inutile resta in mano: il danno in arrivo c'è sia rispondendo sia passando (6.6)."""
+    from paesaggio.regole.pila import annuncia
+    p = _in_risposta("Emorragia", mia="Riposo")
+    p.pila.clear()
+    mia = creatura(p, 0, 0, 4, 6)
+    p.giocatori[0].mano = [CARTE["Crescita disumana"]]
+    annuncia(p, 1, CARTE["Psicoemorragia"], bersagli=[mia])
+    scelte = [IARapida(s, 0, ["Maiale"] * 30).agisce(p, 0, azioni_legali(p, 0, risposta=True), risposta=True)
+              for s in range(6)]
+    assert all(a.tipo == "passa" or a.carta == "Crescita disumana" for a in scelte)
+
+
+def test_ia_salva_la_creatura_con_il_mana_avanzato():
+    """3.6: con il mana rimasto risponde nel turno avversario se la risposta salva una creatura buona."""
+    from paesaggio.regole.pila import annuncia
+    p = _in_risposta("Maiale", mia="Crescita disumana")
+    p.pila.clear()
+    mia = creatura(p, 0, 0, 5, 3)
+    annuncia(p, 1, CARTE["Emorragia"], bersagli=[mia])
+    scelte = [IARapida(s, 0, ["Maiale"] * 30).agisce(p, 0, azioni_legali(p, 0, risposta=True), risposta=True)
+              for s in range(6)]
+    assert all(a.carta == "Crescita disumana" and a.bersagli == (mia.uid,) for a in scelte)
+
+
+def test_2_6_ia_paga_per_pescare_se_il_mana_avanza_e_non_si_mazza_da_sola():
+    def scelta(carte_nel_mazzo, seme):
+        p = partita_vuota()
+        p.turno, p.giocatore_di_turno, p.fase = 9, 0, "secondaria"
+        for g in (0, 1):
+            p.giocatori[g].mazzo = [CARTE["Maiale"]] * (carte_nel_mazzo if g == 0 else 12)
+        p.giocatori[0].mana = {"Generico": 4}
+        return IARapida(seme, 0, ["Maiale"] * 30).agisce(p, 0, azioni_legali(p, 0), risposta=False).tipo
+    assert {scelta(12, s) for s in range(5)} == {"pesca_pagata"}
+    assert {scelta(1, s) for s in range(5)} == {"passa"}
+
+
+def test_le_ia_vere_rispondono_sempre_quella_a_caso_ogni_tanto():
+    from paesaggio.esperimenti.partita import IACasuale
+    assert all(IARapida(s, 0, None).vuole_rispondere() for s in range(50))
+    assert 5 < sum(IACasuale(s, 0).vuole_rispondere() for s in range(50)) < 30

@@ -96,7 +96,7 @@ def test_la_risposta_riparte_senza_ripetere_i_passi():
 
 def test_la_vista_non_svela_le_carte_nascoste():
     s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": MAZZI[0]}, {"tipo": "umano", "mazzo": MAZZI[1]}], "seme": 2})
-    s.avanza()
+    fino_ad_azione(s)
     v = s.vista(0)
     io, lui = v["giocatori"][0], v["giocatori"][1]
     assert len(io["mano"]) >= 5 and all(c["nome"] for c in io["mano"])
@@ -104,9 +104,195 @@ def test_la_vista_non_svela_le_carte_nascoste():
     assert "mazzo_carte" not in io
 
 
+def fino_ad_azione(s, lane=0):
+    """Risponde alla scelta della Radura e a tutto il resto passando, fino alla prima domanda di azione."""
+    r = s.avanza()
+    while r["domanda"]["tipo"] != "azione":
+        s.rispondi(r["domanda"]["n"], {"scelta": lane} if r["domanda"]["tipo"] == "scelta" else {"passa": True})
+        r = s.avanza()
+    return r
+
+
+def umani(seme, a="sangue", b="luce"):
+    return Sessione({"giocatori": [{"tipo": "umano", "mazzo": a}, {"tipo": "umano", "mazzo": b}], "seme": seme})
+
+
+def test_1_7_ognuno_sceglie_in_segreto_la_lane_della_radura():
+    s = umani(4)
+    r = s.avanza()
+    prima = r["domanda"]
+    assert prima["tema"] == "radura" and [o["lane"] for o in prima["opzioni"]] == [0, 1, 2]
+    assert prima["carta"] == s.mazzi[prima["g"]][1]
+    s.rispondi(prima["n"], {"scelta": 2})
+    r = s.avanza()
+    seconda = r["domanda"]
+    assert seconda["tema"] == "radura" and seconda["g"] == 1 - prima["g"]
+    altro = s.pacchetto(r, seconda["g"])
+    assert not any(ln["terreno"] for g in altro["vista"]["giocatori"] for ln in g["lane"])   # la prima resta segreta
+    assert not any(p["tipo"] == "radure" for p in altro["passi"])
+    s.rispondi(seconda["n"], {"scelta": 0})
+    s.avanza()
+    dove = {g: [i for i, ln in enumerate(s.p.giocatori[g].lane) if ln.terreno] for g in (0, 1)}
+    assert dove == {prima["g"]: [2], seconda["g"]: [0]}
+
+
+def test_1_7_contro_l_ia_sceglie_solo_la_persona_e_il_resto_e_come_nel_simulatore():
+    from paesaggio.config import FormatoPartita
+    from paesaggio.esperimenti.partita import prepara
+    config = {"giocatori": [{"tipo": "umano", "mazzo": "mente"}, {"tipo": "ia", "mazzo": "sangue"}], "seme": 11}
+    s = Sessione(config)
+    d = s.avanza()["domanda"]
+    vera = prepara(FormatoPartita(), s.carte, s.mazzi, 11)
+    s.rispondi(d["n"], {"scelta": 1})
+    passo = next(x for x in s.avanza()["passi"] if x["tipo"] == "radure")
+    assert s.p.primo == vera.primo == d["vista"]["primo"]
+    assert passo["dati"][0]["lane"] == [1, next(i for i, ln in enumerate(vera.giocatori[1].lane) if ln.terreno)]
+    assert [x["nome"] for x in passo["viste"][0]["giocatori"][0]["mano"]] == [c.nome for c in vera.giocatori[0].mano]
+
+
+def _secondaria(s, r, mana):
+    g = r["domanda"]["g"]
+    s.p.giocatori[g].mano = []
+    s.p.giocatori[g].mana = dict(mana)
+    s._istantanea()
+    return g
+
+
+def test_2_6_la_pesca_a_pagamento_si_annuncia_dalla_principale_e_si_fa_in_secondaria():
+    s = umani(1)
+    r = fino_ad_azione(s)
+    g = _secondaria(s, r, {"Sangue": 3, "Generico": 1})
+    s.domanda = None
+    d = s.avanza()["domanda"]
+    assert d["fase"] == "principale" and d["pesca_dopo"] and not [a for a in d["azioni"] if a["tipo"] == "pesca_pagata"]
+    s.rispondi(d["n"], {"passa": True})
+    d = s.avanza()["domanda"]
+    assert d["fase"] == "secondaria"
+    i = next(a["i"] for a in d["azioni"] if a["tipo"] == "pesca_pagata")
+    s.rispondi(d["n"], {"azione": i})
+    s.avanza()
+    assert len(s.p.giocatori[g].mano) == 1 and not s.p.giocatori[g].mana
+
+
+def test_2_6_con_meno_di_4_mana_non_si_annuncia():
+    s = umani(1)
+    _secondaria(s, fino_ad_azione(s), {"Sangue": 3})
+    s.domanda = None
+    assert not s.avanza()["domanda"]["pesca_dopo"]
+
+
+def test_3_6_il_mana_avanzato_si_usa_per_rispondere_nel_turno_avversario():
+    from paesaggio.regole.pila import annuncia
+    s = umani(1)
+    r = fino_ad_azione(s)
+    g = r["domanda"]["g"]
+    s.p.giocatori[g].mana = {"Sangue": 3}
+    s.p.giocatori[g].mano = [s.carte["Emorragia"]]
+    s.p.metti_creatura(1 - g, 0, s.carte["Maiale"])
+    s._istantanea()
+    s.rispondi(r["domanda"]["n"], {"fine_turno": True})
+    for _ in range(12):
+        r = s.avanza()
+        d = r["domanda"]
+        if d["g"] != g and d["tipo"] == "azione":
+            break
+        s.rispondi(d["n"], {"passa": True})
+    assert s.vista(g)["giocatori"][g]["mana"] == {"Sangue": 3}                 # si vede ancora
+    s.p.giocatori[1 - g].mano.append(s.carte["Maiale"])
+    s.p.giocatori[1 - g].mana = {"Botanico": 1, "Generico": 1}
+    annuncia(s.p, 1 - g, s.carte["Maiale"], lane=campo_libero(s, 1 - g))
+    assert [a for a in azioni_legali_di(s, g) if a.carta == "Emorragia"]
+
+
+def campo_libero(s, g):
+    from paesaggio.regole import campo
+    for i in range(3):
+        if s.p.giocatori[g].lane[i].terreno is None:
+            s.p.metti_terreno(g, i, s.carte["Cava di cristalli"])
+    return campo.lane_legali(s.p, g, s.carte["Maiale"])[0]
+
+
+def azioni_legali_di(s, g):
+    from paesaggio.azioni import azioni_legali
+    return azioni_legali(s.p, g, risposta=True)
+
+
+def test_3_13_la_persona_puo_guardare_le_prime_carte_e_le_vede_solo_lei():
+    s = umani(1)
+    r = fino_ad_azione(s)
+    g = r["domanda"]["g"]
+    s.p.giocatori[g].conoscenza = 2
+    s._istantanea()
+    s.domanda = None
+    d = s.avanza()["domanda"]
+    a = [x for x in d["azioni"] if x["tipo"] == "conoscenza"]
+    assert [x["scelta"]["testo"] for x in a] == ["1 carta per 1 vita", "2 carte per 2 vite"]
+    vere = [c.nome for c in reversed(s.p.giocatori[g].mazzo[-2:])]
+    s.rispondi(d["n"], {"azione": a[1]["i"]})
+    r = s.avanza()
+    miei = [p for p in s.pacchetto(r, g)["passi"] if p["tipo"] == "mazzo_guardato"]
+    suoi = [p for p in s.pacchetto(r, 1 - g)["passi"] if p["tipo"] == "mazzo_guardato"]
+    assert miei[0]["dati"]["carte"] == vere and "carte" not in suoi[0]["dati"]
+    assert not [x for x in r["domanda"]["azioni"] if x["tipo"] == "conoscenza"]
+
+
+def test_4_4_la_persona_puo_sostituire_un_terreno_con_creature_e_strutture_sopra():
+    s = umani(1)
+    r = fino_ad_azione(s)
+    g = r["domanda"]["g"]
+    s.p.giocatori[g].mano = [s.carte["Cava di cristalli"]]
+    s.p.giocatori[g].terreno_giocato = False
+    cr = s.p.metti_creatura(g, 0, s.carte["Maiale"])
+    st = s.p.metti_struttura(g, 0, s.carte["Granaio"])
+    s._istantanea()
+    s.domanda = None
+    d = s.avanza()["domanda"]
+    a = next(x for x in d["azioni"] if x["tipo"] == "terreno" and x["lane"] == 0)
+    s.rispondi(d["n"], {"azione": a["i"]})
+    r = s.avanza()
+    ln = s.vista(g)["giocatori"][g]["lane"][0]
+    assert ln["terreno"]["nome"] == "Cava di cristalli"
+    assert [c["uid"] for c in ln["creature"]] == [cr.uid] and [x["uid"] for x in ln["strutture"]] == [st.uid]
+    assert "terreno_sostituito" in [p["tipo"] for p in r["passi"]]
+
+
+def test_7_21_ossessione_dimezza_i_valori_stampati_piu_i_cambi_permanenti():
+    from paesaggio.regole import keyword
+    s = umani(1)
+    fino_ad_azione(s)
+    cr = s.p.metti_creatura(0, 0, s.carte["Maiale"])
+    cr.keyword.add("Ossessione")
+    cr.attacco_perm, cr.attacco_temp = 4, 5
+    keyword.sacrifica(s.p, cr)
+    tornata = next(c for ln in s.vista(0)["giocatori"][0]["lane"] for c in ln["creature"])
+    assert (tornata["attacco"], tornata["vita_massima"]) == ((s.carte["Maiale"].attacco + 4) // 2, 1)
+
+
+def test_6_6_dopo_un_gesto_che_non_va_nella_pila_si_puo_ancora_rispondere():
+    """Guardare il mazzo (3.13) o fare mana dentro una finestra non è passare."""
+    from paesaggio.regole.pila import annuncia, finestra_risposte
+    s = umani(1)
+    r = fino_ad_azione(s)
+    g = r["domanda"]["g"]
+    s.p.giocatori[1 - g].conoscenza = 1
+    s.p.giocatori[1 - g].mana = {"Sangue": 3}
+    s.p.giocatori[1 - g].mano = [s.carte["Emorragia"]]
+    s.p.metti_creatura(g, 0, s.carte["Maiale"])
+    s.p.giocatori[g].mano, s.p.giocatori[g].mana = [s.carte["Cubo d'erba"]], {"Botanico": 9}
+    s._istantanea()
+    s.domanda = None
+    d = s.avanza()["domanda"]
+    s.rispondi(d["n"], {"azione": next(a["i"] for a in d["azioni"] if a["carta"] == "Cubo d'erba")})
+    d = s.avanza()["domanda"]
+    assert d["tipo"] == "risposta" and {a["tipo"] for a in d["azioni"]} == {"gioca", "conoscenza"}
+    s.rispondi(d["n"], {"azione": next(a["i"] for a in d["azioni"] if a["tipo"] == "conoscenza")})
+    d = s.avanza()["domanda"]
+    assert d["tipo"] == "risposta" and d["g"] == 1 - g and {a["tipo"] for a in d["azioni"]} == {"gioca"}
+
+
 def test_una_risposta_non_valida_non_rompe_la_partita():
     s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": MAZZI[0]}, {"tipo": "ia", "mazzo": MAZZI[1], "livello": "facile"}], "seme": 5})
-    d = s.avanza()["domanda"]
+    d = fino_ad_azione(s)["domanda"]
     prima = json.dumps(s.vista(0))
     s.rispondi(d["n"], {"azione": 9999})
     r = s.avanza()
@@ -201,10 +387,7 @@ def test_la_domanda_porta_lo_stato_del_momento():
 
 def test_fine_turno_non_salta_chi_deve_attaccare(monkeypatch):
     s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "sangue"}, {"tipo": "umano", "mazzo": "sangue"}], "seme": 1})
-    r = s.avanza()
-    while r["domanda"]["tipo"] != "azione":
-        s.rispondi(r["domanda"]["n"], {"passa": True})
-        r = s.avanza()
+    r = fino_ad_azione(s)
     g = r["domanda"]["g"]
     c = s.p.metti_creatura(g, 0, s.carte["Maiale"])
     c.mal_evocazione = False

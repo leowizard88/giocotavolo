@@ -33,12 +33,15 @@ function motore() {
   giro(path.join(RADICE, 'simulatore2/paesaggio'), 'simulatore2/paesaggio/');
   out['carte-testi.json'] = fs.readFileSync(path.join(RADICE, 'carte-testi.json'), 'utf8');
   for (const f of ['sessione.py', 'ia_forte.py']) out[f] = fs.readFileSync(path.join(RADICE, 'gioco/motore', f), 'utf8');
-  fs.writeFileSync(path.join(DIST, 'motore.json'), JSON.stringify(out));
+  return JSON.stringify(out);
 }
+
+// --stampa-motore: scrive solo il pacchetto del motore (lo usa gioco/motore/test_uguali.py)
+if (process.argv.includes('--stampa-motore')) { await new Promise((r) => process.stdout.write(motore(), r)); process.exit(0); }
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
-motore();
+fs.writeFileSync(path.join(DIST, 'motore.json'), motore());
 copia(path.join(QUI, 'node_modules/pyodide'), path.join(DIST, 'pyodide'),
   (x) => /(pyodide\.asm\.(mjs|wasm)|pyodide-lock\.json|python_stdlib\.zip)$/.test(x) && !(PACCHI && x.endsWith('.zip')));
 if (PACCHI) execFileSync('python3', ['-c', `import sys, json, zipfile

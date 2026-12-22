@@ -11,7 +11,7 @@ from ..regole.preparazione import Esito, prepara_partita
 from ..regole.turno import gioca_turno
 from ..registro_partita import Registro
 
-MAX_AZIONI_FASE = 14       # limite tecnico: azioni per fase (contro i giri a vuoto)
+MAX_AZIONI_FASE = 40       # limite tecnico: azioni per fase (contro i giri a vuoto)
 MAX_TENTATIVI = 25         # azioni rifiutate dal motore prima di passare
 MAX_PILA = 6
 
@@ -45,6 +45,21 @@ class IACasuale:
     def agisce(self, p, g, legali, risposta=False):
         """L'interfaccia comune delle IA: sceglie tra le azioni legali (p è la partita, g chi gioca)."""
         return self.sceglie(legali)
+
+    def vuole_rispondere(self):
+        """Se guardare le proprie risposte in questa finestra. Chi gioca a caso lo fa una volta su tre, altrimenti
+        butterebbe tutte le rapide alla prima occasione; le IA vere le guardano sempre."""
+        return self.rng.random() <= 0.35
+
+    def rivela(self, p, g, trappola):
+        """6.16: una trappola che si può (non si deve) rivelare."""
+        return self.rng.random() < 0.8
+
+    def ordina(self, p, g, inneschi):
+        """2.3: l'ordine dei propri inneschi simultanei."""
+        inneschi = list(inneschi)
+        self.rng.shuffle(inneschi)
+        return inneschi
 
     # le scelte dentro gli effetti
     def scegli(self, p, g, tema, opzioni):
@@ -81,14 +96,15 @@ class IACasuale:
         return scelte
 
 
-def prepara(formato, carte, mazzi, seme):
-    """mazzi: ((nomi, terreno iniziale), (nomi, terreno iniziale)). Il Terreno iniziale va in una lane scelta
-    dal seme; la partita non ha ancora le funzioni di scelta delle IA."""
+def prepara(formato, carte, mazzi, seme, lane=(None, None)):
+    """mazzi: ((nomi, terreno iniziale), (nomi, terreno iniziale)). lane: dove ciascuno mette il Terreno iniziale (1.7);
+    None: una lane scelta dal seme. La partita non ha ancora le funzioni di scelta delle IA."""
     rng = random.Random(seme * 31 + 5)
     liste = tuple(list(m[0]) for m in mazzi)
     for lista in liste:
         verifica_mazzo(lista, carte)
-    scelte = tuple((m[1], rng.randrange(3)) for m in mazzi)
+    a_caso = [rng.randrange(3) for _ in mazzi]
+    scelte = tuple((m[1], i if l is None else l) for m, i, l in zip(mazzi, a_caso, lane))
     return prepara_partita(formato, carte, liste, scelte, seme)
 
 
@@ -104,16 +120,14 @@ def _installa(p, ia):
         return ia[g].sceglie_pagare(pp, g, o)
 
     def sceglie_rivelare(pp, g, t):
-        return ia[g].rng.random() < 0.8
+        return ia[g].rivela(pp, g, t)
 
     def scegli_scarti(mano, n):
         g = p.giocatore_di_turno
         return ia[g].scarta(p, g, mano, n)
 
     def ordina(pp, g, lista):
-        l = list(lista)
-        ia[g].rng.shuffle(l)
-        return l
+        return ia[g].ordina(pp, g, lista)
 
     p.scegli, p.scegli_lane, p.sceglie_pagare, p.sceglie_rivelare = scegli, scegli_lane, sceglie_pagare, sceglie_rivelare
     p.scegli_scarti, p.ordina_inneschi = scegli_scarti, ordina
@@ -155,9 +169,11 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
     _installa(p, ia)
 
     def rispondi(pp, g):
-        if len(pp.pila) >= MAX_PILA or ia[g].rng.random() > 0.35:
+        if len(pp.pila) >= MAX_PILA or not ia[g].vuole_rispondere():
             return False
         legali = azioni_legali(pp, g, risposta=True)
+        if legali == [PASSA]:
+            return False
         for _ in range(4):
             az = ia[g].agisce(pp, g, legali, risposta=True)
             if az.tipo == "passa":

@@ -257,3 +257,10 @@ Task 45: difetti trovati, presenti sia nel simulatore sia nel gioco. Abilità ma
 Task 45: conseguenza: nelle campagne 1, 2 e 3 queste carte valevano meno del loro testo. I numeri per carta che le riguardano vanno considerati bassi.
 Task 45: Ruling: i bersagli non si indovinano più leggendo il testo: ogni carta li dichiara nel registro. Per la 8.2 il motore rifiuta già all'annuncio una creatura coperta o un'Incorruttibile avversaria, e una Magia che vuole un bersaglio non si gioca se non ce n'è.
 Task 45: test: 1174 passati, 1 saltato.
+Task 46: Simulatore e gioco uguali: stesse decisioni delle IA in tutti e due (rispondere, rivelare, ordinare gli inneschi, massimo di azioni per fase), 3.13 nel motore, scelta della lane della Radura (1.7) e pesca annunciata (2.6) nella sessione.
+Task 46: Prova: `gioco/motore/test_uguali.py` controlla che il pacchetto del gioco contenga gli stessi file del simulatore e che 8 partite IA contro IA finiscano identiche nei due (vincitore, turni, motivo, tavolo, mani, cimiteri).
+Task 46: Ruling: 6.6 un gesto che non va nella pila (mana, 3.13) non vale come passo: tocca ancora a chi l'ha fatto.
+Task 46: Ruling: 7.21 le keyword acquisite restano quando Ossessione riporta la creatura in campo, come le altre modifiche permanenti; altrimenti un'Ossessione acquisita varrebbe una volta sola, contro il testo della regola.
+Task 46: Ruling: 2.3 l'ordine dei propri inneschi simultanei non viene chiesto alla persona: nel gioco vanno nell'ordine del tavolo (semplificazione nota).
+Task 46: Ruling: 3.13 nel turno avversario si può guardare il mazzo solo dentro una finestra di risposta già aperta per altri motivi (semplificazione nota).
+Task 46: L'IA rapida confronta ogni risposta con il risultato del passare, non più con il tavolo a pila aperta.

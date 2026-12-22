@@ -10,14 +10,14 @@ from .carte.registro import effetti_di, riduzione_costo
 from .errori import AzioneIllegale
 from .regole import abilita, campo, combattimento, keyword, pila, turno
 from .regole.campo import FASI_PRINCIPALI
-from .regole.mana import puo_pagare
+from .regole.mana import guarda_mazzo, puo_pagare, quante_guardare
 from .regole.preparazione import controlla_fine
 
 
 @dataclass(frozen=True)
 class Azione:
     """tipo: passa, terreno, gioca (creatura, Struttura, Magia), trappola, incantesimo, ciclo, copri, scopri,
-    viaggia, attivata, solace, esilio, attacco, pesca_pagata.
+    viaggia, attivata, solace, esilio, attacco, pesca_pagata, conoscenza.
     carta: nome della carta in mano (o nel cimitero/esilio); uid: l'oggetto in campo che agisce;
     bersagli: uid (int), ("g", giocatore), ("v", posizione nella pila), ("c", giocatore, nome) per una carta in un
     cimitero; scelte: scelta per l'abilità;
@@ -43,7 +43,7 @@ PASSA = Azione("passa")
 # Regola 6.2: nome della regola di riferimento per ogni tipo di azione (per il registro).
 REGOLA = {"passa": "2.2", "terreno": "4.2", "gioca": "6.2", "trappola": "6.14", "incantesimo": "6.13",
           "ciclo": "6.19", "copri": "4.20", "scopri": "4.20", "viaggia": "7.39", "attivata": "6.4",
-          "solace": "7.33", "esilio": "6.2", "pesca_pagata": "2.6", "attacco": "5.6", "difesa": "5.8"}
+          "solace": "7.33", "esilio": "6.2", "pesca_pagata": "2.6", "conoscenza": "3.13", "attacco": "5.6", "difesa": "5.8"}
 
 
 def _codifica(b):
@@ -140,6 +140,12 @@ def azioni_legali(p, g, risposta=False):
         _azioni_attacco(p, g, res)
     _azioni_rapide(p, g, res, gio)
     return list(dict.fromkeys(res))
+
+
+def sguardi_possibili(p, g):
+    """Regola 3.13: guardare le prime carte del proprio mazzo. Sta fuori da `azioni_legali` perché le IA non se ne fanno
+    niente (la loro valutazione non dà valore a un'informazione): la sessione di gioco la propone alle persone."""
+    return [Azione("conoscenza", scelte=x) for x in range(1, quante_guardare(p, g) + 1)]
 
 
 def _azioni_mano(p, g, res):
@@ -411,6 +417,8 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
         abilita.gioca_gratis_da_esilio(p, g, carta, [_decodifica(p, b) for b in azione.bersagli], azione.lane)
     elif t == "pesca_pagata":
         turno.pesca_a_pagamento(p, g)
+    elif t == "conoscenza":
+        guarda_mazzo(p, g, azione.scelte)
     elif t == "attacco":
         dichiarazioni = [combattimento.DichiarazioneAttacco(u, lane, bers) for (u, lane, bers) in azione.dati]
         combattimento.svolgi_combattimento(p, dichiarazioni, difesa if difesa is not None else {}, g=g)

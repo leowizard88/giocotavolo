@@ -470,3 +470,16 @@ def test_7_21_senza_ossessione_il_sacrificio_rimuove():
     cr = crea(p, 0, 0, 2, 2)
     sacrifica(p, cr)
     assert not in_campo(p, cr)
+
+
+def test_7_21_anche_l_ossessione_acquisita_dura_finche_i_valori_non_sono_1_e_1():
+    """"Va davvero al cimitero solo quando quei due valori sono entrambi 1 o meno": le keyword acquisite restano."""
+    p = partita_vuota()
+    terreno(p, 0, 0)
+    cr = crea(p, 0, 0, 4, 4, nome="Maiale")
+    cr.keyword |= {"Ossessione", "Viaggiare"}
+    for atteso in ((2, 2), (1, 1)):
+        sacrifica(p, cr)
+        assert in_campo(p, cr) and (attacco(cr), vita_massima(cr)) == atteso and "Viaggiare" in cr.keyword
+    sacrifica(p, cr)
+    assert not in_campo(p, cr)

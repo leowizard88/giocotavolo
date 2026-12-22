@@ -1,9 +1,10 @@
 import pytest
 
 from aiuti import CARTE, partita_vuota
+from paesaggio.azioni import applica, sguardi_possibili
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import iscrivi
-from paesaggio.regole.mana import (aggiungi_mana, aggiungi_vegetali, brucia_mana, espandi_conoscenza,
+from paesaggio.regole.mana import (aggiungi_mana, aggiungi_vegetali, brucia_mana, espandi_conoscenza, guarda_mazzo,
                                    paga, paga_vita, produci, puo_pagare, rispetta_capacita)
 
 
@@ -148,3 +149,49 @@ def test_4_3_produzione():
     nuovo.dati["entrato_turno"] = 5  # giocato in questo turno: non produce
     produci(p, 0)
     assert p.giocatori[0].mana == {"Luce": 1, "Botanico": 1}
+
+
+# ---- 3.13: guardare le prime carte del proprio mazzo ---------------------------------------
+
+def _con_conoscenza(n=3):
+    p = partita_vuota()
+    p.giocatori[0].conoscenza = n
+    p.giocatori[0].mazzo = [CARTE[x] for x in ("Maiale", "Emorragia", "Granaio", "Praterie")]     # la cima è in fondo
+    return p
+
+
+def test_3_13_si_guardano_le_prime_x_carte_pagando_x_vita_e_restano_in_ordine():
+    p = _con_conoscenza()
+    visti = []
+    p.osservatore = lambda q, ev: visti.append(ev) if ev.tipo == "mazzo_guardato" else None
+    prima, vita = list(p.giocatori[0].mazzo), p.giocatori[0].vita
+    assert [c.nome for c in guarda_mazzo(p, 0, 2)] == ["Praterie", "Granaio"]
+    assert p.giocatori[0].vita == vita - 2 and p.giocatori[0].mazzo == prima
+    assert p.giocatori[0].conoscenza == 3                      # non si spende
+    assert visti[0].dati["giocatore"] == 0 and [c.nome for c in visti[0].dati["carte"]] == ["Praterie", "Granaio"]
+
+
+def test_3_13_una_volta_per_turno_anche_nel_turno_avversario():
+    p = _con_conoscenza()
+    p.giocatore_di_turno = 1
+    guarda_mazzo(p, 0, 1)
+    with pytest.raises(AzioneIllegale, match="3.13"):
+        guarda_mazzo(p, 0, 1)
+    p.turno += 1
+    guarda_mazzo(p, 0, 1)
+
+
+@pytest.mark.parametrize("x", [0, 4, -1])
+def test_3_13_x_va_da_1_alla_conoscenza(x):
+    with pytest.raises(AzioneIllegale, match="3.13"):
+        guarda_mazzo(_con_conoscenza(), 0, x)
+
+
+def test_3_13_le_azioni_dicono_quante_carte_si_possono_guardare():
+    p = _con_conoscenza(9)
+    assert [a.scelte for a in sguardi_possibili(p, 0)] == [1, 2, 3, 4]          # nel mazzo ce ne sono 4
+    p.giocatori[0].vita = 2
+    assert [a.scelte for a in sguardi_possibili(p, 0)] == [1, 2]                # 3.8
+    applica(p, sguardi_possibili(p, 0)[0], g=0)
+    assert p.giocatori[0].vita == 1 and sguardi_possibili(p, 0) == []
+    assert sguardi_possibili(p, 1) == []

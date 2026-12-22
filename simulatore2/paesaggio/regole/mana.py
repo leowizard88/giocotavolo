@@ -178,6 +178,26 @@ def espandi_conoscenza(p, g):
     emetti(p, Evento("espandi", {"giocatore": g}))
 
 
+def quante_guardare(p, g):
+    """Regola 3.13: quante delle prime carte del proprio mazzo g può guardare adesso, al massimo (0: nessuna)."""
+    gio = p.giocatori[g]
+    if (p.turno, ("conoscenza", g)) in p.usi_turno:
+        return 0
+    return max(0, min(gio.conoscenza, gio.vita, len(gio.mazzo)))
+
+
+def guarda_mazzo(p, g, x):
+    """Regola 3.13: una volta per turno, in qualunque momento, si pagano x vita e si guardano le prime x carte del
+    proprio mazzo, che restano dove sono. Restituisce le carte, dalla prima che si pescherà."""
+    if not 1 <= x <= quante_guardare(p, g):
+        raise AzioneIllegale(f"3.13: il giocatore {g} non può guardare {x} carte del suo mazzo ora")
+    p.usi_turno.add((p.turno, ("conoscenza", g)))
+    carte = tuple(reversed(p.giocatori[g].mazzo[-x:]))
+    paga_vita(p, g, x)
+    emetti(p, Evento("mazzo_guardato", {"giocatore": g, "carte": carte}))
+    return carte
+
+
 def _applica_rampa(p, g, prima):
     """Variante di 4.3: nel suo turno numero n un giocatore ottiene dai Terreni al massimo rampa + n - 1 mana. Il mana
     di troppo si perde dagli elementi più abbondanti."""

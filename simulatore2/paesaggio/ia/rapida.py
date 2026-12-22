@@ -8,6 +8,7 @@ from ..errori import AzioneIllegale
 from ..esperimenti.partita import IACasuale
 from ..regole import campo
 from ..regole.combattimento import difensori_possibili
+from ..regole.pila import finestra_risposte
 from ..regole.preparazione import controlla_fine
 from .scelte import Copione, lane_predefinita, paga_predefinito, predefinita, scarti
 from .valutazione import valuta
@@ -155,7 +156,25 @@ class IARapida(IACasuale):
             return None
         return valuta(vista_di(w, self.g))
 
+    def _valore_passando(self, p):
+        """Rispondere si confronta con il passare: in tutti e due i casi ciò che è nella pila si risolve (6.6)."""
+        w = self.mondo(p)
+        self.installa_copione(w, Copione(()))
+        finestra_risposte(w)
+        campo.controlla_morti(w)
+        controlla_fine(w)
+        return valuta(vista_di(w, self.g))
+
     # ---- le decisioni ----
+    def vuole_rispondere(self):
+        return True
+
+    def rivela(self, p, g, trappola):
+        return True
+
+    def ordina(self, p, g, inneschi):
+        return inneschi
+
     def candidati_da(self, p, legali, risposta=False):
         """I gesti da provare: in Combattimento tutti gli attacchi, altrimenti una variante a caso di ciascuno
         dei primi gesti diversi (limite tecnico)."""
@@ -171,7 +190,8 @@ class IARapida(IACasuale):
 
     def agisce(self, p, g, legali, risposta=False):
         scelte = self.candidati_da(p, legali, risposta)
-        migliore, vmax, domande = PASSA, valuta(vista_di(p, self.g)), []
+        migliore, domande = PASSA, []
+        vmax = self._valore_passando(p) if p.pila and scelte else valuta(vista_di(p, self.g))
         for a in scelte:
             v, d = self._prova(p, a)
             if v is not None and v > vmax + EPSILON:

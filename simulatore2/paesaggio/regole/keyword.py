@@ -127,8 +127,7 @@ def ossessione_ritorna(p, cr):
     cr.vita_perm = max(1, v // 2) - cr.carta.vita
     cr.attacco_temp = cr.vita_temp = 0
     cr.danno = 0
-    cr.counter = {}
-    cr.keyword = set()
+    cr.counter = {}                                        # le keyword acquisite restano, come le altre modifiche permanenti
     cr.stati = set(cr.carta.stati_stampati)
     cr.mal_evocazione = True
     emetti(p, Evento("ossessione", {"creatura": cr}))
