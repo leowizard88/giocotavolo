@@ -1,30 +1,29 @@
-// Lo sfondo del menu: un'isola che galleggia fra le nuvole, con qualche abitante che la gira.
+// Lo sfondo dei menu: un dipinto della collezione che prende profondità e respira.
 import * as THREE from 'three';
 import { avanza } from './anima.js';
-import { mareDiNuvole, ORE } from './cielo.js';
-import { sbuffo } from './effetti.js';
-import { geometrie } from './forgia.js';
-import { LUCE, pupazzo, SCHERMO, TEMPO } from './materiali.js';
-import { PUNTO } from './terra.js';
-import { isola } from './terreni.js';
+import { pulviscolo } from './sfondo.js';
+import { quadro, RUMORE, TEMPO } from './tele.js';
 
-const QUADRI = [
-  { terreno: 'Praterie', ora: 'pomeriggio', cose: [['struttura', 'Casa fungo', -0.75, -0.55, 0.8, 0.2], ['creatura', 'Maiale', 1.0, 0.75, 0.72, -0.5], ['creatura', 'Arciere di mais', -1.55, 0.75, 0.75, 0.5], ['creatura', 'Mecenate erbivoro', 0.15, 0.95, 0.72, 0.1], ['creatura', 'Omino divertente', 1.95, 0.2, 0.72, -0.5]] },
-  { terreno: 'Grande tempio di Akranos', ora: 'mattino', cose: [['creatura', 'Akranos sovrano dei cieli', 0, 0.35, 0.85, 0], ['creatura', 'Cervo felice', -1.6, 0.85, 0.72, 0.5], ['creatura', 'Guerriero divergente', 1.55, 0.85, 0.75, -0.4]] },
-  { terreno: 'Necropoli', ora: 'tramonto', cose: [['struttura', 'Villa Morte', 0.6, -0.6, 0.8, -0.2], ['creatura', 'Zombo', -0.4, 0.85, 0.75, 0.3], ['creatura', 'Omino vampiro', 1.2, 0.85, 0.75, -0.3], ['creatura', 'Becchino Benson', -1.75, 0.6, 0.75, 0.5]] },
-];
+export const QUADRI = ['Grande tundra piangente', 'Praterie', 'Luria (Citta)', 'Monti dei miracoli', 'Boschi di sempricerna'];
 export class Vetrina {
-  constructor(tela, { quadro = Math.floor(Math.random() * QUADRI.length), destra = true } = {}) {
-    const q = this.quadro = QUADRI[quadro]; this.tela = tela; this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: true }); this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.setClearColor(ORE[q.ora].fondo);
-    this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 1, 0.5, 120); const mare = mareDiNuvole(q.ora); mare.position.y = -7; this.s.add(mare); const sole = new THREE.DirectionalLight('#fff', 2); sole.position.copy(LUCE.value).multiplyScalar(20); sole.castShadow = true; sole.shadow.mapSize.set(2048, 2048); Object.assign(sole.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 5, far: 40 }); sole.shadow.bias = -0.0012; sole.shadow.normalBias = 0.02; this.s.add(sole);
-    this.g = new THREE.Group(); this.s.add(this.g); this.destra = destra; this.vivo = true; this.mouse = { x: 0, y: 0 }; this.m = (e) => { this.mouse = { x: e.clientX / innerWidth * 2 - 1, y: e.clientY / innerHeight * 2 - 1 }; }; addEventListener('pointermove', this.m); this.mis = () => this.ridimensiona(); addEventListener('resize', this.mis); this.ridimensiona(); this.popola(q); this.o = performance.now(); this.giro = this.giro.bind(this); requestAnimationFrame(this.giro);
+  constructor(tela, { quadro: q = null } = {}) {
+    this.tela = tela; const r = this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: false }); r.setClearColor('#0b0a0c'); this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(35, 1.6, 0.1, 50); this.cam.position.z = 10;
+    this.u = { colore: { value: null }, forma: { value: null }, uTempo: TEMPO, m: { value: new THREE.Vector2() }, asp: { value: new THREE.Vector2(1, 1) }, k: { value: 0 } };
+    this.o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+      fragmentShader: `varying vec2 v; uniform sampler2D colore,forma; uniform vec2 m,asp; uniform float uTempo,k; ${RUMORE}
+        vec3 dip(vec2 u){ return texture2D(colore,u).rgb; }
+        void main(){ float z=1.0-0.05*(0.5+0.5*sin(uTempo*0.05)); vec2 u=(v-0.5)*asp*z+vec2(0.5,CENTRO); vec2 p=m*0.018+vec2(sin(uTempo*0.09),cos(uTempo*0.07))*0.004; vec2 q=u; for(int i=0;i<3;i++){ float d=texture2D(forma,vec2(q.x*0.5,q.y)).r; q=u-p*(d-0.25)*1.6; }
+        float d=texture2D(forma,vec2(q.x*0.5,q.y)).r; vec2 f=vec2(nube(v*3.0+vec2(uTempo*0.03,0.0)),nube(v*3.0+vec2(4.0,-uTempo*0.025)))-0.47; q+=f*0.016*(1.0-smoothstep(0.05,0.3,d)); vec3 c=dip(q); float l=dot(c,vec3(0.3,0.6,0.1)); float e=0.0015; c*=1.0+clamp((l-dot(dip(q+vec2(e,e)),vec3(0.3,0.6,0.1)))*1.6,-0.2,0.25);
+        float n=nube(v*vec2(2.2,3.0)+vec2(uTempo*0.018,0.0)); c=mix(c,c*0.6+vec3(0.10,0.09,0.09),smoothstep(0.45,0.85,n)*0.35); c*=1.04+0.02*trama(v*vec2(900.0,560.0)); vec2 b=abs(v-0.5)*2.0; c*=1.0-0.55*smoothstep(0.55,1.35,length(b)); c*=pennello(v*vec2(1.5,0.9),k); gl_FragColor=vec4(c,1.0); }`, defines: { CENTRO: '0.52' } })); this.o.frustumCulled = false; this.o.visible = false; this.s.add(this.o, pulviscolo(60, [9, 5, 4]));
+    this.vivo = true; this.x = this.y = 0; this.suMosso = (e) => { this.x = e.clientX / innerWidth * 2 - 1; this.y = e.clientY / innerHeight * 2 - 1; }; addEventListener('pointermove', this.suMosso); this.t0 = performance.now(); this.giro = this.giro.bind(this); requestAnimationFrame(this.giro);
+    this.mostra(q || QUADRI[Math.floor(Math.random() * QUADRI.length)]);
   }
-  async popola(q) {
-    const isolotto = geometrie('terreno', q.terreno).then((geo) => { if (!this.vivo) return; const i = isola(q.terreno, geo); this.g.add(i); i.scale.setScalar(0.01); return import('./anima.js').then(({ anima }) => anima(900, (t) => i.scale.setScalar(Math.max(0.01, t)), 'indietro')); });
-    const lavori = q.cose.map(async ([tipo, nome, x, z, s, ry], k) => { const { corpo } = await geometrie(tipo, nome); await isolotto; if (!this.vivo) return; const p = pupazzo(corpo, { vita: tipo === 'creatura' ? 1 : 0.2 }); p.position.set(x, 0, z); p.rotation.y = ry; p.scale.setScalar(0.001); this.g.add(p); const { anima } = await import('./anima.js'); await anima(620, (t) => p.scale.set(s * (2 - t) * Math.min(1, t * 2), s * t, s * (2 - t) * Math.min(1, t * 2)), 'molla', k * 160); }); void sbuffo; await Promise.all(lavori); this.pronta = true;
+  async mostra(nome) { this.nome = nome; const q = await quadro(nome); this.q = q; this.u.colore.value = q.colore; this.u.forma.value = q.forma; this.o.visible = true; this.nato = performance.now(); }
+  giro(ora) {
+    if (!this.vivo) return; requestAnimationFrame(this.giro); const vero = Math.min(0.4, (ora - this.t0) / 1000); this.t0 = ora; TEMPO.value += Math.min(0.06, vero); avanza(vero); const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight;
+    if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+    if (this.q) { const a = w / h, b = this.q.w / this.q.h; this.u.asp.value.set(a > b ? 1 : a / b, a > b ? b / a : 1).multiplyScalar(0.97); this.u.k.value = Math.min(1, (ora - this.nato) / 1800); }
+    this.u.m.value.x += (this.x - this.u.m.value.x) * 0.04; this.u.m.value.y += (-this.y - this.u.m.value.y) * 0.04; this.r.render(this.s, this.cam);
   }
-  ridimensiona() { const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio || 1, 2); this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); SCHERMO.value.set(w, h); PUNTO.value = h * pr / Math.tan(15 * Math.PI / 180) * 0.5; }
-  giro(o) { if (!this.vivo) return; requestAnimationFrame(this.giro); const vero = Math.min(0.4, (o - this.o) / 1000), dt = Math.min(0.06, vero); this.o = o; TEMPO.value += dt; avanza(vero); this.disegna(); }
-  disegna() { const t = TEMPO.value, as = this.cam.aspect; this.g.position.y = Math.sin(t * 0.7) * 0.08; this.g.rotation.y = Math.sin(t * 0.16) * 0.2 + this.mouse.x * 0.08; const d = as > 1.25 ? 13.2 : 19; const off = as > 1.25 && this.destra ? -as * 1.35 : 0; this.cam.position.set(off + this.mouse.x * 0.2, 8.6 - this.mouse.y * 0.2, d - 1.4); this.cam.lookAt(off, as > 1.25 ? 0.35 : -1.8, 0); this.r.render(this.s, this.cam); }
-  chiudi() { this.vivo = false; removeEventListener('pointermove', this.m); removeEventListener('resize', this.mis); this.r.dispose(); this.r.forceContextLoss(); }
+  chiudi() { this.vivo = false; removeEventListener('pointermove', this.suMosso); this.r.dispose(); }
 }

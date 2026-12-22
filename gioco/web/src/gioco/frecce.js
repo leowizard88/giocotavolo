@@ -1,4 +1,4 @@
-// Frecce da cartone sopra il tavolo, che seguono le figure mentre si muovono.
+// Frecce sopra il tavolo, che seguono le figure mentre si muovono.
 const NS = 'http://www.w3.org/2000/svg';
 export class Frecce {
   constructor(genitore) { this.svg = document.createElementNS(NS, 'svg'); this.svg.setAttribute('class', 'frecce'); genitore.append(this.svg); this.f = new Map(); }

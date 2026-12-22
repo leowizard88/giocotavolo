@@ -1,6 +1,6 @@
 # Paesaggio
 
-Gioco di carte per due persone: tre isole volanti a testa, creature, Strutture e magie. Si gioca nel browser, su computer e telefono.
+Gioco di carte per due persone: tre lane a testa, creature, Strutture e magie. Ogni Terreno è un dipinto che, giocato, diventa il palcoscenico della sua lane. Si gioca nel browser, su computer e telefono.
 
 ## Giocare
 

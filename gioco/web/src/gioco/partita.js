@@ -4,7 +4,7 @@ import { gemma, icona, ORDINE, quadrante } from '../disegni.js';
 import { suona } from '../suoni.js';
 import { attendi, ritmo } from '../tre/anima.js';
 import { COLORI } from '../tre/effetti.js';
-import { prepara } from '../tre/forgia.js';
+import { quadro } from '../tre/tele.js';
 import { Tavolo } from '../tre/tavolo.js';
 import { Frecce } from './frecce.js';
 import { SPIEGA } from './parole.js';
@@ -18,7 +18,7 @@ const NOMI_FASE = { stappa: 'Inizio', pesca: 'Pesca', produzioni: 'Produzioni', 
 
 export class Partita {
   /* arbitro: { rispondi(n, risposta), arrendi() }; catalogo: {nome: carta} */
-  constructor({ radice, arbitro, io, nomi, ritratti, catalogo, ora, alTermine }) {
+  constructor({ radice, arbitro, io, nomi, ritratti, catalogo, sfondo, alTermine }) {
     Object.assign(this, { arbitro, io, nomi, ritratti, cat: catalogo, alTermine }); this.coda = []; this.occupato = false; this.domanda = null; this.vista = null; this.mano = []; this.mira = new Map(); this.sel = null; this.attacchi = new Map(); this.difese = new Map(); this.vivo = true;
     this.r = el(`<section class="partita"><canvas class="tela"></canvas><div class="segni"></div>
       <div class="lato nemico" data-g="${1 - io}">${this.htmlLato(1 - io)}</div><div class="lato mio" data-g="${io}">${this.htmlLato(io)}</div>
@@ -27,7 +27,7 @@ export class Partita {
       <div class="aiuto"></div><div class="striscia"></div><div class="lente"></div><div class="scena-carta"></div>
       <button class="tasto-menu" title="Menu">${icona('ingrana')}</button></section>`);
     radice.append(this.r); const q = (s) => this.r.querySelector(s); this.q = q; this.eMano = q('.mano'); this.eSegni = q('.segni'); this.grande = q('.grande'); this.secondario = q('.secondario'); this.lente = q('.lente');
-    this.t = new Tavolo(q('.tela'), { ora, qualita: Number(new URLSearchParams(location.search).get('q')) || 1 }); this.t.io = io; this.t.suono = suona; this.frecce = new Frecce(this.r); this.segni = new Map(); this.targhe = [];
+    this.t = new Tavolo(q('.tela'), { sfondo, qualita: Number(new URLSearchParams(location.search).get('q')) || 1 }); this.t.io = io; this.t.suono = suona; this.frecce = new Frecce(this.r); this.segni = new Map(); this.targhe = [];
     for (const g of [0, 1]) for (let i = 0; i < 3; i++) { const e = el(`<div class="targa" data-lane="${i}" data-g="${g}"></div>`); this.eSegni.append(e); this.targhe.push({ g, i, e }); }
     this.t.ascolta.add(() => this.segui()); this.eventi(); this.pulsanti();
   }
@@ -53,7 +53,7 @@ export class Partita {
     this.occupato = false;
   }
   async apertura(p) {
-    const v = p.passi[0]?.vista || p.vista; const nomi = new Set(); for (const g of v.giocatori) for (const l of g.lane) if (l.terreno) nomi.add(l.terreno.nome); for (const c of v.giocatori[this.io].mano) nomi.add(c.nome); prepara([...nomi].map((n) => this.cat[n]).filter(Boolean));
+    const v = p.passi[0]?.vista || p.vista; const nomi = new Set(); for (const g of v.giocatori) for (const l of g.lane) if (l.terreno) nomi.add(l.terreno.nome); for (const c of v.giocatori[this.io].mano) nomi.add(c.nome); nomi.forEach(quadro);
     this.vista = v; const mano = v.giocatori[this.io].mano; v.giocatori[this.io].mano = []; this.hud(v); this.r.classList.add('entrata'); v.giocatori[this.io].mano = mano; await this.t.applica(v); this.r.classList.remove('entrata'); for (const c of mano) { this.aggiungiInMano(c.nome); suona('draw'); await attendi(110); } await this.aggiorna(v);
   }
 
@@ -61,7 +61,7 @@ export class Partita {
   async passo({ tipo, dati: d, vista: v }) {
     const io = this.io, t = this.t; const nome = (x) => x?.carta;
     switch (tipo) {
-      case 'turno': this.combattuto = new Set(); this.r.classList.toggle('mio-turno', d.g === io); suona('phase'); await this.nastroTurno(d.g === io ? 'Tocca a te!' : `Turno di ${this.nomi[d.g]}`, d.g === io); break;
+      case 'turno': this.combattuto = new Set(); this.r.classList.toggle('mio-turno', d.g === io); suona('phase'); await this.nastroTurno(d.g === io ? 'Il tuo turno' : `Turno di ${this.nomi[d.g]}`, d.g === io); break;
       case 'carta_pescata': if (d.giocatore === io) { this.aggiungiInMano(nome(d.carta)); suona('draw'); await attendi(260); } else { suona('draw', { v: 0.5 }); await attendi(90); } break;
       case 'produzione_terreno': { const da = t.puntoDi(d.terreno.uid) || t.puntoLane(d.giocatore, d.lane); Object.entries(d.mana).forEach(([e, n]) => { for (let k = 0; k < n; k++) this.vola(gemma(e), t.schermo(da), this.centro(this.lato(d.giocatore, '.risorse')), 480 + k * 90); }); this.vista = v; setTimeout(() => this.vivo && this.vista === v && this.hud(v), 420); await attendi(170); return; }
       case 'fase': this.combattuto = new Set(); this.fase(d.fase, d.g); await attendi(d.g === io ? 60 : 140); break;
@@ -69,8 +69,8 @@ export class Partita {
       case 'risposta': suona('trap'); await this.mostraCarta(d.carta, d.g, 'Risponde con', 900); break;
       case 'creatura_entrata': case 'struttura_giocata': case 'terreno_giocato': case 'terreno_iniziale': case 'terreno_sostituito': case 'terreno_trasformato': if (tipo.startsWith('terreno')) suona('terrain'); break;
       case 'magia_giocata': suona('magic'); break;
-      case 'attacco_dichiarato': { const u = d.attaccante.uid; t.accendi(u, '#ff5a4a'); if (d.attaccante.g !== io) { const b = d.attacco.bersaglio; this.frecce.metti('n' + u, () => this.schermoDi(u), () => (typeof b === 'number' ? this.schermoDi(b) : this.orloLane(io, d.attacco.lane ?? d.lane ?? 0)), 'attacco'); suona('drag'); await attendi(320); } break; }
-      case 'difensore_scelto': t.accendi(d.difensore.uid, '#5ab8ff'); this.frecce.metti('n' + d.attaccante.uid, () => this.schermoDi(d.attaccante.uid), () => this.schermoDi(d.difensore.uid), 'difesa'); suona('cover'); await attendi(320); break;
+      case 'attacco_dichiarato': { const u = d.attaccante.uid; t.accendi(u, '#ff5a44'); if (d.attaccante.g !== io) { const b = d.attacco.bersaglio; this.frecce.metti('n' + u, () => this.schermoDi(u), () => (typeof b === 'number' ? this.schermoDi(b) : this.orloLane(io, d.attacco.lane ?? d.lane ?? 0)), 'attacco'); suona('drag'); await attendi(320); } break; }
+      case 'difensore_scelto': t.accendi(d.difensore.uid, '#7fb4ff'); this.frecce.metti('n' + d.attaccante.uid, () => this.schermoDi(d.attaccante.uid), () => this.schermoDi(d.difensore.uid), 'difesa'); suona('cover'); await attendi(320); break;
       case 'danno_diretto': { const u = d.fonte?.uid; const f = t.figure.get(u); if (f?.tipo === 'creatura' && this.vista.fase === 'combattimento' && !this.combattuto.has(u)) { this.combattuto.add(u); this.frecce.togli('n' + u); this.r.classList.add('in-lotta'); await t.attacca(u, { giocatore: d.giocatore }, () => { this.scuoti(d.giocatore); }); this.dopoColpo = true; } else if (f) await t.magia(t.puntoDi(u), t.puntoGiocatore(d.giocatore), 'Sangue'); break; }
       case 'danno_inflitto': await this.danno(d); break;
       case 'vita_persa': this.numero(this.lato(d.giocatore, '.cuore'), -d.quantita); this.scuoti(d.giocatore); if (!this.dopoColpo) suona('damage'); this.dopoColpo = false; this.vista = v; this.hud(v); await attendi(260); break;
@@ -137,7 +137,7 @@ export class Partita {
   rifaiSegni() {
     const vivi = new Set(); const v = this.vista;
     for (const g of [0, 1]) v.giocatori[g].lane.forEach((l, i) => {
-      for (const c of l.creature) if (!c.nascosta && c.coperta_da == null) { vivi.add(c.uid); const e = this.segno(c.uid, 'creatura'); const st = this.statoDi(c); const mal = c.mal && g === v.di_turno && g === this.io; this.scrivi(e, `<div class="stati">${st}</div><div class="numeri">${quadrante('att', c.attacco, c.attacco > c.base[0] ? 'su' : c.attacco < c.base[0] ? 'giu' : '')}${mal ? '<em class="zeta">zz</em>' : ''}${quadrante('vit', c.vita, c.vita < c.vita_massima ? 'giu' : c.vita > c.base[1] ? 'su' : '')}</div>`); e.classList.toggle('stanca', mal); }
+      for (const c of l.creature) if (!c.nascosta && c.coperta_da == null) { vivi.add(c.uid); const e = this.segno(c.uid, 'creatura'); const st = this.statoDi(c); const mal = c.mal && g === v.di_turno && g === this.io; this.scrivi(e, `<div class="stati">${st}</div><div class="numeri">${quadrante('att', c.attacco, c.attacco > c.base[0] ? 'su' : c.attacco < c.base[0] ? 'giu' : '')}${mal ? '<em class="zeta">riposa</em>' : ''}${quadrante('vit', c.vita, c.vita < c.vita_massima ? 'giu' : c.vita > c.base[1] ? 'su' : '')}</div>`); e.classList.toggle('stanca', mal); }
       for (const s of l.strutture) { vivi.add(s.uid); const dentro = s.coperte.map((u) => { const c = v.giocatori.flatMap((x) => x.lane.flatMap((y) => y.creature)).find((x) => x.uid === u); return c && !c.nascosta ? `<button class="dentro" data-uid="${u}" data-nome="${pulisci(c.nome)}"><u style="${volto(c.nome, 1, 1.9)}"></u><em>${c.attacco}/${c.vita}</em></button>` : `<button class="dentro ignota" data-uid="${u}">?</button>`; }).join(''); const n = Object.values(s.counter).reduce((a, b) => a + b, 0); this.scrivi(this.segno(s.uid, 'struttura'), `<div class="numeri">${dentro}${quadrante('casa', s.colpi)}${n ? `<b class="conta">${n}</b>` : ''}</div>`); }
       const t = this.targhe.find((x) => x.g === g && x.i === i); const h = l.trappole.map((x) => `<button class="spia trappola" data-uid="${x.uid}" ${x.nome ? `data-nome="${pulisci(x.nome)}"` : ''} title="Trappola">${icona('Magia trappola')}</button>`).join('') + l.incantesimi.map((x) => `<button class="spia incanto" data-uid="${x.uid}" data-nome="${pulisci(x.nome)}">${icona('Incantesimo')}</button>`).join('') + Object.entries({ ...(l.terreno?.counter || {}), ...l.counter }).filter(([, n]) => typeof n === 'number' && n).map(([k, n]) => `<b class="spia conto" title="${pulisci(k)}">${n}</b>`).join('') + (l.fede ? `<b class="spia fede" title="Fede: ${pulisci(l.fede)}">${gemma('Luce')}</b>` : ''); this.scrivi(t.e, h);
     });
@@ -146,13 +146,13 @@ export class Partita {
   statoDi(c) { const k = c.keyword.filter((x) => x !== 'Leggendaria').slice(0, 4).map((x) => `<i class="kw" title="${pulisci(x)}">${icona(x)}</i>`); const sc = c.counter.Scudo || c.counter.scudo; if (sc) k.unshift(`<i class="kw scudo" title="Scudo">${icona('Indistruttibile')}</i>`); for (const s of c.stati) if (!c.keyword.includes(s)) k.push(`<i class="kw male" title="${pulisci(s)}">${icona(s)}</i>`); return k.join(''); }
   segno(uid, tipo) { let e = this.segni.get(uid); if (!e) { e = el(`<div class="segno ${tipo}"></div>`); this.eSegni.append(e); this.segni.set(uid, e); } return e; }
   segui() {
-    const t = this.t; for (const [u, e] of this.segni) { const f = t.figure.get(u); if (!f || f.via) { e.style.display = 'none'; continue; } const p = t.puntoDi(u, 0); p.z += 0.42; const s = t.schermo(p); e.style.display = ''; e.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`; e.style.setProperty('--s', (f.posto.s || 1).toFixed(2)); }
-    for (const x of this.targhe) { const p = t.puntoLane(x.g, x.i); p.x -= 2.55; p.z += 1.7; p.y -= 0.2; const s = t.schermo(p); x.e.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`; }
+    const t = this.t; for (const [u, e] of this.segni) { const f = t.figure.get(u); if (!f || f.via) { e.style.display = 'none'; continue; } const p = t.puntoDi(u, 0); p.y += 0.1; p.z += 0.2; const L = f.larg * (f.posto.s || 1); const s = t.schermo(p); p.x += L; const w = (t.schermo(p).x - s.x) * 2; e.style.display = ''; e.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`; if (Math.abs((e._w || 0) - w) > 0.5) { e._w = w; e.style.setProperty('--w', w.toFixed(1) + 'px'); e.style.setProperty('--s', Math.min(1.06, 0.5 + (f.posto.s || 1) * 0.42).toFixed(2)); } }
+    for (const x of this.targhe) { const p = t.puntoLane(x.g, x.i); p.x -= 2.72; p.z += x.g === t.io ? 1.62 : 1.5; p.y -= 0.2; const s = t.schermo(p); x.e.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`; }
     this.frecce.aggiorna();
   }
 
   // ---- la mano ----
-  aggiungiInMano(nome) { const c = this.cat[nome]; if (!c) return null; const e = el('<div class="in-mano nuova"></div>'); e.append(carta(c)); this.eMano.append(e); const k = { nome, c, e }; e._k = k; this.mano.push(k); this.disponi(); requestAnimationFrame(() => requestAnimationFrame(() => e.classList.remove('nuova'))); prepara([c]); return k; }
+  aggiungiInMano(nome) { const c = this.cat[nome]; if (!c) return null; const e = el('<div class="in-mano nuova"></div>'); e.append(carta(c)); this.eMano.append(e); const k = { nome, c, e }; e._k = k; this.mano.push(k); this.disponi(); requestAnimationFrame(() => requestAnimationFrame(() => e.classList.remove('nuova'))); quadro(nome); return k; }
   allineaMano(l) { const vuole = l.map((c) => c.nome); const resto = [...vuole]; for (const k of [...this.mano]) { const i = resto.indexOf(k.nome); if (i >= 0) resto.splice(i, 1); else { this.mano.splice(this.mano.indexOf(k), 1); k.e.classList.add('scartata'); setTimeout(() => k.e.remove(), 400); } } for (const n of resto) this.aggiungiInMano(n); this.mano.forEach((k) => { k.giocata = false; }); this.disponi(); }
   disponi() { const n = this.mano.length; const passo = Math.min(1, 7.2 / Math.max(1, n)); this.mano.forEach((k, i) => { const x = i - (n - 1) / 2; k.e.style.setProperty('--x', (x * passo).toFixed(3)); k.e.style.setProperty('--r', (x * Math.min(4, 22 / Math.max(4, n))).toFixed(2)); k.e.style.setProperty('--y', (x * x * passo * passo * 0.055).toFixed(3)); k.e.style.zIndex = i + 1; k.i = i; }); }
 
@@ -184,7 +184,7 @@ export class Partita {
     if (d.puo_attaccare) this.pulsanti({ t: 'Attacca', cl: 'rosso', f: () => this.rispondi({ passa: true }) }, { t: 'Fine turno', f: fine }); else this.pulsanti({ t: 'Fine turno', cl: d.azioni.length ? '' : 'pronto', f: fine });
     this.puoAttaccare = d.puo_attaccare; this.lampi();
   }
-  lampi() { const m = new Set(), u = new Set(); for (const a of this.azioni) { if (a.uid != null) u.add(a.uid); else m.add(a.carta); } this.mano.forEach((k) => k.e.classList.toggle('giocabile', m.has(k.nome))); u.forEach((x) => { this.t.accendi(x, '#8dff7a', 0.8); this.r.querySelectorAll(`[data-uid="${x}"]`).forEach((e) => e.classList.add('usabile')); }); if (this.puoAttaccare) for (const c of this.mieCreature()) if (!c.mal && !u.has(c.uid)) this.t.accendi(c.uid, '#ffd34d', 0.55); }
+  lampi() { const m = new Set(), u = new Set(); for (const a of this.azioni) { if (a.uid != null) u.add(a.uid); else m.add(a.carta); } this.mano.forEach((k) => k.e.classList.toggle('giocabile', m.has(k.nome))); u.forEach((x) => { this.t.accendi(x, '#ffe2a0', 0.8); this.r.querySelectorAll(`[data-uid="${x}"]`).forEach((e) => e.classList.add('usabile')); }); if (this.puoAttaccare) for (const c of this.mieCreature()) if (!c.mal && !u.has(c.uid)) this.t.accendi(c.uid, '#f0b95a', 0.55); }
   mieCreature() { return this.vista.giocatori[this.io].lane.flatMap((l) => l.creature).filter((c) => c.coperta_da == null); }
   azioniDi(f) { return this.azioni.filter((a) => (f.uid != null ? a.uid === f.uid : a.uid == null && a.carta === f.nome)); }
 
@@ -205,7 +205,7 @@ export class Partita {
   }
   annulla() { const d = this.domanda; this.chiudiDialogo(); if (d) this.chiedi(d); suona('click', { tono: 0.8 }); }
   /* chiavi: 'l<g>-<lane>', 'u<uid>', 'g<giocatore>' */
-  bersagliabili(chiavi, f, fonte = null, colore = '#5ff08a') { this.r.classList.add('sceglie'); for (const k of chiavi) { this.mira.set(k, () => f(k)); this.illumina(k, colore); } if (fonte) this.fonteFreccia = fonte; }
+  bersagliabili(chiavi, f, fonte = null, colore = '#ffe2a0') { this.r.classList.add('sceglie'); for (const k of chiavi) { this.mira.set(k, () => f(k)); this.illumina(k, colore); } if (fonte) this.fonteFreccia = fonte; }
   illumina(k, colore) { if (k[0] === 'l') { const [g, i] = k.slice(1).split('-').map(Number); this.t.accendiLane(g, i, colore); } else if (k[0] === 'g') this.lato(Number(k.slice(1)), '.ritratto').classList.add('bersaglio'); else { const u = Number(k.slice(1)); if (this.t.figure.has(u)) this.t.accendi(u, colore); else { const p = this.laneDi(u); if (p) this.t.accendiLane(p.g, p.i, colore); } this.r.querySelectorAll(`[data-uid="${u}"]`).forEach((e) => e.classList.add('bersaglio')); } }
   laneDi(uid) { for (const g of [0, 1]) for (let i = 0; i < 3; i++) if (this.vista.giocatori[g].lane[i].terreno?.uid === uid) return { g, i }; return null; }
 
@@ -215,7 +215,7 @@ export class Partita {
   }
   disegnaAttacco() {
     this.t.spegni(); this.mira.clear(); this.frecce.svuota('s'); this.r.classList.add('sceglie'); const n = this.attacchi.size, tot = Object.keys(this.att).length; this.aiuto(this.sceltaAtt ? 'Scegli che cosa attaccare' : n ? 'Tocca una creatura per aggiungerla o toglierla dall’attacco' : 'Tocca le creature che vuoi mandare all’attacco');
-    for (const u of Object.keys(this.att).map(Number)) { const a = this.attacchi.get(u); this.t.accendi(u, a ? '#ff5a4a' : '#ffd34d', a ? 1 : 0.8); this.mira.set('u' + u, () => this.toccaAttaccante(u)); if (a) this.frecce.metti('s' + u, () => this.schermoDi(u), () => this.puntoBersaglio(a), 'attacco'); }
+    for (const u of Object.keys(this.att).map(Number)) { const a = this.attacchi.get(u); this.t.accendi(u, a ? '#ff5a44' : '#f0b95a', a ? 1 : 0.8); this.mira.set('u' + u, () => this.toccaAttaccante(u)); if (a) this.frecce.metti('s' + u, () => this.schermoDi(u), () => this.puntoBersaglio(a), 'attacco'); }
     if (this.sceltaAtt) { const u = this.sceltaAtt; this.t.accendi(u, '#ffffff'); for (const o of this.att[u]) { const f = () => { this.attacchi.set(u, o); this.sceltaAtt = null; suona('drag'); this.disegnaAttacco(); }; const diretto = o[1] === 'giocatore'; const k = diretto ? `l${1 - this.io}-${o[0]}` : 'u' + o[1]; this.illumina(k, '#ff8a4a'); this.mira.set(k, f); if (diretto && !this.mira.has('g' + (1 - this.io))) this.mira.set('g' + (1 - this.io), f); } }
     this.lato(1 - this.io, '.ritratto').classList.toggle('bersaglio', !!this.sceltaAtt); const via = () => { const l = [...this.attacchi].map(([u, [lane, b]]) => [u, lane, b]); this.rispondi({ attacchi: l }); };
     const tutti = () => { for (const u of Object.keys(this.att).map(Number)) if (!this.attacchi.has(u)) this.attacchi.set(u, this.att[u][0]); this.sceltaAtt = null; suona('drag'); this.disegnaAttacco(); };
@@ -223,15 +223,15 @@ export class Partita {
   }
   toccaAttaccante(u) { suona('click'); const o = this.att[u]; if (this.attacchi.has(u) && !(o.length > 1 && this.sceltaAtt !== u && this.ultimo !== u)) { if (!this.obbligati.has(u)) this.attacchi.delete(u); this.sceltaAtt = null; } else if (o.length > 1) { this.attacchi.set(u, this.attacchi.get(u) || o[0]); this.sceltaAtt = u; } else this.attacchi.set(u, o[0]); this.ultimo = u; this.disegnaAttacco(); }
   puntoBersaglio([lane, b]) { if (typeof b === 'number') return this.schermoDi(b) || this.t.schermo(this.t.puntoLane(1 - this.io, lane)); return this.orloLane(1 - this.io, lane); }
-  /* il bordo dell'isola verso il centro del tavolo: lì arriva chi attacca il giocatore */
+  /* il bordo della lane verso il centro del tavolo: lì arriva chi attacca il giocatore */
   orloLane(g, lane) { const q = this.t.puntoLane(g, lane); q.z += g === this.io ? -0.7 : 0.9; return this.t.schermo(q); }
 
   // difesa
   chiediDifesa(d) { this.difese.clear(); this.dif = d; this.sceltaDif = null; this.striscia('Ti attaccano!', 'avviso'); this.disegnaDifesa(); }
   disegnaDifesa() {
     const d = this.dif; this.t.spegni(); this.mira.clear(); this.frecce.svuota('s'); this.r.classList.add('sceglie'); const usati = new Map([...this.difese].map(([a, u]) => [u, a])); const poss = new Set(d.attacchi.flatMap((x) => x.difensori));
-    for (const x of d.attacchi) { this.t.accendi(x.attaccante, '#ff5a4a'); const u = this.difese.get(x.attaccante); this.frecce.metti('s' + x.attaccante, () => this.schermoDi(x.attaccante), () => (u ? this.schermoDi(u) : typeof x.bersaglio === 'number' ? this.schermoDi(x.bersaglio) : this.orloLane(this.io, x.lane)), u ? 'difesa' : 'attacco'); }
-    for (const u of poss) { this.t.accendi(u, this.sceltaDif === u ? '#ffffff' : usati.has(u) ? '#3fa0ff' : '#8dd2ff', 1); this.mira.set('u' + u, () => { suona('click'); if (usati.has(u)) { this.difese.delete(usati.get(u)); this.sceltaDif = null; } else { const mete = d.attacchi.filter((x) => x.difensori.includes(u)); if (mete.length === 1) { this.difese.set(mete[0].attaccante, u); this.sceltaDif = null; suona('cover'); } else this.sceltaDif = this.sceltaDif === u ? null : u; } this.disegnaDifesa(); }); }
+    for (const x of d.attacchi) { this.t.accendi(x.attaccante, '#ff5a44'); const u = this.difese.get(x.attaccante); this.frecce.metti('s' + x.attaccante, () => this.schermoDi(x.attaccante), () => (u ? this.schermoDi(u) : typeof x.bersaglio === 'number' ? this.schermoDi(x.bersaglio) : this.orloLane(this.io, x.lane)), u ? 'difesa' : 'attacco'); }
+    for (const u of poss) { this.t.accendi(u, this.sceltaDif === u ? '#ffffff' : usati.has(u) ? '#4a90f0' : '#a9cdff', 1); this.mira.set('u' + u, () => { suona('click'); if (usati.has(u)) { this.difese.delete(usati.get(u)); this.sceltaDif = null; } else { const mete = d.attacchi.filter((x) => x.difensori.includes(u)); if (mete.length === 1) { this.difese.set(mete[0].attaccante, u); this.sceltaDif = null; suona('cover'); } else this.sceltaDif = this.sceltaDif === u ? null : u; } this.disegnaDifesa(); }); }
     if (this.sceltaDif) for (const x of d.attacchi) if (x.difensori.includes(this.sceltaDif)) this.mira.set('u' + x.attaccante, () => { this.difese.set(x.attaccante, this.sceltaDif); this.sceltaDif = null; suona('cover'); this.disegnaDifesa(); });
     this.aiuto(this.sceltaDif ? 'Ora tocca l’attaccante da fermare' : 'Tocca una tua creatura per farla difendere'); const n = this.difese.size; const via = () => { this.sceltaDif = null; this.rispondi({ difese: Object.fromEntries(this.difese) }); }; this.pulsanti({ t: n ? `Difendi con ${n}` : 'Non difendere', cl: n ? 'blu' : 'grigio', f: via });
   }
@@ -303,7 +303,7 @@ export class Partita {
   /* comincia a trascinare una carta o una creatura */
   inizia(f, l) {
     this.chiudiMenu(); const T = this.trascina = { ...f, l, valide: new Map(), colori: new Map() }; suona('drag'); this.t.spegni(); this.r.classList.add('sceglie'); const metti = (k, a, col) => { if (!T.valide.has(k)) T.valide.set(k, []); T.valide.get(k).push(a); T.colori.set(k, col); };
-    for (const a of l) { if (a.lane != null) metti(`l${this.io}-${a.lane}`, a, '#5ff08a'); else if (a.bersagli.length) metti(chiaveB(a.bersagli[0]), a, '#5ff08a'); }
+    for (const a of l) { if (a.lane != null) metti(`l${this.io}-${a.lane}`, a, '#ffe2a0'); else if (a.bersagli.length) metti(chiaveB(a.bersagli[0]), a, '#ffe2a0'); }
     if (f.cr && this.puoAttaccare && !f.cr.mal) { const lanes = f.cr.keyword.includes('Furtivo') ? [0, 1, 2] : [f.cr.lane]; metti('g' + (1 - this.io), 'attacco', '#ff7a5a'); for (const i of lanes) { metti(`l${1 - this.io}-${i}`, 'attacco', '#ff7a5a'); for (const c of this.vista.giocatori[1 - this.io].lane[i].strutture) metti('u' + c.uid, 'attacco', '#ff7a5a'); } }
     T.conMira = !!T.k && l.some((a) => a.lane == null && a.bersagli.length); for (const [k, c] of T.colori) this.illumina(k, c); if (T.k) { T.k.e.classList.add('presa'); this.r.classList.add('porta'); } this.frecce.metti('trascina', () => (T.uid != null ? this.schermoDi(T.uid) : T.k.e.classList.contains('mira') ? this.centro(this.lato(this.io, '.ritratto')) : null), () => T.p, f.cr ? 'attacco' : 'magia'); this.aiuto(T.k && !T.valide.size ? 'Lascia la carta sul tavolo per giocarla' : '');
   }
@@ -336,9 +336,11 @@ export class Partita {
   menuPartita() { const d = this.domanda; const e = this.dialogo({ titolo: 'Pausa', opzioni: [{ testo: 'Riprendi', f: () => { this.chiudiDialogo(); if (d) this.chiedi(d); } }, { testo: 'Arrenditi', f: () => { this.chiudiDialogo(); this.domanda = null; this.spegni(); this.arbitro.arrendi(); } }] }); e.querySelector('.corpo').append(el('<label class="volume">Volume <input type="range" min="0" max="1" step="0.05"></label>')); const i = e.querySelector('input'); import('../suoni.js').then((s) => { i.value = s.opzioni.volume; i.oninput = () => s.volume(Number(i.value)); }); }
   async finale(f) {
     this.spegni(); this.pulsanti(); this.r.classList.remove('aspetta', 'in-lotta'); const vinto = f.vincitore === this.io, pari = f.vincitore == null; suona(vinto ? 'victory' : 'defeat'); await attendi(500);
-    const e = el(`<div class="velo finale ${vinto ? 'vinto' : 'perso'}"><div class="esito"><u class="medaglia" style="${volto(this.ritratti[pari || vinto ? this.io : 1 - this.io], 1, 1.7)}"></u><h1>${pari ? 'Pareggio' : vinto ? 'Vittoria!' : 'Sconfitta'}</h1><p>${f.motivo === 'resa' ? (vinto ? 'L’avversario si è arreso' : 'Ti sei arreso') : `Turno ${f.turni}`}</p><div class="scelte"><button class="opz ancora"><span>Rivincita</span></button><button class="opz menu"><span>Menu</span></button></div></div></div>`);
-    if (vinto) for (let i = 0; i < 60; i++) e.prepend(el(`<i class="coriandolo" style="left:${Math.random() * 100}%;--d:${(Math.random() * 2.4).toFixed(2)}s;--v:${(2.6 + Math.random() * 2.4).toFixed(2)}s;--c:${['#ffd34d', '#ff7a7a', '#7fdc5a', '#b48bff', '#6fc7ff'][i % 5]};--g:${Math.round(Math.random() * 720)}deg"></i>`)); this.r.append(e); requestAnimationFrame(() => e.classList.add('su')); e.querySelector('.ancora').onclick = () => this.alTermine('ancora', f); e.querySelector('.menu').onclick = () => this.alTermine('menu', f);
+    const e = el(`<div class="velo finale ${vinto ? 'vinto' : 'perso'}"><div class="esito"><u class="medaglia" style="${volto(this.ritratti[pari || vinto ? this.io : 1 - this.io], 1, 1.7)}"></u><h1>${pari ? 'Pareggio' : vinto ? 'Vittoria!' : 'Sconfitta'}</h1><p>${f.motivo === 'resa' ? (vinto ? 'L’avversario si è arreso' : 'Ti sei arreso') : `${perche(f.motivo)}Turno ${f.turni}`}</p><div class="scelte"><button class="opz ancora"><span>Rivincita</span></button><button class="opz menu"><span>Menu</span></button></div></div></div>`);
+    if (vinto) for (let i = 0; i < 60; i++) e.prepend(el(`<i class="coriandolo" style="left:${Math.random() * 100}%;--d:${(Math.random() * 2.4).toFixed(2)}s;--v:${(2.6 + Math.random() * 2.4).toFixed(2)}s;--g:${Math.round(Math.random() * 720)}deg"></i>`)); this.r.append(e); requestAnimationFrame(() => e.classList.add('su')); e.querySelector('.ancora').onclick = () => this.alTermine('ancora', f); e.querySelector('.menu').onclick = () => this.alTermine('menu', f);
   }
 }
+/* il motivo si dice solo quando non è la vita a zero */
+function perche(m = '') { if (m.startsWith('1.11')) return 'Il mazzo è finito. '; const x = /^1\.2: (.*)$/.exec(m); return x ? pulisci(x[1]) + '. ' : ''; }
 function chiaveB(b) { return !b ? '' : b.uid != null ? 'u' + b.uid : b.giocatore != null ? 'g' + b.giocatore : 'p' + b.pila; }
 function costoHtml(c) { return `<span class="prezzo">${Object.entries(c).map(([k, n]) => (ORDINE.includes(k) ? gemma(k, n) : `<b>${n} ${k}</b>`)).join('')}</span>`; }

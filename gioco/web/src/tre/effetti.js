@@ -1,10 +1,9 @@
-// Effetti da cartone: sbuffi di fumo, scintille, stelle d'impatto, sfere di magia, anelli di luce.
+// Effetti: polvere di pigmento, faville, pennellate di luce, magie in volo.
 import * as THREE from 'three';
 import { anima, mescola } from './anima.js';
-import { TEMPO } from './materiali.js';
-import { PUNTO } from './terra.js';
+import { PUNTO, TEMPO } from './tele.js';
 
-export const COLORI = { Sangue: ['#ff5a5a', '#ffb199'], Luce: ['#ffd75a', '#fff6cf'], Meccanico: ['#ff9a4a', '#ffd9a6'], Mente: ['#b07bff', '#e6d0ff'], Botanico: ['#7fdc5a', '#e0ffb0'], Generico: ['#8fd3ff', '#eaf7ff'] };
+export const COLORI = { Sangue: ['#e2483f', '#ff9a7a'], Luce: ['#ffcf6a', '#fff1cc'], Meccanico: ['#e8894a', '#ffd2a0'], Mente: ['#9a7be8', '#d9ccff'], Botanico: ['#7fc26a', '#d6f0b0'], Generico: ['#9db4cc', '#e6eef6'] };
 
 /* Scintille: un anello di punti riusati, tutto il moto è nello shader. */
 export class Scintille {
@@ -17,13 +16,13 @@ export class Scintille {
         void main(){ float t=(uTempo-dati.x)/dati.y; vA=t<0.0||t>1.0?0.0:1.0; float s=t*dati.y; float tipo=floor(dati.w); float grav=tipo>1.5?-0.6:3.6; vec3 p=position+vel*(1.0-exp(-s*2.6))/2.6*1.6; p.y-=grav*s*s*0.5; vC=col; vF=tipo; vG=uTempo*3.0+dati.x*20.0;
         float g=tipo>1.5?sin(min(t,1.0)*3.14):1.0-t*t; vec4 c=modelViewMatrix*vec4(p,1.0); gl_Position=vA>0.0?projectionMatrix*c:vec4(2.0,2.0,2.0,1.0); gl_PointSize=dati.z*g*px*2.0/-c.z; }`,
       fragmentShader: `varying vec3 vC; varying float vA,vF,vG; void main(){ vec2 q=gl_PointCoord*2.0-1.0; float d=length(q); float a;
-        if(vF<0.5){ a=1.0-smoothstep(0.80,0.92,d); } else if(vF<1.5){ float an=atan(q.y,q.x)+vG; float r=0.42+0.5*pow(abs(cos(an*2.5)),2.4); a=1.0-smoothstep(r-0.05,r,d); } else { a=(1.0-smoothstep(0.1,1.0,d))*0.9; }
+        if(vF<0.5){ a=(1.0-smoothstep(0.2,1.0,d)); } else if(vF<1.5){ float co=cos(vG),si=sin(vG); vec2 f=mat2(co,-si,si,co)*q; a=1.0-smoothstep(0.7,1.0,length(f*vec2(1.0,2.6+1.8*sin(vG*2.3)))); } else { a=(1.0-smoothstep(0.1,1.0,d))*0.9; }
         if(a<0.02) discard; vec3 c=mix(vC,vec3(1.0,1.0,0.94),(1.0-smoothstep(0.0,0.55,d))*0.75); gl_FragColor=vec4(c,a);
         #include <colorspace_fragment>
         }` });
     this.o = new THREE.Points(g, m); this.o.frustumCulled = false; this.o.renderOrder = 20; this.c = new THREE.Color();
   }
-  /* tipo: 0 pallini, 1 stelline, 2 lucciole che salgono */
+  /* tipo: 0 faville, 1 scaglie d'oro, 2 lucciole che salgono */
   spruzza(p, { n = 24, colori = COLORI.Generico, forza = 3, su = 2.4, vita = 0.7, r = 0.09, tipo = 0, largo = 0.1, dir = null } = {}) {
     for (let k = 0; k < n; k++) {
       const i = this.i; this.i = (this.i + 1) % this.n; const a = Math.random() * 6.283, q = Math.sqrt(Math.random());
@@ -35,47 +34,33 @@ export class Scintille {
   }
 }
 
-/* Sbuffo: palle di fumo bianche con contorno, che si gonfiano e spariscono. */
-const palla = new THREE.IcosahedronGeometry(1, 3);
-const fumo = (c, o) => new THREE.ShaderMaterial({ transparent: true, uniforms: { c: { value: new THREE.Color(c) }, o: { value: new THREE.Color(o) }, k: { value: 0 } },
-  vertexShader: 'varying vec3 vN; void main(){ vN=normalize(normalMatrix*mat3(instanceMatrix)*normal); gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.0); }',
-  fragmentShader: `varying vec3 vN; uniform vec3 c,o; uniform float k; void main(){ vec3 n=normalize(vN); float l=dot(n,normalize(vec3(-0.45,0.75,0.5))); vec3 x=mix(o,c,smoothstep(0.02,0.12,l)); x=mix(o*0.62,x,smoothstep(0.22,0.30,n.z)); float buco=smoothstep(k-0.02,k+0.02,(l*0.5+0.5)); if(k>0.01&&buco<0.5) discard; gl_FragColor=vec4(x,1.0);
-  #include <colorspace_fragment>
-  }` });
-export function sbuffo(scena, p, { r = 0.55, n = 9, ms = 620, c = '#fffdf6', o = '#b7b3e6', alto = 0.25 } = {}) {
-  const m = new THREE.InstancedMesh(palla, fumo(c, o), n); const q = [...Array(n)].map((_, i) => { const a = i / n * 6.283 + Math.random() * 0.5; const d = i < 2 ? 0.1 : 0.55 + Math.random() * 0.5; return { x: Math.cos(a) * d * r, z: Math.sin(a) * d * r, y: alto * (0.3 + Math.random()), s: r * (0.32 + Math.random() * 0.3), g: Math.random() * 0.2 }; });
-  const M = new THREE.Matrix4(); m.position.copy(p); m.frustumCulled = false; m.renderOrder = 5; scena.add(m);
-  return anima(ms, (t, tt) => { q.forEach((b, i) => { const s = b.s * Math.min(1, (tt + 0.12) * 5) * (1 - 0.35 * tt); M.makeScale(s, s, s).setPosition(b.x * (0.5 + 1.5 * t), b.y + t * 0.45 * (1 + b.g), b.z * (0.5 + 1.5 * t)); m.setMatrixAt(i, M); }); m.instanceMatrix.needsUpdate = true; m.material.uniforms.k.value = Math.max(0, (tt - 0.35) / 0.65); }, 'esce')
-    .then(() => { scena.remove(m); m.material.dispose(); m.dispose(); });
-}
-
-/* Lampo d'impatto: stella bianca e gialla rivolta alla camera. */
+/* Pigmento: una nuvola di polvere di colore che si apre e si posa. */
 const piano = new THREE.PlaneGeometry(2, 2);
-export function impatto(scena, camera, p, { s = 0.9, c = '#ffd34d', ms = 260 } = {}) {
-  const m = new THREE.Mesh(piano, new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { k: { value: 0 }, c: { value: new THREE.Color(c) }, g: { value: Math.random() * 6 } }, vertexShader: 'varying vec2 v; void main(){ v=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-    fragmentShader: `varying vec2 v; uniform float k,g; uniform vec3 c; void main(){ float d=length(v), a=atan(v.y,v.x)+g; float p=abs(fract(a*1.2732)-0.5)*2.0; float q=abs(fract(a*1.2732+0.5)-0.5)*2.0; float r=mix(0.36,0.98,pow(p,3.0)); r=max(r,mix(0.30,0.66,pow(q,3.0))); r*=0.55+0.45*k; float dentro=1.0-smoothstep(r-0.02,r,d); float buco=smoothstep(k*1.25-0.45,k*1.25-0.38,d/r); float al=dentro*buco; if(al<0.02) discard; vec3 x=mix(vec3(1.0,1.0,0.95),c,smoothstep(0.42,0.5,d/r)); x=mix(x,vec3(0.17,0.08,0.22),smoothstep(0.90,0.93,d/r)); gl_FragColor=vec4(x,al);
+const RUMORINO = 'float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float o(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }';
+export function sbuffo(scena, p, { r = 0.55, ms = 900, c = '#cbb894', alfa = 0.42 } = {}) {
+  const m = new THREE.Mesh(piano, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: 0 }, c: { value: new THREE.Color(c) }, g: { value: Math.random() * 40 }, al: { value: alfa } }, vertexShader: 'varying vec2 v; void main(){ v=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: `varying vec2 v; uniform float k,g,al; uniform vec3 c; ${RUMORINO} void main(){ float d=length(v); float n=o(v*3.0+g)*0.6+o(v*7.0+g*2.0)*0.4; float a=smoothstep(1.0,0.15,d+n*0.55*(0.4+k))*(1.0-k)*al; gl_FragColor=vec4(c,a*smoothstep(0.0,0.4,n+0.3-k*0.3));
     #include <colorspace_fragment>
     }` }));
-  m.position.copy(p); m.quaternion.copy(camera.quaternion); m.renderOrder = 30; scena.add(m);
-  return anima(ms, (t) => { m.material.uniforms.k.value = t; m.scale.setScalar(s * (0.6 + 0.6 * t)); }, 'esce').then(() => { scena.remove(m); m.material.dispose(); });
+  m.position.copy(p); m.rotation.x = -Math.PI / 2 + 0.5; m.renderOrder = 7; scena.add(m);
+  return anima(ms, (t) => { m.material.uniforms.k.value = t; m.scale.setScalar(r * (1.1 + 2.1 * t)); m.position.y = p.y + t * 0.18; }, 'esce').then(() => { scena.remove(m); m.material.dispose(); });
 }
 
-/* Una sfera di magia che vola ad arco lasciando una scia. */
-const mOrbe = (c) => new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color(c) } }, vertexShader: 'varying vec3 n; void main(){ n=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'varying vec3 n; uniform vec3 c; void main(){ float f=normalize(n).z; vec3 x=mix(c*0.55,c,smoothstep(0.25,0.35,f)); x=mix(x,vec3(1.0,1.0,0.96),smoothstep(0.72,0.80,f)); gl_FragColor=vec4(x,1.0);\n#include <colorspace_fragment>\n}' });
-export async function lancia(scena, scintille, da, a, colori, { ms = 520, arco = 2.4, r = 0.2 } = {}) {
-  const m = new THREE.Mesh(palla, mOrbe(colori[0])); m.scale.setScalar(r); scena.add(m); let ultimo = 0; const p = new THREE.Vector3();
-  await anima(ms, (t, tt) => { p.lerpVectors(da, a, t); p.y += Math.sin(t * Math.PI) * arco; m.position.copy(p); m.scale.setScalar(r * (1 + 0.15 * Math.sin(tt * 40))); if (tt - ultimo > 0.03) { ultimo = tt; scintille.spruzza(p, { n: 3, colori, forza: 0.5, su: 0.3, vita: 0.5, r: 0.08, tipo: 2 }); } }, 'dolce');
+/* L'impatto: tre pennellate di luce che si incrociano. */
+export function impatto(scena, camera, p, { s = 1.1, c = '#ffcf8a', ms = 380 } = {}) {
+  const m = new THREE.Mesh(piano, new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { k: { value: 0 }, c: { value: new THREE.Color(c) }, g: { value: Math.random() * 3.1 } }, vertexShader: 'varying vec2 v; void main(){ v=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: `varying vec2 v; uniform float k,g; uniform vec3 c; ${RUMORINO} float taglio(vec2 q,float a){ q=mat2(cos(a),-sin(a),sin(a),cos(a))*q; float l=1.0-smoothstep(0.55,1.0,abs(q.x)); float w=0.075*(1.0-abs(q.x))*(1.0-k); float r=o(vec2(q.x*5.0,q.y*60.0)); return l*smoothstep(w,0.0,abs(q.y)+r*0.025); }
+    void main(){ float t=taglio(v,g)+taglio(v,g+1.9)*0.7+taglio(v,g+0.8)*0.45; float d=length(v); float al=exp(-d*5.5)*(1.0-k)*0.9; gl_FragColor=vec4((c*(t+al)+vec3(1.0)*t*0.5)*(1.0-k*k),1.0); }` }));
+  m.position.copy(p); m.quaternion.copy(camera.quaternion); m.renderOrder = 30; scena.add(m);
+  return anima(ms, (t) => { m.material.uniforms.k.value = t; m.scale.setScalar(s * (0.8 + 0.5 * t)); }, 'esce').then(() => { scena.remove(m); m.material.dispose(); });
+}
+
+/* Una magia in volo: un grumo di luce con la scia di polvere. */
+export async function lancia(scena, scintille, da, a, colori, { ms = 560, arco = 2.2, r = 0.55 } = {}) {
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: lume(), color: colori[0], blending: THREE.AdditiveBlending, depthTest: false, transparent: true })); m.scale.setScalar(r); m.renderOrder = 29; scena.add(m); let ultimo = 0; const p = new THREE.Vector3();
+  await anima(ms, (t, tt) => { p.lerpVectors(da, a, t); p.y += Math.sin(t * Math.PI) * arco; m.position.copy(p); m.scale.setScalar(r * (1 + 0.25 * Math.sin(tt * 30))); if (tt - ultimo > 0.018) { ultimo = tt; scintille.spruzza(p, { n: 4, colori, forza: 0.35, su: 0.2, vita: 0.7, r: 0.055, tipo: 2 }); } }, 'dolce');
   scena.remove(m); m.material.dispose();
 }
+let tLume = null; function lume() { if (!tLume) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(0.25, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); tLume = new THREE.CanvasTexture(c); } return tLume; }
 
-/* Anello luminoso sotto una figura o attorno a un'isola. */
-export function anello({ rx = 0.6, rz = 0.5, quadro = 0, spess = 0.09 } = {}) {
-  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uTempo: TEMPO, c: { value: new THREE.Color('#fff') }, al: { value: 0 }, d: { value: new THREE.Vector4(rx, rz, quadro, spess) } },
-    vertexShader: 'varying vec2 v; void main(){ v=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-    fragmentShader: `varying vec2 v; uniform float uTempo,al; uniform vec3 c; uniform vec4 d; void main(){ vec2 q=abs(v)-(d.xy-vec2(d.z)); float s=d.z>0.0?length(max(q,0.0))+min(max(q.x,q.y),0.0)-d.z:(length(v/d.xy)-1.0)*min(d.x,d.y); float w=d.w; float on=sin(atan(v.y,v.x)*8.0+uTempo*3.0)*0.012; float l=1.0-smoothstep(w*0.5,w*0.62,abs(s+on)); float al2=exp(-abs(s)*5.5/(w*6.0))*0.55; float dentro=s<0.0?0.13:0.0; float a=max(l,al2+dentro)*al*(0.86+0.14*sin(uTempo*4.0)); gl_FragColor=vec4(mix(c,vec3(1.0),l*0.45),a);
-    #include <colorspace_fragment>
-    }` });
-  const e = 0.9; const g = new THREE.PlaneGeometry((rx + e) * 2, (rz + e) * 2).rotateX(-Math.PI / 2); const o = new THREE.Mesh(g, m); o.renderOrder = 3; o.visible = false;
-  o.accendi = (colore, alfa = 1) => { o.visible = !!colore; if (colore) { m.uniforms.c.value.set(colore); m.uniforms.al.value = alfa; } }; return o;
-}
 export { mescola };

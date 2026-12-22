@@ -49,7 +49,7 @@ if (!PACCHI) copia(path.join(QUI, 'arte'), path.join(DIST, 'arte'));
 else {
   fs.mkdirSync(path.join(DIST, 'arte')); const file = fs.readdirSync(path.join(QUI, 'arte')).sort();
   const pacco = (nome, k, l) => fs.writeFileSync(path.join(DIST, 'arte', nome + '.json'), JSON.stringify(Object.fromEntries(l.map((f) => [f.replace(`.${k}.webp`, ''), fs.readFileSync(path.join(QUI, 'arte', f)).toString('base64')]))));
-  pacco('piccole', 'p', file.filter((f) => f.endsWith('.p.webp'))); const g = file.filter((f) => f.endsWith('.g.webp'));
+  pacco('piccole', 'p', file.filter((f) => f.endsWith('.p.webp'))); pacco('rilievi', 'r', file.filter((f) => f.endsWith('.r.webp'))); const g = file.filter((f) => f.endsWith('.g.webp'));
   for (let i = 0; i < PACCHI; i++) pacco(`grandi-${i}`, 'g', g.filter((_, n) => n % PACCHI === i));
 }
 copia(path.join(QUI, 'suoni'), path.join(DIST, 'suoni'));
@@ -57,12 +57,11 @@ copia(path.join(QUI, 'suoni'), path.join(DIST, 'suoni'));
 const PROVE = process.argv.includes('--servi') || process.argv.includes('--prove');
 copia(path.join(QUI, 'pubblico'), DIST, (x) => PROVE || path.basename(x) === 'index.html');
 if (PACCHI) { const f = path.join(DIST, 'index.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</title>', `</title>
-<meta name="claude:search" content="Paesaggio, gioco di carte in italiano per una persona contro il computer. Si schierano creature, strutture e magie su tre isole volanti in stile cartone animato, si attacca in tre lane e si costruiscono i mazzi. Menu con partita contro l'AI e creazione del mazzo. Somiglia a Hearthstone, Magic Arena e Card Wars.">`)); }
+<meta name="claude:search" content="Paesaggio, gioco di carte in italiano per una persona contro il computer. Ogni terreno è un dipinto che diventa palcoscenico: si schierano creature, strutture e magie, si attacca in tre lane e si costruiscono i mazzi. Menu con partita contro l'AI e creazione del mazzo. Somiglia a Hearthstone, Magic Arena e Card Wars.">`)); }
 const comuni = { bundle: true, define: { __PACCHI__: String(PACCHI) }, format: 'esm', target: 'es2022', minify: !process.argv.includes('--servi'), outdir: DIST,
-  loader: { '.woff2': 'file', '.woff': 'empty', '.glsl': 'text' }, logLevel: 'warning' };
+  loader: { '.woff2': 'file', '.webp': 'file', '.woff': 'empty', '.glsl': 'text' }, logLevel: 'warning' };
 await build({ ...comuni, entryPoints: { 'motore.worker': path.join(QUI, 'src/motore.worker.js') },
   external: ['node:*', 'fs', 'path', 'url', 'crypto', 'child_process', 'vm', 'ws'] });
-await build({ ...comuni, entryPoints: { 'forgia.worker': path.join(QUI, 'src/tre/forgia.worker.js') } });
 const ingressi = fs.readdirSync(path.join(QUI, 'src')).filter((f) => /^pagina-.*\.js$/.test(f) && (PROVE || f === 'pagina-gioco.js'));
 await build({ ...comuni, entryPoints: Object.fromEntries(ingressi.map((f) => [f.replace(/^pagina-|\.js$/g, ''), path.join(QUI, 'src', f)])) });
 console.log('costruito in', DIST);
