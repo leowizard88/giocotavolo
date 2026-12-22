@@ -2,7 +2,7 @@
 import sys,json,gzip,os,shutil,subprocess,statistics as st
 S='/tmp/claude-0/s/475558273037/scratchpad/'; D=S+'pdfd/'; fin=sys.argv[1]
 w=lambda n,x: json.dump(x,open(D+n+'.json','w'),ensure_ascii=False)
-prove=['v0.comp','t1.comp','r1.comp','r1b.sv','r1cap.sv','r1lane.sv','r1neu.sv','rad0.sv','rad1.sv','r1v26.sv','r1v30.sv','r1st.sv','r1np.sv','r1m6.sv','r1base.sv','a_rip.sv','a_tutto.sv','a_noM.sv','a_noC.sv','a_noT.sv','a_notesti.sv','a_norad.sv']
+prove=['v0.comp','t1.comp','r1.comp','r1b.sv','r1cap.sv','r1lane.sv','r1neu.sv','rad0.sv','rad1.sv','r1v26.sv','r1v30.sv','r1st.sv','r1np.sv','r1m6.sv','r1base.sv','a_rip.sv','a_tutto.sv','a_noM.sv','a_chiesto.sv','a_noC.sv','a_noT.sv','a_notesti.sv','a_norad.sv']
 finale=['prima','dopo','prima.comp','dopo.comp','prima.mc','dopo.mc']
 def gira(out,nomi): subprocess.run([sys.executable,S+'riassumi.py',out]+nomi,check=True)
 gira(S+'prove.json',prove)

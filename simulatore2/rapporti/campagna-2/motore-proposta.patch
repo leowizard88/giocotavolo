@@ -25,13 +25,13 @@ diff -ru a/simulatore2/paesaggio/carte/mente.py b/simulatore2/paesaggio/carte/me
  
 diff -ru a/simulatore2/paesaggio/carte/omini.py b/simulatore2/paesaggio/carte/omini.py
 --- a/simulatore2/paesaggio/carte/omini.py	2026-12-21 22:41:35.569996111 +0000
-+++ b/simulatore2/paesaggio/carte/omini.py	2026-12-22 01:55:01.843129937 +0000
++++ b/simulatore2/paesaggio/carte/omini.py	2026-12-22 04:33:00.195323420 +0000
 @@ -71,7 +71,7 @@
  def _cava():
      def produce(p, t, ev):
          if ev.dati["giocatore"] == t.controllore:
 -            abilita.crea_cristalli(p, t.controllore, 1, "cava")
-+            abilita.crea_cristalli(p, t.controllore, 2 if __import__("os").environ.get("TESTI") else 1, "cava")
++            abilita.crea_cristalli(p, t.controllore, 2 if __import__("os").environ.get("TESTI") == "1" else 1, "cava")
  
      def in_piu(p, t, ev):
          if ev.dati["giocatore"] == t.controllore and ev.dati["origine"] != "cava":
@@ -46,7 +46,7 @@ diff -ru a/simulatore2/paesaggio/carte/omini.py b/simulatore2/paesaggio/carte/om
          else:
 diff -ru a/simulatore2/paesaggio/carte/pool.py b/simulatore2/paesaggio/carte/pool.py
 --- a/simulatore2/paesaggio/carte/pool.py	2026-12-22 03:19:34.156117750 +0000
-+++ b/simulatore2/paesaggio/carte/pool.py	2026-12-22 03:21:12.828734832 +0000
++++ b/simulatore2/paesaggio/carte/pool.py	2026-12-22 04:33:00.196327025 +0000
 @@ -592,6 +592,8 @@
  
  def _giardini_mantenimento(p, t):
@@ -60,7 +60,7 @@ diff -ru a/simulatore2/paesaggio/carte/pool.py b/simulatore2/paesaggio/carte/poo
          g, i = _lane_di(p, t)
          if g is None or ev.dati["giocatore"] != g:
              return
-+        if __import__("os").environ.get("TESTI"):                   # proposta: solo 1 vita
++        if __import__("os").environ.get("TESTI") == "1":            # proposta: solo 1 vita
 +            perdi_vita(p, g, 1)
 +            return
          opzioni = ["vita"]

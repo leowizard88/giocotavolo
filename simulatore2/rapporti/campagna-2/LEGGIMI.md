@@ -29,6 +29,7 @@ Le varianti si accendono con variabili d'ambiente:
 * `INIZ=neutro`: tutti partono dalla Radura (Terreno senza testo, 2 mana dell'elemento, 2 slot).
 * `BIGEB=lane`: il bonus di Big EB 7600 vale solo nella sua lane.
 * `TESTI=1`: testi nuovi di Rovine proibite, Pianura lancinante, Fiume di sangue, Cava di cristalli, Omino divertente.
+* `TESTI=4`: solo i testi da approvare (Pianura lancinante, Fiume di sangue, Omino divertente), senza i due facoltativi. Con `BIGEB=lane` e `r5noM.json` è il pacchetto esatto da approvare (`a_chiesto`).
 
 ## Rifare la verifica
 

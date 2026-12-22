@@ -141,7 +141,7 @@ def riga_carta(n):
     s0, s1 = f'{c["attacco"]}/{c["vita"]}' if crea else "", f'{q.get("attacco", c["attacco"])}/{q.get("vita", c["vita"])}' if crea else ""
     gr = lambda a, b: f"<b>{b}</b>" if a != b else b
     return [n, costo(c["costo"]), gr(c["costo"], nc) if False else (f"<b>{costo(nc)}</b>" if nc != c["costo"] else costo(nc)), s0, gr(s0, s1), num(va) if va is not None else "", num(vb) if vb is not None else ""]
-for titolo, filtro in (("Creature troppo forti", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["giu"]), ("Creature troppo deboli", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["su"]), ("Ritocchi facoltativi: Magie, reliquie e Strutture", lambda n: CAT[n]["tipo"] not in ("Creatura", "Terreno"))):
+for titolo, filtro in (("Creature da indebolire", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["giu"]), ("Creature da rinforzare", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["su"]), ("Ritocchi facoltativi: Magie, reliquie e Strutture", lambda n: CAT[n]["tipo"] not in ("Creatura", "Terreno"))):
     ns = sorted((n for n in PRO if CAT[n]["tipo"] != "Terreno" and filtro(n)), key=lambda n: (E.index(CAT[n]["identita"][0]) if CAT[n]["identita"] else 9, n))
     if not ns: continue
     agg(p(titolo, H2))
@@ -180,7 +180,7 @@ for n in sorted(CAT, key=lambda n: (E.index(CAT[n]["identita"][0]) if CAT[n]["id
     c = CAT[n]; a, ma = valore("prima", n); b, mb = valore("dopo", n)
     if c["token"] or (a is None and b is None): continue
     uso = R["dopo"]["uso"].get(n) or R["prima"]["uso"].get(n)
-    righe.append([n + (" *" if n in PRO else ""), ident(n), c["tipo"].replace("Magia ", "").capitalize(), num(a) + f" ±{num(ma, 1, False)}" if a is not None else "", num(b) + f" ±{num(mb, 1, False)}" if b is not None else "", perc(uso, 0) if uso is not None else ""])
+    righe.append([n + (" *" if n in PRO or n in {x[0] for x in R["testi_carte"]} else ""), ident(n), c["tipo"].replace("Magia ", "").capitalize(), num(a) + f" ±{num(ma, 1, False)}" if a is not None else "", num(b) + f" ±{num(mb, 1, False)}" if b is not None else "", perc(uso, 0) if uso is not None else ""])
 agg(tabella(["Carta", "Elemento", "Tipo", "Valore oggi", "Valore dopo", "Giocata"], righe, [0.35, 0.18, 0.13, 0.125, 0.125, 0.09], centro=(3, 4, 5), piccola=True))
 
 Documento(USCITA, "Paesaggio, analisi di bilanciamento").build(F)

@@ -13,5 +13,6 @@ un a_noC r5noC r5 531 lane 1
 un a_noT r5noT r5 531 lane 1
 un a_notesti r5 r5 531 "" ""
 echo fine >> $S/ablazione.txt
+un a_chiesto r5noM r5 531 lane 4
 export -n INIZ; unset INIZ; un a_norad r5 r5ini 531 lane 1
 echo fine2 >> $S/ablazione.txt
