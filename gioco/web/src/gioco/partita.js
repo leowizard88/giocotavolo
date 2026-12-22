@@ -108,6 +108,8 @@ export class Partita {
   async danno(d) {
     const f = d.fonte, b = d.bersaglio; const fig = this.t.figure.get(f?.uid); const lotta = this.vista.fase === 'combattimento';
     if (lotta && fig?.tipo === 'creatura' && f.g === this.vista.di_turno && !this.combattuto.has(f.uid) && this.t.figure.has(b?.uid)) { this.combattuto.add(f.uid); this.frecce.togli('n' + f.uid); this.r.classList.add('in-lotta'); await this.t.attacca(f.uid, b.uid, () => { this.numeroSu(b.uid, -d.quantita); this.t.colpita(b.uid); }); return; }
+    // il difensore colpisce un attaccante che non ha ancora fatto danni (attacco 0, o il difensore ha Primo colpo): lo scatto è comunque dell'attaccante
+    if (lotta && fig?.tipo === 'creatura' && f.g !== this.vista.di_turno && b?.g === this.vista.di_turno && !this.combattuto.has(b.uid) && this.t.figure.get(b.uid)?.tipo === 'creatura') { this.combattuto.add(b.uid); this.frecce.togli('n' + b.uid); this.r.classList.add('in-lotta'); await this.t.attacca(b.uid, f.uid, () => { this.numeroSu(b.uid, -d.quantita); }); await this.t.colpita(b.uid); return; }
     if (!lotta && fig && this.t.figure.has(b?.uid) && f.uid !== b.uid) await this.t.magia(this.t.puntoDi(f.uid), this.t.puntoDi(b.uid), elementiDi(this.cat[f.carta] || {})[0]);
     if (b && this.t.figure.has(b.uid)) { this.numeroSu(b.uid, -d.quantita); suona('damage', { v: 0.8 }); await this.t.colpita(b.uid); } else await attendi(120);
   }
