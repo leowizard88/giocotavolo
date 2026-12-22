@@ -39,11 +39,13 @@ fs.mkdirSync(DIST, { recursive: true });
 motore();
 copia(path.join(QUI, 'node_modules/pyodide'), path.join(DIST, 'pyodide'),
   (x) => /(pyodide\.asm\.(mjs|wasm)|pyodide-lock\.json|python_stdlib\.zip)$/.test(x));
+copia(path.join(QUI, 'arte'), path.join(DIST, 'arte'));
 if (fs.existsSync(path.join(QUI, 'pubblico'))) copia(path.join(QUI, 'pubblico'), DIST);
 const comuni = { bundle: true, format: 'esm', target: 'es2022', minify: !process.argv.includes('--servi'), outdir: DIST,
   loader: { '.woff2': 'file', '.woff': 'empty', '.glsl': 'text' }, logLevel: 'warning' };
 await build({ ...comuni, entryPoints: { 'motore.worker': path.join(QUI, 'src/motore.worker.js') },
   external: ['node:*', 'fs', 'path', 'url', 'crypto', 'child_process', 'vm', 'ws'] });
+await build({ ...comuni, entryPoints: { 'forgia.worker': path.join(QUI, 'src/tre/forgia.worker.js') } });
 const ingressi = fs.readdirSync(path.join(QUI, 'src')).filter((f) => /^pagina-.*\.js$/.test(f));
 await build({ ...comuni, entryPoints: Object.fromEntries(ingressi.map((f) => [f.replace(/^pagina-|\.js$/g, ''), path.join(QUI, 'src', f)])) });
 console.log('costruito in', DIST);

@@ -1,0 +1,39 @@
+// Una carta come elemento della pagina. Tutte le misure sono in em: la grandezza si decide con font-size (1em = 1/25 della larghezza).
+import { cornice, EL, gemma, haIcona, icona, nastro, ORDINE, quadrante, tipoIcona } from './disegni.js';
+import ARTE from './dati/arte.json';
+
+export const elementiDi = (c) => { const e = ORDINE.filter((x) => (c.identita || []).includes(x)); return e.length ? e.slice(0, 2) : ['Generico']; };
+export const urlArte = (nome, k = 'g') => (ARTE[nome] ? `arte/${ARTE[nome].f}.${k}.webp` : '');
+
+const TITOLI = /(Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Studia [^—:]+?|Reliquia|Oggetto|Trappola|Incantesimo|Coperta|Scoperta|Leggendaria|Fede)(?=\s*(?:—|:|\.))/g;
+const PAROLE = ['Indistruttibile', 'Primo colpo', 'Doppio colpo', 'Sorpassare', 'Trascendenza', 'Furtivo', 'Letale', 'Drenaggio', 'Ossessione', 'Incorruttibile', 'Marino', 'Furiosa', 'Viaggiare', 'Pacifizzata', 'Rianimare', 'Dolore'];
+const RE_PAROLE = new RegExp(`\\b(${PAROLE.join('|')})\\b`, 'g');
+const pulisci = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+export function testoRicco(t) {
+  return pulisci(t).split(/(?<=\.)\s+(?=(?:Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Studia )[^.]{0,60}?(?:—|:))/).map((p) => `<span class="riga">${p.replace(/^Leggendaria\.\s*/, '').replace(TITOLI, '<b>$1</b>').replace(/\s+—\s+/g, ': ').replace(/<\/b>:\s*:/g, '</b>:').replace(RE_PAROLE, '<i class="kw">$1</i>')}</span>`).join('');
+}
+/* dove finisce l'illustrazione (su 700) e grandezza del testo, secondo quanto c'è da scrivere */
+function misure(c) {
+  const n = c.testo.length + (c.tipo === 'Terreno' ? 78 : 0) + 24 * (c.testo.match(/(?<=\.)\s+(?=Innesco|Continuo|Attivata)/g) || []).length; const v = n <= 55 ? [500, 1.22] : n <= 110 ? [470, 1.2] : n <= 170 ? [440, 1.14] : n <= 240 ? [412, 1.06] : n <= 320 ? [388, 1.0] : n <= 400 ? [356, 0.95] : [340, 0.92]; return v;
+}
+/* l'illustrazione: il punto focale sta sempre sull'asse della carta e al centro della parte visibile */
+function posa(nome, giu) {
+  const a = ARTE[nome]; if (!a) return ''; const W = 452, su = 24, vuoto = giu - su; const r = a.w / a.h; let w = Math.max(W, vuoto * r) * 1.02; const dx = Math.abs(a.x - 0.5); if (dx > 0.012) w = Math.max(w, Math.min(1.35, 1 / (1 - 2 * dx)) * W); const cy = su + vuoto * 0.5; w = Math.max(w, vuoto * r * Math.min(1.42, Math.max(1, 0.5 / a.y, 0.5 / (1 - a.y)))); const h = w / r;
+  let x = 250 - a.x * w, y = cy - a.y * h; x = Math.min(24, Math.max(476 - w, x)); y = Math.min(su, Math.max(giu + 4 - h, y));
+  return `left:${(x / 5).toFixed(2)}%;top:${(y / 7).toFixed(2)}%;width:${(w / 5).toFixed(2)}%`;
+}
+export function costoHtml(c) { return ORDINE.slice(0, 5).concat('Generico').filter((e) => c.costo[e]).map((e) => gemma(e, c.costo[e])).join('') || (c.tipo === 'Terreno' ? '' : gemma('Generico', 0)); }
+export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
+  const el = elementiDi(c), [giu, corpo] = misure(c); const d = document.createElement('div'); d.className = `carta ${classe} ${c.leggendaria ? 'leggendaria' : ''}`; d.dataset.nome = c.nome;
+  const cre = c.tipo === 'Creatura', att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita; const seg = (x, b) => (x > b ? 'su' : x < b ? 'giu' : '');
+  const sotto = c.sottotipi.filter((s) => s !== 'Token'); const tipo = c.tipo.replace('Magia normale', 'Magia').replace('Magia ', '').replace(/^./, (x) => x.toUpperCase()); const nl = c.nome.length;
+  const mana = c.tipo === 'Terreno' ? `<div class="c-mana">${Object.entries(c.produzione).map(([e, n]) => Array(n).fill(gemma(e)).join('')).join('') || '<span>nessun mana</span>'}</div>` : '';
+  const slot = c.tipo === 'Terreno' && c.slot ? `<div class="c-slot" title="Spazi per Strutture">${Array(c.slot).fill(icona('Struttura')).join('')}</div>` : '';
+  d.innerHTML = `<div class="c-arte"><img alt="" draggable="false" loading="lazy" src="${urlArte(c.nome, arte)}" style="${posa(c.nome, giu)}"></div><div class="c-cornice" style='background-image:${cornice(el, c.tipo, giu)}'></div>
+    <div class="c-nome" style='top:${((giu - 34) / 7).toFixed(2)}%;background-image:${nastro(el[0], el[1])}'><span style="font-size:${nl > 34 ? 0.98 : nl > 27 ? 1.14 : nl > 21 ? 1.32 : nl > 16 ? 1.52 : 1.7}em">${pulisci(c.nome)}</span></div>
+    <div class="c-testo" style="top:${((giu + 40) / 7).toFixed(2)}%;font-size:${corpo}em"><div>${testoRicco(c.testo)}${mana}</div></div>
+    <div class="c-tipo"><span>${icona(tipoIcona(c.tipo))}${pulisci(cre ? (sotto.filter((s) => s !== 'Leggendaria').join(' ') || 'Creatura') : tipo)}</span></div>
+    <div class="c-costo">${costoHtml(c)}</div>${slot}${cre ? `<div class="c-att">${quadrante('att', att, seg(att, c.attacco))}</div><div class="c-vit">${quadrante('vit', vit, seg(vit, c.vita))}</div>` : ''}${c.leggendaria ? `<div class="c-corona">${icona('Leggendaria')}</div>` : ''}`;
+  return d;
+}
+export { EL, haIcona };

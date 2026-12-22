@@ -8,6 +8,8 @@
     "dev": "node costruisci.mjs --servi"
   },
   "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/grandstander": "^5.3.1",
     "peerjs": "1.5.5",
     "pyodide": "314.0.8",
     "three": "0.188.0"
