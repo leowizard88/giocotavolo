@@ -1,0 +1,267 @@
+{
+ "carte": {
+  "Grande tempio di Akranos": {
+   "produzione": {
+    "Luce": 3
+   }
+  },
+  "Laghetto celeste": {
+   "produzione": {
+    "Luce": 2
+   }
+  },
+  "Monastero di W.B.": {
+   "produzione": {
+    "Luce": 1,
+    "Meccanico": 1
+   }
+  },
+  "Rovine proibite": {
+   "produzione": {
+    "Luce": 3
+   }
+  },
+  "Stazione ferroviaria adiacente": {
+   "produzione": {
+    "Meccanico": 2
+   }
+  },
+  "Yorkweather City": {
+   "produzione": {
+    "Meccanico": 2
+   }
+  },
+  "Neroinina di Gulliver": {
+   "produzione": {
+    "Mente": 3
+   }
+  },
+  "Cava di cristalloidi": {
+   "produzione": {
+    "Mente": 2
+   }
+  },
+  "Citta del risentimento": {
+   "produzione": {
+    "Mente": 2
+   }
+  },
+  "Fiume di sangue": {
+   "produzione": {
+    "Sangue": 3
+   }
+  },
+  "Caveau sinistro": {
+   "produzione": {
+    "Sangue": 2
+   }
+  },
+  "Necropoli": {
+   "produzione": {
+    "Sangue": 2
+   }
+  },
+  "Boschi di sempricerna": {
+   "produzione": {
+    "Botanico": 3
+   }
+  },
+  "Grande tundra piangente": {
+   "produzione": {
+    "Botanico": 3
+   }
+  },
+  "Campi giurati": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Campo agricolo": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Mercato": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Praterie": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Promontorio Fatato": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Cittadella d'argento": {
+   "produzione": {
+    "Generico": 3
+   }
+  },
+  "Lande di cemento": {
+   "produzione": {
+    "Generico": 3
+   }
+  },
+  "Frutteto del tutto": {
+   "produzione": {
+    "Generico": 2
+   }
+  },
+  "Sentiero dei miracoli": {
+   "produzione": {
+    "Generico": 2
+   }
+  },
+  "Sito Test Mine Radnite": {
+   "produzione": {
+    "Meccanico": 2,
+    "Sangue": 2
+   }
+  },
+  "Giardini superiori": {
+   "produzione": {
+    "Botanico": 3
+   }
+  },
+  "Becchino Benson": {
+   "attacco": 1
+  },
+  "Paladino di Combrance": {
+   "attacco": 3,
+   "vita": 3,
+   "costo": {
+    "Luce": 3,
+    "Generico": 2
+   }
+  },
+  "Cannibale di pietra": {
+   "attacco": 2,
+   "costo": {
+    "Generico": 5
+   }
+  },
+  "Cavaliere di Dyo": {
+   "attacco": 1,
+   "costo": {
+    "Generico": 3,
+    "Luce": 1
+   }
+  },
+  "Omino del bene": {
+   "attacco": 2
+  },
+  "Cervo felice": {
+   "attacco": 1,
+   "costo": {
+    "Luce": 2,
+    "Generico": 1
+   }
+  },
+  "Akranos sovrano dei cieli": {
+   "costo": {
+    "Luce": 3,
+    "Generico": 5
+   }
+  },
+  "Mecenate erbivoro": {
+   "attacco": 2,
+   "costo": {
+    "Botanico": 3,
+    "Generico": 1
+   }
+  },
+  "Bolle d'erba": {
+   "attacco": 1
+  },
+  "Urlatore onesto": {
+   "attacco": 1,
+   "costo": {
+    "Luce": 3,
+    "Generico": 1
+   }
+  },
+  "Prototipo Biolib Mk Ultra: Insuccesso": {
+   "attacco": 6,
+   "costo": {
+    "Meccanico": 3
+   }
+  },
+  "Cavaliere di Kryo": {
+   "attacco": 2,
+   "costo": {
+    "Luce": 2,
+    "Generico": 2
+   },
+   "vita": 1
+  },
+  "Omino di cristallo": {
+   "attacco": 1
+  },
+  "Draghetto del frutteto": {
+   "attacco": 3,
+   "costo": {
+    "Botanico": 2,
+    "Generico": 1
+   }
+  },
+  "Fante luriano": {
+   "attacco": 1
+  },
+  "Spinomostro": {
+   "costo": {
+    "Botanico": 4,
+    "Generico": 1
+   }
+  },
+  "Predicatore": {
+   "attacco": 1
+  },
+  "Plasmic": {
+   "attacco": 1
+  },
+  "Piccolo uomo verdura": {
+   "attacco": 1
+  },
+  "Agricoltore solitario": {
+   "attacco": 1
+  },
+  "Big EB 7600": {
+   "produzione": {
+    "Meccanico": 2
+   }
+  },
+  "Ominopoli": {
+   "produzione": {
+    "Mente": 2
+   }
+  },
+  "Ragno delle fogne": {
+   "attacco": 2
+  },
+  "Omino divertente": {
+   "costo": {
+    "Luce": 1,
+    "Generico": 2
+   }
+  },
+  "Omino fantasma": {
+   "attacco": 1
+  },
+  "Fantasma della spazzatura": {
+   "attacco": 2
+  },
+  "Zombo": {
+   "attacco": 1
+  },
+  "Maiale": {
+   "attacco": 2
+  },
+  "Omino blu": {
+   "attacco": 2
+  }
+ }
+}

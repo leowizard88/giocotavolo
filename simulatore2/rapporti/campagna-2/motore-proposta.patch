@@ -1,0 +1,137 @@
+diff -ru a/simulatore2/paesaggio/carte/meccanico.py b/simulatore2/paesaggio/carte/meccanico.py
+--- a/simulatore2/paesaggio/carte/meccanico.py	2026-12-21 17:16:46.534099841 +0000
++++ b/simulatore2/paesaggio/carte/meccanico.py	2026-12-22 01:23:10.488191611 +0000
+@@ -43,6 +43,9 @@
+ @carta("Big EB 7600")
+ def _big_eb():
+     def piu(p, t, cr):
++        if __import__("os").environ.get("BIGEB") == "lane" and not any(
++                ln.terreno is t and cr in ln.creature for ln in p.giocatori[t.controllore].lane):   # proposta: solo nella sua lane
++            return None
+         return {"attacco": 1, "vita": 1} if cr.controllore == t.controllore else None
+ 
+     def fine(p, t, ev):
+diff -ru a/simulatore2/paesaggio/carte/mente.py b/simulatore2/paesaggio/carte/mente.py
+--- a/simulatore2/paesaggio/carte/mente.py	2026-12-21 22:41:35.570287209 +0000
++++ b/simulatore2/paesaggio/carte/mente.py	2026-12-22 01:55:01.843451754 +0000
+@@ -120,7 +120,7 @@
+ @carta("Neroinina di Gulliver")
+ def _neroinina():
+     def entra(p, t):
+-        t.dati["mantenimento"] = {"costo": {"conoscenza": 1}, "tipo": "normale", "cumulativo": False}
++        t.dati["mantenimento"] = {"costo": {"vita" if __import__("os").environ.get("TESTI2") else "conoscenza": 1}, "tipo": "normale", "cumulativo": False}
+     return EffettiCarta(entra=entra)
+ 
+ 
+diff -ru a/simulatore2/paesaggio/carte/omini.py b/simulatore2/paesaggio/carte/omini.py
+--- a/simulatore2/paesaggio/carte/omini.py	2026-12-21 22:41:35.569996111 +0000
++++ b/simulatore2/paesaggio/carte/omini.py	2026-12-22 01:55:01.843129937 +0000
+@@ -71,7 +71,7 @@
+ def _cava():
+     def produce(p, t, ev):
+         if ev.dati["giocatore"] == t.controllore:
+-            abilita.crea_cristalli(p, t.controllore, 1, "cava")
++            abilita.crea_cristalli(p, t.controllore, 2 if __import__("os").environ.get("TESTI") else 1, "cava")
+ 
+     def in_piu(p, t, ev):
+         if ev.dati["giocatore"] == t.controllore and ev.dati["origine"] != "cava":
+@@ -207,6 +207,8 @@
+                 abilita.scegli(p, g, "omino_bersaglio", opzioni).keyword.add("Indistruttibile")
+         elif modo == "counter":
+             for c in _scoperte_omini(p, g):
++                if __import__("os").environ.get("TESTI") and c.lane != cr.lane:      # proposta: solo nella sua lane
++                    continue
+                 c.attacco_perm += 1
+                 c.vita_perm += 1
+         else:
+diff -ru a/simulatore2/paesaggio/carte/pool.py b/simulatore2/paesaggio/carte/pool.py
+--- a/simulatore2/paesaggio/carte/pool.py	2026-12-22 03:19:34.156117750 +0000
++++ b/simulatore2/paesaggio/carte/pool.py	2026-12-22 03:21:12.828734832 +0000
+@@ -592,6 +592,8 @@
+ 
+ def _giardini_mantenimento(p, t):
+     g, i = _lane_di(p, t)
++    if __import__("os").environ.get("TESTI2"):                      # proposta: 1 vegetale fisso
++        return {"vegetali": 1}
+     return {"vegetali": 2 + (len(p.giocatori[g].lane[i].strutture) if g is not None else 0)}
+ 
+ 
+@@ -655,6 +657,9 @@
+         g, i = _lane_di(p, t)
+         if g is None or ev.dati["giocatore"] != g:
+             return
++        if __import__("os").environ.get("TESTI"):                   # proposta: solo 1 vita
++            perdi_vita(p, g, 1)
++            return
+         opzioni = ["vita"]
+         if list(p.creature(g)):
+             opzioni.append("creatura")
+diff -ru a/simulatore2/paesaggio/carte/sangue.py b/simulatore2/paesaggio/carte/sangue.py
+--- a/simulatore2/paesaggio/carte/sangue.py	2026-12-21 14:04:49.029370419 +0000
++++ b/simulatore2/paesaggio/carte/sangue.py	2026-12-22 01:41:39.713795760 +0000
+@@ -104,7 +104,11 @@
+     def effetto(p, t, ev):
+         if not _inizio_proprio(ev, t):
+             return
+-        for cr in list(_lane(p, t).creature):
++        colpite = list(_lane(p, t).creature)
++        if __import__("os").environ.get("TESTI"):                   # proposta: anche la lane avversaria di fronte
++            i = next(k for k, ln in enumerate(p.giocatori[t.controllore].lane) if ln.terreno is t)
++            colpite += list(p.giocatori[1 - t.controllore].lane[i].creature)
++        for cr in colpite:
+             if cr.coperta_da is None and not (solo_non_zombie and "Zombie" in cr.carta.sottotipi):
+                 infliggi_danno(p, t, cr, 1)
+         campo.controlla_morti(p)
+diff -ru a/simulatore2/paesaggio/esperimenti/casuali.py b/simulatore2/paesaggio/esperimenti/casuali.py
+--- a/simulatore2/paesaggio/esperimenti/casuali.py	2026-12-21 23:57:23.780233625 +0000
++++ b/simulatore2/paesaggio/esperimenti/casuali.py	2026-12-22 02:13:49.746885014 +0000
+@@ -96,12 +96,23 @@
+     """`valori`: {gruppo: {nome: punti}} per mazzi competitivi; `contesto`: regole cambiate (vedi Compito)."""
+     pool = carte or carte_predefinite()
+     formato = formato or FormatoPartita()
++    if __import__("os").environ.get("INIZ") == "neutro":
++        from paesaggio.esperimenti.sonde import pool_con_sonde
++        carte = dict(pool) | {n: c for n, c in pool_con_sonde(pool).items() if n.startswith("Sonda Terreno") and " 2 slot 2" in n}
+     out = []
+     for i in range(partite):
+         rng = random.Random(f"casuali {seme} {i}")
+         g = (rng.choice(gruppi), rng.choice(gruppi))
+         mazzi = tuple(mazzo_casuale(x, pool, rng, valori=valori and valori[x], max_iniziale=formato.max_iniziale)
+                       for x in g)
++        if __import__("os").environ.get("INIZ") == "neutro":      # prova: Terreno iniziale uguale per tutti, 2 mana, senza testo
++            nuovi = []
++            for x, (nomi, ini) in zip(g, mazzi):
++                nome = f"Sonda Terreno {x} 2 slot 2" if x != GENERICO else "Viadotto qualunque"
++                nomi = list(nomi); via = [y for y in nomi if (carte or pool)[y].tipo == "Terreno" and y != ini]
++                if nome not in nomi: nomi[nomi.index(min(via, key=lambda y: (valori or {}).get(x, {}).get(y, 0)))] = nome
++                nuovi.append((nomi, nome))
++            mazzi = tuple(nuovi)
+         out.append(Compito(formato, mazzi, seme * 1_000_003 + i, ia, carte=carte, contesto=contesto,
+                            etichetta=g))
+     return out
+@@ -183,9 +194,15 @@
+             if p["gruppi"][s] != gruppo:
+                 continue
+             x = {}
++            neutro = __import__("os").environ.get("INIZ") == "neutro"
+             for n in p["mazzi"][s]:
+                 x["c:" + n] = x.get("c:" + n, 0) + 1
+-            if "iniziali" in p:
++            if neutro:                          # la Radura è in ogni mazzo: è una costante, non si può stimare
++                k = "c:" + p["iniziali"][s]
++                x[k] -= 1
++                if not x[k]:
++                    del x[k]
++            if "iniziali" in p and not neutro:
+                 x["i:" + p["iniziali"][s]] = 1
+             for k, v in x.items():
+                 presenze[k] = presenze.get(k, 0) + 1
+diff -ru a/simulatore2/paesaggio/esperimenti/mazzi.py b/simulatore2/paesaggio/esperimenti/mazzi.py
+--- a/simulatore2/paesaggio/esperimenti/mazzi.py	2026-12-22 01:35:34.216155889 +0000
++++ b/simulatore2/paesaggio/esperimenti/mazzi.py	2026-12-22 00:09:34.000000000 +0000
+@@ -1,4 +1,4 @@
+-"""Gli starter deck: le liste del primo gioco (STARTER_DECKS), 30 carte ciascuna, con il Terreno iniziale.
++"""Gli starter deck: le liste di scripts/main.gd (STARTER_DECKS), 30 carte ciascuna, con il Terreno iniziale.
+ I nomi delle carte stanno nel file dati starter.json, non nel codice."""
+ import json
+ import os

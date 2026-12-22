@@ -13,8 +13,15 @@ if "sonde" in sys.argv[5:]:
     kw["carte"]=pool_con_sonde(pool)
 for a in sys.argv[5:]:
     if a.startswith("valori="): kw["valori"]=pickle.load(open(a[7:],"rb"))
-t=time.time(); B=2000
-with gzip.open(out,'wt') as fo:
-    for k in range(0,n,B):
-        for r in gioca_casuali(min(B,n-k),seme=seme*1000+k//B,**kw): fo.write(json.dumps(r,ensure_ascii=False)+"\n")
-        print(k+B,round(time.time()-t),flush=True)
+t=time.time(); B=2000; import os
+parti=[]
+for k in range(0,n,B):                      # un file per blocco: dopo un'interruzione si riparte da dove si era
+    q=f"{out}.p{k//B}"; parti.append(q)
+    if not os.path.exists(q):
+        with gzip.open(q+".tmp",'wt') as fo:
+            for r in gioca_casuali(min(B,n-k),seme=seme*1000+k//B,**kw): fo.write(json.dumps(r,ensure_ascii=False)+"\n")
+        os.replace(q+".tmp",q)
+    print(k+B,round(time.time()-t),flush=True)
+with open(out,'wb') as fo:
+    for q in parti: fo.write(open(q,'rb').read())
+for q in parti: os.remove(q)

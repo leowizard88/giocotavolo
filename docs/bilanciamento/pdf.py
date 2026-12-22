@@ -42,6 +42,7 @@ agg(forza_elementi([forza(primac), forza(dopoc)], ["Oggi", "Con le modifiche"]))
 agg(p(R["testi"]["didascalia_verdetto"], PICCOLO))
 agg(p("Che cosa ti chiedo di approvare", H2))
 agg(tabella(["", "Modifica", "Perché"], R["testi"]["approvare"], [0.05, 0.47, 0.48], grassetto=(0,)))
+agg(spazio(5)); agg(p(R["testi"]["approvare_nota"]))
 F.extend(sezione())
 
 # ---------------------------------------------------------------- pagelle
@@ -66,8 +67,7 @@ agg(tabella(["Misura", "Obiettivo", "Casuali, oggi", "Casuali, dopo", "Competiti
 agg(spazio(4))
 agg(p(R["testi"]["pagella_nota"], PICCOLO))
 for t in R["testi"]["pagella_lettura"]: agg(p(t))
-agg(p("Chi batte chi", H2))
-agg(p(R["testi"]["incroci"]))
+agg(insieme(p("Quanto conta ogni gruppo di modifiche", H2), p(R["testi"]["gruppi"]), tabella(["Gioco provato", "Distanza elementi", "Più forte", "Più debole", "Rimonte"], R["tab_gruppi"], [0.44, 0.16, 0.15, 0.15, 0.1], centro=(1, 2, 3, 4), grassetto=(0,)), spazio(3), p(R["testi"]["gruppi_nota"], PICCOLO)))
 def incroci(d):
     righe, sf = [], {}
     for r, a in enumerate(E):
@@ -78,9 +78,8 @@ def incroci(d):
             if v: sf[(c + 1, r)] = "#cfe8d6" if v[0] >= 60 else "#e6f4ea" if v[0] >= 55 else "#f7c9cd" if v[0] <= 40 else "#fbe5e6" if v[0] <= 45 else "#ffffff"
         righe.append(x)
     return tabella(["Riga contro colonna"] + E, righe, [0.22] + [0.13] * 6, centro=range(1, 7), grassetto=(0,), sfondi=sf)
-agg(insieme(p("<b>Oggi</b>, mazzi competitivi"), incroci(primac)))
+agg(insieme(p("Chi batte chi", H2), p(R["testi"]["incroci"]), p("<b>Oggi</b>, mazzi competitivi"), incroci(primac)))
 agg(insieme(spazio(8), p("<b>Con le modifiche</b>, mazzi competitivi"), incroci(dopoc), spazio(3), p(R["testi"]["incroci_nota"], PICCOLO)))
-agg(insieme(p("Quanto conta ogni gruppo di modifiche", H2), p(R["testi"]["gruppi"]), tabella(["Gioco provato", "Distanza elementi", "Più forte", "Più debole", "Rimonte"], R["tab_gruppi"], [0.44, 0.16, 0.15, 0.15, 0.1], centro=(1, 2, 3, 4), grassetto=(0,)), spazio(3), p(R["testi"]["gruppi_nota"], PICCOLO)))
 F.extend(sezione())
 
 # ---------------------------------------------------------------- Terreno iniziale
@@ -89,9 +88,7 @@ for t in R["testi"]["iniziale"]: agg(p(t))
 agg(insieme(p("Quanto vale il mana del Terreno iniziale", H2), p(R["testi"]["iniziale_mana"]), curva([("Terreno iniziale", R["mana_iniziale"], "#6a4ce2"), ("Terreno pescato", R["mana_pescato"], "#f47230")], xs=(1, 2, 3, 4, 5), titolo_x="mana prodotto a turno", titolo_y="punti di vittoria", ymin=-10, ymax=20, passi=3), p(R["testi"]["iniziale_mana_nota"], PICCOLO)))
 agg(insieme(p("I Terreni di oggi come carta di partenza", H2), p(R["testi"]["iniziale_barre"]), barre([(a, v, "#6a4ce2" if v > 0 else "#ec4647") for a, v in R["barre_iniziali"]], sx=150, riga=14), p(R["testi"]["iniziale_barre_nota"], PICCOLO)))
 agg(insieme(p("Il caso Big EB 7600", H2), *[p(t) for t in R["testi"]["bigeb"]], tabella(["Prova, stesse partite", "Meccanico", "Generico", "Mente", "Distanza elementi"], R["tab_bigeb"], [0.44, 0.13, 0.13, 0.12, 0.18], centro=(1, 2, 3, 4)), spazio(3), p(R["testi"]["bigeb_nota"], PICCOLO)))
-agg(p("La stessa carta di partenza, prima e dopo", H2))
-agg(p(R["testi"]["iniziali_tab"]))
-agg(tabella(["Elemento", "Terreno iniziale oggi", "Vince", "Terreno iniziale dopo", "Vince"], R["tab_iniziali"], [0.15, 0.28, 0.14, 0.28, 0.15], centro=(2, 4), grassetto=(0,)))
+agg(insieme(p("La stessa carta di partenza, prima e dopo", H2), p(R["testi"]["iniziali_tab"]), tabella(["Elemento", "Terreno iniziale oggi", "Vince", "Terreno iniziale dopo", "Vince"], R["tab_iniziali"], [0.15, 0.28, 0.14, 0.28, 0.15], centro=(2, 4), grassetto=(0,))))
 F.extend(sezione())
 
 # ---------------------------------------------------------------- regole
@@ -119,7 +116,7 @@ for n, c in sorted(CAT.items(), key=lambda x: (E.index(x[1]["identita"][0]) if x
 agg(tabella(["Terreno", "Elemento", "Produce oggi", "Produce dopo", "Slot", "Valore oggi", "Valore dopo"], righe, [0.27, 0.15, 0.15, 0.15, 0.06, 0.11, 0.11], centro=(4, 5, 6), grassetto=(0,), piccola=True))
 agg(spazio(4)); agg(p(R["testi"]["terreni_nota"], PICCOLO))
 if R["testi_carte"]:
-    agg(insieme(p("Terreni a cui cambiare il testo", H2), p(R["testi"]["testi_carte"]), tabella(["Terreno", "Testo oggi", "Testo proposto", "Valore oggi", "Valore dopo"], [[a, b, c, num(valore("prima", a)[0]), num(valore("dopo", a)[0])] for a, b, c in R["testi_carte"]], [0.17, 0.31, 0.32, 0.1, 0.1], centro=(3, 4), grassetto=(0,), piccola=True)))
+    agg(insieme(p("Terreni a cui cambiare il testo", H2), *[p(t) for t in R["testi"]["testi_carte"]], tabella(["Terreno", "Testo oggi", "Testo proposto", "Valore oggi", "Valore dopo"], [[a, b, c, num(valore("prima", a)[0]), num(valore("dopo", a)[0])] for a, b, c in R["testi_carte"]], [0.17, 0.31, 0.32, 0.1, 0.1], centro=(3, 4), grassetto=(0,), piccola=True)))
 agg(insieme(p("Quanti Terreni nel mazzo", H2), p(R["testi"]["quanti_terreni"]), tabella(["Terreni nel mazzo", "6", "7", "8", "9", "10"], R["tab_terreni_mazzo"], [0.45, 0.11, 0.11, 0.11, 0.11, 0.11], centro=(1, 2, 3, 4, 5))))
 F.extend(sezione())
 
@@ -144,10 +141,13 @@ def riga_carta(n):
     s0, s1 = f'{c["attacco"]}/{c["vita"]}' if crea else "", f'{q.get("attacco", c["attacco"])}/{q.get("vita", c["vita"])}' if crea else ""
     gr = lambda a, b: f"<b>{b}</b>" if a != b else b
     return [n, costo(c["costo"]), gr(c["costo"], nc) if False else (f"<b>{costo(nc)}</b>" if nc != c["costo"] else costo(nc)), s0, gr(s0, s1), num(va) if va is not None else "", num(vb) if vb is not None else ""]
-for titolo, filtro in (("Creature troppo forti", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["giu"]), ("Creature troppo deboli", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["su"]), ("Magie, reliquie e Strutture", lambda n: CAT[n]["tipo"] not in ("Creatura", "Terreno"))):
+for titolo, filtro in (("Creature troppo forti", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["giu"]), ("Creature troppo deboli", lambda n: CAT[n]["tipo"] == "Creatura" and n in R["su"]), ("Ritocchi facoltativi: Magie, reliquie e Strutture", lambda n: CAT[n]["tipo"] not in ("Creatura", "Terreno"))):
     ns = sorted((n for n in PRO if CAT[n]["tipo"] != "Terreno" and filtro(n)), key=lambda n: (E.index(CAT[n]["identita"][0]) if CAT[n]["identita"] else 9, n))
     if not ns: continue
     agg(p(titolo, H2))
+    if titolo.startswith("Ritocchi"): agg(p(R["testi"]["facoltativi"]))
+    if titolo.startswith("Ritocchi"):
+        agg(tabella(["Carta", "Costo oggi", "Costo dopo", "Valore oggi", "Valore dopo"], [[*r[:3], *r[5:]] for r in map(riga_carta, ns)], [0.4, 0.19, 0.19, 0.11, 0.11], centro=(3, 4), grassetto=(0,), piccola=True)); continue
     agg(tabella(["Carta", "Costo oggi", "Costo dopo", "Att/vita oggi", "Att/vita dopo", "Valore oggi", "Valore dopo"], [riga_carta(n) for n in ns], [0.31, 0.15, 0.15, 0.1, 0.1, 0.095, 0.095], centro=(3, 4, 5, 6), grassetto=(0,), piccola=True))
 agg(spazio(4)); agg(p(R["testi"]["carte_nota"], PICCOLO))
 agg(p("Da tenere d'occhio", H2))

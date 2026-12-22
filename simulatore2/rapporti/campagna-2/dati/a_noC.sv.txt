@@ -1,0 +1,1 @@
+ 8000 {'Sangue': 50.2, 'Luce': 60.3, 'Meccanico': 49.3, 'Mente': 42.7, 'Botanico': 45.7, 'Generico': 52.1} distanza elementi 17.6 dev.st 6.0 | primo 52.3 durata 6.0 vuoto 3.9 manarov 0.8 rimonte 18.5 inter 1.61 stallo 2.5

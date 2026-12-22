@@ -1,0 +1,513 @@
+ 8000 {'Sangue': 47.7, 'Luce': 50.0, 'Meccanico': 52.3, 'Mente': 42.9, 'Botanico': 54.1, 'Generico': 52.6} distanza elementi 11.2 dev.st 3.9 | primo 52.1 durata 7.0 vuoto 4.5 manarov 0.7 rimonte 18.9 inter 1.88 stallo 3.3
+
+== Sangue
++16.09 ±17.76 (ristretto +0.2) Villa Morte                        Struttura    c4 p0 s0 0/0 usata 100%
+ +6.03 ±17.53 (ristretto +0.1) Purghe di Porcupine                Terreno      c0 p1 s0 0/0 usata 58%
+ +3.89 ±6.02 (ristretto +0.4) Necropoli                          Terreno      c0 p1 s1 0/0 usata 67%
+ +3.77 ±10.17 (ristretto +0.1) Treno dei tulipani                 Struttura    c1 p0 s0 0/0 usata 99%
+ +2.99 ±3.87 (ristretto +0.6) Caveau sinistro                    Terreno      c0 p1 s3 0/0 usata 72%
+ +1.76 ±3.10 (ristretto +0.5) Omino pazzo                        Creatura     c2 p0 s0 4/1 usata 99%
+ +1.72 ±1.60 (ristretto +1.0) Omino del bene                     Creatura     c0 p0 s0 3/1 usata 100%
+ +1.70 ±1.30 (ristretto +1.2) Ragno delle fogne                  Creatura     c1 p0 s0 1/1 usata 100%
+ +1.37 ±1.27 (ristretto +1.0) Cannibale di pietra                Creatura     c4 p0 s0 3/5 usata 86%
+ +1.06 ±1.44 (ristretto +0.7) Omino vampiro                      Creatura     c3 p0 s0 2/1 usata 98%
+ +0.80 ±1.29 (ristretto +0.5) Fumatore incallito                 Creatura     c2 p0 s0 2/1 usata 99%
+ +0.78 ±1.62 (ristretto +0.5) Omino del male                     Creatura     c0 p0 s0 3/1 usata 100%
+ +0.74 ±1.27 (ristretto +0.5) Duplodiota                         Creatura     c1 p0 s0 1/1 usata 100%
+ +0.50 ±5.45 (ristretto +0.1) Banca di mana                      Struttura    c4 p0 s0 0/0 usata 90%
+ +0.43 ±1.42 (ristretto +0.3) Confinamento                       Magia trappo c2 p0 s0 0/0 usata 96%
+ +0.29 ±3.93 (ristretto +0.1) Sentiero dei miracoli              Terreno      c0 p1 s1 0/0 usata 56%
+ +0.21 ±3.02 (ristretto +0.1) Omino fantasma                     Creatura     c0 p0 s0 0/1 usata 100%
+ +0.03 ±5.03 (ristretto +0.0) Sismocronimetro alato              Creatura     c0 p0 s0 0/1 usata 100%
+ +0.01 ±7.52 (ristretto +0.0) Prigioni di Saegan                 Struttura    c3 p0 s0 0/0 usata 88%
+ -0.01 ±3.27 (ristretto -0.0) Ripristino del Paesaggio           Magia normal c3 p0 s0 0/0 usata 66%
+ -0.05 ±1.34 (ristretto -0.0) Becchino Benson                    Creatura     c3 p0 s0 2/3 usata 99%
+ -0.07 ±1.61 (ristretto -0.0) Omino obeso                        Creatura     c4 p0 s0 1/2 usata 93%
+ -0.09 ±2.03 (ristretto -0.0) Emorragia                          Magia rapida c2 p0 s0 0/0 usata 95%
+ -0.09 ±1.26 (ristretto -0.1) Zombo                              Creatura     c2 p0 s0 2/1 usata 99%
+ -0.19 ±7.04 (ristretto -0.0) Emomagia                           Magia normal c3 p0 s0 0/0 usata 59%
+ -0.30 ±1.28 (ristretto -0.2) Organigramma della disperazione    Magia normal c4 p0 s0 0/0 usata 65%
+ -0.31 ±2.20 (ristretto -0.1) Macinatore                         Magia reliqu c4 p0 s0 0/0 usata 87%
+ -0.36 ±6.91 (ristretto -0.0) Granaio                            Struttura    c1 p0 s0 0/0 usata 98%
+ -0.39 ±1.42 (ristretto -0.3) Valanga di sangue                  Magia normal c6 p0 s0 0/0 usata 70%
+ -0.41 ±5.07 (ristretto -0.1) Statua di sangue                   Magia reliqu c4 p0 s0 0/0 usata 91%
+ -0.49 ±1.70 (ristretto -0.3) Omino nero                         Creatura     c3 p0 s0 1/2 usata 93%
+ -0.52 ±1.91 (ristretto -0.3) Rianimare                          Magia normal c3 p0 s0 0/0 usata 87%
+ -0.60 ±1.86 (ristretto -0.3) Amuleto spinato                    Magia reliqu c2 p0 s0 0/0 usata 97%
+ -0.63 ±1.55 (ristretto -0.4) Soldato di pietra                  Creatura     c3 p0 s0 2/2 usata 98%
+ -0.64 ±4.15 (ristretto -0.1) Festa delle baccanti               Terreno      c0 p2 s3 0/0 usata 70%
+ -0.71 ±3.60 (ristretto -0.2) Severance                          Magia normal c2 p0 s0 0/0 usata 12%
+ -0.83 ±4.02 (ristretto -0.2) Lande di cemento                   Terreno      c0 p4 s3 0/0 usata 84%
+ -1.08 ±5.44 (ristretto -0.1) Stampante di omini                 Magia reliqu c5 p0 s0 0/0 usata 86%
+ -1.12 ±4.40 (ristretto -0.2) Frutteto del tutto                 Terreno      c0 p1 s1 0/0 usata 60%
+ -1.35 ±6.05 (ristretto -0.1) Pira di Zusan                      Magia normal c4 p0 s0 0/0 usata 9%
+ -1.46 ±5.74 (ristretto -0.1) Muro di carne                      Creatura     c2 p0 s0 0/4 usata 100%
+ -1.54 ±2.46 (ristretto -0.6) Plasmic                            Creatura     c1 p0 s0 0/1 usata 100%
+ -1.58 ±3.05 (ristretto -0.4) Omino rosso                        Creatura     c2 p0 s0 1/1 usata 100%
+ -1.72 ±6.90 (ristretto -0.1) Bordello immane                    Struttura    c4 p0 s0 0/0 usata 83%
+ -1.72 ±5.31 (ristretto -0.2) Pietra di legno                    Magia reliqu c1 p0 s0 0/0 usata 99%
+ -1.72 ±2.99 (ristretto -0.5) Trasmigratore                      Magia reliqu c1 p0 s0 0/0 usata 99%
+ -1.72 ±4.57 (ristretto -0.3) Fiume di sangue                    Terreno      c0 p2 s2 0/0 usata 88%
+ -1.79 ±13.89 (ristretto -0.0) Viadotto qualunque                 Terreno      c0 p2 s1 0/0 usata 49%
+ -2.09 ±2.96 (ristretto -0.6) Paura                              Magia rapida c2 p0 s0 0/0 usata 85%
+ -2.15 ±12.37 (ristretto -0.0) Castello soffrire                  Struttura    c4 p0 s0 0/0 usata 89%
+ -2.16 ±2.12 (ristretto -1.0) Carnificazione                     Magia normal c3 p0 s0 0/0 usata 69%
+ -2.16 ±2.38 (ristretto -0.8) Mangiapietrame                     Magia oggett c3 p0 s0 0/0 usata 10%
+ -2.29 ±8.84 (ristretto -0.1) Necrosi                            Incantesimo  c3 p0 s0 0/0 usata 57%
+ -2.49 ±6.91 (ristretto -0.2) Catapulta di omini                 Struttura    c3 p0 s0 0/0 usata 91%
+ -2.57 ±3.88 (ristretto -0.5) Landa Laida                        Terreno      c0 p2 s2 0/0 usata 71%
+ -2.90 ±3.75 (ristretto -0.6) Sacrificio del sangue              Magia normal c1 p0 s0 0/0 usata 10%
+ -3.04 ±3.40 (ristretto -0.7) Banca della memoria                Magia reliqu c4 p0 s0 0/0 usata 80%
+ -3.18 ±4.08 (ristretto -0.6) Contratto vampirico                Magia normal c2 p0 s0 0/0 usata 35%
+ -3.19 ±3.71 (ristretto -0.7) Piedistallo promateriale           Magia reliqu c5 p0 s0 0/0 usata 84%
+ -3.34 ±4.36 (ristretto -0.5) Cittadella d'argento               Terreno      c0 p5 s1 0/0 usata 82%
+ -3.45 ±3.50 (ristretto -0.8) Elisir abietto                     Magia normal c3 p0 s0 0/0 usata 3%
+ -3.46 ±3.42 (ristretto -0.8) Vortice del terrore                Magia trappo c2 p0 s0 0/0 usata 100%
+ -3.58 ±3.53 (ristretto -0.8) Pietra di Pulsar                   Magia reliqu c3 p0 s0 0/0 usata 84%
+ -3.60 ±5.56 (ristretto -0.4) Caverna                            Struttura    c1 p0 s0 0/0 usata 99%
+ -3.71 ±3.67 (ristretto -0.8) Rubino dell'immortalità            Magia trappo c5 p0 s0 0/0 usata 84%
+ -4.45 ±9.29 (ristretto -0.2) Casa di cura                       Struttura    c2 p0 s0 0/0 usata 95%
+ -4.59 ±7.11 (ristretto -0.3) Sito Test Mine Radnite             Terreno      c0 p2 s0 0/0 usata 92%
+ -4.64 ±3.95 (ristretto -0.9) Omino di cristallo                 Creatura     c2 p0 s0 0/1 usata 98%
+ -4.80 ±10.24 (ristretto -0.2) Congegno per malati                Magia reliqu c4 p0 s0 0/0 usata 82%
+ -4.86 ±5.51 (ristretto -0.5) Accumulatore                       Magia reliqu c3 p0 s0 0/0 usata 95%
+ -4.86 ±8.35 (ristretto -0.2) Pianura lancinante                 Terreno      c0 p3 s1 0/0 usata 90%
+ -4.94 ±6.04 (ristretto -0.4) Macina omini                       Magia reliqu c4 p0 s0 0/0 usata 79%
+ -5.42 ±5.43 (ristretto -0.6) Gigante severo                     Creatura     c10 p0 s0 10/10 usata 6%
+ -5.68 ±5.14 (ristretto -0.7) Ripristino strutture               Magia normal c4 p0 s0 0/0 usata 9%
+ -7.67 ±34.79 (ristretto -0.0) Campi di fango                     Terreno      c0 p2 s1 0/0 usata 53%
+-11.83 ±7.18 (ristretto -0.8) Coppia di omini                    Creatura     c2 p0 s0 0/0 usata 7%
+-11.92 ±11.98 (ristretto -0.3) Fontana della beatitudine          Struttura    c3 p0 s0 0/0 usata 93%
+
+== Luce
+ +9.52 ±10.42 (ristretto +0.9) Monastero di W.B.                  Terreno      c0 p3 s1 0/0 usata 61%
+ +8.74 ±34.44 (ristretto +0.1) Monti dei miracoli                 Terreno      c0 p2 s1 0/0 usata 54%
+ +5.57 ±17.80 (ristretto +0.2) Frutteto del tutto                 Terreno      c0 p1 s1 0/0 usata 60%
+ +2.51 ±12.32 (ristretto +0.2) Foresta degli spiriti animali      Terreno      c0 p2 s0 0/0 usata 54%
+ +2.10 ±8.24 (ristretto +0.3) Trasmigratore                      Magia reliqu c1 p0 s0 0/0 usata 99%
+ +1.17 ±1.28 (ristretto +1.0) Duplodiota                         Creatura     c1 p0 s0 1/1 usata 100%
+ +1.15 ±8.47 (ristretto +0.2) Catapulta di omini                 Struttura    c3 p0 s0 0/0 usata 91%
+ +1.02 ±1.46 (ristretto +0.9) Paladino di Combrance              Creatura     c4 p0 s0 4/4 usata 85%
+ +0.93 ±6.02 (ristretto +0.2) Macinatore                         Magia reliqu c4 p0 s0 0/0 usata 87%
+ +0.92 ±1.45 (ristretto +0.8) Cataclisma divino                  Magia normal c6 p0 s0 0/0 usata 56%
+ +0.67 ±4.06 (ristretto +0.3) Laghetto celeste                   Terreno      c0 p3 s2 0/0 usata 67%
+ +0.64 ±5.00 (ristretto +0.2) Angelus Novus                      Creatura     c4 p0 s0 0/1 usata 50%
+ +0.64 ±1.50 (ristretto +0.5) Cavaliere di Dyo                   Creatura     c3 p0 s0 2/3 usata 97%
+ +0.59 ±1.48 (ristretto +0.5) Omino del male                     Creatura     c0 p0 s0 3/1 usata 100%
+ +0.55 ±1.29 (ristretto +0.5) Confinamento                       Magia trappo c2 p0 s0 0/0 usata 96%
+ +0.50 ±1.27 (ristretto +0.4) Cannibale di pietra                Creatura     c4 p0 s0 3/5 usata 86%
+ +0.49 ±2.52 (ristretto +0.3) Cavaliere di Kryo                  Creatura     c3 p0 s0 3/2 usata 95%
+ +0.36 ±5.36 (ristretto +0.1) Grande tempio di Akranos           Terreno      c0 p4 s1 0/0 usata 88%
+ +0.35 ±1.28 (ristretto +0.3) Omino divertente                   Creatura     c2 p0 s0 0/1 usata 95%
+ +0.16 ±5.47 (ristretto +0.0) Sismocronimetro alato              Creatura     c0 p0 s0 0/1 usata 100%
+ +0.09 ±1.80 (ristretto +0.1) Omino del bene                     Creatura     c0 p0 s0 3/1 usata 100%
+ -0.14 ±10.25 (ristretto -0.0) Fontana della beatitudine          Struttura    c3 p0 s0 0/0 usata 93%
+ -0.20 ±1.31 (ristretto -0.2) Urlatore onesto                    Creatura     c3 p0 s0 3/2 usata 95%
+ -0.26 ±4.37 (ristretto -0.1) Omino per bene                     Creatura     c3 p0 s0 3/2 usata 100%
+ -0.31 ±2.36 (ristretto -0.2) Ripristino del Paesaggio           Magia normal c3 p0 s0 0/0 usata 66%
+ -0.37 ±2.42 (ristretto -0.2) Omino fantasma                     Creatura     c0 p0 s0 0/1 usata 100%
+ -0.47 ±1.66 (ristretto -0.4) Omino obeso                        Creatura     c4 p0 s0 1/2 usata 93%
+ -0.58 ±1.30 (ristretto -0.5) Organigramma della disperazione    Magia normal c4 p0 s0 0/0 usata 65%
+ -0.91 ±2.36 (ristretto -0.6) Fante luriano                      Creatura     c2 p0 s0 2/1 usata 97%
+ -0.95 ±5.03 (ristretto -0.3) Caverna                            Struttura    c1 p0 s0 0/0 usata 99%
+ -0.99 ±1.84 (ristretto -0.8) Omino pazzo                        Creatura     c2 p0 s0 4/1 usata 99%
+ -1.26 ±3.85 (ristretto -0.5) Pietra di Pulsar                   Magia reliqu c3 p0 s0 0/0 usata 84%
+ -1.29 ±1.57 (ristretto -1.1) Soldato di pietra                  Creatura     c3 p0 s0 2/2 usata 98%
+ -1.34 ±3.92 (ristretto -0.6) Luria (Citta)                      Terreno      c0 p2 s2 0/0 usata 66%
+ -1.35 ±9.37 (ristretto -0.2) Gigante severo                     Creatura     c10 p0 s0 10/10 usata 6%
+ -1.53 ±2.56 (ristretto -1.0) Plasmic                            Creatura     c1 p0 s0 0/1 usata 100%
+ -1.96 ±5.48 (ristretto -0.5) Cittadella d'argento               Terreno      c0 p5 s1 0/0 usata 82%
+ -2.03 ±3.90 (ristretto -0.9) Banca di mana                      Struttura    c4 p0 s0 0/0 usata 90%
+ -2.08 ±3.86 (ristretto -0.9) Macina omini                       Magia reliqu c4 p0 s0 0/0 usata 79%
+ -2.10 ±3.97 (ristretto -0.9) Elisir abietto                     Magia normal c3 p0 s0 0/0 usata 3%
+ -2.21 ±2.01 (ristretto -1.6) Omino nero                         Creatura     c3 p0 s0 1/2 usata 93%
+ -2.25 ±4.46 (ristretto -0.8) Akranos sovrano dei cieli          Creatura     c6 p0 s0 6/6 usata 35%
+ -2.61 ±3.95 (ristretto -1.1) Sentiero dei miracoli              Terreno      c0 p1 s1 0/0 usata 56%
+ -2.62 ±5.66 (ristretto -0.7) Rovine proibite                    Terreno      c0 p2 s1 0/0 usata 91%
+ -2.64 ±2.14 (ristretto -1.9) Cervo felice                       Creatura     c2 p0 s0 2/2 usata 99%
+ -2.73 ±2.54 (ristretto -1.7) Serenità                           Incantesimo  c3 p0 s0 0/0 usata 85%
+ -2.84 ±2.90 (ristretto -1.6) Rosario                            Magia rapida c1 p0 s0 0/0 usata 95%
+ -2.90 ±2.42 (ristretto -1.9) Pietra di legno                    Magia reliqu c1 p0 s0 0/0 usata 99%
+ -3.11 ±8.03 (ristretto -0.5) Predicatore                        Creatura     c1 p0 s0 0/1 usata 91%
+ -3.18 ±2.91 (ristretto -1.8) Akranos impazzirà                  Magia rapida c3 p0 s0 0/0 usata 49%
+ -3.35 ±2.88 (ristretto -1.9) Banca della memoria                Magia reliqu c4 p0 s0 0/0 usata 80%
+ -3.43 ±2.53 (ristretto -2.2) Sangue del martire                 Magia reliqu c3 p0 s0 0/0 usata 79%
+ -3.66 ±1.68 (ristretto -2.9) Carnificazione                     Magia normal c3 p0 s0 0/0 usata 69%
+ -3.77 ±3.36 (ristretto -1.9) Mangiapietrame                     Magia oggett c3 p0 s0 0/0 usata 10%
+ -3.86 ±2.18 (ristretto -2.7) Architettare                       Magia normal c2 p0 s0 0/0 usata 24%
+ -3.93 ±4.31 (ristretto -1.5) Lande di cemento                   Terreno      c0 p4 s3 0/0 usata 84%
+ -4.13 ±3.53 (ristretto -1.9) Piedistallo promateriale           Magia reliqu c5 p0 s0 0/0 usata 84%
+ -4.17 ±3.42 (ristretto -2.0) Ripristino strutture               Magia normal c4 p0 s0 0/0 usata 9%
+ -4.40 ±5.21 (ristretto -1.3) Bordello immane                    Struttura    c4 p0 s0 0/0 usata 83%
+ -4.55 ±3.70 (ristretto -2.0) Ripristino creature                Magia normal c3 p0 s0 0/0 usata 48%
+ -4.57 ±9.81 (ristretto -0.5) Coppia di omini                    Creatura     c2 p0 s0 0/0 usata 7%
+ -4.80 ±3.37 (ristretto -2.4) Rubino dell'immortalità            Magia trappo c5 p0 s0 0/0 usata 84%
+ -4.80 ±6.18 (ristretto -1.1) Viadotto qualunque                 Terreno      c0 p2 s1 0/0 usata 49%
+ -4.89 ±3.63 (ristretto -2.2) Omino di cristallo                 Creatura     c2 p0 s0 0/1 usata 98%
+ -4.95 ±8.26 (ristretto -0.7) Casa di cura                       Struttura    c2 p0 s0 0/0 usata 95%
+ -5.00 ±28.13 (ristretto -0.1) Granaio                            Struttura    c1 p0 s0 0/0 usata 98%
+ -5.02 ±5.35 (ristretto -1.4) Giocattolo eterno                  Magia reliqu c3 p0 s0 0/0 usata 97%
+ -5.45 ±7.69 (ristretto -0.9) Treno dei tulipani                 Struttura    c1 p0 s0 0/0 usata 99%
+ -5.51 ±4.30 (ristretto -2.1) Accumulatore                       Magia reliqu c3 p0 s0 0/0 usata 95%
+ -5.66 ±2.56 (ristretto -3.5) Riposo                             Magia normal c1 p0 s0 0/0 usata 38%
+ -6.75 ±4.65 (ristretto -2.3) Severance                          Magia normal c2 p0 s0 0/0 usata 12%
+ -7.00 ±6.62 (ristretto -1.4) Stampante di omini                 Magia reliqu c5 p0 s0 0/0 usata 86%
+-11.17 ±7.96 (ristretto -1.7) Congegno per malati                Magia reliqu c4 p0 s0 0/0 usata 82%
+
+== Meccanico
+ +6.94 ±46.66 (ristretto +0.0) Big EB 7600                        Terreno      c0 p3 s1 0/0 usata 64%
+ +4.99 ±9.66 (ristretto +0.4) Caverna                            Struttura    c1 p0 s0 0/0 usata 99%
+ +3.31 ±20.70 (ristretto +0.1) Axis 001, Macchina di Carne        Creatura     c7 p0 s0 11/11 usata 0%
+ +2.67 ±2.31 (ristretto +1.6) Duplodiota                         Creatura     c1 p0 s0 1/1 usata 100%
+ +2.54 ±7.59 (ristretto +0.3) Fontana della beatitudine          Struttura    c3 p0 s0 0/0 usata 93%
+ +2.11 ±2.49 (ristretto +1.2) Omino del male                     Creatura     c0 p0 s0 3/1 usata 100%
+ +2.09 ±2.20 (ristretto +1.3) Omino del bene                     Creatura     c0 p0 s0 3/1 usata 100%
+ +1.89 ±2.24 (ristretto +1.1) Soldato di pietra                  Creatura     c3 p0 s0 2/2 usata 98%
+ +1.84 ±2.18 (ristretto +1.1) Cannibale di pietra                Creatura     c4 p0 s0 3/5 usata 86%
+ +1.73 ±2.55 (ristretto +0.9) Omino nero                         Creatura     c3 p0 s0 1/2 usata 93%
+ +1.66 ±4.37 (ristretto +0.5) Sentiero dei miracoli              Terreno      c0 p1 s1 0/0 usata 56%
+ +1.63 ±2.77 (ristretto +0.8) Plasmic                            Creatura     c1 p0 s0 0/1 usata 100%
+ +1.56 ±2.21 (ristretto +1.0) Confinamento                       Magia trappo c2 p0 s0 0/0 usata 96%
+ +1.33 ±2.20 (ristretto +0.8) Mina a elettroni Zap               Magia trappo c2 p0 s0 0/0 usata 95%
+ +1.09 ±5.04 (ristretto +0.3) Ingegnere                          Creatura     c1 p0 s0 0/1 usata 96%
+ +1.04 ±2.24 (ristretto +0.6) Serie R.Z. Modello d'assalto base  Creatura     c2 p0 s0 2/1 usata 99%
+ +0.86 ±2.57 (ristretto +0.5) Organigramma della disperazione    Magia normal c4 p0 s0 0/0 usata 65%
+ +0.85 ±2.73 (ristretto +0.4) Omino fantasma                     Creatura     c0 p0 s0 0/1 usata 100%
+ +0.77 ±2.44 (ristretto +0.4) Ripristino del Paesaggio           Magia normal c3 p0 s0 0/0 usata 66%
+ +0.64 ±2.27 (ristretto +0.4) Serie S.Z. Modello di supporto tec Creatura     c2 p0 s0 1/2 usata 99%
+ +0.53 ±2.67 (ristretto +0.3) Volontario Esperimento BioLib      Creatura     c2 p0 s0 1/2 usata 100%
+ +0.38 ±8.18 (ristretto +0.0) Sito Test Mine Radnite             Terreno      c0 p2 s0 0/0 usata 92%
+ +0.23 ±2.60 (ristretto +0.1) Carnificazione                     Magia normal c3 p0 s0 0/0 usata 69%
+ +0.14 ±2.38 (ristretto +0.1) V.C. 34 Il Vagabondo               Creatura     c4 p0 s0 2/1 usata 95%
+ +0.13 ±2.42 (ristretto +0.1) Omino obeso                        Creatura     c4 p0 s0 1/2 usata 93%
+ -0.45 ±4.30 (ristretto -0.1) Cittadella d'argento               Terreno      c0 p5 s1 0/0 usata 82%
+ -0.52 ±12.76 (ristretto -0.0) Gigante severo                     Creatura     c10 p0 s0 10/10 usata 6%
+ -0.53 ±3.45 (ristretto -0.2) Macina omini                       Magia reliqu c4 p0 s0 0/0 usata 79%
+ -0.68 ±2.61 (ristretto -0.4) G.R. Imperfect Machine             Creatura     c2 p0 s0 1/1 usata 100%
+ -0.71 ±2.93 (ristretto -0.3) Olio per guarnizioni               Magia rapida c4 p0 s0 0/0 usata 69%
+ -0.77 ±8.46 (ristretto -0.1) Bordello immane                    Struttura    c4 p0 s0 0/0 usata 83%
+ -0.86 ±4.38 (ristretto -0.2) Regolatore MKULTRA                 Magia reliqu c3 p0 s0 0/0 usata 88%
+ -1.03 ±5.65 (ristretto -0.2) Macinatore                         Magia reliqu c4 p0 s0 0/0 usata 87%
+ -1.08 ±4.43 (ristretto -0.3) Banca della memoria                Magia reliqu c4 p0 s0 0/0 usata 80%
+ -1.13 ±3.59 (ristretto -0.4) Elisir abietto                     Magia normal c3 p0 s0 0/0 usata 3%
+ -1.29 ±7.42 (ristretto -0.2) Ripristino strutture               Magia normal c4 p0 s0 0/0 usata 9%
+ -1.62 ±4.72 (ristretto -0.4) Banca di mana                      Struttura    c4 p0 s0 0/0 usata 90%
+ -1.65 ±4.00 (ristretto -0.5) Sismocronimetro alato              Creatura     c0 p0 s0 0/1 usata 100%
+ -1.88 ±4.17 (ristretto -0.6) Pietra di Pulsar                   Magia reliqu c3 p0 s0 0/0 usata 84%
+ -1.89 ±8.01 (ristretto -0.2) Accumulatore                       Magia reliqu c3 p0 s0 0/0 usata 95%
+ -2.06 ±3.47 (ristretto -0.8) Pietra di legno                    Magia reliqu c1 p0 s0 0/0 usata 99%
+ -2.16 ±3.66 (ristretto -0.8) Rubino dell'immortalità            Magia trappo c5 p0 s0 0/0 usata 84%
+ -2.23 ±3.30 (ristretto -0.9) Omino di cristallo                 Creatura     c2 p0 s0 0/1 usata 98%
+ -2.43 ±3.70 (ristretto -0.9) Piedistallo promateriale           Magia reliqu c5 p0 s0 0/0 usata 84%
+ -2.77 ±8.92 (ristretto -0.2) Stampante di omini                 Magia reliqu c5 p0 s0 0/0 usata 86%
+ -2.83 ±3.99 (ristretto -0.9) Mangiapietrame                     Magia oggett c3 p0 s0 0/0 usata 10%
+ -3.03 ±4.40 (ristretto -0.9) Centrale di produzione R-13        Terreno      c0 p2 s2 0/0 usata 63%
+ -3.41 ±5.54 (ristretto -0.7) Prototipo Biolib Mk Ultra: Insucce Creatura     c4 p0 s0 5/3 usata 97%
+ -3.42 ±3.08 (ristretto -1.5) Kit di disassemblaggio             Magia oggett c2 p0 s0 0/0 usata 94%
+ -3.46 ±5.85 (ristretto -0.6) Fonderia BioTech                   Struttura    c1 p0 s0 0/0 usata 98%
+ -3.69 ±4.20 (ristretto -1.1) Lande di cemento                   Terreno      c0 p4 s3 0/0 usata 84%
+ -3.85 ±15.91 (ristretto -0.1) Viadotto qualunque                 Terreno      c0 p2 s1 0/0 usata 49%
+ -4.00 ±4.99 (ristretto -0.9) Yorkweather City                   Terreno      c0 p1 s3 0/0 usata 66%
+ -4.43 ±4.24 (ristretto -1.3) Raffinamento BioTech               Struttura    c1 p0 s0 0/0 usata 100%
+ -4.55 ±4.40 (ristretto -1.3) Severance                          Magia normal c2 p0 s0 0/0 usata 12%
+ -4.56 ±3.29 (ristretto -1.9) Terremoto meccanico                Magia normal c6 p0 s0 0/0 usata 15%
+ -4.59 ±4.42 (ristretto -1.3) Treno dei tulipani                 Struttura    c1 p0 s0 0/0 usata 99%
+ -4.68 ±7.01 (ristretto -0.6) Granaio                            Struttura    c1 p0 s0 0/0 usata 98%
+ -4.70 ±3.68 (ristretto -1.7) Trasmigratore                      Magia reliqu c1 p0 s0 0/0 usata 99%
+ -5.41 ±6.66 (ristretto -0.8) Catapulta di omini                 Struttura    c3 p0 s0 0/0 usata 91%
+ -5.57 ±3.61 (ristretto -2.1) Omino pazzo                        Creatura     c2 p0 s0 4/1 usata 99%
+ -6.04 ±4.96 (ristretto -1.4) Frutteto del tutto                 Terreno      c0 p1 s1 0/0 usata 60%
+ -6.95 ±16.32 (ristretto -0.2) Congegno per malati                Magia reliqu c4 p0 s0 0/0 usata 82%
+ -7.38 ±7.75 (ristretto -0.8) Coppia di omini                    Creatura     c2 p0 s0 0/0 usata 7%
+ -7.94 ±18.11 (ristretto -0.2) Monastero di W.B.                  Terreno      c0 p3 s1 0/0 usata 61%
+ -8.66 ±11.44 (ristretto -0.5) Casa di cura                       Struttura    c2 p0 s0 0/0 usata 95%
+-10.07 ±21.57 (ristretto -0.2) Stazione ferroviaria adiacente     Terreno      c0 p1 s2 0/0 usata 70%
+
+== Mente
+ +3.75 ±7.47 (ristretto +0.6) Fontana della beatitudine          Struttura    c3 p0 s0 0/0 usata 93%
+ +3.42 ±4.57 (ristretto +1.2) Microrivelazione                   Magia normal c3 p0 s0 0/0 usata 81%
+ +3.24 ±7.89 (ristretto +0.5) Gigante severo                     Creatura     c10 p0 s0 10/10 usata 6%
+ +3.05 ±1.37 (ristretto +2.6) Torturatore di Valdiria            Creatura     c5 p0 s0 3/3 usata 77%
+ +2.87 ±3.47 (ristretto +1.4) Omino di cristallo                 Creatura     c2 p0 s0 0/1 usata 98%
+ +2.83 ±8.09 (ristretto +0.4) Bordello immane                    Struttura    c4 p0 s0 0/0 usata 83%
+ +2.83 ±6.92 (ristretto +0.5) Sentinella metaforica              Creatura     c1 p0 s0 0/1 usata 100%
+ +2.68 ±1.09 (ristretto +2.4) Duplodiota                         Creatura     c1 p0 s0 1/1 usata 100%
+ +2.54 ±1.37 (ristretto +2.2) Omino del male                     Creatura     c0 p0 s0 3/1 usata 100%
+ +2.52 ±1.13 (ristretto +2.3) Testuggine temporale               Creatura     c4 p0 s0 2/4 usata 93%
+ +1.81 ±1.22 (ristretto +1.6) Omino del bene                     Creatura     c0 p0 s0 3/1 usata 100%
+ +1.79 ±2.17 (ristretto +1.3) Confinamento                       Magia trappo c2 p0 s0 0/0 usata 96%
+ +1.75 ±1.33 (ristretto +1.5) Fantasma della spazzatura          Creatura     c2 p0 s0 1/1 usata 96%
+ +1.68 ±3.81 (ristretto +0.7) Cava di cristalloidi               Terreno      c0 p1 s1 0/0 usata 70%
+ +1.43 ±5.43 (ristretto +0.4) Necronegoziare                     Magia rapida c1 p0 s0 0/0 usata 75%
+ +1.37 ±17.33 (ristretto +0.1) Catapulta di omini                 Struttura    c3 p0 s0 0/0 usata 91%
+ +1.32 ±5.95 (ristretto +0.3) Bomba mentale                      Magia normal c4 p0 s0 0/0 usata 45%
+ +0.90 ±1.12 (ristretto +0.8) Inciampare                         Magia normal c4 p0 s0 0/0 usata 79%
+ +0.88 ±2.02 (ristretto +0.6) Omino fantasma                     Creatura     c0 p0 s0 0/1 usata 100%
+ +0.71 ±2.60 (ristretto +0.4) Plasmic                            Creatura     c1 p0 s0 0/1 usata 100%
+ +0.68 ±1.27 (ristretto +0.6) Drago volante dei novi pensieri    Creatura     c4 p0 s0 3/2 usata 90%
+ +0.60 ±1.13 (ristretto +0.5) Cannibale di pietra                Creatura     c4 p0 s0 3/5 usata 86%
+ +0.57 ±9.68 (ristretto +0.1) Granaio                            Struttura    c1 p0 s0 0/0 usata 98%
+ +0.54 ±5.21 (ristretto +0.2) Lago di ghiacciavite               Terreno      c0 p2 s1 0/0 usata 70%
+ +0.44 ±5.99 (ristretto +0.1) Nanoparticella involontaria        Magia trappo c3 p0 s0 0/0 usata 77%
+ +0.31 ±2.67 (ristretto +0.2) Ripristino del Paesaggio           Magia normal c3 p0 s0 0/0 usata 66%
+ +0.31 ±1.96 (ristretto +0.2) Omino blu                          Creatura     c2 p0 s0 1/1 usata 96%
+ +0.08 ±1.82 (ristretto +0.1) Pietra di Howller                  Magia reliqu c2 p0 s0 0/0 usata 93%
+ +0.05 ±4.60 (ristretto +0.0) Piedistallo promateriale           Magia reliqu c5 p0 s0 0/0 usata 84%
+ +0.03 ±1.37 (ristretto +0.0) Omino nero                         Creatura     c3 p0 s0 1/2 usata 93%
+ -0.03 ±5.67 (ristretto -0.0) Macinatore                         Magia reliqu c4 p0 s0 0/0 usata 87%
+ -0.04 ±5.08 (ristretto -0.0) Levitazione                        Magia trappo c2 p0 s0 0/0 usata 86%
+ -0.05 ±7.59 (ristretto -0.0) Elisir abietto                     Magia normal c3 p0 s0 0/0 usata 3%
+ -0.20 ±4.34 (ristretto -0.1) Agorà dell'agape                   Terreno      c0 p2 s2 0/0 usata 67%
+ -0.27 ±5.94 (ristretto -0.1) Obliterare                         Magia rapida c1 p0 s0 0/0 usata 87%
+ -0.34 ±4.67 (ristretto -0.1) Rimorso                            Magia normal c1 p0 s0 0/0 usata 76%
+ -0.36 ±5.11 (ristretto -0.1) Frutteto del tutto                 Terreno      c0 p1 s1 0/0 usata 60%
+ -0.44 ±2.36 (ristretto -0.3) Sfondacatrami                      Magia normal c3 p0 s0 0/0 usata 58%
+ -0.59 ±3.65 (ristretto -0.3) Omino triste                       Creatura     c3 p0 s0 0/3 usata 84%
+ -0.64 ±1.11 (ristretto -0.6) Organigramma della disperazione    Magia normal c4 p0 s0 0/0 usata 65%
+ -0.76 ±4.29 (ristretto -0.3) Cittadella d'argento               Terreno      c0 p5 s1 0/0 usata 82%
+ -0.93 ±2.16 (ristretto -0.7) Stregone della solitudine          Creatura     c3 p0 s0 2/1 usata 82%
+ -0.93 ±3.62 (ristretto -0.4) Ripristino strutture               Magia normal c4 p0 s0 0/0 usata 9%
+ -1.00 ±6.67 (ristretto -0.2) Ominopoli                          Terreno      c0 p1 s2 0/0 usata 68%
+ -1.03 ±2.99 (ristretto -0.6) Legge caldaica                     Magia normal c6 p0 s0 0/0 usata 57%
+ -1.06 ±1.33 (ristretto -0.9) Soldato di pietra                  Creatura     c3 p0 s0 2/2 usata 98%
+ -1.07 ±2.68 (ristretto -0.7) Anziano                            Creatura     c2 p0 s0 1/1 usata 92%
+ -1.08 ±1.40 (ristretto -0.9) Golem schizofrenico                Creatura     c4 p0 s0 2/4 usata 97%
+ -1.26 ±6.53 (ristretto -0.3) Manipolazione                      Magia rapida c4 p0 s0 0/0 usata 53%
+ -1.29 ±4.57 (ristretto -0.5) Sentiero dei miracoli              Terreno      c0 p1 s1 0/0 usata 56%
+ -1.33 ±2.91 (ristretto -0.8) Omino pazzo                        Creatura     c2 p0 s0 4/1 usata 99%
+ -1.45 ±8.18 (ristretto -0.2) Sala studi                         Struttura    c2 p0 s0 0/0 usata 94%
+ -1.47 ±5.45 (ristretto -0.4) Decafantasia del prodotto mentale  Magia normal c3 p0 s0 0/0 usata 56%
+ -1.54 ±4.75 (ristretto -0.5) Tempesta mentale                   Magia normal c6 p0 s0 0/0 usata 56%
+ -1.55 ±2.30 (ristretto -1.1) Severance                          Magia normal c2 p0 s0 0/0 usata 12%
+ -1.59 ±4.78 (ristretto -0.5) Ansiolitico d'emergenza            Magia rapida c3 p0 s0 0/0 usata 54%
+ -1.75 ±7.30 (ristretto -0.3) Accumulatore                       Magia reliqu c3 p0 s0 0/0 usata 95%
+ -1.82 ±2.86 (ristretto -1.1) Drago marino                       Creatura     c6 p0 s0 2/2 usata 65%
+ -1.87 ±3.81 (ristretto -0.8) Lande di cemento                   Terreno      c0 p4 s3 0/0 usata 84%
+ -1.97 ±2.53 (ristretto -1.3) Multa mentale                      Magia reliqu c4 p0 s0 0/0 usata 83%
+ -2.05 ±3.57 (ristretto -1.0) Ricerca del povero                 Magia normal c3 p0 s0 0/0 usata 58%
+ -2.08 ±4.02 (ristretto -0.9) Neroinina di Gulliver              Terreno      c0 p2 s2 0/0 usata 92%
+ -2.21 ±2.36 (ristretto -1.5) Igiene mentale                     Magia normal c3 p0 s0 0/0 usata 53%
+ -2.24 ±2.85 (ristretto -1.3) Omino obeso                        Creatura     c4 p0 s0 1/2 usata 93%
+ -2.30 ±6.00 (ristretto -0.6) Pietra di legno                    Magia reliqu c1 p0 s0 0/0 usata 99%
+ -2.37 ±2.42 (ristretto -1.6) Porta sul futuro                   Magia reliqu c7 p0 s0 0/0 usata 20%
+ -2.43 ±3.19 (ristretto -1.3) Trasmigratore                      Magia reliqu c1 p0 s0 0/0 usata 99%
+ -2.45 ±6.45 (ristretto -0.5) Torre di controllo                 Struttura    c4 p0 s0 0/0 usata 71%
+ -2.49 ±3.83 (ristretto -1.1) Citta del risentimento             Terreno      c0 p1 s2 0/0 usata 68%
+ -2.51 ±2.40 (ristretto -1.7) Fantamasma                         Creatura     c3 p0 s0 2/1 usata 83%
+ -2.56 ±5.24 (ristretto -0.8) Banca della memoria                Magia reliqu c4 p0 s0 0/0 usata 80%
+ -2.99 ±12.08 (ristretto -0.2) Biblioliblioteca                   Struttura    c2 p0 s0 0/0 usata 90%
+ -3.04 ±7.77 (ristretto -0.5) Simulatore di finzioni             Magia normal c3 p0 s0 0/0 usata 31%
+ -3.09 ±2.66 (ristretto -1.9) Duplicazione                       Magia normal c4 p0 s0 0/0 usata 38%
+ -3.15 ±2.67 (ristretto -1.9) Studioso generico                  Creatura     c2 p0 s0 1/1 usata 96%
+ -3.17 ±4.68 (ristretto -1.1) Malattia del prione                Magia trappo c4 p0 s0 0/0 usata 83%
+ -3.19 ±2.97 (ristretto -1.8) Mangiapietrame                     Magia oggett c3 p0 s0 0/0 usata 10%
+ -3.29 ±3.16 (ristretto -1.8) Osservare il noumeno               Magia normal c7 p0 s0 0/0 usata 7%
+ -3.32 ±4.63 (ristretto -1.2) Pietra di Pulsar                   Magia reliqu c3 p0 s0 0/0 usata 84%
+ -3.40 ±3.17 (ristretto -1.8) Endocanalizzatore                  Magia reliqu c3 p0 s0 0/0 usata 95%
+ -3.44 ±6.08 (ristretto -0.8) Periodo                            Magia normal c2 p0 s0 0/0 usata 46%
+ -3.59 ±3.71 (ristretto -1.6) Monti dei miracoli                 Terreno      c0 p2 s1 0/0 usata 54%
+ -3.65 ±4.45 (ristretto -1.3) Macchina per le macchine           Struttura    c4 p0 s0 0/0 usata 66%
+ -4.25 ±2.20 (ristretto -3.0) Macina omini                       Magia reliqu c4 p0 s0 0/0 usata 79%
+ -4.41 ±4.85 (ristretto -1.4) Stampante di omini                 Magia reliqu c5 p0 s0 0/0 usata 86%
+ -4.45 ±9.88 (ristretto -0.5) Viadotto qualunque                 Terreno      c0 p2 s1 0/0 usata 49%
+ -4.46 ±4.19 (ristretto -1.8) Pioggia                            Incantesimo  c3 p0 s0 0/0 usata 56%
+ -4.48 ±4.65 (ristretto -1.6) Cristallo di Botan                 Magia oggett c1 p0 s0 0/0 usata 39%
+ -4.53 ±6.82 (ristretto -0.9) Coppia di omini                    Creatura     c2 p0 s0 0/0 usata 7%
+ -4.71 ±3.75 (ristretto -2.1) Agorrare                           Magia trappo c1 p0 s0 0/0 usata 91%
+ -5.03 ±2.87 (ristretto -2.9) Bisturi di mana                    Magia oggett c2 p0 s0 0/0 usata 96%
+ -5.55 ±3.46 (ristretto -2.7) Legge imparziale                   Magia reliqu c5 p0 s0 0/0 usata 59%
+ -5.59 ±6.40 (ristretto -1.2) Omino di omini                     Creatura     c5 p0 s0 6/6 usata 0%
+ -5.63 ±3.71 (ristretto -2.6) Carnificazione                     Magia normal c3 p0 s0 0/0 usata 69%
+ -5.75 ±20.29 (ristretto -0.2) Banca di mana                      Struttura    c4 p0 s0 0/0 usata 90%
+ -6.29 ±14.91 (ristretto -0.3) Treno dei tulipani                 Struttura    c1 p0 s0 0/0 usata 99%
+ -6.36 ±13.17 (ristretto -0.4) Caverna                            Struttura    c1 p0 s0 0/0 usata 99%
+ -7.09 ±9.09 (ristretto -0.9) Congegno per malati                Magia reliqu c4 p0 s0 0/0 usata 82%
+ -7.26 ±4.39 (ristretto -2.7) Rubino dell'immortalità            Magia trappo c5 p0 s0 0/0 usata 84%
+ -7.72 ±9.00 (ristretto -1.0) Camera di prismi                   Struttura    c5 p0 s0 0/0 usata 54%
+ -8.16 ±8.19 (ristretto -1.2) Casa di cura                       Struttura    c2 p0 s0 0/0 usata 95%
+ -8.19 ±7.68 (ristretto -1.3) Sismocronimetro alato              Creatura     c0 p0 s0 0/1 usata 100%
+
+== Botanico
+ +6.54 ±9.97 (ristretto +0.5) Draghetto del frutteto             Creatura     c4 p0 s0 2/2 usata 100%
+ +5.81 ±10.13 (ristretto +0.4) Stampante di omini                 Magia reliqu c5 p0 s0 0/0 usata 86%
+ +4.19 ±3.37 (ristretto +1.7) Malumaca                           Creatura     c1 p0 s0 1/1 usata 100%
+ +3.80 ±5.53 (ristretto +0.8) Campi giurati                      Terreno      c0 p1 s3 0/0 usata 69%
+ +3.26 ±1.45 (ristretto +2.6) Mecenate erbivoro                  Creatura     c3 p0 s0 3/3 usata 93%
+ +2.66 ±11.51 (ristretto +0.2) Catapulta di omini                 Struttura    c3 p0 s0 0/0 usata 91%
+ +2.50 ±1.12 (ristretto +2.2) Grande uomo verdura                Creatura     c5 p0 s0 3/4 usata 88%
+ +2.17 ±4.03 (ristretto +0.7) Piccolo uomo verdura               Creatura     c1 p0 s0 0/1 usata 98%
+ +2.13 ±1.87 (ristretto +1.5) Maiale                             Creatura     c2 p0 s0 1/1 usata 97%
+ +2.12 ±4.38 (ristretto +0.6) Boschi di sempricerna              Terreno      c0 p4 s1 0/0 usata 90%
+ +1.88 ±5.20 (ristretto +0.4) Omino verde                        Creatura     c2 p0 s0 1/1 usata 100%
+ +1.81 ±1.55 (ristretto +1.4) Agricoltore solitario              Creatura     c2 p0 s0 0/2 usata 98%
+ +1.70 ±32.65 (ristretto +0.0) Sentiero dei miracoli              Terreno      c0 p1 s1 0/0 usata 56%
+ +1.52 ±8.15 (ristretto +0.2) Blob di liane                      Creatura     c2 p0 s0 0/4 usata 100%
+ +1.30 ±1.34 (ristretto +1.1) Bombospino                         Creatura     c2 p0 s0 1/3 usata 98%
+ +1.09 ±1.37 (ristretto +0.9) Soldato di pietra                  Creatura     c3 p0 s0 2/2 usata 98%
+ +0.97 ±1.87 (ristretto +0.7) Confinamento                       Magia trappo c2 p0 s0 0/0 usata 96%
+ +0.88 ±2.35 (ristretto +0.5) Cavalier Arbusto                   Creatura     c4 p0 s0 2/2 usata 89%
+ +0.87 ±1.19 (ristretto +0.7) Cannibale di pietra                Creatura     c4 p0 s0 3/5 usata 86%
+ +0.84 ±1.94 (ristretto +0.6) Bolle d'erba                       Creatura     c2 p0 s0 0/1 usata 94%
+ +0.84 ±1.10 (ristretto +0.7) Duplodiota                         Creatura     c1 p0 s0 1/1 usata 100%
+ +0.77 ±1.38 (ristretto +0.6) Florucertola                       Creatura     c5 p0 s0 2/1 usata 84%
+ +0.68 ±3.70 (ristretto +0.3) Mercato                            Terreno      c0 p1 s1 0/0 usata 66%
+ +0.62 ±1.72 (ristretto +0.5) Ripristino del Paesaggio           Magia normal c3 p0 s0 0/0 usata 66%
+ +0.53 ±5.33 (ristretto +0.1) Bordello immane                    Struttura    c4 p0 s0 0/0 usata 83%
+ +0.30 ±3.99 (ristretto +0.1) Severance                          Magia normal c2 p0 s0 0/0 usata 12%
+ +0.23 ±1.25 (ristretto +0.2) Organigramma della disperazione    Magia normal c4 p0 s0 0/0 usata 65%
+ +0.09 ±1.73 (ristretto +0.1) Omino del bene                     Creatura     c0 p0 s0 3/1 usata 100%
+ +0.01 ±4.25 (ristretto +0.0) Elisir abietto                     Magia normal c3 p0 s0 0/0 usata 3%
+ +0.00 ±4.63 (ristretto +0.0) Carnificazione                     Magia normal c3 p0 s0 0/0 usata 69%
+ -0.04 ±1.20 (ristretto -0.0) Fantasma silvestre                 Creatura     c3 p0 s0 2/1 usata 90%
+ -0.04 ±6.08 (ristretto -0.0) Grande tundra piangente            Terreno      c0 p4 s1 0/0 usata 92%
+ -0.16 ±2.55 (ristretto -0.1) Omino obeso                        Creatura     c4 p0 s0 1/2 usata 93%
+ -0.19 ±4.56 (ristretto -0.1) Omino di cristallo                 Creatura     c2 p0 s0 0/1 usata 98%
+ -0.21 ±2.27 (ristretto -0.1) Arciere di mais                    Creatura     c3 p0 s0 2/1 usata 92%
+ -0.27 ±1.56 (ristretto -0.2) Semitrappola                       Magia trappo c3 p0 s0 0/0 usata 72%
+ -0.30 ±1.31 (ristretto -0.2) Negania dei Fiori                  Creatura     c3 p0 s0 2/2 usata 94%
+ -0.35 ±1.17 (ristretto -0.3) Richiamo della natura              Magia rapida c4 p0 s0 0/0 usata 89%
+ -0.44 ±3.93 (ristretto -0.2) Lande di cemento                   Terreno      c0 p4 s3 0/0 usata 84%
+ -0.52 ±3.03 (ristretto -0.2) Banca della memoria                Magia reliqu c4 p0 s0 0/0 usata 80%
+ -0.76 ±3.03 (ristretto -0.4) Lapide animale                     Magia reliqu c3 p0 s0 0/0 usata 75%
+ -0.82 ±3.89 (ristretto -0.3) Serra di Yuva                      Terreno      c0 p2 s0 0/0 usata 64%
+ -0.82 ±6.68 (ristretto -0.1) Triste castello di Caroto          Struttura    c4 p0 s0 0/0 usata 76%
+ -0.88 ±8.92 (ristretto -0.1) Vegefabbrica di vegetorture        Struttura    c4 p0 s0 0/0 usata 73%
+ -0.90 ±3.68 (ristretto -0.3) Campo agricolo                     Terreno      c0 p1 s2 0/0 usata 67%
+ -0.96 ±2.19 (ristretto -0.6) Fauno performativo                 Creatura     c3 p0 s0 3/2 usata 60%
+ -1.07 ±1.75 (ristretto -0.8) Omino nero                         Creatura     c3 p0 s0 1/2 usata 93%
+ -1.16 ±5.88 (ristretto -0.2) Tempio del sacrificio del girasole Struttura    c4 p0 s0 0/0 usata 80%
+ -1.24 ±12.45 (ristretto -0.1) Florastasia Papvonka               Creatura     c5 p0 s0 0/0 usata 9%
+ -1.25 ±8.37 (ristretto -0.1) Sismocronimetro alato              Creatura     c0 p0 s0 0/1 usata 100%
+ -1.32 ±3.01 (ristretto -0.6) Pietra di Shekara                  Magia reliqu c2 p0 s0 0/0 usata 87%
+ -1.33 ±3.78 (ristretto -0.5) Ritorno all'humus                  Magia normal c6 p0 s0 0/0 usata 16%
+ -1.37 ±13.19 (ristretto -0.1) Viadotto qualunque                 Terreno      c0 p2 s1 0/0 usata 49%
+ -1.46 ±1.66 (ristretto -1.1) Aggrovigliare                      Magia normal c2 p0 s0 0/0 usata 85%
+ -1.73 ±4.22 (ristretto -0.5) Foresta degli spiriti animali      Terreno      c0 p2 s0 0/0 usata 54%
+ -1.77 ±3.83 (ristretto -0.6) Cubo convertitore verde            Magia oggett c2 p0 s0 0/0 usata 95%
+ -1.83 ±4.05 (ristretto -0.6) Sede del seme                      Struttura    c2 p0 s0 0/0 usata 95%
+ -1.88 ±2.28 (ristretto -1.1) Omino del male                     Creatura     c0 p0 s0 3/1 usata 100%
+ -1.93 ±2.99 (ristretto -0.9) Sacca di Poter                     Magia rapida c2 p0 s0 0/0 usata 69%
+ -2.03 ±2.69 (ristretto -1.1) Plasmic                            Creatura     c1 p0 s0 0/1 usata 100%
+ -2.13 ±4.06 (ristretto -0.7) Omino pazzo                        Creatura     c2 p0 s0 4/1 usata 99%
+ -2.22 ±2.35 (ristretto -1.3) Florealizzazione                   Magia normal c4 p0 s0 0/0 usata 49%
+ -2.23 ±2.24 (ristretto -1.4) Omino fantasma                     Creatura     c0 p0 s0 0/1 usata 100%
+ -2.38 ±3.93 (ristretto -0.8) Frutteto del tutto                 Terreno      c0 p1 s1 0/0 usata 60%
+ -2.51 ±3.99 (ristretto -0.8) Piedistallo promateriale           Magia reliqu c5 p0 s0 0/0 usata 84%
+ -2.63 ±1.79 (ristretto -1.9) Crescita disumana                  Magia rapida c2 p0 s0 0/0 usata 87%
+ -2.78 ±4.12 (ristretto -0.9) Pietra di legno                    Magia reliqu c1 p0 s0 0/0 usata 99%
+ -2.86 ±7.48 (ristretto -0.4) Praterie                           Terreno      c0 p1 s3 0/0 usata 60%
+ -2.89 ±6.10 (ristretto -0.5) Falciatore per disabilitazioni     Struttura    c4 p0 s0 0/0 usata 76%
+ -2.91 ±2.72 (ristretto -1.5) Parassita del maiale               Magia normal c1 p0 s0 0/0 usata 14%
+ -2.94 ±2.32 (ristretto -1.8) Pietra di Pulsar                   Magia reliqu c3 p0 s0 0/0 usata 84%
+ -3.08 ±2.52 (ristretto -1.7) Deformazione innaturale            Magia rapida c2 p0 s0 0/0 usata 85%
+ -3.26 ±7.55 (ristretto -0.4) Congegno per malati                Magia reliqu c4 p0 s0 0/0 usata 82%
+ -3.29 ±4.71 (ristretto -0.9) Cittadella d'argento               Terreno      c0 p5 s1 0/0 usata 82%
+ -3.32 ±3.69 (ristretto -1.2) Mangiapietrame                     Magia oggett c3 p0 s0 0/0 usata 10%
+ -3.38 ±4.95 (ristretto -0.8) Trasmigratore                      Magia reliqu c1 p0 s0 0/0 usata 99%
+ -3.52 ±3.66 (ristretto -1.3) Ripristino strutture               Magia normal c4 p0 s0 0/0 usata 9%
+ -3.53 ±8.15 (ristretto -0.4) Lilla oscuro                       Magia oggett c4 p0 s0 0/0 usata 56%
+ -3.56 ±4.91 (ristretto -0.9) Macina omini                       Magia reliqu c4 p0 s0 0/0 usata 79%
+ -3.76 ±2.86 (ristretto -1.9) Taglio viperico                    Magia trappo c2 p0 s0 0/0 usata 96%
+ -3.76 ±10.17 (ristretto -0.3) Banca di mana                      Struttura    c4 p0 s0 0/0 usata 90%
+ -4.30 ±2.52 (ristretto -2.4) Naturalizzare                      Incantesimo  c3 p0 s0 0/0 usata 28%
+ -4.56 ±18.51 (ristretto -0.1) Caverna                            Struttura    c1 p0 s0 0/0 usata 99%
+ -4.64 ±8.02 (ristretto -0.5) Rubino dell'immortalità            Magia trappo c5 p0 s0 0/0 usata 84%
+ -4.76 ±4.05 (ristretto -1.6) Clessidra vegetale                 Magia reliqu c3 p0 s0 0/0 usata 92%
+ -4.82 ±6.03 (ristretto -0.9) Casa fungo                         Struttura    c2 p0 s0 0/0 usata 89%
+ -4.99 ±3.78 (ristretto -1.8) Promontorio Fatato                 Terreno      c0 p1 s2 0/0 usata 71%
+ -5.09 ±10.58 (ristretto -0.3) Treno dei tulipani                 Struttura    c1 p0 s0 0/0 usata 99%
+ -5.11 ±3.58 (ristretto -2.0) Cubo d'erba                        Magia reliqu c2 p0 s0 0/0 usata 81%
+ -5.35 ±6.46 (ristretto -0.9) Bonosmaitropekia                   Creatura     c4 p0 s0 4/4 usata 6%
+ -5.52 ±9.47 (ristretto -0.5) Frassino dell'impiccato            Struttura    c2 p0 s0 0/0 usata 95%
+ -5.64 ±8.91 (ristretto -0.5) Gigante severo                     Creatura     c10 p0 s0 10/10 usata 6%
+ -5.75 ±5.04 (ristretto -1.4) Granaio                            Struttura    c1 p0 s0 0/0 usata 98%
+ -6.03 ±4.74 (ristretto -1.6) Accumulatore                       Magia reliqu c3 p0 s0 0/0 usata 95%
+ -6.37 ±4.42 (ristretto -1.9) Macinatore                         Magia reliqu c4 p0 s0 0/0 usata 87%
+ -6.62 ±11.48 (ristretto -0.4) Coppia di omini                    Creatura     c2 p0 s0 0/0 usata 7%
+ -7.59 ±11.32 (ristretto -0.4) Casa di cura                       Struttura    c2 p0 s0 0/0 usata 95%
+ -7.59 ±9.17 (ristretto -0.7) Spinomostro                        Creatura     c6 p0 s0 6/6 usata 78%
+ -9.83 ±13.44 (ristretto -0.4) Fontana della beatitudine          Struttura    c3 p0 s0 0/0 usata 93%
+-14.41 ±21.42 (ristretto -0.2) Giardini superiori                 Terreno      c0 p2 s2 0/0 usata 83%
+
+== Generico
++25.82 ±36.38 (ristretto +0.2) Rovine proibite                    Terreno      c0 p2 s1 0/0 usata 91%
++14.70 ±16.22 (ristretto +0.6) Monti dei miracoli                 Terreno      c0 p2 s1 0/0 usata 54%
+ +9.27 ±30.65 (ristretto +0.1) Laghetto celeste                   Terreno      c0 p3 s2 0/0 usata 67%
+ +6.50 ±17.80 (ristretto +0.2) Frutteto del tutto                 Terreno      c0 p1 s1 0/0 usata 60%
+ +6.15 ±11.06 (ristretto +0.5) Mercato                            Terreno      c0 p1 s1 0/0 usata 66%
+ +4.81 ±12.30 (ristretto +0.4) Neroinina di Gulliver              Terreno      c0 p2 s2 0/0 usata 92%
+ +4.39 ±22.87 (ristretto +0.1) Lago di ghiacciavite               Terreno      c0 p2 s1 0/0 usata 70%
+ +4.28 ±13.81 (ristretto +0.3) Citta del risentimento             Terreno      c0 p1 s2 0/0 usata 68%
+ +3.69 ±9.07 (ristretto +0.5) Giardini superiori                 Terreno      c0 p2 s2 0/0 usata 83%
+ +2.83 ±1.08 (ristretto +2.6) Omino del male                     Creatura     c0 p0 s0 3/1 usata 100%
+ +2.33 ±39.54 (ristretto +0.0) Campi giurati                      Terreno      c0 p1 s3 0/0 usata 69%
+ +2.24 ±1.10 (ristretto +2.0) Omino del bene                     Creatura     c0 p0 s0 3/1 usata 100%
+ +2.15 ±3.76 (ristretto +1.0) Big EB 7600                        Terreno      c0 p3 s1 0/0 usata 64%
+ +1.56 ±1.47 (ristretto +1.3) Duplodiota                         Creatura     c1 p0 s0 1/1 usata 100%
+ +1.50 ±1.15 (ristretto +1.3) Cannibale di pietra                Creatura     c4 p0 s0 3/5 usata 86%
+ +1.00 ±3.98 (ristretto +0.4) Purghe di Porcupine                Terreno      c0 p1 s0 0/0 usata 58%
+ +0.88 ±5.76 (ristretto +0.2) Serra di Yuva                      Terreno      c0 p2 s0 0/0 usata 64%
+ +0.68 ±4.47 (ristretto +0.3) Monastero di W.B.                  Terreno      c0 p3 s1 0/0 usata 61%
+ +0.58 ±3.85 (ristretto +0.3) Boschi di sempricerna              Terreno      c0 p4 s1 0/0 usata 90%
+ +0.58 ±4.20 (ristretto +0.2) Sentiero dei miracoli              Terreno      c0 p1 s1 0/0 usata 56%
+ +0.33 ±1.18 (ristretto +0.3) Omino nero                         Creatura     c3 p0 s0 1/2 usata 93%
+ +0.32 ±1.06 (ristretto +0.3) Soldato di pietra                  Creatura     c3 p0 s0 2/2 usata 98%
+ +0.21 ±2.79 (ristretto +0.1) Rubino dell'immortalità            Magia trappo c5 p0 s0 0/0 usata 84%
+ +0.17 ±1.20 (ristretto +0.2) Omino obeso                        Creatura     c4 p0 s0 1/2 usata 93%
+ +0.16 ±1.08 (ristretto +0.1) Confinamento                       Magia trappo c2 p0 s0 0/0 usata 96%
+ +0.09 ±6.30 (ristretto +0.0) Gigante severo                     Creatura     c10 p0 s0 10/10 usata 6%
+ +0.02 ±3.97 (ristretto +0.0) Banca di mana                      Struttura    c4 p0 s0 0/0 usata 90%
+ -0.30 ±6.17 (ristretto -0.1) Casa di cura                       Struttura    c2 p0 s0 0/0 usata 95%
+ -0.42 ±1.55 (ristretto -0.3) Plasmic                            Creatura     c1 p0 s0 0/1 usata 100%
+ -0.45 ±1.11 (ristretto -0.4) Organigramma della disperazione    Magia normal c4 p0 s0 0/0 usata 65%
+ -0.46 ±4.70 (ristretto -0.2) Treno dei tulipani                 Struttura    c1 p0 s0 0/0 usata 99%
+ -0.61 ±1.71 (ristretto -0.5) Omino fantasma                     Creatura     c0 p0 s0 0/1 usata 100%
+ -0.93 ±6.94 (ristretto -0.2) Coppia di omini                    Creatura     c2 p0 s0 0/0 usata 7%
+ -0.94 ±5.25 (ristretto -0.3) Sismocronimetro alato              Creatura     c0 p0 s0 0/1 usata 100%
+ -1.01 ±2.43 (ristretto -0.7) Trasmigratore                      Magia reliqu c1 p0 s0 0/0 usata 99%
+ -1.02 ±4.04 (ristretto -0.4) Fiume di sangue                    Terreno      c0 p2 s2 0/0 usata 88%
+ -1.03 ±8.39 (ristretto -0.1) Centrale di produzione R-13        Terreno      c0 p2 s2 0/0 usata 63%
+ -1.28 ±1.45 (ristretto -1.1) Ripristino del Paesaggio           Magia normal c3 p0 s0 0/0 usata 66%
+ -1.43 ±6.43 (ristretto -0.3) Granaio                            Struttura    c1 p0 s0 0/0 usata 98%
+ -1.44 ±3.70 (ristretto -0.7) Grande tempio di Akranos           Terreno      c0 p4 s1 0/0 usata 88%
+ -1.49 ±2.34 (ristretto -1.0) Omino di cristallo                 Creatura     c2 p0 s0 0/1 usata 98%
+ -1.59 ±2.24 (ristretto -1.1) Carnificazione                     Magia normal c3 p0 s0 0/0 usata 69%
+ -1.69 ±12.22 (ristretto -0.1) Sito Test Mine Radnite             Terreno      c0 p2 s0 0/0 usata 92%
+ -1.95 ±3.83 (ristretto -0.9) Fontana della beatitudine          Struttura    c3 p0 s0 0/0 usata 93%
+ -2.01 ±6.09 (ristretto -0.5) Catapulta di omini                 Struttura    c3 p0 s0 0/0 usata 91%
+ -2.03 ±4.37 (ristretto -0.8) Stazione ferroviaria adiacente     Terreno      c0 p1 s2 0/0 usata 70%
+ -2.15 ±4.68 (ristretto -0.8) Accumulatore                       Magia reliqu c3 p0 s0 0/0 usata 95%
+ -2.18 ±3.88 (ristretto -1.0) Ominopoli                          Terreno      c0 p1 s2 0/0 usata 68%
+ -2.33 ±3.19 (ristretto -1.3) Mangiapietrame                     Magia oggett c3 p0 s0 0/0 usata 10%
+ -2.44 ±2.14 (ristretto -1.8) Elisir abietto                     Magia normal c3 p0 s0 0/0 usata 3%
+ -2.48 ±18.24 (ristretto -0.1) Promontorio Fatato                 Terreno      c0 p1 s2 0/0 usata 71%
+ -2.49 ±5.14 (ristretto -0.8) Grande tundra piangente            Terreno      c0 p4 s1 0/0 usata 92%
+ -2.63 ±3.85 (ristretto -1.2) Pianura lancinante                 Terreno      c0 p3 s1 0/0 usata 90%
+ -2.75 ±2.08 (ristretto -2.0) Banca della memoria                Magia reliqu c4 p0 s0 0/0 usata 80%
+ -2.78 ±3.77 (ristretto -1.3) Agorà dell'agape                   Terreno      c0 p2 s2 0/0 usata 67%
+ -2.89 ±5.25 (ristretto -0.9) Macina omini                       Magia reliqu c4 p0 s0 0/0 usata 79%
+ -3.10 ±3.50 (ristretto -1.5) Pietra di Pulsar                   Magia reliqu c3 p0 s0 0/0 usata 84%
+ -3.12 ±2.26 (ristretto -2.2) Omino pazzo                        Creatura     c2 p0 s0 4/1 usata 99%
+ -3.17 ±1.76 (ristretto -2.5) Macinatore                         Magia reliqu c4 p0 s0 0/0 usata 87%
+ -3.26 ±10.63 (ristretto -0.3) Campi di fango                     Terreno      c0 p2 s1 0/0 usata 53%
+ -3.76 ±3.39 (ristretto -1.9) Piedistallo promateriale           Magia reliqu c5 p0 s0 0/0 usata 84%
+ -4.18 ±2.01 (ristretto -3.1) Pietra di legno                    Magia reliqu c1 p0 s0 0/0 usata 99%
+ -4.29 ±4.08 (ristretto -1.8) Ripristino strutture               Magia normal c4 p0 s0 0/0 usata 9%
+ -4.58 ±7.25 (ristretto -0.8) Caverna                            Struttura    c1 p0 s0 0/0 usata 99%
+ -4.84 ±2.37 (ristretto -3.3) Severance                          Magia normal c2 p0 s0 0/0 usata 12%
+ -4.87 ±5.54 (ristretto -1.4) Caveau sinistro                    Terreno      c0 p1 s3 0/0 usata 72%
+ -5.21 ±7.29 (ristretto -1.0) Landa Laida                        Terreno      c0 p2 s2 0/0 usata 71%
+ -5.28 ±9.64 (ristretto -0.6) Necropoli                          Terreno      c0 p1 s1 0/0 usata 67%
+ -5.49 ±6.14 (ristretto -1.3) Congegno per malati                Magia reliqu c4 p0 s0 0/0 usata 82%
+ -5.50 ±8.17 (ristretto -0.8) Bordello immane                    Struttura    c4 p0 s0 0/0 usata 83%
+ -5.64 ±3.39 (ristretto -2.9) Stampante di omini                 Magia reliqu c5 p0 s0 0/0 usata 86%
+ -6.01 ±14.37 (ristretto -0.3) Praterie                           Terreno      c0 p1 s3 0/0 usata 60%
+ -6.18 ±55.23 (ristretto -0.0) Cava di cristalli                  Terreno      c0 p0 s2 0/0 usata 100%
+ -6.47 ±13.57 (ristretto -0.4) Yorkweather City                   Terreno      c0 p1 s3 0/0 usata 66%
+ -8.53 ±7.20 (ristretto -1.6) Cittadella d'argento               Terreno      c0 p5 s1 0/0 usata 82%
+ -8.91 ±6.89 (ristretto -1.8) Campo agricolo                     Terreno      c0 p1 s2 0/0 usata 67%
+ -9.46 ±7.89 (ristretto -1.5) Luria (Citta)                      Terreno      c0 p2 s2 0/0 usata 66%
+-11.77 ±17.78 (ristretto -0.4) Cava di cristalloidi               Terreno      c0 p1 s1 0/0 usata 70%
+-12.08 ±8.91 (ristretto -1.6) Lande di cemento                   Terreno      c0 p4 s3 0/0 usata 84%
+-13.57 ±22.17 (ristretto -0.3) Foresta degli spiriti animali      Terreno      c0 p2 s0 0/0 usata 54%
+-14.07 ±9.30 (ristretto -1.7) Festa delle baccanti               Terreno      c0 p2 s3 0/0 usata 70%
