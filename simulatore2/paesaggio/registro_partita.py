@@ -127,6 +127,8 @@ class Registro:
         """L'azione scelta da g (anche quando il motore la rifiuta: esito = il numero di regola che l'ha vietata)."""
         if az.tipo == "passa":
             return
+        for prima in az.mana:                                          # 6.3: il mana fatto per pagarla
+            self.azione(p, g, prima)
         if az.carta and az.tipo in ("gioca", "terreno", "trappola", "incantesimo", "esilio"):
             self.giocate[g].add(az.carta)
         self.voce(p, "gioca" if az.tipo in ("gioca", "terreno", "trappola", "incantesimo", "esilio") else az.tipo,

@@ -3,7 +3,7 @@ semi per tutte le azioni, così il confronto è alla pari), si gioca fino alla f
 profondita_turni=1, anche del turno avversario con la politica euristica; si sceglie la media migliore."""
 import random
 
-from ..azioni import PASSA, azioni_legali
+from ..azioni import PASSA, azioni_per_ia
 from ..esperimenti.partita import prova
 from ..regole.turno import gioca_turno, prosegui_turno
 from .euristica import IAEuristica
@@ -25,7 +25,7 @@ def _azioni_fase(ia):
                 return
             scartate = set()
             for _t in range(MAX_TENTATIVI_PLAYOUT):
-                legali = [a for a in azioni_legali(p, g) if a not in scartate]
+                legali = [a for a in azioni_per_ia(p, g) if a not in scartate]
                 az = ia[g].agisce(p, g, legali)
                 if az.tipo == "passa":
                     return

@@ -263,6 +263,12 @@ class IARapida(IACasuale):
     def sceglie_pagare(self, p, g, o):
         return self._risponde(2, lambda: int(not paga_predefinito(p, g, o))) == 0
 
+    def prima_di_pagare(self, p, g, costi, per):
+        """6.3: per una propria carta (mantenimento, "puoi pagare") sì, alle stesse condizioni di sceglie_pagare; per un
+        pedaggio chiesto da una carta avversaria no."""
+        if getattr(per, "controllore", g) == g and paga_predefinito(p, g, per):
+            self._fa_mana(p, g, costi)
+
     def scarta(self, p, g, mano, n):
         return scarti(p, g, mano, n)
 

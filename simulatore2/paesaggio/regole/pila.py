@@ -5,7 +5,7 @@ from ..errori import AzioneIllegale
 from ..eventi import FORNITORI, IN_PILA, Evento, emetti
 from ..impronta import impronta
 from ..stato import CartaInCampo, CreaturaInCampo
-from .campo import (FASI_PRINCIPALI, al_cimitero, controlla_lane_creatura, controlla_struttura,
+from .campo import (FASI_PRINCIPALI, al_cimitero, controlla_lane_creatura, controlla_morti, controlla_struttura,
                     entra_creatura, entra_struttura)
 from .mana import aggiungi_mana, paga, paga_vita
 
@@ -204,6 +204,7 @@ def finestra_azioni(p):
     while passati < 2 and p.esito is None:
         if _risposta(p, chi):
             finestra_risposte(p)
+            _dopo(p)
             passati = 0
             chi = p.giocatore_di_turno
         else:
@@ -217,7 +218,15 @@ def finestra_fine_fase(p):
     if p.esito is not None or not _risposta(p, 1 - p.giocatore_di_turno):
         return False
     finestra_risposte(p)
+    _dopo(p)
     return True
+
+
+def _dopo(p):
+    """Dopo una finestra a pila vuota in cui qualcuno ha agito: morti (4.17) e fine della partita."""
+    from .preparazione import controlla_fine
+    controlla_morti(p)
+    controlla_fine(p)
 
 
 # ---- Inneschi nella pila (6.6) ----------------------------------------------

@@ -67,6 +67,7 @@ export class Partita {
       case 'produzione_terreno': { const da = t.puntoDi(d.terreno.uid) || t.puntoLane(d.giocatore, d.lane); Object.entries(d.mana).forEach(([e, n]) => { for (let k = 0; k < n; k++) this.vola(gemma(e), t.schermo(da), this.centro(this.lato(d.giocatore, '.risorse')), 480 + k * 90); }); this.vista = v; setTimeout(() => this.vivo && this.vista === v && this.hud(v), 420); await attendi(170); return; }
       case 'fase': this.combattuto = new Set(); this.fase(d.fase, d.g); await attendi(d.g === io ? 60 : 140); break;
       case 'mossa': await this.mossa(d); break;
+      case 'innesco_scattato': { const u = d.fonte_oggetto?.uid; if (this.t.figure.has(u)) { suona('magic', { v: 0.5 }); await t.bagliore(u, COLORI.Generico, 1); } else if (d.fonte?.carta) await this.mostraCarta(d.fonte.carta, d.giocatore, 'Scatta', 600); break; }
       case 'risposta': suona('trap'); await this.mostraCarta(d.carta, d.g, 'Risponde con', 900); break;
       case 'creatura_entrata': case 'struttura_giocata': case 'terreno_giocato': case 'terreno_iniziale': case 'terreno_sostituito': case 'terreno_trasformato': if (tipo.startsWith('terreno')) suona('terrain'); break;
       case 'magia_giocata': suona('magic'); break;
@@ -177,16 +178,16 @@ export class Partita {
   // ---- domande ----
   chiedi(d) {
     this.domanda = d; this.spegni(); this.r.dataset.domanda = d.tipo; this.aspettando = false;
-    ({ azione: () => this.chiediAzione(d), attacco: () => this.chiediAttacco(d), difesa: () => this.chiediDifesa(d), risposta: () => this.chiediRisposta(d), scelta: () => this.chiediScelta(d), scarta: () => this.chiediScarta(d) })[d.tipo]();
+    ({ azione: () => this.chiediAzione(d), attacco: () => this.chiediAttacco(d), difesa: () => this.chiediDifesa(d), risposta: () => this.chiediRisposta(d), scelta: () => this.chiediScelta(d), scarta: () => this.chiediScarta(d), ordina: () => this.chiediOrdina(d) })[d.tipo]();
   }
-  rispondi(r) { const d = this.domanda; if (!d) return; this.domanda = null; this.spegni(); this.chiudiDialogo(); delete this.r.dataset.domanda; this.arbitro.rispondi(d.n, r); }
+  rispondi(r) { const d = this.domanda; if (!d) return; this.domanda = null; this.spegni(); this.chiudiDialogo(); delete this.r.dataset.domanda; this.finita = d.tipo === 'azione' && (r.passa || r.fine_turno) ? `${d.vista.turno} ${d.fase}` : null; const s = chiedimiSempre(); this.arbitro.rispondi(d.n, s === !!d.vista.sempre ? r : { ...r, sempre: s }); }
   spegni() { this.t.spegni(); this.mira.clear(); this.sel = null; this.aiuto(''); this.frecce.svuota('s'); this.chiudiMenu(); this.mano.forEach((k) => k.e.classList.remove('giocabile', 'scelta')); this.r.querySelectorAll('.bersaglio,.usabile').forEach((e) => e.classList.remove('bersaglio', 'usabile')); this.pulsanti(); this.r.classList.remove('sceglie'); this.guardabili = null; this.tastoPesca.style.display = 'none'; }
   pulsanti(a = null, b = null, tutto = null) {
     const g = this.grande; g.querySelector('span').textContent = a ? a.t : '…'; g.disabled = !a; g.className = 'grande ' + (a?.cl || ''); this.fa = a?.f; this.secondario.textContent = b?.t || ''; this.secondario.style.display = b ? '' : 'none'; this.fb = b?.f; const p = this.q('.passa-tutto'); p.style.display = tutto ? '' : 'none'; this.fc = tutto;
   }
 
   chiediAzione(d) {
-    this.azioni = d.azioni; const fine = () => this.rispondi({ fine_turno: true });
+    this.azioni = d.azioni; this.attaccoPronto = null; const fine = () => this.rispondi({ fine_turno: true }); if (this.finita === `${d.vista.turno} ${d.fase}`) this.striscia('L’avversario ha agito: la tua fase continua');
     if (d.puo_attaccare) this.pulsanti({ t: 'Attacca', cl: 'rosso', f: () => this.rispondi({ passa: true }) }, { t: 'Fine turno', f: fine }); else this.pulsanti({ t: 'Fine turno', cl: d.pesca_dopo || d.azioni.some((a) => a.tipo !== 'conoscenza') ? '' : 'pronto', f: fine });
     this.puoAttaccare = d.puo_attaccare; this.lampi(); const pesca = d.azioni.find((a) => a.tipo === 'pesca_pagata');
     const voluta = this.pescaDopo; this.pescaDopo = false; if (pesca && voluta) return this.rispondi({ azione: pesca.i });
@@ -197,13 +198,13 @@ export class Partita {
   /* 3.13: la conoscenza si tocca per guardare il mazzo */
   offriSguardo(l) { const b = this.lato(this.io, '.con'); this.guardabili = b && l.length ? l : null; b?.classList.toggle('usabile', !!this.guardabili); }
   guardaMazzo() { const l = this.guardabili; if (!l || this.dlg) return; suona('click'); this.dialogo({ titolo: 'Guardi le prime carte del tuo mazzo?', testo: 'Una volta per turno. Le carte restano nel loro ordine.', opzioni: l.map((a) => ({ testo: a.scelta.testo, f: () => this.rispondi({ azione: a.i }) })), annulla: () => this.annulla() }); }
-  lampi() { this.offriSguardo(this.azioni.filter((a) => a.tipo === 'conoscenza')); const m = new Set(), u = new Set(); for (const a of this.azioni) { if (a.uid != null) u.add(a.uid); else m.add(a.carta); } this.mano.forEach((k) => k.e.classList.toggle('giocabile', m.has(k.nome))); u.forEach((x) => { this.t.accendi(x, '#ffe2a0', 0.8); this.r.querySelectorAll(`[data-uid="${x}"]`).forEach((e) => e.classList.add('usabile')); }); if (this.puoAttaccare) for (const c of this.mieCreature()) if (!c.mal && !u.has(c.uid)) this.t.accendi(c.uid, '#f0b95a', 0.55); }
+  lampi() { this.offriSguardo(this.azioni.filter((a) => a.tipo === 'conoscenza')); const m = new Set(), u = new Set(); for (const a of this.azioni) { if (a.uid != null) u.add(a.uid); if (a.uid == null || a.tipo === 'gioca') m.add(a.carta); } this.mano.forEach((k) => k.e.classList.toggle('giocabile', m.has(k.nome))); u.forEach((x) => { this.t.accendi(x, '#ffe2a0', 0.8); this.r.querySelectorAll(`[data-uid="${x}"]`).forEach((e) => e.classList.add('usabile')); }); if (this.puoAttaccare) for (const c of this.mieCreature()) if (!c.mal && !u.has(c.uid)) this.t.accendi(c.uid, '#f0b95a', 0.55); }
   mieCreature() { return this.vista.giocatori[this.io].lane.flatMap((l) => l.creature).filter((c) => c.coperta_da == null); }
-  azioniDi(f) { return this.azioni.filter((a) => (f.uid != null ? a.uid === f.uid : a.uid == null && a.carta === f.nome)); }
+  azioniDi(f) { return this.azioni.filter((a) => (f.uid != null ? a.uid === f.uid : (a.uid == null || a.tipo === 'gioca') && a.carta === f.nome)); }
 
   /* Sceglie fra le azioni possibili di una stessa fonte finché ne resta una: gesto, lane, bersagli, costi, scelte. */
   restringi(l, fonte) {
-    if (!l.length) return; const campi = [['gesto', (a) => a.tipo + '|' + (a.nome || '')], ['lane', (a) => (a.lane == null ? '' : 'l' + this.io + '-' + a.lane)], ...[0, 1, 2].map((i) => ['b' + i, (a) => chiaveB(a.bersagli[i])]), ['paga', (a) => JSON.stringify(a.paga)], ['extra', (a) => JSON.stringify(a.extra)], ['modo', (a) => a.modo?.testo], ['scelta', (a) => JSON.stringify(a.scelta)]];
+    if (!l.length) return; const campi = [['gesto', (a) => a.tipo + '|' + (a.nome || '')], ['carta', (a) => (a.tipo === 'gioca' ? a.carta : '')], ['con', (a) => (a.tipo === 'gioca' && a.uid != null ? this.nomeTerreno(a.uid) : '')], ['lane', (a) => (a.lane == null ? '' : 'l' + this.io + '-' + a.lane)], ...[0, 1, 2].map((i) => ['b' + i, (a) => chiaveB(a.bersagli[i])]), ['paga', (a) => JSON.stringify(a.paga)], ['extra', (a) => JSON.stringify(a.extra)], ['modo', (a) => a.modo?.testo], ['scelta', (a) => JSON.stringify(a.scelta)]];
     for (const [campo, f] of campi) { const g = new Map(); for (const a of l) { const k = f(a) ?? ''; if (!g.has(k)) g.set(k, []); g.get(k).push(a); } if (g.size > 1) return this.scegliFra(campo, g, fonte); }
     this.segnaGiocata(fonte); this.rispondi({ azione: l[0].i });
   }
@@ -212,6 +213,8 @@ export class Partita {
     this.spegni(); this.sel = fonte; fonte?.k?.e.classList.add('scelta'); if (fonte?.uid != null) this.t.accendi(fonte.uid, '#ffffff'); const segue = (k) => { this.chiudiMenu(); this.chiudiDialogo(); this.restringi(gruppi.get(k), fonte); }; const annulla = () => this.annulla(); this.pulsanti({ t: 'Annulla', cl: 'grigio', f: annulla });
     if (campo === 'gesto') return this.menu(fonte, [...gruppi].map(([k, l]) => ({ t: l[0].tipo === 'attivata' ? l[0].nome || GESTI.attivata : GESTI[l[0].tipo] || l[0].tipo, f: () => segue(k) })));
     const chiavi = [...gruppi.keys()]; if (chiavi.every((k) => /^(l\d-\d|u\d+|g\d)$/.test(k))) { this.aiuto(campo === 'lane' ? 'Scegli dove' : campo === 'b1' ? 'Scegli il secondo bersaglio' : 'Scegli il bersaglio'); return this.bersagliabili(chiavi, segue, fonte?.uid != null || fonte?.k ? fonte : null); }
+    if (campo === 'carta') return this.dialogo({ titolo: 'Quale carta giochi?', opzioni: chiavi.map((k) => ({ testo: k, carta: k, f: () => segue(k) })), annulla });
+    if (campo === 'con') return this.dialogo({ titolo: 'Come vuoi giocarla?', opzioni: chiavi.map((k) => ({ testo: k ? `Con ${k}: sacrifichi creature coperte` : 'Paghi tutto il costo', f: () => segue(k) })), annulla });
     const opz = campo === 'paga' ? [...gruppi].map(([k, l]) => ({ k, testo: l[0].paga ? 'Paga ' + Object.entries(l[0].paga).map(([x, n]) => `${n} ${x}`).join(' e ') : 'Paga il mana' })) : [...gruppi].map(([k, l]) => { const a = l[0]; const x = campo === 'extra' ? a.extra : campo === 'scelta' || campo === 'modo' ? [a[campo]] : [a.bersagli[Number(campo[1])]]; return { k, testo: (x || []).map((y) => y?.nome || y?.testo || (y?.giocatore != null ? this.nomi[y.giocatore] : '')).join(' + ') || 'Nessuno', carta: (x || []).map((y) => y?.carta || y?.nome).find((n) => this.cat[n]) }; });
     const uids = campo === 'extra' || campo === 'scelta' ? [...gruppi].map(([k, l]) => { const x = campo === 'extra' ? l[0].extra : l[0].scelta && [l[0].scelta]; return x?.length === 1 && x[0].uid != null ? ['u' + x[0].uid, k] : null; }) : null; if (uids && uids.every((x) => x && this.visibile(Number(x[0].slice(1))))) { this.aiuto(campo === 'extra' ? 'Scegli con che cosa pagare' : 'Scegli il bersaglio'); const m = new Map(uids); return this.bersagliabili([...m.keys()], (k) => segue(m.get(k)), fonte); }
     this.dialogo({ titolo: campo === 'extra' || campo === 'paga' ? 'Come vuoi pagare?' : 'Scegli', opzioni: opz.map((o) => ({ ...o, f: () => segue(o.k) })), annulla });
@@ -253,14 +256,32 @@ export class Partita {
 
   // risposta
   chiediRisposta(d) {
-    this.azioni = d.azioni; this.puoAttaccare = false; const cima = d.pila[d.pila.length - 1]; this.lampi(); this.aiuto(cima?.carta ? `Vuoi rispondere a <b>${pulisci(cima.carta)}</b>?` : 'Vuoi rispondere?'); this.pulsanti({ t: 'Passa', cl: 'viola', f: () => this.rispondi({ passa: true }) }, null, () => this.rispondi({ passa: true, silenzio: true }));
+    this.azioni = d.azioni; this.puoAttaccare = false; const cima = d.pila[d.pila.length - 1]; this.lampi(); this.aiuto(this.momento(d, cima)); this.pulsanti({ t: 'Passa', cl: 'viola', f: () => this.rispondi({ passa: true }) }, null, () => this.rispondi({ passa: true, silenzio: true }));
     if (cima?.carta && this.cat[cima.carta]) { const e = this.q('.scena-carta'); e.innerHTML = '<b>In attesa</b>'; e.append(carta(this.cat[cima.carta])); e.className = 'scena-carta su ferma ' + (cima.g === this.io ? 'mia' : 'sua'); }
+  }
+
+  /* a che cosa si risponde, o in che momento si può agire (6.2, 6.6) */
+  momento(d, cima) {
+    const n = cima?.carta ? `<b>${pulisci(cima.carta)}</b>` : 'una carta coperta'; const mia = cima?.g === this.io;
+    if (cima?.tipo === 'innesco') return mia ? `Scatta l’effetto di ${n}. Vuoi aggiungere qualcosa?` : `Scatta l’effetto di ${n}. Vuoi rispondere?`;
+    if (cima) return mia ? `${n} aspetta di risolversi. Vuoi aggiungere qualcosa?` : `Vuoi rispondere a ${n}?`;
+    const suo = d.vista.di_turno !== this.io; const f = d.vista.fase; return f === 'combattimento' ? 'Fra poco arrivano i danni. Vuoi fare qualcosa prima?' : f === 'inizio' ? 'Comincia il turno. Vuoi fare qualcosa subito?' : suo && f === 'principale' ? 'L’avversario sta per attaccare. Vuoi fare qualcosa prima?' : suo && f === 'secondaria' ? 'L’avversario finisce il turno. Vuoi fare qualcosa prima?' : 'Vuoi fare qualcosa?';
+  }
+
+  // 2.3 e 5.10: in che ordine
+  chiediOrdina(d) {
+    const ordine = []; const scambi = d.tema === 'scambi'; const dove = (v) => (v.lane != null ? ['A sinistra', 'Al centro', 'A destra'][v.lane] : '');
+    const e = this.dialogo({ titolo: scambi ? 'Quale scontro si risolve per primo?' : 'Quale effetto viene per primo?', testo: scambi ? 'L’ordine cambia il risultato: decidi tu.' : 'Succedono insieme e l’ordine cambia il risultato: decidi tu.', opzioni: d.voci.map((v, i) => ({ testo: v.carta || 'Carta coperta', carta: v.carta, f: () => tocca(i) })) });
+    const b = [...e.querySelector('.scelte').children]; b.forEach((x, i) => { x.classList.add('da-ordinare'); if (dove(d.voci[i])) x.append(el(`<em>${dove(d.voci[i])}</em>`)); });
+    const tocca = (i) => { if (ordine.includes(i)) ordine.length = ordine.indexOf(i); else ordine.push(i); b.forEach((x, j) => { const k = ordine.indexOf(j); x.classList.toggle('numerata', k >= 0); x.dataset.posto = k + 1; }); if (ordine.length >= d.voci.length - 1) this.rispondi({ ordine: [...ordine, ...d.voci.map((_, j) => j).filter((j) => !ordine.includes(j))] }); };
   }
 
   // scelte
   chiediScelta(d) {
     const manda = (i) => this.rispondi({ scelta: i }); const o = d.opzioni; const c = this.cat[d.carta]; const titolo = d.tema === 'paga' ? `Mantenimento di ${d.carta}` : d.tema === 'rivela' ? `Riveli ${d.carta}?` : d.titolo || 'Scegli';
     if (d.tema === 'paga') return this.dialogo({ titolo, testo: `Se non paghi, ${pulisci(d.carta)} va al cimitero.`, carta: c, opzioni: o.map((x, i) => ({ testo: i === 0 ? 'Paga' : 'Non pagare', extra: i === 0 && d.costo ? costoHtml(d.costo) : '', f: () => manda(i) })) });
+    if (d.tema === 'pagamento') return this.dialogo({ titolo: 'Quale mana ti tieni?', testo: d.carta ? `La parte generica di ${pulisci(d.carta)} si paga con il mana che vuoi.` : 'La parte generica si paga con il mana che vuoi.', opzioni: o.map((x, i) => ({ testo: 'Tieni', extra: costoHtml(x.mana), f: () => manda(i) })) });
+    if (d.tema === 'mana') { const pi = o.some((x, i) => x.nome && o.some((y, j) => j !== i && y.testo === x.testo)); return this.dialogo({ titolo: 'Ti manca mana', testo: `Per <b>${pulisci(d.carta || '')}</b> serve ${costoHtml(d.costo)}: puoi farlo adesso.`, opzioni: o.map((x, i) => ({ testo: pi && x.nome ? `${x.testo}: ${x.nome}` : x.testo, f: () => manda(i) })) }); }
     if (d.tema === 'rivela') return this.dialogo({ titolo, carta: c, opzioni: o.map((x, i) => ({ ...x, carta: null, f: () => manda(i) })) });
     if (d.tema === 'radura') { this.striscia(this.vista.primo === this.io ? 'Cominci tu' : `Comincia ${this.nomi[1 - this.io]}`); this.aiuto(`In quale lane metti la tua <b>${pulisci(d.carta)}</b>? L’avversario sceglie la sua in segreto`); return this.bersagliabili(o.map((x) => `l${x.giocatore}-${x.lane}`), (k) => manda(o.findIndex((x) => `l${x.giocatore}-${x.lane}` === k))); }
     if (o.every((x) => x.lane != null && x.giocatore != null)) { this.aiuto(titolo + (d.carta ? ` per <b>${pulisci(d.carta)}</b>` : '')); return this.bersagliabili(o.map((x) => `l${x.giocatore}-${x.lane}`), (k) => manda(o.findIndex((x) => `l${x.giocatore}-${x.lane}` === k))); }
@@ -344,6 +365,7 @@ export class Partita {
 
   // ---- lente ----
   ispeziona(c) { if (!c) return; if (c.uid != null) { const n = c.nome || this.nomeDi(c.uid); const f = this.vista.giocatori.flatMap((g) => g.lane.flatMap((l) => l.creature)).find((x) => x.uid === c.uid); if (n && this.cat[n]) this.mostraLente(this.cat[n], f); } else if (c.tipo === 'lane') { const t = this.vista.giocatori[c.g].lane[c.lane].terreno; if (t) this.mostraLente(this.cat[t.nome]); } }
+  nomeTerreno(uid) { const p = this.laneDi(uid); return p ? this.vista.giocatori[p.g].lane[p.i].terreno.nome : this.nomeDi(uid) || ''; }
   nomeDi(uid) { return this.t.figure.get(uid)?.nome; }
   /* sempre a sinistra; passa a destra solo in una finestra, se coprirebbe proprio la carta indicata */
   mostraLente(c, stat = null, da = null) {
@@ -353,13 +375,15 @@ export class Partita {
   nascondiLente() { clearTimeout(this.tl); this.lente.classList.remove('su'); this.lenteTocco = false; }
 
   // ---- menu e fine ----
-  menuPartita() { const d = this.domanda; const e = this.dialogo({ titolo: 'Pausa', opzioni: [{ testo: 'Riprendi', f: () => { this.chiudiDialogo(); if (d) this.chiedi(d); } }, { testo: 'Arrenditi', f: () => { this.chiudiDialogo(); this.domanda = null; this.spegni(); this.arbitro.arrendi(); } }] }); e.querySelector('.corpo').append(el('<label class="volume">Volume <input type="range" min="0" max="1" step="0.05"></label>')); const i = e.querySelector('input'); import('../suoni.js').then((s) => { i.value = s.opzioni.volume; i.oninput = () => s.volume(Number(i.value)); }); }
+  menuPartita() { const d = this.domanda; const e = this.dialogo({ titolo: 'Pausa', opzioni: [{ testo: 'Riprendi', f: () => { this.chiudiDialogo(); if (d) this.chiedi(d); } }, { testo: 'Arrenditi', f: () => { this.chiudiDialogo(); this.domanda = null; this.spegni(); this.arbitro.arrendi(); } }] }); e.querySelector('.corpo').append(el(`<label class="volume sempre"><input type="checkbox" ${chiedimiSempre() ? 'checked' : ''}><span><b>Chiedimi sempre</b>Il gioco si ferma ogni volta che puoi agire, anche dopo le tue carte e all’inizio dei turni</span></label>`), el('<label class="volume">Volume <input type="range" min="0" max="1" step="0.05"></label>')); e.querySelector('.sempre input').onchange = (x) => { try { localStorage.setItem('paesaggio.sempre', x.target.checked ? '1' : ''); } catch { /* resta com'è */ } }; const i = e.querySelector('[type=range]'); import('../suoni.js').then((s) => { i.value = s.opzioni.volume; i.oninput = () => s.volume(Number(i.value)); }); }
   async finale(f) {
     this.spegni(); this.pulsanti(); this.r.classList.remove('aspetta', 'in-lotta'); const vinto = f.vincitore === this.io, pari = f.vincitore == null; suona(vinto ? 'victory' : 'defeat'); await attendi(500);
     const e = el(`<div class="velo finale ${vinto ? 'vinto' : 'perso'}"><div class="esito"><u class="medaglia" style="${volto(this.ritratti[pari || vinto ? this.io : 1 - this.io], 1, 1.7)}"></u><h1>${pari ? 'Pareggio' : vinto ? 'Vittoria!' : 'Sconfitta'}</h1><p>${f.motivo === 'resa' ? (vinto ? 'L’avversario si è arreso' : 'Ti sei arreso') : `${perche(f.motivo)}Turno ${f.turni}`}</p><div class="scelte"><button class="opz ancora"><span>Rivincita</span></button><button class="opz menu"><span>Menu</span></button></div></div></div>`);
     if (vinto) for (let i = 0; i < 60; i++) e.prepend(el(`<i class="coriandolo" style="left:${Math.random() * 100}%;--d:${(Math.random() * 2.4).toFixed(2)}s;--v:${(2.6 + Math.random() * 2.4).toFixed(2)}s;--g:${Math.round(Math.random() * 720)}deg"></i>`)); this.r.append(e); requestAnimationFrame(() => e.classList.add('su')); e.querySelector('.ancora').onclick = () => this.alTermine('ancora', f); e.querySelector('.menu').onclick = () => this.alTermine('menu', f);
   }
 }
+/* 6.2: di solito il gioco si ferma nei momenti che contano; con questa scelta, in tutti */
+function chiedimiSempre() { try { return localStorage.getItem('paesaggio.sempre') === '1'; } catch { return false; } }
 /* il motivo si dice solo quando non è la vita a zero */
 function perche(m = '') { if (m.startsWith('1.11')) return 'Il mazzo è finito. '; const x = /^1\.2: (.*)$/.exec(m); return x ? pulisci(x[1]) + '. ' : ''; }
 function chiaveB(b) { return !b ? '' : b.uid != null ? 'u' + b.uid : b.giocatore != null ? 'g' + b.giocatore : b.cimitero != null ? `c${b.cimitero}${b.nome}` : 'p' + b.pila; }

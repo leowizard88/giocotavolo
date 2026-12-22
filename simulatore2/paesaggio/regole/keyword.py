@@ -411,6 +411,11 @@ def _puo_pagare_costo(p, g, costo):
     return puo_pagare(p, g, mana) if mana else True
 
 
+def solo_mana(costo):
+    """La parte di un costo che si paga in mana, senza vita e risorse."""
+    return {k: n for k, n in costo.items() if k != "vita" and k not in _RISORSE}
+
+
 def puo_pagare_ora(p, g, costi, per):
     """Regola 6.3: davanti a un costo da pagare (uno solo, o più in alternativa) si può prima fare mana con le proprie
     abilità. Restituisce il primo costo pagabile, oppure None."""
@@ -467,10 +472,8 @@ def _mantenimenti(p, g, tipo):
         base = m["costo_fn"](p, o) if m.get("costo_fn") else m["costo"]
         costo = {k: n * moltiplicatore for k, n in base.items()}
         opzioni = [costo] + [a for a in (f(p, g, o) for f in MANTENIMENTI_ALTERNATIVI) if a]
-        puo_pagare_ora(p, g, opzioni, o)
-        vuole = p.sceglie_pagare(p, g, o) if p.sceglie_pagare is not None else True
-        scelto = next((c for c in opzioni if vuole and _puo_pagare_costo(p, g, c)), None)
-        if scelto is not None:                             # il costo normale per primo, poi quelli alternativi
+        scelto = puo_pagare_ora(p, g, opzioni, o)          # il costo normale per primo, poi quelli alternativi
+        if scelto is not None and (p.sceglie_pagare is None or p.sceglie_pagare(p, g, o)):
             _paga_costo(p, g, scelto, o)
             m["pagati"] = m.get("pagati", 0) + 1
         else:

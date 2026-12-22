@@ -34,6 +34,8 @@ def risposta_a_caso(d, rng):
         return {"azione": rng.choice(k)} if rng.random() < 0.5 else {"passa": True}
     if t == "scelta":
         return {"scelta": rng.randrange(len(d["opzioni"]))}
+    if t == "ordina":
+        return {"ordine": rng.sample(range(len(d["voci"])), len(d["voci"]))}
     if t == "scarta":
         return {"scarta": rng.sample(range(len(d["carte"])), d["quante"])}
     raise AssertionError(t)

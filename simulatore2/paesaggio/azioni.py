@@ -4,7 +4,7 @@ Le azioni sono dati immutabili (hashable): `azioni_legali` le elenca, `applica` 
 funzioni delle regole. L'elenco è un'ipotesi ragionevole (carte in mano pagabili, lane legali, bersagli
 plausibili dal testo); l'ultima parola spetta sempre al motore, che solleva AzioneIllegale se la
 regola vieta l'azione. Chi gioca la partita (esperimenti/partita.py) scarta l'azione rifiutata."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .carte.registro import effetti_di, riduzione_costo
 from .errori import AzioneIllegale
@@ -21,7 +21,8 @@ class Azione:
     carta: nome della carta in mano (o nel cimitero/esilio); uid: l'oggetto in campo che agisce;
     bersagli: uid (int), ("g", giocatore), ("v", posizione nella pila), ("c", giocatore, nome) per una carta in un
     cimitero; scelte: scelta per l'abilità;
-    extra: scelta per un costo aggiuntivo; dati: per l'attacco, le dichiarazioni (uid, lane, bersaglio)."""
+    extra: scelta per un costo aggiuntivo; dati: per l'attacco, le dichiarazioni (uid, lane, bersaglio);
+    mana: le abilità di mana da usare prima, per poterla pagare (6.3)."""
     tipo: str
     carta: str = None
     uid: int = None
@@ -32,6 +33,7 @@ class Azione:
     extra: object = None
     alternativo: bool = False
     dati: tuple = ()
+    mana: tuple = ()
 
     def gruppo(self):
         """Le varianti dello stesso gesto (stessa carta o abilità, bersagli diversi) hanno lo stesso gruppo."""
@@ -174,6 +176,49 @@ def puo_arrivarci(p, g, costo, riduzione=0):
     """Se g può pagare quel costo di mana subito, oppure dopo aver usato le sue abilità di mana (6.3)."""
     m = manca(p, g, costo, riduzione)
     return m == 0 or m <= mana_in_arrivo(p, g)
+
+
+def fai_mana(p, g, costo, riduzione=0):
+    """Regola 6.3: usa le proprie abilità di mana finché quel costo si può pagare; ogni volta la prima che avvicina, con
+    il colore che manca se lo può scegliere. Restituisce le azioni fatte, anche se poi non bastano."""
+    fatte = []
+    while (resta := manca(p, g, costo, riduzione)) > 0:
+        colori = [e for e, n in costo.items() if e != "Generico" and n > p.giocatori[g].mana.get(e, 0)]
+        for a in [replace(x, scelte=e) if e else x for x in abilita_di_mana(p, g)
+                  for e in (*(colori if x.scelte is None else ()), None)]:
+            w = p.copia_nuda()
+            try:
+                applica(w, a, g=g, risolvi=False)
+            except AzioneIllegale:
+                continue
+            if manca(w, g, costo, riduzione) < resta:
+                break
+        else:
+            return fatte
+        applica(p, a, g=g, risolvi=False)
+        fatte.append(a)
+    return fatte
+
+
+def azioni_per_ia(p, g, risposta=False):
+    """Le azioni legali, più le carte in mano che si pagano solo facendo prima mana con le proprie abilità (6.3). Una persona
+    quel mana lo fa da sé, un tocco alla volta; per un'IA è una mossa sola, da valutare tutta insieme."""
+    legali = risposte_utili(p, g) if risposta else azioni_legali(p, g)
+    arriva = 0 if p.fase == "combattimento" and not risposta else mana_in_arrivo(p, g)
+    if not arriva:
+        return legali
+    principale = p.giocatore_di_turno == g and p.fase in FASI_PRINCIPALI and not p.pila and not risposta
+    for carta in {c.nome: c for c in p.giocatori[g].mano}.values():
+        riduzione = riduzione_costo(p, g, carta)
+        if carta.tipo == "Terreno" or not (principale or carta.tipo == "Magia rapida") \
+                or any(a.carta == carta.nome for a in legali) \
+                or not 0 < manca(p, g, carta.costo, riduzione) <= arriva:
+            continue
+        w = p.copia_nuda()
+        fatte = tuple(fai_mana(w, g, carta.costo, riduzione))
+        if fatte:
+            legali += [replace(a, mana=fatte) for a in azioni_legali(w, g, risposta) if a.carta == carta.nome]
+    return legali
 
 
 def rapide_con_altro_mana(p, g):
@@ -408,6 +453,8 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
     sicurezza (vedi esperimenti/partita.py). difesa: i difensori scelti (dizionario o funzione) per un attacco. Con risolvi=False non apre la finestra di risposte (per le risposte
     date dentro una finestra già aperta)."""
     g = p.giocatore_di_turno if g is None else g
+    for a in azione.mana:
+        applica(p, a, g=g, risolvi=False)
     gio = p.giocatori[g]
     t = azione.tipo
     if t == "passa":

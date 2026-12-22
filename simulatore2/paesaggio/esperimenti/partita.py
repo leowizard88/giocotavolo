@@ -2,10 +2,11 @@
 import random
 from dataclasses import dataclass, field
 
-from ..azioni import PASSA, Azione, applica, azioni_legali, risposte_utili
+from ..azioni import PASSA, Azione, applica, azioni_per_ia, fai_mana, puo_arrivarci
 from ..carte import tutte  # noqa: F401  (registra le carte)
 from ..carte.registro import verifica_mazzo
 from ..errori import AzioneIllegale, CicloInfinito, ConflittoRegole
+from ..regole import keyword
 from ..regole.combattimento import attaccano_prima, difensori_possibili
 from ..regole.preparazione import Esito, prepara_partita
 from ..regole.turno import gioca_turno
@@ -72,6 +73,19 @@ class IACasuale:
     def scegli_pagamento(self, p, g, modi, per):
         """3.2: con quale mana si paga la parte generica (modi: il mana che resta)."""
         return self.rng.choice(modi)
+
+    def prima_di_pagare(self, p, g, costi, per):
+        """6.3: davanti a un costo che non può pagare, se fare mana con le proprie abilità."""
+        if self.rng.random() < 0.5:
+            self._fa_mana(p, g, costi)
+
+    @staticmethod
+    def _fa_mana(p, g, costi):
+        for costo in costi:
+            mana = keyword.solo_mana(costo)
+            if keyword._puo_pagare_costo(p, g, {k: n for k, n in costo.items() if k not in mana}) and puo_arrivarci(p, g, mana):
+                fai_mana(p, g, mana)
+                return
 
     # le scelte dentro gli effetti
     def scegli(self, p, g, tema, opzioni):
@@ -147,7 +161,10 @@ def _installa(p, ia):
     def scegli_pagamento(pp, g, modi, per):
         return ia[g].scegli_pagamento(pp, g, modi, per)
 
-    p.ordina_scambi, p.scegli_pagamento = ordina_scambi, scegli_pagamento
+    def prima_di_pagare(pp, g, costi, per):
+        ia[g].prima_di_pagare(pp, g, costi, per)
+
+    p.ordina_scambi, p.scegli_pagamento, p.prima_di_pagare = ordina_scambi, scegli_pagamento, prima_di_pagare
     p.scegli, p.scegli_lane, p.sceglie_pagare, p.sceglie_rivelare = scegli, scegli_lane, sceglie_pagare, sceglie_rivelare
     p.scegli_scarti, p.ordina_inneschi = scegli_scarti, ordina
 
@@ -183,7 +200,7 @@ def sceglie_risposta(ia, p, g):
     così un'IA risponde allo stesso modo in tutti e due."""
     if len(p.pila) >= MAX_PILA or not ia.vuole_rispondere():
         return None
-    legali = risposte_utili(p, g)
+    legali = azioni_per_ia(p, g, risposta=True)
     for _ in range(MAX_RISPOSTE_PROVATE):
         if not legali:
             return None
@@ -234,7 +251,7 @@ def gioca_partita(formato, carte, mazzi, seme, ia=None, registra=True, controlla
                 return
             scartate = set()
             for _t in range(MAX_TENTATIVI):
-                legali = [a for a in azioni_legali(pp, g) if a not in scartate]
+                legali = [a for a in azioni_per_ia(pp, g) if a not in scartate]
                 az = ia[g].agisce(pp, g, legali)
                 if az.tipo == "passa":
                     return
