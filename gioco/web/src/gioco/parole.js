@@ -15,7 +15,7 @@ export const SPIEGA = {
   Ossessione: 'Quando andrebbe al cimitero torna in campo con attacco e vita dimezzati, finché non è 1/1.',
   Comitato: 'Quando entra scegli tre tue creature scoperte che abbiano fra loro un tipo in comune: la raggiungono nella lane. Finché ne resta una in campo, danno e distruzione non la mandano al cimitero.',
   Dolore: 'Ogni volta che subisce danno perde 1 attacco per sempre e il suo controllore pesca una carta.',
-  Marino: 'Può stare sui Terreni Marini anche se l’identità di mana non coincide. Un Terreno Marino ospita solo creature Marine.',
+  Marino: 'Può stare sui Terreni Marini anche se l’identità di mana non coincide. Un Terreno Marino ospita solo creature Marine, se la sua carta non dice altro.',
   Viaggiare: 'Una volta per turno può passare in un’altra tua lane legale. Non usa lo spostamento del turno.',
   Furiosa: 'Deve attaccare in ogni tuo combattimento, se può.',
   Pacifizzata: 'Non può attaccare. Può difendere e usare le sue abilità.',
@@ -27,6 +27,7 @@ export const SPIEGA = {
   Studia: 'Dentro la Struttura non può uscire per 2 tuoi turni. Quando esce è Studiata e guadagna ciò che dice la Struttura.',
   'Patto di sangue': 'Dentro la Struttura non può uscire per 3 tuoi turni. Quando esce, la sua vita massima cala di 1.',
   Educazione: 'Ogni volta che attacca, il giocatore attaccato può pagare 2 mana di qualsiasi tipo per annullare l’attacco. Resta finché la creatura è in campo.',
+  'Non può difendere': 'Finché dura, non puoi sceglierla come difensore.',
   Salute: 'Se è dentro la Struttura, torna alla vita massima alla fine del turno del suo controllore.',
   Risveglio: 'Nel tuo turno sacrifichi questa creatura e rimetti in campo una creatura dal tuo cimitero.',
   Upgrade: 'Paghi gli ingranaggi indicati e diventa la forma successiva. Conserva lane, counter e danno.',
@@ -45,7 +46,7 @@ export const SPIEGA = {
   Ciclo: 'Invece di giocarla puoi scartarla, nel tuo turno, per creare un Cristallo di mana.',
   Vegetali: 'Una risorsa che resta da un turno all’altro. Ne tieni quanti ne contengono le tue carte in campo.',
   Ingranaggi: 'Una risorsa che resta da un turno all’altro e paga gli Upgrade. Ne tieni 5, più quanti ne contengono le tue Strutture. Quelli in più si perdono.',
-  Fede: 'Uno stato del Terreno: cresce ogni turno in cui in quella lane non viene distrutto niente.',
+  Fede: 'Uno stato del Terreno, finché nella sua lane ci sono creature. Comincia da Agnostico; ogni turno del proprietario senza distruzioni in quella lane sale a Credente, poi a Devoto. Una distruzione la riporta ad Agnostico.',
   'Cristallo di mana': 'Un token nel Reliquiario: lo sacrifichi e ottieni 1 mana di un elemento a scelta.',
   'Bolla di sangue': 'Un token nel Reliquiario: lo sacrifichi e infliggi 3 danni a una creatura o a un giocatore.',
   Reliquia: 'Resta nel tuo Reliquiario, accanto alle lane. Non occupa slot e non può essere attaccata.',
@@ -56,8 +57,8 @@ export const SPIEGA = {
 const FORME = {
   Rapida: /^Rapida\b/, Vegetali: /\bvegetal[ei]\b/, Ingranaggi: /\bingranaggi?o?\b/,
   Comitato: /\bComitato\b/, Scudo: /\bScudo\b/, Pacifizzata: /\bPacifizza(?:ta|re)?\b/i, Imprigionata: /\bImprigiona(?:ta|re)?\b/i, Sospesa: /\bSospe(?:sa|ndi|nsione)\b/, Infetta: /\bInfett[ae]\b/, Depressa: /\bDepress[ae]\b/,
-  Studia: /\bStudi(?:a|ando|ato|ata|ate)\b/, Aperto: /\bApert[oa]\b/, Mantenimento: /\bMantenimento\b/i, Annulla: /\b[Aa]nnulla\b/, Germoglia: /\bGermogli[ae]?\b/, Conoscenza: /\bconoscenz[ae]\b/i, Osserva: /\bOsserva \d/, Macina: /\bMacina \d/,
-  Ciclo: /\bCiclo \d/, 'Cristallo di mana': /\bCristall[oi] di mana\b/, 'Bolla di sangue': /\bBoll[ae] di sangue\b/, Reliquia: /^Reliquia\b/, Incantesimo: /^Incantesimo\b/, Marino: /\bMarin[oae]\b/, Leggendaria: /^Leggendaria\b/, Trappola: /^(?:Token t|T)rappola\b/, Upgrade: /\bUpgrade\b/, Fede: /\bFede\b/,
+  Studia: /\bStudi(?:a|ando|ato|ata|ate)\b/, Aperto: /\bApert[oa]\b/, Mantenimento: /\bMantenimento\b/i, Annulla: /\b[Aa]nnulla\b/, Germoglia: /\bGermogli[ae]?\b/, Conoscenza: /\bconoscenz[ae]\b/i, Osserva: /\bOsserva \d/, Macina: /\bMacina(?:re)? \d/,
+  Ciclo: /\bCiclo \d/, 'Cristallo di mana': /\bCristall[oi] di mana\b/, 'Bolla di sangue': /\bBoll[ae] di sangue\b/, Reliquia: /^Reliquia\b/, Incantesimo: /^Incantesimo\b/, Marino: /\bMarin[oae]\b/, Leggendaria: /^Leggendaria\b/, Trappola: /^(?:Token t|T)rappola\b/, Upgrade: /\bUpgrade\b/, Fede: /\b(?:Fede|Agnostico|Credente|Devoto)\b/,
 };
 /* le voci da spiegare per una carta: ciò che ha stampato, ciò che ha acquisito in campo, ciò che nomina il suo testo */
 export function parole(c, stat = null) {

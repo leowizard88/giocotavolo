@@ -130,5 +130,27 @@ def test_le_scelte_delle_carte_del_22_dicembre_si_leggono():
     a, b = list(p.creature(1))[:2]
     d = _domanda("griglia_scegli", [[a, b], []], p)
     assert d[0]["uid_multipli"] == [a.uid, b.uid] and d[1]["testo"] == "Nessuna creatura"
+    assert d[0]["carte"] == [a.carta.nome, b.carta.nome] and d[1]["carte"] == []         # l'interfaccia mostra i due gruppi
     assert _domanda("griglia_dividi", [None, a], p)[0]["testo"] == "Nessun'altra"
     assert _domanda("babbo_natale", [None, CARTE["Maiale"]], p)[0]["testo"] == "Non scartare"
+
+
+def test_7_8_il_tavolo_dice_lo_stadio_della_fede_e_quali_lane_non_si_attaccano():
+    from paesaggio.regole import keyword
+    from sessione import _vista_giocatore
+
+    def lane_viste(per):
+        return _vista_giocatore(p, p.giocatori[0], per)["lane"]
+
+    p, _ = scena("Maiale", False)
+    i = next(cr.lane for cr in p.creature(0))
+    altra = (i + 1) % 3
+    assert lane_viste(0)[i]["fede"] is None
+    keyword.dai_fede(p, 0, i)
+    p.giocatori[0].lane[altra].protetta = p.turno + 1
+    lane = lane_viste(1)
+    assert lane[i]["fede"] == {"nome": "Agnostico", "stadio": 1} and lane[altra]["protetta"] and not lane[i]["protetta"]
+    p.giocatori[0].lane[i].fede["stadio"] = 3
+    p.turno += 2                                                                  # il turno protetto è passato
+    lane = lane_viste(1)
+    assert lane[i]["fede"] == {"nome": "Devoto", "stadio": 3} and not lane[altra]["protetta"]

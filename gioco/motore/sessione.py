@@ -193,10 +193,10 @@ def _descrivi_opzione(p, o):
     if hasattr(o, "terreno") and hasattr(o, "creature"):
         return {"testo": _nome(o.terreno) or "Lane vuota", "uid": _uid(o.terreno)}
     if isinstance(o, list) and not o:
-        return {"testo": "Nessuna creatura"}
+        return {"testo": "Nessuna creatura", "carte": []}
     if isinstance(o, (list, tuple)):
         return {"testo": ", ".join(_descrivi_opzione(p, x)["testo"] for x in o),
-                "uid_multipli": [x.uid for x in o if hasattr(x, "uid")]}
+                "uid_multipli": [x.uid for x in o if hasattr(x, "uid")], "carte": [_nome(x) for x in o if hasattr(x, "uid")]}
     return {"testo": str(o)}
 
 
@@ -229,7 +229,8 @@ def _vista_giocatore(p, gio, per):
             "terreno": None if t is None else {"uid": t.uid, "nome": t.carta.nome,
                                                "counter": {k: v for k, v in getattr(t, "counter", {}).items() if v},
                                                "nuovo": t.dati.get("entrato_turno", -1) >= p.turno},
-            "fede": _nome(ln.fede) if hasattr(ln.fede, "carta") else (str(ln.fede) if ln.fede else None),
+            "fede": {"nome": keyword.NOMI_FEDE[ln.fede["stadio"]], "stadio": ln.fede["stadio"]} if ln.fede else None,    # 7.8
+            "protetta": ln.protetta >= p.turno,                                    # non si può attaccare (5.3)
             "counter": {k: v for k, v in ln.counter.items() if v},
             "strutture": [{"uid": s.uid, "nome": s.carta.nome, "g": s.controllore, "capienza": s.capienza,
                            "colpi": max(0, campo.colpi_necessari(s, p) - s.colpi), "colpi_max": campo.colpi_necessari(s, p),
