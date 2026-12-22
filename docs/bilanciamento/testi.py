@@ -1,0 +1,118 @@
+# Testi del PDF: eseguito da componi.py, che definisce numeri e funzioni. Niente trattini come punteggiatura.
+radura = "Radura"
+R["sottotitolo"] = f"Oltre {migliaia(tot_partite // 1000 * 1000)} partite simulate, tutte le {len([c for c in cat if not c['token']])} carte misurate. Le modifiche qui dentro sono proposte: carte e regolamento non sono stati toccati."
+
+T["verdetto"] = [
+    f"<b>Non va rifatto da capo.</b> La struttura regge: chi comincia vince il {n(m(prc,'primo_vince_pct'))}% delle partite, si finisce quasi sempre in combattimento e le tre lane funzionano. A non reggere è l'economia: oggi un mazzo vince soprattutto per il Terreno con cui parte e per quanto mana producono i suoi Terreni, non per come viene giocato.",
+    f"Fra mazzi costruiti bene, oggi {su(prc)} vince il {n(max(el(prc).values()),0)}% e {giu(prc)} il {n(min(el(prc).values()),0)}%: {n(dist(prc),0)} punti di distanza. Con le modifiche la distanza fra il più forte e il più debole scende a <b>{n(dist(doc),0)} punti</b>, le rimonte passano dal {n(m(prc,'rimonte_pct'),0)}% al {n(m(doc,'rimonte_pct'),0)}% e i turni con una difesa da {n(m(prc,'interazione_media'))} a {n(m(doc,'interazione_media'))} per partita.",
+    f"Una sola regola fa gran parte del lavoro: dare a tutti lo stesso Terreno iniziale. Senza toccare nessuna carta porta la distanza da {n(dp('v0.comp'),0)} a {n(dp('rad0.sv'),0)} punti."]
+T["didascalia_verdetto"] = f"Percentuale di vittorie di ogni elemento contro gli altri, mazzi competitivi, {migliaia(prc['partite'])} partite a sinistra e {migliaia(doc['partite'])} a destra. Margine: circa ±{n(prc['forze']['Luce'][1])} punti per elemento. La fascia verde è l'obiettivo, da 45 a 55. Generico è il mazzo senza elemento."
+T["approvare"] = [
+    ["1", f"<b>Terreno iniziale uguale per tutti: la {radura}.</b> 2 mana del tuo elemento, 2 slot Struttura, nessun testo. Occupa uno dei 30 posti del mazzo.", f"Da sola toglie {n(dp('v0.comp')-dp('rad0.sv'),0)} punti di squilibrio su {n(dp('v0.comp'),0)}. Elimina anche le partite perse per mancanza di mana."],
+    ["2", "<b>Big EB 7600</b>: +1/+1 solo alle creature nella sua lane, 2 mana invece di 3.", f"Con il bonus su tutto il campo un mazzo che parte da Big EB vince il {n(P('r1.comp')['iniziali']['Generico|Big EB 7600'][0],0)}%, lo stesso mazzo da Ominopoli il {n(P('r1.comp')['iniziali']['Generico|Ominopoli'][0],0)}%."],
+    ["3", f"<b>{len([x for x in terreni if 'produzione' in PRO[x]])} Terreni</b> con una produzione più vicina: 2 mana di base, 3 se hanno uno svantaggio.", f"Oggi vanno da 0 a 5. Livellarli toglie altri {n(dp('rad1.sv')-dp('r1neu.sv'),0)} punti e porta le rimonte dal {n(m(P('rad1.sv'),'rimonte_pct'),0)}% al {n(m(P('r1neu.sv'),'rimonte_pct'),0)}%."],
+    ["4", f"<b>{len(creature)} creature</b>: {len(R['giu'])} indebolite, {len(R['su'])} rinforzate. Una o due unità ciascuna.", "Riporta le creature nella fascia della formula di pagina “La formula del costo giusto”."],
+    ["5", f"<b>{len(altre)} fra Magie, reliquie e Strutture</b>: un mana in meno (una ne costa uno in più).", "Oggi una copia di una carta che non è una creatura vale in media meno di niente."],
+]
+
+T["pagella"] = "Gli obiettivi sono quelli del progetto. <b>Casuali</b> sono mazzi messi insieme a caso dentro un elemento: dicono quanto è sano il pool. <b>Competitivi</b> sono mazzi fatti con le carte migliori: dicono che cosa succede quando qualcuno costruisce per vincere. Verde: obiettivo raggiunto. Rosso: no."
+T["pagella_nota"] = "Le misure “oggi” e “dopo” vengono da partite nuove, con semi mai usati per decidere le modifiche. La distanza conta solo i cinque elementi, senza Generico."
+T["pagella_lettura"] = [
+    f"<b>Che cosa resta fuori obiettivo.</b> La durata è di {n(m(doc,'durata_mediana'),0)} turni a testa con mazzi competitivi, sotto gli 8 richiesti. Le difese per partita sono {n(m(doc,'interazione_media'))}, sotto le 3 richieste, ma questa misura dipende da chi gioca: {T.get('mc_frase') or leggi('mc.json')['frase']}"]
+T["incroci"] = "Percentuale di vittorie della riga contro la colonna. Verde da 55 in su, rosso da 45 in giù. Un gioco sano ha qualche incrocio favorevole e qualcuno sfavorevole per ogni riga, non righe tutte verdi o tutte rosse."
+T["incroci_nota"] = f"Ogni casella viene da circa {int(st.mean(v[2] for v in doc['incroci'].values()))} partite, margine circa ±{n(st.mean(v[1] for v in doc['incroci'].values()),0)} punti: contano le tendenze, non le differenze di 3 o 4 punti."
+
+T["iniziale"] = [
+    "Il Terreno iniziale è l'unica carta che hai in campo in ogni partita, dal primo turno, senza doverla pescare. Tutto quello che c'è scritto sopra pesa quindi per l'intera partita, mentre una carta normale del mazzo si vede in meno della metà delle partite.",
+    f"Oggi quella carta va da 0 a 5 mana e in più ha un testo. Con mazzi casuali identici per il resto, il Terreno iniziale migliore e il peggiore distano oltre 40 punti di vittoria. Nessuna modifica alle creature può compensare una differenza così: ci ho provato, e {41} modifiche alle carte hanno lasciato la distanza fra elementi a {n(dp('r1.comp'),0)} punti."]
+T["iniziale_mana"] = "Valore misurato con Terreni di prova senza testo, da 1 a 5 mana. Il primo mana in più sul Terreno iniziale vale quasi 8 punti, il secondo circa 7, poi il guadagno cala. Lo stesso mana su un Terreno pescato vale fra un quinto e un terzo."
+T["iniziale_mana_nota"] = "Media pesata di due campagne (40.000 e 16.000 partite). Le differenze fra un valore e il successivo hanno un margine di circa ±3 punti sul Terreno iniziale e ±1 su quello pescato."
+T["bigeb"] = [
+    "Big EB 7600 dà +1/+1 a tutte le creature scoperte. Un +1/+1 su una creatura media vale circa 1,3 punti di vittoria per copia. Un mazzo ha circa 15 creature: come Terreno iniziale la stima è quindi 15 × 1,3 = <b>circa 20 punti</b>, a costo zero.",
+    f"La misura diretta dice la stessa cosa: un mazzo Generico che parte da Big EB vince il {n(P('r1.comp')['iniziali']['Generico|Big EB 7600'][0],0)}%, da Ominopoli il {n(P('r1.comp')['iniziali']['Generico|Ominopoli'][0],0)}%. Il testo che dovrebbe punirlo (distruggere le creature con attacco superiore a 3, o perdere 3 vita per ciascuna) non basta. Portarlo da 3 a 2 mana non cambia quasi niente. Limitare il bonus alla sua lane sì."]
+def rb(nome, k):
+    d = P(k); return [nome, n(d["forze"]["Meccanico"][0]) + "%", n(d["forze"]["Generico"][0]) + "%", n(d["forze"]["Mente"][0]) + "%", n(dist(d)) + " punti"]
+R["tab_bigeb"] = [rb("Big EB a 2 mana, bonus su tutto il campo", "r1b.sv"), rb("In più: Terreno iniziale da 2 mana al massimo", "r1cap.sv"), rb("In più: bonus di Big EB solo nella sua lane", "r1lane.sv"), rb(f"In più: {radura} come iniziale per tutti", "r1neu.sv")]
+T["bigeb_nota"] = "6.000 partite per riga, stessi semi, stesse altre carte (la proposta dopo il primo giro). Margine circa ±2,5 punti per elemento."
+T["iniziali_tab"] = f"Quanto vince ogni elemento con il Terreno iniziale che i mazzi competitivi scelgono di più. A destra tutti partono dalla {radura}."
+R["tab_iniziali"] = []
+for g in E:
+    x = sorted(((k.split("|")[1], v) for k, v in prc["iniziali"].items() if k.startswith(g + "|")), key=lambda y: -y[1][2])[:2]; y = [(k.split("|")[1], v) for k, v in doc["iniziali"].items() if k.startswith(g + "|")][0]
+    R["tab_iniziali"].append([g, "<br/>".join(a for a, _ in x), "<br/>".join(f"{n(v[0],0)}% ±{n(v[1],0)}" for _, v in x), f"{radura} (2 mana {g})" , f"{n(y[1][0],0)}% ±{n(y[1][1],0)}"])
+
+T["regole"] = "Ho provato ogni idea sulle stesse partite, cambiando una cosa alla volta. Qui sotto quello che ha funzionato e quello che no."
+R["regole_si"] = [
+    ["1.7", "Ogni giocatore sceglie in segreto il Terreno iniziale fra quelli del mazzo.", f"Ogni giocatore comincia con una {radura}: Terreno, produce 2 mana del suo elemento, 2 slot Struttura, nessun testo. Conta fra le 30 carte del mazzo. In segreto si sceglie solo l'elemento.", f"Distanza fra elementi da {n(dp('v0.comp'))} a {n(dp('rad0.sv'))} senza altre modifiche (6.000 partite)."],
+    ["4.4", "Si può sostituire un Terreno con un altro.", f"Uguale. Va solo chiarito che anche la {radura} si può sostituire.", "Serve a far entrare più tardi i Terreni speciali."]]
+if vit: R["regole_si"].insert(1, ["1.6", "22 vita.", f"{vit} vita.", leggi("vita.json")["prova"]])
+R["regole_no"] = leggi("scartate.json")
+T["regole_nota"] = "Ogni riga: da 4.000 a 6.000 partite con mazzi competitivi. Margini circa ±3 punti per elemento, ±1,5 su chi comincia."
+T["regole_ok"] = [
+    f"<b>Chi comincia pesca.</b> Vince il {n(m(prc,'primo_vince_pct'))}% oggi e il {n(m(doc,'primo_vince_pct'))}% dopo: non serve compensare.",
+    "<b>Il mana che brucia, la mano di 6 carte, chi attacca può difendere.</b> Toglierli o cambiarli peggiora almeno una misura e non ne migliora nessuna in modo chiaro.",
+    "<b>30 carte e tre lane.</b> Le partite non finiscono per mazzo vuoto e quelle ferme sono poche."]
+
+T["terreni"] = [
+    "Un Terreno non costa mana e resta in campo: la sua produzione è la sua vera forza. Oggi va da 0 a 5 e non segue lo svantaggio scritto sotto. Boschi di sempricerna dà 4 mana e in più un bonus, Mercato ne dà 1.",
+    "La regola che propongo è semplice. <b>2 mana</b> se il Terreno ha un testo utile o neutro. <b>3 mana</b> se ha uno svantaggio vero (niente trappole, un solo slot, un mantenimento). <b>1 mana</b> solo se il testo è fra i più forti del gioco: Purghe di Porcupine.",
+    leggi("terreni_testo.json")["frase"]]
+T["terreni_nota"] = "“Valore iniziale” sono i punti di vittoria misurati quando il Terreno è quello di partenza, con mazzi casuali, in media fra i gruppi che possono usarlo. Margine da ±3 a ±7. Con la Radura il valore iniziale non conta più: resta come misura della forza del Terreno in campo."
+T["quanti_terreni"] = f"Con la {radura} in campo, la probabilità di restare senza un secondo Terreno dipende solo da quanti ne metti nel mazzo. Il conto è esatto (estrazione senza reinserimento da 29 carte, contando la pesca). Da 7 a 8 Terreni è il punto migliore: sotto si resta fermi troppo spesso, sopra si pesca mana al posto di carte."
+def ip(N, K, k, j): return math.comb(K, j) * math.comb(N - K, k - j) / math.comb(N, k)
+R["tab_terreni_mazzo"] = [
+    ["Nessun Terreno da giocare entro il secondo turno (chi comincia)"] + [n(100 * ip(29, t - 1, 7, 0), 0) + "%" for t in range(6, 11)],
+    ["Nessun Terreno da giocare entro il terzo turno (chi comincia)"] + [n(100 * ip(29, t - 1, 8, 0), 0) + "%" for t in range(6, 11)],
+    ["Al massimo uno entro il quarto turno (chi comincia)"] + [n(100 * (ip(29, t - 1, 9, 0) + ip(29, t - 1, 9, 1)), 0) + "%" for t in range(6, 11)]]
+
+q = F["q"]
+T["formula"] = [
+    f"Ho aggiunto al gioco {F['n']} creature di prova senza testo, di costo da 1 a 6 e statistiche diverse, e ho misurato quanto ogni copia sposta la probabilità di vittoria. Ne esce una formula che dà il valore di una creatura in punti di vittoria per copia nel mazzo:"]
+T["formula_1"] = f"Valore = {n(q[0])} − {n(-q[1],2)} · Costo + {n(q[2],2)} · A − {n(-q[4],2)} · A<super>2</super> + {n(q[3],2)} · V − {n(-q[5],2)} · V<super>2</super>"
+T["formula_nota"] = f"A è l'attacco, V la vita. La formula spiega il {n(100*F['q_r2'],0)}% delle differenze misurate, con un errore tipico di {n(F['q_rms'])} punti. Vale per costi da 1 a 6. Dice tre cose: un punto di attacco vale circa il doppio di un punto di vita, il costo pesa poco (mezzo punto per mana), e ogni punto in più rende meno del precedente."
+R["tab_costi"] = [["Giusta (valore +2)"] + [str(x) for x in (3, 4, 5, 5, 7, 7)], ["Forte (valore +3)"] + [str(x) for x in (4, 5, 6, 7, 8, 10)], ["Da rivedere (valore +4)"] + [str(x) for x in (6, 7, 8, 9, 11, 13)]]
+T["costi_nota"] = "Statistiche divise a metà fra attacco e vita, con l'eventuale punto in più sull'attacco. Esempio: una creatura da 3 mana senza testo è giusta 3/2, forte 3/3, da rivedere 4/4."
+T["keyword"] = "Quanto vale una keyword in più sullo stesso corpo (2/2 a costo 2 e 3/3 a costo 3). Per confronto, +1/+1 su un corpo così vale circa 1,3 punti: Drenaggio e Indistruttibile valgono quindi quasi +2/+2, Marino e Incorruttibile niente."
+T["keyword_nota"] = "Media pesata di due campagne, margine ±0,4 punti. Furiosa e Pacifizzata sono svantaggi: possono pagare statistiche più alte. Incorruttibile e Viaggiare sono probabilmente sottovalutate, perché l'AI usa poco i bersagli singoli e gli spostamenti."
+T["tipi"] = "Una copia sopra lo zero aiuta il mazzo, una sotto lo zero lo peggiora rispetto alla carta media. Le creature reggono il gioco da sole; quasi tutto il resto oggi è un lusso. È il motivo degli sconti a reliquie e Magie."
+R["tab_tipi"] = []
+for t in ("Creatura", "Struttura", "Magia trappola", "Magia rapida", "Incantesimo", "Magia normale", "Magia reliquia", "Magia oggetto"):
+    x = [st.mean(v[3] for v in pr["carte"][c]) for c in pr["carte"] if c in CAT and CAT[c]["tipo"] == t]
+    if x: R["tab_tipi"].append([t, str(len(x)), n(st.mean(x), 1, True), f"da {n(min(x),1,True)} a {n(max(x),1,True)}"])
+
+T["carte"] = [
+    "“Valore” sono punti di probabilità di vittoria per ogni copia nel mazzo, misurati su mazzi casuali, in media fra i gruppi che possono giocare la carta. La fascia sana per una creatura va da 0 a +2,5. In grassetto quello che cambia. Le lettere fra parentesi sono i colori del costo: S Sangue, L Luce, M Meccanico, Me Mente, B Botanico, G Generico.",
+    f"In tutto cambiano {len(creature) + len(altre)} carte su {len([c for c in cat if not c['token'] and c['tipo'] != 'Terreno'])}. Nessun testo cambia, solo numeri."]
+T["carte_nota"] = "Margine di ogni valore da ±0,5 a ±1 per le creature, da ±1 a ±2,5 per le altre carte (si giocano meno). Il valore “dopo” è misurato nel gioco nuovo, dove cambiano anche le altre carte: per questo una carta può muoversi un po' anche più del previsto."
+nv = sorted(c for c, u in do["uso"].items() if c in CAT and CAT[c]["tipo"] != "Terreno" and u < 30)
+T["non_valutate"] = f"L'AI le tiene in mano e quasi non le gioca, quindi il loro numero dice che sono difficili da usare, non che sono deboli: {', '.join(nv)}. Per tre carte ho scartato apposta lo sconto suggerito dai numeri, perché bloccano il gioco: Globo della piramide (nessuno può attaccare), Nanoparticella involontaria e Osservare il noumeno. Queste vanno provate da persone."
+
+T["divertimento"] = [
+    "Il divertimento non si misura con un simulatore, e non fingo il contrario. Si possono però misurare i segnali di una partita viva: le decisioni che contano, i ribaltamenti, il poter rispondere."]
+dv = lambda nome, k, f, come: [nome, f(m(prc, k)), f(m(doc, k)), come]
+R["tab_divertimento"] = [
+    dv("Rimonte", "rimonte_pct", lambda x: n(x, 0) + "%", "Partite vinte da chi a metà era sotto di 8 vita o più. Sotto il 10% metà partita è inutile, sopra il 30% l'inizio non conta."),
+    dv("Cambi di testa", "cambi_testa_media", lambda x: n(x, 2), "Quante volte cambia chi è avanti di vita."),
+    dv("Momento decisivo", "deciso_pct", lambda x: n(x, 0) + "%", "A che punto della partita chi vincerà passa avanti per sempre. Più è tardi, meglio è."),
+    dv("Difese per partita", "interazione_media", lambda x: n(x, 1), "Turni in cui qualcuno difende. È il punto più debole del gioco."),
+    dv("Turni a vuoto", "turni_a_vuoto_pct", lambda x: n(x, 0) + "%", "Turni con carte in mano e nessuna giocabile.")]
+T["divertimento"].append("La mia lettura: il gioco è veloce, aggressivo e pieno di idee diverse, ma premia più lo schierare che il rispondere. Le tre lane sono la parte migliore, perché costringono a scegliere dove stare. Le rimonte in più arrivano dal fatto che nessuno parte già avanti.")
+T["dopo"] = [
+    "<b>1. Provare la Radura con persone vere.</b> È la modifica che conta di più e costa una carta. Dieci partite bastano per capire se piace.",
+    "<b>2. Difendere deve valere di più.</b> È l'unico obiettivo ancora lontano. Aumentare la vita di partenza aiuta poco e allunga soltanto. La strada che proverei è dare a poche creature un vantaggio quando difendono, elemento per elemento, e misurarlo.",
+    "<b>3. Ridurre i testi rari.</b> 45 carte su 241 superano le 40 parole e 11 le 60. Non è un problema di equilibrio, è un problema di tavolo: chi gioca deve ricordarsele.",
+    "<b>4. Rimisurare dopo ogni gruppo di carte nuove.</b> Il simulatore è pronto: bastano pochi minuti e nessun costo."]
+
+T["metodo"] = [
+    "<b>Il simulatore</b> applica tutto il regolamento e tutte le carte, senza semplificazioni, con oltre 840 test automatici. Se una carta crea un conflitto di regole la partita si ferma e lo segnala.",
+    "<b>Chi gioca.</b> Un'AI che prova le mosse su una copia della partita e sceglie la migliore senza vedere la mano avversaria. Una seconda AI, più lenta, che immagina il seguito della partita, serve per il controllo finale.",
+    "<b>Il valore di una carta.</b> Gioco migliaia di partite con mazzi casuali dello stesso elemento e stimo, con una regressione lineare, quanti punti di vittoria porta ogni copia di ogni carta tenendo fisse le altre. I valori incerti vengono avvicinati a zero (stima di Bayes empirica) prima di usarli.",
+    "<b>I mazzi competitivi</b> si costruiscono pescando più spesso le carte con il valore più alto. A ogni versione i valori si rimisurano da capo e i mazzi si ricostruiscono: anche chi gioca si adatta.",
+    "<b>Le modifiche</b> le sceglie un ottimizzatore che cerca il minor numero di ritocchi interi, al massimo di 1 per ogni numero e per giro, che avvicini elementi e carte. Poi le ho riviste a mano e ho tolto quelle pericolose per il gioco vero.",
+    "<b>Il controllo finale</b> usa partite con semi tenuti da parte dall'inizio e usati una volta sola, sia per il gioco di oggi sia per quello nuovo."]
+R["campagne"] = leggi("campagne.json")
+T["limiti"] = [
+    "<b>L'AI non è una persona.</b> Usa male le carte che chiedono un piano (combinazioni, controllo, risorse da accumulare). Le carte di questo tipo possono valere più di quanto risulta, soprattutto in Mente.",
+    "<b>I margini sono statistici, non assoluti.</b> Dicono quanto oscilla il numero rifacendo le stesse partite, non quanto si sbaglia l'AI.",
+    "<b>Un gioco nuovo trova mazzi nuovi.</b> Le combinazioni di tre o più carte precise non sono cercate in modo sistematico.",
+    f"<b>Il primo giro era sbagliato.</b> Avevo corretto 41 carte quando il problema era il Terreno iniziale: la distanza non era scesa ({n(dp('t1.comp'),0)} punti prima, {n(dp('r1.comp'),0)} dopo). L'ho lasciato nei dati perché è la prova che ritoccare le carte non basta."]
+T["appendice"] = "Tutte le carte da mazzo, ordinate per elemento e per valore nel gioco nuovo. Punti di vittoria per copia con il margine al 95%, in media fra i gruppi che possono giocare la carta. “Giocata” è quante volte l'AI la gioca quando la pesca. L'asterisco segna le carte che cambiano."
