@@ -46,7 +46,7 @@ def gioca(p, g, nome, bersagli=(), **kw):
 def reliquia(p, g, nome):
     gioca(p, g, nome)
     risolvi_cima(p)
-    return p.giocatori[g].zona_destra[-1]
+    return p.giocatori[g].reliquiario[-1]
 
 
 def inizio_turno(p, g=0):
@@ -359,10 +359,10 @@ def test_amuleto_spinato_mantenimento_e_bolla_di_sangue_per_ogni_creatura_morta(
     assert p.giocatori[0].vita == 21
     keyword.sacrifica(p, crea(p, 0, 0, "Maiale"))
     keyword.sacrifica(p, crea(p, 1, 0, "Maiale"))
-    assert [o.carta.nome for o in p.giocatori[0].zona_destra].count("Bolla di sangue") == 1
+    assert [o.carta.nome for o in p.giocatori[0].reliquiario].count("Bolla di sangue") == 1
     p.sceglie_pagare = lambda p, g, o: False
     emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
-    assert am not in p.giocatori[0].zona_destra
+    assert am not in p.giocatori[0].reliquiario
 
 
 def test_contratto_vampirico_cerca_una_reliquia_con_sangue_e_rimescola():
@@ -529,7 +529,7 @@ def test_bolla_di_sangue_3_danni_a_una_creatura_o_a_un_giocatore():
     bers = crea(p, 1, 0, "Mecenate erbivoro")
     abilita.usa_attivata(p, 0, t, "danno", bersagli=[bers])
     risolvi_cima(p)
-    assert p.trova(bers.uid) is None and p.giocatori[0].zona_destra == []
+    assert p.trova(bers.uid) is None and p.giocatori[0].reliquiario == []
     t2 = abilita.crea_token_oggetto(p, 0, CARTE["Bolla di sangue"])
     abilita.usa_attivata(p, 0, t2, "danno", scelte=("giocatore", 1))
     risolvi_cima(p)

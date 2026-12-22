@@ -1,4 +1,4 @@
-"""Livello che fa funzionare le carte: Magie dal registro, abilità attivate, token, oggetti in zona destra."""
+"""Livello che fa funzionare le carte: Magie dal registro, abilità attivate, token, oggetti nel Reliquiario."""
 import pytest
 
 from aiuti import CARTE, partita_vuota
@@ -44,7 +44,7 @@ def test_gioca_magia_senza_effetto_registrato_e_un_errore():
         abilita.gioca_magia(p, 0, CARTE["Ritorno all'humus"])
 
 
-def test_reliquia_entra_in_zona_destra_e_applica_entra():
+def test_reliquia_entra_in_reliquiario_e_applica_entra():
     @carta("Cubo d'erba")
     def _c():
         return EffettiCarta(entra=lambda p, o: o.capacita.update(vegetali=4))
@@ -54,7 +54,7 @@ def test_reliquia_entra_in_zona_destra_e_applica_entra():
     aggiungi_mana(p, 0, {"Botanico": 2})
     abilita.gioca_magia(p, 0, c)
     risolvi_cima(p)
-    assert p.giocatori[0].zona_destra[0].capacita == {"vegetali": 4}
+    assert p.giocatori[0].reliquiario[0].capacita == {"vegetali": 4}
     assert p.capacita(0, "vegetali") == 4
 
 
@@ -129,9 +129,9 @@ def test_attivata_di_mana_non_usa_la_pila():
 def test_token_oggetto_scompare_e_non_va_al_cimitero():
     p = base()
     t = abilita.crea_token_oggetto(p, 0, CARTE["Cristallo di mana"])
-    assert t in p.giocatori[0].zona_destra and t.dati["token"]
+    assert t in p.giocatori[0].reliquiario and t.dati["token"]
     abilita.sacrifica_oggetto(p, t)
-    assert t not in p.giocatori[0].zona_destra and p.giocatori[0].cimitero == []
+    assert t not in p.giocatori[0].reliquiario and p.giocatori[0].cimitero == []
 
 
 def test_attivata_con_sacrificio_come_costo():

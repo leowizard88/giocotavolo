@@ -43,7 +43,7 @@ def _lato(gio, mio):
         s += 0.8 * ln.creature_coperte * 3 + 0.8 * ln.trappole_coperte + 0.5 * len(ln.incantesimi)
         s += 0.5 * len(ln.trappole_scoperte)
     s += CARTA_IN_MANO * gio.carte_in_mano
-    s += 0.7 * len(gio.zona_destra)
+    s += 0.7 * len(gio.reliquiario)
     s += 0.15 * (gio.vegetali + gio.ingranaggi) + 0.1 * gio.conoscenza
     if gio.carte_nel_mazzo < 4:
         s -= (4 - gio.carte_nel_mazzo) * 1.5                # il mazzo che finisce è un pericolo (1.11)

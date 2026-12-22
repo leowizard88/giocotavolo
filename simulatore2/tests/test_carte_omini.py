@@ -61,7 +61,7 @@ def gioca(p, g, nome, bersagli=(), **kw):
 def reliquia(p, g, nome):
     gioca(p, g, nome)
     risolvi_cima(p)
-    return p.giocatori[g].zona_destra[-1]
+    return p.giocatori[g].reliquiario[-1]
 
 
 def fine_turno(p, g=0):
@@ -73,7 +73,7 @@ def nomi(p, g, lane=None):
 
 
 def cristalli(p, g):
-    return sum(1 for o in p.giocatori[g].zona_destra if o.carta.nome == "Cristallo di mana")
+    return sum(1 for o in p.giocatori[g].reliquiario if o.carta.nome == "Cristallo di mana")
 
 
 # ---- Terreni -------------------------------------------------------------------------------------
@@ -415,7 +415,7 @@ def test_regolatore_mkultra_prende_il_controllo_fino_a_fine_turno_poi_torna():
     nem = crea(p, 1, 2, "Omino fantasma")
     abilita.usa_attivata(p, 0, r, "controllo", bersagli=[nem])
     risolvi_cima(p)
-    assert nem.controllore == 0 and r not in p.giocatori[0].zona_destra
+    assert nem.controllore == 0 and r not in p.giocatori[0].reliquiario
     fine_turno(p, 0)
     assert nem.controllore == 1 and nem.lane == 2
 

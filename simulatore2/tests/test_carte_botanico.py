@@ -297,7 +297,7 @@ def test_blob_di_liane_muore_un_cristallo_di_mana():
     p = base()
     b = crea(p, 0, 0, "Blob di liane")
     keyword.sacrifica(p, b)
-    assert [o.carta.nome for o in p.giocatori[0].zona_destra] == ["Cristallo di mana"]
+    assert [o.carta.nome for o in p.giocatori[0].reliquiario] == ["Cristallo di mana"]
 
 
 def test_fantasma_silvestre_furtivo_e_cristallo_pagando_2_vegetali():
@@ -307,7 +307,7 @@ def test_fantasma_silvestre_furtivo_e_cristallo_pagando_2_vegetali():
     assert keyword.ha_keyword(f, "Furtivo")
     p.giocatori[0].vegetali = 2
     keyword.sacrifica(p, f)
-    assert len(p.giocatori[0].zona_destra) == 1 and p.giocatori[0].vegetali == 0
+    assert len(p.giocatori[0].reliquiario) == 1 and p.giocatori[0].vegetali == 0
 
 
 def test_fantasma_silvestre_senza_2_vegetali_niente_cristallo():
@@ -316,7 +316,7 @@ def test_fantasma_silvestre_senza_2_vegetali_niente_cristallo():
     f = crea(p, 0, 0, "Fantasma silvestre")
     p.giocatori[0].vegetali = 1
     keyword.sacrifica(p, f)
-    assert p.giocatori[0].zona_destra == [] and p.giocatori[0].vegetali == 1
+    assert p.giocatori[0].reliquiario == [] and p.giocatori[0].vegetali == 1
 
 
 def test_fauno_performativo_distrugge_una_trappola_bersaglio():
@@ -337,7 +337,7 @@ def test_fauno_performativo_ciclo_1():
     c = CARTE["Fauno performativo"]
     p.giocatori[0].mano.append(c)
     abilita.ciclo(p, 0, c)
-    assert c in p.giocatori[0].cimitero and len(p.giocatori[0].zona_destra) == 1
+    assert c in p.giocatori[0].cimitero and len(p.giocatori[0].reliquiario) == 1
 
 
 def test_maiale_nessuna_abilita():
@@ -351,11 +351,11 @@ def test_malumaca_muore_cristallo_oppure_vegetale():
     cap(p)
     m = crea(p, 0, 0, "Malumaca")
     keyword.sacrifica(p, m)
-    assert len(p.giocatori[0].zona_destra) == 1 and p.giocatori[0].vegetali == 0
+    assert len(p.giocatori[0].reliquiario) == 1 and p.giocatori[0].vegetali == 0
     m2 = crea(p, 0, 0, "Malumaca")
     p.scegli = lambda p, g, tema, opz: "vegetale"
     keyword.sacrifica(p, m2)
-    assert p.giocatori[0].vegetali == 1 and len(p.giocatori[0].zona_destra) == 1
+    assert p.giocatori[0].vegetali == 1 and len(p.giocatori[0].reliquiario) == 1
 
 
 def test_mecenate_erbivoro_altre_botaniche_scoperte_nella_lane():
@@ -424,7 +424,7 @@ def _reliquia_banca(p):
     aggiungi_mana(p, 0, {"Generico": 4})
     abilita.gioca_magia(p, 0, CARTE["Banca della memoria"])
     risolvi_cima(p)
-    return p.giocatori[0].zona_destra[0]
+    return p.giocatori[0].reliquiario[0]
 
 
 def test_banca_della_memoria_conta_le_creature_generiche_morte():
@@ -485,7 +485,7 @@ def test_lilla_oscuro_germoglia_rinvigorisce_e_resta_in_campo():
     abilita.gioca_magia(p, 0, c)
     risolvi_cima(p)
     assert campo.colpi_necessari(s) == 3 and p.giocatori[0].rinvigorisci == 1
-    assert p.giocatori[0].zona_destra[0].carta is c and c not in p.giocatori[0].cimitero
+    assert p.giocatori[0].reliquiario[0].carta is c and c not in p.giocatori[0].cimitero
 
 
 def test_lilla_oscuro_leggendaria_una_sola():
@@ -511,7 +511,7 @@ def test_ritorno_all_humus_distrugge_tutte_le_reliquie_di_entrambi():
     aggiungi_mana(p, 0, {"Botanico": 4, "Generico": 2})
     abilita.gioca_magia(p, 0, CARTE["Ritorno all'humus"])
     risolvi_cima(p)
-    assert p.giocatori[0].zona_destra == [] and p.giocatori[1].zona_destra == []
+    assert p.giocatori[0].reliquiario == [] and p.giocatori[1].reliquiario == []
     assert p.giocatori[1].cimitero == [CARTE["Cubo d'erba"]]
 
 
@@ -525,7 +525,7 @@ def test_ritorno_all_humus_non_tocca_gli_oggetti():
     aggiungi_mana(p, 0, {"Botanico": 4, "Generico": 2})
     abilita.gioca_magia(p, 0, CARTE["Ritorno all'humus"])
     risolvi_cima(p)
-    assert len(p.giocatori[0].zona_destra) == 1
+    assert len(p.giocatori[0].reliquiario) == 1
 
 
 def _con_taglio(p, veg):
@@ -550,7 +550,7 @@ def test_taglio_viperico_annulla_la_magia_pagando_1_vegetale():
     p.scegli = lambda p, g, tema, opz: 1
     _gioca_magia_avversaria(p)
     risolvi_cima(p)
-    assert p.giocatori[0].zona_destra == [] and CARTE["Cubo d'erba"] in p.giocatori[0].cimitero
+    assert p.giocatori[0].reliquiario == [] and CARTE["Cubo d'erba"] in p.giocatori[0].cimitero
     assert p.giocatori[1].vegetali == 0 and CARTE["Taglio viperico"] in p.giocatori[1].cimitero
     assert p.giocatori[1].lane[0].trappole == []
 
@@ -589,7 +589,7 @@ def test_cristallo_di_mana_sacrificio_per_un_mana_di_un_colore():
     p = base()
     t = abilita.crea_token_oggetto(p, 0, CARTE["Cristallo di mana"])
     abilita.usa_attivata(p, 0, t, "mana", scelte="Luce")
-    assert p.giocatori[0].mana == {"Luce": 1} and p.giocatori[0].zona_destra == []
+    assert p.giocatori[0].mana == {"Luce": 1} and p.giocatori[0].reliquiario == []
 
 
 def test_cubo_di_pseudohumus_annulla_un_abilita_avversaria_e_da_un_vegetale():

@@ -177,7 +177,7 @@ def _vista_giocatore(p, gio, per):
          "ingranaggi": [gio.ingranaggi, p.capacita(gio.idx, "ingranaggi")], "conoscenza": gio.conoscenza,
          "spostamento_usato": gio.spostamento_usato, "terreno_giocato": gio.terreno_giocato, "lane": lane,
          "reliquie": [{"uid": o.uid, "nome": o.carta.nome, "counter": {k: n for k, n in getattr(o, "counter", {}).items() if n}}
-                      for o in gio.zona_destra]}
+                      for o in gio.reliquiario]}
     if mia:
         v["mano"] = [{"nome": c.nome} for c in gio.mano]
     return v

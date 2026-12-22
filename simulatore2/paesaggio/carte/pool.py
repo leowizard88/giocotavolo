@@ -29,7 +29,7 @@ def _scarta(p, g, carta_scelta=None):
 
 
 def _ha_reliquia(p, g):
-    return any(o.carta.tipo == "Magia reliquia" for o in p.giocatori[g].zona_destra)
+    return any(o.carta.tipo == "Magia reliquia" for o in p.giocatori[g].reliquiario)
 
 
 def _cerca(p, g, filtro):
@@ -176,7 +176,7 @@ def _sfondacatrami():
                 emetti(p, Evento("reliquia_distrutta", {"oggetto": o}))
     return EffettiCarta(effetto=effetto,
                         bersagli_possibili=lambda p, g, extra: [
-        (o.uid,) for h in (1 - g, g) for o in p.giocatori[h].zona_destra if o.carta.tipo == "Magia reliquia"])
+        (o.uid,) for h in (1 - g, g) for o in p.giocatori[h].reliquiario if o.carta.tipo == "Magia reliquia"])
 
 
 @carta("Cristallo di Botan")
@@ -332,7 +332,7 @@ def _bisturi():
     def sconto(p, o, g, c):
         if not c.tipo.startswith("Magia") or not _ha_reliquia(p, g):
             return 0
-        primo = next(x for x in p.giocatori[g].zona_destra if x.carta.nome == "Bisturi di mana")
+        primo = next(x for x in p.giocatori[g].reliquiario if x.carta.nome == "Bisturi di mana")
         return 1 if o is primo else 0                      # non si cumula con altre copie
     return EffettiCarta(riduzione_costo=sconto)
 
@@ -459,11 +459,11 @@ def _testuggine():
 
 
 def _globo_in_campo(p):
-    return any(o.carta.nome == "Globo della piramide" for gio in p.giocatori for o in gio.zona_destra)
+    return any(o.carta.nome == "Globo della piramide" for gio in p.giocatori for o in gio.reliquiario)
 
 
 def _legge_in_campo(p):
-    return any(o.carta.nome == "Legge imparziale" for gio in p.giocatori for o in gio.zona_destra)
+    return any(o.carta.nome == "Legge imparziale" for gio in p.giocatori for o in gio.reliquiario)
 
 
 if not getattr(combattimento, "_pool_agganciato", False):

@@ -135,7 +135,7 @@ Ogni task si esegue con `cd /home/claude/leowizard88/giocotavolo/simulatore2 && 
 
 **Interfacce prodotte:**
 - `Partita`: `formato, giocatori: tuple[Giocatore,Giocatore], turno: int, giocatore_di_turno: int, fase: str, pila: list, rng: random.Random, registro: RegistroPartita`, metodo `copia()` (copia profonda per l'IA).
-- `Giocatore`: `vita, mano, mazzo, cimitero, esilio, lane: list[Lane] (3), zona_destra: list[CartaInCampo], vegetali, ingranaggi, conoscenza, espansioni, rinvigorisci, germoglia, mana: dict[str,int], spostamento_usato: bool, terreno_giocato: bool`.
+- `Giocatore`: `vita, mano, mazzo, cimitero, esilio, lane: list[Lane] (3), reliquiario: list[CartaInCampo], vegetali, ingranaggi, conoscenza, espansioni, rinvigorisci, germoglia, mana: dict[str,int], spostamento_usato: bool, terreno_giocato: bool`.
 - `Lane`: `terreno: CartaInCampo|None, strutture: list[StrutturaInCampo], creature: list[CreaturaInCampo], trappole: list[CartaInCampo], incantesimi: list[CartaInCampo], fede: int|None, counter: dict[str,int]`.
 - `CreaturaInCampo`: `carta, uid, proprietario, controllore, lane, danno, counter: dict, coperta_da: uid|None, mal_evocazione, stati: set[str], ha_difeso: bool, modificatori temporanei`.
 - `controlla_invarianti(partita) -> list[str]`: ogni lane con creature ha un Terreno o è in corso 4.5; strutture <= slot (4.6); ogni Struttura copre <= capienza (4.11); una coperta sta nella lane della sua Struttura (4.20); vegetali e ingranaggi <= capacità (3.10-3.12).

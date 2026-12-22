@@ -143,7 +143,7 @@ class Giocatore:
     cimitero: list = field(default_factory=list)
     esilio: list = field(default_factory=list)
     lane: list = field(default_factory=lambda: [Lane(), Lane(), Lane()])
-    zona_destra: list = field(default_factory=list)
+    reliquiario: list = field(default_factory=list)
     vegetali: int = 0
     ingranaggi: int = 0
     conoscenza: int = 0
@@ -246,7 +246,7 @@ class Partita:
                 for o in (ln.terreno, *ln.strutture, *ln.creature, *ln.trappole, *ln.incantesimi):
                     if o is not None and o.uid == uid:
                         return o
-            for o in g.zona_destra:
+            for o in g.reliquiario:
                 if o.uid == uid:
                     return o
         return None
@@ -258,7 +258,7 @@ class Partita:
         for ln in gio.lane:
             for o in (*ln.strutture, *ln.creature):
                 tot += o.capacita.get(risorsa, 0)
-        for o in gio.zona_destra:
+        for o in gio.reliquiario:
             tot += o.capacita.get(risorsa, 0)
         return tot
 

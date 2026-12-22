@@ -175,7 +175,7 @@ def test_clessidra_vegetale_da_rinvigorisci_e_cura_2_vita_per_2_vegetali():
     mana(p, 0, Botanico=2, Generico=1)
     gioca(p, 0, "Clessidra vegetale")
     assert p.giocatori[0].rinvigorisci == 1
-    o = p.giocatori[0].zona_destra[0]
+    o = p.giocatori[0].reliquiario[0]
     p.giocatori[0].vegetali = 2; p.giocatori[0].vita = 10
     abilita.usa_attivata(p, 0, o, "vita"); risolvi_cima(p)
     assert p.giocatori[0].vita == 12 and p.giocatori[0].vegetali == 0
@@ -217,7 +217,7 @@ def test_cubo_convertitore_verde_4_vegetali_per_1_mana_botanico_piu_volte():
     p = base(); cap(p)
     mana(p, 0, Botanico=1, Generico=1)
     gioca(p, 0, "Cubo convertitore verde")
-    o = p.giocatori[0].zona_destra[0]
+    o = p.giocatori[0].reliquiario[0]
     p.giocatori[0].vegetali = 8; p.giocatori[0].mana.clear()
     abilita.usa_attivata(p, 0, o, "mana"); abilita.usa_attivata(p, 0, o, "mana")
     assert p.giocatori[0].mana.get("Botanico", 0) == 2 and p.giocatori[0].vegetali == 0
@@ -228,7 +228,7 @@ def test_cubo_convertitore_verde_sparisce_a_fine_turno():
     mana(p, 0, Botanico=1, Generico=1)
     gioca(p, 0, "Cubo convertitore verde")
     emetti(p, Evento("fine_turno", {"giocatore": 0}))
-    assert p.giocatori[0].zona_destra == []
+    assert p.giocatori[0].reliquiario == []
 
 
 def test_aggrovigliare_sospende_per_3_turni():

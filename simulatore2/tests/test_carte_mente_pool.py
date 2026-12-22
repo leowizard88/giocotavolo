@@ -26,7 +26,7 @@ def mazzo(p, g, *nomi):
 def reliquia(p, g=0):
     mana(p, g, Generico=1)
     gioca(p, g, "Pietra di legno")
-    return p.giocatori[g].zona_destra[0]
+    return p.giocatori[g].reliquiario[0]
 
 
 def test_periodo_pesca_una_carta():
@@ -48,7 +48,7 @@ def test_mangiapietrame_pesca_due_perde_2_vita_e_va_al_cimitero():
     mana(p, 0, Generico=3)
     gioca(p, 0, "Mangiapietrame")
     assert len(p.giocatori[0].mano) == 2 and p.giocatori[0].vita == 20
-    assert p.giocatori[0].zona_destra == [] and CARTE["Mangiapietrame"] in p.giocatori[0].cimitero
+    assert p.giocatori[0].reliquiario == [] and CARTE["Mangiapietrame"] in p.giocatori[0].cimitero
 
 
 def test_decafantasia_ostruisce_l_avversario():
@@ -134,7 +134,7 @@ def test_macinatore_fa_macinare_1_carta_all_avversario_per_1_generico():
     p = base(); mazzo(p, 1, "Maiale", "Maiale")
     mana(p, 0, Generico=5)
     gioca(p, 0, "Macinatore")
-    abilita.usa_attivata(p, 0, p.giocatori[0].zona_destra[0], "macina"); risolvi_cima(p)
+    abilita.usa_attivata(p, 0, p.giocatori[0].reliquiario[0], "macina"); risolvi_cima(p)
     assert len(p.giocatori[1].mazzo) == 1 and len(p.giocatori[1].cimitero) == 1
 
 
@@ -147,7 +147,7 @@ def test_sfondacatrami_distrugge_una_reliquia_ma_non_un_oggetto():
     p = base(); p.giocatore_di_turno = 1; r = reliquia(p, 1); p.giocatore_di_turno = 0
     mana(p, 0, Mente=2, Generico=1)
     gioca(p, 0, "Sfondacatrami", [r])
-    assert p.giocatori[1].zona_destra == []
+    assert p.giocatori[1].reliquiario == []
 
 
 def test_cristallo_di_botan_scarta_due_carte_e_da_3_mana_mente():
@@ -155,7 +155,7 @@ def test_cristallo_di_botan_scarta_due_carte_e_da_3_mana_mente():
     mana(p, 0, Mente=1)
     gioca(p, 0, "Cristallo di Botan", extra=[CARTE["Maiale"], CARTE["Malumaca"]])
     assert p.giocatori[0].mana.get("Mente") == 3 and p.giocatori[0].mano == []
-    assert p.giocatori[0].zona_destra == []
+    assert p.giocatori[0].reliquiario == []
 
 
 def test_cristallo_di_botan_senza_due_carte_non_si_gioca():
@@ -196,7 +196,7 @@ def test_bisturi_di_mana_riduce_le_magie_solo_con_una_reliquia_e_non_si_cumula()
     p = base()
     mana(p, 0, Mente=2)
     gioca(p, 0, "Bisturi di mana")
-    assert p.giocatori[0].zona_destra[0].carta.nome == "Bisturi di mana"
+    assert p.giocatori[0].reliquiario[0].carta.nome == "Bisturi di mana"
     assert riduzione_costo(p, 0, CARTE["Periodo"]) == 0
     reliquia(p)
     assert riduzione_costo(p, 0, CARTE["Periodo"]) == 1 and riduzione_costo(p, 0, CARTE["Maiale"]) == 0
@@ -443,10 +443,10 @@ def test_trasmigratore_si_sacrifica_per_spostare_e_scoprire_una_creatura():
     p = base()
     mana(p, 0, Generico=1)
     gioca(p, 0, "Trasmigratore")
-    o = p.giocatori[0].zona_destra[0]
+    o = p.giocatori[0].reliquiario[0]
     m = crea(p, 0, 0, "Maiale")
     abilita.usa_attivata(p, 0, o, "sposta", bersagli=[m]); risolvi_cima(p)
-    assert m.lane != 0 and m in p.creature(0) and p.giocatori[0].zona_destra == []
+    assert m.lane != 0 and m in p.creature(0) and p.giocatori[0].reliquiario == []
 
 
 def test_pioggia_toglie_1_mana_del_tipo_scelto_per_3_turni():
@@ -886,14 +886,14 @@ def test_giocattolo_eterno_modo_1_crea_un_miracolo_e_il_miracolo_rianima_fino_a_
     p = base()
     mana(p, 0, Luce=2, Generico=1)
     gioca(p, 0, "Giocattolo eterno")
-    g = p.giocatori[0].zona_destra[0]
+    g = p.giocatori[0].reliquiario[0]
     p.giocatori[0].mana.clear(); mana(p, 0, Luce=1)
     abilita.usa_attivata(p, 0, g, "modo", scelte=(1, None)); risolvi_cima(p)
-    miracolo = next(o for o in p.giocatori[0].zona_destra if o.carta.nome == "Miracolo")
+    miracolo = next(o for o in p.giocatori[0].reliquiario if o.carta.nome == "Miracolo")
     p.giocatori[0].cimitero.extend([CARTE["Maiale"], CARTE["Gigante severo"]])
     abilita.usa_attivata(p, 0, miracolo, "rianima", scelte=CARTE["Maiale"]); risolvi_cima(p)
     r = next(c for c in p.creature(0) if c.carta.nome == "Maiale")
-    assert not r.mal_evocazione and miracolo not in p.giocatori[0].zona_destra
+    assert not r.mal_evocazione and miracolo not in p.giocatori[0].reliquiario
     emetti(p, Evento("fine_turno", {"giocatore": 0}))
     assert r not in p.creature()
 
@@ -910,7 +910,7 @@ def test_giocattolo_eterno_modi_2_3_4_e_una_modalita_per_turno():
     p = base(); principale(p)
     mana(p, 0, Luce=2, Generico=1)
     gioca(p, 0, "Giocattolo eterno")
-    g = p.giocatori[0].zona_destra[0]
+    g = p.giocatori[0].reliquiario[0]
     m = crea(p, 0, 0, "Grande uomo verdura"); m.danno = 3
     s = struttura(p, 0, 1, "Granaio"); s.colpi = 1
     p.giocatori[0].mana.clear(); mana(p, 0, Luce=9)
@@ -1118,7 +1118,7 @@ def test_ansiolitico_ignora_un_bersaglio_che_non_e_una_creatura():
     p = base(); r = reliquia(p)
     mana(p, 0, Mente=2, Generico=1)
     gioca(p, 0, "Ansiolitico d'emergenza", [r])
-    assert r in p.giocatori[0].zona_destra
+    assert r in p.giocatori[0].reliquiario
 
 
 def test_sigilla_se_il_sacrificio_porta_via_la_carta_dal_cimitero(monkeypatch):

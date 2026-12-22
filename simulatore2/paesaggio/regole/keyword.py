@@ -292,7 +292,7 @@ def controlla_leggendaria(p, g, carta):
         return
     ln = p.giocatori[g].lane
     gia = [o for l in ln for o in (l.terreno, *l.strutture, *l.creature, *l.incantesimi) if o is not None]
-    gia += list(p.giocatori[g].zona_destra)
+    gia += list(p.giocatori[g].reliquiario)
     if any(o.carta.nome == carta.nome for o in gia):
         raise AzioneIllegale(f"7.16: controlli già {carta.nome}, che è Leggendaria")
 
@@ -387,7 +387,7 @@ def _oggetti_con_mantenimento(p, g, tipo):
                 m = o.dati.get("mantenimento")
                 if m and m.get("tipo", "normale") == tipo:
                     yield o
-    for o in gio.zona_destra:
+    for o in gio.reliquiario:
         m = o.dati.get("mantenimento")
         if m and m.get("tipo", "normale") == tipo:
             yield o
@@ -443,8 +443,8 @@ def _perdi_oggetto(p, o):
                 lista.remove(o)
                 campo.al_cimitero(p, o)
                 return
-    if o in p.giocatori[g].zona_destra:
-        p.giocatori[g].zona_destra.remove(o)
+    if o in p.giocatori[g].reliquiario:
+        p.giocatori[g].reliquiario.remove(o)
         campo.al_cimitero(p, o)
 
 

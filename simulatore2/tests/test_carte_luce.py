@@ -50,7 +50,7 @@ def gioca(p, g, nome, bersagli=(), **kw):
 def reliquia(p, g, nome):
     gioca(p, g, nome)
     risolvi_cima(p)
-    return p.giocatori[g].zona_destra[-1]
+    return p.giocatori[g].reliquiario[-1]
 
 
 def inizio_turno(p, g=0):
@@ -371,7 +371,7 @@ def test_cannibale_di_pietra_alla_morte_distrugge_una_reliquia_bersaglio():
     p.giocatore_di_turno = 0
     c = crea(p, 0, 0, "Cannibale di pietra")
     keyword.manda_al_cimitero(p, c)
-    assert rel not in p.giocatori[1].zona_destra
+    assert rel not in p.giocatori[1].reliquiario
     assert CARTE["Sangue del martire"] in p.giocatori[1].cimitero
 
 
@@ -426,7 +426,7 @@ def test_accumulatore_un_counter_a_turno_e_con_tre_crea_un_cristallo_perdendo_1_
     abilita.usa_attivata(p, 0, acc, "cristallo")
     risolvi_cima(p)
     assert acc.counter.get("Accumulo", 0) == 0
-    assert any(o.carta.nome == "Cristallo di mana" for o in p.giocatori[0].zona_destra)
+    assert any(o.carta.nome == "Cristallo di mana" for o in p.giocatori[0].reliquiario)
     assert p.giocatori[0].vita == vita - 1
 
 

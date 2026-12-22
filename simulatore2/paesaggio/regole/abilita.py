@@ -40,9 +40,9 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
 
 
 def crea_token_oggetto(p, g, carta):
-    """Regola 4.22: un token oggetto (per esempio Cristallo di mana) sta nella zona destra, senza slot."""
+    """Regola 4.22: un token oggetto (per esempio Cristallo di mana) sta nel Reliquiario (8.17), senza slot."""
     o = CartaInCampo(carta, p.uid(), g, g, coperta=False, dati={"token": True})
-    p.giocatori[g].zona_destra.append(o)
+    p.giocatori[g].reliquiario.append(o)
     emetti(p, Evento("oggetto_entrato", {"oggetto": o}))
     return o
 
@@ -60,8 +60,8 @@ def crea_cristalli(p, g, n, origine=None):
 def sacrifica_oggetto(p, o):
     """Un oggetto, reliquia o token lascia il campo; un token scompare (4.22)."""
     gio = p.giocatori[o.controllore]
-    if o in gio.zona_destra:
-        gio.zona_destra.remove(o)
+    if o in gio.reliquiario:
+        gio.reliquiario.remove(o)
     else:
         for ln in gio.lane:
             for lista in (ln.trappole, ln.incantesimi):

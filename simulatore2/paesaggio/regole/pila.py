@@ -149,7 +149,7 @@ def risolvi_cima(p):
             gio.cimitero.append(voce.carta)
         elif voce.tipo == "reliquia" or (voce.tipo == "oggetto" and voce.persiste):   # 6.11, 6.12
             o = CartaInCampo(voce.carta, p.uid(), g, g, coperta=False)
-            gio.zona_destra.append(o)
+            gio.reliquiario.append(o)
             emetti(p, Evento("oggetto_entrato", {"oggetto": o}))
         elif voce.tipo == "oggetto":
             gio.cimitero.append(voce.carta)

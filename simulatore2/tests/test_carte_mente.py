@@ -48,7 +48,7 @@ def gioca(p, g, nome, bersagli=(), mana=None):
 def reliquia(p, g, nome):
     gioca(p, g, nome)
     risolvi_cima(p)
-    return p.giocatori[g].zona_destra[-1]
+    return p.giocatori[g].reliquiario[-1]
 
 
 def inizio_produzioni(p, g=0):
@@ -154,7 +154,7 @@ def _oggetto_giocato(p, nome):
     aggiungi_mana(p, 0, dict(c.costo))
     voce = annuncia(p, 0, c)
     risolvi_cima(p)
-    p.giocatori[0].zona_destra.clear()                          # per poter rigiocare la Leggendaria
+    p.giocatori[0].reliquiario.clear()                          # per poter rigiocare la Leggendaria
     return voce
 
 
@@ -381,7 +381,7 @@ def test_soldato_di_pietra_incorruttibile_e_cristallo_alla_morte():
     s = crea(p, 0, 0, "Soldato di pietra")
     assert keyword.ha_keyword(s, "Incorruttibile")
     keyword.sacrifica(p, s)
-    assert [o.carta.nome for o in p.giocatori[0].zona_destra] == ["Cristallo di mana"]
+    assert [o.carta.nome for o in p.giocatori[0].reliquiario] == ["Cristallo di mana"]
 
 
 def test_stregone_della_solitudine_pesca_se_e_l_unica_creatura_in_lane():
@@ -527,7 +527,7 @@ def test_manipolazione_annulla_una_magia_avversaria():
     risolvi_cima(p)
     assert voce.annullata
     risolvi_cima(p)
-    assert p.giocatori[1].zona_destra == [] and CARTE["Pietra di Pulsar"] in p.giocatori[1].cimitero
+    assert p.giocatori[1].reliquiario == [] and CARTE["Pietra di Pulsar"] in p.giocatori[1].cimitero
 
 
 def test_manipolazione_annulla_una_creatura_avversaria_mentre_viene_giocata():
@@ -556,10 +556,10 @@ def test_multa_mentale_paga_1_vita_o_viene_distrutta():
     p = base()
     m = reliquia(p, 0, "Multa mentale")
     emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
-    assert p.giocatori[0].vita == 21 and m in p.giocatori[0].zona_destra
+    assert p.giocatori[0].vita == 21 and m in p.giocatori[0].reliquiario
     p.sceglie_pagare = lambda p, g, o: False
     emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
-    assert p.giocatori[0].zona_destra == []
+    assert p.giocatori[0].reliquiario == []
 
 
 def test_multa_mentale_se_l_avversario_non_paga_guadagni_1_vita():

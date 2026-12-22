@@ -231,7 +231,7 @@ def test_6_11_oggetto_resta_a_destra():
     ricco(p, 0)
     annuncia(p, 0, CARTE["Bisturi di mana"])
     risolvi_cima(p)
-    assert [o.carta.nome for o in p.giocatori[0].zona_destra] == ["Bisturi di mana"]
+    assert [o.carta.nome for o in p.giocatori[0].reliquiario] == ["Bisturi di mana"]
     assert p.giocatori[0].cimitero == []
 
 
@@ -240,7 +240,7 @@ def test_6_11_oggetto_immediato_al_cimitero():
     ricco(p, 0)
     annuncia(p, 0, CARTE["Cristallo di Botan"], persiste=False)
     risolvi_cima(p)
-    assert p.giocatori[0].zona_destra == []
+    assert p.giocatori[0].reliquiario == []
     assert p.giocatori[0].cimitero == [CARTE["Cristallo di Botan"]]
 
 
@@ -249,8 +249,8 @@ def test_6_12_reliquia_resta_a_destra():
     ricco(p, 0)
     annuncia(p, 0, CARTE["Pietra di Pulsar"])
     risolvi_cima(p)
-    assert [o.carta.nome for o in p.giocatori[0].zona_destra] == ["Pietra di Pulsar"]
-    assert p.trova(p.giocatori[0].zona_destra[0].uid) is p.giocatori[0].zona_destra[0]
+    assert [o.carta.nome for o in p.giocatori[0].reliquiario] == ["Pietra di Pulsar"]
+    assert p.trova(p.giocatori[0].reliquiario[0].uid) is p.giocatori[0].reliquiario[0]
 
 
 def test_6_1_le_magie_sono_giocate():

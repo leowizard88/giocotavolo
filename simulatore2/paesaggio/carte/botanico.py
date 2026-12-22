@@ -331,7 +331,7 @@ def _lilla():
 def _ritorno():
     def effetto(p, voce):
         for gio in p.giocatori:
-            for o in list(gio.zona_destra):
+            for o in list(gio.reliquiario):
                 if o.carta.tipo == "Magia reliquia":
                     abilita.sacrifica_oggetto(p, o)
     return EffettiCarta(effetto=effetto)

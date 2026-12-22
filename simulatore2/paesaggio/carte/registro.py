@@ -140,7 +140,7 @@ def _oggetti_in_campo(p):
             for o in (ln.terreno, *ln.strutture, *ln.creature, *ln.trappole, *ln.incantesimi):
                 if o is not None:
                     yield o
-        yield from gio.zona_destra
+        yield from gio.reliquiario
 
 
 def _fornitore_carte(p, evento):

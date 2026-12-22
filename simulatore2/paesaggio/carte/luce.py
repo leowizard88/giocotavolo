@@ -168,11 +168,11 @@ def _sentiero():
 def _cannibale():
     def muore(p, cr):
         g = cr.controllore
-        opzioni = [o for gio in p.giocatori for o in gio.zona_destra if o.carta.tipo == "Magia reliquia"]
+        opzioni = [o for gio in p.giocatori for o in gio.reliquiario if o.carta.tipo == "Magia reliquia"]
         if not opzioni:
             return
         o = abilita.scegli(p, g, "reliquia", opzioni)
-        p.giocatori[o.controllore].zona_destra.remove(o)
+        p.giocatori[o.controllore].reliquiario.remove(o)
         campo.al_cimitero(p, o)
         emetti(p, Evento("reliquia_distrutta", {"oggetto": o}))
     return EffettiCarta(muore=muore)

@@ -246,7 +246,7 @@ def _oggetti_di(p, g):
         yield from ln.incantesimi
         if ln.terreno is not None:
             yield ln.terreno
-    yield from gio.zona_destra
+    yield from gio.reliquiario
 
 
 def _scelte_possibili(p, g, o, att):

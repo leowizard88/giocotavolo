@@ -94,7 +94,7 @@ class IARapida(IACasuale):
             visibili += [o.carta for o in (ln.terreno, *ln.strutture, *ln.incantesimi) if o is not None]
             visibili += [c.carta for c in ln.creature if c.coperta_da is None and not c.token]
             visibili += [t.carta for t in ln.trappole if not t.coperta]
-        visibili += [o.carta for o in opp.zona_destra if not o.dati.get("token")]
+        visibili += [o.carta for o in opp.reliquiario if not o.dati.get("token")]
         for c in visibili:
             if pool[c.nome] > 0:
                 pool[c.nome] -= 1

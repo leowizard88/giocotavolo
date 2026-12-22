@@ -45,7 +45,7 @@ def scena(nome, coperta):
             ln = p.giocatori[0].lane[0]
             (ln.trappole if c.tipo == "Magia trappola" else ln.incantesimi).append(o)
         else:
-            p.giocatori[0].zona_destra.append(o)
+            p.giocatori[0].reliquiario.append(o)
     if c.tipo == "Creatura" and _EFFETTI[nome].entra is not None:
         _EFFETTI[nome].entra(p, o)
     if c.tipo == "Struttura" and nome == "Torre di controllo":
@@ -86,7 +86,7 @@ def _imprigiona(p, prigioni):
 
 
 def _foto(p, eventi):
-    return repr([(g.vita, g.mano, g.mazzo, g.cimitero, g.esilio, g.lane, g.zona_destra, g.mana, g.vegetali, g.ingranaggi,
+    return repr([(g.vita, g.mano, g.mazzo, g.cimitero, g.esilio, g.lane, g.reliquiario, g.mana, g.vegetali, g.ingranaggi,
                   g.conoscenza, g.rinvigorisci) for g in p.giocatori]) + repr(p.effetti) + repr(p.limiti_attacco) + repr(eventi)
 
 
@@ -203,7 +203,7 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
         p.effetti["snapshot_lane"] = {0: p.copia().giocatori[0].lane}
         for i in range(3):
             next(iter(p.giocatori[0].lane[i].creature)).danno = 1
-    p.giocatori[0].zona_destra.append(CartaInCampo(CARTE["Statua di sangue"], p.uid(), 0, 0, coperta=False))
+    p.giocatori[0].reliquiario.append(CartaInCampo(CARTE["Statua di sangue"], p.uid(), 0, 0, coperta=False))
     e = effetti_di(nome, CARTE)
     if nome in IN_RISPOSTA:
         from paesaggio.regole.pila import annuncia, finestra_risposte

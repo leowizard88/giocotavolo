@@ -52,7 +52,7 @@ class VistaGiocatore:
     ingranaggi: int
     conoscenza: int
     lane: tuple
-    zona_destra: tuple
+    reliquiario: tuple
     mano: tuple = ()                        # solo per chi guarda: i nomi delle proprie carte in mano
     elementi_mano: tuple = ()               # solo per chi guarda: gli elementi che le carte in mano richiedono
 
@@ -104,7 +104,7 @@ def _giocatore(p, gio, mia):
         mana=tuple(sorted((k, v) for k, v in gio.mana.items() if v)),
         vegetali=gio.vegetali, ingranaggi=gio.ingranaggi, conoscenza=gio.conoscenza,
         lane=tuple(_lane(p, ln, mia) for ln in gio.lane),
-        zona_destra=tuple(o.carta.nome for o in gio.zona_destra),
+        reliquiario=tuple(o.carta.nome for o in gio.reliquiario),
         mano=tuple(c.nome for c in gio.mano) if mia else (),
         elementi_mano=tuple(sorted({e for c in gio.mano if c.tipo != "Terreno" for e in c.identita})) if mia else ())
 
