@@ -20,7 +20,7 @@
 .c-testo{left:1.9em;right:1.9em;bottom:1.9em}
 .c-testo::before{content:'';position:absolute;inset:-2em 0 0;background:url(../materia/pergamena.webp) center/100% 100%;mix-blend-mode:multiply;opacity:.85;pointer-events:none}
 .c-testo>div{position:absolute;z-index:1;inset:.2em .9em 1.75em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;text-align:center;font-weight:500;line-height:1.1;text-wrap:pretty}
-.c-testo .riga{display:block}.c-testo b{font-weight:800;color:#6b1a1c}.c-testo .kw{font-style:normal;font-weight:700}
+.c-testo.fitto>div{left:1.7em;right:1.7em}.c-testo .riga{display:block}.c-testo b{font-weight:800;color:#6b1a1c}.c-testo .kw{font-style:normal;font-weight:700}
 .c-tipo{left:0;right:0;bottom:1.95em;display:flex;justify-content:center}
 .c-tipo span{display:inline-flex;align-items:center;gap:.4em;font:italic 500 1.02em/1 'Alegreya',serif;color:#5b452a;max-width:15em;white-space:nowrap;overflow:hidden;padding:.1em .3em .15em}
 .c-tipo span::before,.c-tipo span::after{content:'';width:1.6em;height:1px;background:linear-gradient(90deg,transparent,#8a6a3a)}.c-tipo span::after{transform:scaleX(-1)}

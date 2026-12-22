@@ -19,7 +19,7 @@ export function testoRicco(t) {
 }
 /* dove finisce l'illustrazione (su 700) e grandezza del testo, secondo quanto c'è da scrivere */
 function misure(c) {
-  const n = c.testo.length + (c.tipo === 'Terreno' ? 78 : 0) + 24 * (c.testo.match(/(?<=\.)\s+(?=Innesco|Continuo|Attivata)/g) || []).length; const v = n <= 55 ? [500, 1.2] : n <= 110 ? [468, 1.17] : n <= 170 ? [436, 1.1] : n <= 240 ? [408, 1.02] : n <= 320 ? [380, 0.96] : n <= 400 ? [350, 0.91] : n <= 520 ? [318, 0.86] : n <= 660 ? [280, 0.82] : n <= 820 ? [240, 0.78] : [206, 0.73]; return v;
+  const n = c.testo.length + (c.tipo === 'Terreno' ? 78 : 0) + 24 * (c.testo.match(/(?<=\.)\s+(?=Innesco|Continuo|Attivata)/g) || []).length; const v = n <= 48 ? [500, 1.2] : n <= 100 ? [462, 1.13] : n <= 170 ? [436, 1.1] : n <= 240 ? [408, 1.02] : n <= 320 ? [380, 0.96] : n <= 400 ? [350, 0.91] : n <= 520 ? [318, 0.86] : n <= 660 ? [280, 0.82] : n <= 820 ? [240, 0.78] : [206, 0.73]; return v;
 }
 /* l'illustrazione: il punto focale sta sempre sull'asse della carta e al centro della parte visibile */
 function posa(nome, giu) {
@@ -42,7 +42,7 @@ export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
   const slot = c.tipo === 'Terreno' && c.slot ? `<div class="c-slot" title="Spazi per Strutture">${Array(c.slot).fill(icona('Struttura')).join('')}</div>` : '';
   d.innerHTML = `<div class="c-arte"><img alt="" draggable="false" loading="lazy" width="${ARTE[c.nome]?.w || 3}" height="${ARTE[c.nome]?.h || 4}" src="${urlArte(c.nome, arte)}" style="${posa(c.nome, giu)}"></div><div class="c-cornice" style='background-image:${cornice(el, c.tipo, giu)}'></div>${fig ? `<div class="c-figura" style="clip-path:inset(0 0 ${((700 - giu) / 7 + 1.5).toFixed(2)}% 0)"><img alt="" draggable="false" loading="lazy" width="${ARTE[c.nome].w}" height="${ARTE[c.nome].h}" src="${urlArte(c.nome, arte)}" style="${posa(c.nome, giu)};--r:url(${fig})"></div>` : ''}
     <div class="c-nome" style='top:${((giu - 34) / 7).toFixed(2)}%;background-image:${nastro(el[0], el[1])}'><span style="font-size:${nl > 34 ? 1.06 : nl > 27 ? 1.22 : nl > 21 ? 1.42 : nl > 16 ? 1.66 : 1.86}em">${pulisci(c.nome)}</span></div>
-    <div class="c-testo" style="top:${((giu + 40) / 7).toFixed(2)}%;font-size:${corpo}em"><div>${testoRicco(c.testo)}${mana}</div></div>
+    <div class="c-testo${corpo < 0.8 ? ' fitto' : ''}" style="top:${((giu + 40) / 7).toFixed(2)}%;font-size:${corpo}em"><div>${testoRicco(c.testo)}${mana}</div></div>
     <div class="c-tipo"><span>${icona(tipoIcona(c.tipo))}${pulisci(cre ? (sotto.filter((s) => s !== 'Leggendaria').join(' ') || 'Creatura') : tipo)}</span></div>
     <div class="c-costo">${costoHtml(c)}</div>${slot}${cre ? `<div class="c-att">${quadrante('att', att, seg(att, c.attacco))}</div><div class="c-vit">${quadrante('vit', vit, seg(vit, c.vita))}</div>` : ''}${c.leggendaria ? `<div class="c-corona">${icona('Leggendaria')}</div>` : ''}`;
   return d;
