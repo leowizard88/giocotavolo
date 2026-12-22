@@ -9,6 +9,12 @@ const PACCHI = typeof __PACCHI__ === 'undefined' ? 0 : __PACCHI__; const pronte 
 async function apriPacco(file, k) { for (const [f, b] of Object.entries(await (await fetch(`arte/${file}.json`)).json())) pronte.set(`${f}.${k}`, URL.createObjectURL(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'image/webp' }))); }
 export async function caricaArte() { if (!PACCHI) return; await Promise.all([apriPacco('piccole', 'p'), apriPacco('rilievi', 'r')]); (async () => { for (let i = 0; i < PACCHI; i++) await apriPacco(`grandi-${i}`, 'g').catch(console.error); })(); }
 export const urlArte = (nome, k = 'g') => { const f = ARTE[nome]?.f; return f ? pronte.get(`${f}.${k}`) || pronte.get(`${f}.p`) || `arte/${f}.${k}.webp` : ''; };
+/* L'indirizzo di un'illustrazione quando c'è davvero: a pacchi aspetta che arrivi, al massimo `limite` millisecondi, poi si accontenta della piccola. */
+export async function arteCerta(nome, k = 'g', limite = 2500) {
+  const f = ARTE[nome]?.f; if (!f || !PACCHI) return urlArte(nome, k); const fine = performance.now() + limite;
+  while (!pronte.has(`${f}.${k}`) && (performance.now() < fine || !pronte.has(`${f}.p`))) await new Promise((si) => setTimeout(si, 60));
+  return urlArte(nome, k);
+}
 
 const TITOLI = /(Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Studia [^—:]+?|Reliquia|Oggetto|Trappola|Incantesimo|Coperta|Scoperta|Leggendaria|Fede)(?=\s*(?:—|:|\.))/g;
 const PAROLE = ['Indistruttibile', 'Primo colpo', 'Doppio colpo', 'Sorpassare', 'Trascendenza', 'Furtivo', 'Letale', 'Drenaggio', 'Ossessione', 'Incorruttibile', 'Marino', 'Furiosa', 'Viaggiare', 'Pacifizzata', 'Rianimare', 'Dolore'];

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import ARTE from '../dati/arte.json';
 import RILIEVI from '../dati/rilievi.json';
-import { urlArte } from '../carta.js';
+import { arteCerta } from '../carta.js';
 
 export const TEMPO = { value: 0 };
 export const PUNTO = { value: 800 };                       // pixel per unità a distanza 1, per le scintille
@@ -19,8 +19,8 @@ function tessitura(url) {
   return scaffale.get(url);
 }
 /* Il dipinto di una carta e il suo rilievo (a sinistra la profondità, a destra il ritaglio). */
-export async function quadro(nome) {
-  const [colore, forma] = await Promise.all([tessitura(urlArte(nome, 'g')), tessitura(urlArte(nome, 'r'))]);
+export async function quadro(nome, limite) {
+  const [colore, forma] = await Promise.all([arteCerta(nome, 'g', limite).then(tessitura), arteCerta(nome, 'r', limite).then(tessitura)]);
   return { colore: colore || vuota, forma: forma || piatta, ...rilievo(nome) };
 }
 

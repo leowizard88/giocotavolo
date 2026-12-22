@@ -18,7 +18,7 @@ export class Vetrina {
     this.vivo = true; this.x = this.y = 0; this.suMosso = (e) => { this.x = e.clientX / innerWidth * 2 - 1; this.y = e.clientY / innerHeight * 2 - 1; }; addEventListener('pointermove', this.suMosso); this.t0 = performance.now(); this.giro = this.giro.bind(this); requestAnimationFrame(this.giro);
     this.mostra(q || QUADRI[Math.floor(Math.random() * QUADRI.length)]);
   }
-  async mostra(nome) { this.nome = nome; const q = await quadro(nome); this.q = q; this.u.colore.value = q.colore; this.u.forma.value = q.forma; this.o.visible = true; this.nato = performance.now(); }
+  async mostra(nome) { this.nome = nome; const q = await quadro(nome, 3e4); this.q = q; this.u.colore.value = q.colore; this.u.forma.value = q.forma; this.o.visible = true; this.nato = performance.now(); }
   giro(ora) {
     if (!this.vivo) return; requestAnimationFrame(this.giro); const vero = Math.min(0.4, (ora - this.t0) / 1000); this.t0 = ora; TEMPO.value += Math.min(0.06, vero); avanza(vero); const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight;
     if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
