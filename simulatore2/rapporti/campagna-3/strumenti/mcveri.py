@@ -11,7 +11,7 @@ if 'jolly' in sys.argv:
     from dataclasses import replace
     from paesaggio.carte.registro import carta,EffettiCarta,effetti_di
     J=replace(next(c for c in C.values() if c.iniziale),nome='Radura jolly',produzione={'Generico':2},testo='Produce 2 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.')
-    e_=effetti_di('Sentiero dei miracoli',C); carta(J.nome)(lambda: EffettiCarta(inneschi=dict(e_.inneschi))); pool={**C,J.nome:J}
+    e_=effetti_di(next(c.nome for c in C.values() if c.tipo=='Terreno' and 'elemento a tua scelta, scelto in fase Produzioni' in c.testo),C); carta(J.nome)(lambda: EffettiCarta(inneschi=dict(e_.inneschi))); pool={**C,J.nome:J}
 def radura(m,g): return ([J.nome if x==m[1] else x for x in m[0]],J.nome) if pool and '+' in g else m
 for i in range(n):
     rng=random.Random(f'mcveri {seme} {i}'); k=rng.sample((1,2,3),2); g=['+'.join(rng.choice(list(itertools.combinations(ELEMENTI,x)))) for x in k]

@@ -14,7 +14,7 @@ from paesaggio.carte.registro import carta,EffettiCarta
 for c in D.values(): carta(c.nome)(EffettiCarta)
 from paesaggio.carte.registro import effetti_di
 J=replace(base,nome='Radura jolly',produzione={'Generico':2},testo='Produce 2 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.')
-pool[J.nome]=J; e_=effetti_di('Sentiero dei miracoli',C); carta(J.nome)(lambda: EffettiCarta(inneschi=dict(e_.inneschi)))
+pool[J.nome]=J; e_=effetti_di(next(c.nome for c in C.values() if c.tipo=='Terreno' and 'elemento a tua scelta, scelto in fase Produzioni' in c.testo),C); carta(J.nome)(lambda: EffettiCarta(inneschi=dict(e_.inneschi)))
 def cambia(m,v):
     nomi,ini=m
     if v==2: return [J.nome if x==ini else x for x in nomi],J.nome

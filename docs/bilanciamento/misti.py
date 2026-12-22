@@ -120,7 +120,7 @@ class Doc(BaseDocTemplate):
 
 def main():
     D = Path(sys.argv[1]); leggi = lambda f: json.load(open(D / f, encoding="utf-8"))
-    dati = dict(caso=leggi("casuali.json"), bene=leggi("costruiti.json"), sec=leggi("secondo-giro.json"), extra=leggi("controprove.json"))
+    dati = dict(caso=leggi("casuali.json"), bene=leggi("costruiti.json"), extra=leggi("controprove.json"))
     ns = dict(globals(), **dati)
     exec(compile((QUI / "misti_testi.py").read_text(encoding="utf-8"), "misti_testi.py", "exec"), ns)
     Doc(sys.argv[2]).build(ns["storia"])

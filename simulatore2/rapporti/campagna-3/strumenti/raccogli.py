@@ -1,55 +1,69 @@
-"""raccogli.py CARTELLA: scrive controprove.json (quanto pesa il secondo colore, due Radure provate, Monte Carlo, Radura generica).
-Si lancia da simulatore2."""
+"""raccogli.py CARTELLA: legge le partite della campagna e scrive controprove.json, con i confronti che il documento usa oltre a
+costruiti.json e casuali.json (quelli li scrive anamisti.py). Si lancia da simulatore2."""
 import sys,json,gzip,collections,math
 from paesaggio.esperimenti.esegui import carte_predefinite
-D=sys.argv[1]; L=lambda f:[json.loads(l) for l in gzip.open(f'{D}/{f}','rt')]; C=carte_predefinite(); nc=lambda g:0 if g=='Generico' else g.count('+')+1
+D=sys.argv[1]; C=carte_predefinite(); nc=lambda g:0 if g=='Generico' else g.count('+')+1
+L=lambda f:[json.loads(l) for l in gzip.open(f'{D}/{f}.jsonl.gz','rt')]
 pct=lambda v,n:[round(100*v/n,2),round(98/math.sqrt(n),2),n]
-R={}; cas=L('casuali.jsonl.gz')
-# quante carte del secondo colore: mazzi casuali a due colori contro mazzi di un elemento
-F=[(0,0),(1,2),(3,4),(5,7),(8,30)]
-def peso(P):
-  b=collections.defaultdict(list)
-  for p in P:
-    if p['vincitore'] is None: continue
-    for s in (0,1):
-        g,h=p['gruppi'][s],p['gruppi'][1-s]
-        if nc(g)==2 and nc(h)<2: k=min(sum(e in C[n].identita for n in p['mazzi'][s] if C[n].tipo!='Terreno') for e in g.split('+')); b[next(i for i,(a,z) in enumerate(F) if a<=k<=z)].append(p['vincitore']==s)
-  return [[*F[i],*pct(sum(b[i]),len(b[i]))] for i in range(5)]
-R['secondo_colore']=peso(cas)
 def sfide(P):
+    """Vittorie di x colori contro y colori."""
     v=collections.Counter(); n=collections.Counter()
     for p in P:
         if p['vincitore'] is None: continue
         a=[nc(g) for g in p['gruppi']]
         for s in (0,1): n[a[s],a[1-s]]+=1; v[a[s],a[1-s]]+=p['vincitore']==s
-    return {f'{x},{y}':pct(v[x,y],n[x,y]) for x,y in n if x>y}
-dop,jol=L('radura-doppia.jsonl.gz'),L('radura-jolly.jsonl.gz'); base,due=dop[::2],dop[1::2]; assert all(p['variante']==0 for p in base) and all(p['variante']==1 for p in due+jol) and len(base)==len(jol)
-def coppie(B):
-    d=collections.defaultdict(list)
-    for a,c in zip(base,B):
-        assert a['gruppi']==c['gruppi']
-        if None in (a['vincitore'],c['vincitore']): continue
-        k=[nc(g) for g in a['gruppi']]; s=0 if k[0]>k[1] else 1; d[f'{k[s]},{k[1-s]}'].append((c['vincitore']==s)-(a['vincitore']==s))
+    return {f'{x},{y}':pct(v[x,y],n[x,y]) for x,y in sorted(n) if x>y}
+def coppie(A,B):
+    """Differenza, partita per partita, fra due prove con gli stessi mazzi e gli stessi semi."""
+    assert len(A)==len(B); d=collections.defaultdict(list)
+    for a,b in zip(A,B):
+        assert a['gruppi']==b['gruppi'] and a['primo']==b['primo']
+        if None in (a['vincitore'],b['vincitore']): continue
+        k=[nc(g) for g in a['gruppi']]
+        if k[0]==k[1]: continue
+        s=0 if k[0]>k[1] else 1; d[f'{k[s]},{k[1-s]}'].append((b['vincitore']==s)-(a['vincitore']==s))
     o={}
-    for k,x in d.items(): m=sum(x)/len(x); o[k]=[round(100*m,2),round(196*(sum((y-m)**2 for y in x)/len(x))**.5/len(x)**.5,2),len(x)]
+    for k,x in sorted(d.items()): m=sum(x)/len(x); o[k]=[round(100*m,2),round(196*(sum((y-m)**2 for y in x)/len(x))**.5/len(x)**.5,2),len(x)]
     return o
-R['radura']={'oggi':sfide(base),'doppia':sfide(due),'jolly':sfide(jol),'guadagno_doppia':coppie(due),'guadagno_jolly':coppie(jol)}
-mc=L('controprova-mc.jsonl.gz'); R['mc']=sfide(mc); mcj=L('controprova-mc-jolly.jsonl.gz'); R['mc_jolly']=sfide(mcj)
-campo,liberi=L('jolly-campo.jsonl.gz'),L('jolly-quasi-un-colore.jsonl.gz'); R['jolly_campo']=sfide(campo); R['jolly_liberi']=peso(liberi)
-def soli(P):
-    v=collections.Counter(); n=collections.Counter()
+FASCE=[(0,0),(1,2),(3,4),(5,7),(8,30)]; carte=lambda m,e:sum(e in C[n].identita for n in m if C[n].tipo!='Terreno')
+def peso(P):
+    """Mazzi a due colori contro mazzi di un elemento, secondo le carte del colore meno presente."""
+    b=collections.defaultdict(list)
     for p in P:
-        if p['vincitore'] is None or any('+' in g for g in p['gruppi']) or p['gruppi'][0]==p['gruppi'][1]: continue
-        for s in (0,1): n[p['gruppi'][s]]+=1; v[p['gruppi'][s]]+=p['vincitore']==s
-    return {g:pct(v[g],n[g]) for g in n}
-gen=L('radura-generica.jsonl.gz'); cos,sec=L('costruiti.jsonl.gz'),L('secondo-giro.jsonl.gz'); R['un_colore']=soli(gen); R['un_colore_nuovi']=soli(cos+sec); R['sfide_insieme']=sfide(cos+sec)
-def fra(P):
-    v=collections.Counter(); n=collections.Counter()
+        if p['vincitore'] is None: continue
+        for s in (0,1):
+            if nc(p['gruppi'][s])==2 and nc(p['gruppi'][1-s])==1:
+                k=min(carte(p['mazzi'][s],e) for e in p['gruppi'][s].split('+')); b[next(i for i,(a,z) in enumerate(FASCE) if a<=k<=z)].append(p['vincitore']==s)
+    return [[*FASCE[i],*pct(sum(b[i]),len(b[i]))] for i in range(5)]
+def fra(P,quanti):
+    """Ogni gruppo con `quanti` colori contro gli altri gruppi con lo stesso numero (1: elementi e Generico)."""
+    v=collections.Counter(); n=collections.Counter(); ok=lambda g:nc(g) in ((0,1) if quanti==1 else (quanti,))
     for p in P:
         g=p['gruppi']
-        if p['vincitore'] is None or not all(nc(x)==2 for x in g) or g[0]==g[1]: continue
+        if p['vincitore'] is None or not all(map(ok,g)) or g[0]==g[1]: continue
         for s in (0,1): n[g[s]]+=1; v[g[s]]+=p['vincitore']==s
-    return {x:pct(v[x],n[x]) for x in n}
-R['fra_coppie']=fra(cos+sec); R['jolly_coppie']=fra(campo); R['partite']={'casuali':len(cas),'costruiti':len(cos),'secondo':len(sec),'radura':len(dop)+len(jol)+len(campo)+len(liberi),'campo':len(campo),'mc_oggi':len(mc),'mc':len(mc)+len(mcj),'generica':len(gen),'valori':len(L('valori-a.jsonl.gz'))+len(L('valori-b.jsonl.gz'))}
+    return {x:pct(v[x],n[x]) for x in sorted(n)}
+def parita(P):
+    """Mazzi di coppia rimasti senza carte del secondo colore contro un elemento, e i puri con gli stessi colori contro un elemento:
+    se i due tipi sono costruiti con la stessa cura i numeri coincidono."""
+    z=collections.defaultdict(list); m=collections.defaultdict(list)
+    for p in P:
+        if p['vincitore'] is None: continue
+        for s in (0,1):
+            g=p['gruppi'][s]
+            if nc(p['gruppi'][1-s])!=1: continue
+            if nc(g)==1: m[g].append(p['vincitore']==s)
+            if nc(g)==2:
+                q={e:carte(p['mazzi'][s],e) for e in g.split('+')}
+                if min(q.values())==0: z[max(q,key=q.get)].append(p['vincitore']==s)
+    n=sum(map(len,z.values())); return {'quasi_puri':pct(sum(map(sum,z.values())),n),'puri_stessi_colori':round(sum(100*sum(m[e])/len(m[e])*len(z[e]) for e in z)/n,2)}
+F=('costruiti','casuali-veri','quasi-oggi','quasi-jolly','radure','jolly-campo','mc-oggi','mc-jolly','radura-generica','valori-c','valori-d','taratura')
+P={f:L(f) for f in F}; r=P['radure']; tre=[r[i::3] for i in (0,1,2)]; assert all(p['variante']==i for i in (0,1,2) for p in tre[i])
+R={'peso_oggi':peso(P['quasi-oggi']),'peso_jolly':peso(P['quasi-jolly']),'parita_oggi':parita(P['quasi-oggi']),
+   'radura':{'oggi':sfide(tre[0]),'doppia':sfide(tre[1]),'jolly':sfide(tre[2]),'guadagno_doppia':coppie(tre[0],tre[1]),'guadagno_jolly':coppie(tre[0],tre[2])},
+   'jolly_campo':sfide(P['jolly-campo']),'jolly_coppie':fra(P['jolly-campo'],2),'jolly_terzetti':fra(P['jolly-campo'],3),
+   'mc':sfide(P['mc-oggi']),'mc_jolly':sfide(P['mc-jolly']),'guadagno_mc':coppie(P['mc-oggi'],P['mc-jolly']),
+   'un_colore':fra(P['radura-generica'],1),'un_colore_nuovi':fra(P['costruiti']+P['quasi-oggi']+P['jolly-campo'],1),
+   'fra_coppie':fra(P['costruiti']+P['valori-c']+P['valori-d'],2),'oggi_insieme':sfide(P['costruiti']+tre[0]),'partite':{f:len(P[f]) for f in F}}
 json.dump(R,open(f'{D}/controprove.json','w'),ensure_ascii=False,indent=1)
 for k,x in R.items(): print(k,x)
