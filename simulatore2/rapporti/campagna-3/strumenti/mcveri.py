@@ -15,7 +15,7 @@ if 'jolly' in sys.argv:
 def radura(m,g): return ([J.nome if x==m[1] else x for x in m[0]],J.nome) if pool and '+' in g else m
 for i in range(n):
     rng=random.Random(f'mcveri {seme} {i}'); k=rng.sample((1,2,3),2); g=['+'.join(rng.choice(list(itertools.combinations(ELEMENTI,x)))) for x in k]
-    K.append(Compito(F,tuple(radura(mazzo_casuale(x,C,rng,valori=V[x],minimo={2:5,3:4}.get(x.count('+')+1,0)),x) for x in g),seme*1000003+i,ia,carte=pool,etichetta=tuple(g)))
+    K.append(Compito(F,tuple(radura(mazzo_casuale(x,C,rng,valori=V[x],minimo={1:1,2:5,3:4}.get(x.count('+')+1,0)),x) for x in g),seme*1000003+i,ia,carte=pool,etichetta=tuple(g)))
 t=time.time(); v=collections.Counter(); m=collections.Counter()
 with gzip.open(out,'wt') as f:
     for c,e in zip(K,esegui(K,4)):

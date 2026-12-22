@@ -131,10 +131,11 @@ def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0, radura=
     """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4). Con
     `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie.
     Con `radura` il Terreno iniziale è la Radura (1.7) e conta fra i Terreni. Un gruppo misto la vuole.
-    `minimo`: carte di ogni colore, Terreni esclusi, che un mazzo misto deve avere."""
+    `minimo`: carte di ogni colore, Terreni esclusi, che il mazzo deve avere; anche un mazzo di un colore, se lo riceve,
+    sceglie i Terreni come i misti, e i due tipi si confrontano ad armi pari."""
     terreni, altre = candidati(gruppo, carte)
     k = rng.randint(TERRENI[0], min(TERRENI[1], len(terreni)))
-    if len(colori(gruppo)) > 1:
+    if len(colori(gruppo)) > 1 or minimo and colori(gruppo):
         primi = _quote(colori(gruppo), altre, rng, minimo, valori, n - k) if minimo else []
         resto = _aggiungi_carte(primi, altre, rng, n - k, 0, valori)
         scelti = _terreni_misti(colori(gruppo), terreni, resto, carte, k, rng, valori,

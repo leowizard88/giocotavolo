@@ -1,6 +1,6 @@
-"""doppia.py OUT PARTITE SEME VALORI.pkl [jolly]: gli stessi mazzi davvero misti, con la Radura di oggi e con una Radura a due elementi
-(1 mana dell'uno e 1 dell'altro, 2 slot, nessun testo). Stessi mazzi e stessi semi: la differenza è solo la Radura.
-Con `jolly` la Radura dei mazzi misti dà 2 mana di un elemento scelto ogni turno e ospita ogni creatura."""
+"""doppia.py OUT PARTITE SEME VALORI.pkl: gli stessi mazzi e gli stessi semi con tre Radure per i mazzi misti: 0 quella di oggi,
+1 la doppia (1 mana di un elemento e 1 di un altro, 2 slot, nessun testo), 2 la jolly (2 mana di un elemento scelto ogni turno,
+ospita ogni creatura). Ogni riga del file è una partita, tre righe di seguito per ogni coppia di mazzi."""
 import sys,json,gzip,random,itertools,pickle,time,collections
 from dataclasses import replace
 from paesaggio.dati import ELEMENTI
@@ -13,16 +13,16 @@ base=next(c for c in C.values() if c.iniziale); D={f:replace(base,nome='Radura '
 from paesaggio.carte.registro import carta,EffettiCarta
 for c in D.values(): carta(c.nome)(EffettiCarta)
 from paesaggio.carte.registro import effetti_di
-J=replace(base,nome='Radura jolly',produzione={'Generico':2},testo='Produce 2 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.'); JOLLY='jolly' in sys.argv
-if JOLLY: pool[J.nome]=J; e_=effetti_di('Sentiero dei miracoli',C); carta(J.nome)(lambda: EffettiCarta(inneschi=dict(e_.inneschi)))
-def cambia(m):
+J=replace(base,nome='Radura jolly',produzione={'Generico':2},testo='Produce 2 mana di un elemento a tua scelta, scelto in fase Produzioni. Ospita creature di qualsiasi identità di mana.')
+pool[J.nome]=J; e_=effetti_di('Sentiero dei miracoli',C); carta(J.nome)(lambda: EffettiCarta(inneschi=dict(e_.inneschi)))
+def cambia(m,v):
     nomi,ini=m
-    if JOLLY: return [J.nome if x==ini else x for x in nomi],J.nome
+    if v==2: return [J.nome if x==ini else x for x in nomi],J.nome
     q=richiesta_di_mana(nomi,C); due=tuple(sorted(sorted(q,key=lambda e:-q[e])[:2],key=ELEMENTI.index)); r=D[due].nome; return [r if x==ini else x for x in nomi],r
 K=[]
 for i in range(n):
-    rng=random.Random(f'doppia {seme} {i}'); k=rng.sample((1,2,3),2); g=['+'.join(rng.choice(list(itertools.combinations(ELEMENTI,x)))) for x in k]; m=[mazzo_casuale(x,C,rng,valori=V[x],minimo={2:5,3:4}.get(x.count('+')+1,0)) for x in g]
-    for v in ((1,) if JOLLY else (0,1)): K.append(Compito(F,tuple(cambia(a) if v and '+' in x else a for a,x in zip(m,g)),seme*1000003+i,IARapida,carte=pool,etichetta=(v,*g)))
+    rng=random.Random(f'doppia {seme} {i}'); k=rng.sample((1,2,3),2); g=['+'.join(rng.choice(list(itertools.combinations(ELEMENTI,x)))) for x in k]; m=[mazzo_casuale(x,C,rng,valori=V[x],minimo={1:1,2:5,3:4}.get(x.count('+')+1,0)) for x in g]
+    for v in (0,1,2): K.append(Compito(F,tuple(cambia(a,v) if v and '+' in x else a for a,x in zip(m,g)),seme*1000003+i,IARapida,carte=pool,etichetta=(v,*g)))
 t=time.time(); v=collections.Counter(); m=collections.Counter()
 with gzip.open(out,'wt') as f:
     for c,e in zip(K,esegui(K,4)):
@@ -31,4 +31,4 @@ with gzip.open(out,'wt') as f:
         a=[x.count('+')+1 for x in g]
         for s in (0,1): m[w,a[s],a[1-s]]+=1; v[w,a[s],a[1-s]]+=e.vincitore==s
 print(round(time.time()-t),'s')
-for w in (0,1): print(['Radura di oggi','Radura jolly' if JOLLY else 'Radura doppia'][w],{f'{x} contro {y}':(round(100*v[w,x,y]/m[w,x,y],1),round(98/m[w,x,y]**.5,1),m[w,x,y]) for _,x,y in sorted(m) if _==w and x>y})
+for w in (0,1,2): print(['Radura di oggi','Radura doppia','Radura jolly'][w],{f'{x} contro {y}':(round(100*v[w,x,y]/m[w,x,y],1),round(98/m[w,x,y]**.5,1),m[w,x,y]) for _,x,y in sorted(m) if _==w and x>y})

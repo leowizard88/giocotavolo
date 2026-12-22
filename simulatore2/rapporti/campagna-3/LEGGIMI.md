@@ -2,40 +2,44 @@
 
 Il documento è `docs/bilanciamento/Paesaggio-piu-colori.pdf`. Tutte le partite sono giocate con le regole e le carte in vigore, Radura compresa.
 
+## Dati su cui si regge il documento
+
 | File in `dati` | Contenuto |
 |---|---|
-| `casuali.jsonl.gz` | 60.000 partite fra mazzi estratti a sorte, seme 901 |
-| `costruiti.jsonl.gz` | 30.000 partite fra mazzi costruiti e davvero misti, seme 906 |
-| `secondo-giro.jsonl.gz` | 20.000 partite come sopra, fino a tre colori, con i valori aggiornati, seme 907 |
-| `radura-doppia.jsonl.gz`, `radura-jolly.jsonl.gz` | Stessi mazzi e stessi semi con due Radure diverse per i mazzi misti, seme 11 |
-| `controprova-mc.jsonl.gz` | Mazzi davvero misti giocati dall'IA Monte Carlo, seme 9 |
+| `costruiti.jsonl.gz` | 30.000 partite fra mazzi costruiti, da uno a cinque colori, seme 910 |
+| `casuali-veri.jsonl.gz` | 15.000 partite fra mazzi estratti a sorte, stesse regole di costruzione, seme 911 |
+| `quasi-oggi.jsonl.gz`, `quasi-jolly.jsonl.gz` | 12.000 partite ciascuno: mazzi a due colori anche con pochissime carte del secondo, con la Radura di oggi e con la jolly. Stessi mazzi, seme 912 |
+| `radure.jsonl.gz` | 6.000 coppie di mazzi, ognuna giocata con tre Radure diverse, stessi semi, seme 12 |
+| `jolly-campo.jsonl.gz` | 15.000 partite con la Radura jolly in ogni mazzo misto, seme 913 |
+| `mc-oggi.jsonl.gz`, `mc-jolly.jsonl.gz` | 1.500 partite ciascuno con l'IA Monte Carlo. Stessi mazzi, seme 14 |
 | `radura-generica.jsonl.gz` | Mazzi di un elemento e Generico con la Radura vera, stessi valori della campagna 2, seme 531 |
-| `valori-a.jsonl.gz`, `valori-b.jsonl.gz` | 50.000 partite usate solo per stimare i valori delle carte (semi 902 e 904). I loro mazzi "misti" spesso lo sono solo di nome |
-| `*.valori.pkl` | Quanto vale ogni carta in ogni gruppo: `primo-giro` dalle sole casuali, `costruiti` con `valori-a` e `valori-b`, `secondo-giro` anche con `costruiti` |
-| `casuali.json`, `costruiti.json`, `secondo-giro.json`, `controprove.json` | I numeri già pronti che il PDF legge |
+| `taratura.jsonl.gz` | 6.000 partite che controllano se puri e misti sono costruiti con la stessa cura, seme 21 |
+| `*.json` | I numeri già pronti che il PDF legge |
 | `mazzi-pronti-1..5.txt` | I cinque giri di taratura dei mazzi pronti; il quinto è la verifica |
 
-## Rifare le prove
+## Dati usati solo per stimare quanto vale ogni carta
 
-Dalla cartella `simulatore2`, con `.` nel `PYTHONPATH` (X = `rapporti/campagna-3`):
+`casuali.jsonl.gz` (60.000 partite, seme 901) e `valori-a`, `-b`, `-c`, `-d` (semi 902, 904, 906, 907; 100.000 partite). Le loro percentuali di
+vittoria non vanno lette come risultati: hanno i difetti 2 e 3 qui sotto. Il risultato è `pari.valori.pkl`.
+
+## Tre errori corretti
+
+1. La prima `valmisti.py` univa partite casuali e costruite senza distinguerle. Le carte buone stavano quasi sempre in partite fra mazzi
+   buoni, dove si vince comunque la metà delle volte, e quindi sembravano mediocri. Ora ogni campagna ha la sua intercetta.
+2. Nei primi mazzi costruiti "a due colori" il 45% non aveva carte del secondo colore, Terreni esclusi: la parità con un colore era finta.
+   Ora `mazzo_casuale(minimo=...)` garantisce un minimo di carte e di Terreni per ogni colore.
+3. I mazzi di un colore erano costruiti peggio dei misti: valori stimati su meno partite, e Terreni scelti senza guardare il mana che serve.
+   `taratura.py` lo misura. Un mazzo di una coppia rimasto senza carte del secondo colore faceva pari con i puri vecchi (49,5) e i puri nuovi
+   battevano i vecchi (53,8). Ora i due tipi si costruiscono allo stesso modo, e quel mazzo contro i puri nuovi fa 49,4 ± 3,1.
+
+## Rifare tutto
+
+Da `simulatore2` (serve numpy solo per `valmisti.py`), con X = `rapporti/campagna-3`:
 
 ```
-python3 X/strumenti/misti.py casuali.jsonl.gz 60000 901 2,3,1,1,2
-python3 X/strumenti/misti.py costruiti.jsonl.gz 30000 906 2,3,1,1,2 X/dati/costruiti.valori.pkl veri
-python3 X/strumenti/anamisti.py X/dati/casuali.jsonl.gz casuali.json veri
-python3 X/strumenti/doppia.py radura-doppia.jsonl.gz 6000 11 X/dati/secondo-giro.valori.pkl
-python3 X/strumenti/doppia.py radura-jolly.jsonl.gz 6000 11 X/dati/secondo-giro.valori.pkl jolly
-python3 X/strumenti/mcveri.py controprova-mc.jsonl.gz 1500 9 X/dati/secondo-giro.valori.pkl
-python3 X/strumenti/raccogli.py X/dati
+PYTHONPATH=. python3 X/strumenti/valmisti.py pari.valori.pkl - X/dati/casuali.jsonl.gz X/dati/valori-{a,b,c,d}.jsonl.gz
+bash X/strumenti/tutto.sh CARTELLA_DI_USCITA
+PYTHONPATH=. python3 X/strumenti/raccogli.py X/dati
 ```
 
 Poi, da `docs/bilanciamento`: `python3 misti.py ../../simulatore2/rapporti/campagna-3/dati Paesaggio-piu-colori.pdf` (serve reportlab).
-`valmisti.py` calcola i valori e vuole numpy. `prevedi.py` controlla quanto i valori prevedono partite mai viste.
-
-## Due errori corretti
-
-1. La prima `valmisti.py` univa partite casuali e costruite senza distinguerle. Le carte buone stavano quasi sempre in partite fra mazzi
-   buoni, dove si vince comunque la metà delle volte, e quindi sembravano mediocri. 8.000 partite scartate. Ora ogni campagna ha la sua
-   intercetta, e i valori prevedono partite tenute da parte meglio di prima (due colori: 0,671 contro 0,655; 0,5 è tirare a caso).
-2. Nei primi mazzi costruiti "a due colori" il 45% non aveva carte del secondo colore, Terreni esclusi: la parità con un colore era finta.
-   Ora `mazzo_casuale(minimo=...)` garantisce un minimo di carte e di Terreni per ogni colore. `quantomisto.py` mostra l'effetto.

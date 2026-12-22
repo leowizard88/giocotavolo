@@ -193,3 +193,16 @@ def test_il_minimo_per_colore_arriva_alle_partite_secondo_il_numero_di_colori():
         for g, m in zip(p["gruppi"], p["mazzi"]):
             if "+" in g:
                 assert all(sum(e in CARTE[n].identita for n in m if CARTE[n].tipo != "Terreno") >= 6 for e in g.split("+"))
+
+
+@pytest.mark.parametrize("gruppo", ["Sangue", "Mente"])
+def test_con_un_minimo_anche_il_mazzo_di_un_colore_sceglie_i_terreni_come_i_misti(gruppo):
+    for s in range(20):
+        nomi, terreno = mazzo_casuale(gruppo, CARTE, random.Random(s), minimo=1)
+        valida_mazzo(nomi, CARTE, FormatoPartita())
+        assert CARTE[terreno].iniziale and gruppo in CARTE[terreno].produzione
+        assert sum(gruppo in CARTE[n].produzione for n in nomi) >= 2
+        assert all(CARTE[n].identita <= {gruppo} for n in nomi if CARTE[n].tipo != "Terreno")
+    fonti = [sum(gruppo in CARTE[n].produzione for n in mazzo_casuale(gruppo, CARTE, random.Random(s), minimo=m)[0])
+             for m in (0, 1) for s in range(60)]
+    assert sum(fonti[60:]) > sum(fonti[:60])                 # tre Terreni su quattro sono del suo elemento

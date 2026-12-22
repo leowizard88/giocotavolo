@@ -13,7 +13,7 @@ J=replace(next(c for c in C.values() if c.iniziale),nome='Radura jolly',produzio
 e_=effetti_di('Sentiero dei miracoli',C); carta(J.nome)(lambda: EffettiCarta(inneschi=dict(e_.inneschi))); pool={**C,J.nome:J}; t=time.time()
 with gzip.open(out,'wt') as f:
     for b in range(0,n,2000):
-        K=[replace(c,carte=pool,mazzi=tuple(([J.nome if x==i else x for x in m],J.nome) if '+' in g else (m,i) for (m,i),g in zip(c.mazzi,c.etichetta))) for c in compiti_casuali(min(2000,n-b),seme=seme*1000+b//2000,gruppi=G,valori=V,minimo=None if 'liberi' in sys.argv else {2:5,3:4,4:3,5:3})]
+        K=[replace(c,carte=pool,mazzi=tuple(([J.nome if x==i else x for x in m],J.nome) if '+' in g else (m,i) for (m,i),g in zip(c.mazzi,c.etichetta))) for c in compiti_casuali(min(2000,n-b),seme=seme*1000+b//2000,gruppi=G,valori=V,minimo={1:1} if 'liberi' in sys.argv else {1:1,2:5,3:4,4:3,5:3})]
         for c,e in zip(K,esegui(K,4)): f.write(json.dumps({'gruppi':list(c.etichetta),'mazzi':[[x for x in m if x!=J.nome] for m,_ in c.mazzi],'vincitore':e.vincitore,'primo':e.primo,'misure':e.misure},ensure_ascii=False)+'\n')
         print(b+2000,round(time.time()-t),flush=True)
 print('fine')
