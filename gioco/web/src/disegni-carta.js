@@ -2,6 +2,7 @@
 // ripetuta nella targa e nel riquadro. Misure in unità 500×700; tutto è simmetrico rispetto a x=250, tranne il taglio delle Magie.
 import { EL, SEGNO, url } from './disegni.js';
 
+import TELA_DORSO from './materia/dorso.webp';
 export const INK = '#201917', CREMA = '#f9efd4';
 const n1 = (x) => Math.round(x * 10) / 10;
 export const BARRA = { su: 28, giu: 92 }, FONDO = 668;
@@ -59,14 +60,9 @@ export function targhetta({ forma, el, segno, num, testo, larga, stato = '', spa
 }
 export const segnoElemento = (el) => `<g transform="translate(23 23) scale(.46) translate(-50 -50)" fill="${CREMA}" stroke="${CREMA}" stroke-width="0">${SEGNO[el]}</g>`;
 export const segnoIcona = (dis) => `<g transform="translate(23 23) scale(1.02) translate(-12 -12)" fill="${CREMA}">${dis}</g>`;
-/* il dorso: lo stesso telaio delle carte e, dentro, un paesaggio nei colori dei cinque elementi, uguale anche capovolto */
+/* il dorso: il dipinto (materia/dorso.webp, da strumenti/dorso.py) con sopra il bordo nero e la stella di otto frecce, in
+   vettoriale perché restino netti anche in grande. Due strati: si usa come background-image con background-size:100% 100%. */
 export function dorso() {
-  const fili = ['Sangue', 'Luce', 'Botanico', 'Mente', 'Meccanico'], giro = 2 * (500 - 25) + 2 * (700 - 25), collina = (y, a, c, f) => `<path d="M60 350V${y}Q155 ${y - a} 250 ${y}T440 ${y - 6}V350Z" fill="${c}" fill-opacity="${f}"/>`;
-  const raggi = [...Array(13)].map((_, i) => { const a = Math.PI * (1 + (i + 0.5) / 13); return `<path d="M${n1(250 + Math.cos(a) * 84)} ${n1(268 + Math.sin(a) * 84)}L${n1(250 + Math.cos(a) * (i % 2 ? 128 : 152))} ${n1(268 + Math.sin(a) * (i % 2 ? 128 : 152))}"/>`; }).join('');
-  const meta = `<g stroke="${EL.Luce.p}" stroke-width="5" stroke-linecap="round" fill="none">${raggi}</g><circle cx="250" cy="268" r="66" fill="${EL.Luce.p}"/><circle cx="250" cy="268" r="66" fill="none" stroke="${CREMA}" stroke-width="4"/>${collina(286, 44, EL.Mente.p, 1)}${collina(308, -34, EL.Sangue.p, 1)}${collina(326, 26, EL.Botanico.p, 1)}`;
-  return url(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700"><defs><clipPath id="s"><path d="M250 74C352 74 428 150 428 252V448C428 550 352 626 250 626C148 626 72 550 72 448V252C72 150 148 74 250 74Z"/></clipPath><radialGradient id="n" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#3a2d2a"/><stop offset="1" stop-color="#17110f"/></radialGradient></defs>
-    <path d="${tondo(0, 27)}" fill="${INK}"/><g fill="none" stroke-width="8">${fili.map((e, i) => `<path d="${tondo(12.5, 17)}" stroke="${EL[e].p}" stroke-dasharray="${n1(giro / 10)} ${n1(giro)}" stroke-dashoffset="${n1(-giro / 10 * i)}"/><path d="${tondo(12.5, 17)}" stroke="${EL[e].p}" stroke-dasharray="${n1(giro / 10)} ${n1(giro)}" stroke-dashoffset="${n1(-giro / 10 * (i + 5))}"/>`).join('')}</g>
-    <path d="${tondo(24, 12)}" fill="url(#n)" stroke="${CREMA}" stroke-opacity=".7" stroke-width="2.4"/><g clip-path="url(#s)"><path d="M60 60H440V640H60Z" fill="#241b19"/>${meta}<g transform="rotate(180 250 350)">${meta}</g><path d="M60 350H440" stroke="${CREMA}" stroke-width="4"/></g>
-    <path d="M250 74C352 74 428 150 428 252V448C428 550 352 626 250 626C148 626 72 550 72 448V252C72 150 148 74 250 74Z" fill="none" stroke="${INK}" stroke-width="14"/><path d="M250 74C352 74 428 150 428 252V448C428 550 352 626 250 626C148 626 72 550 72 448V252C72 150 148 74 250 74Z" fill="none" stroke="${CREMA}" stroke-width="4.500"/>
-    ${[[62, 62], [438, 62], [62, 638], [438, 638]].map(([x, y]) => `<path d="M${x} ${y - 13}L${x + 13} ${y}L${x} ${y + 13}L${x - 13} ${y}Z" fill="${CREMA}" fill-opacity=".8"/>`).join('')}</svg>`);
+  const freccia = (gira, lunga, asta, testa, largo) => `<path transform="rotate(${gira} 250 332)" d="M${250 - asta} 332V${332 - lunga + testa - 3}L${250 - largo} ${332 - lunga + testa}L250 ${332 - lunga}L${250 + largo} ${332 - lunga + testa}L${250 + asta} ${332 - lunga + testa - 3}V332Z"/>`;
+  return `${url(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700"><g fill="#0e0a09" stroke="#0e0a09" stroke-width="5" stroke-linejoin="round">${[0, 90, 180, 270].map((g) => freccia(g, 154, 7.5, 50, 32) + freccia(g + 45, 96, 6.5, 32, 21)).join('')}</g><path fill-rule="evenodd" d="M0 0H500V700H0Z${tondo(13, 17)}" fill="#0e0a09"/></svg>`)},url("${TELA_DORSO}")`;
 }
