@@ -16,12 +16,13 @@ from paesaggio.esperimenti.esegui import carte_predefinite
 from paesaggio.esperimenti.mazzi import STARTER_DECKS, mazzo_starter
 from paesaggio.esperimenti.partita import MAX_PILA, prepara
 from paesaggio.eventi import Evento, emetti
-from paesaggio.ia.montecarlo import IAMonteCarlo
 from paesaggio.ia.rapida import IARapida
 from paesaggio.regole import campo, keyword
 from paesaggio.regole.combattimento import difensori_possibili
 from paesaggio.regole.preparazione import Esito, controlla_fine, valida_mazzo
 from paesaggio.regole.turno import FASI, chiudi_turno, inizia_turno, svolgi_fase
+
+from ia_forte import IAForte
 
 FASI_DI_AZIONE = ("principale", "combattimento", "secondaria")
 MAX_AZIONI_IA = 40
@@ -87,19 +88,18 @@ def valida(nomi, terreno):
 
 
 class IAFacile(IARapida):
-    """Prova meno mosse e ogni tanto ne fa una qualsiasi."""
+    """Guarda una mossa sola alla volta e ogni tanto passa: perde 4 partite su 5 contro "normale"."""
 
     def __init__(self, seme, g, mazzo):
-        super().__init__(seme, g, mazzo, candidati=3)
+        super().__init__(seme, g, mazzo, candidati=1)
 
     def agisce(self, p, g, legali, risposta=False):
-        if risposta or self.rng.random() < 0.15:
+        if risposta or self.rng.random() < 0.25:
             return PASSA
         return super().agisce(p, g, legali, risposta)
 
 
-LIVELLI = {"facile": IAFacile, "normale": IARapida,
-           "difficile": lambda s, g, m: IAMonteCarlo(s, g, m, continuazioni=2, candidati=5)}
+LIVELLI = {"facile": IAFacile, "normale": IARapida, "difficile": IAForte}
 
 
 # ---- descrizioni per l'interfaccia ----------------------------------------------------------------------------------

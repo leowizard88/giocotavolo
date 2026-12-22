@@ -32,7 +32,7 @@ function motore() {
   };
   giro(path.join(RADICE, 'simulatore2/paesaggio'), 'simulatore2/paesaggio/');
   out['carte-testi.json'] = fs.readFileSync(path.join(RADICE, 'carte-testi.json'), 'utf8');
-  out['sessione.py'] = fs.readFileSync(path.join(RADICE, 'gioco/motore/sessione.py'), 'utf8');
+  for (const f of ['sessione.py', 'ia_forte.py']) out[f] = fs.readFileSync(path.join(RADICE, 'gioco/motore', f), 'utf8');
   fs.writeFileSync(path.join(DIST, 'motore.json'), JSON.stringify(out));
 }
 
