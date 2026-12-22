@@ -175,6 +175,7 @@ def test_bestione_lascia_un_frammento_ma_il_ritorno_di_ossessione_non_conta():
     p = tavolo()
     cr = crea(p, 0, 0, "Singolo bestione frammentario")
     assert {"Primo colpo", "Ossessione"} <= cr.carta.keyword_stampate
+    p.giocatori[0].ingranaggi = 0
     emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))    # non paga: 5/5 torna 2/2, poi 1/1, poi muore
     assert corpo(cr) == (2, 2) and oggetti(p, 0) == []
     keyword.sacrifica(p, cr)
@@ -184,6 +185,19 @@ def test_bestione_lascia_un_frammento_ma_il_ritorno_di_ossessione_non_conta():
     campo.esilia(p, crea(p, 0, 0, "Singolo bestione frammentario"))
     campo.torna_in_mano(p, crea(p, 0, 0, "Singolo bestione frammentario"))
     assert oggetti(p, 0) == ["Frammento"] * 3
+
+
+def test_bestione_entra_con_1_ingranaggio_ma_non_quando_torna_per_ossessione():
+    p = tavolo()
+    cr = crea(p, 0, 0, "Singolo bestione frammentario")
+    assert p.giocatori[0].ingranaggi == 1
+    emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
+    assert corpo(cr) == (5, 5) and p.giocatori[0].ingranaggi == 0
+    keyword.sacrifica(p, cr)
+    assert corpo(cr) == (2, 2) and p.giocatori[0].ingranaggi == 0
+    p.giocatori[0].ingranaggi = 5
+    crea(p, 0, 1, "Singolo bestione frammentario")
+    assert p.giocatori[0].ingranaggi == 5                         # la capacità è 5 (3.11)
 
 
 def test_frammento_si_sacrifica_per_1_vita_e_1_ingranaggio():
@@ -284,7 +298,7 @@ def test_dreamland_non_tocca_una_creatura_coperta():
     assert attacco(cr) == CARTE["Maiale"].attacco + 1             # 4.21
 
 
-def test_lago_di_pesci_titanio_ospita_tutti_e_da_un_pesce_per_ogni_creatura_non_token():
+def test_lago_di_pesci_titanio_ospita_tutti_e_da_un_pesce_per_una_creatura_non_token():
     p = tavolo()
     terreno(p, 0, 0, "Lago di pesci titanio")
     assert {0} <= set(campo.lane_legali(p, 0, CARTE["Donna di latta"])) & set(campo.lane_legali(p, 0, CARTE["Drago marino"]))
@@ -296,6 +310,21 @@ def test_lago_di_pesci_titanio_ospita_tutti_e_da_un_pesce_per_ogni_creatura_non_
     keyword.sacrifica(p, pesce)
     keyword.sacrifica(p, crea(p, 0, 1, "Drugo"))
     assert list(p.creature(0)) == []
+
+
+def test_lago_di_pesci_titanio_produce_2_meccanico():
+    assert CARTE["Lago di pesci titanio"].produzione == {"Meccanico": 2}
+
+
+def test_lago_di_pesci_titanio_un_pesce_solo_per_turno():
+    p = tavolo()
+    terreno(p, 0, 0, "Lago di pesci titanio")
+    for _ in range(3):
+        keyword.sacrifica(p, crea(p, 0, 0, "Drugo"))
+    assert nomi(p, 0) == ["Pesce titanio"]
+    p.turno += 1                                                 # vale anche nel turno avversario (6.4)
+    keyword.sacrifica(p, crea(p, 0, 0, "Drugo"))
+    assert nomi(p, 0) == ["Pesce titanio"] * 2
 
 
 def test_lago_di_pesci_titanio_non_conta_esilio_e_ritorno_di_ossessione():
@@ -358,6 +387,10 @@ def test_lucius_infundo_pesca_e_mette_un_counter():
     assert {a.bersagli for a in azioni_legali(p, 0) if a.carta == "Lucius Infundo"} == {(mia.uid,)}
     applica(p, Azione("gioca", carta="Lucius Infundo", bersagli=(mia.uid,)), g=0)
     assert corpo(mia) == (3, 3) and len(p.giocatori[0].mano) == 1 and corpo(sua) == (2, 2) and botanica.danno == 0
+
+
+def test_alba_di_eternit_costa_3_luce_e_1_generico():
+    assert CARTE["Alba di Eternit"].costo == {"Luce": 3, "Generico": 1}
 
 
 def test_alba_di_eternit_cura_e_con_una_carta_in_esilio_mette_un_counter():
@@ -437,11 +470,34 @@ def test_rendere_luce_distrugge_una_reliquia_e_il_suo_controllore_ha_un_miracolo
     abilita.crea_token_oggetto(p, 1, CARTE["Cristallo di mana"])
     p.giocatori[0].mana = {e: 9 for e in ELEMENTI}
     p.giocatori[0].mano = [CARTE["Rendere luce"]] * 2
-    assert {a.bersagli[0] for a in azioni_legali(p, 0) if a.carta == "Rendere luce"} == {r.uid, mio.uid}
+    assert {a.bersagli[0] for a in azioni_legali(p, 0) if a.tipo == "gioca" and a.carta == "Rendere luce"} == {r.uid, mio.uid}
     applica(p, Azione("gioca", carta="Rendere luce", bersagli=(r.uid,)), g=0)
     assert oggetti(p, 1) == ["Cristallo di mana", "Miracolo"] and p.giocatori[1].cimitero == [CARTE["Statua di sangue"]]
     applica(p, Azione("gioca", carta="Rendere luce", bersagli=(mio.uid,)), g=0)
     assert oggetti(p, 0) == ["Miracolo"]
+
+
+def test_rendere_luce_distrugge_anche_una_magia_oggetto_ma_non_un_token_oggetto():
+    from paesaggio.stato import CartaInCampo
+    p = tavolo()
+    kit = CartaInCampo(CARTE["Kit di disassemblaggio"], p.uid(), 1, 1, coperta=False)
+    p.giocatori[1].reliquiario.append(kit)
+    for n in ("Cristallo di mana", "Miracolo", "Bolla di sangue"):
+        abilita.crea_token_oggetto(p, 1, CARTE[n])
+    p.giocatori[0].mana = {e: 9 for e in ELEMENTI}
+    p.giocatori[0].mano = [CARTE["Rendere luce"]]
+    assert {a.bersagli[0] for a in azioni_legali(p, 0) if a.tipo == "gioca" and a.carta == "Rendere luce"} == {kit.uid}
+    applica(p, Azione("gioca", carta="Rendere luce", bersagli=(kit.uid,)), g=0)
+    assert oggetti(p, 1) == ["Cristallo di mana", "Miracolo", "Bolla di sangue", "Miracolo"]
+    assert p.giocatori[1].cimitero == [CARTE["Kit di disassemblaggio"]]
+
+
+def test_rendere_luce_ha_ciclo_1():
+    p = tavolo()
+    p.giocatori[0].mano = [CARTE["Rendere luce"]]
+    applica(p, Azione("ciclo", carta="Rendere luce"), g=0)
+    assert oggetti(p, 0) == ["Cristallo di mana"] and p.giocatori[0].mano == []
+    assert p.giocatori[0].cimitero == [CARTE["Rendere luce"]]
 
 
 def test_chiedere_il_permesso_su_una_creatura_in_campo():
@@ -496,21 +552,20 @@ def _abaco(p, g=0):
     return abilita.crea_token_oggetto(p, g, CARTE["Abaco di lame"])
 
 
-def test_abaco_di_lame_3_volte_per_turno_l_avversario_sceglie():
+def test_abaco_di_lame_l_avversario_perde_1_vita_al_massimo_2_volte_per_turno():
     p = tavolo()
     _abaco(p)
-    risposte = iter(["vita", "macina", "vita", "vita", "macina", "macina", "macina"])
-    chieste = []
-    p.scegli = lambda p, g, tema, o: chieste.append((g, tuple(o))) or next(risposte)
-    vita = p.giocatori[1].vita
-    aggiungi_ingranaggi(p, 0, 2)
-    aggiungi_ingranaggi(p, 0, 2)
+    p.scegli = lambda *a: pytest.fail("non si sceglie niente")
     g = p.giocatori[1]
-    assert (g.vita, len(g.mazzo), len(chieste)) == (vita - 2, 11, 3) and {h for h, _ in chieste} == {1}
+    vita = g.vita
+    aggiungi_ingranaggi(p, 0, 1)
+    assert g.vita == vita - 1
+    aggiungi_ingranaggi(p, 0, 3)
+    assert (g.vita, len(g.mazzo)) == (vita - 2, 12)
     aggiungi_ingranaggi(p, 1, 2)                                 # gli ingranaggi dell'avversario non contano
     p.turno += 1
     aggiungi_ingranaggi(p, 0, 3)                                 # la capacità è 5: ne tiene 1
-    assert len(chieste) == 4
+    assert g.vita == vita - 3 and p.giocatori[0].ingranaggi == 5
 
 
 def test_bulloni_a_sorpresa_dopo_una_pesca_fuori_dalla_fase_pesca():

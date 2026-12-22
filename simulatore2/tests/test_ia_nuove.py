@@ -54,6 +54,7 @@ def test_un_token_da_1_ingranaggio_si_sacrifica_solo_se_serve_al_mantenimento():
         p = tavolo()
         for n in creature:
             crea(p, 0, 0, n)
+        p.giocatori[0].ingranaggi = 0                            # Bestione entra con 1
         abilita.crea_token_oggetto(p, 0, CARTE["Frammento"])
         assert usa_lame(p) == atteso
 
@@ -88,22 +89,13 @@ def test_griglia_due_gruppi_che_valgono_uguale_e_si_prende_il_piu_caro():
     assert scelta(p, 1, "griglia_scegli", [[a, b, c], [grande]]) == [a, b, c]
 
 
-def test_abaco_si_macina_finche_il_mazzo_e_lungo():
-    p = tavolo()
-    g = p.giocatori[1]
-    assert scelta(p, 1, "abaco", ["vita", "macina"]) == "macina"
-    g.mazzo = g.mazzo[:4]
-    assert scelta(p, 1, "abaco", ["vita", "macina"]) == "vita"
-    g.vita = 2
-    assert scelta(p, 1, "abaco", ["vita", "macina"]) == "macina"
-
-
 def test_babbo_natale_scarta_un_terreno_di_troppo_o_quando_mancano_ingranaggi():
     p = tavolo()
     maiale, terreno = CARTE["Maiale"], CARTE["Praterie"]
     assert scelta(p, 0, "babbo_natale", [None, maiale, terreno]) is terreno        # le tre lane hanno già un Terreno
     assert scelta(p, 0, "babbo_natale", [None, maiale, maiale]) is None
     crea(p, 0, 0, "Singolo bestione frammentario")
+    p.giocatori[0].ingranaggi = 0                                # Bestione entra con 1
     assert scelta(p, 0, "babbo_natale", [None, maiale, maiale]) is maiale
     p.giocatori[0].ingranaggi = 1
     assert scelta(p, 0, "babbo_natale", [None, maiale, maiale]) is None

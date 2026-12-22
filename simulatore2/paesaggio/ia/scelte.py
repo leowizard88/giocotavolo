@@ -11,7 +11,6 @@ TEMI_DI_PERDITA = {"distruggi", "sacrifica", "scarta", "in_fondo", "osserva_in_f
 VITA_DI_SICUREZZA = 8
 MANO_CONSIDERATA = 8          # oltre queste carte i gruppi da provare diventano troppi
 CREATURE_DA_DIVIDERE = 10     # oltre queste creature le divisioni in due gruppi diventano troppe
-MAZZO_LUNGO = 8               # con più carte di queste nel mazzo, macinarne una non costa niente
 
 
 class Copione:
@@ -132,9 +131,6 @@ def _per_tema(p, g, tema, opzioni):
         return True, opzioni[scarti(p, g, opzioni, 1)[0]]
     if tema == "babbo_natale":
         return True, _scarto_per_ingranaggi(p, g, [o for o in opzioni if o is not None])
-    if tema == "abaco":
-        gio = p.giocatori[g]
-        return True, "macina" if len(gio.mazzo) > MAZZO_LUNGO or gio.vita <= 3 else "vita"
     if tema == "griglia_dividi":
         resto = opzioni[1:]
         return True, next((c for c in _primo_gruppo(p, campo.creature_scoperte(p, g)) if any(c is x for x in resto)), None)
