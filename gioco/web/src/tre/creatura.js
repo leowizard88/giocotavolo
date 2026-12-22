@@ -84,9 +84,9 @@ const Q = new THREE.Quaternion(), E = new THREE.Euler(), SC = V(), PO = V(), T =
 
 export class Creatura {
   constructor(nome, { fase = 0 } = {}) {
-    const f = this.f = scultura(nome), C = this.C = CARATTERI[f.carattere] || CARATTERI.vivo; this.modello = true; this.fase = fase; this.lato = 1; this.o = new THREE.Group(); const c = this.corpo = new THREE.Group(); c.rotation.order = 'XYZ'; c.rotation.x = f.inclina; this.o.add(c); this.volo = f.vola; const k = this.taglia = f.taglia; c.scale.setScalar(k);
+    const f = this.f = scultura(nome), C = this.C = CARATTERI[f.carattere] || CARATTERI.vivo; this.fase = fase; this.lato = 1; this.o = new THREE.Group(); const c = this.corpo = new THREE.Group(); c.rotation.order = 'XYZ'; c.rotation.x = f.inclina; this.o.add(c); this.volo = f.vola; const k = this.taglia = f.taglia; c.scale.setScalar(k);
     this.ossa = f.ossa.map((o, i) => ({ ...o, x: [0, 0, 0], v: [0, 0, 0], f: fase * 1.7 + o.p[0] * 5 + i * 0.9, m: new THREE.Matrix4() }));
-    const u = this.u = { ossa: { value: [...Array(OSSA)].map((_, i) => this.ossa[i]?.m || new THREE.Matrix4()) }, uTempo: TEMPO, fase: { value: fase }, alta: { value: f.alta }, morbido: { value: f.morbido }, fremito: { value: 0 }, lampo: { value: 0 }, grigio: { value: 0 }, vita: { value: 1 }, muore: { value: 0 }, nasce: { value: 1 }, mal: { value: 1 }, velo: { value: 1 }, brace: { value: 0 }, sporge: { value: 0 }, forza: { value: 0 }, dentro: { value: 0.5 }, tratto: { value: 0.020 }, tinta: { value: new THREE.Color('#fff') }, acceso: { value: new THREE.Color(0, 0, 0) }, chiaro: { value: V(1, 0.97, 0.92) }, scuro: { value: V(0.45, 0.45, 0.6) } };
+    const u = this.u = { ossa: { value: [...Array(OSSA)].map((_, i) => this.ossa[i]?.m || new THREE.Matrix4()) }, uTempo: TEMPO, fase: { value: fase }, alta: { value: f.alta }, morbido: { value: f.morbido }, fremito: { value: 0 }, lampo: { value: 0 }, grigio: { value: 0 }, vita: { value: 1 }, muore: { value: 0 }, nasce: { value: 1 }, mal: { value: 1 }, velo: { value: 1 }, brace: { value: 0 }, forza: { value: 0 }, dentro: { value: 0.5 }, tratto: { value: 0.020 }, tinta: { value: new THREE.Color('#fff') }, acceso: { value: new THREE.Color(0, 0, 0) }, chiaro: { value: V(1, 0.97, 0.92) }, scuro: { value: V(0.45, 0.45, 0.6) } };
     const una = (q, ordine) => { const o = new THREE.Mesh(f.g, new THREE.ShaderMaterial({ uniforms: u, ...q })); o.frustumCulled = false; o.renderOrder = ordine; c.add(o); return o; };
     this.figura = una({ vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide }, 0); this.contorno = una({ vertexShader: CONTORNOV, fragmentShader: CONTORNOF, side: THREE.BackSide }, 0);
     this.getta = una({ vertexShader: OMBRAV, fragmentShader: OMBRAF, transparent: true, depthWrite: false, side: THREE.DoubleSide, stencilWrite: true, stencilFunc: THREE.NotEqualStencilFunc, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp }, 1);
@@ -94,7 +94,6 @@ export class Creatura {
     this.mAlone = mLuce.clone(); this.mAlone.uniforms.uTempo = TEMPO; this.alone = new THREE.Mesh(gLuce, this.mAlone); this.alone.scale.set(w * 1.9, 1, w * 1.4); this.alone.position.y = 0.04; this.alone.visible = false; this.alone.renderOrder = 4; this.o.add(this.alone);
     this.posa = POSE.riposo; this.pv = [0, 0, 0]; this.pi = [0, 0, 0]; this.sx = 0; this.sv = 0; this.sguardo = { a: 0, b: 0, t: fase }; this.ciglia = 2 + fase; this.giroY = f.giro; this.gv = 0; this.versoY = null; this.alt = f.alta * k + this.volo * 0.8; this.raggio = w; this.larg = Math.max(0.42, Math.min(f.larga * k, 0.8)); this.muovi(0.001);
   }
-  async dipingi() {}
   /* la luce del Terreno in cui si trova */
   ambiente(u) { if (u) for (const m of [this.figura.material]) { m.uniforms.chiaro = u.chiaro; m.uniforms.scuro = u.scuro; } }
   gesto(nome, verso = 0) { this.posa = POSE[nome] || POSE.riposo; this.verso = verso; }

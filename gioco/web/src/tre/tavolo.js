@@ -5,8 +5,7 @@ import { anima, attendi, avanza, mescola } from './anima.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
 import { piano, pulviscolo } from './sfondo.js';
-import { Creatura, haCreatura, larghezza } from './creatura.js';
-import { Tavoletta } from './tavoletta.js';
+import { Creatura, larghezza } from './creatura.js';
 import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
 
 const FILA = [2.75, -2.18], SC = 0.74, SS = 0.94; // SC: quanto sono grandi le creature sul campo
@@ -86,7 +85,7 @@ export class Tavolo {
   schermo(p) { const v = p.clone().project(this.cam); return { x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h }; }
   puntoDi(uid, alto = 0.5) { const f = this.figure.get(uid); if (!f) return null; const p = f.r.getWorldPosition(V()); p.y += f.alt * alto; return p; }
   /* dove sta il sigillo dei numeri: al piede delle creature, in cima al tetto delle Strutture */
-  puntoSegno(f) { const p = f.r.getWorldPosition(V()), s = f.posto.s || 1; if (f.tipo === 'struttura') { p.y += f.v.alt * 0.86 * s; p.z -= f.v.alt * 0.52 * s; } else if (f.v.modello) { p.y += 0.05 * s; p.z += 0.34 * s; } else { p.y += 0.1; p.z += 0.2; } return p; }
+  puntoSegno(f) { const p = f.r.getWorldPosition(V()), s = f.posto.s || 1; if (f.tipo === 'struttura') { p.y += f.v.alt * 0.86 * s; p.z -= f.v.alt * 0.52 * s; } else { p.y += 0.05 * s; p.z += 0.34 * s; } return p; }
   puntoLane(g, lane) { const p = this.gruppoLane(g, lane).g.getWorldPosition(V()); p.y += 0.3; return p; }
   /* l'angolo in alto a destra della cornice, dove sta il sigillo della produzione */
   puntoResa(g, lane) { const p = this.gruppoLane(g, lane).g.getWorldPosition(V()); return p.add(V(LARGO - 0.16, 0.08, (DIETRO + 0.16) * (this.lungo || 1))); }
@@ -97,12 +96,11 @@ export class Tavolo {
     return tutte.find((q) => q.tipo !== 'lane') || tutte[0] || null;
   }
 
-  // ---- tavolette ----
-  async nuovaFigura(tipo, dati, g, lane) {
-    const nome = dati.nome, c = CARTE[nome] || {}; const come = { elemento: c.e, fase: numero(dati.uid) * 6.28, leggendaria: c.l }, v = haCreatura(nome) ? new Creatura(nome, come) : new Tavoletta(tipo, come); await v.dipingi(nome);
-    if (this.figure.has(dati.uid)) { v.libera(); return this.figure.get(dati.uid); }
-    if (v.modello) v.lato = g === this.io ? 1 : -1;
-    const r = new THREE.Group(), p = v.o, s = tipo === 'creatura' ? SC : SS; p.scale.setScalar(s); r.add(p); const om = v.modello ? ombraTonda(v.raggio * 3.3, v.raggio * 1.7) : ombra(v.larg * 3.1, 1.5); om.position.set(v.modello ? 0.04 : 0.1, 0.012, v.modello ? 0 : 0.12); r.add(om);
+  // ---- figure ----
+  nuovaFigura(tipo, dati, g, lane) {
+    const nome = dati.nome, c = CARTE[nome] || {}; const come = { elemento: c.e, fase: numero(dati.uid) * 6.28, leggendaria: c.l }, v = new Creatura(nome, come);
+    v.lato = g === this.io ? 1 : -1;
+    const r = new THREE.Group(), p = v.o, s = tipo === 'creatura' ? SC : SS; p.scale.setScalar(s); r.add(p); const om = ombraTonda(v.raggio * 3.3, v.raggio * 1.7); om.position.set(0.04, 0.012, 0); r.add(om);
     const alt = v.alt * 0.86 * s, presa = new THREE.Mesh(new THREE.BoxGeometry(v.larg * 2.2, alt, 0.8)); presa.position.set(0, alt / 2, -0.35); presa.visible = false; presa.userData = { tipo, uid: dati.uid, g }; r.add(presa); this.prese.push(presa);
     const f = { uid: dati.uid, tipo, nome, g, lane, r, p, v, u: v.u, om, presa, luce: v, alt, larg: v.larg, s, posto: { x: 0, z: 0, s: 1 }, nuovo: true }; this.figure.set(dati.uid, f); return f;
   }
@@ -122,7 +120,7 @@ export class Tavolo {
       const v = vista.giocatori[g].lane[i], l = this.gruppoLane(g, i); const nome = v.terreno?.nome || null;
       if (nome !== l.terreno || (v.terreno?.uid ?? null) !== l.uid) lavori.push(this.cambiaTerreno(l, v.terreno, animato));
       const cre = v.creature.filter((c) => !c.nascosta && c.coperta_da == null), str = v.strutture;
-      const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo), cre.map((c) => (haCreatura(c.nome) ? larghezza(c.nome) : 1.4))); const ps = allungati(str.map((_, k) => ({ x: n < 2 ? -1.5 : (k - (n - 1) / 2) * Math.min(3.0, 5.0 / n), z: cre.length ? -0.62 : -0.2, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
+      const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo), cre.map((c) => larghezza(c.nome))); const ps = allungati(str.map((_, k) => ({ x: n < 2 ? -1.5 : (k - (n - 1) / 2) * Math.min(3.0, 5.0 / n), z: cre.length ? -0.62 : -0.2, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
       l.palco.occupa(ps.map((p) => [p.x, p.z / (this.lungo || 1), 0.98 * p.s]));
       cre.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('creatura', c, g, i, l, pc[k], animato)); });
       str.forEach((c, k) => { presenti.add(c.uid); lavori.push(this.metti('struttura', c, g, i, l, ps[k], animato)); });
@@ -132,7 +130,7 @@ export class Tavolo {
   }
   async metti(tipo, dati, g, lane, l, posto, animato) {
     let f = this.figure.get(dati.uid); if (f && f.nome !== dati.nome) { this.togli(dati.uid); f = null; }
-    if (!f) { f = await this.nuovaFigura(tipo, dati, g, lane); f.v.ambiente?.(l.palco.u); l.g.add(f.r); this.sistema(f, posto, true); if (animato) await this.arriva(f); this.stato(f, dati); return; }
+    if (!f) { f = this.nuovaFigura(tipo, dati, g, lane); f.v.ambiente?.(l.palco.u); l.g.add(f.r); this.sistema(f, posto, true); if (animato) await this.arriva(f); this.stato(f, dati); return; }
     if (f.r.parent !== l.g) { await this.trasloca(f, l, posto, animato); } else await this.sistema(f, posto, !animato);
     f.g = g; f.lane = lane; f.presa.userData.g = g; this.stato(f, dati);
   }
@@ -151,16 +149,8 @@ export class Tavolo {
   }
 
   // ---- animazioni ----
-  /* la tavoletta scende di piatto, si posa e la figura esce dalla cornice */
-  arriva(f) {
-    if (f.v.modello) return this.nasce(f);
-    const p = f.p, s = f.s, u = f.u, casa = f.tipo === 'struttura', giu = f.r.getWorldPosition(V()); u.sporge.value = -0.02; u.lampo.value = 0.5; f.om.visible = false;
-    return anima(casa ? 460 : 400, (t) => { p.position.set(0, 3.4 * (1 - t), 1.1 * (1 - t)); p.rotation.x = -0.5 * (1 - t); p.scale.setScalar(s * mescola(1.22, 1, t)); u.lampo.value = 0.5 * (1 - t); }, 'entra').then(() => {
-      p.position.set(0, 0, 0); p.rotation.x = 0; f.om.visible = true; sbuffo(this.s, giu.clone().add(V(0, 0.05, 0.3)), { r: casa ? 1.15 : 0.9 }); this.scintille.spruzza(giu.clone().add(V(0, 0.15, 0.3)), { n: 14, colori: ['#ffd98f', '#fff1cf'], forza: 1.9, su: 1.1, r: 0.045, tipo: 1, vita: 0.8, largo: 0.5 }); this.scossa = Math.max(this.scossa, casa ? 0.28 : 0.16); this.suono?.(casa ? 'structure' : 'creature');
-      return anima(520, (t) => { u.sporge.value = mescola(-0.02, 0.1, t); p.scale.setScalar(s * (1 + 0.05 * (1 - t))); u.lampo.value = 0.12 * (1 - t); }, 'indietro'); }).then(() => { u.lampo.value = 0; });
-  }
-  /* la basetta si posa, la creatura viene dipinta dal basso e si scuote */
-  async nasce(f) {
+  /* la figura cade dal cielo, si colora dal basso e si scuote */
+  async arriva(f) {
     const p = f.p, s = f.s, u = f.u, v = f.v, giu = f.r.getWorldPosition(V()).add(V(0, 0.05, 0.25)); u.nasce.value = 0; f.om.visible = false; v.gesto('carica'); this.suono?.('creature');
     await anima(300, (t) => { p.position.set(0, 2.6 * (1 - t), 0.7 * (1 - t)); p.scale.setScalar(s * mescola(1.15, 1, t)); }, 'entra'); p.position.set(0, 0, 0); p.scale.setScalar(s); f.om.visible = true; this.scossa = Math.max(this.scossa, 0.16);
     sbuffo(this.s, giu, { r: 0.9 }); this.scintille.spruzza(giu, { n: 22, colori: ['#ffd98f', '#fff1cf'], forza: 1.5, su: 2.1, r: 0.045, tipo: 1, vita: 1, largo: 0.5 }); let su = false;
@@ -176,20 +166,20 @@ export class Tavolo {
     const da = f.r.getWorldPosition(V()); l.g.attach(f.r); const loc = f.r.position.clone(); f.posto = posto; if (!animato) { f.r.position.set(posto.x, 0, posto.z); f.r.scale.setScalar(posto.s); return; }
     const s0 = f.r.scale.x; f.v.ambiente?.(l.palco.u); this.scintille.spruzza(da, { n: 8, colori: ['#fff'], forza: 1, su: 0.6 }); await anima(520, (t) => { f.r.position.set(mescola(loc.x, posto.x, t), Math.sin(t * Math.PI) * 1.5, mescola(loc.z, posto.z, t)); f.r.scale.setScalar(mescola(s0, posto.s, t)); }); f.r.rotation.set(0, 0, 0); sbuffo(this.s, f.r.getWorldPosition(V()).add(V(0, 0.05, 0.3)), { r: 0.7 });
   }
-  /* L'attaccante si alza, piomba sul bersaglio (un'altra tavoletta o il giocatore), colpisce e torna. `alColpo` parte al contatto. */
+  /* L'attaccante si alza, piomba sul bersaglio (un'altra figura o il giocatore), colpisce e torna. `alColpo` parte al contatto. */
   async attacca(uid, bersaglio, alColpo) {
     const f = this.figure.get(uid); if (!f) { alColpo?.(); return; }
     const dest = typeof bersaglio === 'number' ? this.puntoDi(bersaglio, 0.35) : this.puntoGiocatore(bersaglio.giocatore); if (!dest) { alColpo?.(); return; }
     const p = f.p, s = f.s, loc = f.r.parent.worldToLocal(dest.clone()), base = f.r.position.clone(), dir = loc.clone().sub(base), lung = Math.max(0.01, dir.length()); const fermata = typeof bersaglio === 'number' ? Math.max(0, 1 - 0.9 / Math.max(lung, 0.95)) : 0.93; const piega = Math.sign(dir.x || 1) * Math.min(0.32, Math.abs(dir.x) / lung * 0.4);
-    const vivo = f.v.modello ? 1 : 0, verso = Math.sign(dir.x) * Math.min(1, Math.abs(dir.x) / lung * 1.6); if (vivo) { f.v.volta(Math.atan2(dir.x, dir.z)); f.v.gesto('carica', verso); await attendi(160); } f.om.visible = false; await anima(300, (t) => { f.r.position.set(base.x - dir.x / lung * 0.3 * t, 0.95 * t, base.z - dir.z / lung * 0.35 * t); p.rotation.z = -piega * 0.5 * t; p.scale.setScalar(s * (1 + 0.12 * t)); }, 'esce'); this.suono?.('attack'); if (vivo) f.v.gesto('colpo', verso);
-    const q0 = f.r.position.clone(); await anima(150 + Math.min(120, lung * 11), (t) => { f.r.position.set(mescola(q0.x, base.x + dir.x * fermata, t), mescola(q0.y, 0.25 + dir.y * 0.2, t), mescola(q0.z, base.z + dir.z * fermata, t)); p.rotation.z = mescola(-piega * 0.5, piega, t); p.rotation.x = (vivo ? 0.12 : 0.35) * t * Math.sign(-dir.z || 1); }, 'entra'); if (vivo) f.v.urto(-1.6);
+    const verso = Math.sign(dir.x) * Math.min(1, Math.abs(dir.x) / lung * 1.6); f.v.volta(Math.atan2(dir.x, dir.z)); f.v.gesto('carica', verso); await attendi(160); f.om.visible = false; await anima(300, (t) => { f.r.position.set(base.x - dir.x / lung * 0.3 * t, 0.95 * t, base.z - dir.z / lung * 0.35 * t); p.rotation.z = -piega * 0.5 * t; p.scale.setScalar(s * (1 + 0.12 * t)); }, 'esce'); this.suono?.('attack'); f.v.gesto('colpo', verso);
+    const q0 = f.r.position.clone(); await anima(150 + Math.min(120, lung * 11), (t) => { f.r.position.set(mescola(q0.x, base.x + dir.x * fermata, t), mescola(q0.y, 0.25 + dir.y * 0.2, t), mescola(q0.z, base.z + dir.z * fermata, t)); p.rotation.z = mescola(-piega * 0.5, piega, t); p.rotation.x = 0.12 * t * Math.sign(-dir.z || 1); }, 'entra'); f.v.urto(-1.6);
     impatto(this.s, this.cam, dest.clone().add(V(0, 0.2, 0.3)), { s: 1.5 }); this.scintille.spruzza(dest, { n: 26, colori: ['#fff3d6', '#ffc66b', '#ff8a4a'], forza: 3.4, su: 2, vita: 0.55, r: 0.06, tipo: 0 }); this.scossa = Math.max(this.scossa, 0.45); this.suono?.('impact'); alColpo?.();
-    const q = f.r.position.clone(), z = p.rotation.z, x = p.rotation.x; if (vivo) { await attendi(90); f.v.gesto('riposo'); f.v.volta(null); } await anima(420, (t) => { f.r.position.set(mescola(q.x, base.x, t), mescola(q.y, 0, t) + Math.sin(t * Math.PI) * 0.45, mescola(q.z, base.z, t)); p.rotation.z = z * (1 - t); p.rotation.x = x * (1 - t); p.scale.setScalar(s * mescola(1.12, 1, t)); }, 'dolce', 60);
+    const q = f.r.position.clone(), z = p.rotation.z, x = p.rotation.x; await attendi(90); f.v.gesto('riposo'); f.v.volta(null); await anima(420, (t) => { f.r.position.set(mescola(q.x, base.x, t), mescola(q.y, 0, t) + Math.sin(t * Math.PI) * 0.45, mescola(q.z, base.z, t)); p.rotation.z = z * (1 - t); p.rotation.x = x * (1 - t); p.scale.setScalar(s * mescola(1.12, 1, t)); }, 'dolce', 60);
     f.r.position.set(f.posto.x, 0, f.posto.z); p.rotation.set(0, 0, 0); p.scale.setScalar(s); f.om.visible = true;
   }
-  async colpita(uid) { const f = this.figure.get(uid); if (!f || f.via) return; const p = f.p; if (f.v.modello) { f.v.gesto('subisce', Math.random() < 0.5 ? -1 : 1); f.v.urto(-2.4); f.u.fremito.value = 0.03; await anima(260, (t, q) => { f.u.lampo.value = 0.6 * (1 - Math.min(1, q * 2)); f.u.brace.value = 0.35 * (1 - t); f.u.fremito.value = 0.03 * (1 - t); }); if (!f.via) f.v.gesto('riposo'); f.u.lampo.value = f.u.brace.value = f.u.fremito.value = 0; return; } await anima(340, (t, q) => { f.u.lampo.value = 0.55 * (1 - Math.min(1, q * 2.4)); p.position.x = Math.sin(q * 38) * 0.09 * (1 - t); p.rotation.x = -0.16 * Math.sin(Math.min(1, q * 1.4) * Math.PI); }); p.position.x = 0; p.rotation.x = 0; f.u.lampo.value = 0; }
-  async bagliore(uid, colori, tipo = 2) { const f = this.figure.get(uid); if (!f) return; f.v.urto?.(1.8); this.scintille.spruzza(this.puntoDi(uid, 0.2), { n: 26, colori, forza: 0.6, su: 1.5, vita: 1, r: 0.06, tipo, largo: f.larg }); await anima(480, (t, q) => { const k = Math.sin(q * Math.PI); f.p.scale.setScalar(f.s * (1 + 0.06 * k)); f.u.lampo.value = 0.28 * k; f.u.sporge.value = 0.1 + 0.14 * k; }); f.u.lampo.value = 0; f.u.sporge.value = 0.1; }
-  /* la creatura si ripara: scivola dietro la tavoletta della Struttura */
+  async colpita(uid) { const f = this.figure.get(uid); if (!f || f.via) return; f.v.gesto('subisce', Math.random() < 0.5 ? -1 : 1); f.v.urto(-2.4); f.u.fremito.value = 0.03; await anima(260, (t, q) => { f.u.lampo.value = 0.6 * (1 - Math.min(1, q * 2)); f.u.brace.value = 0.35 * (1 - t); f.u.fremito.value = 0.03 * (1 - t); }); if (!f.via) f.v.gesto('riposo'); f.u.lampo.value = f.u.brace.value = f.u.fremito.value = 0; }
+  async bagliore(uid, colori, tipo = 2) { const f = this.figure.get(uid); if (!f) return; f.v.urto?.(1.8); this.scintille.spruzza(this.puntoDi(uid, 0.2), { n: 26, colori, forza: 0.6, su: 1.5, vita: 1, r: 0.06, tipo, largo: f.larg }); await anima(480, (t, q) => { const k = Math.sin(q * Math.PI); f.p.scale.setScalar(f.s * (1 + 0.06 * k)); f.u.lampo.value = 0.28 * k; }); f.u.lampo.value = 0; }
+  /* la creatura si ripara: scivola dietro la Struttura */
   async entraIn(uid, casa) { const f = this.figure.get(uid), c = this.figure.get(casa); if (!f || f.via) return; f.via = true; f.luce.accendi(null); if (c) { const a = f.r.parent.worldToLocal(c.r.getWorldPosition(V()).add(V(0, 0, -0.3))), b = f.r.position.clone(), s0 = f.r.scale.x; await anima(460, (t) => { f.r.position.set(mescola(b.x, a.x, t), Math.sin(t * Math.PI) * 0.9, mescola(b.z, a.z, t)); f.r.scale.setScalar(mescola(s0, 0.5, t)); f.u.mal.value = 1 - 0.7 * t; }); this.togli(uid); this.sobbalza(casa); } else this.togli(uid); }
   sobbalza(uid) { const f = this.figure.get(uid); if (!f) return Promise.resolve(); return anima(420, (t, q) => { f.p.rotation.x = -0.12 * Math.sin(q * Math.PI); f.u.lampo.value = 0.2 * (1 - t); }, 'esce').then(() => { f.p.rotation.x = 0; f.u.lampo.value = 0; }); }
   magia(da, a, elemento) { return lancia(this.s, this.scintille, da, a, COLORI[elemento] || COLORI.Generico).then(() => { this.scintille.spruzza(a, { n: 26, colori: COLORI[elemento] || COLORI.Generico, forza: 2.6, su: 1.8, vita: 0.7, r: 0.07, tipo: 0, largo: 0.3 }); }); }

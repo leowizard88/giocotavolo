@@ -24,12 +24,6 @@ export async function quadro(nome, limite) {
   return { colore: colore || vuota, forma: forma || piatta, ...rilievo(nome) };
 }
 
-/* La figura ritagliata di una creatura e la sua forma, per i modelli. */
-export async function figura(nome) {
-  const [colore, forma] = await Promise.all([arteCerta(nome, 'c', 9000).then(tessitura), arteCerta(nome, 'f', 9000).then(tessitura)]);
-  return { colore: colore || vuota, forma: forma || piatta, vera: !!(colore && forma) };
-}
-
 /* rumore a basso costo, uguale in tutti gli shader */
 export const RUMORE = `
 float caso(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }

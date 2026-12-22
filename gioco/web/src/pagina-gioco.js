@@ -12,6 +12,7 @@ import { Partita } from './gioco/partita.js';
 import { codiceStanza, creaStanza, entraInStanza } from './gioco/rete.js';
 import { Motore } from './motore.js';
 import { accendi, opzioni, suona, volume } from './suoni.js';
+import { prepara } from './tre/creatura.js';
 import { Vetrina } from './tre/vetrina.js';
 
 document.documentElement.style.setProperty('--dorso', dorso());
@@ -50,12 +51,12 @@ async function scegliIA() {
 }
 const testata = (t) => `<header><button class="tasto grigio dietro" title="Indietro">${icona('indietro')}</button><h1>${t}</h1></header>`;
 const perMotore = (m) => ({ carte: m.carte, terreno: m.terreno });
-function apriPartita(o) { sfondo(false); S.schermo?.remove(); S.schermo = null; S.partita?.chiudi(); S.partita = new Partita({ radice: R, catalogo: S.cat, ...o }); return S.partita; }
+function apriPartita(o) { prepara(o.mazzi.flat()); sfondo(false); S.schermo?.remove(); S.schermo = null; S.partita?.chiudi(); S.partita = new Partita({ radice: R, catalogo: S.cat, ...o }); return S.partita; }
 const SALE = { Botanico: 'bosco', Luce: 'bruma', Sangue: 'brace', Mente: 'notte', Meccanico: 'brace', Generico: 'bruma' };
 async function giocaIA(mio, suo, livello) {
   const conf = { giocatori: [{ tipo: 'umano', nome: nome(), mazzo: perMotore(mio) }, { tipo: 'ia', nome: 'AI', mazzo: perMotore(suo), livello }], seme: Q.has('seme') ? Number(Q.get('seme')) : Math.floor(Math.random() * 2 ** 31) };
   const guasto = (e) => { console.error(e); avviso('Il motore si è fermato: ' + e.message, menu); }; const da = (r) => r['0'] && S.partita?.ricevi(r['0']); const chiama = (...a) => S.motore.chiama(...a).then(da, guasto);
-  const p = apriPartita({ io: 0, nomi: [nome(), suo.nome], ritratti: [Mazzi.volto(mio, S.cat), Mazzi.volto(suo, S.cat)], sfondo: SALE[Mazzi.elementi(mio.carte, S.cat)[0]], arbitro: { rispondi: (n, r) => { p.r.classList.add('aspetta'); chiama('rispondi', n, r); }, arrendi: () => chiama('arrendi', 0) }, alTermine: (x) => (x === 'ancora' ? giocaIA(mio, suo, livello) : menu()) }); chiama('nuova', conf);
+  const p = apriPartita({ io: 0, mazzi: [mio.carte, suo.carte], nomi: [nome(), suo.nome], ritratti: [Mazzi.volto(mio, S.cat), Mazzi.volto(suo, S.cat)], sfondo: SALE[Mazzi.elementi(mio.carte, S.cat)[0]], arbitro: { rispondi: (n, r) => { p.r.classList.add('aspetta'); chiama('rispondi', n, r); }, arrendi: () => chiama('arrendi', 0) }, alTermine: (x) => (x === 'ancora' ? giocaIA(mio, suo, livello) : menu()) }); chiama('nuova', conf);
 }
 
 // ---- in rete ----
@@ -70,7 +71,7 @@ function ospita(mio) {
   const codice = codiceStanza(); const f = S.filo = creaStanza(codice); const e = schermo(`${testata('La tua stanza')}<div class="pannello stanza"><p>Manda questo codice a chi gioca con te</p><div class="grande-codice">${[...codice].map((c) => `<i>${c}</i>`).join('')}</div><button class="tasto copia">${icona('copia')} <span>Copia codice</span></button><p class="stato">Apro la stanza…</p></div>`, 'rete'); const stato = (t) => { const s = e.querySelector('.stato'); if (s) s.textContent = t; };
   e.onclick = (x) => { if (x.target.closest('.dietro')) { f.chiudi(); S.filo = null; rete(); } else if (x.target.closest('.copia')) navigator.clipboard?.writeText(codice).then(() => stato('Codice copiato. Aspetto l’altro giocatore…'), () => {}); };
   let ospite = null; const via = async () => { const conf = { giocatori: [{ tipo: 'umano', nome: nome(), mazzo: perMotore(mio) }, { tipo: 'umano', nome: ospite.nome, mazzo: ospite.mazzo }], seme: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1 }; f.manda('inizio', { nomi: [nome() === 'Tu' ? 'Avversario' : nome(), ospite.nome], volti: [Mazzi.volto(mio, S.cat), ospite.volto] }); const smista = (r) => { if (r['0']) S.partita?.ricevi(r['0']); if (r['1']) f.manda('pacchetto', { p: r['1'] }); }; const chiama = (...a) => S.motore.chiama(...a).then(smista, (x) => avviso('Il motore si è fermato: ' + x.message, menu)); f.chiama = chiama;
-    apriPartita({ io: 0, nomi: [nome(), ospite.nome], ritratti: [Mazzi.volto(mio, S.cat), ospite.volto], sfondo: SALE[Mazzi.elementi(mio.carte, S.cat)[0]], arbitro: { rispondi: (n, r) => chiama('rispondi', n, r), arrendi: () => chiama('arrendi', 0) }, alTermine: (x) => { if (x === 'ancora') { f.mia = true; f.manda('ancora'); rivincita(f, via); } else menu(); } }); chiama('nuova', conf); }; f.via = via;
+    apriPartita({ io: 0, mazzi: [mio.carte, ospite.mazzo.carte], nomi: [nome(), ospite.nome], ritratti: [Mazzi.volto(mio, S.cat), ospite.volto], sfondo: SALE[Mazzi.elementi(mio.carte, S.cat)[0]], arbitro: { rispondi: (n, r) => chiama('rispondi', n, r), arrendi: () => chiama('arrendi', 0) }, alTermine: (x) => { if (x === 'ancora') { f.mia = true; f.manda('ancora'); rivincita(f, via); } else menu(); } }); chiama('nuova', conf); }; f.via = via;
   f.quando('pronta', () => stato('Aspetto l’altro giocatore…')).quando('errore', (t) => avviso(t, rete)).quando('perso', () => perso()).quando('ciao', async (m) => { const nomi = Array.isArray(m.mazzo?.carte) ? m.mazzo.carte.map(String).slice(0, 60) : []; const v = await S.motore.chiama('valida', nomi, String(m.mazzo?.terreno)); if (!v.ok) { f.manda('rifiuto', { motivo: v.motivo }); return; } ospite = { nome: String(m.nome || 'Avversario').slice(0, 16), mazzo: { carte: nomi, terreno: String(m.mazzo.terreno) }, volto: S.cat[m.volto] ? m.volto : nomi[0] }; suona('victory', { v: 0.4 }); via(); })
     .quando('risposta', (m) => { if (Number.isInteger(m.n)) f.chiama('rispondi', m.n, m.r && typeof m.r === 'object' ? m.r : {}, 1); }).quando('arrendi', () => f.chiama('arrendi', 1)).quando('ancora', () => { f.sua = true; rivincita(f, via); });
 }
@@ -78,7 +79,7 @@ function rivincita(f, via) { if (f.mia && f.sua) { f.mia = f.sua = false; docume
 function perso() { document.querySelector('.velo.attesa')?.remove(); avviso('L’altro giocatore si è scollegato.', menu); }
 function entra(mio, codice) {
   if (!/^[A-Z0-9]{5}$/.test(codice)) return avviso('Il codice ha 5 lettere o numeri.'); const f = S.filo = entraInStanza(codice); const att = el('<div class="velo su attesa"><div class="girella"></div><b>Entro nella stanza…</b></div>'); R.append(att); const fermo = (t) => { att.remove(); f.chiudi(); avviso(t, rete); };
-  f.quando('arrivato', () => f.manda('ciao', presentazione(mio))).quando('errore', fermo).quando('perso', () => perso()).quando('rifiuto', (m) => fermo('Il tuo mazzo non è valido: ' + m.motivo)).quando('inizio', (m) => { document.querySelectorAll('.velo.attesa').forEach((x) => x.remove()); apriPartita({ io: 1, nomi: [String(m.nomi[0]), nome()], ritratti: m.volti, sfondo: SALE[Mazzi.elementi(mio.carte, S.cat)[0]], arbitro: { rispondi: (n, r) => f.manda('risposta', { n, r }), arrendi: () => f.manda('arrendi') }, alTermine: (x) => { if (x === 'ancora') { f.mia = true; f.manda('ancora'); rivincita(f); } else menu(); } }); }).quando('pacchetto', (m) => S.partita?.ricevi(m.p)).quando('ancora', () => { f.sua = true; });
+  f.quando('arrivato', () => f.manda('ciao', presentazione(mio))).quando('errore', fermo).quando('perso', () => perso()).quando('rifiuto', (m) => fermo('Il tuo mazzo non è valido: ' + m.motivo)).quando('inizio', (m) => { document.querySelectorAll('.velo.attesa').forEach((x) => x.remove()); apriPartita({ io: 1, mazzi: [mio.carte], nomi: [String(m.nomi[0]), nome()], ritratti: m.volti, sfondo: SALE[Mazzi.elementi(mio.carte, S.cat)[0]], arbitro: { rispondi: (n, r) => f.manda('risposta', { n, r }), arrendi: () => f.manda('arrendi') }, alTermine: (x) => { if (x === 'ancora') { f.mia = true; f.manda('ancora'); rivincita(f); } else menu(); } }); }).quando('pacchetto', (m) => S.partita?.ricevi(m.p)).quando('ancora', () => { f.sua = true; });
 }
 
 // ---- mazzi ----
