@@ -9,9 +9,9 @@ export { blocco, C, corolla, cristallo, disco, massa, misto, PI, poligono, ruota
 
 // ---- disegni sulla pelle: forme piatte a bordo netto che seguono la superficie ----
 /* `bordo(a)` dà il contorno (stellato attorno al centro) nel piano del volto; il disegno viene posato sulla pelle */
-export function adesivo(m, x, y, bordo, { c = '#2a1c22', b = null, alza = 0.006, n = 26, anelli = 3, luce = 0, lucido = 0, mat = 'liscio', posa = null } = {}) {
+export function adesivo(m, x, y, bordo, { c = '#2a1c22', b = null, alza = 0.006, n = 26, anelli = 3, luce = 0, lucido = 0, mat = 'liscio', posa = null, rovescio = false } = {}) {
   const pos = [], nor = [], idx = [], P = posa || ((X, Y) => m.davanti(X, Y)), punto = (X, Y) => { const p = P(X, Y), q = m.normale(...p); pos.push(p[0] + q[0] * alza, p[1] + q[1] * alza, p[2] + q[2] * alza); nor.push(...q); }; punto(x, y);
-  for (let k = 1; k <= anelli; k++) for (let i = 0; i < n; i++) { const [u, v] = bordo(i / n * 2 * PI), t = k / anelli; punto(x + u * t, y + v * t); } for (let i = 0; i < n; i++) { const j = (i + 1) % n; idx.push(0, 1 + i, 1 + j); for (let k = 0; k < anelli - 1; k++) { const o = 1 + k * n; idx.push(o + i, o + n + i, o + n + j, o + i, o + n + j, o + j); } }
+  for (let k = 1; k <= anelli; k++) for (let i = 0; i < n; i++) { const [u, v] = bordo(i / n * 2 * PI), t = k / anelli; punto(x + u * t, y + v * t); } for (let i = 0; i < n; i++) { const j = (i + 1) % n; idx.push(0, 1 + i, 1 + j); for (let k = 0; k < anelli - 1; k++) { const o = 1 + k * n; idx.push(o + i, o + n + i, o + n + j, o + i, o + n + j, o + j); } } if (rovescio) idx.reverse();
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); m.metti(g, { c, b, macchia: 0, luce, lucido, mat });
 }
 /* una linea d'inchiostro posata sulla pelle, che si assottiglia alle punte */

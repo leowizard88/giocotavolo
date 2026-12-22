@@ -9,7 +9,7 @@ import { Creatura, haCreatura, larghezza } from './creatura.js';
 import { Tavoletta } from './tavoletta.js';
 import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
 
-const FILA = [2.75, -2.18], SC = 1, SS = 1;
+const FILA = [2.75, -2.18], SC = 0.74, SS = 0.94; // SC: quanto sono grandi le creature sul campo
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const numero = (uid) => ((uid * 2654435761) >>> 0) / 4294967296;
 
@@ -99,7 +99,7 @@ export class Tavolo {
 
   // ---- tavolette ----
   async nuovaFigura(tipo, dati, g, lane) {
-    const nome = dati.nome, c = CARTE[nome] || {}; const come = { elemento: c.e, fase: numero(dati.uid) * 6.28, leggendaria: c.l }, v = tipo === 'creatura' && haCreatura(nome) ? new Creatura(nome, come) : new Tavoletta(tipo, come); await v.dipingi(nome);
+    const nome = dati.nome, c = CARTE[nome] || {}; const come = { elemento: c.e, fase: numero(dati.uid) * 6.28, leggendaria: c.l }, v = haCreatura(nome) ? new Creatura(nome, come) : new Tavoletta(tipo, come); await v.dipingi(nome);
     if (this.figure.has(dati.uid)) { v.libera(); return this.figure.get(dati.uid); }
     if (v.modello) v.lato = g === this.io ? 1 : -1;
     const r = new THREE.Group(), p = v.o, s = tipo === 'creatura' ? SC : SS; p.scale.setScalar(s); r.add(p); const om = v.modello ? ombraTonda(v.raggio * 3.3, v.raggio * 1.7) : ombra(v.larg * 3.1, 1.5); om.position.set(v.modello ? 0.04 : 0.1, 0.012, v.modello ? 0 : 0.12); r.add(om);
@@ -136,7 +136,7 @@ export class Tavolo {
     f.g = g; f.lane = lane; f.presa.userData.g = g; this.stato(f, dati);
   }
   stato(f, d) {
-    const st = d.stati || [], kw = d.keyword || [], ha = (x) => st.includes(x) || kw.includes(x); f.u.grigio.value = ha('Pacifizzata') || ha('Imprigionata') ? 0.75 : 0; f.u.vita.value = f.tipo === 'creatura' && !ha('Pacifizzata') ? 1 : 0;
+    const st = d.stati || [], kw = d.keyword || [], ha = (x) => st.includes(x) || kw.includes(x); f.u.grigio.value = ha('Pacifizzata') || ha('Imprigionata') ? 0.75 : 0; f.u.vita.value = !ha('Pacifizzata') ? 1 : 0; if (f.tipo === 'struttura') f.v.abitata?.(d.coperte?.length);
     f.u.velo.value = ha('Furtivo') ? 0.72 : 1; f.u.tinta.value.set(ha('Furtivo') ? '#b9c4ff' : ha('Pacifizzata') ? '#d8d2f0' : '#ffffff'); f.u.mal.value = d.mal ? 0.8 : 1;
   }
 
