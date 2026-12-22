@@ -11,7 +11,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 
 ## Glossario (parole chiave definite una volta)
 
-- **Identità di mana** — Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.
+- **Identità di mana** — Gli elementi nei pallini elementali del costo (per i Terreni: gli elementi prodotti). Una creatura può stare solo su un Terreno che produce almeno un elemento della sua identità, salvo eccezioni scritte sulla carta (Bonosmaitropekia, Radura, Viadotto qualunque, Sentiero dei miracoli, Marino su Terreno Marino). Le carte con solo costo generico hanno identità generica e possono stare ovunque.
 - **Coperto / scoperta** — Una creatura coperta è dentro una Struttura nella sua lane: non attacca, non difende e non può essere bersaglio di nulla (né attacchi, né Magie, né abilità, né effetti benefici propri). È immune anche agli effetti globali e non mirati, inclusi aure e benefici globali: gli effetti globali colpiscono solo le creature scoperte. La toccano solo gli effetti che riguardano esplicitamente la creatura coperta da quella Struttura e i sacrifici o costi scelti dal suo controllore dove il testo lo dice. Ogni Struttura ospita una sola creatura (capienza 1), salvo Bordello immane che ospita fino a due Omini. Entrare o uscire non costa mana: usa solo l'azione di spostamento del turno, in fase Principale o Secondaria, salvo effetti che dicono diversamente (Depressa paga il costo di evocazione per uscire; Studia e Patto di sangue bloccano l'uscita). Se la Struttura viene distrutta o lascia il campo, la creatura coperta si scopre nella stessa lane.
 - **Difensiva** — Tipo di Struttura: va distrutta con 3 colpi invece di 2. Un colpo è un singolo evento di danno di qualsiasi entità.
 - **Trascendenza** — Contro un attaccante con Trascendenza possono difendere solo creature con Trascendenza. Una creatura con Trascendenza può difendere contro qualunque attaccante. Solo creature con Trascendenza possono attaccare la lane di Giardini superiori.
@@ -81,39 +81,14 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Credente** — Stato della Fede dopo 2 turni del proprietario senza distruzioni in quella lane. Vedi Fede.
 - **Devoto** — Stato della Fede dopo 3 turni totali del proprietario senza distruzioni in quella lane. Vedi Fede.
 - **Bioguerriero** — Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot.
-- **Radura** — Il Terreno iniziale di ogni mazzo. Ogni mazzo contiene esattamente una Radura, dell'elemento che vuoi, e conta tra le 30 carte. Produce 2 mana di quell'elemento, ha 2 slot Struttura e nessun testo. In campo è un Terreno come gli altri: si può sostituire (regolamento 1.7 e 4.4).
+- **Radura** — Il Terreno iniziale di ogni mazzo, uguale per tutti. Ogni mazzo contiene esattamente una Radura, che conta tra le 30 carte. In fase Produzioni produce 2 mana di un elemento a tua scelta, diverso ogni volta se vuoi; ha 2 slot Struttura e ospita creature di qualsiasi identità di mana. In campo è un Terreno come gli altri: si può sostituire (regolamento 1.7 e 4.4).
 
 ## Carte
 
-### Radura di sangue
-Terreno · produce 2 Sangue, 2 slot Struttura · stato: definitiva
-
-
-
-### Radura di luce
-Terreno · produce 2 Luce, 2 slot Struttura · stato: definitiva
-
-
-
-### Radura meccanica
-Terreno · produce 2 Meccanico, 2 slot Struttura · stato: definitiva
-
-
-
-### Radura della mente
-Terreno · produce 2 Mente, 2 slot Struttura · stato: definitiva
-
-
-
-### Radura botanica
-Terreno · produce 2 Botanico, 2 slot Struttura · stato: definitiva
-
-
-
-### Radura generica
+### Radura
 Terreno · produce 2 Generico, 2 slot Struttura · stato: definitiva
 
-
+In fase Produzioni, produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
 
 ### Praterie
 Terreno · produce 2 Botanico, 3 slot Struttura · stato: definitiva

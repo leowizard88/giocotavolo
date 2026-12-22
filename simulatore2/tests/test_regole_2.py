@@ -132,7 +132,7 @@ def test_2_6_e_fra_le_azioni_legali_e_le_riduzioni_di_costo_non_contano():
     from paesaggio.azioni import Azione, applica, azioni_legali
     from paesaggio.carte import tutte  # noqa: F401
     p = in_secondaria({"Mente": 3})
-    p.metti_terreno(0, 0, CARTE["Radura della mente"])
+    p.metti_terreno(0, 0, CARTE["Radura"])
     p.metti_creatura(0, 0, CARTE["Sentinella metaforica"])   # le carte Mente costano 1 mana generico in meno
     assert Azione("pesca_pagata") not in azioni_legali(p, 0)
     aggiungi_mana(p, 0, {"Mente": 1})

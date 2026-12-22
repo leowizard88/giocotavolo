@@ -10,7 +10,7 @@ from paesaggio.carte.registro import riduzione_costo
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import abilita, campo, keyword
-from paesaggio.regole.mana import aggiungi_mana
+from paesaggio.regole.mana import aggiungi_mana, produzione_stampata
 from paesaggio.regole.pila import risolvi_cima
 from test_carte_botanico_pool import base, copri, crea, gioca, mana, struttura
 
@@ -477,7 +477,7 @@ def terreno_nuovo(p, g, lane, nome):
 def produce(p, g, lane):
     t = p.giocatori[g].lane[lane].terreno
     return emetti(p, Evento("produzione_terreno", {"giocatore": g, "lane": lane, "terreno": t,
-                                                   "mana": dict(t.carta.produzione)})).dati["mana"]
+                                                   "mana": produzione_stampata(p, t)})).dati["mana"]
 
 
 def test_giardini_superiori_mantenimento_2_piu_1_per_struttura_o_si_distrugge():
@@ -569,9 +569,8 @@ def test_cittadella_d_argento_rende_incorruttibili_le_generiche_scoperte():
 
 def test_frutteto_del_tutto_produce_2_mana_a_scelta_e_ospita_qualsiasi_identita():
     p = base(); terreno_nuovo(p, 0, 0, "Frutteto del tutto")
-    p.scegli = lambda p, g, tema, opzioni: "Sangue" if tema == "colore" else opzioni[0]
+    p.scegli = lambda p, g, tema, opzioni: "Sangue" if tema == "produce" else opzioni[0]
     assert {k: v for k, v in produce(p, 0, 0).items() if v} == {"Sangue": 2}      # 2 mana in tutto, non 2 in più
-    assert 0 in campo.lane_legali(p, 0, CARTE["Drago marino"]) or True
     assert 0 in campo.lane_legali(p, 0, CARTE["Botanico zombie"])
 
 

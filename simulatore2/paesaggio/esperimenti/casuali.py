@@ -28,9 +28,9 @@ def colori(gruppo):
     return frozenset() if gruppo == GENERICO else frozenset(gruppo.split("+"))
 
 
-def radura_di(elemento, carte):
-    """La Radura di quell'elemento (1.7)."""
-    return min(c.nome for c in carte.values() if c.iniziale and not c.fuori_mazzo and elemento in c.produzione)
+def nome_radura(carte):
+    """La Radura, uguale per tutti i mazzi (1.7)."""
+    return min(c.nome for c in carte.values() if c.iniziale and not c.fuori_mazzo)
 
 
 def candidati(gruppo, carte):
@@ -94,12 +94,12 @@ def richiesta_di_mana(nomi, carte):
 
 
 def _terreni_misti(suoi, terreni, altre_carte, carte, k, rng, valori, fonti_minime=0):
-    """k Terreni divisi fra i colori in proporzione ai costi del mazzo (metodo D'Hondt), Radura compresa: comincia dal
-    colore più richiesto. Un Terreno su quattro è libero, come farebbe chi vuole una carta per il suo testo.
-    Prima di tutto ogni colore ha `fonti_minime` Terreni suoi."""
+    """k Terreni divisi fra i colori in proporzione ai costi del mazzo (metodo D'Hondt), Radura compresa: dà ogni colore,
+    ma uno per turno, e nel conto vale per il più richiesto. Un Terreno su quattro è libero, come farebbe chi vuole una
+    carta per il suo testo. Prima di tutto ogni colore ha `fonti_minime` Terreni suoi."""
     chiede = richiesta_di_mana(altre_carte, carte)
     primo = max(sorted(suoi), key=lambda e: chiede[e])
-    scelti, fonti = [radura_di(primo, carte)], Counter({primo: 1})
+    scelti, fonti = [nome_radura(carte)], Counter({primo: 1})
     ordine = _estrai(rng, terreni, valori)
     while len(scelti) < k:
         scoperti = [e for e in sorted(suoi) if fonti[e] < fonti_minime]
@@ -142,7 +142,7 @@ def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0, radura=
                                  min(2, k // len(colori(gruppo))) if minimo else 0)
         return scelti + resto, scelti[0]
     if radura:
-        iniziale = radura_di(gruppo, carte)
+        iniziale = nome_radura(carte)
         nomi = [iniziale] + [c.nome for c in _estrai(rng, terreni, valori)[:k - 1]]
         return _aggiungi_carte(nomi, altre, rng, n, k, valori), iniziale
     if gruppo != GENERICO or max_iniziale:
@@ -326,7 +326,7 @@ def valori_competitivi(partite, gruppi=GRUPPI):
 def mazzo_migliore(valori, gruppo, carte, terreni=7, creature=12, n=30):
     """(nomi, Terreno iniziale): la Radura e le carte di valore più alto, con almeno `creature` creature."""
     ordine = [v for v in sorted(valori, key=lambda v: (-v.punti, v.nome)) if not carte[v.nome].iniziale]
-    nomi = [radura_di(gruppo, carte)]
+    nomi = [nome_radura(carte)]
     nomi += [v.nome for v in ordine if carte[v.nome].tipo == "Terreno"][:terreni - 1]
     altre = [v.nome for v in ordine if carte[v.nome].tipo != "Terreno"]
 

@@ -70,7 +70,7 @@ def descrivi_carta(c):
             "attacco": c.attacco, "vita": c.vita, "produzione": dict(c.produzione), "slot": c.slot,
             "sottotipi": list(c.sottotipi), "testo": c.testo, "identita": sorted(c.identita),
             "keyword": sorted(c.keyword_stampate), "leggendaria": c.leggendaria, "difensiva": c.difensiva,
-            "iniziale": c.iniziale,
+            "iniziale": c.iniziale, "a_scelta": c.elemento_a_scelta,
             "token": c.fuori_mazzo, "copie": 1 if c.leggendaria or c.tipo in ("Terreno", "Struttura") else 4}
 
 
@@ -133,7 +133,7 @@ TEMI = {
                                          "vita": "Perdi 3 vita per ciascuna"}),
     "carta": ("Quale carta prendi?", {}),
     "cerca_nel_mazzo": ("Che cosa cerchi nel mazzo?", {}), "contratto": ("Che cosa cerchi nel mazzo?", {}),
-    "colore": _ELEMENTO, "elemento": _ELEMENTO,
+    "colore": _ELEMENTO,
     "comitato": ("Chi forma il Comitato?", {}),
     "copia": ("Copi l'azione, senza pagare altri vegetali?", {True: "Copia", False: "Non copiare"}),
     "converti": ("Quanto mana converti in vegetali?", {}),
@@ -154,6 +154,7 @@ TEMI = {
                                     "rianima": "Rianima un Omino dal tuo cimitero"}),
     "organigramma": ("Chi entra nella Struttura?", {}),
     "ostruisci": ("Quale carta gli fai scartare?", {}),
+    "produce": ("che mana produce?", {}),                                # preceduto dal nome del Terreno (4.3)
     "reliquia": ("Scegli una reliquia", {}),
     "rovine": ("Fine del turno: scegli", {"vita": "Perdi 2 vita", "creatura": "Distruggi una tua creatura",
                                          "struttura": "Distruggi una tua Struttura"}),
@@ -413,9 +414,32 @@ class Sessione:
             return self.ia[g].scegli(p, g, tema, opzioni)
         if len(opzioni) == 1:
             return opzioni[0]
+        if tema == "produce":
+            return self._scegli_elemento(p, g, opzioni)
         r = self._chiedi(g, {"tipo": "scelta", "tema": tema, "titolo": TEMI.get(tema, ("Scegli",))[0], "opzioni": [self._opzione(p, tema, g, o) for o in opzioni]})
         i = r.get("scelta")
         return opzioni[i] if isinstance(i, int) and 0 <= i < len(opzioni) else opzioni[0]
+
+    def _scegli_elemento(self, p, g, elementi):
+        """Regola 4.3: un Terreno con l'elemento a scelta. Si chiede solo se le carte della persona usano più di un
+        elemento, oppure sempre con "Chiedimi sempre"."""
+        servono = self._elementi_utili(p, g)
+        if len(servono) < 2 and not self.sempre[g]:
+            return next((e for e in elementi if e in servono), elementi[0])
+        lane = p.effetti["lane_che_produce"]
+        carta = p.giocatori[g].lane[lane].terreno.carta.nome
+        r = self._chiedi(g, {"tipo": "scelta", "tema": "produce", "titolo": f"{carta}: {TEMI['produce'][0]}", "carta": carta,
+                             "lane": lane, "opzioni": [{"testo": e, "serve": e in servono} for e in elementi]})
+        i = r.get("scelta")
+        return elementi[i] if isinstance(i, int) and 0 <= i < len(elementi) else elementi[0]
+
+    @staticmethod
+    def _elementi_utili(p, g):
+        """Gli elementi che le carte di g possono pagare, ovunque siano: di che cosa è fatto il proprio mazzo si sa."""
+        x = p.giocatori[g]
+        carte = [o.carta for ln in x.lane for o in (ln.terreno, *ln.strutture, *ln.creature) if o is not None]
+        carte += [o.carta for o in x.reliquiario] + x.mano + x.mazzo + x.cimitero
+        return {e for c in carte for e in c.costo if e != "Generico"} | {e for c in carte for _, e in _PAGA.findall(c.testo)}
 
     def _opzione(self, p, tema, g, o):
         if isinstance(o, tuple) and len(o) == 2 and o[0] in (0, 1) and hasattr(o[1], "uid"):

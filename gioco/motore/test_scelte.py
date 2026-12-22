@@ -160,6 +160,56 @@ def test_3_2_chiedimi_sempre_chiede_anche_allora():
     assert d["tema"] == "pagamento"
 
 
+# ---- 4.3: l'elemento della Radura -----------------------------------------------------------------------------------------
+
+def radura(elementi, sempre=False, altro=None):
+    """Fase Produzioni di chi ha la Radura e un mazzo di quegli elementi: (sessione, chi è di turno, prima domanda)."""
+    s, g = tavolo("produzioni")
+    p = s.p
+    s.sempre[g] = sempre
+    for i, nome in enumerate(["Radura", altro, None]):
+        p.giocatori[g].lane[i].terreno = None
+        if nome:
+            p.metti_terreno(g, i, s.carte[nome]).dati["entrato_turno"] = 0
+    p.giocatori[g].mazzo = [s.carte[carte_da(s.carte, e)] for e in elementi for _ in range(4)]
+    p.giocatori[g].cimitero = []
+    return s, g, parti(s)
+
+
+def test_4_3_con_un_mazzo_di_due_elementi_la_persona_sceglie_a_ogni_turno():
+    s, g, d = radura(["Luce", "Mente"])
+    assert (d["tipo"], d["tema"], d["g"], d["carta"], d["lane"]) == ("scelta", "produce", g, "Radura", 0)
+    assert d["titolo"] == "Radura: che mana produce?"
+    assert [o["testo"] for o in d["opzioni"]] == ["Sangue", "Luce", "Meccanico", "Mente", "Botanico"]
+    assert [o["testo"] for o in d["opzioni"] if o["serve"]] == ["Luce", "Mente"]
+    s.rispondi(d["n"], {"scelta": 3})
+    s.avanza()
+    assert s.p.giocatori[g].mana == {"Mente": 2}
+
+
+def test_4_3_se_serve_un_elemento_solo_lo_produce_da_se():
+    s, g, d = radura(["Meccanico"])
+    assert d.get("tema") != "produce"
+    assert s.p.giocatori[g].mana == {"Meccanico": 2}
+
+
+def test_4_3_chiedimi_sempre_chiede_anche_allora():
+    s, g, d = radura(["Meccanico"], sempre=True)
+    while d["tipo"] == "risposta":
+        s.rispondi(d["n"], {"passa": True})
+        d = s.avanza()["domanda"]
+    assert d["tema"] == "produce" and [o["testo"] for o in d["opzioni"] if o["serve"]] == ["Meccanico"]
+
+
+def test_4_3_ogni_terreno_a_scelta_ha_la_sua_domanda_con_il_suo_nome():
+    s, g, d = radura(["Luce", "Mente"], altro="Frutteto del tutto")
+    assert (d["carta"], d["lane"]) == ("Radura", 0)
+    s.rispondi(d["n"], {"scelta": 1})
+    d = s.avanza()["domanda"]
+    assert (d["tema"], d["carta"], d["lane"]) == ("produce", "Frutteto del tutto", 1)
+    assert d["vista"]["giocatori"][g]["mana"] == {"Luce": 2}            # si sceglie sapendo il mana che c'è già
+
+
 # ---- 6.3 ----------------------------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("fa_mana", [True, False])

@@ -125,9 +125,9 @@ def test_4_4_esempio_del_regolamento_praterie_si_mercato_e_landa_laida_no():
     assert p.giocatori[0].cimitero == [CARTE["Campo agricolo"]] and p.giocatori[0].terreno_giocato
 
 
-def test_4_4_una_radura_si_sostituisce_e_il_nuovo_terreno_produce_dal_turno_dopo():
+def test_4_4_la_radura_si_sostituisce_e_il_nuovo_terreno_produce_dal_turno_dopo():
     p = in_principale(partita_vuota())
-    terreno(p, 0, 0, "Radura botanica")
+    terreno(p, 0, 0, "Radura")
     p.metti_creatura(0, 0, CARTE["Maiale"])
     p.giocatori[0].lane[0].counter["Prova"] = 2
     p.giocatori[0].lane[0].fede = {"stadio": 2, "distrutto": False}
@@ -155,7 +155,7 @@ def test_4_4_con_una_trappola_il_nuovo_terreno_non_puo_essere_aperto():
 
 def test_4_4_monastero_accetta_una_sola_creatura_scoperta():
     p = in_principale(partita_vuota())
-    terreno(p, 0, 0, "Radura generica")
+    terreno(p, 0, 0, "Radura")
     s = p.metti_struttura(0, 0, CARTE["Granaio"])
     a, b = p.metti_creatura(0, 0, CARTE["Soldato di pietra"]), p.metti_creatura(0, 0, CARTE["Soldato di pietra"])
     with pytest.raises(AzioneIllegale, match="4.4"):

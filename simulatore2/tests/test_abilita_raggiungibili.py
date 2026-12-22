@@ -146,7 +146,7 @@ def test_7_29_senza_creature_con_una_lane_legale_risveglio_non_si_attiva_e_non_s
     cr.keyword.add("Risveglio")
     p.giocatori[0].cimitero = [CARTE["Emorragia"], CARTE["Maiale"]]
     for i in range(3):
-        p.metti_terreno(0, i, CARTE["Radura di sangue"])         # il Maiale è Botanico: nessuna lane legale
+        p.metti_terreno(0, i, CARTE["Fiume di sangue"])          # il Maiale è Botanico: nessuna lane legale
     assert not [a for a in azioni_legali(p, 0) if a.nome == "Risveglio"]
     from paesaggio.regole import abilita
     with pytest.raises(AzioneIllegale):
@@ -197,7 +197,7 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
     p.giocatori[0].mano.append(c)
     for n in ("Omino bianco", "Omino bianco", "Omino bianco", *(["Akranos sovrano dei cieli"] if not c.leggendaria else [])):
         p.metti_creatura(0, 2, CARTE[n])
-    p.giocatori[0].mazzo += [CARTE[n] for n in ("Emorragia", "Statua di sangue", "Radura di luce")]
+    p.giocatori[0].mazzo += [CARTE[n] for n in ("Emorragia", "Statua di sangue", "Laghetto celeste")]
     p.giocatori[0].cimitero.append(CARTE["Granaio"])
     if nome == "Ripristino del Paesaggio":                       # la foto si fa alla fine del turno precedente
         p.effetti["snapshot_lane"] = {0: p.copia().giocatori[0].lane}

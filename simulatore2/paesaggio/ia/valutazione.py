@@ -27,7 +27,7 @@ def _terreno(ln, gio):
     """Il Terreno vale per il mana che dà: di più se la mano lo richiede, di meno se è di un elemento inutile."""
     s = 1.0
     for elemento, n in ln.produzione:
-        s += n * (1.3 if elemento in gio.elementi_mano or not gio.elementi_mano else 0.8)
+        s += n * (1.3 if ln.a_scelta or elemento in gio.elementi_mano or not gio.elementi_mano else 0.8)
     return s
 
 

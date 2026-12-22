@@ -31,6 +31,7 @@ class VistaStruttura:
 class VistaLane:
     terreno: object                         # nome o None
     produzione: tuple = ()                  # coppie (elemento, quantità) stampate sul Terreno
+    a_scelta: bool = False                  # il mana del Terreno è di un elemento scelto ogni volta (4.3)
     strutture: tuple = ()
     creature: tuple = ()
     creature_coperte: int = 0               # solo per l'avversario: quante, non quali
@@ -88,6 +89,7 @@ def _lane(p, ln, mia):
     return VistaLane(
         terreno=ln.terreno.carta.nome if ln.terreno is not None else None,
         produzione=tuple(sorted(ln.terreno.carta.produzione.items())) if ln.terreno is not None else (),
+        a_scelta=ln.terreno is not None and ln.terreno.carta.elemento_a_scelta,
         strutture=tuple(VistaStruttura(s.uid, s.carta.nome, max(0, campo.colpi_necessari(s, p) - s.colpi),
                                        len(s.coperte), s.capienza) for s in ln.strutture),
         creature=creature,

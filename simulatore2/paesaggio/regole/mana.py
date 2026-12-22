@@ -1,5 +1,5 @@
 """Sezione 3: mana, risorse; regola 4.3 (produzione)."""
-from ..dati import GENERICO
+from ..dati import ELEMENTI, GENERICO
 from ..errori import AzioneIllegale
 from ..eventi import DOPO_EVENTO, Evento, emetti
 from .preparazione import controlla_fine
@@ -246,19 +246,31 @@ def _applica_rampa(p, g, prima):
         troppo -= 1
 
 
+def produzione_stampata(p, t):
+    """Il mana scritto sul Terreno, prima degli altri effetti. Se l'elemento è a scelta, si sceglie adesso (4.3)."""
+    mana = dict(t.carta.produzione)
+    if t.carta.elemento_a_scelta and mana.get(GENERICO):
+        from .abilita import scegli
+        elemento = scegli(p, t.controllore, "produce", ELEMENTI)
+        mana[elemento] = mana.get(elemento, 0) + mana.pop(GENERICO)
+    return mana
+
+
 def produci(p, g):
-    """Regola 4.3: producono i Terreni già in campo all'inizio del turno."""
+    """Regola 4.3: producono i Terreni già in campo all'inizio del turno. Quelli con l'elemento a scelta per ultimi: chi
+    sceglie sa già quanto mana ha dagli altri."""
     senza = p.effetti.get("senza_produzione", {})
     if senza.get(g, 0) > 0:                            # un effetto a durata: questa fase Produzioni è saltata
         senza[g] -= 1
         return
     prima = dict(p.giocatori[g].mana)
-    for i, ln in enumerate(p.giocatori[g].lane):
-        t = ln.terreno
-        if t is None or t.dati.get("entrato_turno", -1) >= p.turno:
-            continue
+    pronti = [(i, ln.terreno) for i, ln in enumerate(p.giocatori[g].lane)
+              if ln.terreno is not None and ln.terreno.dati.get("entrato_turno", -1) < p.turno]
+    for i, t in sorted(pronti, key=lambda x: (x[1].carta.elemento_a_scelta, x[0])):
+        p.effetti["lane_che_produce"] = i
         e = emetti(p, Evento("produzione_terreno",
-                             {"giocatore": g, "lane": i, "terreno": t, "mana": dict(t.carta.produzione)}))
+                             {"giocatore": g, "lane": i, "terreno": t, "mana": produzione_stampata(p, t)}))
         aggiungi_mana(p, g, e.dati["mana"])
+    p.effetti.pop("lane_che_produce", None)
     if p.formato.rampa:
         _applica_rampa(p, g, prima)

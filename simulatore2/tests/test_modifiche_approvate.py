@@ -7,7 +7,7 @@ import pytest
 
 from aiuti import CARTE, CREATURE_BOTANICO, partita_vuota
 from paesaggio.config import FormatoPartita
-from paesaggio.dati import ELEMENTI, carica_carte
+from paesaggio.dati import carica_carte
 from paesaggio.errori import AzioneIllegale
 from paesaggio.esperimenti.proposta import applica_proposta
 from paesaggio.eventi import Evento, emetti
@@ -16,15 +16,13 @@ from paesaggio.regole.campo import attacco, vita_massima
 from paesaggio.regole.preparazione import prepara_partita, valida_mazzo
 
 CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2")
-RADURE = {"Radura di sangue": "Sangue", "Radura di luce": "Luce", "Radura meccanica": "Meccanico",
-          "Radura della mente": "Mente", "Radura botanica": "Botanico", "Radura generica": "Generico"}
 TESTI = {"Big EB 7600", "Omino divertente", "Pianura lancinante", "Fiume di sangue"}
 TESTI_REGOLAMENTO = {"Obliterare", "Necronegoziare", "Manipolazione", "Becchino Benson", "Miracolo", "Banca di mana",
                      "Banca della memoria", "Omino obeso", "Giocattolo eterno", "Kit di disassemblaggio"}
 RIPETE_PRODUZIONE = {"Ominopoli", "Frutteto del tutto", "Sentiero dei miracoli"}
 
 
-def mazzo(radura="Radura botanica", altri=("Praterie",)):
+def mazzo(radura="Radura", altri=("Praterie",)):
     nomi = ([radura] if radura else []) + list(altri)
     for n in CREATURE_BOTANICO:
         nomi += [n] * 4
@@ -62,7 +60,7 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
     with open(os.path.join(CAMPAGNA, "proposte", "r5noM.json"), encoding="utf-8") as f:
         proposta = json.load(f)
     atteso = applica_proposta(prima, proposta)[0]
-    assert set(CARTE) - set(atteso) == set(RADURE)
+    assert {c.nome for c in CARTE.values()} - set(atteso) == {"Radura"}
     for nome, c in atteso.items():
         if nome != c.nome:                                  # un alias: la carta è già controllata col suo nome
             continue
@@ -72,14 +70,6 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
             ora = dataclasses.replace(ora, testo=c.testo)
         for campo_ in dataclasses.fields(c):
             assert getattr(ora, campo_.name) == getattr(c, campo_.name), (nome, campo_.name)
-
-
-def test_le_sei_radure_2_mana_2_slot_nessun_testo():
-    assert {c.nome for c in CARTE.values() if c.iniziale} == set(RADURE)
-    for nome, e in RADURE.items():
-        c = CARTE[nome]
-        assert (c.tipo, c.produzione, c.slot, c.testo, c.fuori_mazzo) == ("Terreno", {e: 2}, 2, "", False)
-    assert set(RADURE.values()) == set(ELEMENTI) | {"Generico"}
 
 
 @pytest.mark.parametrize("nome", sorted(RIPETE_PRODUZIONE))
@@ -96,20 +86,20 @@ def test_1_4_ogni_mazzo_contiene_esattamente_una_radura():
     with pytest.raises(AzioneIllegale, match="Radura"):
         valida_mazzo(mazzo(None, ("Praterie", "Mercato")), CARTE, f)
     with pytest.raises(AzioneIllegale, match="Radura"):
-        valida_mazzo(mazzo("Radura botanica", ("Radura di luce",)), CARTE, f)
+        valida_mazzo(mazzo("Radura", ("Radura",)), CARTE, f)
     valida_mazzo(mazzo(None, ("Praterie", "Mercato")), CARTE, dataclasses.replace(f, radura=False))
 
 
 def test_1_7_si_comincia_dalla_radura_e_solo_da_quella():
     f = FormatoPartita()
-    p = prepara_partita(f, CARTE, (mazzo(), mazzo()), (("Radura botanica", 0), ("Radura botanica", 2)), 5)
-    assert p.giocatori[0].lane[0].terreno.carta.nome == "Radura botanica"
-    assert p.giocatori[1].lane[2].terreno.carta.nome == "Radura botanica"
+    p = prepara_partita(f, CARTE, (mazzo(), mazzo()), (("Radura", 0), ("Radura", 2)), 5)
+    assert p.giocatori[0].lane[0].terreno.carta.nome == "Radura"
+    assert p.giocatori[1].lane[2].terreno.carta.nome == "Radura"
     for g in p.giocatori:
         assert not any(c.iniziale for c in g.mazzo + g.mano)
         assert len(g.mazzo) + len(g.mano) == 29
     with pytest.raises(AzioneIllegale, match="1.7"):
-        prepara_partita(f, CARTE, (mazzo(), mazzo()), (("Praterie", 0), ("Radura botanica", 2)), 5)
+        prepara_partita(f, CARTE, (mazzo(), mazzo()), (("Praterie", 0), ("Radura", 2)), 5)
 
 
 # ---- i quattro testi ----

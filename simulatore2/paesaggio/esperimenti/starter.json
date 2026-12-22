@@ -1,8 +1,8 @@
 {
  "Botanico": {
-  "terreno": "Radura botanica",
+  "terreno": "Radura",
   "carte": {
-   "Radura botanica": 1,
+   "Radura": 1,
    "Boschi di sempricerna": 1,
    "Campi giurati": 1,
    "Cava di cristalli": 1,
@@ -29,9 +29,9 @@
   }
  },
  "Mente": {
-  "terreno": "Radura della mente",
+  "terreno": "Radura",
   "carte": {
-   "Radura della mente": 1,
+   "Radura": 1,
    "Cava di cristalloidi": 1,
    "Citta del risentimento": 1,
    "Lago di ghiacciavite": 1,
@@ -60,9 +60,9 @@
   }
  },
  "Sangue": {
-  "terreno": "Radura di sangue",
+  "terreno": "Radura",
   "carte": {
-   "Radura di sangue": 1,
+   "Radura": 1,
    "Campi di fango": 1,
    "Caveau sinistro": 1,
    "Festa delle baccanti": 1,
@@ -90,9 +90,9 @@
   }
  },
  "Luce": {
-  "terreno": "Radura di luce",
+  "terreno": "Radura",
   "carte": {
-   "Radura di luce": 1,
+   "Radura": 1,
    "Luria (Citta)": 1,
    "Monastero di W.B.": 1,
    "Monti dei miracoli": 1,
@@ -123,9 +123,9 @@
   }
  },
  "Meccanico": {
-  "terreno": "Radura meccanica",
+  "terreno": "Radura",
   "carte": {
-   "Radura meccanica": 1,
+   "Radura": 1,
    "Big EB 7600": 1,
    "Centrale di produzione R-13": 1,
    "Sentiero dei miracoli": 1,
@@ -149,9 +149,9 @@
   }
  },
  "Omini": {
-  "terreno": "Radura della mente",
+  "terreno": "Radura",
   "carte": {
-   "Radura della mente": 1,
+   "Radura": 1,
    "Agorà dell'agape": 1,
    "Cava di cristalloidi": 1,
    "Citta del risentimento": 1,

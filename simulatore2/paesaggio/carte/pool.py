@@ -568,7 +568,7 @@ def _pioggia():
     def piazzata(p, inc, ev):
         if ev.dati["incantesimo"] is not inc:
             return
-        produce = [k for k, v in ev.dati["terreno"].carta.produzione.items() if v]
+        produce = ev.dati["terreno"].carta.tipi_prodotti
         if produce:
             inc.dati["tipo"] = abilita.scegli(p, inc.controllore, "mana_pioggia", produce)
 
@@ -731,12 +731,7 @@ def _cittadella():
 
 @carta("Frutteto del tutto")
 def _frutteto():
-    def piu(p, t, ev):
-        n = ev.dati["mana"].pop("Generico", 0) if ev.dati["terreno"] is t else 0
-        if n:                                                # il mana stampato è dell'elemento scelto, non in più
-            colore = abilita.scegli(p, t.controllore, "colore", ELEMENTI)
-            ev.dati["mana"][colore] = ev.dati["mana"].get(colore, 0) + n
-    return EffettiCarta(inneschi={"produzione_terreno": piu})
+    return EffettiCarta()                                    # l'elemento si sceglie quando produce (4.3)
 
 
 @carta("Laghetto celeste")
@@ -744,9 +739,9 @@ def _laghetto():
     return EffettiCarta()
 
 
-for _radura in ("Radura di sangue", "Radura di luce", "Radura meccanica", "Radura della mente", "Radura botanica",
-                "Radura generica"):                           # 1.7: nessun testo, solo 2 mana e 2 slot
-    carta(_radura)(EffettiCarta)
+@carta("Radura")
+def _radura():
+    return EffettiCarta()                                    # 1.7 e 4.3: l'elemento si sceglie quando produce
 
 
 def _tempio_restrizione(p, cr, s):
@@ -771,7 +766,7 @@ def _piedistallo():
         if not terreni:
             return
         t = abilita.scegli(p, g, "terreno", terreni)
-        tipi = [k for k, v in t.carta.produzione.items() if v]
+        tipi = t.carta.tipi_prodotti
         if tipi:
             o.dati["terreno_uid"] = t.uid
             o.dati["tipo"] = abilita.scegli(p, g, "tipo_mana", tipi)

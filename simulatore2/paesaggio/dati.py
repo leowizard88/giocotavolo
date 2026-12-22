@@ -82,6 +82,16 @@ class CartaDef:
             and "creature Marine di qualsiasi identità" not in self.testo
 
     @cached_property
+    def elemento_a_scelta(self):
+        """Regola 4.3: un Terreno che a ogni fase Produzioni dà mana di un elemento scelto dal suo controllore."""
+        return self.tipo == "Terreno" and "mana di un elemento a tua scelta" in self.testo
+
+    @cached_property
+    def tipi_prodotti(self):
+        """I tipi di mana che un Terreno produce o potrebbe produrre."""
+        return ELEMENTI if self.elemento_a_scelta else tuple(k for k, v in self.produzione.items() if v)
+
+    @cached_property
     def terreno_anche_normale(self):
         return self.terreno_marino and "Marino e normale" in self.testo
 

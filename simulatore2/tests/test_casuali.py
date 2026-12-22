@@ -67,7 +67,7 @@ def test_mazzo_migliore_prende_le_carte_di_valore_piu_alto():
     valida_mazzo(nomi, CARTE, FormatoPartita())
     assert sum(CARTE[n].tipo == "Terreno" for n in nomi) == 7
     assert sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 12
-    assert terreni[-1].nome in nomi and "Sangue" in CARTE[iniziale].identita
+    assert terreni[-1].nome in nomi and iniziale == "Radura"
 
 
 def test_mazzo_pesato_preferisce_le_carte_di_valore():
@@ -145,9 +145,9 @@ def test_mazzi_casuali_rispettano_il_tetto_iniziale():
 # ---- Task 37: Radura e mazzi misti ----
 
 @pytest.mark.parametrize("gruppo", GRUPPI)
-def test_ogni_mazzo_comincia_dalla_radura_del_suo_elemento(gruppo):
+def test_ogni_mazzo_comincia_dalla_radura_che_e_una_sola(gruppo):
     nomi, iniziale = mazzo_casuale(gruppo, CARTE, random.Random(4))
-    assert nomi[0] == iniziale and CARTE[iniziale].iniziale and CARTE[iniziale].produzione == {gruppo: 2}
+    assert nomi[0] == iniziale == "Radura" and nomi.count("Radura") == 1
 
 
 @pytest.mark.parametrize("gruppo", ["Sangue+Luce", "Mente+Botanico", "Sangue+Meccanico+Mente",
@@ -159,8 +159,7 @@ def test_mazzo_misto_valido_con_una_fonte_per_ogni_colore_che_usa(gruppo, valori
         nomi, iniziale = mazzo_casuale(gruppo, CARTE, random.Random(s), valori=valori)
         valida_mazzo(nomi, CARTE, FormatoPartita())
         chiede = richiesta_di_mana(nomi, CARTE)
-        assert set(chiede) <= suoi and CARTE[iniziale].iniziale
-        assert chiede[next(iter(CARTE[iniziale].produzione))] == max(chiede.values())
+        assert set(chiede) <= suoi and iniziale == "Radura" and nomi.count("Radura") == 1
         assert all(CARTE[n].identita & suoi or not CARTE[n].identita for n in nomi)
         assert sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 10
         if len(suoi) == 2:                                          # con due colori forti c'è sempre anche il secondo
@@ -182,9 +181,11 @@ def test_mazzo_davvero_misto_ha_un_minimo_di_carte_per_ogni_colore(gruppo, minim
         nomi, terreno = mazzo_casuale(gruppo, CARTE, random.Random(s), valori=valori, minimo=minimo)
         valida_mazzo(nomi, CARTE, FormatoPartita())
         assert len(nomi) == 30 and sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 10
+        chiede = richiesta_di_mana(nomi, CARTE)
         for e in colori(gruppo):
             assert sum(e in CARTE[n].identita for n in nomi if CARTE[n].tipo != "Terreno") >= minimo
-            assert any(e in CARTE[n].produzione for n in nomi)
+        # la Radura vale per il colore più richiesto: ogni altro ha almeno un Terreno suo
+        assert all(chiede[e] == max(chiede.values()) for e in colori(gruppo) if not any(e in CARTE[n].produzione for n in nomi))
 
 
 def test_il_minimo_per_colore_arriva_alle_partite_secondo_il_numero_di_colori():
@@ -200,8 +201,7 @@ def test_con_un_minimo_anche_il_mazzo_di_un_colore_sceglie_i_terreni_come_i_mist
     for s in range(20):
         nomi, terreno = mazzo_casuale(gruppo, CARTE, random.Random(s), minimo=1)
         valida_mazzo(nomi, CARTE, FormatoPartita())
-        assert CARTE[terreno].iniziale and gruppo in CARTE[terreno].produzione
-        assert sum(gruppo in CARTE[n].produzione for n in nomi) >= 2
+        assert terreno == "Radura" and sum(gruppo in CARTE[n].tipi_prodotti for n in nomi) >= 2
         assert all(CARTE[n].identita <= {gruppo} for n in nomi if CARTE[n].tipo != "Terreno")
     fonti = [sum(gruppo in CARTE[n].produzione for n in mazzo_casuale(gruppo, CARTE, random.Random(s), minimo=m)[0])
              for m in (0, 1) for s in range(60)]

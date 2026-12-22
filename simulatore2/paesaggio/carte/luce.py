@@ -1,5 +1,4 @@
 """Starter Luce (Task 13)."""
-from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
 from ..regole.mana import aggiungi_mana, guadagna_vita, identita_di, perdi_vita
@@ -151,15 +150,7 @@ def _monastero():
 
 @carta("Sentiero dei miracoli")
 def _sentiero():
-    def scegli_elemento(p, t, ev):
-        if ev.dati["terreno"] is not t:
-            return
-        mana = ev.dati["mana"]
-        n = mana.pop("Generico", 0)
-        if n:
-            el = abilita.scegli(p, t.controllore, "elemento", list(ELEMENTI))
-            mana[el] = mana.get(el, 0) + n
-    return EffettiCarta(inneschi={"produzione_terreno": scegli_elemento})
+    return EffettiCarta()                                    # l'elemento si sceglie quando produce (4.3)
 
 
 # ---- Creature (resto) ------------------------------------------------------------------------

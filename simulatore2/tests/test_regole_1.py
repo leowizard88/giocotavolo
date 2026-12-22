@@ -45,7 +45,7 @@ def test_1_5_token_fuori_mazzo():
 
 def test_1_7_mano_iniziale():
     p = prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()),
-                        (("Radura botanica", 1), ("Radura botanica", 0)), seme=3, primo=0)
+                        (("Radura", 1), ("Radura", 0)), seme=3, primo=0)
     assert len(p.giocatori[0].mano) == 5 and len(p.giocatori[1].mano) == 6
     assert len(p.giocatori[0].mazzo) == 24 and len(p.giocatori[1].mazzo) == 23
     assert p.giocatore_di_turno == 0
@@ -53,25 +53,25 @@ def test_1_7_mano_iniziale():
 
 def test_1_7_lane_iniziale_a_scelta():
     p = prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()),
-                        (("Radura botanica", 2), ("Radura botanica", 0)), seme=3, primo=1)
-    assert p.giocatori[0].lane[2].terreno.carta.nome == "Radura botanica"
-    assert p.giocatori[1].lane[0].terreno.carta.nome == "Radura botanica"
+                        (("Radura", 2), ("Radura", 0)), seme=3, primo=1)
+    assert p.giocatori[0].lane[2].terreno.carta.nome == "Radura"
+    assert p.giocatori[1].lane[0].terreno.carta.nome == "Radura"
     assert p.giocatore_di_turno == 1
 
 
 def test_1_7_terreno_iniziale_deve_essere_nel_mazzo():
     with pytest.raises(AzioneIllegale, match="1.7"):
         prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()),
-                        (("Radura di luce", 0), ("Radura botanica", 0)), seme=3)
+                        (("Praterie", 0), ("Radura", 0)), seme=3)
 
 
 def test_1_7_primo_a_caso_e_riproducibile():
     primi = {prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()),
-                             (("Radura botanica", 1), ("Radura botanica", 1)), seme=s).giocatore_di_turno
+                             (("Radura", 1), ("Radura", 1)), seme=s).giocatore_di_turno
              for s in range(20)}
     assert primi == {0, 1}
-    a = prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()), (("Radura botanica", 1), ("Radura botanica", 1)), seme=7)
-    b = prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()), (("Radura botanica", 1), ("Radura botanica", 1)), seme=7)
+    a = prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()), (("Radura", 1), ("Radura", 1)), seme=7)
+    b = prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()), (("Radura", 1), ("Radura", 1)), seme=7)
     assert [c.nome for c in a.giocatori[0].mano] == [c.nome for c in b.giocatori[0].mano]
 
 

@@ -1,9 +1,13 @@
 """Task 28: le scelte che un effetto chiede a chi lo controlla. `Copione` le registra e le ripete, così l'IA può provare
 le alternative su un mondo copiato e poi fare davvero quella migliore; `predefinita` decide senza provare."""
+from itertools import combinations
+
 from ..regole import campo
+from ..regole.mana import _piano
 
 TEMI_DI_PERDITA = {"distruggi", "sacrifica", "scarta", "in_fondo", "osserva_in_fondo", "contratto"}
 VITA_DI_SICUREZZA = 8
+MANO_CONSIDERATA = 8          # oltre queste carte i gruppi da provare diventano troppi
 
 
 class Copione:
@@ -36,14 +40,38 @@ def _valore(p, x):
 
 
 def _colore(p, g, opzioni):
-    """L'elemento che manca di più per giocare le carte in mano."""
+    """L'elemento con cui si gioca più mana di carte in mano questo turno; poi quello che manca di più alla mano; poi
+    quello più chiesto dalle proprie carte in campo, nel mazzo e nel cimitero (di che cosa è fatto il proprio mazzo si
+    sa, l'ordine no)."""
     gio = p.giocatori[g]
-    bisogno = {o: 0.0 for o in opzioni}
+    i = p.effetti.get("lane_che_produce")
+    arriva = 1 if i is None else max(1, gio.lane[i].terreno.carta.produzione.get("Generico", 0))
+    bisogno, mie = {o: 0.0 for o in opzioni}, {o: 0 for o in opzioni}
     for c in gio.mano:
         for e, n in c.costo.items():
             if e in bisogno:
                 bisogno[e] += max(0, n - gio.mana.get(e, 0)) / (1 + c.costo_totale)
-    return max(opzioni, key=lambda o: bisogno[o])
+    for c in [x.carta for ln in gio.lane for x in ln.creature + ln.strutture] + gio.mano + gio.mazzo + gio.cimitero:
+        for e, n in c.costo.items():
+            if e in mie:
+                mie[e] += n
+    return max(opzioni, key=lambda o: (_giocabile(gio, {**gio.mana, o: gio.mana.get(o, 0) + arriva}), bisogno[o], mie[o]))
+
+
+def _giocabile(gio, mana):
+    """Il costo totale più alto di un gruppo di carte in mano che quel mana paga insieme."""
+    costi = sorted((c.costo for c in gio.mano if c.costo), key=lambda c: -sum(c.values()))[:MANO_CONSIDERATA]
+    tanto, meglio = sum(mana.values()), 0
+    for n in range(1, len(costi) + 1):
+        for gruppo in combinations(costi, n):
+            somma = {}
+            for c in gruppo:
+                for e, k in c.items():
+                    somma[e] = somma.get(e, 0) + k
+            tot = sum(somma.values())
+            if meglio < tot <= tanto and _piano(mana, somma, 0) is not None:
+                meglio = tot
+    return meglio
 
 
 def predefinita(p, g, tema, opzioni, rng):
@@ -53,7 +81,7 @@ def predefinita(p, g, tema, opzioni, rng):
         return opzioni[0]
     if tema == "copia":                                       # copiare un'abilità già pagata non costa niente
         return True
-    if tema in ("colore", "elemento", "tipo_mana", "mana_pioggia"):
+    if tema in ("produce", "colore", "tipo_mana", "mana_pioggia"):
         return _colore(p, g, opzioni)
     if "vita" in [o for o in opzioni if isinstance(o, str)] and p.giocatori[g].vita > VITA_DI_SICUREZZA:
         return "vita"
