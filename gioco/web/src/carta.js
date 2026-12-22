@@ -22,6 +22,11 @@ function posa(nome, giu) {
   let x = 250 - a.x * w, y = cy - a.y * h; x = Math.min(24, Math.max(476 - w, x)); y = Math.min(su, Math.max(giu + 4 - h, y));
   return `left:${(x / 5).toFixed(2)}%;top:${(y / 7).toFixed(2)}%;width:${(w / 5).toFixed(2)}%`;
 }
+/* sfondo CSS con il volto di una carta al centro di un riquadro largo r volte la sua altezza */
+export function volto(nome, r = 1, zoom = 1.5) {
+  const a = ARTE[nome]; if (!a) return ''; const ri = a.w / a.h; let W = ri > r ? ri / r : 1, H = ri > r ? 1 : r / ri; const alto = a.giu - a.su; const z = Math.max(1, Math.min(zoom, 0.98 / (alto * H))); W *= z; H *= z; const fy = Math.abs(a.y - (a.su + a.giu) / 2) > 0.12 ? a.y : Math.min(a.y - 0.04, a.su + 0.36 * alto); const pos = (f, D) => (D <= 1.0001 ? 50 : Math.min(100, Math.max(0, (f * D - 0.5) / (D - 1) * 100)));
+  return `background:#2a1638 url(${urlArte(nome)}) ${pos(a.x, W).toFixed(1)}% ${pos(fy, H).toFixed(1)}%/${(W * 100).toFixed(1)}% ${(H * 100).toFixed(1)}% no-repeat`;
+}
 export function costoHtml(c) { return ORDINE.slice(0, 5).concat('Generico').filter((e) => c.costo[e]).map((e) => gemma(e, c.costo[e])).join('') || (c.tipo === 'Terreno' ? '' : gemma('Generico', 0)); }
 export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
   const el = elementiDi(c), [giu, corpo] = misure(c); const d = document.createElement('div'); d.className = `carta ${classe} ${c.leggendaria ? 'leggendaria' : ''}`; d.dataset.nome = c.nome;
@@ -29,7 +34,7 @@ export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
   const sotto = c.sottotipi.filter((s) => s !== 'Token'); const tipo = c.tipo.replace('Magia normale', 'Magia').replace('Magia ', '').replace(/^./, (x) => x.toUpperCase()); const nl = c.nome.length;
   const mana = c.tipo === 'Terreno' ? `<div class="c-mana">${Object.entries(c.produzione).map(([e, n]) => Array(n).fill(gemma(e)).join('')).join('') || '<span>nessun mana</span>'}</div>` : '';
   const slot = c.tipo === 'Terreno' && c.slot ? `<div class="c-slot" title="Spazi per Strutture">${Array(c.slot).fill(icona('Struttura')).join('')}</div>` : '';
-  d.innerHTML = `<div class="c-arte"><img alt="" draggable="false" loading="lazy" src="${urlArte(c.nome, arte)}" style="${posa(c.nome, giu)}"></div><div class="c-cornice" style='background-image:${cornice(el, c.tipo, giu)}'></div>
+  d.innerHTML = `<div class="c-arte"><img alt="" draggable="false" loading="lazy" width="${ARTE[c.nome]?.w || 3}" height="${ARTE[c.nome]?.h || 4}" src="${urlArte(c.nome, arte)}" style="${posa(c.nome, giu)}"></div><div class="c-cornice" style='background-image:${cornice(el, c.tipo, giu)}'></div>
     <div class="c-nome" style='top:${((giu - 34) / 7).toFixed(2)}%;background-image:${nastro(el[0], el[1])}'><span style="font-size:${nl > 34 ? 0.98 : nl > 27 ? 1.14 : nl > 21 ? 1.32 : nl > 16 ? 1.52 : 1.7}em">${pulisci(c.nome)}</span></div>
     <div class="c-testo" style="top:${((giu + 40) / 7).toFixed(2)}%;font-size:${corpo}em"><div>${testoRicco(c.testo)}${mana}</div></div>
     <div class="c-tipo"><span>${icona(tipoIcona(c.tipo))}${pulisci(cre ? (sotto.filter((s) => s !== 'Leggendaria').join(' ') || 'Creatura') : tipo)}</span></div>

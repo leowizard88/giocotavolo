@@ -15,8 +15,8 @@ const numero = (uid) => ((uid * 2654435761) >>> 0) / 4294967296;
 /* posti in una lane per n figure: una fila finché ci stanno, poi due file più piccole */
 function posti(n, larg = 2.15) {
   if (n <= 4) { const passo = Math.min(1.72, larg * 2 / Math.max(1, n - 0.6)); return [...Array(n)].map((_, i) => ({ x: (i - (n - 1) / 2) * passo, z: 0.72, s: n < 4 ? 1 : 0.86 })); }
-  const su = Math.floor(n / 2), giu = n - su; const fila = (k, z) => [...Array(k)].map((_, i) => ({ x: (i - (k - 1) / 2) * Math.min(1.3, larg * 2 / k), z, s: Math.max(0.62, 0.86 - 0.05 * Math.max(0, k - 3)) }));
-  return [...fila(giu, 1.08), ...fila(su, 0.12)];
+  const su = Math.floor(n / 2), giu = n - su; const fila = (k, z, sf) => [...Array(k)].map((_, i) => ({ x: (i - (k - 1) / 2) * Math.min(1.62, larg * 2.05 / k) + sf, z, s: Math.max(0.58, 0.8 - 0.06 * Math.max(0, k - 3)) }));
+  return [...fila(giu, 1.32, su === giu ? -0.3 : 0), ...fila(su, 0.02, su === giu ? 0.3 : 0)];
 }
 
 export class Tavolo {
@@ -47,7 +47,7 @@ export class Tavolo {
 
   ridimensiona() {
     const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight; const pr = Math.min(window.devicePixelRatio || 1, 2) * this.qualita;
-    this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.w = w; this.h = h; const asp = w / h; this.cam.aspect = asp;
+    this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.w = w; this.h = h; const asp = w / h; this.cam.aspect = asp; if (asp > 1.3) this.cam.setViewOffset(w, h, w * 0.024, 0, w, h); else this.cam.clearViewOffset();
     // la scena intera (18,6 unità di larghezza) deve stare fra gli avatar e la mano
     const alt = asp > 1.45 ? 1 : 1.45 / asp; this.dist = 25.4 * alt; this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
     SCHERMO.value.set(w, h); PUNTO.value = h * pr / Math.tan(this.cam.fov * Math.PI / 360) * 0.5; this.linee = Math.max(0.6, Math.min(1.25, h / 1000));

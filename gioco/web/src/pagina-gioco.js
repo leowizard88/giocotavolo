@@ -3,7 +3,7 @@ import './stile/base.css';
 import './stile/carta.css';
 import './stile/partita.css';
 import './stile/menu.css';
-import { urlArte } from './carta.js';
+import { volto } from './carta.js';
 import { apriCostruttore } from './gioco/costruttore.js';
 import { dorso, gemma, icona, nastroGrande } from './disegni.js';
 import { el, avviso, chiediTesto, finestra, pulisci } from './gioco/pezzi.js';
@@ -40,7 +40,7 @@ function menu() {
 async function conAttesa(p, testo = 'Un attimo…') { let v; const t = setTimeout(() => { v = el(`<div class="velo su attesa"><div class="girella"></div><b>${testo}</b></div>`); R.append(v); }, 250); try { return await p; } finally { clearTimeout(t); v?.remove(); } }
 
 // ---- scelta del mazzo ----
-function scatola(m, scelto) { const v = Mazzi.volto(m, S.cat); const e = Mazzi.elementi(m.carte, S.cat).slice(0, 2); return `<button class="scatola ${scelto ? 'scelta' : ''}" data-id="${m.id}" style="--e:var(--el-${e[0]})"><img alt="" src="${urlArte(v)}"><span class="gemme">${e.map((x) => gemma(x)).join('')}</span><b>${pulisci(m.nome)}</b></button>`; }
+function scatola(m, scelto) { const v = Mazzi.volto(m, S.cat); const e = Mazzi.elementi(m.carte, S.cat).slice(0, 2); return `<button class="scatola ${scelto ? 'scelta' : ''}" data-id="${m.id}" style="--e:var(--el-${e[0]})"><u style="${volto(v, 1.06, 1.5)}"></u><span class="gemme">${e.map((x) => gemma(x)).join('')}</span><b>${pulisci(m.nome)}</b></button>`; }
 function fila(l, id) { return `<div class="fila">${l.map((m) => scatola(m, m.id === id)).join('')}</div>`; }
 const LIVELLI = [['facile', 'Facile', 'Gioca d’istinto'], ['normale', 'Normale', 'Pensa alla mossa migliore'], ['difficile', 'Difficile', 'Prova le mosse in anticipo']];
 async function scegliIA() {
