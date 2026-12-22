@@ -1,40 +1,5 @@
 {
-"Radura di sangue": {
-"p": [
-0.22,
-0.62,
-0.92
-]
-},
-"Radura di luce": {
-"p": [
-0.2,
-0.62,
-0.92
-]
-},
-"Radura meccanica": {
-"p": [
-0.34,
-0.7,
-0.95
-]
-},
-"Radura della mente": {
-"p": [
-0.2,
-0.62,
-0.92
-]
-},
-"Radura botanica": {
-"p": [
-0.34,
-0.71,
-0.96
-]
-},
-"Radura generica": {
+"Radura": {
 "p": [
 0.34,
 0.71,

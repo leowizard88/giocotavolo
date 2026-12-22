@@ -1,6 +1,6 @@
 // Il disegno delle carte: telaio nero col filo colorato, targa del nome, riquadro crema. Ogni tipo ha la sua sagoma,
 // ripetuta nella targa e nel riquadro. Misure in unità 500×700; tutto è simmetrico rispetto a x=250, tranne il taglio delle Magie.
-import { EL, SEGNO, url } from './disegni.js';
+import { EL, SEGNO, SPICCHI, url } from './disegni.js';
 
 import TELA_DORSO from './materia/dorso.webp';
 export const INK = '#201917', CREMA = '#f9efd4';
@@ -58,6 +58,7 @@ export function targhetta({ forma, el, segno, num, testo, larga, stato = '', spa
   const x = 47 + Math.max(0, (W - 58 - spazi.num - (testo ? spazi.testo + 8 : 0)) / 2);
   return `<svg class="targhetta ${stato}" viewBox="0 0 ${W} ${H}" style="width:${W / 20}em"><path d="${d}" transform="translate(2 3)" fill="#0b0807" fill-opacity=".7"/><path d="${d}" fill="${INK}" stroke="${INK}" stroke-width="6"/><path d="${d}" fill="${INK}" stroke="${EL[el].p}" stroke-width="2.8"/><circle cx="23" cy="23" r="18.500" fill="url(#pi-${el})" stroke="${CREMA}" stroke-width="2.8"/>${segno}<text class="n" x="${n1(x)}" y="34">${num}</text>${testo ? `<text class="p" x="${n1(x + spazi.num + 8)}" y="29.500">${testo}</text>` : ''}</svg>`;
 }
+export const segnoScelta = `<g transform="translate(23 23) scale(.37) translate(-50 -50)">${SPICCHI}</g>`;
 export const segnoElemento = (el) => `<g transform="translate(23 23) scale(.46) translate(-50 -50)" fill="${CREMA}" stroke="${CREMA}" stroke-width="0">${SEGNO[el]}</g>`;
 export const segnoIcona = (dis) => `<g transform="translate(23 23) scale(1.02) translate(-12 -12)" fill="${CREMA}">${dis}</g>`;
 /* il dorso: il dipinto (materia/dorso.webp, da strumenti/dorso.py) con sopra il bordo nero e la stella di otto frecce, in

@@ -1,7 +1,8 @@
-"""Le sei illustrazioni provvisorie della Radura: una scena composta a macchie e poi ridipinta a pennellate.
+"""L'illustrazione provvisoria della Radura: una scena composta a macchie e poi ridipinta a pennellate.
 
-`python3 strumenti/dipingi_radure.py [cartella]` scrive radura_*.webp (768×1024). Le hanno fatte queste righe, non un pittore:
-quando ci saranno quadri veri basta sostituire i file in assets/illustrazioni."""
+`python3 strumenti/dipingi_radura.py [cartella]` scrive radura.webp (768×1024) e il suo rilievo. L'hanno fatta queste righe, non un pittore:
+quando ci sarà un quadro vero basta sostituire il file in assets/illustrazioni. Cinque pietre in cerchio, una per elemento,
+simmetriche rispetto all'asse: la Radura è la stessa per tutti i mazzi e dà mana di qualunque elemento."""
 import sys
 from pathlib import Path
 
@@ -35,15 +36,11 @@ def posa(img, m, c):
     return img * (1 - m[..., None]) + (c if c.ndim == 3 else c[None, None]) * m[..., None]
 
 
-TINTE = {
-    # cielo alto, cielo basso, luce, fronde scure, fronde chiare, prato scuro, prato chiaro, tronchi
-    "sangue": ["#4a1f2c", "#c9705a", "#ffd9a8", "#2a0d14", "#a32c30", "#3a1719", "#b5593f", "#1d0c10"],
-    "luce": ["#b99a6a", "#f2d79a", "#fff6d8", "#6b5128", "#e3b75a", "#8a7238", "#f0dc96", "#5a4428"],
-    "meccanico": ["#4c4038", "#c98a55", "#ffdca6", "#2c211a", "#9a5f35", "#3a2c21", "#b98350", "#211812"],
-    "mente": ["#231d47", "#7b6cb4", "#efe2ff", "#14102c", "#5b4a95", "#1e1a3a", "#7f74b5", "#100c22"],
-    "botanico": ["#2f5148", "#a9c58a", "#f8f3c4", "#12261c", "#4e8a4b", "#1f3a22", "#9dbb62", "#1a2018"],
-    "generico": ["#46505c", "#b3b8b4", "#f7eeda", "#1f262d", "#64737a", "#343c3c", "#a5a88e", "#1d2226"],
-}
+# cielo alto, cielo basso, luce, fronde scure, fronde chiare, prato scuro, prato chiaro, tronchi
+TINTE = ["#2f5560", "#a9cdb4", "#fff3cc", "#14302c", "#4f8f6a", "#1f3f30", "#a3c070", "#1a2422"]
+# (scostamento dall'asse, base, mezza larghezza, altezza, colore della runa)
+PIETRE = [(-.115, .690, .037, .118, "#4f8bff"), (.115, .690, .037, .118, "#ff9040"),
+          (-.225, .742, .046, .150, "#ff4a4a"), (.225, .742, .046, .150, "#6fe06a"), (0, .672, .043, .165, "#ffd84a")]
 
 
 def alberi(img, rng, tinta, nebbia, n, largo, alto, buco, base):
@@ -86,18 +83,14 @@ def fronde(img, rng, scuro, chiaro, apertura, forza=1.0):
     return posa(img, m * forza, scuro * (1 - luce[..., None]) + chiaro * luce[..., None])
 
 
-def scena(nome, rng):
-    alto, basso, luce, fs, fc, ps, pc, tr = (rgb(x) for x in TINTE[nome])
+def scena(rng):
+    alto, basso, luce, fs, fc, ps, pc, tr = (rgb(x) for x in TINTE)
     k = liscio(0, .62, Q + .1 * (nube(rng, 3, 5) - .5))[..., None]
     img = alto * (1 - k) + basso * k
     alone = np.exp(-(((U - .5) / .27) ** 2 + ((Q - .46) / .24) ** 2))
     img = posa(img, alone * .85, luce)
-    if nome in ("luce", "sangue", "generico"):                       # il disco dietro gli alberi
-        d = np.hypot((U - .5) * W, (Q - .40) * H)
-        img = posa(img, liscio(92, 84, d) * .9, luce * 1.02)
-    if nome == "mente":                                              # falce di luna
-        d1, d2 = np.hypot((U - .5) * W, (Q - .34) * H), np.hypot((U - .535) * W, (Q - .325) * H)
-        img = posa(img, liscio(84, 78, d1) * liscio(66, 72, d2), luce)
+    d = np.hypot((U - .5) * W, (Q - .36) * H)                         # il disco dietro gli alberi
+    img = posa(img, liscio(96, 88, d) * .9, luce * 1.02)
     img = alberi(img, rng, tr, (.72, basso * .55 + luce * .45), 26, .009, .62, .09, .63)
     img = fronde(img, rng, fs * .4 + basso * .6, fc * .4 + luce * .6, .36, .55)
     img = alberi(img, rng, tr, (.38, basso), 14, .02, .7, .19, .67)
@@ -109,7 +102,7 @@ def scena(nome, rng):
     prato = prato * (.78 + .5 * on[..., None])
     img = posa(img, terra, prato)
     img = posa(img, np.exp(-(((U - .5) / .22) ** 2 + ((Q - .70) / .05) ** 2)) * .5 * terra, luce)
-    img = segno(nome, img, rng, luce, basso, fs, fc, pc, tr)
+    img = pietre(img, rng, luce, tr)
     raggi = np.zeros((H, W), np.float32)
     for i in range(7):
         a = (i - 3) * .15 + rng.uniform(-.02, .02)
@@ -130,58 +123,35 @@ def scena(nome, rng):
     return np.clip(img * (1.06 - .55 * liscio(.62, 1.25, v))[..., None], 0, 1)
 
 
-def ellisse(cx, cy, a, b, orlo=3):
-    return liscio(1 + orlo / (a * W), 1 - orlo / (a * W), np.hypot((U - cx) / a, (Q - cy) / b))
-
-
-def segno(nome, img, rng, luce, basso, fs, fc, pc, tr):
-    """Il soggetto al centro della radura, sempre sull'asse."""
-    ps_medio = (basso + pc) / 2
-    if nome in ("sangue", "mente"):                                  # uno specchio d'acqua
-        c = rgb("#7e141d") if nome == "sangue" else rgb("#3b3278")
-        riva = np.hypot((U - .5) / .235, (Q - .735) / .047) + (nube(rng, 10, 16) - .5) * .42
-        img = posa(img, liscio(1.22, .98, riva) * .7, tr * 1.6 + ps_medio * .4)
-        acqua = np.clip(1 - np.abs(U - .5) / .16, 0, 1) ** 1.5 * (.55 + .45 * np.sin(Q * 420 + 5 * nube(rng, 6, 9)))
-        img = posa(img, liscio(1.04, .94, riva), c * (1 - acqua[..., None] * .75) + luce * acqua[..., None] * .75)
-        if nome == "mente":                                          # tre pietre sospese
-            for x, y, r in ((.5, .565, .062), (.385, .60, .030), (.615, .60, .030)):
-                m = ellisse(x, y, r, r * .62)
-                img = posa(img, m, (tr * 1.5)[None, None] + (liscio(y + r * .5, y - r * .6, Q) * .55)[..., None] * luce)
-    elif nome == "meccanico":                                        # una ruota dentata mezza sepolta
-        cx, cy, R = .5, .655, .165
-        dx, dy = (U - cx) * W, (Q - cy) * H
-        r, a = np.hypot(dx, dy) / W, np.arctan2(dy, dx)
-        dente = R + .022 * np.clip(np.sin(a * 14 + np.pi / 2) * 4, -1, 1)
-        m = liscio(dente + .004, dente - .004, r) * liscio(.052, .060, r) * (1 - liscio(.092, .097, r) * liscio(.128, .123, r) * (np.abs(np.sin(a * 3)) > .28))
-        m *= liscio(.715, .70, Q + .01 * np.sin(U * 60))
-        img = posa(img, m, rgb("#5e3a22")[None, None] * (1 + .9 * (liscio(-.9, .9, -np.sin(a + .7)))[..., None]) + luce * .12)
-        img = posa(img, np.exp(-(((U - .5) / .22) ** 2 + ((Q - .712) / .018) ** 2)) * .8, tr * 1.4)
-    elif nome == "botanico":                                         # l'alberello che fa luce
-        m = np.zeros((H, W), np.float32)
-        cv2.line(m, (W // 2, int(.725 * H)), (W // 2, int(.56 * H)), 1, 15, cv2.LINE_AA)
-        for s in (-1, 1):
-            for y, l in ((.63, .07), (.60, .09), (.575, .055)):
-                cv2.line(m, (W // 2, int(y * H)), (int((.5 + s * l) * W), int((y - l * .7) * H)), 1, 7, cv2.LINE_AA)
-        img = posa(img, m, tr * 1.6)
-        n, f = nube(rng, 13, 16, 4), nube(rng, 34, 44, 2)
-        b = np.hypot((U - .5) / .155, (Q - .495) / .098) + (n - .5) * .95
-        sole = liscio(.42, .60, f) * liscio(.56, .42, Q + .18 * np.abs(U - .5)) * .85 + liscio(.62, .8, f) * .3
-        img = posa(img, liscio(1.06, .92, b) * (1 - .7 * liscio(.66, .72, f) * liscio(.5, .9, b)), fc * .62 + fs * .25 + sole[..., None] * (luce * .92 - fc * .5))
-    elif nome == "luce":                                             # un cerchio di fiori bianchi nel prato
-        for i in range(260):
-            a = rng.uniform(0, 2 * np.pi)
-            r = rng.normal(1, .07)
-            x, y = .5 + np.cos(a) * .25 * r, .745 + np.sin(a) * .062 * r
-            cv2.circle(img, (int(x * W), int(y * H)), int(2 + 4 * (y - .66) * 8), [float(v) for v in luce * rng.uniform(.88, 1)], -1, cv2.LINE_AA)
-        img = posa(img, np.exp(-(((U - .5) / .12) ** 2 + ((Q - .735) / .028) ** 2)) * .75, luce)
-    else:                                                            # tre pietre ritte
-        for x, y, a, b in ((.5, .725, .058, .20), (.36, .735, .043, .135), (.64, .735, .043, .135)):
-            dx = np.abs(U - x) / (a * (1 - .22 * np.clip((y - Q) / b, 0, 1)))
-            m = liscio(1.04, .96, dx) * liscio(y - b - .012 * np.cos((U - x) * 40), y - b + .012, Q) * liscio(y + .004, y - .004, Q)
-            luce_l = liscio(1.1, -.6, (U - x) / a * (1 if x >= .5 else -1) * (0 if x == .5 else 1) + (.35 if x == .5 else 0))
-            img = posa(img, np.exp(-(((U - x) / (a * 1.7)) ** 2 + ((Q - y) / .012) ** 2)) * .75, tr)
-            img = posa(img, m, tr[None, None] * 1.4 + luce_l[..., None] * (rgb("#8e979c") - tr) * (.55 + .5 * nube(rng, 14, 18, 3)[..., None]))
+def pietre(img, rng, luce, tr):
+    """Cinque pietre ritte in cerchio: ognuna ha la runa del colore di un elemento e ne tinge il prato."""
+    for dx, base, a, h, colore in PIETRE:
+        x, c = .5 + dx, rgb(colore)
+        l = np.abs(U - x) / (a * (1 - .24 * np.clip((base - Q) / h, 0, 1)))
+        m = liscio(1.04, .96, l) * liscio(base - h - .014 * np.cos((U - x) / a * 1.5), base - h + .010, Q) * liscio(base + .004, base - .004, Q)
+        verso = 0 if dx == 0 else np.sign(dx)                          # il lato verso l'asse prende il sole
+        chiara = liscio(1.1, -.7, (U - x) / a * verso + (.25 if dx == 0 else 0)) * (.6 + .5 * nube(rng, 14, 18, 3))
+        img = posa(img, np.exp(-(((U - x) / (a * 1.8)) ** 2 + ((Q - base) / .013) ** 2)) * .8, tr)
+        img = posa(img, np.exp(-(((U - x) / (a * 1.6)) ** 2 + ((Q - base - .016) / .016) ** 2)) * .55, c)
+        img = posa(img, m, tr[None, None] * 1.5 + chiara[..., None] * (rgb("#a9b0a2") - tr))
+        cy, s = base - h * .52, h * .30                                 # la runa: un rombo col suo alone
+        rombo = np.abs(U - x) / (s * .52 * H / W) + np.abs(Q - cy) / s
+        img = posa(img, np.exp(-((rombo / 1.5) ** 2)) * m * .75, c)
+        img = posa(img, liscio(1.05, .85, rombo) * liscio(.38, .52, rombo) * m, c * .55 + .45)
+        img = posa(img, liscio(.30, .20, rombo) * m, c * .4 + .6)
     return img
+
+
+def rilievo():
+    """Profondità e ritaglio nel formato di strumenti/reti.py (R profondità, G e B figura): qui la scena si conosce già."""
+    d = .10 + .75 * liscio(.60, 1.0, Q) + .55 * liscio(.30, .40, np.abs(U - .5)) * (1 - .4 * liscio(.60, 1.0, Q))
+    figura = np.zeros((H, W), np.float32)
+    for dx, base, a, h, _ in PIETRE:
+        l = np.abs(U - .5 - dx) / (a * (1 - .24 * np.clip((base - Q) / h, 0, 1)))
+        m = liscio(1.04, .96, l) * liscio(base - h - .004, base - h + .004, Q) * liscio(base + .004, base - .004, Q)
+        d = d * (1 - m) + m * (.42 + 2.2 * (base - .67))
+        figura = np.maximum(figura, m)
+    return np.dstack([np.clip(cv2.GaussianBlur(d.astype(np.float32), (0, 0), 4), 0, 1), figura, figura])
 
 
 def ridipingi(base, rng):
@@ -216,14 +186,13 @@ def ridipingi(base, rng):
 
 
 def main():
-    dove = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "../../../assets/illustrazioni"
-    for i, nome in enumerate(TINTE):
-        rng = np.random.default_rng(70 + i)
-        img = ridipingi(scena(nome, rng).astype(np.float32), rng)
-        fine = {"sangue": "radura_di_sangue", "luce": "radura_di_luce", "mente": "radura_della_mente"}.get(nome, None)
-        fine = fine or {"meccanico": "radura_meccanica", "botanico": "radura_botanica", "generico": "radura_generica"}[nome]
-        cv2.imwrite(str(dove / f"{fine}.webp"), (img[..., ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
-        print(fine)
+    qui = Path(__file__).parent
+    dove, fondo = (Path(sys.argv[1]),) * 2 if len(sys.argv) > 1 else (qui / "../../../assets/illustrazioni", qui / "../rilievi")
+    rng = np.random.default_rng(70)
+    img = ridipingi(scena(rng).astype(np.float32), rng)
+    cv2.imwrite(str(dove / "radura.webp"), (img[..., ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
+    piccolo = cv2.resize(rilievo(), (384, 512), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(str(fondo / ("rilievo.webp" if fondo == dove else "radura.webp")), (piccolo[..., ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 92])
 
 
 if __name__ == "__main__":

@@ -40,6 +40,9 @@ if (typeof document !== 'undefined') {
 export function gemma(el, num = null, cl = '') {
   const s = SAGOMA[el]; return `<svg class="gemma ${cl}" viewBox="0 0 100 100"><path d="${s}" fill="url(#sm-${el})" stroke="${NERO}" stroke-width="11" stroke-linejoin="round"/><path d="${s}" fill="url(#sm-${el})" stroke="url(#oro)" stroke-width="6.5" stroke-linejoin="round"/><g fill="${EL[el].luce}" stroke="${EL[el].luce}" stroke-width="0" opacity="${num === null ? 0.92 : 0.16}">${SEGNO[el]}</g>${num === null ? '' : `<text class="num" x="50" y="${el === 'Sangue' ? 82 : 70}" text-anchor="middle">${num}</text>`}</svg>`;
 }
+/* mana di un elemento a scelta: i cinque colori in un disco solo */
+export const SPICCHI = ORDINE.slice(0, 5).map((e, i) => { const a = (i - 0.5) * 1.25664 - 1.5708, b = a + 1.25664, r = 43; return `<path d="M50 50L${n1(50 + r * Math.cos(a))} ${n1(50 + r * Math.sin(a))}A${r} ${r} 0 0 1 ${n1(50 + r * Math.cos(b))} ${n1(50 + r * Math.sin(b))}Z" fill="${EL[e].c1}" stroke="${NERO}" stroke-width="1.6"/>`; }).join('');
+export const gemmaScelta = (num = null, cl = '') => `<svg class="gemma ${cl}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="${NERO}" stroke="${NERO}" stroke-width="11"/>${SPICCHI}<circle cx="50" cy="50" r="43" fill="none" stroke="url(#oro)" stroke-width="6.5"/>${num === null ? '' : `<circle cx="50" cy="50" r="24" fill="${NERO}" fill-opacity=".5"/><text class="num" x="50" y="70" text-anchor="middle">${num}</text>`}</svg>`;
 /* valori: attacco (stella a quattro punte), vita (cuore da ex voto), resistenza delle Strutture (edicola) */
 const QUADRANTI = {
   att: 'M50 1C55 27 73 45 99 50C73 55 55 73 50 99C45 73 27 55 1 50C27 45 45 27 50 1Z',

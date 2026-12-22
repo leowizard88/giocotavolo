@@ -1,6 +1,6 @@
 // Una partita sullo schermo: riproduce i passi del motore, mostra mano e risorse, trasforma i gesti in risposte.
 import { carta, elementiDi, volto } from '../carta.js';
-import { gemma, icona, ORDINE, quadrante } from '../disegni.js';
+import { gemma, gemmaScelta, icona, ORDINE, quadrante } from '../disegni.js';
 import { suona } from '../suoni.js';
 import { attendi, ritmo } from '../tre/anima.js';
 import { COLORI } from '../tre/effetti.js';
@@ -146,7 +146,7 @@ export class Partita {
     for (const [u, e] of this.segni) if (!vivi.has(u)) { e.remove(); this.segni.delete(u); }
   }
   /* che cosa produce il Terreno: un sigillo per elemento, con il numero di mana */
-  resa(t) { const c = t && this.cat[t.nome]; if (!c) return ''; const m = Object.entries(c.produzione), dice = m.map(([e, n]) => `${n} mana ${e}`).join(' e '); return `<button data-uid="${t.uid}" data-nome="${pulisci(t.nome)}" title="${dice ? 'Produce ' + dice : 'Produce Cristalli, non mana'}">${m.map(([e, n]) => gemma(e, n)).join('') || gemma('Generico', '✦')}</button>`; }
+  resa(t) { const c = t && this.cat[t.nome]; if (!c) return ''; const m = Object.entries(c.produzione), scelta = (e) => c.a_scelta && e === 'Generico', dice = m.map(([e, n]) => (scelta(e) ? `${n} mana di un elemento a scelta` : `${n} mana ${e}`)).join(' e '); return `<button data-uid="${t.uid}" data-nome="${pulisci(t.nome)}" title="${dice ? 'Produce ' + dice : 'Produce Cristalli, non mana'}">${m.map(([e, n]) => (scelta(e) ? gemmaScelta(n) : gemma(e, n))).join('') || gemma('Generico', '✦')}</button>`; }
   statoDi(c) { const k = c.keyword.filter((x) => x !== 'Leggendaria').slice(0, 4).map((x) => `<i class="kw" title="${pulisci(x)}">${icona(x)}</i>`); const sc = c.counter.Scudo || c.counter.scudo; if (sc) k.unshift(`<i class="kw scudo" title="Scudo">${icona('Indistruttibile')}</i>`); for (const s of c.stati) if (!c.keyword.includes(s)) k.push(`<i class="kw male" title="${pulisci(s)}">${icona(s)}</i>`); return k.join(''); }
   segno(uid, tipo) { let e = this.segni.get(uid); if (!e) { e = el(`<div class="segno ${tipo}"></div>`); this.eSegni.append(e); this.segni.set(uid, e); } return e; }
   segui() {
@@ -283,11 +283,18 @@ export class Partita {
     if (d.tema === 'pagamento') return this.dialogo({ titolo: 'Quale mana ti tieni?', testo: d.carta ? `La parte generica di ${pulisci(d.carta)} si paga con il mana che vuoi.` : 'La parte generica si paga con il mana che vuoi.', opzioni: o.map((x, i) => ({ testo: 'Tieni', extra: costoHtml(x.mana), f: () => manda(i) })) });
     if (d.tema === 'mana') { const pi = o.some((x, i) => x.nome && o.some((y, j) => j !== i && y.testo === x.testo)); return this.dialogo({ titolo: 'Ti manca mana', testo: `Per <b>${pulisci(d.carta || '')}</b> serve ${costoHtml(d.costo)}: puoi farlo adesso.`, opzioni: o.map((x, i) => ({ testo: pi && x.nome ? `${x.testo}: ${x.nome}` : x.testo, f: () => manda(i) })) }); }
     if (d.tema === 'rivela') return this.dialogo({ titolo, carta: c, opzioni: o.map((x, i) => ({ ...x, carta: null, f: () => manda(i) })) });
+    if (d.tema === 'produce') return this.chiediElemento(d, manda);
     if (d.tema === 'radura') { this.striscia(this.vista.primo === this.io ? 'Cominci tu' : `Comincia ${this.nomi[1 - this.io]}`); this.aiuto(`In quale lane metti la tua <b>${pulisci(d.carta)}</b>? L’avversario sceglie la sua in segreto`); return this.bersagliabili(o.map((x) => `l${x.giocatore}-${x.lane}`), (k) => manda(o.findIndex((x) => `l${x.giocatore}-${x.lane}` === k))); }
     if (o.every((x) => x.lane != null && x.giocatore != null)) { this.aiuto(titolo + (d.carta ? ` per <b>${pulisci(d.carta)}</b>` : '')); return this.bersagliabili(o.map((x) => `l${x.giocatore}-${x.lane}`), (k) => manda(o.findIndex((x) => `l${x.giocatore}-${x.lane}` === k))); }
     if (o.every((x) => x.uid != null ? this.visibile(x.uid) : x.testo === 'Nessuna') && o.some((x) => x.uid != null)) { this.aiuto(titolo); this.bersagliabili(o.filter((x) => x.uid != null).map((x) => 'u' + x.uid), (k) => manda(o.findIndex((x) => 'u' + x.uid === k))); const no = o.findIndex((x) => x.uid == null); if (no >= 0) this.pulsanti({ t: 'Nessuna', cl: 'grigio', f: () => manda(no) }); return; }
     if (o.every((x) => x.giocatore != null && x.uid == null)) { this.aiuto(titolo); return this.bersagliabili(o.map((x) => 'g' + x.giocatore), (k) => manda(o.findIndex((x) => 'g' + x.giocatore === k))); }
     this.dialogo({ titolo, opzioni: o.map((x, i) => ({ ...x, testo: x.lane != null ? `Lane ${LATI[x.lane]}` : x.testo, f: () => manda(i) })) });
+  }
+  /* 4.3: il Terreno dà mana di un elemento a scelta. Le cinque gemme stanno sopra di lui, così mano e tavolo restano in vista */
+  chiediElemento(d, manda) {
+    this.chiudiDialogo(); const n = this.cat[d.carta]?.produzione.Generico || 0; this.aiuto(`<b>${pulisci(d.carta)}</b> produce ${n} mana: di quale elemento?`);
+    const e = el(`<div class="elementi-a-scelta" role="group" aria-label="${pulisci(d.titolo)}">${d.opzioni.map((x, i) => `<button class="${x.serve ? 'serve' : ''}" data-i="${i}" title="${x.testo}${x.serve ? '' : ': nessuna tua carta lo usa'}">${gemma(x.testo)}<span>${x.testo}</span></button>`).join('')}</div>`);
+    e.onclick = (x) => { const b = x.target.closest('button'); if (b) { suona('click'); manda(Number(b.dataset.i)); } }; this.r.append(e); this.dlg = e; const p = this.t.schermo(this.t.puntoLane(this.io, d.lane)), m = e.offsetWidth / 2 + 12; e.style.left = Math.max(m, Math.min(this.r.clientWidth - m, p.x)) + 'px'; e.style.top = p.y + 'px'; requestAnimationFrame(() => e.classList.add('su'));
   }
   chiediScarta(d) {
     const scelti = new Set(); const mostra = () => { this.aiuto(`Hai troppe carte: scegline ${d.quante} da scartare (${scelti.size} su ${d.quante})`); this.mano.forEach((k) => k.e.classList.toggle('da-scartare', scelti.has(k.i))); this.pulsanti({ t: scelti.size === d.quante ? 'Scarta' : `Scegli ancora ${d.quante - scelti.size}`, cl: scelti.size === d.quante ? 'rosso' : 'grigio', f: () => { if (scelti.size === d.quante) { const nomi = [...scelti].map((i) => this.mano[i].nome); const idx = []; for (const n of nomi) { const i = d.carte.findIndex((x, j) => x === n && !idx.includes(j)); if (i >= 0) idx.push(i); } this.rispondi({ scarta: idx }); } } }); };

@@ -1,6 +1,6 @@
 // Una carta come elemento della pagina. Tutte le misure sono in em: la grandezza si decide con font-size (1em = 1/25 della larghezza).
 import { EL, haIcona, I, icona, ORDINE, tipoIcona } from './disegni.js';
-import { BARRA, disco, FONDO, FORMA, segnoElemento, segnoIcona, targhetta, telaio } from './disegni-carta.js';
+import { BARRA, disco, FONDO, FORMA, segnoElemento, segnoIcona, segnoScelta, targhetta, telaio } from './disegni-carta.js';
 import ARTE from './dati/arte.json';
 import METRICHE from './dati/metriche.json';
 import SOGGETTI from './dati/soggetti.json';
@@ -77,7 +77,7 @@ const PLURALI = { Struttura: 'strutture' };
 function valori(c, el, forma, att, vit) {
   const seg = (x, b) => (x > b ? 'su' : x < b ? 'giu' : ''); let l;
   if (c.tipo === 'Creatura') l = [{ el: 'Sangue', segno: segnoIcona(I['Primo colpo']), num: att, testo: 'attacco', stato: seg(att, c.attacco) }, { el: el[0], segno: segnoIcona(I.Ossessione), num: vit, testo: 'vita', stato: seg(vit, c.vita) }];
-  else if (c.tipo === 'Terreno') { const m = Object.entries(c.produzione); l = [...m.map(([e, n]) => ({ el: e, segno: segnoElemento(e), num: '+' + n, testo: e })), { el: el[0], segno: segnoIcona(I.casa), num: c.slot, testo: c.slot === 1 ? 'struttura' : PLURALI.Struttura }]; } else return '';
+  else if (c.tipo === 'Terreno') { const m = Object.entries(c.produzione); l = [...m.map(([e, n]) => (c.a_scelta && e === 'Generico' ? { el: e, segno: segnoScelta, num: '+' + n, testo: 'a scelta' } : { el: e, segno: segnoElemento(e), num: '+' + n, testo: e })), { el: el[0], segno: segnoIcona(I.casa), num: c.slot, testo: c.slot === 1 ? 'struttura' : PLURALI.Struttura }]; } else return '';
   const larga = l.length > 2 ? 138 : l.length > 1 ? 204 : 204, stretta = l.length > 2;
   return l.map((x) => targhetta({ ...x, forma, larga, testo: stretta ? '' : x.testo.toUpperCase(), spazi: { num: largo(String(x.num), 'forte') * 33, testo: largo(x.testo.toUpperCase(), 'forte') * 16.5 + x.testo.length * 0.8 } })).join('');
 }
