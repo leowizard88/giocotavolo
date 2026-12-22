@@ -1,0 +1,581 @@
+"""La sessione di gioco: una partita del motore `paesaggio` che si ferma ogni volta che tocca a una persona.
+
+Il motore chiama delle funzioni quando serve una decisione (difendere, scegliere, rispondere...). Qui quelle funzioni,
+se la risposta non c'è ancora, sollevano `ServeRisposta`: si torna all'istantanea presa all'inizio dell'unità di gioco e
+si manda la domanda all'interfaccia. Quando la risposta arriva l'unità si rigioca, uguale perché tutto è deterministico,
+fino alla domanda dopo. I passi già mandati non si ripetono."""
+import copy
+import random
+
+from paesaggio.azioni import PASSA, Azione, applica, azioni_legali, dichiarazioni_possibili
+from paesaggio.carte import tutte  # noqa: F401  (registra gli effetti)
+from paesaggio.config import FormatoPartita
+from paesaggio.errori import AzioneIllegale, CicloInfinito, ConflittoRegole
+from paesaggio.esperimenti.esegui import carte_predefinite
+from paesaggio.esperimenti.mazzi import STARTER_DECKS, mazzo_starter
+from paesaggio.esperimenti.partita import MAX_PILA, prepara
+from paesaggio.eventi import Evento, emetti
+from paesaggio.ia.montecarlo import IAMonteCarlo
+from paesaggio.ia.rapida import IARapida
+from paesaggio.regole import campo, keyword
+from paesaggio.regole.combattimento import difensori_possibili
+from paesaggio.regole.preparazione import Esito, controlla_fine, valida_mazzo
+from paesaggio.regole.turno import FASI, chiudi_turno, inizia_turno, svolgi_fase
+
+FASI_DI_AZIONE = ("principale", "combattimento", "secondaria")
+MAX_AZIONI_IA = 40
+MUTI = {"inizio_fase", "prima_di_bruciare", "mantenimento_speciale", "mantenimento_normale", "produzioni",
+        "fine_combattimento", "voce_risolta"}                   # eventi senza un'animazione propria
+
+
+class ServeRisposta(Exception):
+    def __init__(self, g, domanda):
+        super().__init__(domanda["tipo"])
+        self.g, self.domanda = g, domanda
+
+
+# ---- mazzi e catalogo ---------------------------------------------------------------------------------------------
+
+TITOLI = {"Botanico": "Orto selvaggio", "Mente": "Pensieri profondi", "Sangue": "Patto di sangue",
+          "Luce": "Ordine della Luce", "Meccanico": "Officina BioTech", "Omini": "Marcia degli Omini"}
+
+
+def _pronti():
+    out = []
+    for e in STARTER_DECKS:
+        carte, terreno = mazzo_starter(e)
+        out.append({"id": e.lower(), "nome": TITOLI.get(e, e), "elemento": e, "carte": carte, "terreno": terreno})
+    return out
+
+
+MAZZI_PRONTI = _pronti()
+
+
+def descrivi_carta(c):
+    return {"nome": c.nome, "tipo": c.tipo, "costo": dict(c.costo), "costo_totale": c.costo_totale,
+            "attacco": c.attacco, "vita": c.vita, "produzione": dict(c.produzione), "slot": c.slot,
+            "sottotipi": list(c.sottotipi), "testo": c.testo, "identita": sorted(c.identita),
+            "keyword": sorted(c.keyword_stampate), "leggendaria": c.leggendaria, "difensiva": c.difensiva,
+            "token": c.fuori_mazzo, "copie": 1 if c.leggendaria or c.tipo in ("Terreno", "Struttura") else 4}
+
+
+def catalogo():
+    carte = carte_predefinite()
+    viste = {}
+    for c in carte.values():
+        viste.setdefault(c.nome, descrivi_carta(c))
+    return {"carte": sorted(viste.values(), key=lambda c: c["nome"]), "mazzi": MAZZI_PRONTI,
+            "formato": {"vita": FormatoPartita().vita, "carte_mazzo": FormatoPartita().carte_mazzo}}
+
+
+def valida(nomi, terreno):
+    """Controlla un mazzo: {"ok": bool, "motivo": str}."""
+    carte = carte_predefinite()
+    try:
+        valida_mazzo(nomi, carte, FormatoPartita())
+        if terreno not in nomi or carte[terreno].tipo != "Terreno":
+            return {"ok": False, "motivo": "Scegli il Terreno iniziale tra i Terreni del mazzo."}
+    except (AzioneIllegale, KeyError) as e:
+        return {"ok": False, "motivo": str(e)}
+    return {"ok": True, "motivo": ""}
+
+
+class IAFacile(IARapida):
+    """Prova meno mosse e ogni tanto ne fa una qualsiasi."""
+
+    def __init__(self, seme, g, mazzo):
+        super().__init__(seme, g, mazzo, candidati=3)
+
+    def agisce(self, p, g, legali, risposta=False):
+        if risposta or self.rng.random() < 0.15:
+            return PASSA
+        return super().agisce(p, g, legali, risposta)
+
+
+LIVELLI = {"facile": IAFacile, "normale": IARapida,
+           "difficile": lambda s, g, m: IAMonteCarlo(s, g, m, continuazioni=2, candidati=5)}
+
+
+# ---- descrizioni per l'interfaccia ----------------------------------------------------------------------------------
+
+def _uid(x):
+    return getattr(x, "uid", None)
+
+
+def _nome(x):
+    if x is None:
+        return None
+    c = getattr(x, "carta", x)
+    return getattr(c, "nome", None)
+
+
+def _descrivi_opzione(p, o):
+    """Un'opzione di una scelta: testo, carta e oggetto in campo quando ci sono."""
+    if o is None:
+        return {"testo": "Nessuna"}
+    if isinstance(o, bool):
+        return {"testo": "Sì" if o else "No"}
+    if hasattr(o, "uid"):
+        return {"testo": _nome(o), "carta": _nome(o), "uid": o.uid, "giocatore": o.controllore}
+    if hasattr(o, "costo_totale"):
+        return {"testo": o.nome, "carta": o.nome}
+    if hasattr(o, "terreno") and hasattr(o, "creature"):
+        return {"testo": _nome(o.terreno) or "Lane vuota", "uid": _uid(o.terreno)}
+    if isinstance(o, (list, tuple)):
+        return {"testo": ", ".join(_descrivi_opzione(p, x)["testo"] for x in o),
+                "uid_multipli": [x.uid for x in o if hasattr(x, "uid")]}
+    return {"testo": str(o)}
+
+
+def _keyword(cr):
+    return sorted(set(cr.carta.keyword_stampate) | set(cr.keyword) | set(cr.dati.get("keyword_aura", ()))
+                  | set(cr.dati.get("keyword_turno", ())))
+
+
+def _vista_creatura(p, cr, nascosta):
+    if nascosta:
+        return {"uid": cr.uid, "nascosta": True, "g": cr.controllore, "lane": cr.lane, "coperta_da": _uid(cr.coperta_da)}
+    vm = campo.vita_massima(cr)
+    return {"uid": cr.uid, "nome": cr.carta.nome, "g": cr.controllore, "lane": cr.lane, "attacco": campo.attacco(cr),
+            "vita": max(0, vm - cr.danno), "vita_massima": vm, "base": [cr.carta.attacco, cr.carta.vita],
+            "keyword": _keyword(cr), "stati": sorted(cr.stati), "counter": {k: v for k, v in cr.counter.items() if v},
+            "mal": cr.mal_evocazione, "coperta_da": _uid(cr.coperta_da), "token": cr.token}
+
+
+def _vista_giocatore(p, gio, per):
+    mia = gio.idx == per
+    lane = []
+    for ln in gio.lane:
+        t = ln.terreno
+        lane.append({
+            "terreno": None if t is None else {"uid": t.uid, "nome": t.carta.nome,
+                                               "counter": {k: v for k, v in getattr(t, "counter", {}).items() if v},
+                                               "nuovo": t.dati.get("entrato_turno", -1) >= p.turno},
+            "fede": _nome(ln.fede) if hasattr(ln.fede, "carta") else (str(ln.fede) if ln.fede else None),
+            "counter": {k: v for k, v in ln.counter.items() if v},
+            "strutture": [{"uid": s.uid, "nome": s.carta.nome, "g": s.controllore, "capienza": s.capienza,
+                           "colpi": max(0, campo.colpi_necessari(s, p) - s.colpi), "colpi_max": campo.colpi_necessari(s, p),
+                           "counter": {k: v for k, v in s.counter.items() if v},
+                           "coperte": [c.uid for c in s.coperte]} for s in ln.strutture],
+            "creature": [_vista_creatura(p, c, not mia and c.coperta_da is not None) for c in ln.creature],
+            "trappole": [{"uid": x.uid, "coperta": x.coperta, "nome": x.carta.nome if mia or not x.coperta else None}
+                         for x in ln.trappole],
+            "incantesimi": [{"uid": x.uid, "nome": x.carta.nome} for x in ln.incantesimi]})
+    v = {"vita": gio.vita, "mana": {k: n for k, n in gio.mana.items() if n}, "carte_in_mano": len(gio.mano),
+         "mazzo": len(gio.mazzo), "cimitero": [c.nome for c in gio.cimitero], "esilio": [c.nome for c in gio.esilio],
+         "vegetali": [gio.vegetali, p.capacita(gio.idx, "vegetali")],
+         "ingranaggi": [gio.ingranaggi, p.capacita(gio.idx, "ingranaggi")], "conoscenza": gio.conoscenza,
+         "spostamento_usato": gio.spostamento_usato, "terreno_giocato": gio.terreno_giocato, "lane": lane,
+         "reliquie": [{"uid": o.uid, "nome": o.carta.nome, "counter": {k: n for k, n in getattr(o, "counter", {}).items() if n}}
+                      for o in gio.zona_destra]}
+    if mia:
+        v["mano"] = [{"nome": c.nome} for c in gio.mano]
+    return v
+
+
+class Sessione:
+    """config: {"giocatori": [{"tipo": "umano" | "ia", "nome", "mazzo": id oppure {"carte": [...], "terreno": nome},
+    "livello"}, {...}], "seme": intero}."""
+
+    def __init__(self, config):
+        self.config = config
+        self.seme = int(config.get("seme", random.randrange(2 ** 31)))
+        self.carte = carte_predefinite()
+        mazzi = []
+        for gio in config["giocatori"]:
+            m = gio["mazzo"]
+            if isinstance(m, str):
+                m = next(x for x in MAZZI_PRONTI if x["id"] == m)
+            mazzi.append((list(m["carte"]), m["terreno"]))
+        self.umani = {g for g, x in enumerate(config["giocatori"]) if x["tipo"] == "umano"}
+        self.p = prepara(FormatoPartita(), self.carte, tuple(mazzi), self.seme)
+        self.ia = {g: LIVELLI[config["giocatori"][g].get("livello", "normale")](self.seme, g, list(mazzi[1 - g][0]))
+                   for g in (0, 1) if g not in self.umani}
+        self.passo_n = 0
+        self.domanda_n = 0
+        self.passi = []
+        self.domanda = None
+        self.errore = None
+        self.fine = None
+        self.fase_i = -1                   # indice in FASI; -1: il turno deve ancora cominciare
+        self.dentro = False                # True: siamo in una fase di azione già aperta
+        self.salta = False                 # la persona ha chiesto di finire il turno
+        self.azioni_ia = 0
+        self.rifiutate = []
+        self.scelta_ia = None
+        self._collega()
+        self._istantanea()
+
+    # ---- istantanee e risposte ----
+    def _collega(self):
+        p = self.p
+        p.osservatore = self._osserva
+        p.scegli = lambda pp, g, tema, o: self._scegli(pp, g, tema, list(o))
+        p.scegli_lane = lambda pp, g, carta, legali: self._scegli_lane(pp, g, carta, list(legali))
+        p.sceglie_pagare = lambda pp, g, o: self._si_no(pp, g, "paga", o)
+        p.sceglie_rivelare = lambda pp, g, t: self._si_no(pp, g, "rivela", t)
+        p.scegli_scarti = lambda mano, n: self._scarti(self.p, self.p.giocatore_di_turno, mano, n)
+        p.rispondi = self._rispondi
+        p.ordina_inneschi = None
+
+    def _senza_agganci(self, p):
+        """Una copia per le prove: nessuna domanda, nessun passo."""
+        w = p.copia()
+        for a in ("osservatore", "scegli", "scegli_lane", "sceglie_pagare", "sceglie_rivelare", "scegli_scarti", "rispondi"):
+            setattr(w, a, None)
+        return w
+
+    def _istantanea(self):
+        for a in ("osservatore", "scegli", "scegli_lane", "sceglie_pagare", "sceglie_rivelare", "scegli_scarti", "rispondi"):
+            setattr(self.p, a, None)
+        self._foto = (self.p.copia(), {g: copy.deepcopy(x) for g, x in self.ia.items()},
+                      (self.fase_i, self.dentro, self.salta, self.azioni_ia, list(self.rifiutate), self.scelta_ia))
+        self._foto_passo = self.passo_n
+        self._collega()
+        self._risposte, self._usate = [], 0
+
+    def _ripristina(self):
+        p, ia, stato = self._foto
+        self.p = p.copia()
+        self.ia = {g: copy.deepcopy(x) for g, x in ia.items()}
+        self.fase_i, self.dentro, self.salta, self.azioni_ia, rif, self.scelta_ia = stato
+        self.rifiutate = list(rif)
+        self._collega()
+        self._usate, self._n = 0, self._foto_passo
+
+    def _chiedi(self, g, domanda):
+        """La risposta già data a questo punto dell'unità, oppure ferma tutto e chiede."""
+        if self._usate < len(self._risposte):
+            self._usate += 1
+            return self._risposte[self._usate - 1]
+        raise ServeRisposta(g, domanda)
+
+    # ---- i passi (eventi con la foto dello stato, per le animazioni) ----
+    def _osserva(self, p, ev):
+        if ev.tipo in MUTI:
+            return
+        self._n += 1
+        if self._n <= self.passo_n:                                  # già mandato prima di una domanda
+            return
+        self.passo_n = self._n
+        d = {}
+        for k, v in ev.dati.items():
+            if isinstance(v, (int, str, bool)) or v is None:
+                d[k] = v
+            elif hasattr(v, "attaccante_uid"):
+                d[k] = {"uid": v.attaccante_uid, "lane": v.lane, "bersaglio": v.bersaglio}
+            elif hasattr(v, "uid"):
+                d[k] = {"uid": v.uid, "carta": _nome(v), "g": v.controllore, "lane": getattr(v, "lane", None)}
+            elif hasattr(v, "costo_totale"):
+                d[k] = {"carta": v.nome}
+            elif hasattr(v, "idx"):
+                d[k] = {"giocatore": v.idx}
+            elif isinstance(v, dict) and all(isinstance(x, (int, str)) for x in v.values()):
+                d[k] = dict(v)
+        self.passi.append({"n": self._n, "tipo": ev.tipo, "dati": d, "viste": {g: self.vista(g) for g in self._spettatori()}})
+
+    def _annuncia(self, passo, **dati):
+        """Un passo che non è un evento del motore (inizio turno, fase, carta giocata)."""
+        self._n += 1
+        if self._n > self.passo_n:
+            self.passo_n = self._n
+            self.passi.append({"n": self._n, "tipo": passo, "dati": dati,
+                               "viste": {g: self.vista(g) for g in self._spettatori()}})
+
+    def _spettatori(self):
+        return sorted(self.umani) or [0]
+
+    def vista(self, g):
+        p = self.p
+        return {"io": g, "turno": p.turno, "fase": p.fase, "di_turno": p.giocatore_di_turno, "primo": p.primo,
+                "giocatori": [_vista_giocatore(p, x, g) for x in p.giocatori],
+                "pila": [{"carta": _nome(v), "g": v.g} for v in p.pila if hasattr(v, "g")]}
+
+    # ---- le decisioni ----
+    def _scegli(self, p, g, tema, opzioni):
+        if len(opzioni) == 1:
+            return opzioni[0]
+        if g not in self.umani:
+            return self.ia[g].scegli(p, g, tema, opzioni)
+        r = self._chiedi(g, {"tipo": "scelta", "tema": tema, "opzioni": [self._opzione(p, tema, g, o) for o in opzioni]})
+        i = r.get("scelta")
+        return opzioni[i] if isinstance(i, int) and 0 <= i < len(opzioni) else opzioni[0]
+
+    def _opzione(self, p, tema, g, o):
+        d = _descrivi_opzione(p, o)
+        if tema == "giocatore" and isinstance(o, int):
+            d = {"testo": "Tu" if o == g else "L'avversario", "giocatore": o}
+        elif tema == "lane" and isinstance(o, int):
+            d = {"testo": f"Lane {o + 1}", "lane": o}
+        return d
+
+    def _scegli_lane(self, p, g, carta, legali):
+        if len(legali) == 1:
+            return legali[0]
+        if g not in self.umani:
+            return self.ia[g].scegli_lane(p, g, carta, legali)
+        r = self._chiedi(g, {"tipo": "scelta", "tema": "lane", "carta": _nome(carta),
+                             "opzioni": [{"testo": f"Lane {i + 1}", "lane": i, "giocatore": g} for i in legali]})
+        i = r.get("scelta")
+        return legali[i] if isinstance(i, int) and 0 <= i < len(legali) else legali[0]
+
+    def _si_no(self, p, g, tema, o):
+        if g not in self.umani:
+            return self.ia[g].sceglie_pagare(p, g, o) if tema == "paga" else True
+        costo = None
+        m = getattr(o, "dati", {}).get("mantenimento") if tema == "paga" else None
+        if m:
+            costo = dict(m["costo_fn"](p, o)) if m.get("costo_fn") else dict(m["costo"])
+        r = self._chiedi(g, {"tipo": "scelta", "tema": tema, "carta": _nome(o), "uid": _uid(o), "costo": costo,
+                             "opzioni": [{"testo": "Paga" if tema == "paga" else "Rivela"},
+                                         {"testo": "Non pagare" if tema == "paga" else "Tieni coperta"}]})
+        return r.get("scelta", 0) == 0
+
+    def _scarti(self, p, g, mano, n):
+        if g not in self.umani:
+            return self.ia[g].scarta(p, g, mano, n)
+        r = self._chiedi(g, {"tipo": "scarta", "quante": n, "carte": [c.nome for c in mano]})
+        scelti = [i for i in dict.fromkeys(r.get("scarta", [])) if isinstance(i, int) and 0 <= i < len(mano)][:n]
+        return scelti + [i for i in range(len(mano) - 1, -1, -1) if i not in scelti][:n - len(scelti)]
+
+    def _difende(self, p, g, attacchi):
+        if g not in self.umani:
+            return self.ia[g].difende(p, attacchi)
+        lista = [{"attaccante": d.attaccante_uid, "lane": d.lane, "bersaglio": d.bersaglio,
+                  "difensori": [c.uid for c in difensori_possibili(p, d)]} for d in attacchi]
+        if not any(x["difensori"] for x in lista):
+            return {}
+        r = self._chiedi(g, {"tipo": "difesa", "attacchi": lista})
+        out, usati = {}, set()
+        for x in lista:
+            u = (r.get("difese") or {}).get(str(x["attaccante"]))
+            if u in x["difensori"] and u not in usati:
+                usati.add(u)
+                out[x["attaccante"]] = p.trova(u)
+        return out
+
+    def _rispondi(self, p, g):
+        if len(p.pila) >= MAX_PILA:
+            return False
+        legali = [a for a in azioni_legali(p, g, risposta=True) if a.tipo != "passa"]
+        if not legali:
+            return False
+        if g in self.umani:
+            legali = self._possibili(p, g, legali, rapide=True)
+            if not legali:
+                return False
+            r = self._chiedi(g, {"tipo": "risposta", "azioni": self._descrivi_azioni(p, g, legali),
+                                 "pila": [{"carta": _nome(v), "g": getattr(v, "g", None)} for v in p.pila]})
+            i = r.get("azione")
+            if not isinstance(i, int) or not 0 <= i < len(legali):
+                return False
+            az = legali[i]
+        else:
+            az = self.ia[g].agisce(p, g, [PASSA, *legali], risposta=True)
+            if az.tipo == "passa" or not self._possibili(p, g, [az], rapide=True):
+                return False
+        applica(p, az, g=g, risolvi=False)
+        self._annuncia("risposta", g=g, carta=self._carta_azione(p, az))
+        return True
+
+    # ---- azioni legali, provate davvero ----
+    def _possibili(self, p, g, legali, rapide=False):
+        """Solo le azioni che il motore accetta: ciascuna è provata su una copia."""
+        buone = []
+        for a in legali:
+            w = self._senza_agganci(p)
+            try:
+                applica(w, a, g=g, risolvi=False, difesa={})
+            except AzioneIllegale:
+                continue
+            except (CicloInfinito, ConflittoRegole):
+                pass
+            buone.append(a)
+        return buone
+
+    def _carta_azione(self, p, a):
+        if a.carta:
+            return a.carta
+        o = p.trova(a.uid) if a.uid is not None else None
+        return _nome(o)
+
+    def _bersaglio(self, p, b):
+        if isinstance(b, tuple):
+            return {"giocatore": b[1]} if b[0] == "g" else {"pila": b[1]}
+        o = p.trova(b)
+        return {"uid": b, "nome": _nome(o)}
+
+    def _extra(self, p, x):
+        if x is None:
+            return None
+        if isinstance(x, tuple) and x and x[0] == "uid":
+            o = p.trova(x[1])
+            return [{"uid": x[1], "nome": _nome(o)}]
+        if isinstance(x, tuple) and x and x[0] == "carta":
+            return [{"nome": x[1]}]
+        return [y for i in x for y in (self._extra(p, i) or [])]
+
+    def _descrivi_azioni(self, p, g, azioni):
+        out = []
+        for i, a in enumerate(azioni):
+            d = {"i": i, "tipo": a.tipo, "carta": self._carta_azione(p, a), "uid": a.uid, "lane": a.lane,
+                 "bersagli": [self._bersaglio(p, b) for b in a.bersagli], "nome": a.nome,
+                 "extra": self._extra(p, a.extra)}
+            if a.scelte is not None:
+                d["scelta"] = self._descrivi_scelta(p, a.scelte)
+            out.append(d)
+        return out
+
+    def _descrivi_scelta(self, p, x):
+        if isinstance(x, int) and not isinstance(x, bool):
+            o = p.trova(x)
+            return {"testo": _nome(o), "uid": x} if o is not None else {"testo": str(x)}
+        if isinstance(x, tuple) and len(x) == 2 and x[0] in ("uid", "g", "carta"):
+            if x[0] == "uid":
+                return {"testo": _nome(p.trova(x[1])), "uid": x[1]}
+            return {"testo": str(x[1]), "giocatore": x[1]} if x[0] == "g" else {"testo": x[1], "carta": x[1]}
+        return _descrivi_opzione(p, x)
+
+    # ---- il ciclo di gioco, un'unità alla volta ----
+    def avanza(self):
+        """Gioca finché serve una persona o la partita finisce: {"passi", "domanda", "fine", "errore"}."""
+        errore, self.errore = self.errore, None
+        while self.domanda is None and self.fine is None:
+            self._usate, self._n = 0, self._foto_passo
+            try:
+                self._unita()
+            except ServeRisposta as q:
+                self._ripristina()
+                self.domanda_n += 1
+                self.domanda = dict(q.domanda, n=self.domanda_n, g=q.g, vista=self.vista(q.g))
+                break
+            except AzioneIllegale as e:                                # la risposta della persona non è legale
+                self._ripristina()
+                self._risposte, errore = [], str(e)
+                continue
+            except (CicloInfinito, ConflittoRegole) as e:
+                self.p.esito = Esito(None, str(e))
+            self._istantanea()
+            if self.p.esito is not None:
+                self.fine = {"vincitore": self.p.esito.vincitore, "motivo": self.p.esito.motivo, "turni": self.p.turno}
+        passi, self.passi = self.passi, []
+        return {"passi": passi, "domanda": self.domanda, "fine": self.fine, "errore": errore,
+                "viste": {g: self.vista(g) for g in self._spettatori()}}
+
+    def rispondi(self, n, risposta):
+        """La risposta alla domanda numero n; quelle a domande vecchie si ignorano."""
+        if self.domanda is None or n != self.domanda["n"]:
+            return False
+        self.domanda = None
+        self._risposte.append(risposta)
+        return True
+
+    def arrendi(self, g):
+        self.domanda = None
+        self.fine = {"vincitore": 1 - g, "motivo": "resa", "turni": self.p.turno}
+
+    def _unita(self):
+        p = self.p
+        if self.fase_i < 0:
+            inizia_turno(p)
+            self.salta = False
+            self.fase_i = 0
+            self._annuncia("turno", g=p.giocatore_di_turno, turno=p.turno)
+            return
+        if self.fase_i >= len(FASI) or p.esito is not None:
+            chiudi_turno(p)
+            self.fase_i = -1
+            return
+        fase = FASI[self.fase_i]
+        if fase not in FASI_DI_AZIONE:
+            svolgi_fase(p, fase, None)
+            self.fase_i += 1
+            return
+        g = p.giocatore_di_turno
+        if not self.dentro:
+            p.fase = fase
+            emetti(p, Evento("inizio_fase", {"fase": fase, "giocatore": g}))
+            self.dentro, self.azioni_ia, self.rifiutate, self.scelta_ia = True, 0, [], None
+            self._annuncia("fase", g=g, fase=fase)
+            return
+        continua = (self._agisce_umano if g in self.umani else self._agisce_ia)(p, g, fase)
+        if not continua:
+            controlla_fine(p)
+            self.dentro = False
+            self.fase_i += 1
+
+    def _agisce_umano(self, p, g, fase):
+        """True se la fase continua."""
+        if self.salta:
+            return False
+        if fase == "combattimento":
+            return self._attacca_umano(p, g)
+        legali = self._possibili(p, g, [a for a in azioni_legali(p, g) if a.tipo != "passa"])
+        if not legali and fase == "secondaria":
+            return False
+        r = self._chiedi(g, {"tipo": "azione", "fase": fase, "azioni": self._descrivi_azioni(p, g, legali),
+                             "puo_attaccare": fase == "principale" and self._ha_attaccanti(p, g)})
+        if r.get("fine_turno"):
+            self.salta = True
+            return False
+        if r.get("passa"):
+            return False
+        i = r.get("azione")
+        if not isinstance(i, int) or not 0 <= i < len(legali):
+            raise AzioneIllegale("Questa mossa non è più possibile.")
+        self._applica(p, g, legali[i])
+        return True
+
+    def _ha_attaccanti(self, p, g):
+        fase, p.fase = p.fase, "combattimento"
+        try:
+            return any(dichiarazioni_possibili(p, g).values())
+        finally:
+            p.fase = fase
+
+    def _attacca_umano(self, p, g):
+        per = {u: l for u, l in dichiarazioni_possibili(p, g).items() if l}
+        if not per or (p.turno, "combattimento") in p.usi_turno:
+            return False
+        obbligati = [u for u in per if keyword.ha_keyword(p.trova(u), "Furiosa") or "Furiosa" in p.trova(u).stati]
+        r = self._chiedi(g, {"tipo": "attacco", "obbligati": obbligati,
+                             "attaccanti": {str(u): [[lane, b] for _, lane, b in l] for u, l in per.items()}})
+        dati = tuple((int(u), int(lane), b) for u, lane, b in r.get("attacchi", []))
+        if not dati and not obbligati:
+            return False
+        if any((u, lane, b) not in per.get(u, ()) for u, lane, b in dati):
+            raise AzioneIllegale("Questo attacco non è possibile.")
+        self._applica(p, g, Azione("attacco", dati=dati))
+        return False
+
+    def _agisce_ia(self, p, g, fase):
+        """Prima unità: l'IA decide. Seconda: la mossa si applica (e può fare domande a una persona)."""
+        if self.scelta_ia is None:
+            if self.azioni_ia >= MAX_AZIONI_IA:
+                return False
+            legali = [a for a in azioni_legali(p, g) if a not in self.rifiutate]
+            az = self.ia[g].agisce(p, g, legali)
+            if az.tipo == "passa":
+                return False
+            w = self._senza_agganci(p)
+            try:
+                applica(w, az, g=g, difesa={})
+            except AzioneIllegale:
+                self.rifiutate.append(az)
+                return True
+            except (CicloInfinito, ConflittoRegole):
+                self.rifiutate.append(az)
+                return True
+            self.scelta_ia = az
+            return True
+        az, self.scelta_ia = self.scelta_ia, None
+        self.azioni_ia += 1
+        self.rifiutate = []
+        self._applica(p, g, az)
+        return az.tipo != "attacco"
+
+    def _applica(self, p, g, az):
+        if az.tipo != "attacco":
+            self._annuncia("mossa", g=g, tipo=az.tipo, carta=self._carta_azione(p, az), uid=az.uid, lane=az.lane,
+                           bersagli=[self._bersaglio(p, b) for b in az.bersagli])
+        applica(p, az, g=g, difesa=lambda q, att: self._difende(q, 1 - g, att))
