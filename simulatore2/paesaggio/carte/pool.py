@@ -147,6 +147,7 @@ def _microrivelazione():
         viste = list(reversed(mazzo[-4:]))
         if not viste:
             return
+        emetti(p, Evento("mazzo_guardato", {"giocatore": g, "carte": tuple(viste)}))
         modo = abilita.scegli(p, g, "modo", [1, 2])
         presa = abilita.scegli(p, g, "carta", viste)
         mazzo.remove(presa)

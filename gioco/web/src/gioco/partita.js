@@ -12,8 +12,7 @@ import { SPIEGA } from './parole.js';
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const pulisci = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const LATI = ['sinistra', 'centro', 'destra'];
-const TEMI = { colore: 'Scegli un elemento', elemento: 'Scegli un elemento', tipo_mana: 'Che mana vuoi?', mana_pioggia: 'Che mana vuoi togliere?', trappola: 'Scegli una trappola', terreno: 'Scegli un Terreno', scarta: 'Scegli una carta da scartare', sacrifica: 'Scegli chi sacrificare', distruggi: 'Scegli che cosa distruggere', cerca_nel_mazzo: 'Cerca nel mazzo', osserva_in_fondo: 'Metti in fondo al mazzo?', in_fondo: 'Metti in fondo al mazzo?', vegetali: 'Quanti vegetali?', lane: 'Scegli una lane', giocatore: 'Scegli un giocatore', carta: 'Scegli una carta', attaccante: 'Scegli un attaccante', reliquia: 'Scegli una reliquia', modo: 'Scegli un effetto', nuovo_bersaglio: 'Scegli il nuovo bersaglio', comitato: 'Scegli chi entra nel Comitato', rianimare: 'Chi torna in campo?', ostruisci: 'Che cosa vuoi bloccare?' };
-const GESTI = { copri: 'Entra nella Struttura', scopri: 'Esci allo scoperto', viaggia: 'Viaggia', attivata: 'Usa l’abilità', solace: 'Usa dal cimitero', esilio: 'Gioca dall’esilio', ciclo: 'Scarta e ripesca', gioca: 'Gioca', terreno: 'Metti in campo', trappola: 'Piazza coperta', incantesimo: 'Incanta' };
+const GESTI = { copri: 'Entra nella Struttura', scopri: 'Esci allo scoperto', viaggia: 'Viaggia', attivata: 'Usa l’abilità', solace: 'Usa dal cimitero', esilio: 'Gioca dall’esilio', ciclo: 'Scarta per un Cristallo di mana', gioca: 'Gioca', terreno: 'Metti in campo', trappola: 'Piazza coperta', incantesimo: 'Incanta' };
 const NOMI_FASE = { stappa: 'Inizio', pesca: 'Pesca', produzioni: 'Produzioni', principale: 'Fase principale', combattimento: 'Combattimento', secondaria: 'Fase secondaria' };
 
 export class Partita {
@@ -23,17 +22,17 @@ export class Partita {
     this.r = el(`<section class="partita"><canvas class="tela"></canvas><div class="segni"></div>
       <div class="lato nemico" data-g="${1 - io}">${this.htmlLato(1 - io)}</div><div class="lato mio" data-g="${io}">${this.htmlLato(io)}</div>
       <div class="mano-nemica"></div><div class="cronaca"></div><div class="mano"></div>
-      <div class="comandi"><div class="fase"></div><button class="tondo passa-tutto" title="Non chiedermi più risposte in questo turno">Passa tutto</button><button class="grande"><span></span></button><button class="secondario"></button></div>
+      <div class="comandi"><div class="fase"></div><button class="tondo passa-tutto" title="Non chiedermi più risposte in questo turno">Passa tutto</button><button class="grande"><span></span></button><button class="secondario"></button><button class="secondario pesca" title="Una volta per turno, nella fase secondaria: paghi 4 mana e peschi una carta"><span>Pesca una carta</span>${gemma('Generico', 4)}</button></div>
       <div class="aiuto"></div><div class="striscia"></div><div class="lente"></div><div class="scena-carta"></div>
       <button class="tasto-menu" title="Menu">${icona('ingrana')}</button></section>`);
-    radice.append(this.r); const q = (s) => this.r.querySelector(s); this.q = q; this.eMano = q('.mano'); this.eSegni = q('.segni'); this.grande = q('.grande'); this.secondario = q('.secondario'); this.lente = q('.lente');
+    radice.append(this.r); const q = (s) => this.r.querySelector(s); this.q = q; this.eMano = q('.mano'); this.eSegni = q('.segni'); this.grande = q('.grande'); this.secondario = q('.secondario'); this.tastoPesca = q('.pesca'); this.pescaDopo = false; this.lente = q('.lente');
     this.t = new Tavolo(q('.tela'), { sfondo, qualita: Number(new URLSearchParams(location.search).get('q')) || 1 }); this.t.io = io; this.t.suono = suona; this.frecce = new Frecce(this.r); this.segni = new Map(); this.targhe = [];
     for (const g of [0, 1]) for (let i = 0; i < 3; i++) { const e = el(`<div class="targa" data-lane="${i}" data-g="${g}"></div>`); const r = el('<div class="resa"></div>'); this.eSegni.append(e, r); this.targhe.push({ g, i, e, r }); }
     this.t.ascolta.add(() => this.segui()); this.eventi(); this.pulsanti();
   }
 
   htmlLato(g) {
-    return `<div class="ritratto" data-gioc="${g}"><u style="${volto(this.ritratti[g], 1, 1.7)}"></u><i class="anello"></i></div><div class="cuore">${quadrante('vit', 22)}</div><div class="nome-gioc">${pulisci(this.nomi[g])}</div><div class="risorse"></div><div class="scorte"></div><div class="reliquie"></div><div class="nuvoletta">…</div>`;
+    return `<div class="ritratto" data-gioc="${g}"><u style="${volto(this.ritratti[g], 1, 1.7)}"></u><i class="anello"></i></div><div class="cuore">${quadrante('vit', 22)}</div><div class="nome-gioc">${pulisci(this.nomi[g])}</div><div class="risorse"></div><div class="scorte"></div><div class="reliquiario"></div><div class="nuvoletta">…</div>`;
   }
 
   chiudi() { this.vivo = false; this.t.chiudi(); this.r.remove(); removeEventListener('resize', this.suMisura); removeEventListener('keydown', this.suTasto); removeEventListener('pointermove', this.suMosso); removeEventListener('pointerup', this.suLasciato); }
@@ -61,7 +60,9 @@ export class Partita {
   async passo({ tipo, dati: d, vista: v }) {
     const io = this.io, t = this.t; const nome = (x) => x?.carta;
     switch (tipo) {
-      case 'turno': this.combattuto = new Set(); this.r.classList.toggle('mio-turno', d.g === io); suona('phase'); await this.nastroTurno(d.g === io ? 'Il tuo turno' : `Turno di ${this.nomi[d.g]}`, d.g === io); break;
+      case 'radure': { const mano = v.giocatori[io].mano; v.giocatori[io].mano = []; suona('terrain'); this.hud(v); await t.applica(v); this.rifaiSegni(); v.giocatori[io].mano = mano; mano.forEach((c) => quadro(c.nome)); for (const c of mano) { this.aggiungiInMano(c.nome); suona('draw'); await attendi(110); } break; }
+      case 'mazzo_guardato': if (d.carte) await this.guarda(d.carte.length > 1 ? 'Le prime carte del tuo mazzo, da quella in cima' : 'La prima carta del tuo mazzo', d.carte); else this.striscia(d.quante > 1 ? `L’avversario guarda le prime ${d.quante} carte del suo mazzo` : 'L’avversario guarda la prima carta del suo mazzo'); break;
+      case 'turno': this.combattuto = new Set(); this.pescaDopo = false; this.r.classList.toggle('mio-turno', d.g === io); suona('phase'); await this.nastroTurno(d.g === io ? 'Il tuo turno' : `Turno di ${this.nomi[d.g]}`, d.g === io); break;
       case 'carta_pescata': if (d.giocatore === io) { this.aggiungiInMano(nome(d.carta)); suona('draw'); await attendi(260); } else { suona('draw', { v: 0.5 }); await attendi(90); } break;
       case 'produzione_terreno': { const da = t.puntoDi(d.terreno.uid) || t.puntoLane(d.giocatore, d.lane); Object.entries(d.mana).forEach(([e, n]) => { for (let k = 0; k < n; k++) this.vola(gemma(e), t.schermo(da), this.centro(this.lato(d.giocatore, '.risorse')), 480 + k * 90); }); this.vista = v; setTimeout(() => this.vivo && this.vista === v && this.hud(v), 420); await attendi(170); return; }
       case 'fase': this.combattuto = new Set(); this.fase(d.fase, d.g); await attendi(d.g === io ? 60 : 140); break;
@@ -85,7 +86,7 @@ export class Partita {
       case 'trappola_rivelata': suona('trap'); await this.mostraCarta(nome(d.trappola), d.giocatore, 'Trappola!', 1300); t.onda(d.giocatore, d.trappola.lane ?? d.lane ?? 1, 'Mente'); break;
       case 'trappola_piazzata': suona('trap', { v: 0.6 }); break;
       case 'carta_rivelata': await this.mostraCarta(nome(d.carta), d.giocatore, 'Rivelata', 1100); break;
-      case 'carta_scartata': case 'ciclo': if (d.giocatore !== io) await this.mostraCarta(nome(d.carta), d.giocatore, tipo === 'ciclo' ? 'Ricicla' : 'Scarta', 700); break;
+      case 'carta_scartata': case 'ciclo': if (d.giocatore !== io) await this.mostraCarta(nome(d.carta), d.giocatore, tipo === 'ciclo' ? 'Scarta per un Cristallo' : 'Scarta', 700); break;
       case 'mano_guardata': if (d.carte) await this.guarda('La mano dell’avversario', d.carte); break;
       case 'macinato': this.numero(this.lato(d.giocatore, '.scorte'), `−${d.quantita} carte`); await attendi(300); break;
       case 'voce_annullata': suona('defeat', { v: 0.3 }); this.striscia('Annullata!', 'avviso'); await attendi(300); break;
@@ -124,15 +125,15 @@ export class Partita {
     for (const g of [0, 1]) {
       const x = v.giocatori[g], l = this.lato(g); const c = l.querySelector('.cuore'); if (c.dataset.v !== String(x.vita)) { c.dataset.v = x.vita; c.innerHTML = quadrante('vit', x.vita); c.classList.toggle('poca', x.vita <= 6); }
       const m = ORDINE.filter((e) => x.mana[e]).map((e) => gemma(e, x.mana[e])).join(''); const r = l.querySelector('.risorse'); if (r.dataset.v !== m.length + JSON.stringify(x.mana)) { r.dataset.v = m.length + JSON.stringify(x.mana); r.innerHTML = m || '<i class="vuoto">nessun mana</i>'; }
-      const s = []; s.push(`<b class="sc" title="Carte nel mazzo">${icona('mazzo')}${x.mazzo}</b>`, `<button class="sc cim" data-cim="${g}" title="Cimitero">${icona('teschio')}${x.cimitero.length}</button>`); if (x.vegetali[0]) s.push(`<b class="sc veg" title="Vegetali: ${x.vegetali[0]} su ${x.vegetali[1]}">${gemma('Botanico')}${x.vegetali[0]}</b>`); if (x.ingranaggi[0]) s.push(`<b class="sc ing" title="Ingranaggi: ${x.ingranaggi[0]} su ${x.ingranaggi[1]}">${gemma('Meccanico')}${x.ingranaggi[0]}</b>`); if (x.conoscenza) s.push(`<b class="sc con" title="Conoscenza">${gemma('Mente')}${x.conoscenza}</b>`); this.scrivi(l.querySelector('.scorte'), s.join(''));
-      this.scrivi(l.querySelector('.reliquie'), x.reliquie.map((o) => { const n = Object.values(o.counter).reduce((a, b) => a + b, 0); return `<button class="gettone" data-uid="${o.uid}" data-nome="${pulisci(o.nome)}"><u style="${volto(o.nome, 1, 1.5)}"></u>${n ? `<em>${n}</em>` : ''}</button>`; }).join(''));
+      const s = []; s.push(`<b class="sc" title="Carte nel mazzo">${icona('mazzo')}${x.mazzo}</b>`, `<button class="sc cim" data-cim="${g}" title="Cimitero">${icona('teschio')}${x.cimitero.length}</button>`); if (x.vegetali[0]) s.push(`<b class="sc veg" title="Vegetali: ${x.vegetali[0]} su ${x.vegetali[1]}">${gemma('Botanico')}${x.vegetali[0]}</b>`); if (x.ingranaggi[0]) s.push(`<b class="sc ing" title="Ingranaggi: ${x.ingranaggi[0]} su ${x.ingranaggi[1]}">${gemma('Meccanico')}${x.ingranaggi[0]}</b>`); if (x.conoscenza) s.push(`<button class="sc con" data-guarda="${g}" title="Conoscenza: una volta per turno paghi X vita e guardi le prime X carte del tuo mazzo">${gemma('Mente')}${x.conoscenza}</button>`); this.scrivi(l.querySelector('.scorte'), s.join(''));
+      this.scrivi(l.querySelector('.reliquiario'), (x.reliquiario.length ? '<small>Reliquiario</small>' : '') + x.reliquiario.map((o) => { const n = Object.values(o.counter).reduce((a, b) => a + b, 0); return `<button class="gettone" data-uid="${o.uid}" data-nome="${pulisci(o.nome)}"><u style="${volto(o.nome, 1, 1.5)}"></u>${n ? `<em>${n}</em>` : ''}</button>`; }).join(''));
       l.classList.toggle('di-turno', v.di_turno === g);
     }
     const n = v.giocatori[1 - this.io].carte_in_mano, e = this.q('.mano-nemica'); if (e.childElementCount !== n) { e.innerHTML = [...Array(n)].map((_, i) => `<div class="dorso" style="--k:${i - (n - 1) / 2}"></div>`).join(''); }
     this.fase(v.fase, v.di_turno);
   }
   scrivi(e, html) { if (e._h !== html) { e._h = html; e.innerHTML = html; } }
-  fase(f, g) { const mia = g === this.io; this.scrivi(this.q('.fase'), `<b>${mia ? 'Il tuo turno' : 'Turno avversario'}</b><span>${NOMI_FASE[f] || ''}</span><i class="${f === 'combattimento' ? 'ora' : ''}"></i>`); }
+  fase(f, g) { if (!this.vista?.turno) return this.scrivi(this.q('.fase'), '<b>Preparazione</b><span>Scegli una lane</span>'); const mia = g === this.io; this.scrivi(this.q('.fase'), `<b>${mia ? 'Il tuo turno' : 'Turno avversario'}</b><span>${NOMI_FASE[f] || ''}</span><i class="${f === 'combattimento' ? 'ora' : ''}"></i>`); }
 
   rifaiSegni() {
     const vivi = new Set(); const v = this.vista;
@@ -179,23 +180,30 @@ export class Partita {
     ({ azione: () => this.chiediAzione(d), attacco: () => this.chiediAttacco(d), difesa: () => this.chiediDifesa(d), risposta: () => this.chiediRisposta(d), scelta: () => this.chiediScelta(d), scarta: () => this.chiediScarta(d) })[d.tipo]();
   }
   rispondi(r) { const d = this.domanda; if (!d) return; this.domanda = null; this.spegni(); this.chiudiDialogo(); delete this.r.dataset.domanda; this.arbitro.rispondi(d.n, r); }
-  spegni() { this.t.spegni(); this.mira.clear(); this.sel = null; this.aiuto(''); this.frecce.svuota('s'); this.chiudiMenu(); this.mano.forEach((k) => k.e.classList.remove('giocabile', 'scelta')); this.r.querySelectorAll('.bersaglio,.usabile').forEach((e) => e.classList.remove('bersaglio', 'usabile')); this.pulsanti(); this.r.classList.remove('sceglie'); }
+  spegni() { this.t.spegni(); this.mira.clear(); this.sel = null; this.aiuto(''); this.frecce.svuota('s'); this.chiudiMenu(); this.mano.forEach((k) => k.e.classList.remove('giocabile', 'scelta')); this.r.querySelectorAll('.bersaglio,.usabile').forEach((e) => e.classList.remove('bersaglio', 'usabile')); this.pulsanti(); this.r.classList.remove('sceglie'); this.guardabili = null; this.tastoPesca.style.display = 'none'; }
   pulsanti(a = null, b = null, tutto = null) {
     const g = this.grande; g.querySelector('span').textContent = a ? a.t : '…'; g.disabled = !a; g.className = 'grande ' + (a?.cl || ''); this.fa = a?.f; this.secondario.textContent = b?.t || ''; this.secondario.style.display = b ? '' : 'none'; this.fb = b?.f; const p = this.q('.passa-tutto'); p.style.display = tutto ? '' : 'none'; this.fc = tutto;
   }
 
   chiediAzione(d) {
     this.azioni = d.azioni; const fine = () => this.rispondi({ fine_turno: true });
-    if (d.puo_attaccare) this.pulsanti({ t: 'Attacca', cl: 'rosso', f: () => this.rispondi({ passa: true }) }, { t: 'Fine turno', f: fine }); else this.pulsanti({ t: 'Fine turno', cl: d.azioni.length ? '' : 'pronto', f: fine });
-    this.puoAttaccare = d.puo_attaccare; this.lampi();
+    if (d.puo_attaccare) this.pulsanti({ t: 'Attacca', cl: 'rosso', f: () => this.rispondi({ passa: true }) }, { t: 'Fine turno', f: fine }); else this.pulsanti({ t: 'Fine turno', cl: d.pesca_dopo || d.azioni.some((a) => a.tipo !== 'conoscenza') ? '' : 'pronto', f: fine });
+    this.puoAttaccare = d.puo_attaccare; this.lampi(); const pesca = d.azioni.find((a) => a.tipo === 'pesca_pagata');
+    const voluta = this.pescaDopo; this.pescaDopo = false; if (pesca && voluta) return this.rispondi({ azione: pesca.i });
+    if (pesca || d.pesca_dopo) this.offriPesca(() => { if (pesca) return this.rispondi({ azione: pesca.i }); this.pescaDopo = true; this.rispondi({ passa: true }); });
   }
-  lampi() { const m = new Set(), u = new Set(); for (const a of this.azioni) { if (a.uid != null) u.add(a.uid); else m.add(a.carta); } this.mano.forEach((k) => k.e.classList.toggle('giocabile', m.has(k.nome))); u.forEach((x) => { this.t.accendi(x, '#ffe2a0', 0.8); this.r.querySelectorAll(`[data-uid="${x}"]`).forEach((e) => e.classList.add('usabile')); }); if (this.puoAttaccare) for (const c of this.mieCreature()) if (!c.mal && !u.has(c.uid)) this.t.accendi(c.uid, '#f0b95a', 0.55); }
+  /* 2.6: si pesca nella Secondaria. Dalla Principale il tasto ci porta: prima si decide l'attacco, se c'è */
+  offriPesca(f) { this.tastoPesca.style.display = ''; this.tastoPesca.onclick = () => { suona('click'); f(); }; }
+  /* 3.13: la conoscenza si tocca per guardare il mazzo */
+  offriSguardo(l) { const b = this.lato(this.io, '.con'); this.guardabili = b && l.length ? l : null; b?.classList.toggle('usabile', !!this.guardabili); }
+  guardaMazzo() { const l = this.guardabili; if (!l || this.dlg) return; suona('click'); this.dialogo({ titolo: 'Guardi le prime carte del tuo mazzo?', testo: 'Una volta per turno. Le carte restano nel loro ordine.', opzioni: l.map((a) => ({ testo: a.scelta.testo, f: () => this.rispondi({ azione: a.i }) })), annulla: () => this.annulla() }); }
+  lampi() { this.offriSguardo(this.azioni.filter((a) => a.tipo === 'conoscenza')); const m = new Set(), u = new Set(); for (const a of this.azioni) { if (a.uid != null) u.add(a.uid); else m.add(a.carta); } this.mano.forEach((k) => k.e.classList.toggle('giocabile', m.has(k.nome))); u.forEach((x) => { this.t.accendi(x, '#ffe2a0', 0.8); this.r.querySelectorAll(`[data-uid="${x}"]`).forEach((e) => e.classList.add('usabile')); }); if (this.puoAttaccare) for (const c of this.mieCreature()) if (!c.mal && !u.has(c.uid)) this.t.accendi(c.uid, '#f0b95a', 0.55); }
   mieCreature() { return this.vista.giocatori[this.io].lane.flatMap((l) => l.creature).filter((c) => c.coperta_da == null); }
   azioniDi(f) { return this.azioni.filter((a) => (f.uid != null ? a.uid === f.uid : a.uid == null && a.carta === f.nome)); }
 
   /* Sceglie fra le azioni possibili di una stessa fonte finché ne resta una: gesto, lane, bersagli, costi, scelte. */
   restringi(l, fonte) {
-    if (!l.length) return; const campi = [['gesto', (a) => a.tipo + '|' + (a.nome || '')], ['lane', (a) => (a.lane == null ? '' : 'l' + this.io + '-' + a.lane)], ...[0, 1, 2].map((i) => ['b' + i, (a) => chiaveB(a.bersagli[i])]), ['paga', (a) => JSON.stringify(a.paga)], ['extra', (a) => JSON.stringify(a.extra)], ['scelta', (a) => JSON.stringify(a.scelta)]];
+    if (!l.length) return; const campi = [['gesto', (a) => a.tipo + '|' + (a.nome || '')], ['lane', (a) => (a.lane == null ? '' : 'l' + this.io + '-' + a.lane)], ...[0, 1, 2].map((i) => ['b' + i, (a) => chiaveB(a.bersagli[i])]), ['paga', (a) => JSON.stringify(a.paga)], ['extra', (a) => JSON.stringify(a.extra)], ['modo', (a) => a.modo?.testo], ['scelta', (a) => JSON.stringify(a.scelta)]];
     for (const [campo, f] of campi) { const g = new Map(); for (const a of l) { const k = f(a) ?? ''; if (!g.has(k)) g.set(k, []); g.get(k).push(a); } if (g.size > 1) return this.scegliFra(campo, g, fonte); }
     this.segnaGiocata(fonte); this.rispondi({ azione: l[0].i });
   }
@@ -204,10 +212,11 @@ export class Partita {
     this.spegni(); this.sel = fonte; fonte?.k?.e.classList.add('scelta'); if (fonte?.uid != null) this.t.accendi(fonte.uid, '#ffffff'); const segue = (k) => { this.chiudiMenu(); this.chiudiDialogo(); this.restringi(gruppi.get(k), fonte); }; const annulla = () => this.annulla(); this.pulsanti({ t: 'Annulla', cl: 'grigio', f: annulla });
     if (campo === 'gesto') return this.menu(fonte, [...gruppi].map(([k, l]) => ({ t: l[0].tipo === 'attivata' ? l[0].nome || GESTI.attivata : GESTI[l[0].tipo] || l[0].tipo, f: () => segue(k) })));
     const chiavi = [...gruppi.keys()]; if (chiavi.every((k) => /^(l\d-\d|u\d+|g\d)$/.test(k))) { this.aiuto(campo === 'lane' ? 'Scegli dove' : campo === 'b1' ? 'Scegli il secondo bersaglio' : 'Scegli il bersaglio'); return this.bersagliabili(chiavi, segue, fonte?.uid != null || fonte?.k ? fonte : null); }
-    const opz = campo === 'paga' ? [...gruppi].map(([k, l]) => ({ k, testo: l[0].paga ? 'Paga ' + Object.entries(l[0].paga).map(([x, n]) => `${n} ${x}`).join(' e ') : 'Paga il mana' })) : [...gruppi].map(([k, l]) => { const a = l[0]; const x = campo === 'extra' ? a.extra : campo === 'scelta' ? [a.scelta] : [a.bersagli[Number(campo[1])]]; return { k, testo: (x || []).map((y) => y?.nome || y?.testo || (y?.pila != null ? 'Magia in attesa' : y?.giocatore != null ? this.nomi[y.giocatore] : '')).join(' + ') || 'Nessuno', carta: (x || []).map((y) => y?.carta || y?.nome).find((n) => this.cat[n]) }; });
-    const uids = campo === 'extra' ? [...gruppi.values()].map((l) => l[0].extra) : null; if (uids && uids.every((x) => x && x.length === 1 && x[0].uid != null)) { this.aiuto('Scegli con che cosa pagare'); const m = new Map([...gruppi].map(([k, l]) => ['u' + l[0].extra[0].uid, k])); return this.bersagliabili([...m.keys()], (k) => segue(m.get(k)), fonte); }
+    const opz = campo === 'paga' ? [...gruppi].map(([k, l]) => ({ k, testo: l[0].paga ? 'Paga ' + Object.entries(l[0].paga).map(([x, n]) => `${n} ${x}`).join(' e ') : 'Paga il mana' })) : [...gruppi].map(([k, l]) => { const a = l[0]; const x = campo === 'extra' ? a.extra : campo === 'scelta' || campo === 'modo' ? [a[campo]] : [a.bersagli[Number(campo[1])]]; return { k, testo: (x || []).map((y) => y?.nome || y?.testo || (y?.giocatore != null ? this.nomi[y.giocatore] : '')).join(' + ') || 'Nessuno', carta: (x || []).map((y) => y?.carta || y?.nome).find((n) => this.cat[n]) }; });
+    const uids = campo === 'extra' || campo === 'scelta' ? [...gruppi].map(([k, l]) => { const x = campo === 'extra' ? l[0].extra : l[0].scelta && [l[0].scelta]; return x?.length === 1 && x[0].uid != null ? ['u' + x[0].uid, k] : null; }) : null; if (uids && uids.every((x) => x && this.visibile(Number(x[0].slice(1))))) { this.aiuto(campo === 'extra' ? 'Scegli con che cosa pagare' : 'Scegli il bersaglio'); const m = new Map(uids); return this.bersagliabili([...m.keys()], (k) => segue(m.get(k)), fonte); }
     this.dialogo({ titolo: campo === 'extra' || campo === 'paga' ? 'Come vuoi pagare?' : 'Scegli', opzioni: opz.map((o) => ({ ...o, f: () => segue(o.k) })), annulla });
   }
+  visibile(u) { return this.t.figure.has(u) || !!this.laneDi(u) || !!this.r.querySelector(`[data-uid="${u}"]`); }
   annulla() { const d = this.domanda; this.chiudiDialogo(); if (d) this.chiedi(d); suona('click', { tono: 0.8 }); }
   /* chiavi: 'l<g>-<lane>', 'u<uid>', 'g<giocatore>' */
   bersagliabili(chiavi, f, fonte = null, colore = '#ffe2a0') { this.r.classList.add('sceglie'); for (const k of chiavi) { this.mira.set(k, () => f(k)); this.illumina(k, colore); } if (fonte) this.fonteFreccia = fonte; }
@@ -216,6 +225,7 @@ export class Partita {
 
   // attacco
   chiediAttacco(d) {
+    if (this.pescaDopo) this.striscia('Prima decidi l’attacco, poi peschi');
     this.att = d.attaccanti; this.attacchi.clear(); for (const u of d.obbligati) this.attacchi.set(u, d.attaccanti[u][0]); const pr = this.attaccoPronto; this.attaccoPronto = null; if (pr && d.attaccanti[pr.uid]) { const o = d.attaccanti[pr.uid]; this.attacchi.set(pr.uid, o.find((x) => pr.b != null && x[1] === pr.b) || o.find((x) => x[0] === pr.lane) || o[0]); } this.obbligati = new Set(d.obbligati); this.disegnaAttacco();
   }
   disegnaAttacco() {
@@ -249,11 +259,12 @@ export class Partita {
 
   // scelte
   chiediScelta(d) {
-    const manda = (i) => this.rispondi({ scelta: i }); const o = d.opzioni; const c = this.cat[d.carta]; const titolo = d.tema === 'paga' ? `Mantenimento di ${d.carta}` : d.tema === 'rivela' ? `Riveli ${d.carta}?` : TEMI[d.tema] || 'Scegli';
+    const manda = (i) => this.rispondi({ scelta: i }); const o = d.opzioni; const c = this.cat[d.carta]; const titolo = d.tema === 'paga' ? `Mantenimento di ${d.carta}` : d.tema === 'rivela' ? `Riveli ${d.carta}?` : d.titolo || 'Scegli';
     if (d.tema === 'paga') return this.dialogo({ titolo, testo: `Se non paghi, ${pulisci(d.carta)} va al cimitero.`, carta: c, opzioni: o.map((x, i) => ({ testo: i === 0 ? 'Paga' : 'Non pagare', extra: i === 0 && d.costo ? costoHtml(d.costo) : '', f: () => manda(i) })) });
     if (d.tema === 'rivela') return this.dialogo({ titolo, carta: c, opzioni: o.map((x, i) => ({ ...x, carta: null, f: () => manda(i) })) });
+    if (d.tema === 'radura') { this.striscia(this.vista.primo === this.io ? 'Cominci tu' : `Comincia ${this.nomi[1 - this.io]}`); this.aiuto(`In quale lane metti la tua <b>${pulisci(d.carta)}</b>? L’avversario sceglie la sua in segreto`); return this.bersagliabili(o.map((x) => `l${x.giocatore}-${x.lane}`), (k) => manda(o.findIndex((x) => `l${x.giocatore}-${x.lane}` === k))); }
     if (o.every((x) => x.lane != null && x.giocatore != null)) { this.aiuto(titolo + (d.carta ? ` per <b>${pulisci(d.carta)}</b>` : '')); return this.bersagliabili(o.map((x) => `l${x.giocatore}-${x.lane}`), (k) => manda(o.findIndex((x) => `l${x.giocatore}-${x.lane}` === k))); }
-    if (o.every((x) => x.uid != null ? this.t.figure.has(x.uid) || this.laneDi(x.uid) || this.r.querySelector(`[data-uid="${x.uid}"]`) : x.testo === 'Nessuna') && o.some((x) => x.uid != null)) { this.aiuto(titolo); this.bersagliabili(o.filter((x) => x.uid != null).map((x) => 'u' + x.uid), (k) => manda(o.findIndex((x) => 'u' + x.uid === k))); const no = o.findIndex((x) => x.uid == null); if (no >= 0) this.pulsanti({ t: 'Nessuna', cl: 'grigio', f: () => manda(no) }); return; }
+    if (o.every((x) => x.uid != null ? this.visibile(x.uid) : x.testo === 'Nessuna') && o.some((x) => x.uid != null)) { this.aiuto(titolo); this.bersagliabili(o.filter((x) => x.uid != null).map((x) => 'u' + x.uid), (k) => manda(o.findIndex((x) => 'u' + x.uid === k))); const no = o.findIndex((x) => x.uid == null); if (no >= 0) this.pulsanti({ t: 'Nessuna', cl: 'grigio', f: () => manda(no) }); return; }
     if (o.every((x) => x.giocatore != null && x.uid == null)) { this.aiuto(titolo); return this.bersagliabili(o.map((x) => 'g' + x.giocatore), (k) => manda(o.findIndex((x) => 'g' + x.giocatore === k))); }
     this.dialogo({ titolo, opzioni: o.map((x, i) => ({ ...x, testo: x.lane != null ? `Lane ${LATI[x.lane]}` : x.testo, f: () => manda(i) })) });
   }
@@ -292,7 +303,7 @@ export class Partita {
     });
     this.suMosso = (e) => { const p = q(e); this.t.mouse = { x: p.x / this.t.w * 2 - 1, y: p.y / this.t.h * 2 - 1 }; this.muovi(p, e); }; addEventListener('pointermove', this.suMosso);
     this.suLasciato = (e) => { clearTimeout(this.toccoLente); this.lascia(q(e), e); }; addEventListener('pointerup', this.suLasciato);
-    r.addEventListener('click', (e) => { const b = e.target.closest('[data-uid]'); if (b && !e.target.closest('.velo')) this.tocca({ tipo: 'gettone', uid: Number(b.dataset.uid) }); const c = e.target.closest('[data-cim]'); if (c) { const g = Number(c.dataset.cim), x = this.vista.giocatori[g]; if (!this.dlg) this.guarda(`Cimitero di ${this.nomi[g]}`, x.cimitero).then(() => this.domanda && this.chiedi(this.domanda)); } const rt = e.target.closest('[data-gioc]'); if (rt) this.mira.get('g' + rt.dataset.gioc)?.(); });
+    r.addEventListener('click', (e) => { const b = e.target.closest('[data-uid]'); if (b && !e.target.closest('.velo')) this.tocca({ tipo: 'gettone', uid: Number(b.dataset.uid) }); if (e.target.closest(`[data-guarda="${this.io}"]`)) return this.guardaMazzo(); const c = e.target.closest('[data-cim]'); if (c) { const g = Number(c.dataset.cim), x = this.vista.giocatori[g]; if (!this.dlg) this.guarda(`Cimitero di ${this.nomi[g]}`, x.cimitero).then(() => this.domanda && this.chiedi(this.domanda)); } const rt = e.target.closest('[data-gioc]'); if (rt) this.mira.get('g' + rt.dataset.gioc)?.(); });
     r.addEventListener('pointerover', (e) => { const k = e.target.closest('.in-mano'); if (k && k !== this.sopra) { this.sopra = k; suona('hover'); } else if (!k) this.sopra = null; });
   }
   azioniAttive() { return this.domanda && ['azione', 'risposta'].includes(this.domanda.tipo) && !this.sel; }
@@ -347,5 +358,5 @@ export class Partita {
 }
 /* il motivo si dice solo quando non è la vita a zero */
 function perche(m = '') { if (m.startsWith('1.11')) return 'Il mazzo è finito. '; const x = /^1\.2: (.*)$/.exec(m); return x ? pulisci(x[1]) + '. ' : ''; }
-function chiaveB(b) { return !b ? '' : b.uid != null ? 'u' + b.uid : b.giocatore != null ? 'g' + b.giocatore : 'p' + b.pila; }
+function chiaveB(b) { return !b ? '' : b.uid != null ? 'u' + b.uid : b.giocatore != null ? 'g' + b.giocatore : b.cimitero != null ? `c${b.cimitero}${b.nome}` : 'p' + b.pila; }
 function costoHtml(c) { return `<span class="prezzo">${Object.entries(c).map(([k, n]) => (ORDINE.includes(k) ? gemma(k, n) : `<b>${n} ${k}</b>`)).join('')}</span>`; }

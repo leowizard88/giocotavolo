@@ -6,6 +6,7 @@ si manda la domanda all'interfaccia. Quando la risposta arriva l'unità si rigio
 fino alla domanda dopo. I passi già mandati non si ripetono."""
 import copy
 import random
+import re
 
 from paesaggio.azioni import PASSA, Azione, applica, azioni_legali, dichiarazioni_possibili, sguardi_possibili
 from paesaggio.carte import tutte  # noqa: F401  (registra gli effetti)
@@ -119,6 +120,56 @@ def _nome(x):
     return getattr(c, "nome", None)
 
 
+# Le scelte dentro gli effetti: tema -> (domanda, testo delle opzioni scritte nel codice delle carte).
+_ELEMENTO, _RIANIMA = ("Scegli un elemento", {}), ("Chi torna in campo?", {})
+TEMI = {
+    "agorrare": ("Quale Magia esili, per giocarla gratis nel tuo prossimo turno?", {}),
+    "attaccante": ("Scegli un attaccante", {}),
+    "becchino": _RIANIMA, "rianimare": _RIANIMA, "omino_rianimato": _RIANIMA,
+    "big_eb": ("Fine del turno: scegli", {"distruggi": "Distruggi le tue creature scoperte con attacco superiore a 3",
+                                         "vita": "Perdi 3 vita per ciascuna"}),
+    "carta": ("Quale carta prendi?", {}),
+    "cerca_nel_mazzo": ("Che cosa cerchi nel mazzo?", {}), "contratto": ("Che cosa cerchi nel mazzo?", {}),
+    "colore": _ELEMENTO, "elemento": _ELEMENTO,
+    "comitato": ("Chi forma il Comitato?", {}),
+    "converti": ("Quanto mana converti in vegetali?", {}),
+    "distruggi": ("Che cosa distruggi?", {}),
+    "giocatore": ("Scegli un giocatore", {}),
+    "guerriero": ("Quale Guerriero prende il counter +1/+1?", {}),
+    "in_fondo": ("Quale carta metti in fondo al mazzo?", {}),
+    "osserva_in_fondo": ("Quale carta metti in fondo al mazzo?", {}),
+    "lane": ("Scegli una lane", {}),
+    "malumaca": ("Scegli", {"cristallo": "Crea un Cristallo di mana", "vegetale": "Ottieni 1 vegetale"}),
+    "mana_pioggia": ("Quale mana produce in meno?", {}), "tipo_mana": ("Che tipo di mana?", {}),
+    "modo": ("Che cosa fai con le altre carte?", {1: "Ne prendi una e scarti le altre",
+                                                 2: "Ne prendi una, metti le altre in fondo al mazzo e scarti una carta"}),
+    "nuovo_bersaglio": ("Scegli il nuovo bersaglio", {}),
+    "omino_bersaglio": ("Quale Omino diventa Indistruttibile?", {}),
+    "omino_divertente": ("Scegli", {"indistruttibile": "Un Omino diventa Indistruttibile",
+                                    "counter": "I tuoi Omini scoperti in questa lane prendono +1/+1",
+                                    "rianima": "Rianima un Omino dal tuo cimitero"}),
+    "organigramma": ("Chi entra nella Struttura?", {}),
+    "ostruisci": ("Quale carta gli fai scartare?", {}),
+    "reliquia": ("Scegli una reliquia", {}),
+    "rovine": ("Fine del turno: scegli", {"vita": "Perdi 2 vita", "creatura": "Distruggi una tua creatura",
+                                         "struttura": "Distruggi una tua Struttura"}),
+    "sacrifica": ("Chi sacrifichi?", {}),
+    "scarta": ("Quale carta scarti?", {}),
+    "stregone": ("Chi entra in una Struttura?", {}),
+    "terreno": ("Scegli un Terreno", {}),
+    "torturatore": ("Scegli", {"trappola": "Distruggi una trappola avversaria",
+                               "scarta": "L'avversario scarta una carta a caso"}),
+    "trappola": ("Scegli una trappola", {}),
+    "vegetali": ("Quanti vegetali paghi?", {}),
+}
+
+
+def _frase(testo, n):
+    """La frase numero n di una carta che elenca i suoi effetti: "1: crea un token. 2: cura..."."""
+    m = re.search(rf"\b{n}: ([^.]*)", testo)
+    return f"{n}: {m.group(1)}" if m else str(n)
+
+
 def _descrivi_opzione(p, o):
     """Un'opzione di una scelta: testo, carta e oggetto in campo quando ci sono."""
     if o is None:
@@ -176,7 +227,7 @@ def _vista_giocatore(p, gio, per):
          "vegetali": [gio.vegetali, p.capacita(gio.idx, "vegetali")],
          "ingranaggi": [gio.ingranaggi, p.capacita(gio.idx, "ingranaggi")], "conoscenza": gio.conoscenza,
          "spostamento_usato": gio.spostamento_usato, "terreno_giocato": gio.terreno_giocato, "lane": lane,
-         "reliquie": [{"uid": o.uid, "nome": o.carta.nome, "counter": {k: n for k, n in getattr(o, "counter", {}).items() if n}}
+         "reliquiario": [{"uid": o.uid, "nome": o.carta.nome, "counter": {k: n for k, n in getattr(o, "counter", {}).items() if n}}
                       for o in gio.reliquiario]}
     if mia:
         v["mano"] = [{"nome": c.nome} for c in gio.mano]
@@ -222,6 +273,10 @@ class Sessione:
         """Prima di scegliere le lane: si sa già chi comincia, il resto è vuoto."""
         p = Partita.nuova(FormatoPartita(), self.carte, self.seme)
         p.primo = p.giocatore_di_turno = p.rng.randrange(2)            # lo stesso sorteggio di prepara_partita
+        for g, (carte, radura) in enumerate(self.mazzi):               # le 29 carte da mescolare: se ne vede solo il numero
+            resto = list(carte)
+            resto.remove(radura)
+            p.giocatori[g].mazzo = [self.carte[n] for n in resto]
         return p
 
     def _mette_le_radure(self, p):
@@ -344,27 +399,34 @@ class Sessione:
 
     # ---- le decisioni ----
     def _scegli(self, p, g, tema, opzioni):
+        if g not in self.umani:                                        # anche con un'opzione sola, come nel simulatore
+            return self.ia[g].scegli(p, g, tema, opzioni)
         if len(opzioni) == 1:
             return opzioni[0]
-        if g not in self.umani:
-            return self.ia[g].scegli(p, g, tema, opzioni)
-        r = self._chiedi(g, {"tipo": "scelta", "tema": tema, "opzioni": [self._opzione(p, tema, g, o) for o in opzioni]})
+        r = self._chiedi(g, {"tipo": "scelta", "tema": tema, "titolo": TEMI.get(tema, ("Scegli",))[0], "opzioni": [self._opzione(p, tema, g, o) for o in opzioni]})
         i = r.get("scelta")
         return opzioni[i] if isinstance(i, int) and 0 <= i < len(opzioni) else opzioni[0]
 
     def _opzione(self, p, tema, g, o):
+        if isinstance(o, tuple) and len(o) == 2 and o[0] in (0, 1) and hasattr(o[1], "uid"):
+            o = o[1]                                                   # (giocatore, carta): conta la carta
+        if getattr(o, "coperta", None) is True and o.controllore != g:
+            return {"testo": "Trappola coperta", "uid": o.uid}         # 6.15: si sa solo che c'è
+        testi = TEMI.get(tema, ("", {}))[1]
+        if isinstance(o, (str, int)) and o in testi:
+            return {"testo": testi[o]}
         d = _descrivi_opzione(p, o)
         if tema == "giocatore" and isinstance(o, int):
             d = {"testo": "Tu" if o == g else "L'avversario", "giocatore": o}
-        elif tema == "lane" and isinstance(o, int):
-            d = {"testo": f"Lane {o + 1}", "lane": o}
+        elif tema in ("lane", "terreno") and isinstance(o, int):
+            d = {"testo": f"Lane {o + 1}", "lane": o, "giocatore": g}
         return d
 
     def _scegli_lane(self, p, g, carta, legali):
-        if len(legali) == 1:
-            return legali[0]
         if g not in self.umani:
             return self.ia[g].scegli_lane(p, g, carta, legali)
+        if len(legali) == 1:
+            return legali[0]
         r = self._chiedi(g, {"tipo": "scelta", "tema": "lane", "carta": _nome(carta),
                              "opzioni": [{"testo": f"Lane {i + 1}", "lane": i, "giocatore": g} for i in legali]})
         i = r.get("scelta")
@@ -466,13 +528,15 @@ class Sessione:
 
     def _bersaglio(self, p, b):
         if isinstance(b, tuple):
-            return {"giocatore": b[1]} if b[0] == "g" else {"pila": b[1]}
+            if b[0] == "c":                                            # una carta in un cimitero
+                return {"nome": b[2], "carta": b[2], "cimitero": b[1]}
+            return {"giocatore": b[1]} if b[0] == "g" else {"pila": b[1], "nome": _nome(p.pila[b[1]].carta)}
         o = p.trova(b)
         return {"uid": b, "nome": _nome(o)}
 
     def _extra(self, p, x):
-        if x is None:
-            return None
+        if x is None or isinstance(x, bool):
+            return [{"testo": "Paga anche il costo in più"}] if x else None
         if isinstance(x, tuple) and x and x[0] == "uid":
             o = p.trova(x[1])
             return [{"uid": x[1], "nome": _nome(o)}]
@@ -489,6 +553,10 @@ class Sessione:
             if a.tipo == "conoscenza":
                 n = a.scelte
                 d["scelta"] = {"testo": "1 carta per 1 vita" if n == 1 else f"{n} carte per {n} vite", "quante": n}
+            elif isinstance(a.scelte, tuple) and len(a.scelte) == 2 and type(a.scelte[0]) is int:
+                modo, su = a.scelte                                    # un effetto numerato sulla carta e il suo bersaglio
+                d["modo"] = {"testo": _frase(self.carte[d["carta"]].testo, modo)}
+                d["scelta"] = None if su is None else self._descrivi_scelta(p, su)
             elif a.scelte is not None:
                 d["scelta"] = self._descrivi_scelta(p, a.scelte)
             out.append(d)
