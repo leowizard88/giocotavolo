@@ -41,7 +41,7 @@ def eventi(p, tipo):
 
 def test_3_11_cinque_ingranaggi_senza_contenitori():
     p = tavolo()
-    assert p.capacita(0, "ingranaggi") == 5 and p.capacita(0, "vegetali") == 0
+    assert p.capacita(0, "ingranaggi") == 5 and p.capacita(0, "vegetali") == 5   # 3.10, dal 23 dicembre
     aggiungi_ingranaggi(p, 0, 3)
     aggiungi_ingranaggi(p, 0, 4)
     assert p.giocatori[0].ingranaggi == 5

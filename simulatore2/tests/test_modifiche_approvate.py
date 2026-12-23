@@ -15,12 +15,16 @@ from paesaggio.regole import campo
 from paesaggio.regole.campo import attacco, vita_massima
 from paesaggio.regole.preparazione import prepara_partita, valida_mazzo
 from test_carte_nuove import NUOVE
+from test_carte_sangue_23 import SANGUE
 
 CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2")
 TESTI = {"Big EB 7600", "Omino divertente", "Pianura lancinante", "Fiume di sangue"}
 TESTI_REGOLAMENTO = {"Obliterare", "Necronegoziare", "Manipolazione", "Becchino Benson", "Miracolo", "Banca di mana",
                      "Banca della memoria", "Omino obeso", "Giocattolo eterno", "Kit di disassemblaggio", "Landa Laida"}
 KEYWORD_SPIEGATE = {"Re omino"}                # il testo spiegava per intero Comitato (7.2)
+# Ritocchi del 23 dicembre: Duplodiota e Lilla oscuro cambiano solo il costo, gli altri il testo.
+COSTI_23 = {"Duplodiota": {"Generico": 2}, "Lilla oscuro": {"Botanico": 2}}
+TESTI_23 = {"Spinomostro", "Bonosmaitropekia", "Draghetto del frutteto", "Taglio viperico", "Casa fungo"}
 RIPETE_PRODUZIONE = {"Ominopoli", "Frutteto del tutto", "Sentiero dei miracoli"}
 
 
@@ -62,14 +66,17 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
     with open(os.path.join(CAMPAGNA, "proposte", "r5noM.json"), encoding="utf-8") as f:
         proposta = json.load(f)
     atteso = applica_proposta(prima, proposta)[0]
-    assert {c.nome for c in CARTE.values()} - set(atteso) == {"Radura", *NUOVE, "Frammento", "Pesce titanio", "Umano Guerriero"}
+    assert {c.nome for c in CARTE.values()} - set(atteso) == {"Radura", *NUOVE, *SANGUE, "Frammento", "Pesce titanio", "Umano Guerriero"}
     for nome, c in atteso.items():
         if nome != c.nome:                                  # un alias: la carta è già controllata col suo nome
             continue
         ora = CARTE[nome]
-        if c.nome in TESTI | RIPETE_PRODUZIONE | TESTI_REGOLAMENTO | KEYWORD_SPIEGATE:
+        if c.nome in TESTI | RIPETE_PRODUZIONE | TESTI_REGOLAMENTO | KEYWORD_SPIEGATE | TESTI_23:
             assert ora.testo != c.testo
             ora = dataclasses.replace(ora, testo=c.testo)
+        if c.nome in COSTI_23:
+            assert ora.costo == COSTI_23[c.nome] != c.costo
+            ora = dataclasses.replace(ora, costo=c.costo)
         for campo_ in dataclasses.fields(c):
             assert getattr(ora, campo_.name) == getattr(c, campo_.name), (nome, campo_.name)
 

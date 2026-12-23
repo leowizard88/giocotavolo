@@ -74,7 +74,7 @@ AGGANCI = ("osservatore", "verifica", "rispondi", "scegli", "scegli_lane", "sceg
            "scegli_scarti", "ordina_inneschi", "ordina_scambi", "scegli_pagamento", "prima_di_pagare")
 
 
-CAPACITA_BASE = {"ingranaggi": 5}                          # 3.11
+CAPACITA_BASE = {"vegetali": 5, "ingranaggi": 5}          # 3.10 e 3.11
 
 
 @dataclass
@@ -278,8 +278,8 @@ class Partita:
         return None
 
     def capacita(self, g, risorsa):
-        """Regole 3.10 e 3.11: la somma delle capacità dei contenitori in campo del giocatore, più 5 ingranaggi che
-        ognuno tiene anche senza contenitori."""
+        """Regole 3.10 e 3.11: la somma delle capacità dei contenitori in campo del giocatore, più 5 vegetali e 5
+        ingranaggi che ognuno tiene anche senza contenitori."""
         gio = self.giocatori[g]
         tot = CAPACITA_BASE.get(risorsa, 0)
         for ln in gio.lane:

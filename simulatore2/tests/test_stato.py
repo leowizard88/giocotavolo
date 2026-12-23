@@ -67,7 +67,7 @@ def test_invariante_coperta_stessa_lane():
 
 def test_invariante_capacita_vegetali():
     p = partita_vuota()
-    p.giocatori[0].vegetali = 3  # capacità di base 0 e nessun contenitore
+    p.giocatori[0].vegetali = 6  # capacità di base 5 e nessun contenitore
     assert any(v.startswith("3.10") for v in controlla_invarianti(p))
     p.metti_terreno(0, 0, CARTE["Praterie"])
     s = p.metti_struttura(0, 0, CARTE["Granaio"])

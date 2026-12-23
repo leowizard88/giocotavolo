@@ -256,15 +256,15 @@ def test_fontana_distrutta_l_avversario_perde_5_vita():
 def test_sede_del_seme_contiene_10_20_30_vegetali():
     p = base()
     s = campo.entra_struttura(p, 0, CARTE["Sede del seme"], 0)
-    assert s.capacita["vegetali"] == 10 and p.capacita(0, "vegetali") == 10
+    assert s.capacita["vegetali"] == 10 and p.capacita(0, "vegetali") == 15      # più i 5 di base (3.10)
     aggiungi_mana(p, 0, {"Botanico": 11})
     abilita.usa_attivata(p, 0, s, "livello2")
     risolvi_cima(p)
-    assert p.capacita(0, "vegetali") == 20
+    assert p.capacita(0, "vegetali") == 25
     aggiungi_mana(p, 0, {"Botanico": 7})
     abilita.usa_attivata(p, 0, s, "livello3")
     risolvi_cima(p)
-    assert p.capacita(0, "vegetali") == 30
+    assert p.capacita(0, "vegetali") == 35
 
 
 def test_sede_del_seme_non_si_torna_indietro_di_livello():
@@ -473,7 +473,7 @@ def test_cubo_d_erba_quattro_vegetali_in_piu():
     aggiungi_mana(p, 0, {"Botanico": 2})
     abilita.gioca_magia(p, 0, CARTE["Cubo d'erba"])
     risolvi_cima(p)
-    assert p.capacita(0, "vegetali") == 4
+    assert p.capacita(0, "vegetali") == 9          # 5 di base (3.10) più 4
 
 
 def test_lilla_oscuro_germoglia_rinvigorisce_e_resta_in_campo():
@@ -542,34 +542,39 @@ def _gioca_magia_avversaria(p):
     abilita.gioca_magia(p, 0, CARTE["Cubo d'erba"])
 
 
-def test_taglio_viperico_annulla_la_magia_pagando_1_vegetale():
+def test_taglio_viperico_annulla_la_magia_e_pagando_1_vegetale_pesca():
     p = base()
     cap(p, 1)
     p.giocatore_di_turno = 1
     _con_taglio(p, 1)
+    p.giocatori[1].mazzo = [CARTE["Maiale"]]
     p.scegli = lambda p, g, tema, opz: 1
     _gioca_magia_avversaria(p)
     risolvi_cima(p)
     assert p.giocatori[0].reliquiario == [] and CARTE["Cubo d'erba"] in p.giocatori[0].cimitero
     assert p.giocatori[1].vegetali == 0 and CARTE["Taglio viperico"] in p.giocatori[1].cimitero
-    assert p.giocatori[1].lane[0].trappole == []
+    assert p.giocatori[1].lane[0].trappole == [] and p.giocatori[1].mano == [CARTE["Maiale"]]
 
 
-def test_taglio_viperico_pagando_2_vegetali_pesca_una_carta():
+def test_taglio_viperico_puo_non_pagare_e_non_pesca():
     p = base()
     cap(p, 1)
     p.giocatore_di_turno = 1
     _con_taglio(p, 2)
     p.giocatori[1].mazzo = [CARTE["Maiale"]]
+    p.scegli = lambda p, g, tema, opz: 0
     _gioca_magia_avversaria(p)
-    assert p.giocatori[1].vegetali == 0 and p.giocatori[1].mano == [CARTE["Maiale"]]
+    risolvi_cima(p)
+    assert p.giocatori[1].vegetali == 2 and p.giocatori[1].mano == []
+    assert CARTE["Cubo d'erba"] in p.giocatori[0].cimitero
 
 
-def test_taglio_viperico_senza_vegetali_non_si_rivela():
+def test_taglio_viperico_annulla_anche_senza_vegetali():
     p = base()
     _con_taglio(p, 0)
     _gioca_magia_avversaria(p)
-    assert len(p.giocatori[1].lane[0].trappole) == 1 and p.pila[-1].annullata is False
+    risolvi_cima(p)
+    assert p.giocatori[1].lane[0].trappole == [] and CARTE["Cubo d'erba"] in p.giocatori[0].cimitero
 
 
 def test_taglio_viperico_ignora_le_magie_del_proprio_controllore():

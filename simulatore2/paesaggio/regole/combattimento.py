@@ -189,7 +189,7 @@ def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
     # Regola 7.6: dopo tutti i primi scambi, il secondo attacco di chi ha Doppio colpo (passi 5.7 a 5.12).
     # Un attacco annullato (5.7) non ne ha un secondo: chi paga per Educazione li annulla tutti e due (7.40).
     doppi = [d for d in dichiarazioni if d.attaccante_uid in possibili and not d.annullato
-             and p.trova(d.attaccante_uid) is possibili[d.attaccante_uid]
+             and _attacca_ancora(p, possibili, d)
              and _ha(possibili[d.attaccante_uid], "Doppio colpo")]
     if doppi:
         secondi = []
@@ -206,7 +206,7 @@ def _combatti(p, g, dichiarazioni, possibili, scelte_difesa, ordine):
 def _attacca_ancora(p, possibili, d):
     """Regola 5.7: se l'attaccante ha lasciato il campo o è stato Sospeso, il suo attacco finisce senza danno."""
     cr = possibili[d.attaccante_uid]
-    return p.trova(d.attaccante_uid) is cr and "Sospesa" not in cr.stati
+    return p.trova(d.attaccante_uid) is cr and cr.controllore == p.giocatore_di_turno and "Sospesa" not in cr.stati
 
 
 COSTO_EDUCAZIONE = {GENERICO: 2}                           # 7.40: 2 mana di qualsiasi tipo
@@ -302,11 +302,11 @@ def _danni(p, g, ordine, validi, difese):
     for uid in ordine:
         d = validi.get(uid)
         cr = p.trova(uid)
-        if d is None or cr is None:                        # 5.11: l'attaccante ha lasciato il campo
+        if d is None or cr is None or cr.controllore != g:  # 5.11: l'attaccante ha lasciato il campo o cambiato controllo
             continue
         if uid in difese:
             dif = p.trova(difese[uid])
-            if dif is not None and dif.coperta_da is None:
+            if dif is not None and dif.coperta_da is None and dif.controllore != g:
                 _scambio(p, cr, dif)
                 if attacco(cr) > 0 or attacco(dif) > 0:
                     p.scambi.append((cr, d.lane))
@@ -330,9 +330,10 @@ def _scambio(p, cr, dif):
         infliggi_danno(p, dif, cr, da_dif, combattimento=True)
         return
     prima, seconda, n1, n2 = (cr, dif, da_cr, da_dif) if primo_cr else (dif, cr, da_dif, da_cr)
+    di = seconda.controllore
     infliggi_danno(p, prima, seconda, n1, combattimento=True)
     controlla_morti(p)
-    if p.trova(seconda.uid) is seconda and seconda.coperta_da is None:
+    if p.trova(seconda.uid) is seconda and seconda.coperta_da is None and seconda.controllore == di:
         infliggi_danno(p, seconda, prima, n2, combattimento=True)
 
 

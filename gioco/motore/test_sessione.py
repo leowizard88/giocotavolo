@@ -322,7 +322,7 @@ def test_arrendersi():
 
 
 PUBBLICI = {"mossa", "risposta", "carta_scartata", "macinato", "carta_rivelata", "magia_giocata", "voce_annullata",
-            "creatura_al_cimitero", "creatura_esiliata", "creatura_in_mano", "creatura_uscita", "struttura_caduta", "terreno_sostituito",
+            "creatura_al_cimitero", "creatura_esiliata", "creatura_in_mano", "creatura_nel_mazzo", "creatura_uscita", "struttura_caduta", "terreno_sostituito",
             "terreno_rimosso", "reliquia_distrutta", "trappola_rivelata", "trappola_distrutta", "oggetto_entrato"}
 
 

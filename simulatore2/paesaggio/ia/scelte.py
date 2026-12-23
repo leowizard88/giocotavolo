@@ -9,6 +9,7 @@ from ..stato import CreaturaInCampo
 
 TEMI_DI_PERDITA = {"distruggi", "sacrifica", "scarta", "in_fondo", "osserva_in_fondo", "contratto"}
 VITA_DI_SICUREZZA = 8
+COSTO_DA_SALVARE = 3         # Jorren di Mira ne costa 2
 MANO_CONSIDERATA = 8          # oltre queste carte i gruppi da provare diventano troppi
 CREATURE_DA_DIVIDERE = 10     # oltre queste creature le divisioni in due gruppi diventano troppe
 
@@ -131,6 +132,13 @@ def _per_tema(p, g, tema, opzioni):
         return True, opzioni[scarti(p, g, opzioni, 1)[0]]
     if tema == "babbo_natale":
         return True, _scarto_per_ingranaggi(p, g, [o for o in opzioni if o is not None])
+    if tema == "jorren":                                      # salva solo una carta che vale più di Jorren
+        cr = p.trova(p.effetti.get("jorren_salva"))
+        return True, opzioni[1] if cr is not None and cr.carta.costo_totale >= COSTO_DA_SALVARE else None
+    if tema == "zorakren":
+        return True, max((o for o in opzioni if o is not None), key=lambda c: _valore(p, c))
+    if tema == "vegetali":
+        return True, max(opzioni)
     if tema == "griglia_dividi":
         resto = opzioni[1:]
         return True, next((c for c in _primo_gruppo(p, campo.creature_scoperte(p, g)) if any(c is x for x in resto)), None)

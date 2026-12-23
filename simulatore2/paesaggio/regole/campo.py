@@ -229,6 +229,8 @@ def _cade(p, s, distrutta=True):
 def terreno_ospita(t, carta, movimento=False):
     """Regole 4.13 e 7.20: la carta Terreno t condivide un elemento con la creatura, che se è generica sta ovunque.
     movimento: la creatura arriva per spostamento o cambio di controllo, e il suo testo può ignorare l'identità."""
+    if "È legale su qualsiasi Terreno, anche Marino" in carta.testo:
+        return True
     marina = "Marino" in carta.keyword_stampate
     if t.terreno_marino and (marina or not t.terreno_anche_normale):       # 7.20: ospita solo creature Marine
         return marina
@@ -329,6 +331,11 @@ def controlla_morti(p):
         kw.vita_zero(p, morte)
 
 
+# Effetti che valgono al posto dell'andare al cimitero (4.17): funzioni (p, creatura) -> True se la creatura non ci va. Prima
+# quelli della creatura stessa, poi quelli di altre carte.
+SOSTITUZIONI_CIMITERO = []
+
+
 def _muori(p, cr, distrutta=True):
     """Regole 4.17 e 4.22: i token vanno al cimitero il tempo di far scattare gli effetti, poi scompaiono.
     Qualunque via verso il cimitero passa di qui, quindi vale la sostituzione di Ossessione (7.21). distrutta: False se è
@@ -337,6 +344,8 @@ def _muori(p, cr, distrutta=True):
     if cr.dati.pop("esilia_se_muore", None):               # 6.18: un effetto la esilia invece di farla andare al cimitero
         return esilia(p, cr)
     if kw.ossessione_ritorna(p, cr):
+        return
+    if any(f(p, cr) for f in SOSTITUZIONI_CIMITERO):
         return
     if distrutta:
         kw.nota_distruzione(p, cr.controllore, cr.lane)
@@ -362,6 +371,19 @@ def esilia(p, cr):
     if not cr.token:
         p.giocatori[cr.proprietario].esilio.append(cr.carta)
     emetti(p, Evento("creatura_esiliata", {"creatura": cr}))
+
+
+def nel_mazzo(p, cr):
+    """Regola 4.17: la carta si mischia nel mazzo del proprietario invece di andare al cimitero."""
+    ln = p.giocatori[cr.controllore].lane[cr.lane]
+    scopri_forzata(p, cr)
+    if cr in ln.creature:
+        ln.creature.remove(cr)
+    if not cr.token:
+        mazzo = p.giocatori[cr.proprietario].mazzo
+        mazzo.append(cr.carta)
+        p.rng.shuffle(mazzo)
+    emetti(p, Evento("creatura_nel_mazzo", {"creatura": cr}))
 
 
 def torna_in_mano(p, cr):

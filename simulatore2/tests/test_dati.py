@@ -12,10 +12,10 @@ def nomi_unici():
     return {c.nome: c for c in CARTE.values()}
 
 
-def test_carica_296_voci():
+def test_carica_303_voci():
     carte = nomi_unici()
-    assert len(carte) == 296
-    assert sum(1 for c in carte.values() if not c.fuori_mazzo) == 275
+    assert len(carte) == 303
+    assert sum(1 for c in carte.values() if not c.fuori_mazzo) == 282
 
 
 def test_alias():

@@ -77,7 +77,7 @@ export class Partita {
       case 'danno_inflitto': await this.danno(d); break;
       case 'vita_persa': this.numero(this.lato(d.giocatore, '.cuore'), -d.quantita); this.scuoti(d.giocatore); if (!this.dopoColpo) suona('damage'); this.dopoColpo = false; this.vista = v; this.hud(v); await attendi(260); break;
       case 'vita_guadagnata': this.numero(this.lato(d.giocatore, '.cuore'), d.quantita); suona('magic', { v: 0.5, tono: 1.3 }); await attendi(200); break;
-      case 'creatura_al_cimitero': case 'creatura_esiliata': case 'creatura_in_mano': case 'struttura_caduta': { const u = (d.creatura || d.struttura).uid; this.frecce.togli('n' + u); if (t.figure.has(u)) { suona('destroy'); await t.svanisci(u); } break; }
+      case 'creatura_al_cimitero': case 'creatura_esiliata': case 'creatura_in_mano': case 'creatura_nel_mazzo': case 'struttura_caduta': { const u = (d.creatura || d.struttura).uid; this.frecce.togli('n' + u); if (t.figure.has(u)) { suona('destroy'); await t.svanisci(u); } break; }
       case 'struttura_colpita': suona('impact', { v: 0.7 }); this.numeroSu(d.struttura.uid, '1 colpo', 'male'); await t.colpita(d.struttura.uid); break;
       case 'creatura_coperta': suona('cover'); await t.entraIn(d.creatura.uid, d.struttura.uid); break;
       case 'creatura_scoperta': case 'creatura_uscita': suona('cover', { tono: 1.2 }); break;
