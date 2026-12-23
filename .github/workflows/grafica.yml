@@ -4,7 +4,7 @@ on: { push: { branches: [claude/laughing-faraday-ddajuk], paths: ['.github/workf
 permissions: { contents: read }
 jobs:
   guarda:
-    strategy: { fail-fast: false, matrix: { mac: [macos-15-intel, macos-latest, macos-14] } }
+    strategy: { fail-fast: false, matrix: { mac: [macos-15-intel] } }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 8
     defaults: { run: { working-directory: gioco/desktop } }
@@ -13,4 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - run: system_profiler SPDisplaysDataType | head -20; for a in "" --use-angle=metal --use-angle=gl --use-angle=swiftshader "--use-gl=angle --use-angle=swiftshader-webgl" "--disable-gpu"; do npx electron ../../.github/prove/grafica.cjs $a 2>&1 | grep "GRAFICA\|Vulkan error" | sort -u | cut -c1-300 || true; done
+      - run: |
+          for a in "--disable-gpu-sandbox" "--no-sandbox" "--use-angle=metal --disable-gpu-sandbox" "--use-angle=gl --disable-gpu-sandbox" "--use-angle=swiftshader --disable-gpu-sandbox" "--in-process-gpu --no-sandbox"; do echo "##### $a"; npx electron ../../.github/prove/grafica.cjs $a --enable-logging 2>&1 | grep -v "^$" | cut -c1-330 | awk '!v[$0]++' | head -14 || true; done
