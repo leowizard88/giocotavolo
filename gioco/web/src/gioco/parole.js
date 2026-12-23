@@ -44,7 +44,7 @@ export const SPIEGA = {
   Macina: 'Quel giocatore mette nel cimitero le prime carte del suo mazzo.',
   Ostruisci: 'Guardi la mano dell’avversario e scegli una carta che scarta.',
   Ciclo: 'Invece di giocarla puoi scartarla, nel tuo turno, per creare un Cristallo di mana.',
-  Vegetali: 'Una risorsa che resta da un turno all’altro. Ne tieni quanti ne contengono le tue carte in campo.',
+  Vegetali: 'Una risorsa che resta da un turno all’altro. Ne tieni 5, più quanti ne contengono le tue carte in campo. Quelli in più si perdono.',
   Ingranaggi: 'Una risorsa che resta da un turno all’altro e paga gli Upgrade. Ne tieni 5, più quanti ne contengono le tue Strutture. Quelli in più si perdono.',
   Fede: 'Uno stato del Terreno, finché nella sua lane ci sono creature. Comincia da Agnostico; ogni turno del proprietario senza distruzioni in quella lane sale a Credente, poi a Devoto. Una distruzione la riporta ad Agnostico.',
   'Cristallo di mana': 'Un token nel Reliquiario: lo sacrifichi e ottieni 1 mana di un elemento a scelta.',
@@ -57,7 +57,7 @@ export const SPIEGA = {
 const FORME = {
   Rapida: /^Rapida\b/, Vegetali: /\bvegetal[ei]\b/, Ingranaggi: /\bingranaggi?o?\b/,
   Comitato: /\bComitato\b/, Scudo: /\bScudo\b/, Pacifizzata: /\bPacifizza(?:ta|re)?\b/i, Imprigionata: /\bImprigiona(?:ta|re)?\b/i, Sospesa: /\bSospe(?:sa|ndi|nsione)\b/, Infetta: /\bInfett[ae]\b/, Depressa: /\bDepress[ae]\b/,
-  Studia: /\bStudi(?:a|ando|ato|ata|ate)\b/, Aperto: /\bApert[oa]\b/, Mantenimento: /\bMantenimento\b/i, Annulla: /\b[Aa]nnulla\b/, Germoglia: /\bGermogli[ae]?\b/, Conoscenza: /\bconoscenz[ae]\b/i, Osserva: /\bOsserva \d/, Macina: /\bMacina(?:re)? \d/,
+  Studia: /\bStudi(?:a|ando|ato|ata|ate)\b/, Aperto: /\bApert[oa]\b/, Mantenimento: /\bMantenimento\b/i, Annulla: /\b[Aa]nnulla\b/, Germoglia: /\bGermogli[ae]?\b/, Conoscenza: /\bconoscenz[ae]\b/i, Osserva: /\bOsserva \d/, Macina: /\bMacin(?:a|i|are) \d/,
   Ciclo: /\bCiclo \d/, 'Cristallo di mana': /\bCristall[oi] di mana\b/, 'Bolla di sangue': /\bBoll[ae] di sangue\b/, Reliquia: /^Reliquia\b/, Incantesimo: /^Incantesimo\b/, Marino: /\bMarin[oae]\b/, Leggendaria: /^Leggendaria\b/, Trappola: /^(?:Token t|T)rappola\b/, Upgrade: /\bUpgrade\b/, Fede: /\b(?:Fede|Agnostico|Credente|Devoto)\b/,
 };
 /* le voci da spiegare per una carta: ciò che ha stampato, ciò che ha acquisito in campo, ciò che nomina il suo testo */

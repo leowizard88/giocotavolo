@@ -425,7 +425,11 @@ class Sessione:
             return opzioni[0]
         if tema == "produce":
             return self._scegli_elemento(p, g, opzioni)
-        r = self._chiedi(g, {"tipo": "scelta", "tema": tema, "titolo": TEMI.get(tema, ("Scegli",))[0], "opzioni": [self._opzione(p, tema, g, o) for o in opzioni]})
+        d = {"tipo": "scelta", "tema": tema, "titolo": TEMI.get(tema, ("Scegli",))[0], "opzioni": [self._opzione(p, tema, g, o) for o in opzioni]}
+        if tema == "jorren":                                           # la creatura che si salverebbe
+            d["carta"] = _nome(p.trova(p.effetti["jorren_salva"]))
+            d["titolo"] = d["titolo"].replace("la creatura", d["carta"])
+        r = self._chiedi(g, d)
         i = r.get("scelta")
         return opzioni[i] if isinstance(i, int) and 0 <= i < len(opzioni) else opzioni[0]
 
@@ -724,8 +728,15 @@ class Sessione:
                 d["scelta"] = None if su is None else self._descrivi_scelta(p, su)
             elif a.scelte is not None:
                 d["scelta"] = self._descrivi_scelta(p, a.scelte)
+                if a.tipo == "attivata" and self._si_paga(p, a):
+                    d["scelta"]["costo"] = True
             out.append(d)
         return out
+
+    @staticmethod
+    def _si_paga(p, a):
+        """Se la scelta di un'abilità è ciò con cui la si paga: una creatura da sacrificare o esiliare, una carta da scartare."""
+        return any(x.nome == a.nome and x.costo_extra is not None for x in abilita.attivate_di(p, p.trova(a.uid)))
 
     @staticmethod
     def _paga_altro(a):
