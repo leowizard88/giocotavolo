@@ -4,6 +4,8 @@ Partite giocate il 22 e il 23 dicembre 2026 con l'IA rapida. Ogni sezione dice c
 
 ## I sei mazzi pronti
 
+**Le liste sono definitive dalla 1.0.1 e non si ritoccano più**, nemmeno se cambiano le carte (`tests/test_mazzi_pronti_fermi.py`).
+
 | File in `dati` | Contenuto |
 |---|---|
 | `mazzi-prima.json`, `mazzi-nuovi.json` | Le liste di prima e quelle rifatte il 22 dicembre (Task 56), prima del ritocco di cinque carte |
