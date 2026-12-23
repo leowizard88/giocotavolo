@@ -390,3 +390,17 @@ def test_i_costi_scritti_comprendono_la_sigilla():
     assert costi_scritti(carte["Purghe di Porcupine"]) == [("2", "Sangue")]
     assert costi_scritti(carte["Prigioni di Saegan"]) == [("3", "Sangue")]
     assert costi_scritti(carte["Maiale"]) == []
+
+
+def test_la_risposta_dell_avversario_dice_su_chi_va():
+    s, g = con_una_rapida()
+    maiale = next(iter(s.p.creature(g))).uid
+    for _ in range(12):
+        r = s.avanza()
+        passi = [x["dati"] for x in s.pacchetto(r, g)["passi"] if x["tipo"] == "risposta"]
+        if passi:
+            break
+        d = r["domanda"]
+        su = [a["i"] for a in d.get("azioni", []) if a["carta"] == "Emorragia"]
+        s.rispondi(d["n"], {"azione": su[0]} if su else {"passa": True})
+    assert passi == [{"g": 1 - g, "carta": "Emorragia", "bersagli": [{"uid": maiale, "nome": "Maiale"}]}]

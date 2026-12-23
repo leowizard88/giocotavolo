@@ -685,9 +685,10 @@ class Sessione:
         az = self._prima_il_mana(p, g, az)
         if az is None:
             return True
+        detto = dict(g=g, carta=self._carta_azione(p, az), bersagli=[self._bersaglio(p, b) for b in az.bersagli])
         applica(p, az, g=g, risolvi=False)
         if az.tipo != "conoscenza":
-            self._annuncia("risposta", g=g, carta=self._carta_azione(p, az))
+            self._annuncia("risposta", **detto)
         return True
 
     # ---- azioni legali, provate davvero ----

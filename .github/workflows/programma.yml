@@ -62,6 +62,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 9
         run: node prove/in-rete.mjs $env:PROGRAMMA
+      - name: Due copie giocano fra loro solo attraverso l'inoltro, come da due reti che non si vedono
+        continue-on-error: true
+        timeout-minutes: 9
+        env: { STRADA: inoltro }
+        run: node prove/in-rete.mjs $env:PROGRAMMA
       - name: Foto nel registro
         if: always()
         shell: bash
@@ -125,6 +130,11 @@ jobs:
       - name: Due copie giocano fra loro con il servizio vero
         continue-on-error: true
         timeout-minutes: 9
+        run: node prove/in-rete.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio
+      - name: Due copie giocano fra loro solo attraverso l'inoltro, come da due reti che non si vedono
+        continue-on-error: true
+        timeout-minutes: 9
+        env: { STRADA: inoltro }
         run: node prove/in-rete.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio
       - name: Foto nel registro
         if: always()
