@@ -204,6 +204,8 @@ def paga_predefinito(p, g, o):
     if getattr(o, "dati", {}).get("mantenimento") and p.fase.startswith("mantenimenti") \
             and "vita" not in keyword.costo_mantenimento(p, o):
         return True
+    if (getattr(o, "dati", {}).get("mantenimento") or {}).get("meglio_non_pagare"):     # lo dice la carta: perderla conviene
+        return False
     return p.giocatori[g].vita > 3
 
 

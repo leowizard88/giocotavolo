@@ -81,9 +81,9 @@ def test_aborto_passa_all_avversario_invece_di_morire():
     cr.danno = 1
     campo.controlla_morti(p)
     assert p.trova(cr.uid) is cr and (cr.controllore, cr.danno, cr.mal_evocazione) == (1, 0, True)
-    assert (len(p.giocatori[0].mazzo), len(p.giocatori[1].mazzo)) == (n[0] - 2, n[1])
+    assert (len(p.giocatori[0].mazzo), len(p.giocatori[1].mazzo)) == (n[0], n[1] - 2)            # macina chi la riceve
     keyword.sacrifica(p, cr)                                  # e torna indietro, all'infinito
-    assert cr.controllore == 0 and len(p.giocatori[1].mazzo) == n[1] - 2
+    assert cr.controllore == 0 and [len(x.mazzo) for x in p.giocatori] == [n[0] - 2, n[1] - 2]
     campo.esilia(p, cr)
     assert p.trova(cr.uid) is None and p.giocatori[0].esilio == [CARTE["Aborto ambulante"]]
 
@@ -113,8 +113,10 @@ def test_aborto_va_al_cimitero_se_l_avversario_non_ha_terreni_o_se_e_coperto_o_s
     for ln in p.giocatori[1].lane:
         ln.terreno = None
     cr = crea(p, 0, 0, "Aborto ambulante")
+    n = [len(x.mazzo) for x in p.giocatori]
     keyword.sacrifica(p, cr)
     assert p.trova(cr.uid) is None and p.giocatori[0].cimitero[-1] is CARTE["Aborto ambulante"]
+    assert [len(x.mazzo) for x in p.giocatori] == n         # se non passa, nessuno macina
     p = tavolo()
     cr = crea(p, 0, 0, "Aborto ambulante")
     struttura(p, 0, 0, "Granaio", cr)
@@ -277,3 +279,9 @@ def test_7_21_ossessione_non_torna_in_una_lane_rimasta_senza_terreno():
         p.giocatori[0].lane[i].terreno = None
     campo.rimuovi_terreno(p, 0, 0)
     assert p.trova(b.uid) is None and p.giocatori[0].cimitero[-1] is CARTE["Singolo bestione frammentario"]
+
+
+def test_l_ia_non_paga_per_aborto_e_lo_passa():
+    from paesaggio.ia.scelte import paga_predefinito
+    p = tavolo()
+    assert paga_predefinito(p, 0, crea(p, 0, 0, "Aborto ambulante")) is False

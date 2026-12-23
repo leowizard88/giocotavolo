@@ -1647,7 +1647,7 @@ Trascendenza. Innesco — Quando va al cimitero, guadagni 1 vita e puoi scoprire
 ### Aborto ambulante
 Creatura · Deformità · 1 Sangue 1/1 · stato: definitiva
 
-Letale. Mantenimento: 1 vita. È legale su qualsiasi Terreno, anche Marino, ignorando l'identità di mana. Continuo — Se sta per andare al cimitero, invece Macini 2, togli tutto il danno da questa creatura e l'avversario ne prende il controllo, in una sua lane a sua scelta. Va al cimitero davvero solo se l'avversario non ha Terreni o se anche senza danno la sua vita è 0.
+Letale. Mantenimento: 1 vita. È legale su qualsiasi Terreno, anche Marino, ignorando l'identità di mana. Continuo — Se sta per andare al cimitero, invece togli tutto il danno da questa creatura e l'avversario ne prende il controllo, in una sua lane a sua scelta, e Macina 2. Va al cimitero davvero solo se l'avversario non ha Terreni o se anche senza danno la sua vita è 0.
 
 ### Esiliatore
 Creatura · Incubo · 2 Sangue, 2 Generico 1/4 · stato: definitiva

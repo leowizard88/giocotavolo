@@ -52,7 +52,8 @@ def _zorakren():
 
 @carta(ABORTO)
 def _aborto():
-    return EffettiCarta(mantenimento={"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False})
+    return EffettiCarta(mantenimento={"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False,
+                                      "meglio_non_pagare": True})     # per l'IA: passarla fa macinare 2 all'avversario
 
 
 def _aborto_passa(p, cr):
@@ -63,7 +64,7 @@ def _aborto_passa(p, cr):
     if not campo.cambia_controllo(p, cr, 1 - g):
         return False
     campo.cura_creatura(p, cr)
-    keyword.macina(p, g, 2)
+    keyword.macina(p, 1 - g, 2)                            # macina chi la riceve
     return True
 
 
