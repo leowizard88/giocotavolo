@@ -49,3 +49,18 @@ con le cinque correzioni misurate sulle carte cambiate (Lago -2,7, Bestione +3,4
 
 Una seconda misura, fatta a parte su 9.000 partite di soli mazzi Luce e Meccanico, sta nel documento delle carte nuove. Messi sulla stessa
 scala (differenza dalla media delle carte dello stesso tipo), 30 valori su 32 coincidono entro il margine.
+
+## Con e senza le carte nuove
+
+`strumenti/prove-nuove.sh` cerca il mazzo più forte di quattro tipi, con e senza le 33 carte nuove, e lo rigioca contro i sei mazzi pronti
+di oggi su semi mai usati (7700), 200 partite per avversario. Prima serie, seme 551, in `dati/con-e-senza/prima/`:
+
+| Mazzo | Con | Senza | Margine |
+|---|---|---|---|
+| Luce e Meccanico | 64,0 | 45,0 | 2,8 |
+| Luce | 55,5 | 37,5 | 3,1 |
+| Meccanico | 55,4 | 44,9 | 3,1 |
+| Omini | 42,4 | 51,5 | 3,1 |
+
+Il margine conta solo il caso nelle partite, non la fortuna della ricerca. Gli Omini lo mostrano: chi ha anche le carte nuove può sempre
+fare il mazzo vecchio, quindi il 42,4 è una ricerca riuscita male. Per questo la serie si ripete con un altro seme (571, in corso).
