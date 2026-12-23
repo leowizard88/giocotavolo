@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import CARTE from '../dati/carte.json';
 import { anima, attendi, avanza, mescola } from './anima.js';
+import { daLane } from '../suoni.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
 import { piano, pulviscolo } from './sfondo.js';
@@ -147,14 +148,15 @@ export class Tavolo {
     if (!t) return; await p.dipingi(t.nome); if (!vale()) return; if (!animato) { u.dip.value = 1; u.cresce.value = 1; return; }
     // la nebbia si apre, il suolo si dipinge e le cose spuntano una dopo l'altra
     u.cresce.value = 0; this.scintille.spruzza(centro.clone().add(V(0, 0.2, 0.6)), { n: 26, colori: ['#ffdf9e', '#ffffff', '#e8a95a'], forza: 1.6, su: 1.3, r: 0.06, largo: 2.4, tipo: 1, vita: 1.4 });
-    await anima(1000, (q) => { if (vale()) u.dip.value = q; }, 'dolce'); this.scossa = Math.max(this.scossa, 0.12); await anima(1100, (q) => { if (vale()) { u.cresce.value = q; u.lampo.value = 0.12 * (1 - q); } }, 'lineare'); if (vale()) { u.dip.value = 1; u.cresce.value = 1; u.lampo.value = 0; }
+    this.apre?.(t.nome, l.i); let botta = false;   // la botta del suono cade a 0,47 secondi
+    await anima(1000, (q, r) => { if (!vale()) return; u.dip.value = q; if (r > 0.47 && !botta) { botta = true; this.scossa = Math.max(this.scossa, 0.12); } }, 'dolce'); await anima(1100, (q) => { if (vale()) { u.cresce.value = q; u.lampo.value = 0.12 * (1 - q); } }, 'lineare'); if (vale()) { u.dip.value = 1; u.cresce.value = 1; u.lampo.value = 0; }
   }
 
   // ---- animazioni ----
   /* la figura cade dal cielo, si colora dal basso e si scuote */
   async arriva(f) {
-    const p = f.p, s = f.s, u = f.u, v = f.v, giu = f.r.getWorldPosition(V()).add(V(0, 0.05, 0.25)); u.nasce.value = 0; f.om.visible = false; v.gesto('carica'); this.suono?.('creature');
-    await anima(300, (t) => { p.position.set(0, 2.6 * (1 - t), 0.7 * (1 - t)); p.scale.setScalar(s * mescola(1.15, 1, t)); }, 'entra'); p.position.set(0, 0, 0); p.scale.setScalar(s); f.om.visible = true; this.scossa = Math.max(this.scossa, 0.16);
+    const p = f.p, s = f.s, u = f.u, v = f.v, giu = f.r.getWorldPosition(V()).add(V(0, 0.05, 0.25)); u.nasce.value = 0; f.om.visible = false; v.gesto('carica');
+    await anima(300, (t) => { p.position.set(0, 2.6 * (1 - t), 0.7 * (1 - t)); p.scale.setScalar(s * mescola(1.15, 1, t)); }, 'entra'); p.position.set(0, 0, 0); p.scale.setScalar(s); f.om.visible = true; this.tocca?.(f); this.scossa = Math.max(this.scossa, 0.16);
     sbuffo(this.s, giu, { r: 0.9 }); this.scintille.spruzza(giu, { n: 22, colori: ['#ffd98f', '#fff1cf'], forza: 1.5, su: 2.1, r: 0.045, tipo: 1, vita: 1, largo: 0.5 }); let su = false;
     await anima(620, (t, q) => { u.nasce.value = Math.min(0.999, t); u.lampo.value = 0.22 * (1 - t); if (q > 0.45 && !su) { su = true; v.gesto('riposo'); v.urto(2.2); } }, 'dolce'); u.nasce.value = 1; u.lampo.value = 0;
   }
@@ -173,9 +175,9 @@ export class Tavolo {
     const f = this.figure.get(uid); if (!f) { alColpo?.(); return; }
     const dest = typeof bersaglio === 'number' ? this.puntoDi(bersaglio, 0.35) : this.puntoGiocatore(bersaglio.giocatore); if (!dest) { alColpo?.(); return; }
     const p = f.p, s = f.s, loc = f.r.parent.worldToLocal(dest.clone()), base = f.r.position.clone(), dir = loc.clone().sub(base), lung = Math.max(0.01, dir.length()); const fermata = typeof bersaglio === 'number' ? Math.max(0, 1 - 0.9 / Math.max(lung, 0.95)) : 0.93; const piega = Math.sign(dir.x || 1) * Math.min(0.32, Math.abs(dir.x) / lung * 0.4);
-    const verso = Math.sign(dir.x) * Math.min(1, Math.abs(dir.x) / lung * 1.6); f.v.volta(Math.atan2(dir.x, dir.z)); f.v.gesto('carica', verso); await attendi(160); f.om.visible = false; await anima(300, (t) => { f.r.position.set(base.x - dir.x / lung * 0.3 * t, 0.95 * t, base.z - dir.z / lung * 0.35 * t); p.rotation.z = -piega * 0.5 * t; p.scale.setScalar(s * (1 + 0.12 * t)); }, 'esce'); this.suono?.('attack'); f.v.gesto('colpo', verso);
+    const verso = Math.sign(dir.x) * Math.min(1, Math.abs(dir.x) / lung * 1.6); f.v.volta(Math.atan2(dir.x, dir.z)); f.v.gesto('carica', verso); await attendi(160); f.om.visible = false; await anima(300, (t) => { f.r.position.set(base.x - dir.x / lung * 0.3 * t, 0.95 * t, base.z - dir.z / lung * 0.35 * t); p.rotation.z = -piega * 0.5 * t; p.scale.setScalar(s * (1 + 0.12 * t)); }, 'esce'); this.suono?.('scatto', { pan: daLane(f.lane) }); f.v.gesto('colpo', verso);
     const q0 = f.r.position.clone(); await anima(150 + Math.min(120, lung * 11), (t) => { f.r.position.set(mescola(q0.x, base.x + dir.x * fermata, t), mescola(q0.y, 0.25 + dir.y * 0.2, t), mescola(q0.z, base.z + dir.z * fermata, t)); p.rotation.z = mescola(-piega * 0.5, piega, t); p.rotation.x = 0.12 * t * Math.sign(-dir.z || 1); }, 'entra'); f.v.urto(-1.6);
-    impatto(this.s, this.cam, dest.clone().add(V(0, 0.2, 0.3)), { s: 1.5 }); this.scintille.spruzza(dest, { n: 26, colori: ['#fff3d6', '#ffc66b', '#ff8a4a'], forza: 3.4, su: 2, vita: 0.55, r: 0.06, tipo: 0 }); this.scossa = Math.max(this.scossa, 0.45); this.suono?.('impact'); alColpo?.();
+    impatto(this.s, this.cam, dest.clone().add(V(0, 0.2, 0.3)), { s: 1.5 }); this.scintille.spruzza(dest, { n: 26, colori: ['#fff3d6', '#ffc66b', '#ff8a4a'], forza: 3.4, su: 2, vita: 0.55, r: 0.06, tipo: 0 }); this.scossa = Math.max(this.scossa, 0.45); alColpo?.();
     const q = f.r.position.clone(), z = p.rotation.z, x = p.rotation.x; await attendi(90); f.v.gesto('riposo'); f.v.volta(null); await anima(420, (t) => { f.r.position.set(mescola(q.x, base.x, t), mescola(q.y, 0, t) + Math.sin(t * Math.PI) * 0.45, mescola(q.z, base.z, t)); p.rotation.z = z * (1 - t); p.rotation.x = x * (1 - t); p.scale.setScalar(s * mescola(1.12, 1, t)); }, 'dolce', 60);
     f.r.position.set(f.posto.x, 0, f.posto.z); p.rotation.set(0, 0, 0); p.scale.setScalar(s); f.om.visible = true;
   }
@@ -184,7 +186,7 @@ export class Tavolo {
   /* la creatura si ripara: scivola dietro la Struttura */
   async entraIn(uid, casa) { const f = this.figure.get(uid), c = this.figure.get(casa); if (!f || f.via) return; f.via = true; f.luce.accendi(null); if (c) { const a = f.r.parent.worldToLocal(c.r.getWorldPosition(V()).add(V(0, 0, -0.3))), b = f.r.position.clone(), s0 = f.r.scale.x; await anima(460, (t) => { f.r.position.set(mescola(b.x, a.x, t), Math.sin(t * Math.PI) * 0.9, mescola(b.z, a.z, t)); f.r.scale.setScalar(mescola(s0, 0.5, t)); f.u.mal.value = 1 - 0.7 * t; }); this.togli(uid); this.sobbalza(casa); } else this.togli(uid); }
   sobbalza(uid) { const f = this.figure.get(uid); if (!f) return Promise.resolve(); return anima(420, (t, q) => { f.p.rotation.x = -0.12 * Math.sin(q * Math.PI); f.u.lampo.value = 0.2 * (1 - t); }, 'esce').then(() => { f.p.rotation.x = 0; f.u.lampo.value = 0; }); }
-  magia(da, a, elemento) { return lancia(this.s, this.scintille, da, a, COLORI[elemento] || COLORI.Generico).then(() => { this.scintille.spruzza(a, { n: 26, colori: COLORI[elemento] || COLORI.Generico, forza: 2.6, su: 1.8, vita: 0.7, r: 0.07, tipo: 0, largo: 0.3 }); }); }
+  magia(da, a, elemento) { return lancia(this.s, this.scintille, da, a, COLORI[elemento] || COLORI.Generico).then(() => { this.suono?.('magia-colpo', { pan: a.x / 16 }); this.scintille.spruzza(a, { n: 26, colori: COLORI[elemento] || COLORI.Generico, forza: 2.6, su: 1.8, vita: 0.7, r: 0.07, tipo: 0, largo: 0.3 }); }); }
   onda(g, lane, elemento) { const p = this.puntoLane(g, lane); this.scintille.spruzza(p, { n: 40, colori: COLORI[elemento] || COLORI.Generico, forza: 1.2, su: 2, vita: 1, r: 0.1, tipo: 2, largo: 2.3 }); return attendi(260); }
 
   // ---- luci di scelta ----

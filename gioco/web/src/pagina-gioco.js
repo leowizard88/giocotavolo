@@ -14,15 +14,15 @@ import { Partita } from './gioco/partita.js';
 import { codiceStanza, creaStanza, entraInStanza } from './gioco/rete.js';
 import { disaccordo } from './gioco/versione.js';
 import { Motore } from './motore.js';
-import { accendi, opzioni, suona, volume } from './suoni.js';
+import { accendi, anticipa, opzioni, pulsante, suona, volume } from './suoni.js';
 import { prepara } from './tre/creatura.js';
 import { Vetrina } from './tre/vetrina.js';
 
 document.documentElement.style.setProperty('--dorso', dorso());
 const R = document.getElementById('gioco'); const Q = new URLSearchParams(location.search);
 const S = { motore: new Motore(), cat: null, grezzo: null, vetrina: null, partita: null, filo: null, schermo: null };
-window.PAESAGGIO = S; addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
-document.addEventListener('click', (e) => { if (e.target.closest('.tasto,.scatola,.fila-tasti button')) suona('click'); });
+window.PAESAGGIO = S; anticipa(); addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
+document.addEventListener('click', (e) => { if (e.target.closest?.('button')) pulsante(); });
 const nome = () => localStorage.getItem('paesaggio.nome') || 'Tu';
 
 function schermo(html, cl = '') { S.schermo?.remove(); const e = el(`<section class="schermo ${cl}">${html}</section>`); R.append(e); S.schermo = e; return e; }
@@ -81,7 +81,7 @@ function ospita(mio) {
   e.onclick = (x) => { if (x.target.closest('.dietro')) { f.chiudi(); S.filo = null; rete(); } else if (x.target.closest('.copia')) navigator.clipboard?.writeText(codice).then(() => stato('Codice copiato. Aspetto l’altro giocatore…'), () => {}); };
   let ospite = null; const via = async () => { const conf = { giocatori: [{ tipo: 'umano', nome: nome(), mazzo: perMotore(mio) }, { tipo: 'umano', nome: ospite.nome, mazzo: ospite.mazzo }], seme: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1 }; f.manda('inizio', { nomi: [nome() === 'Tu' ? 'Avversario' : nome(), ospite.nome], volti: [Mazzi.volto(mio, S.cat), ospite.volto] }); const smista = (r) => { if (r['0']) S.partita?.ricevi(r['0']); if (r['1']) f.manda('pacchetto', { p: r['1'] }); }; const chiama = (...a) => S.motore.chiama(...a).then(smista, (x) => avviso('Il motore si è fermato: ' + x.message, menu)); f.chiama = chiama;
     apriPartita({ io: 0, mazzi: [mio.carte, ospite.mazzo.carte], nomi: [nome(), ospite.nome], ritratti: [Mazzi.volto(mio, S.cat), ospite.volto], sfondo: SALE[Mazzi.elementi(mio.carte, S.cat)[0]], arbitro: { rispondi: (n, r) => chiama('rispondi', n, r), arrendi: () => chiama('arrendi', 0) }, alTermine: (x) => { if (x === 'ancora') { f.mia = true; f.manda('ancora'); rivincita(f, via); } else menu(); } }); chiama('nuova', conf); }; f.via = via;
-  f.quando('pronta', () => stato('Aspetto l’altro giocatore…')).quando('errore', (t) => avviso(t, rete)).quando('perso', () => perso()).quando('ciao', async (m) => { const no = disaccordo(Agg.VERSIONE, m.versione); if (no) { f.manda('versione', { versione: Agg.VERSIONE }); avviso(no, menu); return; } const nomi = Array.isArray(m.mazzo?.carte) ? m.mazzo.carte.map(String).slice(0, 60) : []; const v = await S.motore.chiama('valida', nomi, String(m.mazzo?.terreno)); if (!v.ok) { f.manda('rifiuto', { motivo: v.motivo }); return; } ospite = { nome: String(m.nome || 'Avversario').slice(0, 16), mazzo: { carte: nomi, terreno: String(m.mazzo.terreno) }, volto: S.cat[m.volto] ? m.volto : nomi[0] }; suona('victory', { v: 0.4 }); via(); })
+  f.quando('pronta', () => stato('Aspetto l’altro giocatore…')).quando('errore', (t) => avviso(t, rete)).quando('perso', () => perso()).quando('ciao', async (m) => { const no = disaccordo(Agg.VERSIONE, m.versione); if (no) { f.manda('versione', { versione: Agg.VERSIONE }); avviso(no, menu); return; } const nomi = Array.isArray(m.mazzo?.carte) ? m.mazzo.carte.map(String).slice(0, 60) : []; const v = await S.motore.chiama('valida', nomi, String(m.mazzo?.terreno)); if (!v.ok) { f.manda('rifiuto', { motivo: v.motivo }); return; } ospite = { nome: String(m.nome || 'Avversario').slice(0, 16), mazzo: { carte: nomi, terreno: String(m.mazzo.terreno) }, volto: S.cat[m.volto] ? m.volto : nomi[0] }; suona('benvenuto'); via(); })
     .quando('risposta', (m) => { if (Number.isInteger(m.n)) f.chiama('rispondi', m.n, m.r && typeof m.r === 'object' ? m.r : {}, 1); }).quando('arrendi', () => f.chiama('arrendi', 1)).quando('ancora', () => { f.sua = true; rivincita(f, via); });
 }
 function rivincita(f, via) { if (f.mia && f.sua) { f.mia = f.sua = false; document.querySelector('.velo.attesa')?.remove(); via?.(); } else if (f.mia) { document.querySelector('.finale')?.remove(); R.append(el('<div class="velo su attesa"><div class="girella"></div><b>Aspetto l’altro giocatore…</b></div>')); } }
