@@ -7,6 +7,7 @@ import { COLORI } from '../tre/effetti.js';
 import { quadro } from '../tre/tele.js';
 import { Tavolo } from '../tre/tavolo.js';
 import { Frecce } from './frecce.js';
+import { creaturaIn, guadagni } from './guadagni.js';
 import { riempiLente } from './lente.js';
 
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
@@ -80,7 +81,9 @@ export class Partita {
       case 'creatura_al_cimitero': case 'creatura_esiliata': case 'creatura_in_mano': case 'creatura_nel_mazzo': case 'struttura_caduta': { const u = (d.creatura || d.struttura).uid; this.frecce.togli('n' + u); if (t.figure.has(u)) { suona(tipo === 'struttura_caduta' ? 'crollo' : 'morte', { pan: this.panDi(u) }); if (tipo === 'creatura_in_mano' || tipo === 'creatura_nel_mazzo') suona('gioca'); await t.svanisci(u); } break; }
       case 'struttura_colpita': suona('colpo', { v: 0.8, pan: this.panDi(d.struttura.uid) }); this.numeroSu(d.struttura.uid, '1 colpo', 'male'); await t.colpita(d.struttura.uid); break;
       case 'creatura_coperta': suona('riparo', { pan: this.panDi(d.creatura.uid) }); await t.entraIn(d.creatura.uid, d.struttura.uid); break;
-      case 'creatura_scoperta': case 'creatura_uscita': suona('esce', { pan: this.panDi(d.creatura.uid) }); break;
+      // 7.25: il patto è pagato. Il motore dà il premio subito dopo questo passo, quindi si legge dalla vista del passo seguente
+      case 'patto_completato': { const u = d.creatura.uid; this.patto = creaturaIn(v, u); suona('dominio', { pan: this.panDi(u) }); this.numeroSu(u, 'Patto compiuto', 'patto'); await t.bagliore(u, COLORI.Sangue, 1); await attendi(700); break; }
+      case 'creatura_scoperta': case 'creatura_uscita': { const u = d.creatura.uid, p = tipo === 'creatura_scoperta' && this.patto?.uid === u ? guadagni(this.patto, creaturaIn(v, u)) : []; if (tipo === 'creatura_scoperta') this.patto = null; if (!p.length) { suona('esce', { pan: this.panDi(u) }); break; } this.r.querySelector('.scritta.patto')?.remove(); suona('forza', { pan: this.panDi(u) }); this.numeroSu(u, p.join('\n'), 'premio'); await t.bagliore(u, ['#ffe9a8', '#ffffff'], 1); await attendi(700); break; }
       case 'scudo_consumato': this.numeroSu(d.creatura.uid, 'Scudo!', 'bene'); suona('scudo', { pan: this.panDi(d.creatura.uid) }); await t.bagliore(d.creatura.uid, ['#bfe6ff', '#ffffff'], 1); break;
       case 'upgrade': case 'comitato_formato': case 'ossessione': case 'cambio_controllo': suona(tipo === 'upgrade' ? 'potenzia' : 'dominio', { pan: this.panDi(d.creatura.uid) }); await t.bagliore(d.creatura.uid, COLORI[tipo === 'upgrade' ? 'Meccanico' : 'Mente'], 1); break;
       case 'abilita_attivata': { const u = d.fonte_oggetto?.uid; suona('abilita', { pan: this.panDi(u) }); await t.bagliore(u, COLORI.Generico); break; }
@@ -182,7 +185,7 @@ export class Partita {
   aiuto(t) { const e = this.q('.aiuto'); e.innerHTML = t ? `<span>${t}</span>` : ''; e.classList.toggle('su', !!t); }
   numero(e, n) { this.scritta(this.centro(e), n); }
   numeroSu(uid, n, cl) { const p = this.schermoDi(uid); if (p) this.scritta(p, n, cl); }
-  scritta(p, n, cl) { const e = el(`<div class="scritta ${cl || (typeof n === 'number' ? (n < 0 ? 'male' : 'bene') : 'nota')}">${typeof n === 'number' ? (n > 0 ? '+' + n : '−' + -n) : pulisci(n)}</div>`); e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; this.r.append(e); setTimeout(() => e.remove(), 1100); }
+  scritta(p, n, cl) { const e = el(`<div class="scritta ${cl || (typeof n === 'number' ? (n < 0 ? 'male' : 'bene') : 'nota')}">${typeof n === 'number' ? (n > 0 ? '+' + n : '−' + -n) : pulisci(n)}</div>`); this.r.append(e); e.style.left = this.dentro(p.x, e) + 'px'; e.style.top = p.y + 'px'; e.addEventListener('animationend', () => e.remove()); }
   vola(html, da, a, ms) { const e = el(`<div class="volante">${html}</div>`); this.r.append(e); return e.animate([{ transform: `translate(${da.x}px,${da.y}px) scale(.3)`, opacity: 0 }, { transform: `translate(${da.x}px,${da.y - 40}px) scale(1.15)`, opacity: 1, offset: 0.3 }, { transform: `translate(${a.x}px,${a.y}px) scale(.8)`, opacity: 1 }], { duration: ms, easing: 'cubic-bezier(.5,0,.3,1)' }).finished.then(() => e.remove(), () => e.remove()); }
   scuoti(g) { const e = this.lato(g); e.classList.remove('colpito'); void e.offsetWidth; e.classList.add('colpito'); if (g === this.io) { this.r.classList.remove('ferita'); void this.r.offsetWidth; this.r.classList.add('ferita'); } }
   async mostraCarta(nome, g, titolo, ms) { const e = this.q('.scena-carta'); e.innerHTML = titolo ? `<b>${pulisci(titolo)}</b>` : ''; if (nome && this.cat[nome]) e.append(carta(this.cat[nome])); else e.append(el('<div class="dorso grande-dorso"></div>')); e.className = 'scena-carta su ' + (g === this.io ? 'mia' : 'sua'); await attendi(ms); e.classList.remove('su'); }
@@ -331,7 +334,9 @@ export class Partita {
   }
   chiudiDialogo() { this.dlg?.remove(); this.dlg = null; const s = this.q('.scena-carta'); if (s.classList.contains('ferma')) s.classList.remove('su', 'ferma'); }
   guarda(titolo, nomi) { return new Promise((si) => { const e = this.dialogo({ titolo, opzioni: nomi.map((n) => ({ testo: n, carta: n, f: () => {} })) }); e.querySelector('.foglio').append(el('<button class="opz chiude"><span>Ho visto</span></button>')); e.querySelector('.chiude').onclick = () => { this.chiudiDialogo(); si(); }; if (!nomi.length) e.querySelector('.scelte').textContent = 'Vuoto'; }); }
-  menu(fonte, voci) { this.chiudiMenu(); const p = fonte.uid != null ? this.schermoDi(fonte.uid) : this.centro(fonte.k.e); const m = el('<div class="menu-figura"></div>'); voci.forEach((v) => { const b = el(`<button class="opz"><span>${pulisci(v.t)}</span></button>`); b.onclick = (ev) => { ev.stopPropagation(); suona('tocco'); v.f(); }; m.append(b); }); m.style.left = p.x + 'px'; m.style.top = Math.max(140, p.y) + 'px'; this.r.append(m); this.mnu = m; }
+  menu(fonte, voci) { this.chiudiMenu(); const p = fonte.uid != null ? this.schermoDi(fonte.uid) : this.centro(fonte.k.e); const m = el('<div class="menu-figura"></div>'); voci.forEach((v) => { const b = el(`<button class="opz"><span>${pulisci(v.t)}</span></button>`); b.onclick = (ev) => { ev.stopPropagation(); suona('tocco'); v.f(); }; m.append(b); }); this.r.append(m); m.style.left = this.dentro(p.x, m) + 'px'; m.style.top = Math.max(140, p.y, m.offsetHeight * 1.28 + 8) + 'px'; this.mnu = m; }
+  /* il centro più vicino a x che tiene tutto dentro lo schermo un elemento centrato: sul telefono le lane ai lati toccano il bordo */
+  dentro(x, e) { const m = e.offsetWidth / 2 + 6; return Math.max(m, Math.min(this.r.clientWidth - m, x)); }
   chiudiMenu() { this.mnu?.remove(); this.mnu = null; }
 
   // ---- gesti ----
