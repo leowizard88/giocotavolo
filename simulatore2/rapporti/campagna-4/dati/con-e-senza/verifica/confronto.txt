@@ -1,0 +1,8 @@
+con-Luce+Meccanico       Luce+Meccanico    64.7 ±2.3  Bota 71 Ment 63 Sang 61 Luce 64 Mecc 65 Omin 64
+con-Luce                 Luce              55.7 ±2.5  Bota 55 Ment 58 Sang 52 Mecc 60 Omin 53
+con-Meccanico            Meccanico         57.3 ±2.5  Bota 57 Ment 65 Sang 54 Luce 61 Omin 49
+con-Omini                Omini             54.6 ±2.5  Bota 68 Ment 50 Sang 54 Luce 53 Mecc 48
+senza-Luce+Meccanico     Luce+Meccanico    46.6 ±2.3  Bota 47 Ment 42 Sang 53 Luce 45 Mecc 46 Omin 48
+senza-Luce               Luce              37.9 ±2.5  Bota 30 Ment 59 Sang 30 Mecc 41 Omin 29
+senza-Meccanico          Meccanico         42.3 ±2.5  Bota 35 Ment 46 Sang 47 Luce 44 Omin 39
+senza-Omini              Omini             49.1 ±2.5  Bota 53 Ment 51 Sang 47 Luce 51 Mecc 43

@@ -53,14 +53,21 @@ scala (differenza dalla media delle carte dello stesso tipo), 30 valori su 32 co
 ## Con e senza le carte nuove
 
 `strumenti/prove-nuove.sh` cerca il mazzo più forte di quattro tipi, con e senza le 33 carte nuove, e lo rigioca contro i sei mazzi pronti
-di oggi su semi mai usati (7700), 200 partite per avversario. Prima serie, seme 551, in `dati/con-e-senza/prima/`:
+del 22 dicembre sera. Una ricerca può riuscire male, quindi è stata fatta due volte (semi 551 e 571). Di ogni riga si è tenuto il
+migliore dei due mazzi, e lo si è rigiocato su semi mai usati (7701), 300 partite per avversario. Tutto in `dati/con-e-senza/`.
 
-| Mazzo | Con | Senza | Margine |
-|---|---|---|---|
-| Luce e Meccanico | 64,0 | 45,0 | 2,8 |
-| Luce | 55,5 | 37,5 | 3,1 |
-| Meccanico | 55,4 | 44,9 | 3,1 |
-| Omini | 42,4 | 51,5 | 3,1 |
+| Mazzo | Con | Senza | Differenza | Margine di ogni numero |
+|---|---|---|---|---|
+| Luce e Meccanico | 64,7 | 46,6 | 18,1 | 2,3 |
+| Luce | 55,7 | 37,9 | 17,8 | 2,5 |
+| Meccanico | 57,3 | 42,3 | 15,0 | 2,5 |
+| Omini | 54,6 | 49,1 | 5,5 | 2,5 |
 
-Il margine conta solo il caso nelle partite, non la fortuna della ricerca. Gli Omini lo mostrano: chi ha anche le carte nuove può sempre
-fare il mazzo vecchio, quindi il 42,4 è una ricerca riuscita male. Per questo la serie si ripete con un altro seme (571, in corso).
+| Cartella | Che cosa c'è |
+|---|---|
+| `prima/`, `seconda/` | Le due ricerche: mazzi, giri e un primo confronto (semi 7700, 200 partite per avversario) |
+| `verifica/` | Gli otto mazzi scelti e il confronto finale (7701) |
+
+Le due ricerche distano fino a 12 punti sullo stesso tipo di mazzo (Luce e Meccanico: 64,0 e 52,4). Il margine conta solo il caso nelle
+partite, non la fortuna della ricerca: ogni numero è quello del miglior mazzo trovato, non del migliore possibile. Le partite sono con
+le carte del 22 dicembre sera, prima di Duplodiota a 2 mana e dei 5 vegetali di base.
