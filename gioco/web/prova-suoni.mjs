@@ -36,7 +36,7 @@ globalThis.AudioContext = class { state = 'running'; destination = nodo(); get c
   async decodeAudioData(b) { const c = new Float32Array(4410); c.fill(0.5, 1102); return { file: b.file, sampleRate: 44100, length: 4410, numberOfChannels: 1, getChannelData: () => c }; } };
 globalThis.fetch = async (f) => ({ ok: true, arrayBuffer: async () => ({ file: path.basename(f) }) });
 const b = await build({ entryPoints: [path.join(QUI, 'src/suoni.js')], bundle: true, write: false, format: 'esm' });
-const { accendi, perElemento, suona, taglia, volume } = await import('data:text/javascript;base64,' + Buffer.from(b.outputFiles[0].text).toString('base64'));
+const { accendi, perElemento, pulsante, suona, taglia, volume } = await import('data:text/javascript;base64,' + Buffer.from(b.outputFiles[0].text).toString('base64'));
 const respiro = () => new Promise((si) => setTimeout(si, 5));
 
 test('prima del primo tocco non suona niente; poi sì, saltando il silenzio iniziale del file', async () => {
@@ -51,4 +51,19 @@ test('a volume zero non suona niente', async () => { suonati.length = 0; adesso 
 test('la voce segue l’elemento della carta, il passo la sua stazza', () => {
   assert.equal(perElemento('magia', { identita: ['Mente', 'Luce'] }), 'magia-mente'); assert.equal(perElemento('voce', { identita: [] }), 'voce-generico'); assert.equal(perElemento('voce', undefined), 'voce-generico');
   assert.deepEqual([[1, 1], [2, 1], [2, 3], [4, 4], [5, 5], [9, 9]].map(([attacco, vita]) => taglia({ attacco, vita })), ['piccola', 'piccola', 'media', 'media', 'grande', 'grande']);
+});
+test('nella versione a pacchi i suoni arrivano da un file solo, chiesto una volta', async () => {
+  const p = await build({ entryPoints: [path.join(QUI, 'src/suoni.js')], bundle: true, write: false, format: 'esm', define: { __PACCHI__: '6' } }); const m = await import('data:text/javascript;base64,' + Buffer.from(p.outputFiles[0].text).toString('base64'));
+  const vecchia = globalThis.fetch, dec = AudioContext.prototype.decodeAudioData, chiesti = []; const pacco = Object.fromEntries(Object.entries(ELENCO).flatMap(([n, k]) => Array.from({ length: k }, (_, i) => (k > 1 ? `${n}-${i + 1}` : n))).map((f) => [f, btoa(f)]));
+  globalThis.fetch = async (f) => { chiesti.push(f); return { ok: true, json: async () => pacco }; }; AudioContext.prototype.decodeAudioData = async function (x) { return dec.call(this, { file: Buffer.from(x).toString() }); };
+  try { suonati.length = 0; adesso += 1; m.accendi(); m.suona('vittoria'); m.suona('mana', { quale: 2 }); await respiro(); await respiro(); assert.deepEqual(chiesti, ['suoni.json']); assert.deepEqual(suonati.map((x) => x.file).sort(), ['mana-3', 'vittoria']); } finally { globalThis.fetch = vecchia; AudioContext.prototype.decodeAudioData = dec; }
+});
+test('i suoni della mano si scaricano all’apertura, così risponde già il primo clic', async () => {
+  const m = await import('data:text/javascript;base64,' + Buffer.from(b.outputFiles[0].text + '\n// un’altra copia').toString('base64')); const vecchia = globalThis.fetch, chiesti = [];
+  globalThis.fetch = async (f) => { chiesti.push(f); return vecchia(f); };
+  try { suonati.length = 0; adesso += 1; m.anticipa(); await respiro(); assert.ok(chiesti.includes('suoni/tocco-1.mp3') && chiesti.includes('suoni/pesca-5.mp3')); assert.equal(suonati.length, 0); const n = chiesti.length; m.accendi(); m.suona('tocco'); await respiro(); assert.equal(suonati.length, 1); assert.equal(new Set(chiesti).size, chiesti.length); assert.ok(chiesti.length > n); } finally { globalThis.fetch = vecchia; }
+});
+test('un pulsante senza un suono suo fa «tocco», uno che ne ha già fatto partire uno no', async () => {
+  await new Promise((si) => setTimeout(si, 60)); suonati.length = 0; adesso += 1; pulsante(); await respiro(); assert.match(suonati[0]?.file, /^tocco-/); assert.equal(suonati.length, 1);
+  await new Promise((si) => setTimeout(si, 60)); adesso += 1; suona('scarta'); pulsante(); await respiro(); assert.equal(suonati.length, 2); assert.match(suonati[1].file, /^scarta-/);
 });

@@ -56,7 +56,8 @@ else {
   pacco('piccole', 'p', file.filter((f) => f.endsWith('.p.webp'))); pacco('rilievi', 'r', file.filter((f) => f.endsWith('.r.webp'))); const primi = /^(grande_tundra_piangente|praterie|luria_citta|monti_dei_miracoli|boschi_di_sempricerna)\./; const g = file.filter((f) => f.endsWith('.g.webp') && !primi.test(f)), menu = file.filter((f) => f.endsWith('.g.webp') && primi.test(f)); if (menu.length !== 5) throw new Error('mancano i quadri del menu');
   for (let i = 0; i < PACCHI; i++) pacco(`grandi-${i}`, 'g', [...(i ? [] : menu), ...g.filter((_, n) => n % PACCHI === i)]);
 }
-copia(path.join(QUI, 'suoni'), path.join(DIST, 'suoni'));
+if (!PACCHI) copia(path.join(QUI, 'suoni'), path.join(DIST, 'suoni'));
+else fs.writeFileSync(path.join(DIST, 'suoni.json'), JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(QUI, 'suoni')).filter((f) => f.endsWith('.mp3')).sort().map((f) => [f.slice(0, -4), fs.readFileSync(path.join(QUI, 'suoni', f)).toString('base64')]))));
 // le pagine di prova (galleria, tavolo, carte, prova) servono solo in sviluppo
 const PROVE = process.argv.includes('--servi') || process.argv.includes('--prove');
 copia(path.join(QUI, 'pubblico'), DIST, (x) => PROVE || path.basename(x) === 'index.html');

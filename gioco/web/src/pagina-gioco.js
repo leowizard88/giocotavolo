@@ -14,15 +14,15 @@ import { Partita } from './gioco/partita.js';
 import { codiceStanza, creaStanza, entraInStanza } from './gioco/rete.js';
 import { disaccordo } from './gioco/versione.js';
 import { Motore } from './motore.js';
-import { accendi, opzioni, suona, volume } from './suoni.js';
+import { accendi, anticipa, opzioni, pulsante, suona, volume } from './suoni.js';
 import { prepara } from './tre/creatura.js';
 import { Vetrina } from './tre/vetrina.js';
 
 document.documentElement.style.setProperty('--dorso', dorso());
 const R = document.getElementById('gioco'); const Q = new URLSearchParams(location.search);
 const S = { motore: new Motore(), cat: null, grezzo: null, vetrina: null, partita: null, filo: null, schermo: null };
-window.PAESAGGIO = S; addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
-document.addEventListener('click', (e) => { if (e.target.closest('.tasto,.scatola,.fila-tasti button')) suona('tocco'); });
+window.PAESAGGIO = S; anticipa(); addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
+document.addEventListener('click', (e) => { if (e.target.closest?.('button')) pulsante(); });
 const nome = () => localStorage.getItem('paesaggio.nome') || 'Tu';
 
 function schermo(html, cl = '') { S.schermo?.remove(); const e = el(`<section class="schermo ${cl}">${html}</section>`); R.append(e); S.schermo = e; return e; }
