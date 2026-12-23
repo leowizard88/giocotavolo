@@ -25,7 +25,7 @@ export function segui(f) { ascolta.add(f); return () => ascolta.delete(f); }
 const data = (d) => new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 function quadro() {
   const v = A.info?.versione; const riga = (t, d, tasti = '') => `<div class="stato-v"><b>${t}</b><p>${d}</p></div><div class="fila-tasti">${tasti}</div>`; const tasto = (k, t, c = '') => `<button class="tasto grosso ${c}" data-f="${k}"><span>${t}</span></button>`;
-  if (!P) return riga('Qui hai già l’ultima versione', 'Nel browser il gioco è sempre aggiornato. Se lo installi sul computer, gli aggiornamenti si scaricano da questa scheda.', `<a class="tasto grosso" href="${SITO}Paesaggio-Windows.exe" target="_blank" rel="noopener"><span>Per Windows</span></a><a class="tasto grosso" href="${SITO}Paesaggio-Mac.dmg" target="_blank" rel="noopener"><span>Per Mac</span></a>`);
+  if (!P) return riga('È l’ultima versione', 'Puoi anche installare il gioco sul computer: poi si aggiorna da questa scheda.', `<a class="tasto grosso" href="${SITO}Paesaggio-Windows.exe" target="_blank" rel="noopener"><span>Per Windows</span></a><a class="tasto grosso" href="${SITO}Paesaggio-Mac.dmg" target="_blank" rel="noopener"><span>Per Mac</span></a>`);
   if (A.stato === 'cerco') return riga('Controllo…', 'Chiedo se è uscita una versione nuova.');
   if (A.stato === 'errore') return riga('Non ci sono riuscito', pulisci(A.errore), tasto('riprova', 'Riprova'));
   if (A.stato === 'nuova' && A.info.serveProgramma) return riga(`È uscita la ${v}`, 'Questa volta cambia anche il programma, quindi serve l’installatore nuovo. I tuoi mazzi restano dove sono.', tasto('installatore', 'Scarica l’installatore', 'pronto'));

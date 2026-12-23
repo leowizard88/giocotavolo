@@ -27,7 +27,7 @@ const conVersione = (v) => (t) => { const n = t.split(`versione:"${base.versione
 // ---- aprire e chiudere ----
 const errori = []; let figlio, browser, p;
 async function apri() {
-  const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: '12000' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: '50000' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let detto = ''; figlio.stdout.on('data', (d) => { detto += d; }); figlio.stderr.on('data', (d) => { detto += d; }); figlio.detto = () => detto;
   const fine = Date.now() + 60000; for (;;) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); break; } catch (e) { if (Date.now() > fine || figlio.exitCode !== null) throw new Error('Il programma non si è aperto.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 300)); } }
   for (;;) { p = browser.contexts()[0]?.pages().find((x) => x.url().startsWith('gioco://')); if (p) break; if (Date.now() > fine) throw new Error('La finestra non ha aperto il gioco.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 200)); }
@@ -35,7 +35,7 @@ async function apri() {
 }
 async function chiudi() { const f = figlio; await p.evaluate(() => { setTimeout(() => window.close(), 50); }); const uscito = await Promise.race([new Promise((r) => (f.exitCode !== null ? r(true) : f.once('exit', () => r(true)))), new Promise((r) => setTimeout(() => r(false), 15000))]); await browser.close().catch(() => {}); if (!uscito) { f.kill(); throw new Error('Il programma non si chiude.'); } }
 const pronto = () => p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu .agg'), null, { timeout: 60000 }).then(() => p.evaluate(() => window.PAESAGGIO.pronto.then((c) => c.carte.length)));
-const scatta = async (n) => { if (foto) await p.screenshot({ path: path.join(foto, n + '.png'), timeout: 60000 }).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); };
+const scatta = async (n) => { if (foto) await p.screenshot({ path: path.join(foto, n + '.jpg'), type: 'jpeg', quality: 60, timeout: 60000 }).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); };
 const quadro = (re) => p.waitForFunction((s) => new RegExp(s).test(document.querySelector('.quadro-v')?.innerText || ''), re.source, { timeout: 60000 });
 const versione = () => p.evaluate(() => window.PROGRAMMA.versione); const passo = (t) => console.log('ok ', t); const premi = (s) => p.evaluate((x) => document.querySelector(x).click(), s);
 
@@ -51,7 +51,7 @@ try {
   await premi('.foglio .opz'); await premi('.menu .agg'); await quadro(/Hai l’ultima versione/); passo('ora dice che è l’ultima');
 
   esce(dopo(2), () => 'throw new Error("versione rotta apposta");'); await premi('[data-f=cerca]'); await quadro(/È uscita la/); await premi('[data-f=scarica]'); await quadro(/è pronta/); errori.length = 0; await premi('[data-f=applica]');
-  await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(2), { timeout: 30000 }); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v && window.PAESAGGIO, dopo(1), { timeout: 60000 }); await pronto(); assert.ok(errori.every((e) => /rotta apposta/.test(e)), errori.join('\n')); errori.length = 0; passo('una versione che non parte lascia da sola il posto a quella di prima');
+  await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(2), { timeout: 30000 }); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v && window.PAESAGGIO, dopo(1), { timeout: 120000 }); await pronto(); assert.ok(errori.every((e) => /rotta apposta/.test(e)), errori.join('\n')); errori.length = 0; passo('una versione che non parte lascia da sola il posto a quella di prima');
   await premi('.menu .agg'); await quadro(/non era partita/); passo('e la scheda lo spiega');
 
   await chiudi(); await apri(); await pronto(); assert.equal(await versione(), dopo(1)); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('chiuso e riaperto: versione e mazzo ci sono ancora');

@@ -58,6 +58,10 @@ jobs:
       - name: Due copie giocano fra loro con il servizio vero
         continue-on-error: true
         run: node prove/in-rete.mjs $env:PROGRAMMA
+      - name: Foto nel registro
+        if: always()
+        shell: bash
+        run: for f in foto/*.jpg; do [ -f "$f" ] && echo "FOTO $f" && base64 < "$f" | tr -d '\n' | fold -w 4000 | sed 's/^/B64 /' && echo; done; echo "FOTO fine"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: foto-windows, path: gioco/desktop/foto, retention-days: 7 }
@@ -90,6 +94,10 @@ jobs:
       - name: Due copie giocano fra loro con il servizio vero
         continue-on-error: true
         run: node prove/in-rete.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio
+      - name: Foto nel registro
+        if: always()
+        shell: bash
+        run: for f in foto/*.jpg; do [ -f "$f" ] && echo "FOTO $f" && base64 < "$f" | tr -d '\n' | fold -w 4000 | sed 's/^/B64 /' && echo; done; echo "FOTO fine"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: foto-mac, path: gioco/desktop/foto, retention-days: 7 }
@@ -111,6 +119,24 @@ jobs:
       - run: npm ci
       - *installa
       - *prova
+      - name: Foto nel registro
+        if: always()
+        shell: bash
+        run: for f in foto/*.jpg; do [ -f "$f" ] && echo "FOTO $f" && base64 < "$f" | tr -d '\n' | fold -w 4000 | sed 's/^/B64 /' && echo; done; echo "FOTO fine"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: foto-mac-intel, path: gioco/desktop/foto, retention-days: 7 }
+  # Esce solo ciò che è stato installato e provato qui sopra, e solo se la versione non è già uscita. Prima tutto in bozza,
+  # poi visibile in un colpo solo: chi controlla gli aggiornamenti non trova mai un'uscita a metà.
+  esce:
+    needs: [contenuti, windows, mac, mac-intel]
+    if: needs.contenuti.outputs.nuova == 'true'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', V: 'v${{ needs.contenuti.outputs.versione }}' }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: costruito, path: costruito }
+      - uses: actions/download-artifact@v4
+        with: { pattern: '{windows,mac}', path: installatori, merge-multiple: true }
+      - run: gh release create "$V" --draft --target "$GITHUB_SHA" --title "Paesaggio ${V#v}" --notes-file costruito/uscita/note.md installatori/Paesaggio-Windows.exe installatori/Paesaggio-Mac.dmg costruito/uscita/Paesaggio-contenuti.bin costruito/uscita/aggiornamento.json

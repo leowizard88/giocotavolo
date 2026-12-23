@@ -51,8 +51,8 @@ function apri() {
   c.on('render-process-gone', (_, x) => { if (x.reason !== 'clean-exit') caduta(); }); c.on('did-fail-load', (_, codice, __, url, principale) => { if (principale && codice !== -3) caduta(); });
   carica();
 }
-/* una versione appena arrivata deve dire "sono partita"; se cade o tace per un minuto e mezzo si torna a quella di prima */
-function carica() { clearTimeout(guardia); if (!archivio.stato.confermata) guardia = setTimeout(caduta, Number(process.env.PAESAGGIO_GUARDIA) || 90000); finestra.loadURL(CASA).catch(() => { /* ci pensa did-fail-load */ }); }
+/* una versione appena arrivata deve dire "sono partita"; se cade o tace per due minuti si torna a quella di prima */
+function carica() { clearTimeout(guardia); if (!archivio.stato.confermata) guardia = setTimeout(caduta, Number(process.env.PAESAGGIO_GUARDIA) || 120000); finestra.loadURL(CASA).catch(() => { /* ci pensa did-fail-load */ }); }
 let cadute = 0;
 function caduta() { if (!finestra) return; if (!archivio.stato.confermata) { archivio.ripiega(); carica(); } else if (++cadute < 3) carica(); }
 
