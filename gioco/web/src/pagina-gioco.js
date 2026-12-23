@@ -26,7 +26,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('.tasto,.scatol
 const nome = () => localStorage.getItem('paesaggio.nome') || 'Tu';
 
 function schermo(html, cl = '') { S.schermo?.remove(); const e = el(`<section class="schermo ${cl}">${html}</section>`); R.append(e); S.schermo = e; return e; }
-function sfondo(si, quadro) { if (si && !S.vetrina) { const t = el('<canvas class="sfondo"></canvas>'); R.prepend(t); S.vetrina = new Vetrina(t, { quadro }); } else if (!si && S.vetrina) { S.vetrina.chiudi(); S.vetrina.tela.remove(); S.vetrina = null; } S.vetrina && (S.vetrina.destra = si !== 'centro'); }
+function sfondo(si, quadro) { if (si && !S.vetrina) { const t = el('<canvas class="sfondo"></canvas>'); R.prepend(t); S.vetrina = new Vetrina(t, { quadro, occupato: () => S.motore.attese.size > 0 }); } else if (!si && S.vetrina) { S.vetrina.chiudi(); S.vetrina.tela.remove(); S.vetrina = null; } S.vetrina && (S.vetrina.destra = si !== 'centro'); }
 async function catalogo() { if (S.cat) return; S.grezzo = await S.pronto; S.cat = Object.defineProperty(Object.fromEntries(S.grezzo.carte.map((c) => [c.nome, c])), 'mazzi', { value: S.grezzo.mazzi }); }
 S.pronto = Promise.all([S.motore.pronto, caricaArte()]).then(() => S.motore.chiama('catalogo'));
 const SENZA_RETE = typeof __PACCHI__ !== 'undefined' && __PACCHI__ > 0;      // l'anteprima a pacchi vive in una cornice che vieta i collegamenti fra browser

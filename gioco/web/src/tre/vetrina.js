@@ -1,13 +1,14 @@
 // Lo sfondo dei menu: un dipinto della collezione che prende profondità e respira.
 import * as THREE from 'three';
 import { avanza } from './anima.js';
+import { Passo } from './passo.js';
 import { pulviscolo } from './sfondo.js';
 import { quadro, RUMORE, TEMPO } from './tele.js';
 
 export const QUADRI = ['Grande tundra piangente', 'Praterie', 'Luria (Citta)', 'Monti dei miracoli', 'Boschi di sempricerna'];
 export class Vetrina {
-  constructor(tela, { quadro: q = null } = {}) {
-    this.tela = tela; const r = this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: false }); r.setClearColor('#0b0a0c'); this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(35, 1.6, 0.1, 50); this.cam.position.z = 10;
+  constructor(tela, { quadro: q = null, occupato } = {}) {
+    this.passo = new Passo(occupato); this.tela = tela; const r = this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: false }); r.setClearColor('#0b0a0c'); this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(35, 1.6, 0.1, 50); this.cam.position.z = 10;
     this.u = { colore: { value: null }, forma: { value: null }, uTempo: TEMPO, m: { value: new THREE.Vector2() }, asp: { value: new THREE.Vector2(1, 1) }, k: { value: 0 } };
     this.o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
       fragmentShader: `varying vec2 v; uniform sampler2D colore,forma; uniform vec2 m,asp; uniform float uTempo,k; ${RUMORE}
@@ -20,7 +21,7 @@ export class Vetrina {
   }
   async mostra(nome) { this.nome = nome; const q = await quadro(nome, 3e4); this.q = q; this.u.colore.value = q.colore; this.u.forma.value = q.forma; this.o.visible = true; this.nato = performance.now(); }
   giro(ora) {
-    if (!this.vivo) return; requestAnimationFrame(this.giro); const vero = Math.min(0.4, (ora - this.t0) / 1000); this.t0 = ora; TEMPO.value += Math.min(0.06, vero); avanza(vero); const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight;
+    if (!this.vivo) return; requestAnimationFrame(this.giro); if (!this.passo.disegna(ora)) return; const vero = Math.min(0.4, (ora - this.t0) / 1000); this.t0 = ora; TEMPO.value += Math.min(0.06, vero); avanza(vero); const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight;
     if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
     if (this.q) { const a = w / h, b = this.q.w / this.q.h; this.u.asp.value.set(a > b ? 1 : a / b, a > b ? b / a : 1).multiplyScalar(0.97); this.u.k.value = Math.min(1, (ora - this.nato) / 1800); }
     this.u.m.value.x += (this.x - this.u.m.value.x) * 0.04; this.u.m.value.y += (-this.y - this.u.m.value.y) * 0.04; this.r.render(this.s, this.cam);
