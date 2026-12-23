@@ -74,7 +74,7 @@ def _controlla_dichiarazione(p, g, cr, d):
         raise AzioneIllegale(f"5.2: un effetto impedisce a {cr.carta.nome} di attaccare")
     if "Attacca solo la lane frontale" in cr.carta.testo and d.lane != cr.lane:
         raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca solo la lane di fronte a sé")
-    arciere = "Non può mai attaccare la lane centrale" in cr.carta.testo
+    arciere = "Non può attaccare la lane centrale" in cr.carta.testo
     if arciere:
         ok = d.lane == cr.lane if cr.lane != 1 else d.lane in (0, 2)
         if d.lane == 1 or not ok:
@@ -86,7 +86,7 @@ def _controlla_dichiarazione(p, g, cr, d):
     elif d.lane != cr.lane and not _ha(cr, "Furtivo"):
         da = p.giocatori[g].lane[cr.lane].terreno
         laterale = da is not None and abs(d.lane - cr.lane) == 1 \
-            and "possono attaccare anche le lane laterali adiacenti" in da.carta.testo
+            and "possono attaccare anche le lane adiacenti" in da.carta.testo
         if not laterale:
             raise AzioneIllegale(f"5.3: {cr.carta.nome} attacca la lane di fronte a sé, non la {d.lane + 1}")
     terreno = p.giocatori[1 - g].lane[d.lane].terreno

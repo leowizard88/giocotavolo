@@ -6,6 +6,7 @@ from paesaggio.azioni import azioni_legali
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import abilita, campo, keyword
+from paesaggio.regole.combattimento import DichiarazioneAttacco, svolgi_combattimento
 from paesaggio.regole.pila import risolvi_cima
 from test_carte_nuove import crea, nomi, struttura, tavolo, terreno
 
@@ -163,3 +164,17 @@ def test_viaggiare_non_fa_uscire_chi_non_puo_uscire(stato):
     dr.stati.add(stato)
     with pytest.raises(AzioneIllegale):
         viaggia(p, 0, dr, 1)
+
+
+# ---- Prototipo: ignora l'identità di mana solo quando passa all'avversario, non quando si sposta ----
+
+def test_il_prototipo_ignora_l_identita_solo_quando_passa_all_avversario():
+    p, viste = tavolo("Praterie"), []
+    terreno(p, 1, 2, "Radura")                                   # l'unico Terreno che lo ospiterebbe
+    cr = crea(p, 0, 0, "Prototipo Biolib Mk Ultra: Insuccesso")
+    cr.keyword.add("Viaggiare")
+    assert keyword.lane_viaggio(p, cr) == []
+    p.fase, p.rng.randint = "combattimento", lambda a, b: 2
+    p.scegli_lane = lambda q, g, carta, lane: viste.append((g, lane)) or lane[0]
+    svolgi_combattimento(p, [DichiarazioneAttacco(cr.uid, 0)], {})
+    assert viste == [(1, [0, 1, 2])] and (cr.controllore, cr.lane) == (1, 0)

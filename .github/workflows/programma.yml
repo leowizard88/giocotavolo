@@ -57,6 +57,7 @@ jobs:
       - run: node prove/programma.mjs $env:PROGRAMMA foto
       - name: Due copie giocano fra loro con il servizio vero
         continue-on-error: true
+        timeout-minutes: 9
         run: node prove/in-rete.mjs $env:PROGRAMMA
       - name: Foto nel registro
         if: always()
@@ -67,10 +68,11 @@ jobs:
         with: { name: foto-windows, path: gioco/desktop/foto, retention-days: 7 }
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: gioco/desktop/uscita/Paesaggio-Windows.exe, retention-days: 7, compression-level: 0 }
+  # Il dmg è uno solo per i Mac Intel e Apple. Si costruisce su un Intel, che GitHub ha quasi sempre libero.
   mac:
     needs: contenuti
-    runs-on: macos-latest
-    timeout-minutes: 40
+    runs-on: macos-15-intel
+    timeout-minutes: 55
     defaults: { run: { working-directory: gioco/desktop } }
     steps:
       - uses: actions/checkout@v4
@@ -93,6 +95,7 @@ jobs:
         run: node prove/programma.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio foto
       - name: Due copie giocano fra loro con il servizio vero
         continue-on-error: true
+        timeout-minutes: 9
         run: node prove/in-rete.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio
       - name: Foto nel registro
         if: always()
@@ -103,9 +106,9 @@ jobs:
         with: { name: foto-mac, path: gioco/desktop/foto, retention-days: 7 }
       - uses: actions/upload-artifact@v4
         with: { name: mac, path: gioco/desktop/uscita/Paesaggio-Mac.dmg, retention-days: 7, compression-level: 0 }
-  mac-intel:
+  mac-apple:
     needs: [contenuti, mac]
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     timeout-minutes: 30
     defaults: { run: { working-directory: gioco/desktop } }
     steps:
@@ -125,12 +128,13 @@ jobs:
         run: for f in foto/*.jpg; do [ -f "$f" ] && echo "FOTO $f" && base64 < "$f" | tr -d '\n' | fold -w 4000 | sed 's/^/B64 /' && echo; done; echo "FOTO fine"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: foto-mac-intel, path: gioco/desktop/foto, retention-days: 7 }
+        with: { name: foto-mac-apple, path: gioco/desktop/foto, retention-days: 7 }
   # Esce solo ciò che è stato installato e provato qui sopra, e solo se la versione non è già uscita. Prima tutto in bozza,
   # poi visibile in un colpo solo: chi controlla gli aggiornamenti non trova mai un'uscita a metà.
   esce:
-    needs: [contenuti, windows, mac, mac-intel]
-    if: needs.contenuti.outputs.nuova == 'true'
+    needs: [contenuti, windows, mac, mac-apple]
+    # se un Mac Apple non si libera (cancelled) si esce lo stesso; se la prova lì fallisce no
+    if: ${{ !cancelled() && needs.contenuti.outputs.nuova == 'true' && needs.windows.result == 'success' && needs.mac.result == 'success' && needs.mac-apple.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', V: 'v${{ needs.contenuti.outputs.versione }}' }

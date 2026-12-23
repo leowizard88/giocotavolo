@@ -582,7 +582,7 @@ def lane_viaggio(p, cr):
     perché uscirebbe solo pagando il costo e usando lo spostamento (7.3)."""
     if cr.coperta_da is not None and ("Depressa" in cr.stati or campo.perche_non_esce(p, cr)):
         return []
-    return [i for i in campo.lane_legali(p, cr.controllore, cr.carta) if i != cr.lane]
+    return [i for i in campo.lane_legali(p, cr.controllore, cr.carta, movimento=True) if i != cr.lane]
 
 
 def viaggia(p, cr, lane):

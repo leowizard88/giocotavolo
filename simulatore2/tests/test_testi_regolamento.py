@@ -14,8 +14,8 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 DATI = json.load(open(os.path.join(QUI, "..", "..", "carte-testi.json"), encoding="utf-8"))
 
 ATTESI = [
-    ("Obliterare", "Rapida, Annulla — Annulla una creatura"), ("Necronegoziare", "Rapida, Annulla — Annulla una Magia"),
-    ("Manipolazione", "Rapida, Annulla — Annulla una Magia"), ("Becchino Benson", "con costo totale 3 o inferiore"),
+    ("Obliterare", "Rapida — Annulla una creatura"), ("Necronegoziare", "Rapida — Annulla una Magia"),
+    ("Manipolazione", "Rapida — Annulla una Magia"), ("Becchino Benson", "con costo totale 3 o inferiore"),
     ("Miracolo", "con costo totale 3 o inferiore"), ("Banca di mana", "Alla fine del turno avversario, conserva"),
     ("Banca della memoria", "Alla fine del turno avversario, conserva"),
     ("Omino obeso", "Alla fine del turno avversario, se questa creatura è scoperta"),
@@ -62,7 +62,8 @@ def test_6_11_nessuna_magia_oggetto_resta_nel_reliquiario():
 # Frasi che una regola dice già per tutte le carte: 6.3, 6.14, 6.16, 7.19, 6.9, 3.14, 3.5, 4.10.
 INUTILI = ["(in qualunque momento)", "più volte)", "Poi questa carta va al cimitero", "se non paghi", "Mantenimento normale",
            "non si risolve", "Non occupa slot", "non scende sotto 0", "in quel Terreno", "Se lo fai", "coperta da questa Struttura",
-           "Piazzala su una lane"]
+           "Piazzala su una lane", "per sempre", "in modo permanente", "finché resta in campo", "scoperta bersaglio", "Rapida, Annulla",
+           ". Nessuna abilità"]
 
 
 @pytest.mark.parametrize("frase", INUTILI)

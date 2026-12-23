@@ -22,12 +22,12 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Doppio colpo** — Attacca due volte nella stessa fase di combattimento, scegliendo di nuovo il difensore (o il giocatore) per il secondo colpo.
 - **Sospendi X turni** — La creatura si scopre, non attacca, non difende e le sue abilità attivate non possono essere usate per X turni del suo controllore. I contatori calano all'inizio del turno del controllore.
 - **Infetta** — All'inizio del turno del controllore subisce 1 danno.
-- **Prione** — All'inizio del turno del controllore perde 1 attacco in modo permanente e subisce 1 danno. Quando infligge danno da combattimento a una creatura o lo subisce da una creatura, anche quella creatura contrae il Prione.
+- **Prione** — All'inizio del turno del controllore perde 1 attacco e subisce 1 danno. Quando infligge danno da combattimento a una creatura o lo subisce da una creatura, anche quella creatura contrae il Prione.
 - **Depressa** — Non può uscire dalla Struttura se non pagando il suo costo di evocazione (costo di mana della carta). Pagato il costo, esce e smette di essere Depressa. Se la Struttura viene distrutta, si scopre e smette di essere Depressa. Camera di prismi rende Depressa la creatura coperta: finché una creatura Depressa è coperta da Camera di prismi, l'avversario del suo controllore non può attivare Magie trappola (può comunque piazzarle coperte).
 - **Pacifizza / Pacifizzata** — Pacifizza una creatura: quella creatura diventa Pacifizzata. Una creatura Pacifizzata non può attaccare; può difendere e usare le sue abilità. Resta Pacifizzata finché resta in campo.
 - **Furiosa** — Una creatura Furiosa deve attaccare in ogni fase di combattimento del suo controllore, se può farlo. Resta Furiosa finché resta in campo. Furiosa non modifica attacco o vita.
 - **Studia** — Una creatura coperta da Sala studi o Biblioliblioteca sta Studiando: non può uscire prima di aver completato 2 turni coperta. All'uscita dopo lo studio completo guadagna quanto indicato dalla Struttura. Se la Struttura viene distrutta prima, lo studio è perso.
-- **Dolore** — Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.
+- **Dolore** — Ogni volta che questa creatura subisce danno, perde 1 attacco e il suo controllore pesca una carta. Si applica anche se il danno la uccide.
 - **Rianimare** — Magia normale (2 Sangue, 1 Generico): rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura. Non va confusa con Risveglio, l'abilità attivata data da Biblioliblioteca.
 - **Risveglio** — Abilità attivata, nella fase Principale o Secondaria del proprio turno: si sacrifica questa creatura e si rimette in campo dal proprio cimitero una creatura a scelta, nella lane di questa creatura se è legale per lei, altrimenti in un'altra lane legale. La dà Biblioliblioteca. Non va confusa con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore. (Regolamento 7.29.)
 - **Ossessione** — Quando questa creatura andrebbe al cimitero, torna invece in campo scoperta nella stessa lane, con attacco e vita massima dimezzati, arrotondati per difetto e con minimo 1. Si dimezzano i valori stampati più le modifiche permanenti; le aure e i bonus temporanei non contano. Torna senza counter e con mal d'evocazione. Il ritorno non conta né come entrare in campo né come lasciarlo. Va davvero al cimitero solo quando quei due valori sono entrambi 1 o meno, o quando la sua lane è rimasta senza Terreno. Esempio: un 7/1 torna 3/1, poi 1/1, poi va al cimitero.
@@ -63,12 +63,12 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Letale** — Una creatura con Letale uccide ogni creatura a cui infligge danno, indipendentemente dalla vita che le resterebbe. Se tutto il danno viene prevenuto, Letale non uccide.
 - **Ciclo 1** — Invece di giocare questa carta, in fase principale o secondaria puoi scartarla dalla mano: crea 1 token Cristallo di mana. La carta scartata va al cimitero.
 - **Drenaggio** — Ogni volta che una creatura con Drenaggio infligge danno, il suo controllore guadagna vita pari a quel danno. Vale per il danno da combattimento e per il danno inflitto dalle abilità di quella creatura; il danno prevenuto non fa guadagnare vita. Più Drenaggio sulla stessa creatura non si cumula.
-- **Patto di sangue** — Patto di Villa Morte: una creatura coperta da Villa Morte non può uscire finché non ha completato 3 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1 in modo permanente, minimo 1, e la sua vita attuale non supera la nuova vita massima. Se Villa Morte viene distrutta prima, la creatura si scopre nella stessa lane senza completare il patto e senza la riduzione di vita massima.
+- **Patto di sangue** — Patto di Villa Morte: una creatura coperta da Villa Morte non può uscire finché non ha completato 3 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1, minimo 1, e la sua vita attuale non supera la nuova vita massima. Se Villa Morte viene distrutta prima, la creatura si scopre nella stessa lane senza completare il patto e senza la riduzione di vita massima.
 - **Scudo** — Counter Scudo: se una creatura con un counter Scudo sta per subire danno o essere distrutta, rimuovi un counter Scudo da essa: previeni tutto quel danno oppure impedisci quella distruzione. Non impedisce sacrificio, esilio, riduzione della vita massima né effetti che mandano la creatura al cimitero senza distruggerla. Paladino di Combrance entra in campo con un counter Scudo.
 - **Bolla di sangue** — Token oggetto creato da Amuleto spinato ogni volta che una creatura del suo controllore va al cimitero. Attivata — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.
 - **Mazzo vuoto / pescare** — Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.
 - **Indistruttibile** — Questa creatura non va al cimitero per danno, per vita 0 o meno, né per effetti che dicono «distruggi»: resta in campo, a 1 vita se il motivo era il danno. Sacrificio, esilio, ritorno in mano ed effetti che la mandano al cimitero senza distruggerla né danneggiarla (per esempio Inciampare) la rimuovono normalmente.
-- **Salute** — La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero. Una creatura che acquisisce Salute (Giocattolo eterno) la conserva in modo permanente: alla fine del turno del suo controllore, se è coperta da una Struttura, ripristina tutta la sua vita.
+- **Salute** — La creatura coperta da una Struttura con Salute ripristina tutta la sua vita (torna alla vita massima) alla fine del turno del suo controllore. Salute non aumenta la vita massima e non rianima creature al cimitero. Una creatura che acquisisce Salute (Giocattolo eterno) la conserva: alla fine del turno del suo controllore, se è coperta da una Struttura, ripristina tutta la sua vita.
 - **Comitato 3** — Quando la creatura entra in campo, il suo controllore sceglie esattamente tre creature che controlla (non meno), scoperte, diverse da lei, che hanno almeno un tipo in comune fra tutte e tre, e le sposta scoperte nella lane della creatura con Comitato, anche ignorando l'identità di mana. Queste tre creature formano il Comitato, e ne fanno parte finché restano in campo sotto il suo controllo, anche se poi cambiano lane o entrano in una Struttura: una creatura del Comitato coperta non può essere bersaglio e continua a proteggere. Non si possono scegliere creature dell'avversario. Se il giocatore non controlla tre creature valide, o se anche una sola delle tre non può essere spostata in quella lane (per esempio per Monastero di W.B. o per un Terreno Marino), l'effetto non avviene e non c'è Comitato. Finché almeno una creatura del Comitato è in campo sotto il suo controllo, la creatura con Comitato non va al cimitero: se un danno o una distruzione la manderebbero al cimitero, resta in campo a 1 vita. Sacrificio, esilio ed effetti che la mandano al cimitero senza danno né distruzione la rimuovono normalmente.
 - **Viaggiare** — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Non consuma lo spostamento del turno. Regolamento 7.39.
 - **Omino bianco** — Token creatura Omino 1/2 creato da Stampante di omini e Bordello immane. Non è una carta del mazzo; ha identità generica e può stare su qualsiasi Terreno (salvo Terreni Marino, che ospitano solo creature Marine).
@@ -94,7 +94,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 ### Radura
 Terreno · produce 2 Generico, 2 slot Struttura · stato: definitiva
 
-In fase Produzioni, produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
+Produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
 
 ### Praterie
 Terreno · produce 2 Botanico, 3 slot Struttura · stato: definitiva
@@ -137,7 +137,7 @@ Innesco — All'inizio della tua fase Produzioni, puoi convertire in vegetali qu
 ### Purghe di Porcupine
 Terreno · produce 1 Sangue, 0 slot Struttura · stato: definitiva
 
-Innesco — Ogni volta che una creatura avversaria attacca questa lane, subisce 1 danno. Innesco — Quando una tua creatura in questa lane va al cimitero, Sigilla: puoi rievocarla qui pagando 2 mana Sangue e sacrificando una creatura che controlli.
+Innesco — Ogni volta che una creatura avversaria attacca questa lane, subisce 1 danno. Innesco — Quando una tua creatura in questa lane va al cimitero, Sigilla.
 
 ### Necrosi
 Incantesimo · 1 Sangue, 2 Generico · stato: definitiva
@@ -192,7 +192,7 @@ Innesco — All'inizio del tuo turno, la creatura coperta recupera 1 vita.
 ### Caverna
 Struttura · 1 Generico · stato: definitiva
 
-Innesco — All'inizio del tuo turno, la creatura coperta ottiene +1 vita massima permanente e recupera 1 vita.
+Innesco — All'inizio del tuo turno, la creatura coperta ottiene +1 vita massima e recupera 1 vita.
 
 ### Sede del seme
 Struttura · 1 Botanico, 1 Generico · stato: definitiva
@@ -232,7 +232,7 @@ Contiene fino a 20 ingranaggi. Continuo — La creatura Robot o Bioguerriero cop
 ### Maiale
 Creatura · Bestia · 1 Botanico, 1 Generico 2/1 · stato: definitiva
 
-Nessuna abilità. «Un maiale diverso dagli altri maiali, un maiale vero e onesto.»
+«Un maiale diverso dagli altri maiali, un maiale vero e onesto.»
 
 ### Agricoltore solitario
 Creatura · Agricoltore · 1 Botanico, 1 Generico 1/2 · stato: definitiva
@@ -299,17 +299,17 @@ Upgrade — Se è coperta da una Struttura Meccanico, paga 5 ingranaggi: diventa
 ### Semitrappola
 Magia trappola · 3 Botanico · stato: definitiva
 
-Trappola — Quando una creatura avversaria attacca questa lane, rivela questa carta: quella creatura subisce danni pari alla sua vita attuale. Ottieni Rinvigorisci.
+Trappola — Quando una creatura avversaria attacca questa lane, subisce danni pari alla sua vita attuale. Ottieni Rinvigorisci.
 
 ### Confinamento
 Magia trappola · 2 Generico · stato: definitiva
 
-Trappola — Quando una creatura avversaria attacca questa lane, rivela questa carta: Sospendi quella creatura per 3 turni.
+Trappola — Quando una creatura avversaria attacca questa lane, Sospendila per 3 turni.
 
 ### Rosario
 Magia rapida · 1 Luce · stato: definitiva
 
-Rapida — Una creatura bersaglio ottiene +1 vita massima permanente e recupera 1 vita.
+Rapida — Una creatura bersaglio ottiene +1 vita massima e recupera 1 vita.
 
 ### Ripristino creature
 Magia normale · 1 Luce, 2 Generico · stato: definitiva
@@ -351,7 +351,7 @@ Sospendi una creatura bersaglio per 3 turni.
 ### Parassita del maiale
 Magia normale · 1 Botanico · stato: definitiva
 
-Una creatura scoperta bersaglio diventa Infetta. Attivata — Paga 1 vegetale: una creatura scoperta bersaglio nella stessa lane di una creatura Infetta diventa Infetta.
+Una creatura bersaglio diventa Infetta. Attivata — Paga 1 vegetale: una creatura bersaglio nella stessa lane di una creatura Infetta diventa Infetta.
 
 ### Ripristino del Paesaggio
 Magia normale · 3 Generico · stato: definitiva
@@ -361,7 +361,7 @@ Scegli una tua lane: Terreno, Strutture, creature, Magia trappola e Incantesimi 
 ### Carnificazione
 Magia normale · 3 Generico · stato: definitiva
 
-Tutte le creature scoperte in campo diventano Poltiglia di carne 2/2 e perdono tutte le abilità. I counter restano.
+Tutte le creature scoperte diventano Poltiglia di carne 2/2 e perdono tutte le abilità. I counter restano.
 
 ### Ripristino strutture
 Magia normale · 4 Generico · stato: definitiva
@@ -406,12 +406,12 @@ Continuo — Finché copre una creatura, ogni tuo effetto che produce vegetali n
 ### Vegefabbrica di vegetorture
 Struttura · 3 Botanico, 1 Generico · stato: definitiva
 
-Attivata — Paga 2 vegetali e sacrifica la creatura coperta: prendi il controllo di una creatura avversaria scoperta bersaglio e mettila qui, coperta. Innesco — All'inizio del tuo turno, se la creatura coperta è rubata, subisce 1 danno.
+Attivata — Paga 2 vegetali e sacrifica la creatura coperta: prendi il controllo di una creatura avversaria bersaglio e mettila qui, coperta. Innesco — All'inizio del tuo turno, se la creatura coperta è rubata, subisce 1 danno.
 
 ### Bonosmaitropekia
 Creatura · Bestia Agricoltore · 2 Botanico, 2 Generico 4/4 · stato: definitiva
 
-Costo aggiuntivo: 1 vegetale. Può essere giocata su qualsiasi Terreno, ignorando l'identità di mana. Continuo — Ogni volta che paghi vegetali per un'abilità attivata, puoi copiarla una volta senza ripagare i vegetali. Innesco — Quando va al cimitero, crea un Piccolo uomo verdura nella stessa lane.
+Costo aggiuntivo: 1 vegetale. Ignora l'identità di mana dei Terreni. Continuo — Ogni volta che paghi vegetali per un'abilità attivata, puoi copiarla una volta senza ripagare i vegetali. Innesco — Quando va al cimitero, crea un Piccolo uomo verdura nella stessa lane.
 
 ### Florastasia Papvonka
 Creatura · Umano Leggendaria · 5 Botanico 0/0 · stato: definitiva
@@ -441,7 +441,7 @@ Solo Upgrade. Trascendenza, Doppio colpo.
 ### Ingegnere Mk II
 Creatura · Bioguerriero Ingegnere · — 3/2 · stato: solo Upgrade
 
-Solo Upgrade. Nessuna abilità.
+Solo Upgrade.
 
 ### Rottami
 Creatura · Token · — 0/1 · stato: token/forma
@@ -466,12 +466,12 @@ Token trappola. Risposta — Quando una creatura avversaria attiva un'abilità o
 ### Fiore di pietra
 Creatura · Vegetale Pietra · — 1/1 · stato: token/forma
 
-Forma assunta tramite Florealizzazione. Nessuna abilità.
+Forma assunta tramite Florealizzazione.
 
 ### Poltiglia di carne
 Creatura · Carne · — 2/2 · stato: token/forma
 
-Forma assunta tramite Carnificazione. Nessuna abilità.
+Forma assunta tramite Carnificazione.
 
 ### Organigramma della disperazione
 Magia normale · 4 Generico · stato: definitiva
@@ -499,22 +499,22 @@ Ostruisci un giocatore avversario bersaglio.
 ### Malattia del prione
 Magia trappola · 2 Mente, 2 Generico · stato: definitiva
 
-Trappola — Quando una creatura infligge danno letale a un'altra creatura, rivela questa carta: la creatura che ha inflitto il danno contrae il Prione.
+Trappola — Quando una creatura infligge danno letale a un'altra creatura, contrae il Prione.
 
 ### Obliterare
 Magia rapida · 1 Mente · stato: definitiva
 
-Rapida, Annulla — Annulla una creatura o una Struttura avversaria mentre viene giocata.
+Rapida — Annulla una creatura o una Struttura avversaria mentre viene giocata.
 
 ### Necronegoziare
 Magia rapida · 1 Mente · stato: definitiva
 
-Rapida, Annulla — Annulla una Magia avversaria mentre viene giocata. Il suo proprietario guadagna vita pari al costo totale di quella Magia. Tu peschi una carta.
+Rapida — Annulla una Magia avversaria mentre viene giocata. Il suo proprietario guadagna vita pari al costo totale di quella Magia. Pesca una carta.
 
 ### Nanoparticella involontaria
 Magia trappola · 1 Mente, 2 Generico · stato: definitiva
 
-Trappola permanente — All'inizio del tuo turno, tira 1d6: se esce un numero dispari, ogni giocatore scarta una carta a caso dalla mano e sacrifica una creatura a sua scelta che controlla.
+Trappola permanente — All'inizio del tuo turno, tira 1d6: se esce un numero dispari, ogni giocatore scarta una carta a caso e sacrifica una creatura a sua scelta.
 
 ### Periodo
 Magia normale · 1 Mente, 1 Generico · stato: definitiva
@@ -531,7 +531,7 @@ Magia normale · 2 Mente, 1 Generico · stato: definitiva
 
 Guarda le prime quattro carte del tuo mazzo, mettine una nella tua mano e scegli uno:
 • Scarta le altre.
-• Metti le altre in fondo al mazzo in qualsiasi ordine, poi scarta una carta dalla tua mano.
+• Metti le altre in fondo al mazzo in qualsiasi ordine, poi scarta una carta.
 
 ### Ricerca del povero
 Magia normale · 3 Mente · stato: definitiva
@@ -546,7 +546,7 @@ Continuo — Le carte Mente che giochi costano 1 mana generico in meno. Si cumul
 ### Macchina per le macchine
 Struttura · 3 Mente, 1 Generico · stato: definitiva
 
-Attivata (una volta per turno) — Scarta una carta: guarda la mano dell'avversario. Innesco — Quando una creatura è coperta qui da 2 turni, acquisisce Ossessione in modo permanente.
+Attivata (una volta per turno) — Scarta una carta: guarda la mano dell'avversario. Innesco — Quando una creatura è coperta qui da 2 turni, acquisisce Ossessione.
 
 ### Congegno per malati
 Magia reliquia · 4 Generico · stato: definitiva
@@ -576,7 +576,7 @@ Reliquia. Attivata (una volta per turno) — Aggiungi 1 mana di un elemento a tu
 ### Sentiero dei miracoli
 Terreno · produce 2 Generico, 1 slot Struttura · stato: definitiva
 
-In fase Produzioni, produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
+Produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
 
 ### Citta del risentimento
 Terreno · produce 2 Mente, 2 slot Struttura · stato: definitiva
@@ -586,12 +586,12 @@ Innesco — Ogni volta che peschi una carta, se una creatura in questa lane sta 
 ### Sala studi
 Struttura · 1 Mente, 1 Generico · stato: definitiva
 
-Studia — La creatura coperta non può uscire per 2 turni. Quando esce dopo lo studio, acquisisce Trascendenza e Dolore in modo permanente. Uno Studioso ottiene anche un counter +1/+1.
+Studia — Dopo lo studio la creatura coperta acquisisce Trascendenza e Dolore. Uno Studioso ottiene anche un counter +1/+1.
 
 ### Biblioliblioteca
 Struttura · 1 Mente, 1 Generico · stato: definitiva
 
-Studia — La creatura coperta non può uscire per 2 turni. Quando esce dopo lo studio, acquisisce Trascendenza e Risveglio in modo permanente. Uno Studioso ottiene anche un counter +1/+1.
+Studia — Dopo lo studio la creatura coperta acquisisce Trascendenza e Risveglio. Uno Studioso ottiene anche un counter +1/+1.
 
 ### Trasmigratore
 Magia reliquia · 1 Generico · stato: definitiva
@@ -601,7 +601,7 @@ Reliquia. Attivata — Manda questa carta al cimitero: sposta una creatura bersa
 ### Arciere di mais
 Creatura · Arciere · 2 Botanico, 1 Generico 2/1 · stato: definitiva
 
-Non può mai attaccare la lane centrale: da una lane laterale attacca solo la propria, dalla lane centrale solo una laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura in una lane laterale invece della lane centrale.
+Non può attaccare la lane centrale: da lì attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale.
 
 ### Studioso generico
 Creatura · Studioso · 1 Mente, 1 Generico 1/1 · stato: definitiva
@@ -636,7 +636,7 @@ Terreno Marino speciale: entra in campo solo quando il Lago di ghiacciavite si t
 ### Bomba mentale
 Magia normale · 2 Mente, 2 Generico · stato: definitiva
 
-Una creatura bersaglio che controlli scambia attacco e vita massima in modo permanente.
+Una creatura bersaglio che controlli scambia attacco e vita massima.
 
 ### Golem schizofrenico
 Creatura · Golem · 2 Mente, 2 Generico 2/4 · stato: definitiva
@@ -653,7 +653,7 @@ Creatura · Torturatore Marino · 4 Mente, 1 Generico 3/3 · stato: definitiva
 
 Marino. Innesco — Quando entra in campo, scegli uno:
 • Distruggi una Magia trappola avversaria bersaglio.
-• L'avversario scarta una carta a caso dalla mano.
+• L'avversario scarta una carta a caso.
 Poi Espandi la conoscenza.
 
 ### Simulatore di finzioni
@@ -664,7 +664,7 @@ Cerca nel tuo mazzo una carta Terreno, rivelala e mettila nella tua mano. Poi me
 ### Inciampare
 Magia normale · 1 Mente, 3 Generico · stato: definitiva
 
-Manda al cimitero una creatura bersaglio. Non è danno né distruzione.
+Manda al cimitero una creatura bersaglio.
 
 ### Camera di prismi
 Struttura · 3 Mente, 2 Generico · stato: definitiva
@@ -674,7 +674,7 @@ Innesco — Quando una creatura entra in questa Struttura, diventa Depressa. Con
 ### Fantasma della spazzatura
 Creatura · Fantasma · 2 Mente 2/1 · stato: definitiva
 
-Innesco — Ogni volta che giochi una Magia, questa creatura ha +1 attacco in modo permanente, fino a un massimo di +3.
+Innesco — Ogni volta che giochi una Magia, ottiene +1 attacco, fino a un massimo di +3.
 
 ### Fantamasma
 Creatura · Fantasma · 2 Mente, 1 Generico 2/1 · stato: definitiva
@@ -704,7 +704,7 @@ Trappola — Quando l'avversario gioca una Magia con un bersaglio, puoi rivelare
 ### Agorrare
 Magia trappola · 1 Mente · stato: definitiva
 
-Trappola — Quando subisci danno diretto da un attacco, rivela questa carta: esilia una carta Magia dalla tua mano. Nel tuo prossimo turno puoi giocarla senza pagarne il costo di mana.
+Trappola — Quando subisci danno diretto da un attacco, esilia una carta Magia dalla tua mano. Nel tuo prossimo turno puoi giocarla senza pagarne il costo di mana.
 
 ### Torre di controllo
 Struttura · 3 Mente, 1 Generico · stato: definitiva
@@ -739,12 +739,12 @@ Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Ment
 ### Banca di mana
 Struttura · 4 Generico · stato: definitiva
 
-Continuo — Alla fine del turno avversario, conserva in questa Struttura fino a 3 mana non spesi, di qualsiasi tipo, invece di farli bruciare. Puoi spenderli in qualunque momento; quelli rimasti tornano nella tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, vanno persi.
+Continuo — Alla fine del turno avversario, conserva in questa Struttura fino a 3 mana non spesi invece di farli bruciare. Puoi spenderli in qualunque momento; quelli rimasti tornano nella tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, vanno persi.
 
 ### Manipolazione
 Magia rapida · 3 Mente, 1 Generico · stato: definitiva
 
-Rapida, Annulla — Annulla una Magia o una creatura avversaria mentre viene giocata.
+Rapida — Annulla una Magia o una creatura avversaria mentre viene giocata.
 
 ### Legge imparziale
 Magia reliquia · 2 Mente, 3 Generico · stato: definitiva
@@ -764,17 +764,17 @@ Innesco — La prima volta che peschi una carta in ogni turno, Osserva 1.
 ### Stregone della solitudine
 Creatura · Umano Stregone · 2 Mente, 1 Generico 2/1 · stato: definitiva
 
-Innesco — Quando entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta dentro una tua Struttura con spazio libero, in una lane legale, senza usare lo spostamento del turno.
+Innesco — Quando entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta in una tua Struttura, in una lane legale.
 
 ### Testuggine temporale
 Creatura · Bestia · 4 Mente 2/4 · stato: definitiva
 
-Incorruttibile. Non può essere coperta da una Struttura. Innesco — Ogni volta che subisce danno, anche se la uccide, pesca una carta.
+Incorruttibile. Non può essere coperta. Innesco — Ogni volta che subisce danno, anche se la uccide, pesca una carta.
 
 ### Pioggia
 Incantesimo · 1 Mente, 2 Generico · stato: definitiva
 
-Incantesimo su un Terreno bersaglio per 3 turni. Quando la giochi, scegli un tipo di mana prodotto da quel Terreno. Continuo — Quel Terreno ne produce 1 in meno, minimo 0, senza cambiare identità di mana.
+Incantesimo su un Terreno bersaglio per 3 turni. Quando la giochi, scegli un tipo di mana prodotto da quel Terreno. Continuo — Quel Terreno ne produce 1 in meno, senza cambiare identità di mana.
 
 ### Igiene mentale
 Magia normale · 2 Mente, 1 Generico · stato: definitiva
@@ -834,7 +834,7 @@ Non può attaccare. Innesco — Quando va al cimitero, guadagni 2 vita.
 ### Vortice del terrore
 Magia trappola · 2 Sangue · stato: definitiva
 
-Trappola — Quando una creatura in questa lane va al cimitero durante un attacco contro questa lane, rivela questa carta: la creatura attaccante va al cimitero.
+Trappola — Quando una creatura in questa lane va al cimitero durante un attacco contro questa lane, ci va anche la creatura attaccante.
 
 ### Rianimare
 Magia normale · 2 Sangue, 1 Generico · stato: definitiva
@@ -939,17 +939,17 @@ Furtivo. Innesco — Quando va al cimitero, puoi pagare 2 vegetali per creare un
 ### Lande di cemento
 Terreno · produce 3 Generico, 3 slot Struttura · stato: definitiva
 
-Aperta — Non può avere una carta Magia trappola.
+Aperta.
 
 ### Cittadella d'argento
 Terreno · produce 3 Generico, 1 slot Struttura · stato: definitiva
 
-Aperta — Non può avere una carta Magia trappola. Continuo — Le creature generiche scoperte in questa lane sono Incorruttibili.
+Aperta. Continuo — Le creature generiche scoperte in questa lane sono Incorruttibili.
 
 ### Frutteto del tutto
 Terreno · produce 2 Generico, 1 slot Struttura · stato: definitiva
 
-In fase Produzioni, produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
+Produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.
 
 ### Piedistallo promateriale
 Magia reliquia · 5 Generico · stato: definitiva
@@ -1004,7 +1004,7 @@ Reliquia. Continuo — Puoi contenere 4 vegetali in più.
 ### Grande tundra piangente
 Terreno · produce 3 Botanico, 1 slot Struttura · stato: definitiva
 
-Aperta — Non può avere una carta Magia trappola.
+Aperta.
 
 ### Mecenate erbivoro
 Creatura · Umano · 3 Botanico, 1 Generico 2/3 · stato: definitiva
@@ -1036,7 +1036,7 @@ Perdi metà della tua vita attuale, arrotondata per eccesso. Un giocatore bersag
 ### Rubino dell'immortalità
 Magia trappola · 5 Generico · stato: definitiva
 
-Trappola — All'inizio del tuo turno, se non hai carte in mano, rivela questa carta: guadagni vita pari alla tua vita attuale.
+Trappola — All'inizio del tuo turno, se non hai carte in mano, guadagni vita pari alla tua vita attuale.
 
 ### Amuleto spinato
 Magia reliquia · 2 Sangue · stato: definitiva
@@ -1046,22 +1046,22 @@ Reliquia. Mantenimento: 1 vita. Innesco — Ogni volta che una creatura che cont
 ### Statua di sangue
 Magia reliquia · 3 Sangue, 1 Generico · stato: definitiva
 
-Reliquia. Attivata — Sacrifica una creatura che controlli: una creatura bersaglio acquisisce Drenaggio in modo permanente.
+Reliquia. Attivata — Sacrifica una creatura che controlli: una creatura bersaglio acquisisce Drenaggio.
 
 ### Villa Morte
 Struttura · 2 Sangue, 2 Generico · stato: definitiva
 
-Patto di sangue — La creatura coperta non può uscire per 3 turni. Quando esce dopo il patto, perde 1 vita massima in modo permanente, minimo 1.
+Patto di sangue.
 
 ### Castello soffrire
 Struttura · 4 Sangue · stato: definitiva
 
-Innesco — All'inizio del tuo turno, la creatura coperta subisce 1 danno, poi ottiene +1 attacco e Incorruttibile in modo permanente.
+Innesco — All'inizio del tuo turno, la creatura coperta subisce 1 danno, poi ottiene +1 attacco e Incorruttibile.
 
 ### Prigioni di Saegan
 Struttura · 2 Sangue, 1 Generico · stato: definitiva
 
-Attivata (fase principale o secondaria) — Se hai perso vita in questo turno, paga 3 mana Sangue: una creatura scoperta bersaglio diventa Imprigionata finché questa Struttura resta in campo. Nella fase principale o secondaria del suo turno, il suo controllore può liberarla pagando vita pari al suo costo totale, minimo 1.
+Attivata (fase principale o secondaria) — Se hai perso vita in questo turno, paga 3 mana Sangue: una creatura bersaglio diventa Imprigionata finché questa Struttura resta in campo. Nella fase principale o secondaria del suo turno, il suo controllore può liberarla pagando vita pari al suo costo totale, minimo 1.
 
 ### Fumatore incallito
 Creatura · Non-morto · 2 Sangue 2/1 · stato: definitiva
@@ -1091,12 +1091,12 @@ Continuo — Le creature Umano scoperte che controlli hanno +1 attacco.
 ### Cataclisma divino
 Magia normale · 4 Luce, 2 Generico · stato: definitiva
 
-Distruggi tutte le Strutture e tutte le creature scoperte in campo. Le creature coperte sopravvivono e si scoprono.
+Distruggi tutte le Strutture e tutte le creature scoperte. Le creature coperte sopravvivono e si scoprono.
 
 ### Tempesta mentale
 Magia normale · 4 Mente, 2 Generico · stato: definitiva
 
-Tutte le creature scoperte e tutte le Strutture in campo tornano in mano ai rispettivi proprietari; i token scompaiono. Le creature coperte restano in campo e si scoprono.
+Tutte le creature scoperte e tutte le Strutture tornano in mano ai rispettivi proprietari. Le creature coperte restano in campo e si scoprono.
 
 ### Terremoto meccanico
 Magia normale · 4 Meccanico, 2 Generico · stato: definitiva
@@ -1106,12 +1106,12 @@ Nelle prossime 3 fasi Produzioni di ciascun giocatore, i Terreni non producono m
 ### Ritorno all'humus
 Magia normale · 4 Botanico, 2 Generico · stato: definitiva
 
-Distruggi tutte le Magie reliquia in campo.
+Distruggi tutte le Magie reliquia.
 
 ### Zombie
 Creatura · Token Zombie · — 1/1 · stato: token/forma
 
-Token. Nessuna abilità.
+Token.
 
 ### Cristallo di mana
 Magia oggetto · — · stato: token/forma
@@ -1126,33 +1126,33 @@ Token oggetto. Attivata — Sacrifica questo token: infliggi 3 danni a una creat
 ### Regolatore MKULTRA
 Magia reliquia · 3 Meccanico · stato: definitiva
 
-Attivata (fase principale o secondaria) — Sacrifica questa reliquia: fino alla fine del turno prendi il controllo di una creatura scoperta bersaglio e la sposti, scoperta, in una tua lane legale. A fine turno torna al suo controllore, in una sua lane legale.
+Attivata (fase principale o secondaria) — Sacrifica questa reliquia: fino alla fine del turno prendi il controllo di una creatura bersaglio.
 
 ### Omino rosso
 Creatura · Omino · 1 Sangue, 1 Generico 1/1 · stato: definitiva
 
-Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti nella stessa lane, sacrificali tutti e tre: evoca lì Ominidi.
+Attivata (fase principale o secondaria) — Sacrifica un Omino rosso, un Omino verde e un Omino blu scoperti nella stessa lane: evoca lì Ominidi.
 
 ### Omino verde
 Creatura · Omino · 1 Botanico, 1 Generico 1/1 · stato: definitiva
 
-Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti nella stessa lane, sacrificali tutti e tre: evoca lì Ominidi.
+Attivata (fase principale o secondaria) — Sacrifica un Omino rosso, un Omino verde e un Omino blu scoperti nella stessa lane: evoca lì Ominidi.
 
 ### Omino blu
 Creatura · Omino · 1 Mente, 1 Generico 2/1 · stato: definitiva
 
-Attivata (fase principale o secondaria) — Se controlli Omino rosso, Omino verde e Omino blu scoperti nella stessa lane, sacrificali tutti e tre: evoca lì Ominidi.
+Attivata (fase principale o secondaria) — Sacrifica un Omino rosso, un Omino verde e un Omino blu scoperti nella stessa lane: evoca lì Ominidi.
 
 ### Ominidi
 Creatura · Omino · — 3/3 · stato: solo speciale
 
-Solo speciale: non può stare nel mazzo, si evoca solo sacrificando Omino rosso, Omino verde e Omino blu. Incorruttibile. Ossessione. Innesco — Ogni volta che infligge danno a una creatura, crea un token Cristallo di mana.
+Solo speciale: si evoca sacrificando Omino rosso, Omino verde e Omino blu. Incorruttibile. Ossessione. Innesco — Ogni volta che infligge danno a una creatura, crea un token Cristallo di mana.
 
 ### Omino divertente
 Creatura · Omino · 1 Luce, 2 Generico 0/1 · stato: definitiva
 
 Innesco — Quando entra in campo, scegli uno:
-• Un Omino bersaglio che controlli diventa Indistruttibile finché resta in campo.
+• Un Omino bersaglio che controlli diventa Indistruttibile.
 • Tutti gli Omini scoperti che controlli in questa lane, compreso questo, prendono un counter +1/+1.
 • Rianima un Omino dal tuo cimitero in una lane legale.
 
@@ -1194,7 +1194,7 @@ Attivata (una volta per turno, fase principale o secondaria) — Sacrifica un Om
 ### Coppia di omini
 Creatura · Omino · 2 Generico 0/0 · stato: definitiva
 
-Costo aggiuntivo: sacrifica due Omini che controlli. Attacco e vita massima sono pari alla somma di quelli dei due Omini sacrificati.
+Costo aggiuntivo: sacrifica due Omini che controlli. Attacco e vita massima pari alla somma di quelli sacrificati.
 
 ### Stampante di omini
 Magia reliquia · 5 Generico · stato: definitiva
@@ -1214,7 +1214,7 @@ Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.
 ### Casa di cura
 Struttura · 2 Generico · stato: definitiva
 
-Salute — La creatura coperta recupera tutta la vita alla fine del turno del suo controllore. Innesco — Quando Omino pazzo entra in questa Struttura, diventa Omino per bene, conservando i danni.
+Salute. Innesco — Quando Omino pazzo entra in questa Struttura, diventa Omino per bene, conservando i danni.
 
 ### Omino pazzo
 Creatura · Omino · 2 Generico 4/1 · stato: definitiva
@@ -1229,7 +1229,7 @@ Non può attaccare. Continuo — Gli Omini scoperti in questa lane hanno Trascen
 ### Affetto reciproco
 Magia rapida · 1 Luce, 1 Mente, 1 Generico · stato: definitiva
 
-Fino alla fine del turno, una creatura scoperta bersaglio che controlli ha +2/+2 e le altre creature scoperte che controlli che condividono un tipo con essa hanno +1/+1.
+Fino alla fine del turno, una creatura bersaglio che controlli ha +2/+2 e le altre creature scoperte che controlli che condividono un tipo con essa hanno +1/+1.
 
 ### Omino amore
 Creatura · Omino · 2 Luce, 1 Mente 0/3 · stato: definitiva
@@ -1269,7 +1269,7 @@ Continuo — Alla fine del turno avversario, se questa creatura è scoperta, puo
 ### Omino bianco
 Creatura · Token Omino · — 1/2 · stato: token/forma
 
-Token. Nessuna abilità.
+Token.
 
 ### Cubo di carne
 Creatura · Carne · — 0/1 · stato: token/forma
@@ -1289,17 +1289,17 @@ Rapida — Una creatura leggendaria bersaglio è Indistruttibile fino alla fine 
 ### Akranos sovrano dei cieli
 Creatura · Dio Leggendaria · 3 Luce, 5 Generico 6/6 · stato: definitiva
 
-Leggendaria. Mantenimento cumulativo: 1 mana Luce, che raddoppia a ogni turno. Viaggiare. Innesco — Quando Akranos attacca, gli altri attaccanti con identità Luce hanno +1/+1 fino alla fine del turno. Innesco — Quando Akranos muore, guadagni 6 vita.
+Leggendaria. Mantenimento cumulativo: 1 mana Luce. Viaggiare. Innesco — Quando Akranos attacca, gli altri attaccanti con identità Luce hanno +1/+1 fino alla fine del turno. Innesco — Quando Akranos muore, guadagni 6 vita.
 
 ### Laghetto celeste
 Terreno · produce 2 Luce, 2 slot Struttura · stato: definitiva
 
-Aperto — Non può avere una carta Magia trappola. Continuo — Può ospitare creature Marine di qualsiasi identità di mana.
+Aperto. Continuo — Può ospitare creature Marine di qualsiasi identità di mana.
 
 ### Grande tempio di Akranos
 Terreno · produce 3 Luce, 1 slot Struttura · stato: definitiva
 
-Aperto — Non può avere una carta Magia trappola. Continuo — Le carte non leggendarie su questo Terreno non possono entrare nelle Strutture.
+Aperto. Continuo — Le carte non leggendarie su questo Terreno non possono entrare nelle Strutture.
 
 ### Guerriero disonesto
 Creatura · Umano Guerriero · 1 Luce, 1 Sangue 3/2 · stato: definitiva
@@ -1341,8 +1341,8 @@ Magia reliquia · 2 Luce, 1 Generico · stato: definitiva
 
 Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Paga questo mana Luce:
 • 1: crea un token Miracolo.
-• 2: cura completamente una creatura scoperta bersaglio o togli tutti i colpi da una Struttura bersaglio.
-• 3: una creatura scoperta bersaglio acquisisce Salute finché resta in campo.
+• 2: cura completamente una creatura bersaglio o togli tutti i colpi da una Struttura bersaglio.
+• 3: una creatura bersaglio acquisisce Salute.
 • 4: la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario.
 
 ### Miracolo
@@ -1364,43 +1364,43 @@ Nessuna abilità.
 Magia oggetto · 2 Meccanico · stato: definitiva
 
 Scegli uno:
-• Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2.
+• Distruggi un Robot o Bioguerriero bersaglio con 1 vita.
 • Infliggi 1 colpo a una Struttura bersaglio.
 Poi crea un token Rottami 0/1 in una tua lane a scelta.
 
 ### Mina a elettroni Zap
 Magia trappola · 1 Generico, 1 Meccanico · stato: definitiva
 
-Trappola — Quando una creatura avversaria attacca questa lane, rivela questa carta: quella creatura subisce 1 danno, viene Sospesa per 2 turni e il suo attacco è annullato.
+Trappola — Quando una creatura avversaria attacca questa lane, subisce 1 danno, viene Sospesa per 2 turni e il suo attacco è annullato.
 
 ### Serie S.Z. Modello di supporto tecnico
 Creatura · Robot Ingegnere · 1 Meccanico, 1 Generico 1/2 · stato: definitiva
 
-Nessuna abilità. Non può usare Upgrade.
+Non può usare Upgrade.
 
 ### Prototipo Biolib Mk Ultra: Insuccesso
 Creatura · Bioguerriero · 3 Meccanico 6/3 · stato: definitiva
 
 Sorpassare. Innesco — Quando attacca, prima dell'attacco tira 1d6:
-• Pari: l'attacco è annullato e l'avversario ne prende il controllo per sempre, in una sua lane qualsiasi, ignorando l'identità di mana.
+• Pari: l'attacco è annullato e l'avversario ne prende il controllo, ignorando l'identità di mana.
 • Dispari: tira un altro 1d6. Pari, ha Drenaggio per questo combattimento; dispari, subisci lo stesso danno che causa all'avversario.
 
 ### Stazione ferroviaria adiacente
 Terreno · produce 2 Meccanico, 2 slot Struttura · stato: definitiva
 
-Le creature che attaccano da questo Terreno possono attaccare anche le lane laterali adiacenti.
+Le creature in questa lane possono attaccare anche le lane adiacenti.
 
 ### Monastero di W.B.
 Terreno · produce 1 Luce, 1 Meccanico, 1 slot Struttura · stato: definitiva
 
-In questa lane può stare una sola creatura scoperta: è illegale evocarne, crearne o spostarne qui una seconda. Se qui nessuna creatura è coperta, la creatura scoperta ha Trascendenza.
+In questa lane può stare una sola creatura scoperta. Se qui nessuna creatura è coperta, la creatura scoperta ha Trascendenza.
 
 ### W.B. Monaco d'alluminio
 Creatura · Robot Spirito · 2 Meccanico, 2 Luce 2/2 · stato: definitiva
 
-Primo colpo. Innesco — Quando entra in campo, fra le altre creature scoperte in campo:
-• Le Robot vengono curate completamente e prendono +1/+1 permanente.
-• Le Spirito prendono +1/+1 permanente.
+Primo colpo. Innesco — Quando entra in campo, fra le altre creature scoperte:
+• Le Robot vengono curate completamente e ottengono +1/+1.
+• Le Spirito ottengono +1/+1.
 Se viene evocato nel Monastero di W.B., ha Doppio colpo.
 
 ### Sito Test Mine Radnite
@@ -1416,7 +1416,7 @@ Leggendaria. Trascendenza. Drenaggio. Costo aggiuntivo: sacrifica una creatura R
 ### Fante luriano
 Creatura · Umano · 1 Generico, 1 Luce 1/1 · stato: definitiva
 
-Innesco — Quando viene scelto come difensore sul Terreno Luria, prende +1/+1 permanente.
+Innesco — Quando viene scelto come difensore sul Terreno Luria, ottiene +1/+1.
 
 ### Cavaliere di Dyo
 Creatura · Umano · 3 Generico, 1 Luce 1/3 · stato: definitiva
@@ -1501,7 +1501,7 @@ Continuo — Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1.
 ### Ascensore tubolare
 Struttura · 2 Meccanico · stato: definitiva
 
-Mantenimento: 1 ingranaggio, solo se copre una creatura. Innesco — All'inizio del tuo turno, la creatura coperta ha +1 attacco in modo permanente.
+Mantenimento: 1 ingranaggio, solo se copre una creatura. Innesco — All'inizio del tuo turno, la creatura coperta ottiene +1 attacco.
 
 ### Lucius Infundo
 Magia normale · 2 Meccanico, 1 Luce · stato: definitiva
@@ -1516,7 +1516,7 @@ Cura tutte le creature scoperte che controlli. Se c'è almeno una carta in esili
 ### Griglia di calcolo
 Magia normale · 4 Generico · stato: definitiva
 
-Ogni giocatore divide le proprie creature scoperte in due gruppi, anche vuoti. Poi ognuno sceglie un gruppo dell'avversario: quelle creature vanno al cimitero. Non è distruzione.
+Ogni giocatore divide le proprie creature scoperte in due gruppi, anche vuoti. Poi ognuno sceglie un gruppo dell'avversario: quelle creature vanno al cimitero.
 
 ### Ciao!
 Magia normale · 1 Luce, 1 Generico · stato: definitiva
@@ -1548,22 +1548,22 @@ Reliquia. Innesco — Per ogni ingranaggio che ottieni, fino a 2 volte per turno
 ### Bulloni a sorpresa
 Magia trappola · 3 Meccanico · stato: definitiva
 
-Trappola — Quando l'avversario pesca una carta fuori dalla sua fase Pesca, rivela questa carta: dopo quella pesca, l'avversario scarta una carta a sua scelta e perde 2 vita.
+Trappola — Dopo che l'avversario ha pescato una carta fuori dalla sua fase Pesca, scarta una carta a sua scelta e perde 2 vita.
 
 ### Incudine su testa
 Magia trappola · 2 Meccanico, 2 Generico · stato: definitiva
 
-Trappola — Quando una creatura avversaria senza Trascendenza attacca questa lane, rivela questa carta: quella creatura subisce 10 danni. Se per questo danno andrebbe al cimitero, esiliala invece.
+Trappola — Quando una creatura avversaria senza Trascendenza attacca questa lane, subisce 10 danni. Se per questo danno andrebbe al cimitero, esiliala invece.
 
 ### Bomg!
 Magia trappola · 1 Luce, 1 Meccanico · stato: definitiva
 
-Trappola — Quando due o più creature avversarie attaccano questa lane, rivela questa carta: prima dell'attacco ognuna subisce danni pari a metà del proprio attacco, arrotondata per difetto.
+Trappola — Quando due o più creature avversarie attaccano questa lane, prima dell'attacco ognuna subisce danni pari a metà del proprio attacco, arrotondata per difetto.
 
 ### Drimaldello di pasticci
 Magia trappola · 1 Meccanico, 1 Luce · stato: definitiva
 
-Trappola — Quando una o più creature avversarie attaccano questa lane, rivela questa carta: annulla tutti quegli attacchi e perdi 1 vita.
+Trappola — Quando una o più creature avversarie attaccano questa lane, annulla quegli attacchi e perdi 1 vita.
 
 ### Religioso
 Creatura · Umano · 1 Luce, 1 Generico 2/2 · stato: definitiva
@@ -1576,7 +1576,7 @@ Continuo — Secondo la Fede del Terreno di questa lane, questa creatura ha:
 ### Prete di Golash
 Creatura · Umano · 2 Luce, 1 Generico 1/4 · stato: definitiva
 
-Continuo — Tutti i tuoi Terreni che possono avere Fede la hanno. Quando questa creatura lascia il campo, i Terreni che avevano Fede solo grazie a lei la perdono.
+Continuo — Tutti i tuoi Terreni che possono avere Fede la hanno.
 
 ### Paladino di Golash
 Creatura · Umano Guerriero · 2 Luce, 1 Generico 2/3 · stato: definitiva
@@ -1596,13 +1596,13 @@ Struttura · 1 Luce · stato: definitiva
 
 Innesco — All'inizio del tuo turno, secondo la Fede del Terreno di questa lane, la creatura coperta:
 • Agnostico: subisce 1 danno.
-• Credente: ottiene +1 vita massima permanente.
+• Credente: ottiene +1 vita massima.
 • Devoto: riceve un counter +1/+1.
 
 ### Cattedrale di Golash
 Struttura · 3 Luce · stato: definitiva
 
-Innesco — Quando entra in campo e all'inizio di ogni tuo turno, se in questa lane non ci sono creature, crea qui un token Umano Guerriero 1/1. Continuo — Il Terreno di questa lane ha Fede e non scende sotto Credente. La creatura coperta acquisisce Risveglio e Incorruttibile in modo permanente.
+Innesco — Quando entra in campo e all'inizio di ogni tuo turno, se in questa lane non ci sono creature, crea qui un token Umano Guerriero 1/1. Continuo — Il Terreno di questa lane ha Fede e non scende sotto Credente. La creatura coperta acquisisce Risveglio e Incorruttibile.
 
 ### Serenizzare
 Magia normale · 2 Luce · stato: definitiva
@@ -1622,7 +1622,7 @@ Token. Marino.
 ### Umano Guerriero
 Creatura · Token Umano Guerriero · — 1/1 · stato: token/forma
 
-Token. Nessuna abilità.
+Token.
 
 ### Ombra del notturno
 Creatura · Incubo · 2 Sangue, 1 Generico 0/3 · stato: definitiva
@@ -1637,7 +1637,7 @@ Innesco — Quando va al cimitero, perdi 1 vita e peschi una carta.
 ### Yurakren
 Creatura · Incubo · 2 Sangue 2/2 · stato: definitiva
 
-Trascendenza. Innesco — Quando va al cimitero, scarta una carta, se ne hai.
+Trascendenza. Innesco — Quando va al cimitero, scarta una carta.
 
 ### Zorakren
 Creatura · Incubo · 2 Sangue 2/1 · stato: definitiva
@@ -1647,7 +1647,7 @@ Trascendenza. Innesco — Quando va al cimitero, guadagni 1 vita e puoi scoprire
 ### Aborto ambulante
 Creatura · Deformità · 1 Sangue 1/1 · stato: definitiva
 
-Letale. Mantenimento: 1 vita. È legale su qualsiasi Terreno, anche Marino, ignorando l'identità di mana. Continuo — Se sta per andare al cimitero, invece togli tutto il danno da questa creatura e l'avversario ne prende il controllo, in una sua lane a sua scelta, e Macina 2. Va al cimitero davvero solo se l'avversario non ha Terreni o se anche senza danno la sua vita è 0.
+Letale. Mantenimento: 1 vita. Può stare su qualsiasi Terreno, anche Marino. Continuo — Se sta per andare al cimitero, togli invece tutto il danno da questa creatura: l'avversario ne prende il controllo e Macina 2. Va al cimitero davvero solo se l'avversario non ha Terreni o se anche senza danno la sua vita è 0.
 
 ### Esiliatore
 Creatura · Incubo · 2 Sangue, 2 Generico 1/4 · stato: definitiva

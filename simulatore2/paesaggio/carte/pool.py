@@ -1501,7 +1501,7 @@ def _prototipo():
             return
         g = cr.controllore
         if p.rng.randint(1, 6) % 2 == 0:
-            if campo.cambia_controllo(p, cr, 1 - g):
+            if campo.cambia_controllo(p, cr, 1 - g, ignora=True):
                 ev.dati["attacco"].annullato = True
             return
         if p.rng.randint(1, 6) % 2 == 0:

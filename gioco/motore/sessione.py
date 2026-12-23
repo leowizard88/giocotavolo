@@ -40,6 +40,12 @@ STATO = ("fase_i", "dentro", "a_fine_fase", "salta", "azioni_ia", "rifiutate", "
 _PAGA = re.compile(r"[Pp]ag[^.:]*?(\d+) mana (Sangue|Luce|Meccanico|Mente|Botanico)")
 
 
+def costi_scritti(carta):
+    """I costi in mana di un elemento che una carta fa pagare dopo che è entrata, (quanto, elemento): scritti nel testo oppure
+    dentro la keyword Sigilla (7.32)."""
+    return _PAGA.findall(carta.testo) + ([("2", "Sangue")] if "Sigilla" in carta.testo else [])
+
+
 class ServeRisposta(Exception):
     """Tocca a una persona: la domanda porta già la vista del momento in cui è nata."""
 
@@ -452,7 +458,7 @@ class Sessione:
         x = p.giocatori[g]
         carte = [o.carta for ln in x.lane for o in (ln.terreno, *ln.strutture, *ln.creature) if o is not None]
         carte += [o.carta for o in x.reliquiario] + x.mano + x.mazzo + x.cimitero
-        return {e for c in carte for e in c.costo if e != "Generico"} | {e for c in carte for _, e in _PAGA.findall(c.testo)}
+        return {e for c in carte for e in c.costo if e != "Generico"} | {e for c in carte for _, e in costi_scritti(c)}
 
     def _opzione(self, p, tema, g, o):
         if isinstance(o, tuple) and len(o) == 2 and o[0] in (0, 1) and hasattr(o[1], "uid"):
@@ -583,8 +589,8 @@ class Sessione:
         costi = [c.costo for c in mano]
         for ln in p.giocatori[g].lane:
             for o in (ln.terreno, *ln.strutture, *ln.creature):
-                costi += [] if o is None else [{e: int(n)} for n, e in _PAGA.findall(o.carta.testo)]
-        costi += [{e: int(n)} for o in p.giocatori[g].reliquiario for n, e in _PAGA.findall(o.carta.testo)]
+                costi += [] if o is None else [{e: int(n)} for n, e in costi_scritti(o.carta)]
+        costi += [{e: int(n)} for o in p.giocatori[g].reliquiario for n, e in costi_scritti(o.carta)]
         tot = {}
         for c in costi:
             for e, n in c.items():

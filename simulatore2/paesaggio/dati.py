@@ -105,7 +105,7 @@ class CartaDef:
     @cached_property
     def senza_trappole(self):
         """Regola 6.14: un Terreno Aperto non può avere Magie trappola."""
-        return self.tipo == "Terreno" and "Non può avere una carta Magia trappola" in self.testo
+        return self.tipo == "Terreno" and bool(re.match(r"Apert[oa]\b", self.testo))
 
     @cached_property
     def leggendaria(self):

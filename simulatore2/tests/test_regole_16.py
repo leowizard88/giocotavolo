@@ -69,7 +69,7 @@ def test_gioca_magia_accetta_la_lane_per_una_creatura():
 
 def test_lane_legali_con_testo_qualsiasi_terreno():
     p = base("Fiume di sangue")
-    c = dataclasses.replace(CARTE["Maiale"], testo="Può essere giocata su qualsiasi Terreno, ignorando l'identità di mana.")
+    c = dataclasses.replace(CARTE["Maiale"], testo="Ignora l'identità di mana dei Terreni.")
     assert campo.lane_legali(p, 0, CARTE["Maiale"]) == []
     assert campo.lane_legali(p, 0, c) == [0, 1, 2]
 

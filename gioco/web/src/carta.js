@@ -22,7 +22,7 @@ export async function arteCerta(nome, k = 'g', limite = 2500) {
 
 const TITOLI = /(Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Mantenimento cumulativo|Mantenimento|Studia|Salute|Comitato \d|Reliquia|Oggetto|Trappola|Incantesimo|Coperta|Scoperta|Leggendaria|Fede)(?=\s*(?:—|:|\.|\([^)]*\)\s*(?:—|:)))/g;
 /* in grassetto le parole che l'anteprima spiega, solo se scritte con la maiuscola come sulla carta */
-const PAROLE = [...Object.keys(SPIEGA), 'Rianimare'].filter((x) => !['Rapida', 'Leggendaria', 'Salute', 'Studia', 'Comitato'].includes(x)).sort((a, b) => b.length - a.length);
+const PAROLE = [...Object.keys(SPIEGA), 'Rianimare', 'Aperta'].filter((x) => !['Rapida', 'Leggendaria', 'Salute', 'Studia', 'Comitato'].includes(x)).sort((a, b) => b.length - a.length);
 const RE_PAROLE = new RegExp(`(?<![\\p{L}<>/])(${PAROLE.join('|')})(?![\\p{L}])`, 'gu');
 const pulisci = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /* le parole chiave in testa al testo stanno su una riga loro */
@@ -35,7 +35,7 @@ export function testoRicco(t) {
   const unisci = (p) => p.replace(/(?<=(?:^|\s)\d+) (?=\p{L})/gu, '\u00a0').replace(/ (?=\S{1,3}$)/, '\u00a0');
   const formatta = (p) => divisibile(unisci(p).replace(TITOLI, '<b>$1</b>').replace(/\s+—\s+/g, ': ').replace(/<\/b>:\s*:/g, '</b>:').replace(RE_PAROLE, '<i class="kw">$1</i>').replace(/^«.*»$/, '<em class="detto">$&</em>'));
   /* quello che l'etichetta del tipo dice già non si ripete */
-  return pulisci(t.replace(/^(?:Leggendaria|Reliquia|Token)\.\s+(?=\S)/, '') || 'Nessuna abilità.').split('\n').flatMap((r) => (r.startsWith('• ') ? [{ punto: true, html: formatta(r.slice(2)) }] : r.replace(SOLE, (k) => k.trim() + '\n').split('\n').flatMap((p) => p.split(A_CAPO)).map((p) => ({ punto: false, html: formatta(p) }))));
+  return pulisci(t.replace(/^(?:Leggendaria|Reliquia|Token)\.(?:\s+|$)/, '') || 'Nessuna abilità.').split('\n').flatMap((r) => (r.startsWith('• ') ? [{ punto: true, html: formatta(r.slice(2)) }] : r.replace(SOLE, (k) => k.trim() + '\n').split('\n').flatMap((p) => p.split(A_CAPO)).map((p) => ({ punto: false, html: formatta(p) }))));
 }
 const pagina = (blocchi) => blocchi.map((b, i) => `${b.punto && !blocchi[i - 1]?.punto ? '<span class="lista">' : ''}<span class="riga">${b.html}</span>${b.punto && !blocchi[i + 1]?.punto ? '</span>' : ''}`).join('');
 /* quanto è largo un testo, in em: 'nome', 'testo' o 'forte' (dati/metriche.json, da strumenti/metriche.py) */

@@ -226,10 +226,11 @@ def _cade(p, s, distrutta=True):
 
 # ---- Creature --------------------------------------------------------------
 
-def terreno_ospita(t, carta, movimento=False):
+def terreno_ospita(t, carta, movimento=False, ignora=False):
     """Regole 4.13 e 7.20: la carta Terreno t condivide un elemento con la creatura, che se è generica sta ovunque.
-    movimento: la creatura arriva per spostamento o cambio di controllo, e il suo testo può ignorare l'identità."""
-    if "È legale su qualsiasi Terreno, anche Marino" in carta.testo:
+    movimento: la creatura arriva per spostamento o cambio di controllo, e il suo testo può ignorare l'identità.
+    ignora: l'effetto che la muove dice di ignorare l'identità."""
+    if "Può stare su qualsiasi Terreno, anche Marino" in carta.testo:
         return True
     marina = "Marino" in carta.keyword_stampate
     if t.terreno_marino and (marina or not t.terreno_anche_normale):       # 7.20: ospita solo creature Marine
@@ -237,15 +238,16 @@ def terreno_ospita(t, carta, movimento=False):
     return bool(t.ospita_tutti
                 or marina and "creature Marine di qualsiasi identità" in t.testo       # Laghetto celeste
                 or not carta.identita or carta.identita & t.identita
-                or movimento and "ignorando l'identità di mana" in carta.testo
-                or "Può essere giocata su qualsiasi Terreno" in carta.testo)
+                or movimento and "per spostamento o controllo, ignorando l'identità di mana" in carta.testo
+                or ignora
+                or "Ignora l'identità di mana dei Terreni" in carta.testo)
 
 
-def lane_legali(p, g, carta, movimento=False):
+def lane_legali(p, g, carta, movimento=False, ignora=False):
     """Regole 4.13 e 7.20: le lane con un Terreno che ospita la creatura e senza restrizioni di carta (7.2)."""
     from . import keyword as kw
     return [i for i, ln in enumerate(p.giocatori[g].lane)
-            if ln.terreno is not None and terreno_ospita(ln.terreno.carta, carta, movimento)
+            if ln.terreno is not None and terreno_ospita(ln.terreno.carta, carta, movimento, ignora)
             and all(r(p, carta, g, i) for r in kw.RESTRIZIONI_LANE)]
 
 
@@ -400,14 +402,14 @@ def torna_in_mano(p, cr):
     emetti(p, Evento("creatura_in_mano", {"creatura": cr}))
 
 
-def cambia_controllo(p, cr, nuovo, lane=None):
+def cambia_controllo(p, cr, nuovo, lane=None, ignora=False):
     """Regola 4.19. Restituisce False se il cambio non avviene: il nuovo controllore non ha nessun Terreno, oppure la
     creatura non è più in campo."""
     if p.trova(cr.uid) is not cr:
         return False
     if cr.controllore == nuovo:
         return True
-    legali = [lane] if lane is not None else lane_legali(p, nuovo, cr.carta, movimento=True)
+    legali = [lane] if lane is not None else lane_legali(p, nuovo, cr.carta, movimento=True, ignora=ignora)
     if not legali:
         legali = [i for i, ln in enumerate(p.giocatori[nuovo].lane) if ln.terreno is not None]
     if not legali:

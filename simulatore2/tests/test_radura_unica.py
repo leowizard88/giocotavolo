@@ -44,7 +44,7 @@ def test_c_e_una_sola_radura_con_il_testo_approvato():
     c = CARTE[R]
     assert {x.nome for x in CARTE.values() if x.iniziale} == {R}
     assert (c.tipo, c.produzione, c.slot, c.fuori_mazzo) == ("Terreno", {"Generico": 2}, 2, False)
-    assert c.testo == ("In fase Produzioni, produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi "
+    assert c.testo == ("Produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi "
                        "identità di mana.")
     assert c.identita == frozenset() and c.ospita_tutti and c.elemento_a_scelta
 

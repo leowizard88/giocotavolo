@@ -5,7 +5,8 @@ import random
 
 import pytest
 from paesaggio.regole import abilita
-from sessione import FASI, Sessione
+from paesaggio.dati import carica_carte, percorso_carte_predefinito
+from sessione import FASI, Sessione, costi_scritti
 from test_sessione import MAZZI, fino_ad_azione, risposta_a_caso, umani
 
 
@@ -380,3 +381,11 @@ def test_un_pagamento_che_non_e_un_mantenimento_lo_dice():
     d = s.avanza()["domanda"]
     assert (d["g"], d["tema"], d["perche"], d["uid"]) == (g, "paga", "effetto", o.uid)
     assert d["costo"] is None
+
+
+def test_i_costi_scritti_comprendono_la_sigilla():
+    """7.32: la carta dice solo "Sigilla", ma pagarla costa 2 mana Sangue. Serve a scegliere quale mana tenere (3.2, 4.3)."""
+    carte = carica_carte(percorso_carte_predefinito())
+    assert costi_scritti(carte["Purghe di Porcupine"]) == [("2", "Sangue")]
+    assert costi_scritti(carte["Prigioni di Saegan"]) == [("3", "Sangue")]
+    assert costi_scritti(carte["Maiale"]) == []
