@@ -5,6 +5,7 @@ import './stile/partita.css';
 import './stile/menu.css';
 import { caricaArte, volto } from './carta.js';
 import * as Agg from './gioco/aggiornamenti.js';
+import * as Conto from './gioco/conto.js';
 import { apriCostruttore } from './gioco/costruttore.js';
 import { gemma, fregio, icona } from './disegni.js';
 import { dorso } from './disegni-carta.js';
@@ -12,6 +13,7 @@ import { el, avviso, chiediTesto, finestra, pulisci } from './gioco/pezzi.js';
 import * as Mazzi from './gioco/mazzi.js';
 import { Partita } from './gioco/partita.js';
 import { codiceStanza, creaStanza, entraInStanza } from './gioco/rete.js';
+import { serverVivo } from './gioco/server.js';
 import { disaccordo } from './gioco/versione.js';
 import { Motore } from './motore.js';
 import { accendi, anticipa, opzioni, pulsante, suona, volume } from './suoni.js';
@@ -32,13 +34,40 @@ S.pronto = Promise.all([S.motore.pronto, caricaArte()]).then(() => S.motore.chia
 const SENZA_RETE = typeof __PACCHI__ !== 'undefined' && __PACCHI__ > 0;      // l'anteprima a pacchi vive in una cornice che vieta i collegamenti fra browser
 
 // ---- menu ----
-const PORTE = [['ia', 'Sangue', 'Gioca contro l’AI', 'Tre livelli, da distratta a spietata'], ['rete', 'Mente', 'Gioca multiplayer', 'Una stanza, un codice, due persone'], ['mazzi', 'Botanico', 'Crea mazzo', 'Trenta carte scelte da te']];
+const PORTE = [['ia', 'Sangue', 'Gioca contro l’AI', 'Tre livelli, da distratta a spietata'], ['rete', 'Mente', 'Gioca multiplayer', 'Una stanza, un codice, due persone'], ['mazzi', 'Botanico', 'Crea mazzo', 'Quaranta carte scelte da te']];
 function menu() {
   S.partita?.chiudi(); S.partita = null; S.filo?.chiudi(); S.filo = null; sfondo(true, Q.get('quadro'));
   const e = schermo(`<div class="colonna"><h1 class="titolo">Paesaggio</h1>${fregio()}<nav>${PORTE.map(([v, g, t, d]) => `<button class="porta-menu" data-v="${v}">${gemma(g)}<span><b>${t}</b><small>${d}</small></span>${icona('indietro')}</button>`).join('')}</nav>
-    <div class="piccoli"><button class="tondo" data-v="come">Come si gioca</button><button class="tondo agg" data-v="agg">Aggiornamenti</button><button class="tondo" data-v="suono" title="Suono">${icona(opzioni.volume ? 'suono' : 'muto')}</button></div></div><p class="didascalia"><b>${pulisci(S.vetrina.nome)}</b>dalla collezione</p>`, 'menu');
-  e.addEventListener('click', (x) => { const v = x.target.closest('[data-v]')?.dataset.v; ({ ia: scegliIA, rete: () => (SENZA_RETE ? avviso('In questa anteprima il multiplayer è spento: funziona nel gioco pubblicato su GitHub.') : rete()), mazzi: () => mazzi(), come: comeSiGioca, agg: aggiornamenti, suono: () => { volume(opzioni.volume ? 0 : 0.7); x.target.closest('button').innerHTML = icona(opzioni.volume ? 'suono' : 'muto'); } })[v]?.(); });
-  segnale(); Agg.cerca(true);
+    <div class="piccoli"><button class="tondo" data-v="come">Come si gioca</button><button class="tondo conto" data-v="conto" hidden></button><button class="tondo agg" data-v="agg">Aggiornamenti</button><button class="tondo" data-v="suono" title="Suono">${icona(opzioni.volume ? 'suono' : 'muto')}</button></div></div><p class="didascalia"><b>${pulisci(S.vetrina.nome)}</b>dalla collezione</p>`, 'menu');
+  e.addEventListener('click', (x) => { const v = x.target.closest('[data-v]')?.dataset.v; ({ ia: scegliIA, rete: () => (SENZA_RETE ? avviso('In questa anteprima il multiplayer è spento: funziona nel gioco pubblicato su GitHub.') : rete()), mazzi: () => mazzi(), come: comeSiGioca, agg: aggiornamenti, conto: () => conto(), suono: () => { volume(opzioni.volume ? 0 : 0.7); x.target.closest('button').innerHTML = icona(opzioni.volume ? 'suono' : 'muto'); } })[v]?.(); });
+  segnale(); Agg.cerca(true); accesso(e);
+}
+/* l'account si vede solo se il server del gioco risponde (o se si è già dentro); intanto i mazzi si aggiornano */
+function accesso(e) {
+  if (SENZA_RETE) return; const b = e.querySelector('.conto'), scrivi = () => { const io = Conto.chiSono(); b.textContent = io ? io.nome : 'Account'; b.title = io ? 'Il tuo account' : 'Ritrova i tuoi mazzi su ogni computer'; }; scrivi();
+  if (Conto.chiSono()) { b.hidden = false; Conto.sincronizza().catch(() => {}).then(scrivi); } else serverVivo().then((si) => { b.hidden = !si; });
+}
+const quando = (n) => (n === 1 ? '1 mazzo salvato' : `${n} mazzi salvati`);
+function conto(modo = 'entra') {
+  const io = Conto.chiSono(), campo = (k, t, tipo, altro = '') => `<label class="campo">${t} <input name="${k}" type="${tipo}" ${altro}></label>`;
+  const NOME = campo('nome', 'Nome', 'text', 'maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Da 3 a 16 lettere o numeri"'), nuova = (t) => campo('password', t, 'password', 'autocomplete="new-password" maxlength="100" placeholder="Almeno 8 caratteri"') + campo('ripeti', 'Ripetila', 'password', 'autocomplete="new-password" maxlength="100"');
+  const MODI = { entra: ['Entra', 'Entra', NOME + campo('password', 'Password', 'password', 'autocomplete="current-password" maxlength="100"'), 'I mazzi che hai qui si aggiungono a quelli del tuo account.'], nuovo: ['Crea un account', 'Crea account', NOME + nuova('Password'), 'Servono solo un nome e una password, niente email. I tuoi mazzi si salvano e li ritrovi su ogni computer. Chi gestisce il gioco vede solo il nome e il giorno in cui ti sei registrato.'], recupera: ['Password dimenticata', 'Cambia password', NOME + campo('codice', 'Codice di recupero', 'text', 'maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"') + nuova('Password nuova'), 'Il codice te l’ha dato il gioco quando hai creato l’account.'] };
+  const e = schermo(testata('Account') + (io ? `<div class="pannello conto"><h2>${pulisci(io.nome)}</h2><p>${quando(Mazzi.miei().length)}. Li ritrovi su ogni computer entrando con lo stesso nome.</p><p class="stato"></p><div class="fila-tasti"><button class="tasto" data-f="salva"><span>Salva ora</span></button><button class="tasto blu" data-f="esci"><span>Esci</span></button></div><button class="secondario" data-f="elimina">Elimina account</button></div>`
+    : `<form class="pannello conto"><h2>${MODI[modo][0]}</h2><p>${MODI[modo][3]}</p>${MODI[modo][2]}<p class="stato"></p><div class="fila-tasti"><button class="tasto grosso"><span>${MODI[modo][1]}</span></button></div><p class="altri">${Object.keys(MODI).filter((k) => k !== modo).map((k) => `<button type="button" class="secondario" data-m="${k}">${{ entra: 'Ho già un account', nuovo: 'Crea un account', recupera: 'Password dimenticata' }[k]}</button>`).join('')}</p></form>`), 'account');
+  const stato = (t, male) => { const s = e.querySelector('.stato'); if (s) { s.textContent = t; s.classList.toggle('male', !!male); } };
+  const fai = async (t, f) => { if (e.classList.contains('occupato')) return; e.classList.add('occupato'); stato(t); try { await f(); } catch (x) { stato(x.message, true); if (io && !Conto.chiSono()) { conto(); avviso(x.message); } } finally { e.classList.remove('occupato'); } };
+  const codice = (c) => { conto(); finestra('Il tuo codice di recupero', `<p>Scrivilo da qualche parte: è l’unico modo per rientrare se dimentichi la password, e non lo vedrai più.</p><p class="codice-recupero">${c}</p>`, { tasti: [['Copia', (f) => { navigator.clipboard?.writeText(c).then(() => { f.querySelector('.opz span').textContent = 'Copiato'; }, () => {}); return false; }], ['L’ho scritto', null]] }); };
+  e.addEventListener('click', (x) => {
+    if (x.target.closest('.dietro')) return menu(); const m = x.target.closest('[data-m]'); if (m) return conto(m.dataset.m); const f = x.target.closest('[data-f]')?.dataset.f;
+    if (f === 'salva') fai('Salvo…', async () => { await Conto.sincronizza(); conto(); S.schermo.querySelector('.stato').textContent = 'Tutto salvato.'; });
+    else if (f === 'esci') finestra('Uscire dall’account?', '<p>I tuoi mazzi restano nell’account e spariscono da questo computer finché non rientri.</p>', { tasti: [['Esci', () => { fai('Salvo ed esco…', async () => { await Conto.esci(); menu(); }); }], ['Annulla', null, 'grigio']] });
+    else if (f === 'elimina') finestra('Eliminare l’account?', '<p>Il nome, la password e i mazzi salvati online si cancellano per sempre. I mazzi su questo computer restano.</p><label class="campo">Password <input type="password" autocomplete="current-password"></label>', { tasti: [['Elimina', (w) => { const p = w.querySelector('input').value; fai('Elimino…', async () => { await Conto.elimina(p); menu(); avviso('L’account è stato eliminato.'); }); }, 'rosso'], ['Annulla', null, 'grigio']] });
+  });
+  const form = e.querySelector('form'); if (form) form.onsubmit = (x) => {
+    x.preventDefault(); const v = Object.fromEntries(new FormData(form)); if (!Conto.nomeBuono(v.nome)) return stato('Il nome deve avere da 3 a 16 lettere o numeri, senza spazi.', true); if (!v.password) return stato('Scrivi la password.', true);
+    if (modo !== 'entra') { if (v.password.length < 8) return stato('La password deve avere almeno 8 caratteri.', true); if (v.password !== v.ripeti) return stato('Le due password non sono uguali.', true); }
+    fai('Un attimo…', async () => { if (modo === 'entra') { await Conto.entra(v.nome, v.password); menu(); } else codice(modo === 'nuovo' ? await Conto.registra(v.nome.trim(), v.password) : await Conto.recupera(v.nome, v.codice, v.password)); });
+  };
 }
 function aggiornamenti() { const e = schermo(testata('Aggiornamenti'), 'aggiornamenti'); e.append(Agg.schermata()); e.addEventListener('click', (x) => { if (x.target.closest('.dietro')) menu(); }); }
 const segnale = () => { const b = document.querySelector('.menu .agg'); b?.classList.toggle('nuovo', Agg.daVedere()); if (b) b.title = Agg.daVedere() ? 'C’è una versione nuova' : ''; }; Agg.segui(segnale);

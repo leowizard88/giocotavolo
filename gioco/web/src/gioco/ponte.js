@@ -1,8 +1,10 @@
 // La seconda strada fra due giocatori che non riescono a vedersi direttamente (router di casa chiusi, reti mobili):
-// i messaggi passano da due servizi pubblici di inoltro (MQTT su WebSocket), sempre da tutti e due insieme, così ne basta uno vivo.
+// i messaggi passano dal server del gioco e da due servizi pubblici di inoltro (MQTT su WebSocket), sempre da tutti insieme, così
+// ne basta uno vivo.
 // Chi inoltra non legge niente: la chiave nasce fra i due giocatori (ECDH) e il primo saluto è chiuso con il codice della stanza.
+import { SERVER } from './server.js';
 const q = new URLSearchParams(globalThis.location?.search || '').get('ponte');
-export const SERVIZI = q ? q.split(',') : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+export const SERVIZI = q ? q.split(',') : [SERVER.replace(/^http/, 'ws') + '/stanza', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const T = new TextEncoder(), L = new TextDecoder(), C = crypto.subtle, PEZZO = 12000, RIPETI = 2500;
 const unisci = (...a) => { const n = new Uint8Array(a.reduce((t, x) => t + x.length, 0)); let i = 0; for (const x of a) { n.set(x, i); i += x.length; } return n; };
 const testo = (s) => { const b = T.encode(s); return unisci([b.length >> 8, b.length & 255], b); };
@@ -23,11 +25,22 @@ class Servizio {
         if (tipo === 2) { if (c[1]) return w.close(); w.send(busta(0x82, [0, 1], testo(this.ascolta), [0])); } else if (tipo === 9) { this.pronto = true; this.su.pronto(); } else if (tipo === 3) this.su.arriva(c.slice(2 + (c[0] << 8 | c[1])));
       }
     };
-    w.onclose = () => { this.pronto = false; if (this.vivo) this.riprova = setTimeout(() => this.apri(), 1500); }; w.onerror = () => {}; clearInterval(this.battito); this.battito = setInterval(() => { if (this.pronto && w.readyState === 1) w.send(busta(0xc0)); }, 40000);
+    w.onclose = () => { if (this.pronto) this.falliti = 0; this.pronto = false; if (this.vivo) this.riprova = setTimeout(() => this.apri(), Math.min(1500 * 2 ** (this.falliti = (this.falliti || 0) + 1) / 2, 20000)); }; w.onerror = () => {}; clearInterval(this.battito); this.battito = setInterval(() => { if (this.pronto && w.readyState === 1) w.send(busta(0xc0)); }, 40000);
   }
   manda(a, dati) { if (this.pronto && this.w.readyState === 1) this.w.send(busta(0x30, testo(a), dati)); }
   chiudi() { this.vivo = false; clearTimeout(this.riprova); clearInterval(this.battito); try { this.w?.close(); } catch { /* già chiuso */ } }
 }
+
+/* il server del gioco: una stanza ha due lati, e quello che entra da uno esce dall'altro così com'è */
+class Nostro {
+  constructor(url, ascolta, su) { const [, stanza, lato] = ascolta.split('/'); Object.assign(this, { url: `${url}/${stanza}/${lato}`, su, vivo: true, pronto: false, falliti: 0 }); this.apri(); }
+  apri() {
+    let w; try { w = new WebSocket(this.url); } catch { return; } this.w = w; w.binaryType = 'arraybuffer'; w.onopen = () => { this.pronto = true; this.falliti = 0; this.su.pronto(); }; w.onmessage = (e) => { if (typeof e.data !== 'string') this.su.arriva(new Uint8Array(e.data)); }; w.onerror = () => {};
+    w.onclose = () => { this.pronto = false; if (this.vivo) this.riprova = setTimeout(() => this.apri(), Math.min(1500 * 2 ** this.falliti++, 20000)); }; clearInterval(this.battito); this.battito = setInterval(() => { if (this.pronto && w.readyState === 1) w.send('p'); }, 40000);
+  }
+  manda(a, dati) { if (this.pronto && this.w.readyState === 1) this.w.send(dati); }
+}
+Nostro.prototype.chiudi = Servizio.prototype.chiudi;
 
 const stringi = async (s) => new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
 const allarga = (b) => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
@@ -63,7 +76,7 @@ export function apriPonte(codice, ospita, { pronta = () => {}, aperta = () => {}
   (async () => {
     base = 'paesaggio/' + esa(await C.digest('SHA-256', T.encode('stanza ' + codice))).slice(0, 32); kCodice = await aes(await C.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: T.encode('paesaggio'), iterations: 150000 }, await C.importKey('raw', T.encode(codice), 'PBKDF2', false, ['deriveBits']), 256));
     mio = await C.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']); miaPub = new Uint8Array(await C.exportKey('raw', mio.publicKey)); if (p.chiuso) return;
-    fili = servizi.map((u) => new Servizio(u, `${base}/${io}`, { arriva, pronto: () => { if (!detto) { detto = true; pronta(); } if (!ospita && !c.open) saluto(); } })); if (!ospita) bussa = setInterval(saluto, 1500);
+    fili = servizi.map((u) => new (u.endsWith('/stanza') ? Nostro : Servizio)(u, `${base}/${io}`, { arriva, pronto: () => { if (!detto) { detto = true; pronta(); } if (!ospita && !c.open) saluto(); } })); if (!ospita) bussa = setInterval(saluto, 1500);
   })().catch((e) => console.error(e));
   return p;
 }

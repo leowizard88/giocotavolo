@@ -4,8 +4,14 @@ import { ORDINE } from '../disegni.js';
 const CHIAVE = 'paesaggio.mazzi';
 const VOLTI = { botanico: 'Mecenate erbivoro', sangue: 'Zorakren', luce: 'Akranos sovrano dei cieli', mente: 'Drago volante dei novi pensieri', meccanico: 'Areoplanino di carta di lame', omini: 'Re omino' };
 export const miei = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch { return []; } };
-export function salva(m) { const l = miei().filter((x) => x.id !== m.id); l.unshift(m); localStorage.setItem(CHIAVE, JSON.stringify(l)); }
-export function elimina(id) { localStorage.setItem(CHIAVE, JSON.stringify(miei().filter((x) => x.id !== id))); }
+/* `mod` è quando il mazzo è cambiato, `tolti` quando è stato eliminato: servono a unire i mazzi di due computer (conto.js) */
+const TOLTI = 'paesaggio.tolti', tolti = () => { try { return JSON.parse(localStorage.getItem(TOLTI)) || {}; } catch { return {}; } };
+const scrivi = (l, t) => { localStorage.setItem(CHIAVE, JSON.stringify(l)); localStorage.setItem(TOLTI, JSON.stringify(t)); };
+let avvisa = () => {}; export const quandoCambia = (f) => { avvisa = f; };
+export const stato = () => ({ mazzi: miei(), tolti: tolti() });
+export const rimetti = (x) => scrivi(x.mazzi, x.tolti);
+export function salva(m) { const t = tolti(); delete t[m.id]; scrivi([{ ...m, mod: Date.now() }, ...miei().filter((x) => x.id !== m.id)], t); avvisa(); }
+export function elimina(id) { scrivi(miei().filter((x) => x.id !== id), { ...tolti(), [id]: Date.now() }); avvisa(); }
 export const nuovoId = () => 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
 /* Ogni mazzo comincia dalla Radura: è una sola, uguale per tutti, e dà mana di un elemento a scelta. */
 export const RADURA = 'Radura';

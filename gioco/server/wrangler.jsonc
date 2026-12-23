@@ -1,0 +1,16 @@
+{
+  // Il server di Paesaggio su Cloudflare: account, salvataggi e inoltro delle partite. Istruzioni in LEGGIMI.md
+  "name": "paesaggio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "routes": [{ "pattern": "gioco.mancuspie.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [
+    { "name": "CONTI", "class_name": "Conto" },
+    { "name": "STANZE", "class_name": "Stanza" },
+    { "name": "FRENI", "class_name": "Freno" },
+    { "name": "ELENCO", "class_name": "Elenco" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conto", "Stanza", "Freno", "Elenco"] }]
+}

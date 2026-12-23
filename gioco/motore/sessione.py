@@ -219,12 +219,12 @@ def _keyword(cr):
 
 def _vista_creatura(p, cr, nascosta):
     if nascosta:
-        return {"uid": cr.uid, "nascosta": True, "g": cr.controllore, "lane": cr.lane, "coperta_da": _uid(cr.coperta_da)}
+        return {"uid": cr.uid, "nascosta": True, "g": cr.controllore, "lane": cr.lane, "coperta_da": cr.coperta_da}
     vm = campo.vita_massima(cr)
     return {"uid": cr.uid, "nome": cr.carta.nome, "g": cr.controllore, "lane": cr.lane, "attacco": campo.attacco(cr),
             "vita": max(0, vm - cr.danno), "vita_massima": vm, "base": [cr.carta.attacco, cr.carta.vita],
             "keyword": _keyword(cr), "stati": sorted(cr.stati), "counter": {k: v for k, v in cr.counter.items() if v},
-            "mal": cr.mal_evocazione, "coperta_da": _uid(cr.coperta_da), "token": cr.token}
+            "mal": cr.mal_evocazione, "coperta_da": cr.coperta_da, "token": cr.token}
 
 
 def _vista_giocatore(p, gio, per):
@@ -773,10 +773,11 @@ class Sessione:
             try:
                 self._unita()
             except ServeRisposta as q:
+                # la foto del momento della domanda, per tutti: dopo il ripristino il tavolo è quello di inizio unità
+                vista_ora = {g: q.domanda["vista"] if g == q.domanda["g"] else self.vista(g) for g in self._spettatori()}
                 self._ripristina()
                 self.domanda_n += 1
                 self.domanda = dict(q.domanda, n=self.domanda_n)
-                vista_ora = {g: q.domanda["vista"] if g == q.domanda["g"] else None for g in self._spettatori()}
                 break
             except AzioneIllegale as e:
                 rifiutata, umana = self.scelta_ia_in_corso, bool(self._risposte)
@@ -797,7 +798,7 @@ class Sessione:
                 self.fine = {"vincitore": self.p.esito.vincitore, "motivo": self.p.esito.motivo, "turni": self.p.turno}
         passi, self.passi = self.passi, []
         return {"passi": passi, "domanda": self.domanda, "fine": self.fine, "errore": errore,
-                "viste": {g: vista_ora.get(g) or self.vista(g) for g in self._spettatori()}}
+                "viste": vista_ora or {g: self.vista(g) for g in self._spettatori()}}
 
     def pacchetto(self, r, g):
         """Il risultato di `avanza` come va mandato al giocatore g: solo ciò che g può vedere."""
