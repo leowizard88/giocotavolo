@@ -37,12 +37,14 @@ const senza3D = !!process.env.SENZA_3D;
 const APP = 'it.paesaggio.gioco', adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', timeout: 120000 }), tasto = (k) => adb('shell', 'input', 'keyevent', k), dorme = (ms) => new Promise((r) => setTimeout(r, ms)); let telefono;
 const davanti = () => /ResumedActivity.*it\.paesaggio\.gioco/.test(adb('shell', 'dumpsys', 'activity', 'activities'));
 async function apriTelefono() {
-  if (!telefono) { telefono = (await _android.devices())[0]; assert.ok(telefono, 'nessun telefono collegato'); telefono.setDefaultTimeout(ATTESA); adb('install', '-r', APK); adb('reverse', `tcp:${server.address().port}`, `tcp:${server.address().port}`); }
+  if (!telefono) { await collega(); adb('install', '-r', APK); adb('reverse', `tcp:${server.address().port}`, `tcp:${server.address().port}`); }
   adb('shell', 'am', 'start', '-W', '-n', APP + '/.Schermo', '--es', 'aggiornamenti', `http://localhost:${server.address().port}/aggiornamento.json`, '--ei', 'guardia', '60000'); p = await (await telefono.webView({ pkg: APP })).page(); p.setDefaultTimeout(ATTESA);
   figlio = { detto: () => adb('logcat', '-d', '-t', '400', 'Paesaggio:V', 'chromium:V', 'AndroidRuntime:E', 'cr_*:W', '*:S'), kill() {} };
 }
 /* dal menu: Indietro due volte esce. La memoria della pagina si scrive poco dopo, quindi si aspetta prima di chiudere il processo */
-async function chiudiTelefono() { if (await p.evaluate(() => !!document.querySelector('.schermo .dietro'))) { tasto('KEYCODE_BACK'); await p.waitForSelector('.menu .agg', { timeout: 20000 }); } tasto('KEYCODE_BACK'); await dorme(700); assert.ok(davanti(), 'un solo Indietro non deve chiudere il gioco'); tasto('KEYCODE_BACK'); await dorme(8000); assert.ok(!davanti(), 'due Indietro devono chiudere il gioco'); adb('shell', 'am', 'force-stop', APP); }
+async function chiudiTelefono() { if (await p.evaluate(() => !!document.querySelector('.schermo .dietro'))) { tasto('KEYCODE_BACK'); await p.waitForSelector('.menu .agg', { timeout: 20000 }); } tasto('KEYCODE_BACK'); await dorme(700); assert.ok(davanti(), 'un solo Indietro non deve chiudere il gioco'); tasto('KEYCODE_BACK'); await dorme(8000); assert.ok(!davanti(), 'due Indietro devono chiudere il gioco'); adb('shell', 'am', 'force-stop', APP); await collega(); }
+/* un collegamento nuovo: quello vecchio ricorda le pagine che non ci sono più */
+async function collega() { await telefono?.close(); telefono = (await _android.devices())[0]; assert.ok(telefono, 'nessun telefono collegato'); telefono.setDefaultTimeout(ATTESA); }
 async function apri() {
   if (APK) await apriTelefono(); else await apriComputer();
   if (senza3D) { await p.context().addInitScript(graficaFinta); await p.reload(); }
@@ -53,14 +55,16 @@ function ascolta() {
 }
 /* tornando alla versione buona l'app chiude la pagina bloccata e ne apre una nuova: la prova si ricollega a quella */
 async function segui() {
-  if (!p.isClosed()) await p.waitForEvent('close', { timeout: 200000 }); await telefono.close(); telefono = (await _android.devices())[0]; telefono.setDefaultTimeout(ATTESA);
+  if (!p.isClosed()) await p.waitForEvent('close', { timeout: 200000 }); await collega();
   p = await (await telefono.webView({ pkg: APP })).page(); p.setDefaultTimeout(ATTESA); if (senza3D) { await p.context().addInitScript(graficaFinta); await p.reload(); } ascolta();
 }
 /* che cosa sa fare la grafica di questo telefono, quanti quadri disegna e se il server del gioco si raggiunge */
 const misura = () => p.evaluate(async (server) => {
   const g = document.createElement('canvas').getContext('webgl2'), x = g?.getExtension('WEBGL_debug_renderer_info'), mezzo = !!g?.getExtension('EXT_color_buffer_float'), prova = (n) => { const r = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, r); g.renderbufferStorageMultisample(g.RENDERBUFFER, n, g.RGBA16F, 64, 64); const b = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, b); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.RENDERBUFFER, r); return g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; };
+  /* rilegge nove punti di quello che il gioco ha appena disegnato */
+  const punti = () => { const v = window.PAESAGGIO.vetrina, t = v?.r.getContext(); if (!t) return null; v.r.render(v.s, v.cam); const o = [], q = new Uint8Array(4); for (const y of [0.2, 0.5, 0.8]) for (const x of [0.2, 0.5, 0.8]) { t.readPixels(t.drawingBufferWidth * x, t.drawingBufferHeight * y, 1, 1, t.RGBA, t.UNSIGNED_BYTE, q); o.push([...q].slice(0, 3).join('.')); } return [v.nome, v.o.visible, v.u.k.value, t.getError(), ...o]; };
   let quadri = 0, va = true; const giro = () => { quadri++; if (va) requestAnimationFrame(giro); }; requestAnimationFrame(giro); await new Promise((r) => setTimeout(r, 5000)); va = false; const t = performance.now(), rete = await fetch(server + '/vivo').then((r) => r.status, (e) => e.message), c = document.querySelector('canvas');
-  return { grafica: x && g.getParameter(x.UNMASKED_RENDERER_WEBGL), mezzo, piano: g && prova(0), liscio: g && prova(4), lato: g?.getParameter(g.MAX_TEXTURE_SIZE), quadri: quadri / 5, tela: c && [c.className, c.width, c.height], persa: c?.getContext('webgl2')?.isContextLost(), schermo: [innerWidth, innerHeight, devicePixelRatio], server: rete, ms: Math.round(performance.now() - t), account: !document.querySelector('.menu .conto')?.hidden };
+  return { grafica: x && g.getParameter(x.UNMASKED_RENDERER_WEBGL), mezzo, piano: g && prova(0), liscio: g && prova(4), lato: g?.getParameter(g.MAX_TEXTURE_SIZE), quadri: quadri / 5, disegnato: punti(), tela: c && [c.className, c.width, c.height], persa: c?.getContext('webgl2')?.isContextLost(), schermo: [innerWidth, innerHeight, devicePixelRatio], server: rete, ms: Math.round(performance.now() - t), account: !document.querySelector('.menu .conto')?.hidden };
 }, SERVER);
 async function apriComputer() {
   const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: process.env.PAESAGGIO_GUARDIA || '40000' }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -70,7 +74,9 @@ async function apriComputer() {
 }
 async function chiudi() { if (APK) return chiudiTelefono(); const f = figlio; await p.evaluate(() => { setTimeout(() => window.close(), 50); }); const uscito = await Promise.race([new Promise((r) => (f.exitCode !== null ? r(true) : f.once('exit', () => r(true)))), new Promise((r) => setTimeout(() => r(false), 15000))]); await browser.close().catch(() => {}); if (!uscito) { f.kill(); throw new Error('Il programma non si chiude.'); } }
 const pronto = () => p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu .agg'), null, { timeout: ATTESA }).then(() => p.evaluate(() => window.PAESAGGIO.pronto.then((c) => c.carte.length)));
-const scatta = async (n) => { if (foto) await p.screenshot({ path: path.join(foto, n + '.jpg'), type: 'jpeg', quality: 60, timeout: 60000 }).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); };
+/* sul telefono si fotografa lo schermo vero; a rimpicciolire la foto ci pensa la pagina */
+const schermo = async (n) => { const png = execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1e8 }).toString('base64'); const u = await p.evaluate(async (b) => { const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()), c = document.createElement('canvas'), k = 0.6; c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.7); }, png); fs.writeFileSync(path.join(foto, n + '.jpg'), Buffer.from(u.split(',')[1], 'base64')); };
+const scatta = async (n) => { if (foto && APK) await schermo(n).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); else if (foto) await p.screenshot({ path: path.join(foto, n + '.jpg'), type: 'jpeg', quality: 60, timeout: 60000 }).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); };
 const quadro = (re) => p.waitForFunction((s) => new RegExp(s).test(document.querySelector('.quadro-v')?.innerText || ''), re.source, { timeout: ATTESA });
 const versione = () => p.evaluate(() => window.PROGRAMMA.versione); const T0 = Date.now(), passo = (t) => console.log('ok ', `${((Date.now() - T0) / 1000).toFixed(0)} s`.padStart(6), t); const premi = (s) => p.evaluate((x) => document.querySelector(x).click(), s);
 

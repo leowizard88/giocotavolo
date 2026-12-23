@@ -14,7 +14,7 @@ import { el, avviso, chiediTesto, finestra, pulisci } from './gioco/pezzi.js';
 import * as Mazzi from './gioco/mazzi.js';
 import { Partita } from './gioco/partita.js';
 import { codiceStanza, creaStanza, entraInStanza } from './gioco/rete.js';
-import { serverVivo } from './gioco/server.js';
+import { quandoVivo } from './gioco/server.js';
 import { disaccordo } from './gioco/versione.js';
 import { Motore } from './motore.js';
 import { accendi, anticipa, opzioni, pulsante, suona, volume } from './suoni.js';
@@ -46,7 +46,7 @@ function menu() {
 /* l'account si vede solo se il server del gioco risponde (o se si è già dentro); intanto i mazzi si aggiornano */
 function accesso(e) {
   if (SENZA_RETE) return; const b = e.querySelector('.conto'), scrivi = () => { const io = Conto.chiSono(); b.textContent = io ? io.nome : 'Account'; b.title = io ? 'Il tuo account' : 'Ritrova i tuoi mazzi su ogni computer'; }; scrivi();
-  if (Conto.chiSono()) { b.hidden = false; Conto.sincronizza().catch(() => {}).then(scrivi); } else serverVivo().then((si) => { b.hidden = !si; });
+  if (Conto.chiSono()) { b.hidden = false; Conto.sincronizza().catch(() => {}).then(scrivi); } else quandoVivo(() => e.isConnected).then((si) => { b.hidden = !si; });
 }
 const quando = (n) => (n === 1 ? '1 mazzo salvato' : `${n} mazzi salvati`);
 function conto(modo = 'entra') {
