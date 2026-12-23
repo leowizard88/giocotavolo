@@ -1,0 +1,264 @@
+# Da dove vengono i suoni
+
+I file mp3 di questa cartella sono montaggi fatti con `strumenti/suoni.py` a partire da registrazioni donate al pubblico
+dominio con licenza CC0 1.0: si possono usare, modificare e vendere senza chiedere e senza obbligo di citazione.
+Grazie comunque a Versilian Studios, a chi ha suonato gli strumenti e a Wyzowl.
+
+Per rifarli servono i quattro pacchetti qui sotto, ognuno nella cartella con il nome che usa la ricetta.
+
+## File usati
+
+### Versilian Community Sample Library (github.com/sgossner/VCSL, versione c1ea7bcc)
+
+- Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass1_D#4_Fast_1_main.wav
+- Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass2_F#4_Fast_1_Main.wav
+- Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass3_A#4_Fast_1_Main.wav
+- Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass4_D5_Fast_1_Main.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_A4_k1_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B2_k8_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B3_k12_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B3_k3_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B4_k15_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#3_k7_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#4_k2_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#3_k6_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#3_k9_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#4_k13_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#3_k10_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#3_k5_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#4_k14_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_G#3_k11_vl3_rr2.wav
+- Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_G#3_k4_vl3_rr2.wav
+- Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v2_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Balafon/Soft Mallet/EthnicXylo_softM_C#3_vl3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Balafon/Soft Mallet/EthnicXylo_softM_C4_vl3_rr2_Mid.wav
+- Idiophones/Struck Idiophones/Balafon/Soft Mallet/EthnicXylo_softM_C5_vl3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Balafon/Soft Mallet/EthnicXylo_softM_F3_vl3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Balafon/Soft Mallet/EthnicXylo_softM_F4_vl3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Balafon/Soft Mallet/EthnicXylo_softM_F5_vl3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Bell Tree/Individual/BellTree_Hit_A#5_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Bell Tree/Individual/BellTree_Hit_C5_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Bell Tree/Individual/BellTree_Hit_D5_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Bell Tree/Individual/BellTree_Hit_E5_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v1_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v2_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v3_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer1_v2_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v1_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr1.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr2.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit1_fff_rr1.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit1_fff_rr2.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit1_mp_rr1.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit1_mp_rr2.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit2_mp_rr1.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit2_mp_rr2.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit2_pp_rr1.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit2_pp_rr2.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr1.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr2.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr1.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr2.wav
+- Idiophones/Struck Idiophones/Cajon/Cajon_hit3_p_rr1.wav
+- Idiophones/Struck Idiophones/Claps/Clap_rr1.wav
+- Idiophones/Struck Idiophones/Claps/Clap_rr2.wav
+- Idiophones/Struck Idiophones/Claps/Clap_rr3.wav
+- Idiophones/Struck Idiophones/Claps/Clap_rr4.wav
+- Idiophones/Struck Idiophones/Claps/SoloClap_vl1.wav
+- Idiophones/Struck Idiophones/Finger Cymbals/Fing_Cymb.wav
+- Idiophones/Struck Idiophones/Flexatone/flexatone_long.wav
+- Idiophones/Struck Idiophones/Flexatone/flexatone_long2.wav
+- Idiophones/Struck Idiophones/Gong 1/gong_mf.wav
+- Idiophones/Struck Idiophones/Gong 1/gong_p.wav
+- Idiophones/Struck Idiophones/Guiro/Guiro_Med_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Guiro/Guiro_Slow_rr2_Mid.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_A#3_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_A#5_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_A4_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_C3_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_C5_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_C6_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_D3_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_D4_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_D5_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_E3_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_E4_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_E5_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_F#3_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_F#4_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_F#5_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_G#3_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_G#4_r01_main.wav
+- Idiophones/Struck Idiophones/Hand Chimes/sus_G#5_r01_main.wav
+- Idiophones/Struck Idiophones/Mark Trees/Legacy/windchimes_fastAsc1.wav
+- Idiophones/Struck Idiophones/Ratchet/Ratchet1_Crank_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Ratchet/Ratchet1_Crank_rr3_Mid.wav
+- Idiophones/Struck Idiophones/Ratchet/Ratchet2_Crank_v1_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Ratchet/Ratchet2_Crank_v1_rr2_Mid.wav
+- Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1U_rr1_Mid.wav
+- Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1U_rr4_Mid.wav
+- Idiophones/Struck Idiophones/Slapstick/slapstick_quiet_rr1.wav
+- Idiophones/Struck Idiophones/Slapstick/slapstick_quiet_rr2.wav
+- Idiophones/Struck Idiophones/Slapstick/slapstick_rr1.wav
+- Idiophones/Struck Idiophones/Slapstick/slapstick_rr2.wav
+- Idiophones/Struck Idiophones/Slapstick/slapstick_rr3.wav
+- Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v1_rr1_Sum.wav
+- Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v2_rr1_Sum.wav
+- Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v3_rr1_Sum.wav
+- Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v3_rr1_Sum.wav
+- Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_cresc_1.5s.wav
+- Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_f1.wav
+- Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_mp1.wav
+- Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_scrape_1.wav
+- Idiophones/Struck Idiophones/Tubular Bells 1/chimes_A#3_pp_rr1.wav
+- Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D3_ff_rr1.wav
+- Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D3_pp_rr3.wav
+- Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D4_ff_rr2.wav
+- Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A4_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E3_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E5_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_G3_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_A2_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_A4_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_B3_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C3_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C5_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_D4_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E3_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E5_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_F2_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_F4_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_G3_v2_rr1_Main.wav
+- Idiophones/Struck Idiophones/Vibraslap/Legacy/vibraslap_rr1.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click3_vl1.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click3_vl2.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click_f_rr1.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click_f_rr2.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click_pp_rr1.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click_pp_rr2.wav
+- Idiophones/Struck Idiophones/Woodblock/wood_click_pp_rr3.wav
+- Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_1_Mid.wav
+- Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav
+- Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v7_rr1_Sum.wav
+- Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v7_rr2_Sum.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl1_rr1.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl2_rr1.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl2_rr2.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl1_rr1.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl1_rr2.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl1_rr1.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl1_rr1.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl1_rr2.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl2_rr1.wav
+- Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl2_rr2.wav
+- Membranophones/Struck Membranophones/Frame Drum/HDrumL_HitMuted_v2_rr1_Sum.wav
+- Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr1_Sum.wav
+- Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr2_Sum.wav
+- Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v3_rr1_Sum.wav
+- Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v3_rr2_Sum.wav
+- Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_ns_Main_vl2_rr1.wav
+- Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_sn_Main_vl3_rr1.wav
+- Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v3_rr1_Sum.wav
+- Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v4_rr1_Sum.wav
+- Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v3_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v4_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v4_rr2_Mid.wav
+- Membranophones/Struck Membranophones/Tom 1/Stick/TomH_HitS_v3_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 1/Stick/TomH_HitS_v3_rr2_Mid.wav
+- Membranophones/Struck Membranophones/Tom 1/Stick/TomH_HitS_v4_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 1/Stick/TomH_HitS_v4_rr2_Mid.wav
+- Membranophones/Struck Membranophones/Tom 1/TomH_rimS_v4_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v2_rr2_Mid.wav
+- Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v3_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v3_rr2_Mid.wav
+- Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v4_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v4_rr2_Mid.wav
+- Membranophones/Struck Membranophones/Tom 2/Stick/TomL_HitS_v4_rr1_Mid.wav
+- Membranophones/Struck Membranophones/Tom 2/Stick/TomL_HitS_v4_rr2_Mid.wav
+
+### VSCO 2 Community Edition (npm: @minicut/music-samples-2 1.0.0)
+
+- VSCO-2-CE/Strings/Cello Section/spic/spic_A2_v2_RR1.wav
+- VSCO-2-CE/Strings/Cello Section/spic/spic_A2_v2_RR2.wav
+- VSCO-2-CE/Strings/Cello Section/spic/spic_D2_v2_RR1.wav
+- VSCO-2-CE/Strings/Cello Section/spic/spic_D2_v2_RR2.wav
+- VSCO-2-CE/Strings/Cello Section/spic/spic_F2_v1_RR1.wav
+- VSCO-2-CE/Strings/Cello Section/spic/spic_F2_v2_RR1.wav
+- VSCO-2-CE/Strings/Cello Section/spic/spic_G1_v2_RR1.wav
+
+### VSCO 2 Community Edition, note scelte (npm: tiny-orchestra 0.2.0)
+
+- basses/As1.mp3
+- basses/D2.mp3
+- bassoon/C3.mp3
+- celli/A3.mp3
+- celli/B2.mp3
+- celli/C2.mp3
+- celli/D3.mp3
+- celli/F3.mp3
+- celliPizz/A3.mp3
+- celliPizz/B2.mp3
+- celliPizz/C2.mp3
+- celliPizz/D3.mp3
+- celliPizz/F3.mp3
+- flute/A5.mp3
+- flute/C5.mp3
+- harp/A4.mp3
+- harp/B5.mp3
+- harp/B6.mp3
+- harp/C3.mp3
+- harp/D4.mp3
+- harp/E5.mp3
+- harp/F6.mp3
+- harp/G3.mp3
+- horn/A3.mp3
+- horn/C4.mp3
+- horn/D3.mp3
+- horn/D5.mp3
+- horn/F3.mp3
+- marimba/C5.mp3
+- trombone/As2.mp3
+- trombone/C4.mp3
+- trombone/Cs2.mp3
+- trombone/D3.mp3
+- trombone/F2.mp3
+- trombone/F3.mp3
+- trumpet/As4.mp3
+- trumpet/D5.mp3
+- trumpet/Ds4.mp3
+- trumpet/F5.mp3
+- trumpet/G4.mp3
+- tuba/Ds2.mp3
+- violas/A4.mp3
+- violas/C3.mp3
+- violas/D4.mp3
+- violas/E3.mp3
+- violas/F4.mp3
+- violins/A4-f.mp3
+- violins/B5-f.mp3
+- violins/C5-f.mp3
+- violins/G5-f.mp3
+- violinsPizz/B5.mp3
+- violinsPizz/C5.mp3
+- violinsPizz/E5.mp3
+
+### SFX Kit by Wyzowl (npm: @fastmotion/sfx 0.7.0)
+
+- appear-and-vanish/appear-flip-quick.flac
+- foley/foley-card-slide.flac
+- foley/foley-card-touch.flac
+- foley/foley-fabric-slide.flac
+- foley/foley-fabric-touch.flac
+- foley/foley-paper-slide.flac
+- foley/foley-paper-touch.flac
+- swishes-and-zips/swish-hard.flac
+- whooshes/whoosh-fast-hard.flac
+- whooshes/whoosh-fast-medium.flac
+- whooshes/whoosh-fast-soft.flac
+- whooshes/whoosh-medium-medium.flac

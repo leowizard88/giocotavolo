@@ -1,15 +1,38 @@
-// Suoni: i file di suoni/ caricati una volta, con volume e intonazione appena diversi ogni volta.
-const NOMI = ['attack', 'click', 'cover', 'creature', 'damage', 'defeat', 'destroy', 'drag', 'draw', 'hover', 'impact', 'magic', 'phase', 'structure', 'terrain', 'trap', 'victory'];
-const VOLUME = { hover: 0.12, click: 0.45, drag: 0.35, draw: 0.5, phase: 0.45, impact: 0.8 };
-let ctx = null, uscita; const buffer = {};
+// Gli effetti sonori. Ogni momento del gioco ha il suo (dati/suoni.json: nome e quante varianti), costruito da strumenti/suoni.py
+// già al volume giusto: qui si sceglie la variante, si decide da che parte del tavolo arriva e si evita che troppi suoni insieme gracchino.
+import ELENCO from './dati/suoni.json';
 export const opzioni = { volume: Number(localStorage.getItem('paesaggio.volume') ?? 0.7) };
+const SUBITO = ['tocco', 'sfiora', 'prendi', 'pesca', 'gioca', 'posa'];      // questi rispondono alla mano: pronti prima di servire
+let ctx = null, uscita, tavolo; const crudi = new Map(), pronti = new Map(), ultima = {}, quando = {};
+const file = (n, i) => (ELENCO[n] > 1 ? `${n}-${i + 1}` : n);
+const scarica = (f) => { if (!crudi.has(f)) crudi.set(f, fetch(`suoni/${f}.mp3`).then((r) => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); }).catch(() => { crudi.delete(f); return null; })); return crudi.get(f); };
+/* Si tiene il file compresso e lo si apre alla prima volta: tutti aperti insieme occuperebbero decine di MB. Certi browser lasciano un silenzio davanti agli mp3: si salta. */
+function apri(f) {
+  if (!pronti.has(f)) pronti.set(f, scarica(f).then((b) => b && ctx.decodeAudioData(b)).then((b) => { if (!b) { pronti.delete(f); return null; } const c = b.getChannelData(0), n = Math.min(c.length, b.sampleRate * 0.12); let i = 0; while (i < n && Math.abs(c[i]) < 0.0004) i++; return { b, da: i < n ? Math.max(0, i / b.sampleRate - 0.002) : 0 }; }).catch(() => { pronti.delete(f); crudi.delete(f); return null; }));
+  return pronti.get(f);
+}
 export function accendi() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
-  try { ctx = new AudioContext(); uscita = ctx.createGain(); uscita.gain.value = opzioni.volume; uscita.connect(ctx.destination); } catch { return; }
-  for (const n of NOMI) fetch(`suoni/${n}.wav`).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => { buffer[n] = b; }).catch(() => {});
+  try {
+    ctx = new AudioContext(); uscita = ctx.createGain(); uscita.gain.value = opzioni.volume; tavolo = ctx.createDynamicsCompressor();
+    for (const [k, x] of Object.entries({ threshold: -10, knee: 6, ratio: 12, attack: 0.003, release: 0.16 })) tavolo[k].value = x; tavolo.connect(uscita).connect(ctx.destination);
+  } catch { ctx = null; return; }
+  for (const n of SUBITO) for (let i = 0; i < ELENCO[n]; i++) apri(file(n, i));
+  for (const n in ELENCO) for (let i = 0; i < ELENCO[n]; i++) scarica(file(n, i));
 }
 export function volume(v) { opzioni.volume = v; localStorage.setItem('paesaggio.volume', v); if (uscita) uscita.gain.value = v; }
-export function suona(n, { v = 1, tono = 1 } = {}) {
-  if (!ctx || !buffer[n] || !opzioni.volume) return; const s = ctx.createBufferSource(); s.buffer = buffer[n]; s.playbackRate.value = tono * (0.95 + Math.random() * 0.1);
-  const g = ctx.createGain(); g.gain.value = (VOLUME[n] ?? 0.65) * v; s.connect(g).connect(uscita); s.start();
+/* v: volume; pan: da sinistra (-1) a destra (1); quale: una variante precisa (le note del mana), altrimenti una a caso ma mai la stessa di prima */
+export function suona(n, { v = 1, pan = 0, quale = null } = {}) {
+  const k = ELENCO[n]; if (!ctx || !k || !opzioni.volume) return; const ora = ctx.currentTime; let i;
+  if (quale != null) i = quale % k; else { if (ora - (quando[n] ?? -1) < 0.05) return; quando[n] = ora; i = Math.floor(Math.random() * (k > 1 && ultima[n] != null ? k - 1 : k)); if (k > 1 && ultima[n] != null && i >= ultima[n]) i++; ultima[n] = i; }
+  apri(file(n, i)).then((x) => {
+    if (!x || ctx.currentTime - ora > 0.5) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = x.b; g.gain.value = v; let u = s.connect(g);
+    if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); u = u.connect(p); } u.connect(tavolo); s.start(0, x.da);
+  });
 }
+/* 'magia' e una carta di Mente fanno 'magia-mente' */
+export const perElemento = (n, c) => `${n}-${(c?.identita?.[0] || 'Generico').toLowerCase()}`;
+/* il peso con cui una creatura tocca terra */
+export const taglia = (c) => { const n = (c?.attacco || 0) + (c?.vita || 0); return n < 4 ? 'piccola' : n < 10 ? 'media' : 'grande'; };
+/* la lane da cui arriva il suono: 0, 1, 2 da sinistra a destra */
+export const daLane = (l) => (l == null ? 0 : (l - 1) * 0.4);
