@@ -204,8 +204,8 @@ def paga_predefinito(p, g, o):
     if getattr(o, "dati", {}).get("mantenimento") and p.fase.startswith("mantenimenti") \
             and "vita" not in keyword.costo_mantenimento(p, o):
         return True
-    if getattr(getattr(o, "carta", None), "nome", None) == "Aborto ambulante":
-        return False                                       # passarlo fa macinare 2 all'avversario e costa niente
+    if getattr(o, "dati", {}).get("meglio_non_pagare"):    # lo dice la carta: perderla conviene
+        return False
     return p.giocatori[g].vita > 3
 
 

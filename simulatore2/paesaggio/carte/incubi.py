@@ -54,6 +54,7 @@ def _zorakren():
 def _aborto():
     def entra(p, cr):
         cr.dati["mantenimento"] = {"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}
+        cr.dati["meglio_non_pagare"] = True                # per l'IA: passarla fa macinare 2 all'avversario
     return EffettiCarta(entra=entra)
 
 
