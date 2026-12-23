@@ -1129,8 +1129,8 @@ def _duplodiota():
         cr = ev.dati["creatura"]
         if cr.controllore == d.controllore:
             return
-        # I token non contano: è una divergenza aperta dal testo. Contandoli raddoppiano a ogni morte e 16 partite su 200
-        # si fermano per un ciclo infinito, con quasi 500 Duplodiota in campo. Decide l'autore.
+        # I token non contano, come dice il testo: contandoli raddoppiano a ogni morte e 16 partite su 200 si fermano per
+        # un ciclo infinito, con quasi 500 Duplodiota in campo.
         presenti = ev.dati.setdefault("duplo_snapshot", {x.uid for x in p.creature()
                                                           if x.carta.nome == "Duplodiota" and not x.token})
         if d.uid in presenti and p.trova(d.uid) is d:

@@ -743,7 +743,7 @@
    "name": "Confinamento",
    "kind": "Magia trappola",
    "cost": {
-    "Generico": 2
+    "Generico": 3
    },
    "atk": 0,
    "hp": 0,
@@ -751,7 +751,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Trappola — Quando una creatura avversaria attacca questa lane, Sospendila per 3 turni.",
+   "testo": "Trappola — Quando una o più creature avversarie attaccano questa lane, Sospendile tutte per 3 turni.",
    "alias": [],
    "stato": "definitiva"
   },
@@ -4025,7 +4025,7 @@
    "slot_struttura": 0,
    "sottotipo": "Idiota",
    "difensiva": false,
-   "testo": "Innesco — Ogni volta che una creatura avversaria muore, ogni Duplodiota che controlli in quel momento, anche coperto, crea nella sua lane un token copia Duplodiota 1/1.",
+   "testo": "Innesco — Ogni volta che una creatura avversaria muore, ogni Duplodiota non token che controlli in quel momento, anche coperto, crea nella sua lane un token copia Duplodiota 1/1.",
    "alias": [],
    "stato": "definitiva"
   },

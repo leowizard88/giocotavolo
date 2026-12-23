@@ -371,7 +371,7 @@ def test_6_14_costo_al_piazzamento_e_solo_proprio_terreno():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Praterie")
     terreno(p, 1, 0, "Praterie")
-    aggiungi_mana(p, 0, {"Generico": 2})
+    aggiungi_mana(p, 0, {"Generico": 3})
     piazza_trappola(p, 0, CARTE["Confinamento"], 0)
     assert p.giocatori[0].mana == {}
     p2 = in_principale(partita_vuota())

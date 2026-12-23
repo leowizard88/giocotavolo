@@ -302,9 +302,9 @@ Magia trappola · 3 Botanico · stato: definitiva
 Trappola — Quando una creatura avversaria attacca questa lane, subisce danni pari alla sua vita attuale. Ottieni Rinvigorisci.
 
 ### Confinamento
-Magia trappola · 2 Generico · stato: definitiva
+Magia trappola · 3 Generico · stato: definitiva
 
-Trappola — Quando una creatura avversaria attacca questa lane, Sospendila per 3 turni.
+Trappola — Quando una o più creature avversarie attaccano questa lane, Sospendile tutte per 3 turni.
 
 ### Rosario
 Magia rapida · 1 Luce · stato: definitiva
@@ -1329,7 +1329,7 @@ Attivata (una volta per turno, fase principale o secondaria) — Paga 2 mana gen
 ### Duplodiota
 Creatura · Idiota · 2 Generico 1/1 · stato: definitiva
 
-Innesco — Ogni volta che una creatura avversaria muore, ogni Duplodiota che controlli in quel momento, anche coperto, crea nella sua lane un token copia Duplodiota 1/1.
+Innesco — Ogni volta che una creatura avversaria muore, ogni Duplodiota non token che controlli in quel momento, anche coperto, crea nella sua lane un token copia Duplodiota 1/1.
 
 ### Cervo felice
 Creatura · Animale · 2 Luce, 1 Generico 1/2 · stato: definitiva

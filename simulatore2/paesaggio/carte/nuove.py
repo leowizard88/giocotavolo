@@ -347,6 +347,14 @@ def _quando_attaccano_la_lane(minimo, effetto):
     return EffettiCarta(inneschi={"lane_attaccata": scatta})
 
 
+@carta("Confinamento")
+def _confinamento():
+    def effetto(p, g, attacchi):
+        for cr in [p.trova(d.attaccante_uid) for d in attacchi]:
+            keyword.sospendi(p, cr, 3)
+    return _quando_attaccano_la_lane(1, effetto)
+
+
 @carta("Bomg!")
 def _bomg():
     def effetto(p, g, attacchi):

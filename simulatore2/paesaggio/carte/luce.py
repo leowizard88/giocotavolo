@@ -213,17 +213,6 @@ def _architettare():
         (("c", g, n),) for n in dict.fromkeys(c.nome for c in p.giocatori[g].cimitero if c.tipo == "Struttura")])
 
 
-@carta("Confinamento")
-def _confinamento():
-    def scatta(p, t, ev):
-        g, i = _pos_trappola(p, t)
-        cr = ev.dati["attaccante"]
-        if g is None or not t.coperta or cr.controllore == g or ev.dati["lane"] != i:
-            return
-        rivela_trappola(p, g, t, lambda p: keyword.sospendi(p, cr, 3))
-    return EffettiCarta(inneschi={"attacco_dichiarato": scatta})
-
-
 def _pos_trappola(p, t):
     for g in (0, 1):
         for i, ln in enumerate(p.giocatori[g].lane):
