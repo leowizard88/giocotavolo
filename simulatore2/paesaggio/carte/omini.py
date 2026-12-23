@@ -289,11 +289,6 @@ def _omino_di_cristallo():
     return EffettiCarta(inneschi={"creatura_al_cimitero": muore_altro})
 
 
-@carta("Omino fantasma")
-def _fantasma():
-    return EffettiCarta(entra=lambda p, cr: cr.keyword.add("Viaggiare"))
-
-
 @carta("Omino amore")
 def _amore():
     def primo_colpo(p, o, cr):

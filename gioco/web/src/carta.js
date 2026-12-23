@@ -5,6 +5,7 @@ import ARTE from './dati/arte.json';
 import METRICHE from './dati/metriche.json';
 import SOGGETTI from './dati/soggetti.json';
 import { SPIEGA } from './gioco/parole.js';
+import { divisibile } from './sillabe.js';
 
 export const elementiDi = (c) => { const e = c.identita || []; return e.length ? e.slice(0, 2) : ['Generico']; };
 /* Nella versione a pacchi (costruisci.mjs --pacchi) le illustrazioni arrivano in pochi file: prima le piccole, poi le grandi in sottofondo. */
@@ -19,33 +20,46 @@ export async function arteCerta(nome, k = 'g', limite = 2500) {
   return urlArte(nome, k);
 }
 
-const TITOLI = /(Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Mantenimento|Studia [^—:]+?|Comitato \d|Reliquia|Oggetto|Trappola|Incantesimo|Coperta|Scoperta|Leggendaria|Fede)(?=\s*(?:—|:|\.|\([^)]*\)\s*(?:—|:)))/g;
+const TITOLI = /(Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Mantenimento cumulativo|Mantenimento|Studia|Salute|Comitato \d|Reliquia|Oggetto|Trappola|Incantesimo|Coperta|Scoperta|Leggendaria|Fede)(?=\s*(?:—|:|\.|\([^)]*\)\s*(?:—|:)))/g;
 /* in grassetto le parole che l'anteprima spiega, solo se scritte con la maiuscola come sulla carta */
 const PAROLE = [...Object.keys(SPIEGA), 'Rianimare'].filter((x) => !['Rapida', 'Leggendaria', 'Salute', 'Studia', 'Comitato'].includes(x)).sort((a, b) => b.length - a.length);
 const RE_PAROLE = new RegExp(`(?<![\\p{L}<>/])(${PAROLE.join('|')})(?![\\p{L}])`, 'gu');
 const pulisci = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+/* le parole chiave in testa al testo stanno su una riga loro */
+const IN_TESTA = `(?:${PAROLE.join('|')}|(?:Ciclo|Comitato) \\d)`, SOLE = new RegExp(`^(?:${IN_TESTA}(?:, ${IN_TESTA})*\\. )+(?=\\S)`, 'u');
+/* dove comincia o finisce un'abilità si va a capo */
+const A_CAPO = /(?<=\.)\s+(?=(?:Innesco|Continuo|Attivata|Rapida|Mantenimento|Upgrade|Solace|Risposta|Costo aggiuntivo)\b[^.]{0,60}?(?:—|:))|(?<=(?:^|\s)(?:Mantenimento|Costo aggiuntivo)\b[^.]*\.)\s+|(?<=\.)\s+(?=«[^»]+»$)/;
+/* le righe di un testo: { punto, html }. In carte-testi.json un elenco ha un punto per riga ("\n• "). */
 export function testoRicco(t) {
+  /* un numero non si stacca dalla sua parola, e una parola corta non resta sola sull'ultima riga */
+  const unisci = (p) => p.replace(/(?<=(?:^|\s)\d+) (?=\p{L})/gu, '\u00a0').replace(/ (?=\S{1,3}$)/, '\u00a0');
+  const formatta = (p) => divisibile(unisci(p).replace(TITOLI, '<b>$1</b>').replace(/\s+—\s+/g, ': ').replace(/<\/b>:\s*:/g, '</b>:').replace(RE_PAROLE, '<i class="kw">$1</i>').replace(/^«.*»$/, '<em class="detto">$&</em>'));
   /* quello che l'etichetta del tipo dice già non si ripete */
-  return pulisci(t.replace(/^(?:Leggendaria|Reliquia|Token)\.\s+(?=\S)/, '') || 'Nessuna abilità.').split(/(?<=\.)\s+(?=(?:Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Studia )[^.]{0,60}?(?:—|:))|(?<=[.:])\s+(?=•)/).map((p) => `<span class="riga">${p.replace(TITOLI, '<b>$1</b>').replace(/\s+—\s+/g, ': ').replace(/<\/b>:\s*:/g, '</b>:').replace(RE_PAROLE, '<i class="kw">$1</i>')}</span>`).join('');
+  return pulisci(t.replace(/^(?:Leggendaria|Reliquia|Token)\.\s+(?=\S)/, '') || 'Nessuna abilità.').split('\n').flatMap((r) => (r.startsWith('• ') ? [{ punto: true, html: formatta(r.slice(2)) }] : r.replace(SOLE, (k) => k.trim() + '\n').split('\n').flatMap((p) => p.split(A_CAPO)).map((p) => ({ punto: false, html: formatta(p) }))));
 }
+const pagina = (blocchi) => blocchi.map((b, i) => `${b.punto && !blocchi[i - 1]?.punto ? '<span class="lista">' : ''}<span class="riga">${b.html}</span>${b.punto && !blocchi[i + 1]?.punto ? '</span>' : ''}`).join('');
 /* quanto è largo un testo, in em: 'nome', 'testo' o 'forte' (dati/metriche.json, da strumenti/metriche.py) */
 const largo = (s, f) => { let n = 0; for (const ch of s) n += METRICHE[f][ch] ?? 560; return n / 1000; };
 const nudo = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<');
-/* quante righe occupa il testo già formattato in una colonna larga `colonna` em */
-function righe(html, colonna) {
-  let n = 0;
-  for (const p of html.split('<span class="riga">').slice(1)) {
-    let x = 0, parola = 0, forte = false; n++;
-    const chiudi = () => { if (x && x + parola > colonna) { n++; x = 0; } x += parola; parola = 0; };
-    for (const pezzo of p.replace(/<\/span>$/, '').split(/(<[^>]+>)/)) { if (/^<(b|i)/.test(pezzo)) forte = true; else if (/^<\//.test(pezzo)) forte = false; else for (const m of nudo(pezzo).split(/( )/)) { if (m === ' ') { chiudi(); x += largo(' ', 'testo'); } else parola += largo(m, forte ? 'forte' : 'testo'); } }
-    chiudi();
+/* quante righe occupa il testo in una colonna larga `colonna` em; un punto d'elenco ha il rientro, una parola si spezza fra due sillabe */
+const RIENTRO = 0.95;
+function righe(blocchi, colonna) {
+  const spazio = largo(' ', 'testo'), trattino = largo('-', 'testo'); let n = 0;
+  for (const { punto, html } of blocchi) {
+    const parole = [[0]]; let forte = false;
+    for (const pezzo of html.split(/(<[^>]+>)/)) { if (pezzo[0] === '<') { forte = pezzo[1] !== '/'; continue; } for (const ch of nudo(pezzo)) { const p = parole.at(-1); if (ch === ' ') parole.push([0]); else if (ch === '\u00ad') p.push(0); else p[p.length - 1] += ch === '\u00a0' ? spazio : largo(ch, forte ? 'forte' : 'testo'); } }
+    const posto = colonna - (punto ? RIENTRO : 0); let x = 0; n++;
+    for (const p of parole) {
+      const tutta = p.reduce((s, w) => s + w, 0), da = x ? x + spazio : 0; if (da + tutta <= posto || !x) { x = da + tutta; continue; }
+      let k = 0, w = da; while (k < p.length - 1 && w + p[k] + trattino <= posto) w += p[k++]; n++; x = p.slice(k).reduce((s, v) => s + v, 0);
+    }
   }
   return n;
 }
 /* il riquadro è alto quanto il testo: prima si prova grande, poi si scende; [corpo, altezza massima] in unità */
 const CORPI = [[29, 72], [27.5, 104], [26, 136], [24.5, 160], [23, 178], [21.5, 196], [20.5, 214], [19.5, 232], [18.5, 252], [17.5, 280], [16.5, 999]]; const COLONNA = 398, RIGA = 1.17, STACCO = 0.3;
-function misure(html) {
-  for (const [corpo, tetto] of CORPI) { const n = righe(html, COLONNA / corpo - 0.15), p = html.split('class="riga"').length - 2; const alto = (n * RIGA + p * STACCO) * corpo; if (alto <= tetto) return { corpo, giu: Math.round(FONDO - 20 - Math.max(58, alto) - 50) }; }
+function misure(blocchi) {
+  for (const [corpo, tetto] of CORPI) { const n = righe(blocchi, COLONNA / corpo - 0.15), alto = (n * RIGA + (blocchi.length - 1) * STACCO) * corpo; if (alto <= tetto) return { corpo, giu: Math.round(FONDO - 20 - Math.max(58, alto) - 50) }; }
   return { corpo: 16, giu: 250 };
 }
 /* il nome su una riga, o su due righe pari se non ci sta */
@@ -83,7 +97,7 @@ function valori(c, el, forma, att, vit) {
 }
 export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
   const el = elementiDi(c), cre = c.tipo === 'Creatura', token = c.sottotipi.includes('Token') || (c.token && !FORME.has(c.nome)), forma = FORMA(c, token); const d = document.createElement('div'); d.className = `carta ${classe} ${c.leggendaria ? 'leggendaria' : ''} ${costoHtml(c) ? 'c-paga' : ''}`; d.dataset.nome = c.nome;
-  const html = testoRicco(c.testo), { corpo, giu } = misure(html), att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita; const costo = costoHtml(c), n = (costo.match(/<svg/g) || []).length;
+  const testo = testoRicco(c.testo), { corpo, giu } = misure(testo), att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita; const costo = costoHtml(c), n = (costo.match(/<svg/g) || []).length;
   const nome = targa(c.nome, 446 - 36 - (n ? n * 50 + 4 : 0)), v = valori(c, el, forma, att, vit), cima = giu - (forma === 'arco' ? 50 : 54);
   const sotto = c.sottotipi.filter((s) => s !== 'Token' && s !== 'Leggendaria'); const pillola = token ? ['Token', 'Token'] : c.tipo === 'Magia reliquia' ? ['Reliquia', 'Magia reliquia'] : [c.tipo.startsWith('Magia') || c.tipo === 'Incantesimo' ? 'Magia' : c.tipo, tipoIcona(c.tipo)];
   const tipo = [c.tipo, ...(cre && sotto.length ? [sotto.join(' ')] : []), ...(c.leggendaria ? ['Leggendaria'] : []), ...(c.iniziale ? ['Iniziale'] : [])].join(' · '); const lt = largo(tipo.toUpperCase(), 'forte') * 17 + tipo.length * 0.9;
@@ -93,7 +107,7 @@ export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
     <div class="c-pillola" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q}"><span>${icona(pillola[1])}${pillola[0]}</span>${c.leggendaria ? `<em class="c-corona" title="Leggendaria">${icona('Leggendaria')}</em>` : ''}</div>
     ${v ? `<div class="c-valori" style="top:${(cima / 7).toFixed(2)}%">${v}</div>` : ''}
     <div class="c-tipo" style="top:${((giu + 15) / 7).toFixed(2)}%;font-size:${(Math.min(17, 17 * COLONNA / lt) / 20).toFixed(3)}em"><span>${pulisci(tipo)}</span></div>
-    <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${html}</div></div>`;
+    <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${pagina(testo)}</div></div>`;
   return d;
 }
 export { EL, haIcona };

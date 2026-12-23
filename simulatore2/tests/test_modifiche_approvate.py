@@ -18,14 +18,10 @@ from test_carte_nuove import NUOVE
 from test_carte_sangue_23 import SANGUE
 
 CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2")
-TESTI = {"Big EB 7600", "Omino divertente", "Pianura lancinante", "Fiume di sangue"}
-TESTI_REGOLAMENTO = {"Obliterare", "Necronegoziare", "Manipolazione", "Becchino Benson", "Miracolo", "Banca di mana",
-                     "Banca della memoria", "Omino obeso", "Giocattolo eterno", "Kit di disassemblaggio", "Landa Laida"}
-KEYWORD_SPIEGATE = {"Re omino"}                # il testo spiegava per intero Comitato (7.2)
-# Ritocchi del 23 dicembre: Duplodiota e Lilla oscuro cambiano solo il costo, gli altri il testo.
+# Duplodiota e Lilla oscuro costano diversamente dal 23 dicembre. I testi sono stati riscritti più corti lo stesso giorno: che
+# dicano al motore le stesse cose di prima lo controlla test_testi_e_motore.py.
 COSTI_23 = {"Duplodiota": {"Generico": 2}, "Lilla oscuro": {"Botanico": 2}}
-TESTI_23 = {"Spinomostro", "Bonosmaitropekia", "Draghetto del frutteto", "Taglio viperico", "Casa fungo"}
-RIPETE_PRODUZIONE = {"Ominopoli", "Frutteto del tutto", "Sentiero dei miracoli"}
+RIPETE_PRODUZIONE = {"Frutteto del tutto", "Sentiero dei miracoli"}
 
 
 def mazzo(radura="Radura", altri=("Praterie",)):
@@ -70,10 +66,7 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
     for nome, c in atteso.items():
         if nome != c.nome:                                  # un alias: la carta è già controllata col suo nome
             continue
-        ora = CARTE[nome]
-        if c.nome in TESTI | RIPETE_PRODUZIONE | TESTI_REGOLAMENTO | KEYWORD_SPIEGATE | TESTI_23:
-            assert ora.testo != c.testo
-            ora = dataclasses.replace(ora, testo=c.testo)
+        ora = dataclasses.replace(CARTE[nome], testo=c.testo)
         if c.nome in COSTI_23:
             assert ora.costo == COSTI_23[c.nome] != c.costo
             ora = dataclasses.replace(ora, costo=c.costo)

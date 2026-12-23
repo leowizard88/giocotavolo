@@ -91,8 +91,9 @@ def test_alias_porta_agli_stessi_effetti(registro_pulito):
 
 
 def test_creature_senza_abilita(registro_pulito):
-    """Le 6 creature con solo keyword giocano con le statistiche, senza registrare niente."""
-    senza = ["Sismocronimetro alato", "Ragno delle fogne", "Omino vampiro", "Cervo felice", "Cavaliere di Dyo", "Drugo"]
+    """Le 7 creature con solo keyword giocano con le statistiche, senza registrare niente."""
+    senza = ["Sismocronimetro alato", "Ragno delle fogne", "Omino vampiro", "Cervo felice", "Cavaliere di Dyo", "Drugo",
+             "Omino fantasma"]
     assert {n for n, c in CARTE.items() if c.tipo == "Creatura" and c.solo_keyword} == set(senza)
     for nome in senza:
         e = effetti_di(nome, CARTE)

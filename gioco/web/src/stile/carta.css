@@ -29,5 +29,8 @@
 .targhetta.su .n{fill:#a9e28c}.targhetta.giu .n{fill:#ff9c86}
 .c-tipo{left:10.2%;right:10.2%;padding-bottom:.4em;border-bottom:.08em solid #cfae83}
 .c-tipo span{display:block;white-space:nowrap;font-weight:800;letter-spacing:.053em;text-transform:uppercase;color:#6d4736}
-.c-testo{left:10.2%;right:10.2%;bottom:6.2%}.c-testo>div{position:absolute;inset:0;font-weight:500;line-height:1.17;text-wrap:pretty}
-.c-testo .riga{display:block}.c-testo .riga+.riga{margin-top:.3em}.c-testo b,.c-testo .kw{font-style:normal;font-weight:800;color:#1b1412}
+/* il testo sta al centro del riquadro, giustificato, con l'ultima riga al centro; gli elenchi hanno un rombo e il rientro */
+.c-testo{left:10.2%;right:10.2%;bottom:6.2%}.c-testo>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font-weight:500;line-height:1.17;text-align:justify;text-align-last:center;text-wrap:wrap;hyphens:manual}
+.c-testo .riga{display:block}.c-testo>div>*+*,.c-testo .riga+.riga{margin-top:.3em}
+.c-testo .lista{align-self:center;max-width:100%}.lista .riga{position:relative;padding-left:.95em;text-align-last:left}.lista .riga::before{content:'';position:absolute;left:.2em;top:.45em;width:.33em;height:.33em;background:#8a5236;transform:rotate(45deg)}
+.c-testo .detto{font-family:'Alegreya',serif;font-style:italic;font-weight:500}.c-testo b,.c-testo .kw{font-style:normal;font-weight:800;color:#1b1412}

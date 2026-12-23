@@ -19,7 +19,7 @@ ATTESI = [
     ("Miracolo", "con costo totale 3 o inferiore"), ("Banca di mana", "Alla fine del turno avversario, conserva"),
     ("Banca della memoria", "Alla fine del turno avversario, conserva"),
     ("Omino obeso", "Alla fine del turno avversario, se questa creatura è scoperta"),
-    ("Giocattolo eterno", "crea un token Miracolo nel Reliquiario"),
+    ("Giocattolo eterno", "• 1: crea un token Miracolo."),
     ("Giocattolo eterno", "la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario"),
     ("Landa Laida", "Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1."),
 ]
@@ -57,6 +57,32 @@ def test_6_11_nessuna_magia_oggetto_resta_nel_reliquiario():
         abilita.gioca_magia(p, 0, CARTE[n], extra=[CARTE["Maiale"]] * 2 if "scarta due carte" in CARTE[n].testo else None)
         risolvi_cima(p)
         assert not g.reliquiario and CARTE[n] in g.cimitero, n
+
+
+# Frasi che una regola dice già per tutte le carte: 6.3, 6.14, 6.16, 7.19, 6.9, 3.14, 3.5, 4.10.
+INUTILI = ["(in qualunque momento)", "più volte)", "Poi questa carta va al cimitero", "se non paghi", "Mantenimento normale",
+           "non si risolve", "Non occupa slot", "non scende sotto 0", "in quel Terreno", "Se lo fai", "coperta da questa Struttura",
+           "Piazzala su una lane"]
+
+
+@pytest.mark.parametrize("frase", INUTILI)
+def test_nessuna_carta_ripete_una_regola_generale(frase):
+    assert [n for n, c in CARTE.items() if frase in c.testo] == []
+
+
+def test_gli_elenchi_sono_puntati_e_ogni_punto_e_una_frase():
+    """Un elenco: una riga che finisce con i due punti, poi almeno due punti su righe proprie. Una riga senza punto lo chiude."""
+    for n, c in CARTE.items():
+        righe = c.testo.split("\n")
+        assert all(r == r.strip() and r for r in righe) and "•" not in righe[0] and "  " not in c.testo, n
+        assert all("•" not in r[1:] for r in righe), n
+        punti = [i for i, r in enumerate(righe) if r.startswith("• ")]
+        if not punti:
+            assert len(righe) == 1, n
+            assert not any(x in c.testo for x in ("scegli uno", "Scegli uno", "scegli:", "; oppure", "(1)")), n
+            continue
+        assert punti == list(range(punti[0], punti[-1] + 1)) and len(punti) > 1 and righe[punti[0] - 1].endswith(":"), n
+        assert all(righe[i].endswith(".") for i in punti), n
 
 
 @pytest.mark.parametrize("vecchia", ["Counter —", "costo convertito", "a destra"])
