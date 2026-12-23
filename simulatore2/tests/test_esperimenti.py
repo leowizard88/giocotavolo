@@ -168,7 +168,7 @@ def test_diagnosi_carta_rotta():
     carte = dict(CARTE)
     carte["Gigante finto"] = _carta_finta("Gigante finto", 10, 10, {"Generico": 1})
     mazzo = _mazzo_con("Gigante finto")
-    ab = ab_carta("Gigante finto", mazzo, [mazzo_starter("Sangue")], carte, 20, IARapida, processi=1)
+    ab = ab_carta("Gigante finto", mazzo, [mazzo_starter("Sangue")], carte, 160, IARapida, processi=1)
     seg = diagnosi(DatiDiagnosi(esiti=[], ab_carte={"Gigante finto": [ab]}))
     rotte = [s for s in seg if s.tipo == "rotta" and s.oggetto == "Gigante finto"]
     assert rotte and rotte[0].numeri["differenza"] >= 10

@@ -6,16 +6,16 @@
    "Boschi di sempricerna": 1,
    "Campi giurati": 1,
    "Campo agricolo": 1,
+   "Frutteto del tutto": 1,
    "Lande di cemento": 1,
    "Serra di Yuva": 1,
-   "Bonosmaitropekia": 4,
+   "Cannibale di pietra": 4,
    "Duplodiota": 4,
    "Grande uomo verdura": 4,
    "Maiale": 4,
    "Mecenate erbivoro": 4,
-   "Spinomostro": 1,
    "Confinamento": 4,
-   "Lillà oscuro": 1,
+   "Florealizzazione": 1,
    "Organigramma della disperazione": 4,
    "Richiamo della natura": 4
   }
@@ -24,42 +24,45 @@
   "terreno": "Radura",
   "carte": {
    "Radura": 1,
-   "Cava di cristalloidi": 1,
+   "Agorà dell'agape": 1,
    "Città del risentimento": 1,
+   "Frutteto del tutto": 1,
    "Lago di ghiacciavite": 1,
    "Lande di cemento": 1,
    "Monti dei miracoli": 1,
    "Sentiero dei miracoli": 1,
+   "Cannibale di pietra": 4,
    "Drago volante dei novi pensieri": 4,
    "Duplodiota": 4,
-   "Soldato di pietra": 4,
-   "Testuggine temporale": 1,
-   "Torturatore di Valdiria": 4,
-   "Carnificazione": 4,
+   "Fantasma della spazzatura": 4,
+   "Omino blu": 4,
+   "Torturatore di Valdiria": 2,
    "Confinamento": 4,
-   "Inciampare": 4,
-   "Obliterare": 4
+   "Obliterare": 2,
+   "Organigramma della disperazione": 4
   }
  },
  "Sangue": {
   "terreno": "Radura",
   "carte": {
    "Radura": 1,
+   "Campi di fango": 1,
    "Caveau sinistro": 1,
    "Cittadella d'argento": 1,
    "Fiume di sangue": 1,
    "Frutteto del tutto": 1,
    "Pianura lancinante": 1,
    "Purghe di Porcupine": 1,
-   "Cannibale di pietra": 4,
+   "Castello soffrire": 1,
+   "Villa Morte": 1,
+   "Aborto ambulante": 4,
    "Don Gately": 4,
    "Esiliatore": 4,
    "Ragno delle fogne": 4,
    "Yurakren": 4,
    "Zorakren": 4,
    "Amuleto spinato": 4,
-   "Aborto ambulante": 4,
-   "Pira di Zusan": 1
+   "Valanga di sangue": 2
   }
  },
  "Luce": {
@@ -67,21 +70,25 @@
   "carte": {
    "Radura": 1,
    "Dreamland Deponia": 1,
+   "Frutteto del tutto": 1,
    "Grande tempio di Akranos": 1,
    "Lande di cemento": 1,
+   "Luria": 1,
    "Sentiero dei miracoli": 1,
    "Via Boiardo 27": 1,
    "Cattedrale di Golash": 1,
+   "Chiesa diroccata": 1,
    "Akranos sovrano dei cieli": 1,
-   "Duplodiota": 4,
-   "Paladino di Combrance": 4,
+   "Cavaliere di Dyo": 3,
+   "Fante luriano": 4,
+   "Liberatore di Golash": 2,
+   "Paladino di Combrance": 1,
    "Paladino di Golash": 4,
+   "Prete di Golash": 3,
    "Religioso": 4,
-   "Akranos impazzirà": 4,
    "Ciao!": 4,
-   "Confinamento": 4,
-   "Granaio": 1,
-   "Predicatore": 3
+   "Confinamento": 2,
+   "Serenizzare": 2
   }
  },
  "Meccanico": {
@@ -89,20 +96,22 @@
   "carte": {
    "Radura": 1,
    "Big EB 7600": 1,
+   "Cittadella d'argento": 1,
    "Lago di pesci titanio": 1,
    "Lande di cemento": 1,
    "Ponte sconveniente": 1,
+   "Sentiero dei miracoli": 1,
+   "Sito Test Mine Radnite": 1,
    "Yorkweather City": 1,
+   "Fonderia BioTech": 1,
    "Areoplanino di carta di lame": 4,
    "Cannibale di pietra": 4,
-   "Duplodiota": 4,
+   "Duplodiota": 3,
    "Omino cannuccia": 4,
    "Omino di cioccolata": 4,
+   "Soldato di pietra": 3,
    "Confinamento": 4,
-   "Mina a elettroni Zap": 4,
-   "Fonderia BioTech": 1,
-   "Ingegnere": 4,
-   "Bulloni a sorpresa": 1
+   "Mina a elettroni Zap": 4
   }
  },
  "Omini": {
@@ -118,14 +127,15 @@
    "Lago di pesci titanio": 1,
    "Serra di Yuva": 1,
    "Cannibale di pietra": 4,
-   "Omino blu": 4,
    "Omino cannuccia": 1,
    "Omino del bene": 4,
    "Omino del male": 4,
-   "Omino divertente": 4,
+   "Omino fantasma": 4,
    "Omino obeso": 1,
+   "Omino pazzo": 2,
    "Re omino": 4,
    "Confinamento": 4,
+   "Macina omini": 2,
    "Ripristino del Paesaggio": 1
   }
  }
