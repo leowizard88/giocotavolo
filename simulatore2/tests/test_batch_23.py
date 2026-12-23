@@ -1,7 +1,7 @@
 """Gli effetti cambiati dall'autore il 23 dicembre 2026 (batch per la 1.1.0, con mazzi da 40 carte)."""
 import pytest
 
-from aiuti import CARTE
+from aiuti import CARTE, viaggia
 from paesaggio.azioni import applica, azioni_legali
 from paesaggio.config import FormatoPartita
 from paesaggio.eventi import Evento, emetti
@@ -318,3 +318,48 @@ def test_costi_valori_e_terreni_della_lista():
     assert {n: (CARTE[n].attacco, CARTE[n].vita) for n in CORPI} == CORPI
     assert {n: (CARTE[n].produzione, CARTE[n].slot) for n in TERRENI} == TERRENI
     assert CARTE["Paura"].tipo == "Magia normale" and "Rapida" not in CARTE["Paura"].testo
+
+
+# ---- casi del regolamento non coperti dalle prove di sopra ----
+
+def _in_villa_morte(p, turni):
+    cr = crea(p, 0, 0, "Drugo")
+    s = struttura(p, 0, 0, "Villa Morte", cr)
+    cr.dati["turni_coperta"] = turni
+    return cr, s, attacco(cr), vita_massima(cr)
+
+
+def test_7_25_il_patto_si_completa_anche_uscendo_con_viaggiare():
+    p = tavolo()
+    cr, _, a, v = _in_villa_morte(p, 2)
+    cr.keyword.add("Viaggiare")
+    viaggia(p, 0, cr, 1)
+    assert cr.coperta_da is None and cr.lane == 1
+    assert keyword.ha_keyword(cr, "Trascendenza") and (attacco(cr), vita_massima(cr)) == (a + 1, max(1, v - 1))
+
+
+def test_7_25_se_villa_morte_cade_dopo_i_2_turni_niente_riduzione_e_niente_premio():
+    p = tavolo()
+    cr, s, a, v = _in_villa_morte(p, 2)
+    campo._cade(p, s)
+    assert cr.coperta_da is None and not keyword.ha_keyword(cr, "Trascendenza")
+    assert (attacco(cr), vita_massima(cr)) == (a, v)
+
+
+def test_3_5_due_bisturi_non_si_cumulano_e_non_toccano_chi_non_ha_generico():
+    p = tavolo()
+    reliquia(p, "Macinatore")
+    p.giocatori[0].mano = [CARTE["Legge caldaica"], CARTE["Osservare il noumeno"]]         # 3 Mente 1 Generico, 6 Mente
+    gioca(p, "Bisturi di mana")
+    gioca(p, "Bisturi di mana")
+    assert _costa(p, "Legge caldaica", Mente=3) and not _costa(p, "Legge caldaica", Mente=2)
+    assert not _costa(p, "Osservare il noumeno", Mente=5)
+
+
+def test_8_13_carnificazione_toglie_anche_la_sospensione():
+    p = tavolo()
+    cr = crea(p, 1, 0, "Drugo")
+    keyword.sospendi(p, cr, 2)
+    assert "Sospesa" in cr.stati
+    gioca(p, "Carnificazione")
+    assert "Sospesa" not in cr.stati and not cr.counter.get("Sospensione")
