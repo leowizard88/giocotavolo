@@ -121,7 +121,10 @@ export class Partita {
   }
 
   // ---- stato sullo schermo ----
-  async aggiorna(v) { this.vista = v; this.hud(v); this.allineaMano(v.giocatori[this.io].mano); await this.t.applica(v); this.rifaiSegni(); }
+  /* 5.7 e 7.35: chi viene Sospeso smette di attaccare. Il motore non lo annuncia, quindi si vede dal confronto con la vista di prima */
+  appenaSospese(prima, v) { const sospese = (x) => new Set(x ? x.giocatori.flatMap((g) => g.lane.flatMap((l) => l.creature.filter((c) => c.stati?.includes('Sospesa')).map((c) => c.uid))) : []); const p = sospese(prima); return [...sospese(v)].filter((u) => !p.has(u)); }
+
+  async aggiorna(v) { for (const u of this.appenaSospese(this.vista, v)) { this.frecce.togli('n' + u); this.t.accendi(u, null); this.numeroSu(u, 'Sospesa!'); } this.vista = v; this.hud(v); this.allineaMano(v.giocatori[this.io].mano); await this.t.applica(v); this.rifaiSegni(); }
   lato(g, s) { const l = this.q(g === this.io ? '.mio' : '.nemico'); return s ? l.querySelector(s) : l; }
   centro(e) { const b = e.getBoundingClientRect(), r = this.r.getBoundingClientRect(); return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 }; }
   schermoDi(uid) { const p = this.t.puntoDi(uid, 0.55); if (p) return this.t.schermo(p); const e = this.r.querySelector(`[data-uid="${uid}"]`); return e ? this.centro(e) : null; }
