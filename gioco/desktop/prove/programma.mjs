@@ -26,6 +26,8 @@ function esce(versione, cambia) {
 const conVersione = (v) => (t) => { const n = t.split(`versione:"${base.versione}",data:`); assert.equal(n.length, 2, 'non trovo la versione dentro gioco.js'); return n.join(`versione:"${v}",data:`); };
 
 // ---- aprire e chiudere ----
+/* il server del gioco può essere spento: allora il gioco nasconde gli account e va avanti. È l'unica richiesta che può non riuscire */
+const SERVER = /'(https:\/\/[^']+)'/.exec(fs.readFileSync(path.join(QUI, '../web/src/gioco/server.js'), 'utf8'))[1];
 const errori = []; let figlio, browser, p;
 /* SENZA_3D=1: per le macchine senza scheda grafica (i Mac Intel di GitHub). WebGL risponde a tutto e non disegna niente: si prova
    tutto il resto, cioè installazione, motore, partita, aggiornamenti e salvataggi. */
@@ -36,7 +38,7 @@ async function apri() {
   const fine = Date.now() + 60000; for (;;) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); break; } catch (e) { if (Date.now() > fine || figlio.exitCode !== null) throw new Error('Il programma non si è aperto.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 300)); } }
   for (;;) { p = browser.contexts()[0]?.pages().find((x) => x.url().startsWith('gioco://')); if (p) break; if (Date.now() > fine) throw new Error('La finestra non ha aperto il gioco.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 200)); }
   if (senza3D) { await p.context().addInitScript(graficaFinta); await p.reload(); }
-  p.on('pageerror', (e) => errori.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errori.push(m.text()); });
+  p.on('pageerror', (e) => errori.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !m.location().url.startsWith(SERVER + '/vivo')) errori.push(m.text()); });
 }
 async function chiudi() { const f = figlio; await p.evaluate(() => { setTimeout(() => window.close(), 50); }); const uscito = await Promise.race([new Promise((r) => (f.exitCode !== null ? r(true) : f.once('exit', () => r(true)))), new Promise((r) => setTimeout(() => r(false), 15000))]); await browser.close().catch(() => {}); if (!uscito) { f.kill(); throw new Error('Il programma non si chiude.'); } }
 const pronto = () => p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu .agg'), null, { timeout: 60000 }).then(() => p.evaluate(() => window.PAESAGGIO.pronto.then((c) => c.carte.length)));
