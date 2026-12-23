@@ -601,7 +601,7 @@ Reliquia. Attivata — Manda questa carta al cimitero: sposta una creatura bersa
 ### Arciere di mais
 Creatura · Arciere · 2 Botanico, 1 Generico 2/1 · stato: definitiva
 
-Non può attaccare la lane centrale: da lì attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale.
+Non può attaccare la lane centrale: dal centro attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale.
 
 ### Studioso generico
 Creatura · Studioso · 1 Mente, 1 Generico 1/1 · stato: definitiva

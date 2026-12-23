@@ -1684,7 +1684,7 @@
    "slot_struttura": 0,
    "sottotipo": "Arciere",
    "difensiva": false,
-   "testo": "Non può attaccare la lane centrale: da lì attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale.",
+   "testo": "Non può attaccare la lane centrale: dal centro attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale.",
    "alias": [],
    "stato": "definitiva"
   },

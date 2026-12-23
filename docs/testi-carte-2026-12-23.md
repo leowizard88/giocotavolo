@@ -2,7 +2,7 @@
 
 Gli effetti non cambiano: ciò che il motore legge nei testi è congelato in `simulatore2/tests/test_testi_e_motore.py`, e le partite a
 seme fisso con i testi di prima e con quelli nuovi finiscono identiche: 1.000 nella prima passata, 500 nella seconda. In tutto da
-48.675 a 37.617 caratteri, 229 carte su 303.
+48.675 a 37.622 caratteri, 229 carte su 303.
 
 Che cosa è stato tolto e quale regola lo dice già:
 
@@ -111,7 +111,7 @@ all'avversario. Corretto, con una prova.
 | Sala studi | Studia Trascendenza e Dolore — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Dolore in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1. | Studia — Dopo lo studio la creatura coperta acquisisce Trascendenza e Dolore. Uno Studioso ottiene anche un counter +1/+1. |
 | Biblioliblioteca | Studia Trascendenza e Risveglio — Una creatura coperta da questa Struttura non può uscire finché non ha completato 2 turni di studio; quando esce dopo aver completato lo studio, guadagna Trascendenza e Risveglio in modo permanente. Uno Studioso che completa lo studio ottiene anche un counter +1/+1. | Studia — Dopo lo studio la creatura coperta acquisisce Trascendenza e Risveglio. Uno Studioso ottiene anche un counter +1/+1. |
 | Trasmigratore | Reliquia. Attivata (in qualunque momento) — Manda questa carta al cimitero: sposta una creatura bersaglio che controlli in un'altra tua lane legale. La creatura si scopre. | Reliquia. Attivata — Manda questa carta al cimitero: sposta una creatura bersaglio che controlli in un'altra tua lane legale; si scopre. |
-| Arciere di mais | Può attaccare solo la propria lane se è in una lane laterale, oppure una lane laterale se è nella lane centrale. Non può mai attaccare la lane centrale. Un attaccante avversario nella lane centrale può attaccare questa creatura in una lane laterale invece della lane centrale. | Non può attaccare la lane centrale: da lì attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale. |
+| Arciere di mais | Può attaccare solo la propria lane se è in una lane laterale, oppure una lane laterale se è nella lane centrale. Non può mai attaccare la lane centrale. Un attaccante avversario nella lane centrale può attaccare questa creatura in una lane laterale invece della lane centrale. | Non può attaccare la lane centrale: dal centro attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale. |
 | Studioso generico | Viaggiare — Attivata (una volta per turno) — Sposta questa creatura in un'altra tua lane legale; si scopre. Continuo — Se ha completato uno Studio, ha un counter +1/+1 (già applicato all'uscita dalla Struttura di studio). | Viaggiare. Continuo — Quando completa uno Studio ottiene un counter +1/+1. |
 | Globo della piramide | Reliquia. Mantenimento normale: 1 vita; se non paghi, distruggi questa carta. Continuo — Nessuna creatura può attaccare. | Reliquia. Mantenimento: 1 vita. Continuo — Nessuna creatura può attaccare. |
 | Cava di cristalloidi | Innesco — Ogni volta che l'avversario pesca una carta, puoi spendere 2 conoscenze. Se lo fai, pesca una carta. Questa pesca non innesca altre Cave. | Innesco — Ogni volta che l'avversario pesca una carta, puoi spendere 2 conoscenze per pescare una carta. Questa pesca non innesca altre Cave. |
