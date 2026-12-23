@@ -1,18 +1,19 @@
 // Prova il programma vero, costruito o installato, dall'apertura a un aggiornamento:
 //   node prove/programma.mjs [eseguibile] [cartella delle foto]      senza eseguibile usa Electron sui file di questa cartella
+//   ANDROID=app.apk node prove/programma.mjs - [foto]                 l'app per Android, su un telefono (vero o emulato) collegato ad adb
 // Un sito finto offre prima una versione buona, poi una rotta. Niente qui tocca il sito vero né i dati di chi gioca.
 import { graficaFinta } from './grafica-finta.mjs';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { _android, chromium } from 'playwright-core';
 const QUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), richiedi = createRequire(import.meta.url), { impacchetta } = richiedi('../pacco.cjs');
-const programma = process.argv[2] ? path.resolve(process.argv[2]) : richiedi('electron'), foto = process.argv[3] ? path.resolve(process.argv[3]) : null; if (foto) fs.mkdirSync(foto, { recursive: true });
+const APK = process.env.ANDROID, ATTESA = APK ? 240000 : 60000, programma = APK ? null : process.argv[2] ? path.resolve(process.argv[2]) : richiedi('electron'), foto = process.argv[3] ? path.resolve(process.argv[3]) : null; if (foto) fs.mkdirSync(foto, { recursive: true });
 const lavoro = fs.mkdtempSync(path.join(os.tmpdir(), 'paesaggio-prova-')), base = JSON.parse(fs.readFileSync(path.join(QUI, 'costruito/gioco.json'), 'utf8')), V = base.versione.split('.').map(Number), dopo = (n) => `${V[0]}.${V[1]}.${V[2] + n}`;
 
 // ---- il sito finto ----
@@ -32,18 +33,31 @@ const errori = []; let figlio, browser, p;
 /* SENZA_3D=1: per le macchine senza scheda grafica (i Mac Intel di GitHub). WebGL risponde a tutto e non disegna niente: si prova
    tutto il resto, cioè installazione, motore, partita, aggiornamenti e salvataggi. */
 const senza3D = !!process.env.SENZA_3D;
+/* sul telefono: stessa pagina e stesse prove, ma si apre, si chiude e si torna indietro come farebbe una persona */
+const APP = 'it.paesaggio.gioco', adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', timeout: 120000 }), tasto = (k) => adb('shell', 'input', 'keyevent', k), dorme = (ms) => new Promise((r) => setTimeout(r, ms)); let telefono;
+const davanti = () => /ResumedActivity.*it\.paesaggio\.gioco/.test(adb('shell', 'dumpsys', 'activity', 'activities'));
+async function apriTelefono() {
+  if (!telefono) { telefono = (await _android.devices())[0]; assert.ok(telefono, 'nessun telefono collegato'); telefono.setDefaultTimeout(ATTESA); adb('install', '-r', APK); adb('reverse', `tcp:${server.address().port}`, `tcp:${server.address().port}`); }
+  adb('shell', 'am', 'start', '-W', '-n', APP + '/.Schermo', '--es', 'aggiornamenti', `http://localhost:${server.address().port}/aggiornamento.json`, '--ei', 'guardia', '60000'); p = await (await telefono.webView({ pkg: APP })).page(); p.setDefaultTimeout(ATTESA);
+  figlio = { detto: () => adb('logcat', '-d', '-t', '400', 'Paesaggio:V', 'chromium:V', 'AndroidRuntime:E', 'cr_*:W', '*:S'), kill() {} };
+}
+/* dal menu: Indietro due volte esce. La memoria della pagina si scrive poco dopo, quindi si aspetta prima di chiudere il processo */
+async function chiudiTelefono() { if (await p.evaluate(() => !!document.querySelector('.schermo .dietro'))) { tasto('KEYCODE_BACK'); await p.waitForSelector('.menu .agg', { timeout: 20000 }); } tasto('KEYCODE_BACK'); await dorme(700); assert.ok(davanti(), 'un solo Indietro non deve chiudere il gioco'); tasto('KEYCODE_BACK'); await dorme(8000); assert.ok(!davanti(), 'due Indietro devono chiudere il gioco'); adb('shell', 'am', 'force-stop', APP); }
 async function apri() {
+  if (APK) await apriTelefono(); else await apriComputer();
+  if (senza3D) { await p.context().addInitScript(graficaFinta); await p.reload(); }
+  p.on('pageerror', (e) => errori.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !m.location().url.startsWith(SERVER + '/vivo')) errori.push(m.text()); });
+}
+async function apriComputer() {
   const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: process.env.PAESAGGIO_GUARDIA || '40000' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let detto = ''; figlio.stdout.on('data', (d) => { detto += d; }); figlio.stderr.on('data', (d) => { detto += d; }); figlio.detto = () => detto;
   const fine = Date.now() + 60000; for (;;) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); break; } catch (e) { if (Date.now() > fine || figlio.exitCode !== null) throw new Error('Il programma non si è aperto.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 300)); } }
   for (;;) { p = browser.contexts()[0]?.pages().find((x) => x.url().startsWith('gioco://')); if (p) break; if (Date.now() > fine) throw new Error('La finestra non ha aperto il gioco.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 200)); }
-  if (senza3D) { await p.context().addInitScript(graficaFinta); await p.reload(); }
-  p.on('pageerror', (e) => errori.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !m.location().url.startsWith(SERVER + '/vivo')) errori.push(m.text()); });
 }
-async function chiudi() { const f = figlio; await p.evaluate(() => { setTimeout(() => window.close(), 50); }); const uscito = await Promise.race([new Promise((r) => (f.exitCode !== null ? r(true) : f.once('exit', () => r(true)))), new Promise((r) => setTimeout(() => r(false), 15000))]); await browser.close().catch(() => {}); if (!uscito) { f.kill(); throw new Error('Il programma non si chiude.'); } }
-const pronto = () => p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu .agg'), null, { timeout: 60000 }).then(() => p.evaluate(() => window.PAESAGGIO.pronto.then((c) => c.carte.length)));
+async function chiudi() { if (APK) return chiudiTelefono(); const f = figlio; await p.evaluate(() => { setTimeout(() => window.close(), 50); }); const uscito = await Promise.race([new Promise((r) => (f.exitCode !== null ? r(true) : f.once('exit', () => r(true)))), new Promise((r) => setTimeout(() => r(false), 15000))]); await browser.close().catch(() => {}); if (!uscito) { f.kill(); throw new Error('Il programma non si chiude.'); } }
+const pronto = () => p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu .agg'), null, { timeout: ATTESA }).then(() => p.evaluate(() => window.PAESAGGIO.pronto.then((c) => c.carte.length)));
 const scatta = async (n) => { if (foto) await p.screenshot({ path: path.join(foto, n + '.jpg'), type: 'jpeg', quality: 60, timeout: 60000 }).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); };
-const quadro = (re) => p.waitForFunction((s) => new RegExp(s).test(document.querySelector('.quadro-v')?.innerText || ''), re.source, { timeout: 60000 });
+const quadro = (re) => p.waitForFunction((s) => new RegExp(s).test(document.querySelector('.quadro-v')?.innerText || ''), re.source, { timeout: ATTESA });
 const versione = () => p.evaluate(() => window.PROGRAMMA.versione); const T0 = Date.now(), passo = (t) => console.log('ok ', `${((Date.now() - T0) / 1000).toFixed(0)} s`.padStart(6), t); const premi = (s) => p.evaluate((x) => document.querySelector(x).click(), s);
 
 try {
@@ -53,12 +67,12 @@ try {
   await p.evaluate(() => localStorage.setItem('paesaggio.mazzi', JSON.stringify([{ id: 'prova', nome: 'Il mio mazzo', carte: ['Radura'], terreno: 'Radura' }])));
   await p.waitForSelector('.menu .agg.nuovo', { timeout: 20000 }); await scatta('1-menu'); passo('sul menu compare il segnale della versione nuova');
   await premi('.menu .agg'); await quadro(/È uscita la/); await scatta('2-aggiornamenti'); await premi('[data-f=scarica]'); await quadro(/è pronta/); passo(`scaricata la ${dopo(1)}: ${(presi / 1e6).toFixed(2)} MB invece di ${(rete[`/${dopo(1)}.bin`].length / 1e6).toFixed(0)}`); assert.ok(presi < 3e6);
-  await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: 60000 }); passo('la versione nuova si sta aprendo'); await pronto(); await p.waitForFunction(() => /Novità della/.test(document.querySelector('.foglio')?.innerText || ''), null, { timeout: 60000 }); await scatta('3-dopo'); passo('riaperto con la versione nuova, e racconta le novità');
+  await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: ATTESA }); passo('la versione nuova si sta aprendo'); await pronto(); await p.waitForFunction(() => /Novità della/.test(document.querySelector('.foglio')?.innerText || ''), null, { timeout: ATTESA }); await scatta('3-dopo'); passo('riaperto con la versione nuova, e racconta le novità');
   assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('il mazzo salvato è rimasto');
   await premi('.foglio .opz'); await premi('.menu .agg'); await quadro(/Hai l’ultima versione/); passo('ora dice che è l’ultima');
 
   esce(dopo(2), () => 'throw new Error("versione rotta apposta");'); await premi('[data-f=cerca]'); await quadro(/È uscita la/); await premi('[data-f=scarica]'); await quadro(/è pronta/); errori.length = 0; await premi('[data-f=applica]');
-  await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(2), { timeout: 30000 }); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v && window.PAESAGGIO, dopo(1), { timeout: 120000 }); await pronto(); assert.ok(errori.every((e) => /rotta apposta/.test(e)), errori.join('\n')); errori.length = 0; passo('una versione che non parte lascia da sola il posto a quella di prima');
+  await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(2), { timeout: ATTESA / 2 }); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v && window.PAESAGGIO, dopo(1), { timeout: 240000 }); await pronto(); assert.ok(errori.every((e) => /rotta apposta/.test(e)), errori.join('\n')); errori.length = 0; passo('una versione che non parte lascia da sola il posto a quella di prima');
   await premi('.menu .agg'); await quadro(/non era partita/); passo('e la scheda lo spiega');
 
   await chiudi(); await apri(); await pronto(); assert.equal(await versione(), dopo(1)); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('chiuso e riaperto: versione e mazzo ci sono ancora');
@@ -66,6 +80,7 @@ try {
   const suoni = await p.evaluate(async () => { const c = new OfflineAudioContext(2, 1, 44100), out = []; for (const f of ['tocco-1', 'colpo-forte-1', 'terreno-luce', 'vittoria']) { const r = await fetch(`suoni/${f}.mp3`); out.push(r.ok && (await c.decodeAudioData(await r.arrayBuffer())).duration > 0); } return out; });
   assert.deepEqual(suoni, [true, true, true, true]); passo('i suoni si aprono');
   const tre = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const x = g?.getExtension('WEBGL_debug_renderer_info'); return g ? g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) : null; }); console.log('    grafica:', tre); assert.ok(tre, 'manca WebGL 2'); assert.equal(tre === 'finto', senza3D);
-  await premi('.menu [data-v=ia]'); await p.waitForSelector('.scelta-ia .via', { timeout: 60000 }); await premi('.scelta-ia .via'); await p.waitForFunction(() => window.PAESAGGIO.partita?.domanda && document.querySelector('.partita canvas.tela'), null, { timeout: 150000, polling: 500 }); await p.waitForTimeout(3000); await scatta('4-partita'); passo('comincia una partita contro l’AI');
-  assert.deepEqual(errori, []); passo('nessun errore nella pagina'); await chiudi(); passo('si chiude'); console.log('TUTTO BENE');
+  await premi('.menu [data-v=ia]'); await p.waitForSelector('.scelta-ia .via', { timeout: ATTESA }); await premi('.scelta-ia .via'); await p.waitForFunction(() => window.PAESAGGIO.partita?.domanda && document.querySelector('.partita canvas.tela'), null, { timeout: 150000, polling: 500 }); await p.waitForTimeout(3000); await scatta('4-partita'); passo('comincia una partita contro l’AI');
+  assert.deepEqual(errori, []); passo('nessun errore nella pagina');
+  if (APK) { tasto('KEYCODE_BACK'); await p.waitForSelector('.velo.pausa', { timeout: 30000 }); tasto('KEYCODE_BACK'); await p.waitForFunction(() => !document.querySelector('.velo.pausa') && window.PAESAGGIO.partita, null, { timeout: 30000 }); assert.ok(davanti()); passo('Indietro apre e chiude la pausa, senza uscire dalla partita'); adb('shell', 'am', 'force-stop', APP); } else await chiudi(); passo('si chiude'); console.log('TUTTO BENE');
 } catch (e) { console.error('\nNON VA:', e.message, '\nerrori della pagina:', errori.slice(0, 5), '\n', figlio?.detto?.().slice(-2000)); await scatta('errore').catch(() => {}); figlio?.kill(); process.exitCode = 1; } finally { server.close(); server.closeAllConnections(); setTimeout(() => { try { fs.rmSync(lavoro, { recursive: true, force: true, maxRetries: 5 }); } catch { /* cartella temporanea */ } process.exit(); }, 1000); }

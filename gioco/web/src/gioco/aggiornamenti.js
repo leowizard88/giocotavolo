@@ -1,11 +1,11 @@
 // La scheda Aggiornamenti: quale versione gira, se ce n'è una nuova, scaricarla e ripartire. Nel programma per Mac e Windows
-// il lavoro lo fa window.PROGRAMMA (gioco/desktop); nel browser la pagina è sempre l'ultima e la scheda offre gli installatori.
+// e nell'app per Android il lavoro lo fa window.PROGRAMMA (gioco/desktop, gioco/android); nel browser la pagina è sempre l'ultima e la scheda offre gli installatori.
 import novita from '../dati/novita.json';
 import { el, finestra, pulisci } from './pezzi.js';
 import { confronta, peso } from './versione.js';
 
 export const VERSIONE = novita[0].versione;
-const P = window.PROGRAMMA, SITO = 'https://github.com/leowizard88/giocotavolo/releases/latest/download/', ORA = 3600e3;
+const P = window.PROGRAMMA, SITO = 'https://github.com/leowizard88/giocotavolo/releases/latest/download/', ORA = 3600e3, TELEFONO = P?.sistema === 'android';
 const A = { stato: 'fermo', info: null, passo: 0, errore: '', visto: 0 }; const ascolta = new Set();
 function cambia(x) { Object.assign(A, x); ascolta.forEach((f) => f()); }
 const guasto = (e) => cambia({ stato: 'errore', errore: e.message.replace(/^Error invoking remote method.*?: /, '') });
@@ -25,11 +25,11 @@ export function segui(f) { ascolta.add(f); return () => ascolta.delete(f); }
 const data = (d) => new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 function quadro() {
   const v = A.info?.versione; const riga = (t, d, tasti = '') => `<div class="stato-v"><b>${t}</b><p>${d}</p></div><div class="fila-tasti">${tasti}</div>`; const tasto = (k, t, c = '') => `<button class="tasto grosso ${c}" data-f="${k}"><span>${t}</span></button>`;
-  if (!P) return riga('È l’ultima versione', 'Puoi anche installare il gioco sul computer: poi si aggiorna da questa scheda.', `<a class="tasto grosso" href="${SITO}Paesaggio-Windows.exe" target="_blank" rel="noopener"><span>Per Windows</span></a><a class="tasto grosso" href="${SITO}Paesaggio-Mac.dmg" target="_blank" rel="noopener"><span>Per Mac</span></a>`);
+  if (!P) return riga('È l’ultima versione', 'Puoi anche installare il gioco: poi si aggiorna da questa scheda.', `<a class="tasto grosso" href="${SITO}Paesaggio-Windows.exe" target="_blank" rel="noopener"><span>Per Windows</span></a><a class="tasto grosso" href="${SITO}Paesaggio-Mac.dmg" target="_blank" rel="noopener"><span>Per Mac</span></a><a class="tasto grosso" href="${SITO}Paesaggio-Android.apk" target="_blank" rel="noopener"><span>Per Android</span></a>`);
   if (A.stato === 'cerco') return riga('Controllo…', 'Chiedo se è uscita una versione nuova.');
   if (A.stato === 'errore') return riga(A.errore.startsWith('Nessun aggiornamento') ? 'Niente da scaricare' : 'Non ci sono riuscito', pulisci(A.errore), tasto('riprova', 'Riprova'));
-  if (A.stato === 'nuova' && A.info.serveProgramma) return riga(`È uscita la ${v}`, 'Questa volta cambia anche il programma, quindi serve l’installatore nuovo. I tuoi mazzi restano dove sono.', tasto('installatore', 'Scarica l’installatore', 'pronto'));
-  if (A.stato === 'nuova') return riga(`È uscita la ${v}`, A.info.scartata ? 'Su questo computer non era partita, quindi è tornata la versione di prima. Puoi riprovare.' : 'Si scarica solo quello che è cambiato. I tuoi mazzi restano dove sono.', tasto('scarica', `Scarica (${peso(A.info.peso)})`, 'pronto'));
+  if (A.stato === 'nuova' && A.info.serveProgramma) return riga(`È uscita la ${v}`, TELEFONO ? 'Questa volta cambia anche l’app: scaricala e aprila, si installa sopra questa. I tuoi mazzi restano dove sono.' : 'Questa volta cambia anche il programma, quindi serve l’installatore nuovo. I tuoi mazzi restano dove sono.', tasto('installatore', TELEFONO ? 'Scarica l’app' : 'Scarica l’installatore', 'pronto'));
+  if (A.stato === 'nuova') return riga(`È uscita la ${v}`, A.info.scartata ? 'Qui non era partita, quindi è tornata la versione di prima. Puoi riprovare.' : 'Si scarica solo quello che è cambiato. I tuoi mazzi restano dove sono.', tasto('scarica', `Scarica (${peso(A.info.peso)})`, 'pronto'));
   if (A.stato === 'scarico') return riga(`Scarico la ${v}`, `<span class="barra-v"><i style="width:${Math.round(A.passo * 100)}%"></i></span><em>${Math.round(A.passo * 100)}%</em>`);
   if (A.stato === 'pronta') return riga(`La ${v} è pronta`, 'Il gioco si riapre in pochi secondi.', tasto('applica', 'Riavvia il gioco', 'pronto'));
   return riga(A.stato === 'ultima' ? 'Hai l’ultima versione' : 'Aggiornamenti', A.stato === 'ultima' ? 'Quando ne esce una nuova, sul menu compare un segnale.' : 'Guarda se è uscita una versione nuova.', tasto('cerca', 'Controlla ora'));

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Accende un telefono Android emulato sulle macchine Linux di GitHub e aspetta che sia pronto
+set -euo pipefail
+SDK=${ANDROID_HOME:?}; export PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH"; immagine="system-images;android-35;google_apis;x86_64"
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+(yes || true) | sdkmanager --licenses > /dev/null 2>&1 || true; sdkmanager --install emulator platform-tools "$immagine" > /dev/null
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; echo no | avdmanager create avd -n telefono -k "$immagine" -d pixel_6 --force > /dev/null
+nohup emulator -avd telefono -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > /tmp/emulatore.log 2>&1 &
+timeout 60 adb wait-for-device || { tail -30 /tmp/emulatore.log; exit 1; }
+for _ in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+adb shell settings put global window_animation_scale 0; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell input keyevent 82
+echo "Android $(adb shell getprop ro.build.version.release), $(adb shell getprop ro.build.type), $(adb shell dumpsys package com.google.android.webview | grep -m1 versionName | xargs)"
