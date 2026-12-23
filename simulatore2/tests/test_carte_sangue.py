@@ -303,6 +303,25 @@ def test_becchino_benson_non_rimette_chi_costa_piu_di_3():
     assert not any(c.carta.nome == "Cannibale di pietra" for c in p.giocatori[0].lane[0].creature)
 
 
+def test_becchino_benson_non_rimette_in_campo_se_stesso():
+    p = base()
+    chiesto = []
+    p.sceglie_pagare = lambda p, g, o: chiesto.append(o) or True
+    keyword.sacrifica(p, crea(p, 0, 0, "Becchino Benson"))
+    assert p.giocatori[0].lane[0].creature == [] and p.giocatori[0].vita == 22 and not chiesto
+    assert [c.nome for c in p.giocatori[0].cimitero] == ["Becchino Benson"]
+
+
+def test_becchino_benson_puo_rimettere_un_altro_becchino_e_non_offre_se_stesso():
+    p = base()
+    p.giocatori[0].cimitero += [CARTE["Becchino Benson"], CARTE["Soldato di pietra"]]
+    offerte = []
+    p.scegli = lambda p, g, tema, opz: (offerte.append(sorted(c.nome for c in opz)) or next(c for c in opz if c.nome == "Becchino Benson")) if tema == "becchino" else opz[0]
+    keyword.sacrifica(p, crea(p, 0, 0, "Becchino Benson"))
+    assert offerte == [["Becchino Benson", "Soldato di pietra"]] and nomi_in_lane(p, 0, 0) == ["Becchino Benson"]
+    assert sorted(c.nome for c in p.giocatori[0].cimitero) == ["Becchino Benson", "Soldato di pietra"]
+
+
 def test_becchino_benson_senza_pagare_non_rimette():
     p = base()
     p.giocatori[0].cimitero.append(CARTE["Soldato di pietra"])

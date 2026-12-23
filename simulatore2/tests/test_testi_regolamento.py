@@ -15,7 +15,7 @@ DATI = json.load(open(os.path.join(QUI, "..", "..", "carte-testi.json"), encodin
 
 ATTESI = [
     ("Obliterare", "Rapida — Annulla una creatura"), ("Necronegoziare", "Rapida — Annulla una Magia"),
-    ("Manipolazione", "Rapida — Annulla una Magia"), ("Becchino Benson", "con costo totale 3 o inferiore"),
+    ("Manipolazione", "Rapida — Annulla una Magia"), ("Becchino Benson", "dal tuo cimitero un'altra creatura con costo totale 3 o inferiore"),
     ("Miracolo", "con costo totale 3 o inferiore"), ("Banca di mana", "Alla fine del turno avversario, conserva"),
     ("Banca della memoria", "Alla fine del turno avversario, conserva"),
     ("Omino obeso", "Alla fine del turno avversario, se questa creatura è scoperta"),

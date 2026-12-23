@@ -213,8 +213,10 @@ def _villa_morte():
 def _becchino():
     def muore(p, cr):
         g = cr.controllore
-        opzioni = [c for c in p.giocatori[g].cimitero if c.tipo == "Creatura" and c.costo_totale <= 3
-                   and campo.lane_legali(p, g, c)]
+        altre = list(p.giocatori[g].cimitero)
+        if cr.carta in altre and not cr.token and cr.proprietario == g:       # "un'altra creatura": non la carta appena morta
+            altre.remove(cr.carta)
+        opzioni = [c for c in altre if c.tipo == "Creatura" and c.costo_totale <= 3 and campo.lane_legali(p, g, c)]
         if not opzioni or not _paga_se_vuoi(p, g, cr, {"vita": 2}):
             return
         c = abilita.scegli(p, g, "becchino", opzioni)

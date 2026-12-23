@@ -994,7 +994,7 @@ Letale.
 ### Becchino Benson
 Creatura · Non-morto · 2 Sangue, 1 Generico 1/3 · stato: definitiva
 
-Innesco — Quando muore, puoi pagare 2 vita per rimettere in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale.
+Innesco — Quando muore, puoi pagare 2 vita per rimettere in campo dal tuo cimitero un'altra creatura con costo totale 3 o inferiore, in una lane legale.
 
 ### Cubo d'erba
 Magia reliquia · 2 Botanico · stato: definitiva

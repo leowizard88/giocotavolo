@@ -3140,7 +3140,7 @@
    "slot_struttura": 0,
    "sottotipo": "Non-morto",
    "difensiva": false,
-   "testo": "Innesco — Quando muore, puoi pagare 2 vita per rimettere in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale.",
+   "testo": "Innesco — Quando muore, puoi pagare 2 vita per rimettere in campo dal tuo cimitero un'altra creatura con costo totale 3 o inferiore, in una lane legale.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
