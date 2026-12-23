@@ -7,13 +7,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { graficaFinta } from './grafica-finta.mjs';
 /* STRADA=inoltro: come fra due reti che non si vedono, si gioca solo attraverso i servizi di inoltro veri */
 const SOLO = process.env.STRADA === 'inoltro';
 const QUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), programma = process.argv[2] ? path.resolve(process.argv[2]) : createRequire(import.meta.url)('electron'), peer = process.argv[3], lavoro = fs.mkdtempSync(path.join(os.tmpdir(), 'paesaggio-rete-')), figli = [];
 async function apri(nome) {
   const porta = 9300 + Math.floor(Math.random() * 500), f = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, nome)}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: 'http://127.0.0.1:9/x.json' }, stdio: 'ignore' }); figli.push(f); const fine = Date.now() + 60000; let b, p;
   while (!p) { if (Date.now() > fine) throw new Error(nome + ' non si è aperto'); await new Promise((r) => setTimeout(r, 300)); b ??= await chromium.connectOverCDP(`http://127.0.0.1:${porta}`).catch(() => undefined); p = b?.contexts()[0]?.pages().find((x) => x.url().startsWith('gioco://')); }
-  if (peer || SOLO) await p.goto('gioco://paesaggio/?' + (SOLO ? 'soloponte' : 'peer=' + peer)); await p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu'), null, { timeout: 240000 }); await p.evaluate(() => window.PAESAGGIO.pronto.then(() => document.querySelector('.menu [data-v=rete]').click())); await p.waitForSelector('.rete .crea', { timeout: 240000 }); return p;
+  /* qui si prova la rete: due tavoli 3D disegnati dal processore occupano tutta la macchina e fanno scadere ogni attesa */
+  await p.context().addInitScript(graficaFinta); await p.goto('gioco://paesaggio/?' + (SOLO ? 'soloponte' : peer ? 'peer=' + peer : '')); await p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu'), null, { timeout: 240000 }); await p.evaluate(() => window.PAESAGGIO.pronto.then(() => document.querySelector('.menu [data-v=rete]').click())); await p.waitForSelector('.rete .crea', { timeout: 240000 }); return p;
 }
 const premi = (p, s) => p.evaluate((x) => document.querySelector(x).click(), s), gioca = (p) => p.waitForFunction(() => window.PAESAGGIO.partita && (window.PAESAGGIO.partita.domanda || window.PAESAGGIO.partita.vista), null, { timeout: 240000, polling: 500 });
 /* tutto quello che chi gioca legge in quel momento, avvisi compresi; e, con il servizio vero, se risponde a una domanda diretta */

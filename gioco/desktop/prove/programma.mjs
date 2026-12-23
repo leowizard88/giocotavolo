@@ -1,6 +1,7 @@
 // Prova il programma vero, costruito o installato, dall'apertura a un aggiornamento:
 //   node prove/programma.mjs [eseguibile] [cartella delle foto]      senza eseguibile usa Electron sui file di questa cartella
 // Un sito finto offre prima una versione buona, poi una rotta. Niente qui tocca il sito vero né i dati di chi gioca.
+import { graficaFinta } from './grafica-finta.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -29,18 +30,6 @@ const errori = []; let figlio, browser, p;
 /* SENZA_3D=1: per le macchine senza scheda grafica (i Mac Intel di GitHub). WebGL risponde a tutto e non disegna niente: si prova
    tutto il resto, cioè installazione, motore, partita, aggiornamenti e salvataggi. */
 const senza3D = !!process.env.SENZA_3D;
-const graficaFinta = () => {
-  const vera = HTMLCanvasElement.prototype.getContext, W = WebGL2RenderingContext, fatti = new WeakMap(), P = WebGL2RenderingContext.prototype;
-  const finto = (tela) => new Proxy({}, { get(_, k) {
-    if (k === 'canvas') return tela; if (k === 'drawingBufferWidth') return tela.width; if (k === 'drawingBufferHeight') return tela.height; if (typeof k === 'string' && typeof W[k] === 'number') return W[k];
-    if (typeof k !== 'string' || !(k in P)) return undefined;
-    if (k === 'getParameter') return (n) => (n === W.VERSION ? 'WebGL 2.0 finto' : n === W.SHADING_LANGUAGE_VERSION ? 'WebGL GLSL ES 3.00' : n === W.SCISSOR_BOX || n === W.VIEWPORT ? new Int32Array([0, 0, tela.width, tela.height]) : n === W.RENDERER || n === W.VENDOR ? 'finto' : 4096);
-    if (k === 'getShaderPrecisionFormat') return () => ({ precision: 23, rangeMin: 127, rangeMax: 127 }); if (k === 'getContextAttributes') return () => ({ alpha: true, antialias: true, stencil: true, depth: true }); if (k === 'getSupportedExtensions') return () => [];
-    if (/^getProgramParameter$/.test(k)) return (_p, n) => (n === W.ACTIVE_UNIFORMS || n === W.ACTIVE_ATTRIBUTES || n === W.ACTIVE_UNIFORM_BLOCKS ? 0 : true); if (k === 'getShaderParameter') return () => true; if (/InfoLog$/.test(k)) return () => ''; if (k === 'checkFramebufferStatus') return () => W.FRAMEBUFFER_COMPLETE;
-    if (/^create|^fenceSync/.test(k)) return () => ({}); if (k === 'getError') return () => 0; if (k === 'isContextLost') return () => false; if (k === 'clientWaitSync') return () => W.CONDITION_SATISFIED; if (k === 'getAttribLocation' || k === 'getUniformBlockIndex') return () => 0; return () => null;
-  } });
-  HTMLCanvasElement.prototype.getContext = function (tipo, ...a) { if (!/^webgl/.test(tipo)) return vera.call(this, tipo, ...a); if (!fatti.has(this)) fatti.set(this, finto(this)); return fatti.get(this); };
-};
 async function apri() {
   const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: process.env.PAESAGGIO_GUARDIA || '40000' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let detto = ''; figlio.stdout.on('data', (d) => { detto += d; }); figlio.stderr.on('data', (d) => { detto += d; }); figlio.detto = () => detto;
