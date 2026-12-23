@@ -165,6 +165,9 @@ jobs:
       - run: node prove/programma.mjs - foto
         working-directory: gioco/desktop
         env: { ANDROID: ../android/uscita/Paesaggio-Android.apk }
+      - name: Che cosa ha detto il telefono
+        if: always()
+        run: adb logcat -d | grep -E "chromium|Paesaggio|AndroidRuntime|it.paesaggio|EGL|GLES|lowmemory" | tail -150 | cut -c1-400
       - name: Foto nel registro
         if: always()
         working-directory: gioco/desktop

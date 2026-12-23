@@ -46,8 +46,22 @@ async function chiudiTelefono() { if (await p.evaluate(() => !!document.querySel
 async function apri() {
   if (APK) await apriTelefono(); else await apriComputer();
   if (senza3D) { await p.context().addInitScript(graficaFinta); await p.reload(); }
+  ascolta();
+}
+function ascolta() {
   p.on('pageerror', (e) => errori.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !m.location().url.startsWith(SERVER + '/vivo')) errori.push(m.text()); });
 }
+/* tornando alla versione buona l'app chiude la pagina bloccata e ne apre una nuova: la prova si ricollega a quella */
+async function segui() {
+  if (!p.isClosed()) await p.waitForEvent('close', { timeout: 200000 }); await telefono.close(); telefono = (await _android.devices())[0]; telefono.setDefaultTimeout(ATTESA);
+  p = await (await telefono.webView({ pkg: APP })).page(); p.setDefaultTimeout(ATTESA); if (senza3D) { await p.context().addInitScript(graficaFinta); await p.reload(); } ascolta();
+}
+/* che cosa sa fare la grafica di questo telefono, quanti quadri disegna e se il server del gioco si raggiunge */
+const misura = () => p.evaluate(async (server) => {
+  const g = document.createElement('canvas').getContext('webgl2'), x = g?.getExtension('WEBGL_debug_renderer_info'), mezzo = !!g?.getExtension('EXT_color_buffer_float'), prova = (n) => { const r = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, r); g.renderbufferStorageMultisample(g.RENDERBUFFER, n, g.RGBA16F, 64, 64); const b = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, b); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.RENDERBUFFER, r); return g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; };
+  let quadri = 0, va = true; const giro = () => { quadri++; if (va) requestAnimationFrame(giro); }; requestAnimationFrame(giro); await new Promise((r) => setTimeout(r, 5000)); va = false; const t = performance.now(), rete = await fetch(server + '/vivo').then((r) => r.status, (e) => e.message), c = document.querySelector('canvas');
+  return { grafica: x && g.getParameter(x.UNMASKED_RENDERER_WEBGL), mezzo, piano: g && prova(0), liscio: g && prova(4), lato: g?.getParameter(g.MAX_TEXTURE_SIZE), quadri: quadri / 5, tela: c && [c.className, c.width, c.height], persa: c?.getContext('webgl2')?.isContextLost(), schermo: [innerWidth, innerHeight, devicePixelRatio], server: rete, ms: Math.round(performance.now() - t), account: !document.querySelector('.menu .conto')?.hidden };
+}, SERVER);
 async function apriComputer() {
   const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: process.env.PAESAGGIO_GUARDIA || '40000' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let detto = ''; figlio.stdout.on('data', (d) => { detto += d; }); figlio.stderr.on('data', (d) => { detto += d; }); figlio.detto = () => detto;
@@ -66,13 +80,14 @@ try {
   assert.equal(await p.evaluate(() => typeof window.require + typeof window.process), 'undefinedundefined'); passo('la pagina non tocca il computer: solo il ponte');
   await p.evaluate(() => localStorage.setItem('paesaggio.mazzi', JSON.stringify([{ id: 'prova', nome: 'Il mio mazzo', carte: ['Radura'], terreno: 'Radura' }])));
   await p.waitForSelector('.menu .agg.nuovo', { timeout: 20000 }); await scatta('1-menu'); passo('sul menu compare il segnale della versione nuova');
+  if (APK) { console.log('    ', JSON.stringify(await misura())); await dorme(15000); await scatta('1-menu-dopo'); }
   await premi('.menu .agg'); await quadro(/È uscita la/); await scatta('2-aggiornamenti'); await premi('[data-f=scarica]'); await quadro(/è pronta/); passo(`scaricata la ${dopo(1)}: ${(presi / 1e6).toFixed(2)} MB invece di ${(rete[`/${dopo(1)}.bin`].length / 1e6).toFixed(0)}`); assert.ok(presi < 3e6);
   await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: ATTESA }); passo('la versione nuova si sta aprendo'); await pronto(); await p.waitForFunction(() => /Novità della/.test(document.querySelector('.foglio')?.innerText || ''), null, { timeout: ATTESA }); await scatta('3-dopo'); passo('riaperto con la versione nuova, e racconta le novità');
   assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('il mazzo salvato è rimasto');
   await premi('.foglio .opz'); await premi('.menu .agg'); await quadro(/Hai l’ultima versione/); passo('ora dice che è l’ultima');
 
   esce(dopo(2), () => 'throw new Error("versione rotta apposta");'); await premi('[data-f=cerca]'); await quadro(/È uscita la/); await premi('[data-f=scarica]'); await quadro(/è pronta/); errori.length = 0; await premi('[data-f=applica]');
-  await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(2), { timeout: ATTESA / 2 }); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v && window.PAESAGGIO, dopo(1), { timeout: 240000 }); await pronto(); assert.ok(errori.every((e) => /rotta apposta/.test(e)), errori.join('\n')); errori.length = 0; passo('una versione che non parte lascia da sola il posto a quella di prima');
+  await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(2), { timeout: ATTESA / 2 }); if (APK) await segui(); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v && window.PAESAGGIO, dopo(1), { timeout: 240000 }); await pronto(); assert.ok(errori.every((e) => /rotta apposta/.test(e)), errori.join('\n')); errori.length = 0; passo('una versione che non parte lascia da sola il posto a quella di prima');
   await premi('.menu .agg'); await quadro(/non era partita/); passo('e la scheda lo spiega');
 
   await chiudi(); await apri(); await pronto(); assert.equal(await versione(), dopo(1)); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('chiuso e riaperto: versione e mazzo ci sono ancora');
