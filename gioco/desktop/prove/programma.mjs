@@ -72,6 +72,8 @@ try {
 
   await chiudi(); await apri(); await pronto(); assert.equal(await versione(), dopo(1)); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('chiuso e riaperto: versione e mazzo ci sono ancora');
 
+  const suoni = await p.evaluate(async () => { const c = new OfflineAudioContext(2, 1, 44100), out = []; for (const f of ['tocco-1', 'colpo-forte-1', 'terreno-luce', 'vittoria']) { const r = await fetch(`suoni/${f}.mp3`); out.push(r.ok && (await c.decodeAudioData(await r.arrayBuffer())).duration > 0); } return out; });
+  assert.deepEqual(suoni, [true, true, true, true]); passo('i suoni si aprono');
   const tre = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const x = g?.getExtension('WEBGL_debug_renderer_info'); return g ? g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) : null; }); console.log('    grafica:', tre); assert.ok(tre, 'manca WebGL 2'); assert.equal(tre === 'finto', senza3D);
   await premi('.menu [data-v=ia]'); await p.waitForSelector('.scelta-ia .via', { timeout: 60000 }); await premi('.scelta-ia .via'); await p.waitForFunction(() => window.PAESAGGIO.partita?.domanda && document.querySelector('.partita canvas.tela'), null, { timeout: 150000, polling: 500 }); await p.waitForTimeout(3000); await scatta('4-partita'); passo('comincia una partita contro l’AI');
   assert.deepEqual(errori, []); passo('nessun errore nella pagina'); await chiudi(); passo('si chiude'); console.log('TUTTO BENE');

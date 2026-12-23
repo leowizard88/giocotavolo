@@ -1,5 +1,17 @@
 [
   {
+    "versione": "1.0.2",
+    "data": "2026-12-23",
+    "voci": [
+      "Effetti sonori rifatti da capo: 65 suoni diversi al posto di 17, quasi tutti da registrazioni di strumenti e oggetti veri.",
+      "Ogni elemento ha il suo timbro, e una creatura grande atterra più pesante di una piccola.",
+      "I colpi suonano quando arrivano davvero, dalla parte della lane in cui succede.",
+      "Tutti i pulsanti si sentono, anche quelli tondi del menu che erano muti.",
+      "Quando si usa un’abilità, la carta si illumina e si sente.",
+      "Multiplayer: se il servizio che collega i giocatori non risponde, dopo 15 secondi il gioco te lo dice invece di restare su “Apro la stanza…”."
+    ]
+  },
+  {
     "versione": "1.0.1",
     "data": "2026-12-23",
     "voci": [
