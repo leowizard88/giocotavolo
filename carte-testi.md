@@ -38,7 +38,8 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Annulla** — Parola chiave delle Magie che annullano una carta mentre viene giocata (Obliterare, Necronegoziare, Manipolazione). La carta annullata va al cimitero del proprietario senza risolversi e senza entrare in campo; i suoi effetti di entrata non scattano e i suoi costi non si rimborsano. Vedi Pila di risposta.
 - **Pila di risposta** — Quando una carta viene giocata o un'abilità attivata/innescata viene annunciata, l'avversario può rispondere con Magie rapide e token Cubo di pseudohumus legali; poi il primo giocatore può rispondere a sua volta, e così via. Le risposte si risolvono in ordine inverso (l'ultima annunciata si risolve per prima). Una carta annullata va al cimitero senza risolversi. Le Magie trappola, una volta rivelate, non sono rispondibili con Magie rapide. I costi si pagano all'annuncio e non vengono rimborsati se la carta viene annullata.
 - **Reliquia** — Magia che resta nel Reliquiario dopo essere stata giocata, finché non viene distrutta o sacrificata. Non è una creatura né una Struttura: non occupa slot e non può essere attaccata.
-- **Reliquiario** — Zona di ogni giocatore, accanto alle lane, dove restano reliquie, oggetti e token oggetto. Non è una lane: non si può attaccare e non ha un limite di carte.
+- **Magia oggetto** — Magia che dopo essersi risolta va al cimitero, come una Magia normale. Resta in campo solo se il suo testo dice «Resta in campo» (Lilla oscuro, Bisturi di mana, Cubo convertitore verde).
+- **Reliquiario** — Zona di ogni giocatore, accanto alle lane, dove restano le Magie reliquia e i token oggetto. Le Magie oggetto non ci restano: dopo l'effetto vanno al cimitero. Non è una lane: non si può attaccare e non ha un limite di carte.
 - **Incantesimo** — Tipo di carta a sé, che si gioca come una Magia normale (fase principale o secondaria del proprio turno) su un Terreno bersaglio e resta attaccato a quel Terreno per la durata scritta sulla carta; poi va al cimitero. Ai fini di inneschi ed effetti che riguardano le Magie giocate, conta come una Magia; in campo non è una creatura, una Struttura né una reliquia, non occupa slot Struttura e non può essere attaccato. La durata si conta in turni del controllore del Terreno incantato: un contatore viene rimosso alla fine di ciascuno di quei turni e, rimosso l'ultimo, l'Incantesimo va al cimitero. Se il Terreno lascia il campo, l'Incantesimo va al cimitero.
 - **Leggendaria** — Massimo 1 copia nel mazzo. Se ne controlli già una con lo stesso nome, non puoi giocarne un'altra.
 - **Solace** — Abilità attivata dal cimitero, come scritto sulla carta.
@@ -1328,7 +1329,7 @@ Nessuna abilità.
 ### Kit di disassemblaggio
 Magia oggetto · 2 Meccanico · stato: definitiva
 
-Magia oggetto. Resta nel Reliquiario. Quando entra, scegli una modalità: • Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2. • Infliggi 1 colpo a una Struttura bersaglio. In entrambi i casi, crea un token Rottami 0/1 in una tua lane a scelta.
+Scegli uno: • Distruggi una creatura Robot o Bioguerriero scoperta bersaglio con vita attuale inferiore a 2. • Infliggi 1 colpo a una Struttura bersaglio. In entrambi i casi, crea un token Rottami 0/1 in una tua lane a scelta.
 
 ### Mina a elettroni Zap
 Magia trappola · 1 Generico, 1 Meccanico · stato: definitiva

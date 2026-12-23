@@ -400,7 +400,8 @@ def test_kit_di_disassemblaggio_distrugge_robot_con_vita_attuale_sotto_2_e_crea_
     risolvi_cima(p)
     assert p.trova(r.uid) is None
     assert any(c.carta.nome == "Rottami" for c in p.creature(0))
-    assert any(o.carta.nome == "Kit di disassemblaggio" for o in p.giocatori[0].reliquiario)
+    # 6.11: una Magia oggetto non resta nel Reliquiario, va al cimitero dopo l'effetto
+    assert p.giocatori[0].reliquiario == [] and p.giocatori[0].cimitero == [CARTE["Kit di disassemblaggio"]]
 
 
 def test_kit_di_disassemblaggio_non_distrugge_robot_con_vita_attuale_2_o_piu_o_non_robot():

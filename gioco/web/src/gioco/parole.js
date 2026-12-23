@@ -50,6 +50,7 @@ export const SPIEGA = {
   'Cristallo di mana': 'Un token nel Reliquiario: lo sacrifichi e ottieni 1 mana di un elemento a scelta.',
   'Bolla di sangue': 'Un token nel Reliquiario: lo sacrifichi e infliggi 3 danni a una creatura o a un giocatore.',
   Reliquia: 'Resta nel tuo Reliquiario, accanto alle lane. Non occupa slot e non può essere attaccata.',
+  'Magia oggetto': 'Dopo l’effetto va al cimitero. Resta in campo solo se lo dice il suo testo.',
   Incantesimo: 'Resta su un Terreno per il numero di turni scritto sulla carta.',
   Trappola: 'La metti coperta su un tuo Terreno pagando subito il costo. Si rivela quando succede ciò che dice.',
 };
@@ -58,11 +59,11 @@ const FORME = {
   Rapida: /^Rapida\b/, Vegetali: /\bvegetal[ei]\b/, Ingranaggi: /\bingranaggi?o?\b/,
   Comitato: /\bComitato\b/, Scudo: /\bScudo\b/, Pacifizzata: /\bPacifizza(?:ta|re)?\b/i, Imprigionata: /\bImprigiona(?:ta|re)?\b/i, Sospesa: /\bSospe(?:sa|ndi|nsione)\b/, Infetta: /\bInfett[ae]\b/, Depressa: /\bDepress[ae]\b/,
   Studia: /\bStudi(?:a|ando|ato|ata|ate)\b/, Aperto: /\bApert[oa]\b/, Mantenimento: /\bMantenimento\b/i, Annulla: /\b[Aa]nnulla\b/, Germoglia: /\bGermogli[ae]?\b/, Conoscenza: /\bconoscenz[ae]\b/i, Osserva: /\bOsserva \d/, Macina: /\bMacin(?:a|i|are) \d/,
-  Ciclo: /\bCiclo \d/, 'Cristallo di mana': /\bCristall[oi] di mana\b/, 'Bolla di sangue': /\bBoll[ae] di sangue\b/, Reliquia: /^Reliquia\b/, Incantesimo: /^Incantesimo\b/, Marino: /\bMarin[oae]\b/, Leggendaria: /^Leggendaria\b/, Trappola: /^(?:Token t|T)rappola\b/, Upgrade: /\bUpgrade\b/, Fede: /\b(?:Fede|Agnostico|Credente|Devoto)\b/,
+  Ciclo: /\bCiclo \d/, 'Cristallo di mana': /\bCristall[oi] di mana\b/, 'Bolla di sangue': /\bBoll[ae] di sangue\b/, Reliquia: /^Reliquia\b/, 'Magia oggetto': /\bMagi[ae] oggetto\b/, Incantesimo: /^Incantesimo\b/, Marino: /\bMarin[oae]\b/, Leggendaria: /^Leggendaria\b/, Trappola: /^(?:Token t|T)rappola\b/, Upgrade: /\bUpgrade\b/, Fede: /\b(?:Fede|Agnostico|Credente|Devoto)\b/,
 };
 /* le voci da spiegare per una carta: ciò che ha stampato, ciò che ha acquisito in campo, ciò che nomina il suo testo */
 export function parole(c, stat = null) {
-  const ha = new Set([...(c.keyword || []), ...(stat?.keyword || []), ...(stat?.stati || [])]); if (c.tipo === 'Magia rapida') ha.add('Rapida'); if (c.leggendaria) ha.add('Leggendaria'); if (c.difensiva) ha.add('Difensiva'); if (stat?.counter?.Scudo) ha.add('Scudo');
+  const ha = new Set([...(c.keyword || []), ...(stat?.keyword || []), ...(stat?.stati || [])]); if (c.tipo === 'Magia rapida') ha.add('Rapida'); if (c.tipo === 'Magia oggetto' && !c.token) ha.add('Magia oggetto'); if (c.leggendaria) ha.add('Leggendaria'); if (c.difensiva) ha.add('Difensiva'); if (stat?.counter?.Scudo) ha.add('Scudo');
   const nominata = (k) => (FORME[k] || new RegExp(`\\b${k}\\b`)).test(c.testo); const nuove = new Set([...(stat?.keyword || []), ...(stat?.stati || [])].filter((k) => !(c.keyword || []).includes(k) && !nominata(k)));
   return Object.keys(SPIEGA).filter((k) => k !== c.nome && (ha.has(k) || nominata(k))).map((k) => ({ nome: k, testo: SPIEGA[k], nuova: nuove.has(k) }));
 }

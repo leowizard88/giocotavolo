@@ -480,16 +480,16 @@ def test_rendere_luce_distrugge_una_reliquia_e_il_suo_controllore_ha_un_miracolo
 def test_rendere_luce_distrugge_anche_una_magia_oggetto_ma_non_un_token_oggetto():
     from paesaggio.stato import CartaInCampo
     p = tavolo()
-    kit = CartaInCampo(CARTE["Kit di disassemblaggio"], p.uid(), 1, 1, coperta=False)
-    p.giocatori[1].reliquiario.append(kit)
+    oggetto = CartaInCampo(CARTE["Bisturi di mana"], p.uid(), 1, 1, coperta=False)
+    p.giocatori[1].reliquiario.append(oggetto)
     for n in ("Cristallo di mana", "Miracolo", "Bolla di sangue"):
         abilita.crea_token_oggetto(p, 1, CARTE[n])
     p.giocatori[0].mana = {e: 9 for e in ELEMENTI}
     p.giocatori[0].mano = [CARTE["Rendere luce"]]
-    assert {a.bersagli[0] for a in azioni_legali(p, 0) if a.tipo == "gioca" and a.carta == "Rendere luce"} == {kit.uid}
-    applica(p, Azione("gioca", carta="Rendere luce", bersagli=(kit.uid,)), g=0)
+    assert {a.bersagli[0] for a in azioni_legali(p, 0) if a.tipo == "gioca" and a.carta == "Rendere luce"} == {oggetto.uid}
+    applica(p, Azione("gioca", carta="Rendere luce", bersagli=(oggetto.uid,)), g=0)
     assert oggetti(p, 1) == ["Cristallo di mana", "Miracolo", "Bolla di sangue", "Miracolo"]
-    assert p.giocatori[1].cimitero == [CARTE["Kit di disassemblaggio"]]
+    assert p.giocatori[1].cimitero == [CARTE["Bisturi di mana"]]
 
 
 def test_rendere_luce_ha_ciclo_1():
