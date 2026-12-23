@@ -1,0 +1,22 @@
+// Due copie del programma giocano fra loro, una crea la stanza e l'altra entra con il codice:
+//   node prove/in-rete.mjs [eseguibile] [host:porta di un server PeerJS]      senza server usa quello vero, che serve internet
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+const QUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), programma = process.argv[2] ? path.resolve(process.argv[2]) : createRequire(import.meta.url)('electron'), peer = process.argv[3], lavoro = fs.mkdtempSync(path.join(os.tmpdir(), 'paesaggio-rete-')), figli = [];
+async function apri(nome) {
+  const porta = 9300 + Math.floor(Math.random() * 500), f = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, nome)}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: 'http://127.0.0.1:9/x.json' }, stdio: 'ignore' }); figli.push(f); const fine = Date.now() + 60000; let b, p;
+  while (!p) { if (Date.now() > fine) throw new Error(nome + ' non si è aperto'); await new Promise((r) => setTimeout(r, 300)); b ??= await chromium.connectOverCDP(`http://127.0.0.1:${porta}`).catch(() => undefined); p = b?.contexts()[0]?.pages().find((x) => x.url().startsWith('gioco://')); }
+  if (peer) await p.goto('gioco://paesaggio/?peer=' + peer); await p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu'), null, { timeout: 60000 }); await p.evaluate(() => window.PAESAGGIO.pronto.then(() => document.querySelector('.menu [data-v=rete]').click())); await p.waitForSelector('.rete .crea', { timeout: 60000 }); return p;
+}
+const premi = (p, s) => p.evaluate((x) => document.querySelector(x).click(), s), gioca = (p) => p.waitForFunction(() => window.PAESAGGIO.partita && (window.PAESAGGIO.partita.domanda || window.PAESAGGIO.partita.vista), null, { timeout: 90000, polling: 500 });
+let esito = 1;
+try {
+  const [a, b] = await Promise.all([apri('uno'), apri('due')]); await premi(a, '.crea'); await a.waitForFunction(() => /Aspetto/.test(document.querySelector('.stato')?.textContent || document.querySelector('.foglio')?.textContent || ''), null, { timeout: 40000 }).catch(async () => { throw new Error('la stanza non si apre: ' + await a.evaluate(() => document.querySelector('.foglio, .stato')?.innerText)); });
+  const codice = await a.evaluate(() => [...document.querySelectorAll('.grande-codice i')].map((x) => x.textContent).join('')); console.log('ok  stanza aperta', codice.length === 5);
+  await b.evaluate((c) => { const i = document.querySelector('.cod'); i.value = c; i.dispatchEvent(new Event('input')); document.querySelector('.entra').click(); }, codice); await Promise.all([gioca(a), gioca(b)]).catch(async () => { throw new Error('la partita non comincia: ' + await b.evaluate(() => document.querySelector('.foglio, .velo')?.innerText)); }); console.log('ok  la partita è cominciata in tutte e due le copie'); esito = 0;
+} catch (e) { console.error('NON VA:', e.message); } finally { figli.forEach((f) => f.kill()); setTimeout(() => { try { fs.rmSync(lavoro, { recursive: true, force: true }); } catch { /* temporanea */ } process.exit(esito); }, 1500); }

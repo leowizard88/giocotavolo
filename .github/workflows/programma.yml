@@ -1,0 +1,116 @@
+# Costruisce Paesaggio per Mac e Windows, lo installa e lo prova su macchine vere.
+# Parte solo quando cambia il programma o quando novita.json annuncia una versione: gli altri commit non lo toccano.
+name: Programma per Mac e Windows
+on:
+  push:
+    branches: [main, claude/laughing-faraday-ddajuk]
+    paths: ['gioco/desktop/**', 'gioco/web/src/dati/novita.json', '.github/workflows/programma.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: programma, cancel-in-progress: false }
+jobs:
+  contenuti:
+    runs-on: ubuntu-latest
+    outputs: { versione: '${{ steps.v.outputs.versione }}', nuova: '${{ steps.v.outputs.nuova }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/web/package-lock.json }
+      - id: v
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./gioco/web/src/dati/novita.json')[0].versione")
+          echo "versione=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then echo "nuova=false" >> "$GITHUB_OUTPUT"; else echo "nuova=true" >> "$GITHUB_OUTPUT"; fi
+      - run: pip install pytest && python -m pytest -q
+        working-directory: gioco/motore
+      - run: node --test prove/*.test.cjs
+        working-directory: gioco/desktop
+      - run: npm ci && node --test prova-versione.mjs && npm run costruisci
+        working-directory: gioco/web
+      - run: node prepara.mjs
+        working-directory: gioco/desktop
+      - uses: actions/upload-artifact@v4
+        with: { name: costruito, path: gioco/desktop/costruito, retention-days: 3 }
+  windows:
+    needs: contenuti
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: gioco/desktop, shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/desktop/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: costruito, path: gioco/desktop/costruito }
+      - run: npm ci
+      - run: npx electron-builder --win --publish never "-c.extraMetadata.version=${{ needs.contenuti.outputs.versione }}"
+      - name: Installa come farebbe una persona e cerca il programma
+        run: |
+          Start-Process uscita\Paesaggio-Windows.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Paesaggio.exe | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $exe) { throw 'il programma non è stato installato' }
+          if (-not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Paesaggio.lnk")) { throw 'manca il collegamento sul desktop' }
+          "PROGRAMMA=$exe" >> $env:GITHUB_ENV; $exe
+      - run: node prove/programma.mjs $env:PROGRAMMA foto
+      - name: Due copie giocano fra loro con il servizio vero
+        continue-on-error: true
+        run: node prove/in-rete.mjs $env:PROGRAMMA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: foto-windows, path: gioco/desktop/foto, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: gioco/desktop/uscita/Paesaggio-Windows.exe, retention-days: 7, compression-level: 0 }
+  mac:
+    needs: contenuti
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: gioco/desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/desktop/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: costruito, path: gioco/desktop/costruito }
+      - run: npm ci
+      - run: npx electron-builder --mac --publish never "-c.extraMetadata.version=${{ needs.contenuti.outputs.versione }}"
+      - &installa
+        name: Apre il dmg, copia in Applicazioni e controlla la firma
+        run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/dmg uscita/Paesaggio-Mac.dmg
+          ls -la /tmp/dmg
+          cp -R /tmp/dmg/Paesaggio.app /Applications/
+          hdiutil detach /tmp/dmg
+          codesign --verify --deep --strict --verbose=2 /Applications/Paesaggio.app
+          lipo -archs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio | tee /dev/stderr | grep x86_64 | grep -q arm64
+      - &prova
+        run: node prove/programma.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio foto
+      - name: Due copie giocano fra loro con il servizio vero
+        continue-on-error: true
+        run: node prove/in-rete.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: foto-mac, path: gioco/desktop/foto, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: gioco/desktop/uscita/Paesaggio-Mac.dmg, retention-days: 7, compression-level: 0 }
+  mac-intel:
+    needs: [contenuti, mac]
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    defaults: { run: { working-directory: gioco/desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/desktop/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: costruito, path: gioco/desktop/costruito }
+      - uses: actions/download-artifact@v4
+        with: { name: mac, path: gioco/desktop/uscita }
+      - run: npm ci
+      - *installa
+      - *prova
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: foto-mac-intel, path: gioco/desktop/foto, retention-days: 7 }

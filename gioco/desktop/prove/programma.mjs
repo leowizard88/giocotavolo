@@ -1,0 +1,62 @@
+// Prova il programma vero, costruito o installato, dall'apertura a un aggiornamento:
+//   node prove/programma.mjs [eseguibile] [cartella delle foto]      senza eseguibile usa Electron sui file di questa cartella
+// Un sito finto offre prima una versione buona, poi una rotta. Niente qui tocca il sito vero né i dati di chi gioca.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+const QUI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), richiedi = createRequire(import.meta.url), { impacchetta } = richiedi('../pacco.cjs');
+const programma = process.argv[2] ? path.resolve(process.argv[2]) : richiedi('electron'), foto = process.argv[3] ? path.resolve(process.argv[3]) : null; if (foto) fs.mkdirSync(foto, { recursive: true });
+const lavoro = fs.mkdtempSync(path.join(os.tmpdir(), 'paesaggio-prova-')), base = JSON.parse(fs.readFileSync(path.join(QUI, 'costruito/gioco.json'), 'utf8')), V = base.versione.split('.').map(Number), dopo = (n) => `${V[0]}.${V[1]}.${V[2] + n}`;
+
+// ---- il sito finto ----
+const rete = {}; let presi = 0;
+const server = http.createServer((q, r) => { const x = rete[q.url]; if (!x) return r.writeHead(404).end(); const m = /^bytes=(\d+)-(\d+)$/.exec(q.headers.range || ''); const b = m ? x.subarray(+m[1], +m[2] + 1) : x; if (q.url.endsWith('.bin')) presi += b.length; r.writeHead(m ? 206 : 200, { 'content-length': b.length }).end(b); });
+await new Promise((s) => server.listen(0, '127.0.0.1', s));
+function esce(versione, cambia) {
+  const d = path.join(lavoro, 'v' + versione); fs.cpSync(path.join(QUI, 'costruito/gioco'), d, { recursive: true }); const f = path.join(d, 'gioco.js'); fs.writeFileSync(f, cambia(fs.readFileSync(f, 'utf8')));
+  const p = impacchetta(d, { versione, guscio: base.guscio, pacco: versione + '.bin', novita: [{ versione, data: '2026-12-24', voci: ['Una carta di prova.', 'Un’altra novità di prova.'] }, ...base.novita] }); rete['/aggiornamento.json'] = Buffer.from(JSON.stringify(p.manifesto)); rete[`/${versione}.bin`] = p.pacco; fs.rmSync(d, { recursive: true });
+}
+const conVersione = (v) => (t) => { const n = t.split(`versione:"${base.versione}",data:`); assert.equal(n.length, 2, 'non trovo la versione dentro gioco.js'); return n.join(`versione:"${v}",data:`); };
+
+// ---- aprire e chiudere ----
+const errori = []; let figlio, browser, p;
+async function apri() {
+  const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: '12000' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  let detto = ''; figlio.stdout.on('data', (d) => { detto += d; }); figlio.stderr.on('data', (d) => { detto += d; }); figlio.detto = () => detto;
+  const fine = Date.now() + 60000; for (;;) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); break; } catch (e) { if (Date.now() > fine || figlio.exitCode !== null) throw new Error('Il programma non si è aperto.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 300)); } }
+  for (;;) { p = browser.contexts()[0]?.pages().find((x) => x.url().startsWith('gioco://')); if (p) break; if (Date.now() > fine) throw new Error('La finestra non ha aperto il gioco.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 200)); }
+  p.on('pageerror', (e) => errori.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errori.push(m.text()); });
+}
+async function chiudi() { const f = figlio; await p.evaluate(() => { setTimeout(() => window.close(), 50); }); const uscito = await Promise.race([new Promise((r) => (f.exitCode !== null ? r(true) : f.once('exit', () => r(true)))), new Promise((r) => setTimeout(() => r(false), 15000))]); await browser.close().catch(() => {}); if (!uscito) { f.kill(); throw new Error('Il programma non si chiude.'); } }
+const pronto = () => p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu .agg'), null, { timeout: 60000 }).then(() => p.evaluate(() => window.PAESAGGIO.pronto.then((c) => c.carte.length)));
+const scatta = async (n) => { if (foto) await p.screenshot({ path: path.join(foto, n + '.png'), timeout: 60000 }).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); };
+const quadro = (re) => p.waitForFunction((s) => new RegExp(s).test(document.querySelector('.quadro-v')?.innerText || ''), re.source, { timeout: 60000 });
+const versione = () => p.evaluate(() => window.PROGRAMMA.versione); const passo = (t) => console.log('ok ', t); const premi = (s) => p.evaluate((x) => document.querySelector(x).click(), s);
+
+try {
+  esce(dopo(1), conVersione(dopo(1)));
+  await apri(); const carte = await pronto(); assert.ok(carte > 290); assert.equal(await versione(), base.versione); passo(`si apre: versione ${base.versione}, motore delle regole avviato, ${carte} carte`);
+  assert.equal(await p.evaluate(() => typeof window.require + typeof window.process), 'undefinedundefined'); passo('la pagina non tocca il computer: solo il ponte');
+  await p.evaluate(() => localStorage.setItem('paesaggio.mazzi', JSON.stringify([{ id: 'prova', nome: 'Il mio mazzo', carte: ['Radura'], terreno: 'Radura' }])));
+  await p.waitForSelector('.menu .agg.nuovo', { timeout: 20000 }); await scatta('1-menu'); passo('sul menu compare il segnale della versione nuova');
+  await premi('.menu .agg'); await quadro(/È uscita la/); await scatta('2-aggiornamenti'); await premi('[data-f=scarica]'); await quadro(/è pronta/); passo(`scaricata la ${dopo(1)}: ${(presi / 1e6).toFixed(2)} MB invece di ${(rete[`/${dopo(1)}.bin`].length / 1e6).toFixed(0)}`); assert.ok(presi < 3e6);
+  await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: 60000 }); await pronto(); await p.waitForFunction(() => /Novità della/.test(document.querySelector('.foglio')?.innerText || ''), null, { timeout: 60000 }); await scatta('3-dopo'); passo('riaperto con la versione nuova, e racconta le novità');
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('il mazzo salvato è rimasto');
+  await premi('.foglio .opz'); await premi('.menu .agg'); await quadro(/Hai l’ultima versione/); passo('ora dice che è l’ultima');
+
+  esce(dopo(2), () => 'throw new Error("versione rotta apposta");'); await premi('[data-f=cerca]'); await quadro(/È uscita la/); await premi('[data-f=scarica]'); await quadro(/è pronta/); errori.length = 0; await premi('[data-f=applica]');
+  await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(2), { timeout: 30000 }); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v && window.PAESAGGIO, dopo(1), { timeout: 60000 }); await pronto(); assert.ok(errori.every((e) => /rotta apposta/.test(e)), errori.join('\n')); errori.length = 0; passo('una versione che non parte lascia da sola il posto a quella di prima');
+  await premi('.menu .agg'); await quadro(/non era partita/); passo('e la scheda lo spiega');
+
+  await chiudi(); await apri(); await pronto(); assert.equal(await versione(), dopo(1)); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('chiuso e riaperto: versione e mazzo ci sono ancora');
+
+  const tre = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const x = g?.getExtension('WEBGL_debug_renderer_info'); return g ? g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) : null; }); console.log('    grafica:', tre); assert.ok(tre, 'manca WebGL 2');
+  await premi('.menu [data-v=ia]'); await p.waitForSelector('.scelta-ia .via', { timeout: 60000 }); await premi('.scelta-ia .via'); await p.waitForFunction(() => window.PAESAGGIO.partita?.domanda && document.querySelector('.partita canvas.tela'), null, { timeout: 150000, polling: 500 }); await p.waitForTimeout(3000); await scatta('4-partita'); passo('comincia una partita contro l’AI');
+  assert.deepEqual(errori, []); passo('nessun errore nella pagina'); await chiudi(); passo('si chiude'); console.log('TUTTO BENE');
+} catch (e) { console.error('\nNON VA:', e.message, '\nerrori della pagina:', errori.slice(0, 5), '\n', figlio?.detto?.().slice(-2000)); await scatta('errore').catch(() => {}); figlio?.kill(); process.exitCode = 1; } finally { server.close(); server.closeAllConnections(); setTimeout(() => { try { fs.rmSync(lavoro, { recursive: true, force: true, maxRetries: 5 }); } catch { /* cartella temporanea */ } process.exit(); }, 1000); }
