@@ -10,3 +10,7 @@ export function detto(d, x) {
 }
 /* una carta mai vista in questa partita si legge: resta di più, ma una volta sola */
 export function quantoResta(c, viste) { if (!c || c.tipo === 'Terreno' || !c.testo || viste.has(c.nome)) return 1000; viste.add(c.nome); return 1700; }
+/* le trappole: dove sta quella che scatta, che cosa si legge sulla sua carta, e quali restano in campo tolte quelle già scattate (6.16) */
+export const doveTrappola = (v, uid) => { for (const [g, x] of v.giocatori.entries()) for (const [i, l] of x.lane.entries()) if (l.trappole.some((t) => t.uid === uid)) return { g, i }; return null; };
+export const scatta = (dove) => `Trappola${dove ? ' ' + DOVE[dove.i] : ''}!`;
+export const inCampo = (v, g, i, scattate) => v.giocatori[g].lane[i].trappole.filter((t) => !scattate.has(t.uid));

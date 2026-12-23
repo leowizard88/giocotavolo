@@ -437,8 +437,11 @@ def test_6_16_dopo_l_effetto_cimitero_salvo_permanenti():
     ricco(p, 0)
     a = piazza_trappola(p, 0, CARTE["Confinamento"], 0)
     b = piazza_trappola(p, 0, CARTE["Nanoparticella involontaria"], 1)
+    resta = []
+    iscrivi(p, "trappola_rivelata", 1, lambda p, e: resta.append(e.dati["permanente"]))
     rivela_trappola(p, 0, a, lambda p: None)
     rivela_trappola(p, 0, b, lambda p: None, permanente=True)
+    assert resta == [False, True]
     assert CARTE["Confinamento"] in p.giocatori[0].cimitero
     assert b in p.giocatori[0].lane[1].trappole and b.coperta is False
     assert CARTE["Nanoparticella involontaria"] not in p.giocatori[0].cimitero

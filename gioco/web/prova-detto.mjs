@@ -20,3 +20,10 @@ test('la prima volta che si vede una carta resta di più, poi no; un Terreno mai
   assert.equal(quantoResta(c, viste), 1700); assert.equal(quantoResta(c, viste), 1000);
   assert.equal(quantoResta({ nome: 'Pratorie', tipo: 'Terreno', testo: 'x' }, viste), 1000); assert.equal(quantoResta(null, viste), 1000);
 });
+test('una trappola scattata: si dice in che lane, e lascia subito il campo; una permanente resta', async () => {
+  const { doveTrappola, scatta, inCampo } = await import('./src/gioco/detto.js');
+  const T = (...u) => u.map((uid) => ({ uid })), v = { giocatori: [{ lane: [{ trappole: T(5) }, { trappole: [] }, { trappole: T(7, 8) }] }, { lane: [{ trappole: [] }, { trappole: T(9) }, { trappole: [] }] }] };
+  assert.deepEqual([5, 7, 9].map((u) => doveTrappola(v, u)), [{ g: 0, i: 0 }, { g: 0, i: 2 }, { g: 1, i: 1 }]); assert.equal(doveTrappola(v, 99), null);
+  assert.equal(scatta({ g: 0, i: 2 }), 'Trappola a destra!'); assert.equal(scatta(null), 'Trappola!');
+  const via = new Set([7, 40]); assert.deepEqual(inCampo(v, 0, 2, via), [{ uid: 8 }]); assert.deepEqual(inCampo(v, 0, 0, via), [{ uid: 5 }]);
+});

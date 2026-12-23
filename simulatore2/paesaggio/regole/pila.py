@@ -395,7 +395,7 @@ def rivela_trappola(p, g, trappola, effetto, facoltativa=False, permanente=False
     trappola.coperta = False
     p.trappola_in_risoluzione = True
     try:
-        emetti(p, Evento("trappola_rivelata", {"giocatore": g, "trappola": trappola}))
+        emetti(p, Evento("trappola_rivelata", {"giocatore": g, "trappola": trappola, "permanente": permanente}))
         effetto(p)
     finally:
         p.trappola_in_risoluzione = False

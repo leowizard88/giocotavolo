@@ -7,7 +7,7 @@ import { COLORI } from '../tre/effetti.js';
 import { quadro } from '../tre/tele.js';
 import { Tavolo } from '../tre/tavolo.js';
 import { Frecce } from './frecce.js';
-import { detto, quantoResta } from './detto.js';
+import { detto, doveTrappola, inCampo, quantoResta, scatta } from './detto.js';
 import { eFaccina, faccina, FACCINE, RIPOSO } from './faccine.js';
 import { creaturaIn, guadagni } from './guadagni.js';
 import { riempiLente } from './lente.js';
@@ -29,7 +29,7 @@ export class Partita {
       <div class="aiuto"></div><div class="striscia"></div><div class="lente"></div><div class="scena-carta"></div>
       <button class="tasto-menu" title="Menu">${icona('ingrana')}</button></section>`);
     radice.append(this.r); const q = (s) => this.r.querySelector(s); this.q = q; this.eMano = q('.mano'); this.eSegni = q('.segni'); this.grande = q('.grande'); this.secondario = q('.secondario'); this.tastoPesca = q('.pesca'); this.pescaDopo = false; this.lente = q('.lente');
-    this.t = new Tavolo(q('.tela'), { sfondo, qualita: Number(new URLSearchParams(location.search).get('q')) || 1 }); this.t.io = io; this.gemme = 0; this.t.suono = suona; this.t.tocca = (f) => this.toccaTerra(f); this.t.apre = (n, l) => this.siApre(n, l); this.frecce = new Frecce(this.r); this.segni = new Map(); this.targhe = [];
+    this.t = new Tavolo(q('.tela'), { sfondo, qualita: Number(new URLSearchParams(location.search).get('q')) || 1 }); this.t.io = io; this.gemme = 0; this.t.suono = suona; this.t.tocca = (f) => this.toccaTerra(f); this.t.apre = (n, l) => this.siApre(n, l); this.frecce = new Frecce(this.r); this.segni = new Map(); this.targhe = []; this.scattate = new Set();
     for (const g of [0, 1]) for (let i = 0; i < 3; i++) { const e = el(`<div class="targa" data-lane="${i}" data-g="${g}"></div>`); const r = el('<div class="resa"></div>'); this.eSegni.append(e, r); this.targhe.push({ g, i, e, r }); }
     this.t.ascolta.add(() => this.segui()); this.eventi(); this.pulsanti();
   }
@@ -89,7 +89,7 @@ export class Partita {
       case 'scudo_consumato': this.numeroSu(d.creatura.uid, 'Scudo!', 'bene'); suona('scudo', { pan: this.panDi(d.creatura.uid) }); await t.bagliore(d.creatura.uid, ['#bfe6ff', '#ffffff'], 1); break;
       case 'upgrade': case 'comitato_formato': case 'ossessione': case 'cambio_controllo': suona(tipo === 'upgrade' ? 'potenzia' : 'dominio', { pan: this.panDi(d.creatura.uid) }); await t.bagliore(d.creatura.uid, COLORI[tipo === 'upgrade' ? 'Meccanico' : 'Mente'], 1); break;
       case 'abilita_attivata': { const u = d.fonte_oggetto?.uid; suona('abilita', { pan: this.panDi(u) }); await t.bagliore(u, COLORI.Generico); break; }
-      case 'trappola_rivelata': suona('trappola-scatta'); await this.mostraCarta(nome(d.trappola), d.giocatore, 'Trappola!', 1300); t.onda(d.giocatore, d.trappola.lane ?? d.lane ?? 1, 'Mente'); break;
+      case 'trappola_rivelata': await this.scattaTrappola(d, v); break;
       case 'trappola_piazzata': suona('trappola-posa', { pan: daLane(d.lane) }); break;
       case 'carta_rivelata': suona('rivelata'); await this.mostraCarta(nome(d.carta), d.giocatore, 'Rivelata', 1100); break;
       case 'carta_scartata': case 'ciclo': suona('scarta'); if (d.giocatore !== io) await this.mostraCarta(nome(d.carta), d.giocatore, tipo === 'ciclo' ? 'Scarta per un Cristallo' : 'Scarta', 700); break;
@@ -173,8 +173,9 @@ export class Partita {
     for (const g of [0, 1]) v.giocatori[g].lane.forEach((l, i) => {
       for (const c of l.creature) if (!c.nascosta && c.coperta_da == null) { vivi.add(c.uid); const e = this.segno(c.uid, 'creatura'); const st = this.statoDi(c); const mal = c.mal && g === v.di_turno && g === this.io; this.scrivi(e, `<div class="stati">${st}</div><div class="numeri">${quadrante('att', c.attacco, c.attacco > c.base[0] ? 'su' : c.attacco < c.base[0] ? 'giu' : '')}${mal ? '<em class="zeta">riposa</em>' : ''}${quadrante('vit', c.vita, c.vita < c.vita_massima ? 'giu' : c.vita > c.base[1] ? 'su' : '')}</div>`); e.classList.toggle('stanca', mal); }
       for (const s of l.strutture) { vivi.add(s.uid); const dentro = s.coperte.map((u) => { const c = v.giocatori.flatMap((x) => x.lane.flatMap((y) => y.creature)).find((x) => x.uid === u); return c && !c.nascosta ? `<button class="dentro" data-uid="${u}" data-nome="${pulisci(c.nome)}"><u style="${volto(c.nome, 1, 1.9)}"></u><em>${c.attacco}/${c.vita}</em>${this.copia(c)}</button>` : `<button class="dentro ignota" data-uid="${u}">?</button>`; }).join(''); const n = Object.values(s.counter).reduce((a, b) => a + b, 0); this.scrivi(this.segno(s.uid, 'struttura'), `<div class="numeri">${dentro}${quadrante('casa', s.colpi)}${n ? `<b class="conta">${n}</b>` : ''}</div>`); }
-      const t = this.targhe.find((x) => x.g === g && x.i === i); this.scrivi(t.r, this.resa(l.terreno)); const h = l.trappole.map((x) => `<button class="spia trappola" data-uid="${x.uid}" ${x.nome ? `data-nome="${pulisci(x.nome)}"` : ''} title="Trappola">${icona('Magia trappola')}</button>`).join('') + l.incantesimi.map((x) => `<button class="spia incanto" data-uid="${x.uid}" data-nome="${pulisci(x.nome)}">${icona('Incantesimo')}</button>`).join('') + Object.entries({ ...(l.terreno?.counter || {}), ...l.counter }).filter(([, n]) => typeof n === 'number' && n).map(([k, n]) => `<b class="spia conto" title="${pulisci(k)}">${n}</b>`).join('') + (l.fede ? `<b class="lapide fede s${l.fede.stadio}" title="Fede: stadio ${l.fede.stadio} di 3">${icona('Fede')}${pulisci(l.fede.nome)}</b>` : '') + (l.protetta ? `<b class="lapide protetta" title="Questa lane non può essere attaccata nel prossimo turno avversario">${icona('Indistruttibile')}${l.fede ? '' : 'Protetta'}</b>` : ''); this.scrivi(t.e, h);
+      const t = this.targhe.find((x) => x.g === g && x.i === i); this.scrivi(t.r, this.resa(l.terreno)); const h = inCampo(v, g, i, this.scattate).map((x) => `<button class="spia trappola" data-uid="${x.uid}" ${x.nome ? `data-nome="${pulisci(x.nome)}"` : ''} title="Trappola">${icona('Magia trappola')}</button>`).join('') + l.incantesimi.map((x) => `<button class="spia incanto" data-uid="${x.uid}" data-nome="${pulisci(x.nome)}">${icona('Incantesimo')}</button>`).join('') + Object.entries({ ...(l.terreno?.counter || {}), ...l.counter }).filter(([, n]) => typeof n === 'number' && n).map(([k, n]) => `<b class="spia conto" title="${pulisci(k)}">${n}</b>`).join('') + (l.fede ? `<b class="lapide fede s${l.fede.stadio}" title="Fede: stadio ${l.fede.stadio} di 3">${icona('Fede')}${pulisci(l.fede.nome)}</b>` : '') + (l.protetta ? `<b class="lapide protetta" title="Questa lane non può essere attaccata nel prossimo turno avversario">${icona('Indistruttibile')}${l.fede ? '' : 'Protetta'}</b>` : ''); this.scrivi(t.e, h);
     });
+    for (const u of this.scattate) if (!doveTrappola(v, u)) this.scattate.delete(u);      // andata: se una carta la rimette in campo, si rivede
     for (const [u, e] of this.segni) if (!vivi.has(u)) { e.remove(); this.segni.delete(u); }
   }
   /* che cosa produce il Terreno: un sigillo per elemento, con il numero di mana */
@@ -206,6 +207,12 @@ export class Partita {
   scritta(p, n, cl) { const e = el(`<div class="scritta ${cl || (typeof n === 'number' ? (n < 0 ? 'male' : 'bene') : 'nota')}">${typeof n === 'number' ? (n > 0 ? '+' + n : '−' + -n) : pulisci(n)}</div>`); this.r.append(e); e.style.left = this.dentro(p.x, e) + 'px'; e.style.top = p.y + 'px'; e.addEventListener('animationend', () => e.remove()); }
   vola(html, da, a, ms) { const e = el(`<div class="volante">${html}</div>`); this.r.append(e); return e.animate([{ transform: `translate(${da.x}px,${da.y}px) scale(.3)`, opacity: 0 }, { transform: `translate(${da.x}px,${da.y - 40}px) scale(1.15)`, opacity: 1, offset: 0.3 }, { transform: `translate(${a.x}px,${a.y}px) scale(.8)`, opacity: 1 }], { duration: ms, easing: 'cubic-bezier(.5,0,.3,1)' }).finished.then(() => e.remove(), () => e.remove()); }
   scuoti(g) { const e = this.lato(g); e.classList.remove('colpito'); void e.offsetWidth; e.classList.add('colpito'); if (g === this.io) { this.r.classList.remove('ferita'); void this.r.offsetWidth; this.r.classList.add('ferita'); } }
+  /* 6.16: la trappola si accende nella sua lane, si legge, e poi si vede andare al cimitero; una permanente resta */
+  async scattaTrappola(d, v) {
+    const uid = d.trappola.uid, dove = doveTrappola(v, uid), e = this.r.querySelector(`.spia.trappola[data-uid="${uid}"]`); suona('trappola-scatta'); e?.classList.add('scatta'); if (dove) this.t.onda(dove.g, dove.i, 'Mente');
+    await this.mostraCarta(d.trappola.carta, d.giocatore, scatta(dove), 1300); if (d.permanente) return e?.classList.remove('scatta');
+    this.scattate.add(uid); if (e?.isConnected) { const da = this.centro(e); e.remove(); await this.vola(icona('Magia trappola'), da, this.centro(this.lato(d.giocatore, '.cim')), 520); }
+  }
   async mostraCarta(nome, g, titolo, ms, lato = '') { const e = this.q('.scena-carta'); e.innerHTML = titolo ? `<b>${pulisci(titolo)}</b>` : ''; if (nome && this.cat[nome]) e.append(carta(this.cat[nome])); else e.append(el('<div class="dorso grande-dorso"></div>')); e.className = 'scena-carta su ' + (g === this.io ? 'mia' : 'sua') + lato; await attendi(ms); e.classList.remove('su'); }
   registra(d) { if (d.azione === 'copri' || d.azione === 'scopri') return; const e = this.q('.cronaca'); const c = this.cat[d.carta]; const x = el(`<button class="voce ${d.g === this.io ? 'mia' : 'sua'}" ${c ? `data-nome="${pulisci(d.carta)}"` : ''}>${c ? `<u style="${volto(d.carta, 1, 1.6)}"></u>` : '<i>?</i>'}</button>`); e.prepend(x); while (e.childElementCount > 6) e.lastChild.remove(); }
 

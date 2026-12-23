@@ -16,6 +16,7 @@
       "Quando crei un mazzo il gioco consiglia quanti Terreni mettere: da 7 a 10 su 40 carte. «Completa» ora ne mette 9 invece di 11.",
       "Sul telefono il menu delle abilità non esce più dallo schermo nelle lane ai lati.",
       "Corretto: nelle partite fra due persone una trappola già scattata, come Confinamento, poteva ricomparire sul tavolo anche se era al cimitero.",
+      "Corretto: una trappola scattata restava accesa sul tavolo per alcuni secondi e sembrava ancora in gioco. Ora si illumina nella sua lane, la carta dice quale lane è, e la vedi andare al cimitero.",
       "Corretto: una tua creatura coperta si vedeva anche in piedi nella lane, oltre che dentro la Struttura."
     ]
   },
