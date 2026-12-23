@@ -83,7 +83,7 @@ export class Partita {
       case 'creatura_scoperta': case 'creatura_uscita': suona('esce', { pan: this.panDi(d.creatura.uid) }); break;
       case 'scudo_consumato': this.numeroSu(d.creatura.uid, 'Scudo!', 'bene'); suona('scudo', { pan: this.panDi(d.creatura.uid) }); await t.bagliore(d.creatura.uid, ['#bfe6ff', '#ffffff'], 1); break;
       case 'upgrade': case 'comitato_formato': case 'ossessione': case 'cambio_controllo': suona(tipo === 'upgrade' ? 'potenzia' : 'dominio', { pan: this.panDi(d.creatura.uid) }); await t.bagliore(d.creatura.uid, COLORI[tipo === 'upgrade' ? 'Meccanico' : 'Mente'], 1); break;
-      case 'abilita_attivata': { const u = (d.oggetto || d.creatura || d.fonte)?.uid; if (u) { suona('abilita', { pan: this.panDi(u) }); await t.bagliore(u, COLORI.Generico); } break; }
+      case 'abilita_attivata': { const u = d.fonte_oggetto?.uid; suona('abilita', { pan: this.panDi(u) }); await t.bagliore(u, COLORI.Generico); break; }
       case 'trappola_rivelata': suona('trappola-scatta'); await this.mostraCarta(nome(d.trappola), d.giocatore, 'Trappola!', 1300); t.onda(d.giocatore, d.trappola.lane ?? d.lane ?? 1, 'Mente'); break;
       case 'trappola_piazzata': suona('trappola-posa', { pan: daLane(d.lane) }); break;
       case 'carta_rivelata': suona('rivelata'); await this.mostraCarta(nome(d.carta), d.giocatore, 'Rivelata', 1100); break;

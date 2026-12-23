@@ -15,7 +15,7 @@ function apri(f) {
   return pronti.get(f);
 }
 /* all'apertura del gioco: i browser vietano di suonare prima del primo tocco, ma scaricare si può */
-export function anticipa() { for (const n of SUBITO) for (let i = 0; i < ELENCO[n]; i++) scarica(file(n, i)); }
+export const anticipa = () => Promise.all(SUBITO.flatMap((n) => Array.from({ length: ELENCO[n] }, (_, i) => scarica(file(n, i)))));
 export function accendi() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   try {
