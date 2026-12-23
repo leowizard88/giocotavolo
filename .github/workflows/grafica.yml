@@ -1,0 +1,16 @@
+# Temporaneo: che grafica hanno i Mac di GitHub, per scegliere come provarci il programma.
+name: Grafica dei Mac
+on: { push: { branches: [claude/laughing-faraday-ddajuk], paths: ['.github/workflows/grafica.yml', '.github/prove/**'] } }
+permissions: { contents: read }
+jobs:
+  guarda:
+    strategy: { fail-fast: false, matrix: { mac: [macos-15-intel, macos-latest, macos-14] } }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 8
+    defaults: { run: { working-directory: gioco/desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: system_profiler SPDisplaysDataType | head -20; for a in "" --use-angle=metal --use-angle=gl --use-angle=swiftshader "--use-gl=angle --use-angle=swiftshader-webgl" "--disable-gpu"; do npx electron ../../.github/prove/grafica.cjs $a 2>&1 | grep "GRAFICA\|Vulkan error" | sort -u | cut -c1-300 || true; done
