@@ -67,7 +67,7 @@ jobs:
         if: always()
         with: { name: foto-windows, path: gioco/desktop/foto, retention-days: 7 }
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: gioco/desktop/uscita/Paesaggio-Windows.exe, retention-days: 7, compression-level: 0 }
+        with: { name: windows, path: gioco/desktop/uscita/Paesaggio-Windows.exe, retention-days: 90, compression-level: 0 }
   # Il dmg è uno solo per i Mac Intel e Apple. Si costruisce su un Intel, che GitHub ha quasi sempre libero.
   mac:
     needs: contenuti
@@ -102,7 +102,7 @@ jobs:
         if: always()
         with: { name: foto-mac, path: gioco/desktop/foto, retention-days: 7 }
       - uses: actions/upload-artifact@v4
-        with: { name: mac, path: gioco/desktop/uscita/Paesaggio-Mac.dmg, retention-days: 7, compression-level: 0 }
+        with: { name: mac, path: gioco/desktop/uscita/Paesaggio-Mac.dmg, retention-days: 90, compression-level: 0 }
   mac-apple:
     needs: [contenuti, mac]
     runs-on: macos-latest
@@ -130,12 +130,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: foto-mac-apple, path: gioco/desktop/foto, retention-days: 7 }
-  # Si esce solo dal ramo principale, quindi quando chi possiede il progetto ci unisce il lavoro; gli altri rami costruiscono e provano e basta.
-  # Esce solo ciò che è stato installato e provato qui sopra, e solo se la versione non è già uscita. Prima tutto in bozza,
-  # poi visibile in un colpo solo: chi controlla gli aggiornamenti non trova mai un'uscita a metà.
-  esce:
+  # Niente si pubblica da solo. Dal ramo principale i file provati qui sopra finiscono in una bozza, che vede solo chi possiede il progetto:
+  # la rende pubblica a mano, se e quando vuole. Gli altri rami costruiscono e provano, e i file restano nella pagina della corsa.
+  bozza:
     needs: [contenuti, windows, mac, mac-apple]
-    # se un Mac Apple non si libera (cancelled) si esce lo stesso; se la prova lì fallisce no
+    # se un Mac Apple non si libera (cancelled) la bozza si fa lo stesso; se la prova lì fallisce no
     if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch && needs.contenuti.outputs.nuova == 'true' && needs.windows.result == 'success' && needs.mac.result == 'success' && needs.mac-apple.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
@@ -146,4 +145,3 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: '{windows,mac}', path: installatori, merge-multiple: true }
       - run: gh release create "$V" --draft --target "$GITHUB_SHA" --title "Paesaggio ${V#v}" --notes-file costruito/uscita/note.md installatori/Paesaggio-Windows.exe installatori/Paesaggio-Mac.dmg costruito/uscita/Paesaggio-contenuti.bin costruito/uscita/aggiornamento.json
-      - run: gh release edit "$V" --draft=false --latest

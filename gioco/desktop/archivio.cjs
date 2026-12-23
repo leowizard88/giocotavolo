@@ -62,10 +62,11 @@ class Archivio {
   /* una richiesta alla rete che non resta mai appesa: ogni silenzio più lungo dell'attesa la chiude */
   async chiedi(url, range) {
     const c = new AbortController(); let t; const ancora = () => { clearTimeout(t); t = setTimeout(() => c.abort(new Avviso('La rete non risponde.')), this.attesa); }; ancora();
-    try { const r = await this.prendi(url, { signal: c.signal, cache: 'no-store', ...(range ? { headers: { range } } : {}) }); if (!r.ok) throw new Avviso(`Il sito degli aggiornamenti risponde ${r.status}.`); return { r, ancora, basta: () => { clearTimeout(t); c.abort(); } }; } catch (e) { clearTimeout(t); throw e; }
+    try { const r = await this.prendi(url, { signal: c.signal, cache: 'no-store', ...(range ? { headers: { range } } : {}) }); if (!r.ok) throw Object.assign(new Avviso(`Il sito degli aggiornamenti risponde ${r.status}.`), { stato: r.status }); return { r, ancora, basta: () => { clearTimeout(t); c.abort(); } }; } catch (e) { clearTimeout(t); throw e; }
   }
   async controlla() {
-    const { r, basta } = await this.chiedi(this.indirizzo); let m = null; try { m = JSON.parse(await r.text()); } catch { /* sotto si dice che cosa non va */ } finally { basta(); }
+    // finché nessuna versione è pubblica il foglio non c'è: non è un guasto della rete
+    const { r, basta } = await this.chiedi(this.indirizzo).catch((x) => { throw x.stato === 404 ? new Avviso('Nessun aggiornamento è stato pubblicato finora.') : x; }); let m = null; try { m = JSON.parse(await r.text()); } catch { /* sotto si dice che cosa non va */ } finally { basta(); }
     let pacco; try { pacco = new URL(m.pacco, this.indirizzo); } catch { /* idem */ }
     if (!sensato(m) || pacco?.origin !== new URL(this.indirizzo).origin) throw new Avviso('Il foglio delle versioni non si legge.');
     const nuova = confronta(m.versione, this.attuale.versione) > 0; this.offerta = nuova ? { m, pacco: pacco.href } : null; if (this.pronta && this.pronta.versione !== m.versione) this.pronta = null;

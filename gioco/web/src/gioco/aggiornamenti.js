@@ -6,6 +6,8 @@ import { confronta, peso } from './versione.js';
 
 export const VERSIONE = novita[0].versione;
 const P = window.PROGRAMMA, SITO = 'https://github.com/leowizard88/giocotavolo/releases/latest/download/', ORA = 3600e3;
+/* finché nessuna versione è pubblica i link agli installatori non portano da nessuna parte: la pagina non li mostra */
+const PUBBLICA = false;
 const A = { stato: 'fermo', info: null, passo: 0, errore: '', visto: 0 }; const ascolta = new Set();
 function cambia(x) { Object.assign(A, x); ascolta.forEach((f) => f()); }
 const guasto = (e) => cambia({ stato: 'errore', errore: e.message.replace(/^Error invoking remote method.*?: /, '') });
@@ -25,9 +27,10 @@ export function segui(f) { ascolta.add(f); return () => ascolta.delete(f); }
 const data = (d) => new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 function quadro() {
   const v = A.info?.versione; const riga = (t, d, tasti = '') => `<div class="stato-v"><b>${t}</b><p>${d}</p></div><div class="fila-tasti">${tasti}</div>`; const tasto = (k, t, c = '') => `<button class="tasto grosso ${c}" data-f="${k}"><span>${t}</span></button>`;
+  if (!P && !PUBBLICA) return riga('È l’ultima versione', 'Nel browser giochi sempre con l’ultima.');
   if (!P) return riga('È l’ultima versione', 'Puoi anche installare il gioco sul computer: poi si aggiorna da questa scheda.', `<a class="tasto grosso" href="${SITO}Paesaggio-Windows.exe" target="_blank" rel="noopener"><span>Per Windows</span></a><a class="tasto grosso" href="${SITO}Paesaggio-Mac.dmg" target="_blank" rel="noopener"><span>Per Mac</span></a>`);
   if (A.stato === 'cerco') return riga('Controllo…', 'Chiedo se è uscita una versione nuova.');
-  if (A.stato === 'errore') return riga('Non ci sono riuscito', pulisci(A.errore), tasto('riprova', 'Riprova'));
+  if (A.stato === 'errore') return riga(A.errore.startsWith('Nessun aggiornamento') ? 'Niente da scaricare' : 'Non ci sono riuscito', pulisci(A.errore), tasto('riprova', 'Riprova'));
   if (A.stato === 'nuova' && A.info.serveProgramma) return riga(`È uscita la ${v}`, 'Questa volta cambia anche il programma, quindi serve l’installatore nuovo. I tuoi mazzi restano dove sono.', tasto('installatore', 'Scarica l’installatore', 'pronto'));
   if (A.stato === 'nuova') return riga(`È uscita la ${v}`, A.info.scartata ? 'Su questo computer non era partita, quindi è tornata la versione di prima. Puoi riprovare.' : 'Si scarica solo quello che è cambiato. I tuoi mazzi restano dove sono.', tasto('scarica', `Scarica (${peso(A.info.peso)})`, 'pronto'));
   if (A.stato === 'scarico') return riga(`Scarico la ${v}`, `<span class="barra-v"><i style="width:${Math.round(A.passo * 100)}%"></i></span><em>${Math.round(A.passo * 100)}%</em>`);

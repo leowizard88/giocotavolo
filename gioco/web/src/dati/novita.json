@@ -1,5 +1,16 @@
 [
   {
+    "versione": "1.0.1",
+    "data": "2026-12-23",
+    "voci": [
+      "Confinamento costa 3 mana e sospende per 3 turni tutte le creature che attaccano la sua lane, non più una sola.",
+      "Il testo di Duplodiota dice che solo quelli non token creano copie: nel gioco era già così.",
+      "I mazzi pronti sono stati ritoccati di nuovo per tenere conto di Confinamento.",
+      "Quando una creatura viene sospesa mentre attacca, la sua freccia sparisce e sul tavolo compare “Sospesa!”.",
+      "Nella finestra dell’ordine degli scontri la frase d’ambiente di una carta non copre più il nome della lane."
+    ]
+  },
+  {
     "versione": "1.0.0",
     "data": "2026-12-23",
     "voci": [

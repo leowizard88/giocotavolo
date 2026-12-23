@@ -98,7 +98,7 @@ test('senza rete il controllo dà un errore e il gioco resta com’è', async ()
   const a = apri({ indirizzo: 'http://127.0.0.1:9/aggiornamento.json' }); a.avvia(); await assert.rejects(a.controlla()); assert.equal(testo(a, 'index.html'), 'uno');
 });
 
-test('se nessuna versione è ancora uscita lo dice', async () => { const a = apri(); a.avvia(); await assert.rejects(a.controlla(), /404/); });
+test('se nessuna versione è ancora uscita lo dice', async () => { const a = apri(); a.avvia(); await assert.rejects(a.controlla(), /Nessun aggiornamento è stato pubblicato/); });
 
 test('un foglio delle versioni senza senso viene rifiutato', async () => {
   const a = apri(); a.avvia();
