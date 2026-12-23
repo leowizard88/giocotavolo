@@ -2,7 +2,7 @@
 import { elementiDi } from '../carta.js';
 import { ORDINE } from '../disegni.js';
 const CHIAVE = 'paesaggio.mazzi';
-const VOLTI = { botanico: 'Mecenate erbivoro', sangue: 'Zombo', luce: 'Akranos sovrano dei cieli', mente: 'Drago volante dei novi pensieri', meccanico: 'Areoplanino di carta di lame', omini: 'Re omino' };
+const VOLTI = { botanico: 'Mecenate erbivoro', sangue: 'Zorakren', luce: 'Akranos sovrano dei cieli', mente: 'Drago volante dei novi pensieri', meccanico: 'Areoplanino di carta di lame', omini: 'Re omino' };
 export const miei = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch { return []; } };
 export function salva(m) { const l = miei().filter((x) => x.id !== m.id); l.unshift(m); localStorage.setItem(CHIAVE, JSON.stringify(l)); }
 export function elimina(id) { localStorage.setItem(CHIAVE, JSON.stringify(miei().filter((x) => x.id !== id))); }

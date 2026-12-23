@@ -1,13 +1,14 @@
 # Campagna 4: carte nuove e sei mazzi pronti rifatti
 
-Partite giocate il 22 dicembre 2026 con le regole e le 33 carte nuove di quel giorno, IA rapida. Tutti i margini sono al 95%.
+Partite giocate il 22 e il 23 dicembre 2026 con l'IA rapida. Ogni sezione dice con quali carte. Tutti i margini sono al 95%.
 
 ## I sei mazzi pronti
 
 | File in `dati` | Contenuto |
 |---|---|
 | `mazzi-prima.json`, `mazzi-nuovi.json` | Le liste di prima e quelle rifatte il 22 dicembre (Task 56), prima del ritocco di cinque carte |
-| `mazzi-finali.json` | Le liste di oggi, uguali a `paesaggio/esperimenti/starter.json`: Meccanico e Botanico ritoccati (Task 59) |
+| `mazzi-22-sera.json` | Meccanico e Botanico ritoccati la sera del 22 (Task 59) |
+| `mazzi-finali.json` | Le liste di oggi, le stesse di `paesaggio/esperimenti/starter.json`: Omini, Botanico e Sangue ritoccati il 23 (Task 61) |
 | `mazzi-nuovi-verifica.txt` | 6.000 partite su semi mai usati (607): ogni mazzo contro gli altri cinque, margine 2,2 |
 | `nuovi-contro-vecchi.txt` | Ogni mazzo nuovo contro i sei vecchi, 300 partite ciascuno, margine 5,7 |
 | `ricerca/` | I giri della ricerca (`cerca*.log`) e le verifiche dopo ogni giro (`mat*.txt`) |
@@ -35,7 +36,47 @@ Ogni colonna sono 6.000 partite, margine 2,2. La prima lista Meccanico era in pa
 è stato cercato con `--pari`, che guarda l'equilibrio di tutti e sei i mazzi insieme. `valori-ritoccati.pkl` sono i valori delle carte
 con le cinque correzioni misurate sulle carte cambiate (Lago -2,7, Bestione +3,4, Rendere luce +1,4, Alba +0,2, Abaco +0,1).
 
+### Ritocco del 23 dicembre
+
+Duplodiota a 2 mana, 5 vegetali di base, sei carte Botanico più facili da usare e sette creature Sangue (`dati/23-dicembre/`). Omini,
+Botanico e Sangue sono stati cercati uno alla volta con `--pari`, rifacendo la matrice dopo ognuno.
+
+| Mazzo | Liste del 22 (612) | Omini nuovo (613) | Anche Botanico (614) | Anche Sangue (615) |
+|---|---|---|---|---|
+| Botanico | 47,2 | 46,6 | 45,6 | 47,8 |
+| Mente | 46,9 | 51,5 | 47,1 | 51,2 |
+| Sangue | 52,2 | 52,1 | 52,0 | 49,9 |
+| Luce | 50,6 | 50,4 | 51,2 | 49,5 |
+| Meccanico | 48,0 | 50,2 | 52,1 | 50,5 |
+| Omini | 55,0 | 49,2 | 52,0 | 51,1 |
+
+Ogni colonna sono 6.000 partite, margine 2,2. L'ultima è la verifica finale, su semi che nessuna ricerca ha visto. Il Botanico cambia un
+solo Terreno e la differenza sta nel margine. Gli scontri più sbilanciati restano Sangue contro Mente (63), Mente contro Luce (62) e
+Omini contro Sangue (62).
+
+`uno-c.jsonl.gz` sono 9.000 partite fra mazzi di un colore, carte estratte a sorte, seme 961, con le carte del 23. `valori-23.json` è il
+valore di ogni carta in quelle partite (punti di vittoria per copia, margine, liste), `valori.pkl` quello usato dalla ricerca: i valori
+di prima, rimisurati solo per le 14 carte cambiate o nuove.
+
+| Carta | Rispetto alla creatura media | Posto fra 90 creature |
+|---|---|---|
+| Don Gately | +4,7 | 1 |
+| Zorakren | +3,7 | 4 |
+| Yurakren | +3,0 | 8 |
+| Esiliatore | +1,8 | 18 |
+| Duplodiota (2 mana) | +1,8 | 19 |
+| Bonosmaitropekia | 0,0 | 44 |
+| Jorren di Mira | -0,1 | 52 |
+| Draghetto del frutteto | -0,3 | 55 |
+| Spinomostro | -0,7 | 65 |
+| Ombra del notturno | -1,0 | 72 |
+| Aborto ambulante | -5,3 | 90 |
+
+Margine 1,5 (Duplodiota 0,6).
+
 ## Quanto vale ogni carta
+
+Con le 33 carte nuove, prima del ritocco della sera del 22.
 
 | File in `dati` | Contenuto |
 |---|---|
