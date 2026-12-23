@@ -23,7 +23,7 @@ jobs:
       - run: pip install pytest
       - run: python -m pytest -q
         working-directory: gioco/motore
-      - run: npm ci && node --test prova-sillabe.mjs && npm run costruisci
+      - run: npm ci && node --test prova-sillabe.mjs prova-rete.mjs && npm run costruisci
         working-directory: gioco/web
       - uses: actions/upload-pages-artifact@v3
         with: { path: gioco/web/dist }
