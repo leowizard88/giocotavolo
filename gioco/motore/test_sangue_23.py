@@ -53,6 +53,7 @@ def test_aborto_la_lane_la_sceglie_l_avversario():
     a.danno = 1
     d = parti_con_i_morti(s)
     assert (d["g"], d["tema"], d["carta"]) == (1 - g, "lane", "Aborto ambulante")
+    assert d["titolo"] == "Scegli una lane"                          # l'interfaccia aggiunge "per Aborto ambulante"
     s.rispondi(d["n"], {"scelta": 2})
     s.avanza()
     b = s.p.trova(a.uid)

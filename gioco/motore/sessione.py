@@ -474,7 +474,7 @@ class Sessione:
             return self.ia[g].scegli_lane(p, g, carta, legali)
         if len(legali) == 1:
             return legali[0]
-        r = self._chiedi(g, {"tipo": "scelta", "tema": "lane", "carta": _nome(carta),
+        r = self._chiedi(g, {"tipo": "scelta", "tema": "lane", "titolo": TEMI["lane"][0], "carta": _nome(carta),
                              "opzioni": [{"testo": f"Lane {i + 1}", "lane": i, "giocatore": g} for i in legali]})
         i = r.get("scelta")
         return legali[i] if isinstance(i, int) and 0 <= i < len(legali) else legali[0]
