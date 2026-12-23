@@ -91,12 +91,9 @@ jobs:
           hdiutil detach /tmp/dmg
           codesign --verify --deep --strict --verbose=2 /Applications/Paesaggio.app
           lipo -archs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio | tee /dev/stderr | grep x86_64 | grep -q arm64
-      - &prova
-        run: node prove/programma.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio foto
-      - name: Due copie giocano fra loro con il servizio vero
-        continue-on-error: true
-        timeout-minutes: 9
-        run: node prove/in-rete.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio
+      # i Mac Intel di GitHub non hanno WebGL: qui si prova tutto tranne il disegno, che si vede su Apple
+      - run: node prove/programma.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio foto
+        env: { SENZA_3D: '1' }
       - name: Foto nel registro
         if: always()
         shell: bash
@@ -121,7 +118,11 @@ jobs:
         with: { name: mac, path: gioco/desktop/uscita }
       - run: npm ci
       - *installa
-      - *prova
+      - run: node prove/programma.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio foto
+      - name: Due copie giocano fra loro con il servizio vero
+        continue-on-error: true
+        timeout-minutes: 9
+        run: node prove/in-rete.mjs /Applications/Paesaggio.app/Contents/MacOS/Paesaggio
       - name: Foto nel registro
         if: always()
         shell: bash
