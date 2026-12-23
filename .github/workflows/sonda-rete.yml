@@ -1,0 +1,19 @@
+# Sonda: da una rete vera, quali strade restano per far parlare due giocatori che non si raggiungono direttamente.
+name: Sonda della rete
+on:
+  push: { branches: ['claude/**'], paths: ['gioco/web/sonda-rete.mjs', '.github/workflows/sonda-rete.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  sonda:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save --prefix sonda playwright@1.56.1
+      - run: npx --prefix sonda playwright install chromium
+      - run: node gioco/web/sonda-rete.mjs
+        env: { PLAYWRIGHT: '${{ github.workspace }}/sonda/node_modules/playwright/index.js' }
