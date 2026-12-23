@@ -107,9 +107,9 @@ def test_3_10_vegetali_oltre_capacita_persi():
     p.metti_terreno(0, 0, CARTE["Praterie"])
     s = p.metti_struttura(0, 0, CARTE["Granaio"])
     s.capacita["vegetali"] = 4
-    aggiungi_vegetali(p, 0, 3)
-    aggiungi_vegetali(p, 0, 3)
-    assert p.giocatori[0].vegetali == 4
+    aggiungi_vegetali(p, 0, 6)
+    aggiungi_vegetali(p, 0, 6)
+    assert p.giocatori[0].vegetali == 9                        # 5 di base più i 4 del contenitore
 
 
 def test_3_10_rinvigorisci():

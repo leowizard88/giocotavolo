@@ -127,8 +127,8 @@ def ossessione_ritorna(p, cr):
     """Regola 7.21: invece di andare al cimitero torna in campo scoperta, nella stessa lane, con attacco e
     vita massima dimezzati (per difetto, minimo 1), senza counter e con mal d'evocazione. Si dimezzano i valori stampati
     più le modifiche permanenti, senza aure né bonus temporanei. Se sono entrambi 1 o meno ci va davvero."""
-    if not ha_keyword(cr, "Ossessione"):
-        return False
+    if not ha_keyword(cr, "Ossessione") or p.giocatori[cr.controllore].lane[cr.lane].terreno is None:
+        return False                                       # 4.13: in una lane senza Terreno non si torna
     a, v = cr.carta.attacco + cr.attacco_perm, cr.carta.vita + cr.vita_perm
     if a <= 1 and v <= 1:
         return False

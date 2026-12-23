@@ -145,6 +145,7 @@ TEMI = {
     "guerriero": ("Quale Guerriero prende il counter +1/+1?", {}),
     "in_fondo": ("Quale carta metti in fondo al mazzo?", {}),
     "osserva_in_fondo": ("Quale carta metti in fondo al mazzo?", {}),
+    "jorren": ("Sacrifichi Jorren di Mira per rimettere la creatura nel mazzo?", {None: "No, va al cimitero"}),
     "lane": ("Scegli una lane", {}),
     "malumaca": ("Scegli", {"cristallo": "Crea un Cristallo di mana", "vegetale": "Ottieni 1 vegetale"}),
     "mana_pioggia": ("Quale mana produce in meno?", {}), "tipo_mana": ("Che tipo di mana?", {}),
@@ -169,7 +170,8 @@ TEMI = {
     "torturatore": ("Scegli", {"trappola": "Distruggi una trappola avversaria",
                                "scarta": "L'avversario scarta una carta a caso"}),
     "trappola": ("Scegli una trappola", {}),
-    "vegetali": ("Quanti vegetali paghi?", {}),
+    "vegetali": ("Paghi 1 vegetale per pescare una carta?", {1: "Paga e pesca", 0: "Non pagare"}),
+    "zorakren": ("Quale creatura coperta fai uscire?", {None: "Nessuna"}),
 }
 
 

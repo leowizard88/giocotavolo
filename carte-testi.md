@@ -30,7 +30,7 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Dolore** — Ogni volta che questa creatura subisce danno, perde 1 attacco in modo permanente e il suo controllore pesca una carta. Si applica anche se il danno la uccide.
 - **Rianimare** — Magia normale (2 Sangue, 1 Generico): rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale per quella creatura. Non va confusa con Risveglio, l'abilità attivata data da Biblioliblioteca.
 - **Risveglio** — Abilità attivata, nella fase Principale o Secondaria del proprio turno: si sacrifica questa creatura e si rimette in campo dal proprio cimitero una creatura a scelta, nella lane di questa creatura se è legale per lei, altrimenti in un'altra lane legale. La dà Biblioliblioteca. Non va confusa con la Magia normale Rianimare (2 Sangue, 1 Generico), che rimette in campo dal cimitero una creatura con costo totale 3 o inferiore. (Regolamento 7.29.)
-- **Ossessione** — Quando questa creatura andrebbe al cimitero, torna invece in campo scoperta nella stessa lane, con attacco e vita massima dimezzati, arrotondati per difetto e con minimo 1. Si dimezzano i valori stampati più le modifiche permanenti; le aure e i bonus temporanei non contano. Torna senza counter e con mal d'evocazione. Il ritorno non conta né come entrare in campo né come lasciarlo. Va davvero al cimitero solo quando quei due valori sono entrambi 1 o meno. Esempio: un 7/1 torna 3/1, poi 1/1, poi va al cimitero.
+- **Ossessione** — Quando questa creatura andrebbe al cimitero, torna invece in campo scoperta nella stessa lane, con attacco e vita massima dimezzati, arrotondati per difetto e con minimo 1. Si dimezzano i valori stampati più le modifiche permanenti; le aure e i bonus temporanei non contano. Torna senza counter e con mal d'evocazione. Il ritorno non conta né come entrare in campo né come lasciarlo. Va davvero al cimitero solo quando quei due valori sono entrambi 1 o meno, o quando la sua lane è rimasta senza Terreno. Esempio: un 7/1 torna 3/1, poi 1/1, poi va al cimitero.
 - **Marino** — Una creatura Marina può stare su un Terreno Marino anche se l'identità di mana non coincide. Un Terreno Marino (Lago di ghiacciavite, Fossa Aberrante) ospita solo creature Marine: le altre non possono entrarvi né restarvi. Marino non dà bonus di statistiche.
 - **Conoscenza / Espandi la conoscenza** — La conoscenza è un contatore del giocatore, parte da 0 e non ha capacità massima. «Espandi la conoscenza» significa: ottieni conoscenza pari a 1 più il numero di espansioni che hai già fatto in questa partita (prima espansione +1, seconda +2, terza +3, e così via: dopo sei espansioni hai ottenuto 21 conoscenze in totale, prima di eventuali spese). Espandere non costa vita. In qualunque momento, una volta per turno, puoi pagare X vita per guardare le prime X carte del tuo mazzo, dove X è un numero da 1 alla tua conoscenza attuale; la conoscenza non si spende per questo. La conoscenza si spende solo dove una carta lo dice (Cava di cristalloidi, Neroinina di Gulliver). A 20 o più, il Lago di ghiacciavite si trasforma in Fossa Aberrante.
 - **Ostruisci** — Guarda la mano di un giocatore avversario e scegli una carta: quel giocatore la scarta.
@@ -198,7 +198,7 @@ Difensiva. Attivata (in qualunque momento, più volte) — Paga 1 vegetale: infl
 ### Casa fungo
 Struttura · 1 Botanico, 1 Generico · stato: definitiva
 
-Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 2 vegetali: crea una copia token di questa creatura nella stessa lane».
+Copre solo creature Bestia. Innesco — Quando una Bestia coperta da questa Struttura esce, fino alla fine del turno ha: «Paga 1 vegetale: crea una copia token di questa creatura nella stessa lane».
 
 ### Triste castello di Caroto
 Struttura · 1 Botanico, 3 Generico · stato: definitiva
@@ -263,7 +263,7 @@ Contiene fino a 5 vegetali. Innesco — Se i tuoi vegetali superano la capacità
 ### Draghetto del frutteto
 Creatura · Bestia · 2 Botanico, 1 Generico 3/2 · stato: definitiva
 
-Mantenimento speciale: 1 vegetale. Continuo — Il Terreno in questa lane produce 1 mana Botanico aggiuntivo.
+Mantenimento speciale: 1 vegetale. Innesco — Quando questa creatura entra in campo, ottieni 2 vegetali. Continuo — Il Terreno in questa lane produce 1 mana Botanico aggiuntivo.
 
 ### V.C. 34 Il Vagabondo
 Creatura · Robot · 3 Meccanico, 1 Generico 2/1 · stato: definitiva
@@ -356,7 +356,7 @@ Magia normale · 3 Generico · stato: definitiva
 Una creatura bersaglio diventa Furiosa.
 
 ### Lilla oscuro
-Magia oggetto · Leggendaria · 4 Botanico · stato: definitiva
+Magia oggetto · Leggendaria · 2 Botanico · stato: definitiva
 
 Leggendaria. Innesco — Quando entra in campo, Germoglia e ottieni Rinvigorisci. Resta in campo come Magia oggetto.
 
@@ -393,7 +393,7 @@ Attivata (in qualunque momento) — Paga 2 vegetali e sacrifica la creatura cope
 ### Bonosmaitropekia
 Creatura · Bestia Agricoltore · 2 Botanico, 2 Generico 4/4 · stato: definitiva
 
-Costo aggiuntivo: 3 vegetali. Può essere giocata su qualsiasi Terreno, ignorando l'identità di mana. Continuo — Ogni volta che paghi vegetali per un'azione attivata, puoi copiare quell'azione una volta senza pagarne di nuovo il costo in vegetali. Innesco — Quando va al cimitero, crea un Piccolo uomo verdura nella stessa lane.
+Costo aggiuntivo: 1 vegetale. Può essere giocata su qualsiasi Terreno, ignorando l'identità di mana. Continuo — Ogni volta che paghi vegetali per un'azione attivata, puoi copiare quell'azione una volta senza pagarne di nuovo il costo in vegetali. Innesco — Quando va al cimitero, crea un Piccolo uomo verdura nella stessa lane.
 
 ### Florastasia Papvonka
 Creatura · Umano Leggendaria · 5 Botanico 0/0 · stato: definitiva
@@ -883,7 +883,7 @@ Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Bota
 ### Spinomostro
 Creatura · Bestia · 4 Botanico, 1 Generico 6/6 · stato: definitiva
 
-Incorruttibile. Sorpassare. Mantenimento: paga 3 vegetali, altrimenti questa creatura va al cimitero.
+Incorruttibile. Sorpassare. Mantenimento: paga 1 vegetale, altrimenti questa creatura va al cimitero.
 
 ### Fontana della beatitudine
 Struttura · 3 Generico · stato: definitiva
@@ -893,7 +893,7 @@ Innesco — Ogni volta che una creatura entra in questa Struttura, guadagni 1 vi
 ### Taglio viperico
 Magia trappola · 2 Botanico · stato: definitiva
 
-Trappola — Quando l'avversario gioca una Magia, puoi rivelare questa carta e pagare 1 vegetale: annulla quella Magia. Se paghi invece 2 vegetali, annulla quella Magia e pesca una carta. Poi questa carta va al cimitero.
+Trappola — Quando l'avversario gioca una Magia, puoi rivelare questa carta: annulla quella Magia. Se paghi anche 1 vegetale, pesca una carta. Poi questa carta va al cimitero.
 
 ### Deformazione innaturale
 Magia rapida · 2 Botanico · stato: definitiva
@@ -1296,7 +1296,7 @@ Creatura · Mutaforme · 1 Generico 1/1 · stato: definitiva
 Attivata (una volta per turno, fase principale o secondaria) — Paga il costo di evocazione di un'altra creatura scoperta che controlli più 2 mana generici: Plasmic diventa una copia di quella creatura (nome, tipo, attacco, vita, effetti), conservando danno, counter, copertura, mal d'evocazione e questa abilità. Non attiva gli effetti di entrata. Resta sul suo Terreno anche se la copia non vi è ammessa; una copia leggendaria coesiste con l'originale.
 
 ### Duplodiota
-Creatura · Idiota · 1 Generico 1/1 · stato: definitiva
+Creatura · Idiota · 2 Generico 1/1 · stato: definitiva
 
 Innesco — Ogni volta che una creatura avversaria muore, per ogni Duplodiota che controlli in quel momento (anche coperto) crea un token copia Duplodiota 1/1 nella lane di quel Duplodiota. I token creati da questo innesco non innescano la stessa morte.
 
@@ -1569,3 +1569,38 @@ Token creatura Pesce titanio 3/2. Marino.
 Creatura · Token Umano Guerriero · — 1/1 · stato: token/forma
 
 Token creatura Umano Guerriero 1/1. Nessuna abilità.
+
+### Ombra del notturno
+Creatura · Incubo · 2 Sangue, 1 Generico 0/3 · stato: definitiva
+
+Innesco — Quando questa creatura attacca, fino alla fine del turno il suo attacco diventa pari al numero di carte Magia che hai in mano in quel momento.
+
+### Don Gately
+Creatura · Umano Gigante · 2 Sangue, 2 Generico 4/3 · stato: definitiva
+
+Innesco — Quando questa creatura va al cimitero, perdi 1 vita e peschi una carta.
+
+### Yurakren
+Creatura · Incubo · 2 Sangue 2/2 · stato: definitiva
+
+Trascendenza. Innesco — Quando questa creatura va al cimitero, scarta una carta, se ne hai.
+
+### Zorakren
+Creatura · Incubo · 2 Sangue 2/1 · stato: definitiva
+
+Trascendenza. Innesco — Quando questa creatura va al cimitero, guadagni 1 vita e puoi scoprire una creatura coperta che controlli, senza pagare niente.
+
+### Aborto ambulante
+Creatura · Deformità · 1 Sangue 1/1 · stato: definitiva
+
+Letale. Mantenimento normale: 1 vita. È legale su qualsiasi Terreno, anche Marino, ignorando l'identità di mana. Continuo — Se questa creatura sta per andare al cimitero, invece Macini 2, togli tutto il danno da questa creatura e il tuo avversario ne prende il controllo, in una sua lane a sua scelta. Va al cimitero davvero solo se l'avversario non ha Terreni o se anche senza danno la sua vita è 0.
+
+### Esiliatore
+Creatura · Incubo · 2 Sangue, 2 Generico 1/4 · stato: definitiva
+
+Letale. Attivata (una volta per turno, fase principale o secondaria) — Esilia una creatura che controlli con costo totale 3 o superiore, anche questa: esilia una creatura bersaglio con costo totale 3 o inferiore.
+
+### Jorren di Mira
+Creatura · Deformità · 2 Sangue 1/2 · stato: definitiva
+
+Continuo — Se un'altra creatura non token che controlli sta per andare al cimitero, puoi sacrificare questa creatura. Se lo fai, quella creatura viene invece mischiata nel mazzo del suo proprietario e guadagni 1 vita. I suoi effetti «quando va al cimitero» non scattano.

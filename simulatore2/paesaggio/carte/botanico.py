@@ -347,15 +347,13 @@ def _taglio():
         g = t.controllore
         if ev.dati["giocatore"] == g or not t.coperta:
             return
-        opzioni = [n for n in (2, 1) if p.giocatori[g].vegetali >= n]
-        if not opzioni:
-            return
+        opzioni = [1, 0] if p.giocatori[g].vegetali else [0]
 
         def effetto(p):
             n = abilita.scegli(p, g, "vegetali", opzioni)
-            keyword._paga_costo(p, g, {"vegetali": n})
             annulla(p, ev.dati["voce"])
-            if n == 2:
+            if n:
+                keyword._paga_costo(p, g, {"vegetali": n})
                 pesca(p, g)
         rivela_trappola(p, g, t, effetto, facoltativa=True)
     return EffettiCarta(inneschi={"magia_giocata": annulla_magia})
@@ -428,6 +426,7 @@ def _bombospino():
 def _draghetto():
     def entra(p, cr):
         cr.dati["mantenimento"] = {"costo": {"vegetali": 1}, "tipo": "speciale", "cumulativo": False}
+        aggiungi_vegetali(p, cr.controllore, 2)
 
     def piu(p, cr, ev):
         if ev.dati["giocatore"] == cr.controllore and ev.dati["lane"] == cr.lane:
@@ -438,7 +437,7 @@ def _draghetto():
 @carta("Spinomostro")
 def _spinomostro():
     def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"vegetali": 3}, "tipo": "normale", "cumulativo": False}
+        cr.dati["mantenimento"] = {"costo": {"vegetali": 1}, "tipo": "normale", "cumulativo": False}
     return EffettiCarta(entra=entra)
 
 
@@ -613,7 +612,7 @@ def _casa_fungo():
         cr = ev.dati["creatura"]
         if ev.dati["struttura"] is s and "Bestia" in cr.carta.sottotipi:
             cr.dati.setdefault("attivate_turno", []).append(
-                Attivata("copia", copia, costo={"vegetali": 2}, rapida=True))
+                Attivata("copia", copia, costo={"vegetali": 1}, rapida=True))
     return EffettiCarta(inneschi={"creatura_uscita": uscita})
 
 
@@ -719,8 +718,8 @@ if _bono_copia not in abilita.COPIE_ATTIVATE:
 def _bonosmaitropekia():
     def costo(p, g, c, extra, voce):
         if voce is None:
-            return p.giocatori[g].vegetali >= 3
-        keyword._paga_costo(p, g, {"vegetali": 3})
+            return p.giocatori[g].vegetali >= 1
+        keyword._paga_costo(p, g, {"vegetali": 1})
         return True
 
     def muore(p, cr):

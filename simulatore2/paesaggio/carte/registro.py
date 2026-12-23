@@ -158,9 +158,9 @@ _ENTRA = re.compile(r"Innesco — Quando (?:questa [a-zA-Z]+ |questo [a-zA-Z]+ )
 _MUORE = re.compile(r"Innesco — Quando [^,.]*?(?:va al cimitero|muore|viene distrutt[ao])")
 _LASCIA = re.compile(r"Innesco — Quando [^.]*?lascia il campo")
 _MOMENTI = {"entra": _ENTRA, "muore": _MUORE, "lascia": _LASCIA}
-# Una creatura lascia il campo in uno di questi tre modi. Il ritorno di Ossessione non è fra questi (7.21) e nemmeno un
+# Una creatura lascia il campo in uno di questi modi. Il ritorno di Ossessione non è fra questi (7.21) e nemmeno un
 # cambio di controllo. Una carta che ascolta "lascia_campo" li ascolta tutti.
-LASCIA_CAMPO = frozenset({"creatura_al_cimitero", "creatura_esiliata", "creatura_in_mano"})
+LASCIA_CAMPO = frozenset({"creatura_al_cimitero", "creatura_esiliata", "creatura_in_mano", "creatura_nel_mazzo"})
 
 
 def e_innesco(carta, momento):

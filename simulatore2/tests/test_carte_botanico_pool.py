@@ -55,17 +55,17 @@ def test_grande_uomo_verdura_da_3_vegetali_al_cimitero():
 def test_bombospino_contiene_5_vegetali():
     p = base()
     crea(p, 0, 0, "Bombospino")
-    assert p.capacita(0, "vegetali") == 5
-    aggiungi_vegetali(p, 0, 5)
-    assert p.giocatori[0].vegetali == 5
+    assert p.capacita(0, "vegetali") == 10                    # 5 di base (3.10) più 5
+    aggiungi_vegetali(p, 0, 10)
+    assert p.giocatori[0].vegetali == 10
 
 
 def test_bombospino_muore_se_i_vegetali_superano_la_capacita_e_li_perde():
     p = base(); s = cap(p, veg=2)
     b = crea(p, 0, 0, "Bombospino")
-    aggiungi_vegetali(p, 0, 9)
+    aggiungi_vegetali(p, 0, 15)
     assert b not in p.creature()
-    assert p.giocatori[0].vegetali == 2          # restano solo quelli che entrano nella capacità rimasta
+    assert p.giocatori[0].vegetali == 7          # restano solo quelli che entrano nella capacità rimasta
 
 
 def test_draghetto_ha_mantenimento_speciale_1_vegetale():
@@ -86,11 +86,11 @@ def test_draghetto_fa_produrre_1_mana_botanico_in_piu_al_terreno_della_sua_lane(
         assert e.dati["mana"].get("Botanico", 0) == atteso
 
 
-def test_spinomostro_mantenimento_3_vegetali_o_muore():
+def test_spinomostro_mantenimento_1_vegetale_o_muore():
     p = base(); cap(p)
     s = crea(p, 0, 0, "Spinomostro")
-    assert s.dati["mantenimento"]["costo"] == {"vegetali": 3}
-    p.giocatori[0].vegetali = 3
+    assert s.dati["mantenimento"]["costo"] == {"vegetali": 1}
+    p.giocatori[0].vegetali = 1
     emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
     assert s in p.creature() and p.giocatori[0].vegetali == 0
     emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
@@ -303,14 +303,14 @@ def test_casa_fungo_copre_solo_bestie():
     copri(p, crea(p, 0, 0, "Grande uomo verdura"), s)
 
 
-def test_casa_fungo_la_bestia_uscita_puo_copiarsi_pagando_2_vegetali_fino_a_fine_turno():
+def test_casa_fungo_la_bestia_uscita_puo_copiarsi_pagando_1_vegetale_fino_a_fine_turno():
     p = base(); cap(p)
     s = struttura(p, 0, 0, "Casa fungo")
     b = crea(p, 0, 0, "Grande uomo verdura")
     copri(p, b, s)
     p.giocatori[0].mano.clear()
     campo.scopri_forzata(p, b)
-    p.giocatori[0].vegetali = 2
+    p.giocatori[0].vegetali = 1
     abilita.usa_attivata(p, 0, b, "copia"); risolvi_cima(p)
     nomi = [c.carta.nome for c in p.giocatori[0].lane[0].creature]
     assert nomi == ["Grande uomo verdura"] * 2
@@ -404,16 +404,16 @@ def test_tempio_del_girasole_aggiunge_un_vegetale_agli_effetti_e_ferisce_la_cope
     assert m.danno == 1
 
 
-def test_bonosmaitropekia_costa_3_vegetali_in_piu_e_si_gioca_su_ogni_terreno():
+def test_bonosmaitropekia_costa_1_vegetale_in_piu_e_si_gioca_su_ogni_terreno():
     p = base("Fiume di sangue")
     cap(p)
-    p.giocatori[0].vegetali = 2
+    p.giocatori[0].vegetali = 0
     mana(p, 0, Botanico=2, Generico=2)
     c = CARTE["Bonosmaitropekia"]
     p.giocatori[0].mano.append(c)
     with pytest.raises(AzioneIllegale):
         abilita.gioca_magia(p, 0, c, lane=0)
-    p.giocatori[0].vegetali = 3
+    p.giocatori[0].vegetali = 1
     abilita.gioca_magia(p, 0, c, lane=0); risolvi_cima(p)
     assert p.giocatori[0].vegetali == 0
     assert [x.carta.nome for x in p.creature(0)] == ["Bonosmaitropekia"]

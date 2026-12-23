@@ -55,7 +55,7 @@ def test_reliquia_entra_in_reliquiario_e_applica_entra():
     abilita.gioca_magia(p, 0, c)
     risolvi_cima(p)
     assert p.giocatori[0].reliquiario[0].capacita == {"vegetali": 4}
-    assert p.capacita(0, "vegetali") == 4
+    assert p.capacita(0, "vegetali") == 9          # 5 di base (3.10) più 4
 
 
 def test_attivata_paga_vegetali_e_passa_dalla_pila():
