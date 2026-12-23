@@ -27,7 +27,7 @@ const conVersione = (v) => (t) => { const n = t.split(`versione:"${base.versione
 // ---- aprire e chiudere ----
 const errori = []; let figlio, browser, p;
 async function apri() {
-  const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: '50000' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const porta = 9300 + Math.floor(Math.random() * 500); figlio = spawn(programma, [...(process.argv[2] ? [] : [QUI]), `--remote-debugging-port=${porta}`, `--user-data-dir=${path.join(lavoro, 'dati')}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, PAESAGGIO_AGGIORNAMENTI: `http://127.0.0.1:${server.address().port}/aggiornamento.json`, PAESAGGIO_GUARDIA: process.env.PAESAGGIO_GUARDIA || '40000' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let detto = ''; figlio.stdout.on('data', (d) => { detto += d; }); figlio.stderr.on('data', (d) => { detto += d; }); figlio.detto = () => detto;
   const fine = Date.now() + 60000; for (;;) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`); break; } catch (e) { if (Date.now() > fine || figlio.exitCode !== null) throw new Error('Il programma non si è aperto.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 300)); } }
   for (;;) { p = browser.contexts()[0]?.pages().find((x) => x.url().startsWith('gioco://')); if (p) break; if (Date.now() > fine) throw new Error('La finestra non ha aperto il gioco.\n' + detto.slice(-3000)); await new Promise((r) => setTimeout(r, 200)); }
@@ -37,7 +37,7 @@ async function chiudi() { const f = figlio; await p.evaluate(() => { setTimeout(
 const pronto = () => p.waitForFunction(() => window.PAESAGGIO?.pronto && document.querySelector('.menu .agg'), null, { timeout: 60000 }).then(() => p.evaluate(() => window.PAESAGGIO.pronto.then((c) => c.carte.length)));
 const scatta = async (n) => { if (foto) await p.screenshot({ path: path.join(foto, n + '.jpg'), type: 'jpeg', quality: 60, timeout: 60000 }).catch((e) => console.log('   foto non riuscita:', n, e.message.split('\n')[0])); };
 const quadro = (re) => p.waitForFunction((s) => new RegExp(s).test(document.querySelector('.quadro-v')?.innerText || ''), re.source, { timeout: 60000 });
-const versione = () => p.evaluate(() => window.PROGRAMMA.versione); const passo = (t) => console.log('ok ', t); const premi = (s) => p.evaluate((x) => document.querySelector(x).click(), s);
+const versione = () => p.evaluate(() => window.PROGRAMMA.versione); const T0 = Date.now(), passo = (t) => console.log('ok ', `${((Date.now() - T0) / 1000).toFixed(0)} s`.padStart(6), t); const premi = (s) => p.evaluate((x) => document.querySelector(x).click(), s);
 
 try {
   esce(dopo(1), conVersione(dopo(1)));
@@ -46,7 +46,7 @@ try {
   await p.evaluate(() => localStorage.setItem('paesaggio.mazzi', JSON.stringify([{ id: 'prova', nome: 'Il mio mazzo', carte: ['Radura'], terreno: 'Radura' }])));
   await p.waitForSelector('.menu .agg.nuovo', { timeout: 20000 }); await scatta('1-menu'); passo('sul menu compare il segnale della versione nuova');
   await premi('.menu .agg'); await quadro(/È uscita la/); await scatta('2-aggiornamenti'); await premi('[data-f=scarica]'); await quadro(/è pronta/); passo(`scaricata la ${dopo(1)}: ${(presi / 1e6).toFixed(2)} MB invece di ${(rete[`/${dopo(1)}.bin`].length / 1e6).toFixed(0)}`); assert.ok(presi < 3e6);
-  await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: 60000 }); await pronto(); await p.waitForFunction(() => /Novità della/.test(document.querySelector('.foglio')?.innerText || ''), null, { timeout: 60000 }); await scatta('3-dopo'); passo('riaperto con la versione nuova, e racconta le novità');
+  await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: 60000 }); passo('la versione nuova si sta aprendo'); await pronto(); await p.waitForFunction(() => /Novità della/.test(document.querySelector('.foglio')?.innerText || ''), null, { timeout: 60000 }); await scatta('3-dopo'); passo('riaperto con la versione nuova, e racconta le novità');
   assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('il mazzo salvato è rimasto');
   await premi('.foglio .opz'); await premi('.menu .agg'); await quadro(/Hai l’ultima versione/); passo('ora dice che è l’ultima');
 

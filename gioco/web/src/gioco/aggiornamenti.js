@@ -43,8 +43,11 @@ export function schermata() {
   e.addEventListener('click', (x) => { const f = x.target.closest('[data-f]')?.dataset.f; ({ cerca: () => cerca(), riprova: () => (A.info?.nuova ? scarica() : cerca()), scarica, applica: () => P.applica().catch(guasto), installatore: () => P.installatore() })[f]?.(); });
   cerca(true); return e;
 }
+/* su un computer lento il motore delle regole può metterci più di un minuto: intanto il gioco dice al programma che è vivo */
+const battito = P?.viva && setInterval(() => P.viva().catch(() => {}), 5000); P?.viva?.().catch(() => {});
+export const fermo = () => clearInterval(battito);
 /* il gioco è partito: lo dice al programma, e se la versione è cambiata racconta le novità */
 export function partito() {
-  P?.pronto().catch(() => { /* resta solo la guardia del programma */ }); const prima = localStorage.getItem('paesaggio.versione'); localStorage.setItem('paesaggio.versione', VERSIONE);
+  fermo(); P?.pronto().catch(() => { /* resta solo la guardia del programma */ }); const prima = localStorage.getItem('paesaggio.versione'); localStorage.setItem('paesaggio.versione', VERSIONE);
   if (P && prima && confronta(VERSIONE, prima) > 0) finestra(`Novità della ${VERSIONE}`, `<div class="storia">${novita.filter((n) => confronta(n.versione, prima) > 0).map(voci).join('')}</div>`, { tasti: [['Va bene', null]] });
 }

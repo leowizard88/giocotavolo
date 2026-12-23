@@ -4,7 +4,7 @@ appId: it.paesaggio.gioco
 productName: Paesaggio
 copyright: Paesaggio
 directories: { output: uscita, buildResources: risorse }
-files: [principale.cjs, ponte.cjs, archivio.cjs, package.json]
+files: [principale.cjs, ponte.cjs, archivio.cjs, guardia.cjs, package.json]
 extraResources:
   - { from: costruito/gioco, to: gioco }
   - { from: costruito/gioco.json, to: gioco.json }

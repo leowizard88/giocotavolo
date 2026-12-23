@@ -10,7 +10,7 @@ const indirizzo = process.env.PAESAGGIO_AGGIORNAMENTI || SITO + 'aggiornamento.j
 const INSTALLATORE = SITO + (process.platform === 'darwin' ? 'Paesaggio-Mac.dmg' : 'Paesaggio-Windows.exe');
 const CASA = 'gioco://paesaggio/';      // sempre lo stesso indirizzo: mazzi e preferenze sopravvivono agli aggiornamenti
 const TIPI = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', wasm: 'application/wasm', webp: 'image/webp', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', wav: 'audio/wav', ogg: 'audio/ogg', mp3: 'audio/mpeg', glb: 'model/gltf-binary' };
-let finestra = null, archivio = null, guardia = null;
+let finestra = null, archivio = null; const guardia = require('./guardia.cjs').guardia({ silenzio: Number(process.env.PAESAGGIO_GUARDIA) || 120000, tetto: 900000, caduta });
 
 app.setName('Paesaggio'); app.setAppUserModelId('it.paesaggio.gioco');
 app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('enable-unsafe-swiftshader');      // senza scheda grafica adatta il 3D va piano, ma va
@@ -43,7 +43,7 @@ function apri() {
   if (!s.intero && s.massima !== false) f.maximize();
   f.once('ready-to-show', () => f.show());
   f.on('close', () => { f.webContents.session.flushStorageData(); try { fs.writeFileSync(nota, JSON.stringify({ riquadro: f.getNormalBounds(), massima: f.isMaximized(), intero: f.isFullScreen() })); } catch { /* si riapre come la prima volta */ } });
-  f.on('closed', () => { finestra = null; clearTimeout(guardia); });
+  f.on('closed', () => { finestra = null; guardia.ferma(); });
   const c = f.webContents; c.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   c.on('will-navigate', (e, url) => { if (!url.startsWith(CASA)) e.preventDefault(); });
   c.session.setSpellCheckerEnabled(false); c.session.setPermissionRequestHandler((_, p, si) => si(['fullscreen', 'clipboard-sanitized-write'].includes(p)));
@@ -51,8 +51,7 @@ function apri() {
   c.on('render-process-gone', (_, x) => { if (x.reason !== 'clean-exit') caduta(); }); c.on('did-fail-load', (_, codice, __, url, principale) => { if (principale && codice !== -3) caduta(); });
   carica();
 }
-/* una versione appena arrivata deve dire "sono partita"; se cade o tace per due minuti si torna a quella di prima */
-function carica() { clearTimeout(guardia); if (!archivio.stato.confermata) guardia = setTimeout(caduta, Number(process.env.PAESAGGIO_GUARDIA) || 120000); finestra.loadURL(CASA).catch(() => { /* ci pensa did-fail-load */ }); }
+function carica() { guardia.ferma(); if (!archivio.stato.confermata) guardia.parti(); finestra.loadURL(CASA).catch(() => { /* ci pensa did-fail-load */ }); }
 let cadute = 0;
 function caduta() { if (!finestra) return; if (!archivio.stato.confermata) { archivio.ripiega(); carica(); } else if (++cadute < 3) carica(); }
 
@@ -62,7 +61,8 @@ const chiesto = (nome, f) => ipcMain.handle(nome, async (e, ...a) => {
 });
 let inCorso = null;
 ipcMain.on('programma:chi', (e) => { e.returnValue = { sistema: { darwin: 'mac', win32: 'windows' }[process.platform] || 'linux', guscio, versione: archivio.attuale.versione }; });
-chiesto('programma:pronto', () => { clearTimeout(guardia); archivio.conferma(); });
+chiesto('programma:pronto', () => { guardia.ferma(); archivio.conferma(); });
+chiesto('programma:viva', () => guardia.viva());
 chiesto('programma:controlla', () => archivio.controlla());
 chiesto('programma:scarica', () => (inCorso ||= archivio.scarica((x) => finestra?.webContents.send('programma:passo', x)).finally(() => { inCorso = null; })));
 chiesto('programma:applica', () => { const v = archivio.applica(); setTimeout(carica, 50); return v; });

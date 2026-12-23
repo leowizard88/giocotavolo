@@ -3,6 +3,6 @@ const { contextBridge, ipcRenderer } = require('electron');
 const chiama = async (nome) => { const r = await ipcRenderer.invoke('programma:' + nome); if (r.errore) throw new Error(r.errore); return r.ok; };
 contextBridge.exposeInMainWorld('PROGRAMMA', {
   ...ipcRenderer.sendSync('programma:chi'),
-  pronto: () => chiama('pronto'), controlla: () => chiama('controlla'), scarica: () => chiama('scarica'), applica: () => chiama('applica'), installatore: () => chiama('installatore'),
+  viva: () => chiama('viva'), pronto: () => chiama('pronto'), controlla: () => chiama('controlla'), scarica: () => chiama('scarica'), applica: () => chiama('applica'), installatore: () => chiama('installatore'),
   alPasso: (f) => { ipcRenderer.removeAllListeners('programma:passo'); ipcRenderer.on('programma:passo', (_, x) => f(x)); },
 });
