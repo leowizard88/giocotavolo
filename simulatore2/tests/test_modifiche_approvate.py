@@ -20,7 +20,7 @@ from test_carte_sangue_23 import SANGUE
 CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2")
 # Duplodiota e Lilla oscuro costano diversamente dal 23 dicembre. I testi sono stati riscritti più corti lo stesso giorno: che
 # dicano al motore le stesse cose di prima lo controlla test_testi_e_motore.py.
-COSTI_23 = {"Duplodiota": {"Generico": 2}, "Lilla oscuro": {"Botanico": 2}}
+COSTI_23 = {"Duplodiota": {"Generico": 2}, "Lilla oscuro": {"Botanico": 2}, "Confinamento": {"Generico": 3}}
 RIPETE_PRODUZIONE = {"Frutteto del tutto", "Sentiero dei miracoli"}
 
 

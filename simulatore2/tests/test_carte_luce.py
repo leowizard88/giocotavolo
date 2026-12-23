@@ -482,6 +482,17 @@ def test_confinamento_sospende_per_3_turni_l_attaccante_e_va_al_cimitero():
     assert not p.giocatori[1].lane[0].trappole
 
 
+def test_confinamento_sospende_tutti_gli_attaccanti_della_lane_e_costa_3():
+    assert CARTE["Confinamento"].costo == {"Generico": 3}
+    p = base()
+    _trappola_avversaria(p, "Confinamento", 0)
+    a, b, altrove, fermo = crea(p, 0, 0, "Maiale"), crea(p, 0, 0, "Drugo"), crea(p, 0, 1, "Maiale"), crea(p, 0, 0, "Maiale")
+    p.fase, vita = "combattimento", p.giocatori[1].vita
+    svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0), DichiarazioneAttacco(b.uid, 0), DichiarazioneAttacco(altrove.uid, 1)], {})
+    assert [c.counter.get("Sospensione") for c in (a, b, altrove, fermo)] == [3, 3, None, None]
+    assert p.giocatori[1].vita == vita - 2                  # passa solo chi attacca un'altra lane
+
+
 def test_confinamento_non_scatta_per_un_attacco_alle_altre_lane():
     p = base()
     t = _trappola_avversaria(p, "Confinamento", 0)

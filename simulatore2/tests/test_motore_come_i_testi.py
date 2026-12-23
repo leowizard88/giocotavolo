@@ -15,7 +15,7 @@ def _gesti(p, g, cr):
     return {a.tipo for a in azioni_legali(p, g) if a.uid == cr.uid}
 
 
-# ---- Duplodiota: divergenza aperta. Il testo conta anche i token, il motore no: contandoli la partita si blocca ----
+# ---- Duplodiota: «ogni Duplodiota non token»: contando anche i token la partita si blocca ----
 
 def test_duplodiota_solo_le_carte_vere_si_moltiplicano():
     p = tavolo()
