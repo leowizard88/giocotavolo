@@ -65,7 +65,7 @@ def _aborto_passa(p, cr):
     if not campo.cambia_controllo(p, cr, 1 - g):
         return False
     campo.cura_creatura(p, cr)
-    keyword.macina(p, g, 2)
+    keyword.macina(p, 1 - g, 2)                            # macina chi la riceve
     return True
 
 
