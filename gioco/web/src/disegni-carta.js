@@ -50,6 +50,10 @@ export function telaio(elementi, forma, giu, leggendaria = false) {
     ${lama(riquadro, 3)}<path d="${riquadro}" fill="url(#c)" stroke="url(#f)" stroke-width="3.4" stroke-linejoin="round"/></svg>`;
   const u = url(s); cache.set(k, u); return u;
 }
+/* il segno dell'edizione (regola 1.14): una losanga incastonata nell'angolo in basso a destra. È una losanga perché costo, attacco e
+   vita sono dischi, e questo numero non conta niente in partita. Un'edizione nuova aggiunge qui il suo numero. */
+const NUMERI = { 1: 'M58 19C53 28 45 33 34 36L35.500 42.500C40.500 42 43.500 41.500 45.500 40.500C46.500 50 46 60 45 68C44.500 72 41.500 74 36 75L35 81.500C45 79.500 57 79.500 67 81.500L66 75C60.500 74 57.500 72 57 68C56 52 56.500 35 60 20Z' };
+export const segnoEdizione = (n, el) => (NUMERI[n] ? `<svg class="c-edizione" viewBox="0 0 100 100" role="img" aria-label="Edizione ${n}"><path d="M50 2L98 50L50 98L2 50Z" transform="translate(5 7)" fill="#0b0807" fill-opacity=".6"/><path d="M50 -2L102 50L50 102L-2 50Z" fill="${INK}"/><path d="M50 7L93 50L50 93L7 50Z" fill="#2a201d" stroke="${EL[el].p}" stroke-width="6"/><path d="${NUMERI[n]}" transform="translate(50 50) scale(.86) translate(-50 -50)" fill="#f3d58c"/></svg>` : '');
 /* il costo: dischi piatti con l'anello crema; il segno dell'elemento resta leggibile anche senza colore */
 export const disco = (el, num) => `<svg class="disco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${INK}"/><circle cx="50" cy="50" r="42" fill="url(#pi-${el})" stroke="${CREMA}" stroke-width="7"/><g fill="${CREMA}" stroke="${CREMA}" stroke-width="0" opacity=".15" transform="translate(50 50) scale(1.2) translate(-50 -50)">${SEGNO[el]}</g><text x="50" y="69.500" text-anchor="middle">${num}</text></svg>`;
 /* una targhetta sopra il riquadro: disco col segno, numero, parola */

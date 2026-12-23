@@ -109,7 +109,8 @@
     "Radura generica"
    ],
    "stato": "definitiva",
-   "iniziale": true
+   "iniziale": true,
+   "edizione": 1
   },
   {
    "name": "Praterie",
@@ -125,7 +126,8 @@
    "difensiva": false,
    "testo": "Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature scoperte in questa lane hanno +1 vita massima.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Campo agricolo",
@@ -141,7 +143,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio della tua fase Produzioni, se controlli un Agricoltore in questa lane, ottieni 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Campi giurati",
@@ -157,7 +160,8 @@
    "difensiva": false,
    "testo": "Continuo — Finché controlli un Agricoltore in questa lane, questo Terreno produce 1 mana Botanico aggiuntivo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Serra di Yuva",
@@ -173,7 +177,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura entra in questa lane, puoi pagare 1 vegetale e 1 mana Botanico per creare qui un token Cubo di pseudohumus. Nessun limite al numero di token.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Mercato",
@@ -189,7 +194,8 @@
    "difensiva": false,
    "testo": "Attivata (fase principale o secondaria):\n• Paga 1 vegetale: una creatura bersaglio recupera 1 vita.\n• Paga 1 vegetale: aggiungi 1 mana Botanico.\n• Paga 2 vegetali: rimetti in campo in questa lane un Agricoltore dal tuo cimitero con costo totale 4 o inferiore.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Giardini superiori",
@@ -205,7 +211,8 @@
    "difensiva": false,
    "testo": "Mantenimento speciale: 2 vegetali, più 1 per ogni Struttura in questa lane. Continuo — Solo creature con Trascendenza possono attaccare questa lane. Continuo — Le creature Guerriero coperte in questa lane hanno +3 attacco.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Promontorio Fatato",
@@ -221,7 +228,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio della tua fase Produzioni, puoi convertire in vegetali qualsiasi quantità del mana prodotto da questo Terreno: 1 vegetale per ogni mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Purghe di Porcupine",
@@ -237,7 +245,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura avversaria attacca questa lane, subisce 1 danno. Innesco — Quando una tua creatura in questa lane va al cimitero, Sigilla.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Necrosi",
@@ -254,7 +263,8 @@
    "difensiva": false,
    "testo": "Incantesimo su un Terreno bersaglio per 3 turni. Innesco — All'inizio del turno del controllore di questo Terreno, ogni creatura scoperta in questa lane subisce 1 danno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Luria (Citta)",
@@ -272,7 +282,8 @@
    "alias": [
     "Luria"
    ],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Rovine proibite",
@@ -288,7 +299,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, se non controlli creature né Strutture in questa lane, pesca una carta. Innesco — Alla fine del tuo turno, scegli uno:\n• Distruggi una tua creatura.\n• Distruggi una tua Struttura.\n• Perdi 2 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Foresta degli spiriti animali",
@@ -305,7 +317,8 @@
    "difensiva": false,
    "testo": "Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni altrettanta vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Monti dei miracoli",
@@ -322,7 +335,8 @@
    "difensiva": false,
    "testo": "Continuo — Se controlli una Struttura in questa lane, conta le Magie oggetto che giochi: dopo ogni quinta, la prossima si risolve due volte, o tre se è Luce o Mente.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Yorkweather City",
@@ -338,7 +352,8 @@
    "difensiva": false,
    "testo": "Continuo — Finché tutti gli slot Struttura di questo Terreno sono occupati, le creature scoperte che controlli hanno +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Centrale di produzione R-13",
@@ -354,7 +369,8 @@
    "difensiva": false,
    "testo": "Attivata — Mentre giochi una creatura Robot, puoi sacrificare creature coperte che controlli: per ciascuna, il Robot costa 1 mana Meccanico in meno ed entra con un counter +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Big EB 7600",
@@ -370,7 +386,8 @@
    "difensiva": false,
    "testo": "Continuo — Le creature scoperte in questa lane hanno +1/+1. Innesco — Alla fine del tuo turno, se controlli creature scoperte con attacco superiore a 3, in qualsiasi lane, scegli uno:\n• Distruggile tutte.\n• Perdi 3 vita per ciascuna di esse.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Granaio",
@@ -386,7 +403,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, la creatura coperta recupera 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Caverna",
@@ -402,7 +420,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, la creatura coperta ottiene +1 vita massima e recupera 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sede del seme",
@@ -419,7 +438,8 @@
    "difensiva": true,
    "testo": "Difensiva. Contiene fino a 10 vegetali. Attivata (fase principale o secondaria):\n• Paga 4 mana Botanico: livello 2, contiene fino a 20 vegetali.\n• Paga 7 mana Botanico: livello 3, contiene fino a 30 vegetali.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Falciatore per disabilitazioni",
@@ -436,7 +456,8 @@
    "difensiva": true,
    "testo": "Difensiva. Attivata:\n• Paga 1 vegetale: infliggi 1 danno a una creatura bersaglio.\n• Paga 2 vegetali: infliggi 2 danni a una creatura bersaglio.\n• Paga 3 vegetali: infliggi 3 danni a una creatura o a un giocatore bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Casa fungo",
@@ -453,7 +474,8 @@
    "difensiva": false,
    "testo": "Copre solo creature Bestia. Innesco — Quando la Bestia coperta esce, fino alla fine del turno ha «Paga 1 vegetale: crea una copia token di questa creatura nella stessa lane».",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Triste castello di Caroto",
@@ -470,7 +492,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando una creatura entra in questa Struttura, diventa Depressa. Innesco — Quando una creatura coperta esce, acquisisce Incorruttibile e tu ottieni Rinvigorisci.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fonderia BioTech",
@@ -486,7 +509,8 @@
    "difensiva": false,
    "testo": "Contiene fino a 10 ingranaggi. Innesco — All'inizio del tuo turno, ottieni 1 ingranaggio, o 2 se la creatura coperta è un Ingegnere.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Raffinamento BioTech",
@@ -502,7 +526,8 @@
    "difensiva": false,
    "testo": "Contiene fino a 20 ingranaggi. Continuo — La creatura Robot o Bioguerriero coperta qui da 2 turni può ottenere un counter +1/+1 pagando 3 ingranaggi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Maiale",
@@ -519,7 +544,8 @@
    "difensiva": false,
    "testo": "«Un maiale diverso dagli altri maiali, un maiale vero e onesto.»",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Agricoltore solitario",
@@ -536,7 +562,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, se questa creatura è coperta, ottieni 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Botanico zombie",
@@ -553,7 +580,8 @@
    "difensiva": false,
    "testo": "Attivata (fase principale o secondaria):\n• Paga 1 vegetale: pesca una carta, poi scarta una carta.\n• Paga 3 vita: ottieni 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Piccolo uomo verdura",
@@ -569,7 +597,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando entra in campo, se controlli un Agricoltore nella stessa lane, ottieni 1 vegetale. Attivata — Sacrifica questa creatura: ottieni 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Florucertola",
@@ -586,7 +615,8 @@
    "difensiva": false,
    "testo": "Primo colpo. Deve attaccare prima delle altre tue creature. Attivata — Paga 2 vegetali: questa creatura ha +1 attacco fino alla fine del turno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Negania dei Fiori",
@@ -603,7 +633,8 @@
    "difensiva": false,
    "testo": "Continuo — Se è su un Terreno che produce solo mana Botanico, quel Terreno ne produce 1 in più. Non si cumula: al massimo +1 per lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Grande uomo verdura",
@@ -620,7 +651,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, ottieni 3 vegetali.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cavalier Arbusto",
@@ -637,7 +669,8 @@
    "difensiva": false,
    "testo": "Innesco — Se una Struttura nella stessa lane sta per essere distrutta, puoi sacrificare questa creatura per impedirlo. Solace (fase principale o secondaria) — Paga 4 vegetali: rimetti in campo questa carta dal tuo cimitero in una lane legale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Bombospino",
@@ -654,7 +687,8 @@
    "difensiva": false,
    "testo": "Contiene fino a 5 vegetali. Innesco — Se i tuoi vegetali superano la tua capacità totale, questa creatura muore e perdi i vegetali che contiene.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Draghetto del frutteto",
@@ -671,7 +705,8 @@
    "difensiva": false,
    "testo": "Mantenimento speciale: 1 vegetale. Innesco — Quando entra in campo, ottieni 2 vegetali. Continuo — Il Terreno in questa lane produce 1 mana Botanico aggiuntivo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "V.C. 34 Il Vagabondo",
@@ -688,7 +723,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando attacca una creatura che non l'ha mai attaccata, scambia il suo attacco e la sua vita massima fino alla fine del combattimento. Innesco — Quando viene attaccata ed è l'unica creatura scoperta nella sua lane, ha +2/+2 fino alla fine del tuo prossimo turno; poi va al cimitero e crea nella stessa lane un token Rottami 0/1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "G.R. Imperfect Machine",
@@ -705,7 +741,8 @@
    "difensiva": false,
    "testo": "Upgrade — Paga 3 ingranaggi: diventa G.R. Evolving Machine 0.1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ingegnere",
@@ -721,7 +758,8 @@
    "difensiva": false,
    "testo": "Upgrade — Se è coperta da una Struttura Meccanico, paga 5 ingranaggi: diventa Ingegnere Mk II.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Semitrappola",
@@ -737,7 +775,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando una creatura avversaria attacca questa lane, subisce danni pari alla sua vita attuale. Ottieni Rinvigorisci.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Confinamento",
@@ -753,7 +792,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando una o più creature avversarie attaccano questa lane, Sospendile tutte per 3 turni.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Rosario",
@@ -769,7 +809,8 @@
    "difensiva": false,
    "testo": "Rapida — Una creatura bersaglio ottiene +1 vita massima e recupera 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ripristino creature",
@@ -786,7 +827,8 @@
    "difensiva": false,
    "testo": "Cura tutte le creature scoperte che controlli.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Architettare",
@@ -802,7 +844,8 @@
    "difensiva": false,
    "testo": "Riprendi in mano una carta Struttura bersaglio dal tuo cimitero.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Serenità",
@@ -819,7 +862,8 @@
    "difensiva": false,
    "testo": "Incantesimo su un Terreno bersaglio per 4 turni. Continuo — Le creature scoperte in questa lane hanno +2 vita massima.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Olio per guarnizioni",
@@ -838,7 +882,8 @@
    "alias": [
     "Olio per guarnizioni meccaniche"
    ],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sacca di Poter",
@@ -855,7 +900,8 @@
    "difensiva": false,
    "testo": "Rapida — Una creatura bersaglio recupera tutta la vita. Se paghi anche 1 vegetale, la recupera anche una seconda creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Florealizzazione",
@@ -872,7 +918,8 @@
    "difensiva": false,
    "testo": "Una creatura bersaglio diventa Fiore di pietra 1/1 e perde tutte le abilità. I counter restano.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Aggrovigliare",
@@ -889,7 +936,8 @@
    "difensiva": false,
    "testo": "Sospendi una creatura bersaglio per 3 turni.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Parassita del maiale",
@@ -905,7 +953,8 @@
    "difensiva": false,
    "testo": "Una creatura bersaglio diventa Infetta. Attivata — Paga 1 vegetale: una creatura bersaglio nella stessa lane di una creatura Infetta diventa Infetta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ripristino del Paesaggio",
@@ -921,7 +970,8 @@
    "difensiva": false,
    "testo": "Scegli una tua lane: Terreno, Strutture, creature, Magia trappola e Incantesimi tornano com'erano alla fine del tuo turno precedente, compresi counter e stati.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Carnificazione",
@@ -937,7 +987,8 @@
    "difensiva": false,
    "testo": "Tutte le creature scoperte diventano Poltiglia di carne 2/2 e perdono tutte le abilità. I counter restano.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ripristino strutture",
@@ -953,7 +1004,8 @@
    "difensiva": false,
    "testo": "Cura tutte le Strutture che controlli.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Elisir abietto",
@@ -969,7 +1021,8 @@
    "difensiva": false,
    "testo": "Una creatura bersaglio diventa Furiosa.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Lilla oscuro",
@@ -987,7 +1040,8 @@
    "alias": [
     "Lillà oscuro"
    ],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cubo convertitore verde",
@@ -1004,7 +1058,8 @@
    "difensiva": false,
    "testo": "Resta in campo fino alla fine del turno. Attivata — Paga 4 vegetali: aggiungi 1 mana Botanico.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Naturalizzare",
@@ -1021,7 +1076,8 @@
    "difensiva": false,
    "testo": "Incantesimo su un Terreno bersaglio per 3 turni. Continuo — Questo Terreno produce 1 mana Botanico aggiuntivo, senza cambiare identità di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Treno dei tulipani",
@@ -1037,7 +1093,8 @@
    "difensiva": false,
    "testo": "Attivata (una volta per turno) — Scambia di lane questa Struttura e un'altra che controlli: le creature coperte da entrambe si scoprono. Ottieni 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Frassino dell'impiccato",
@@ -1053,7 +1110,8 @@
    "difensiva": false,
    "testo": "Continuo — Puoi pagare 1 vegetale al posto del mantenimento di una creatura in questa lane. Innesco — All'inizio del tuo turno, se la creatura è coperta qui da più di 3 turni, tira 1d6: con 5 o 6 diventa Aberrazione filiforme 0/1. In ogni altro caso ottieni 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Tempio del sacrificio del girasole",
@@ -1070,7 +1128,8 @@
    "difensiva": false,
    "testo": "Continuo — Finché copre una creatura, ogni tuo effetto che produce vegetali ne produce 1 aggiuntivo. Innesco — All'inizio del tuo turno, la creatura coperta subisce 1 danno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Vegefabbrica di vegetorture",
@@ -1087,7 +1146,8 @@
    "difensiva": false,
    "testo": "Attivata — Paga 2 vegetali e sacrifica la creatura coperta: prendi il controllo di una creatura avversaria bersaglio e mettila qui, coperta. Innesco — All'inizio del tuo turno, se la creatura coperta è rubata, subisce 1 danno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Bonosmaitropekia",
@@ -1104,7 +1164,8 @@
    "difensiva": false,
    "testo": "Costo aggiuntivo: 1 vegetale. Ignora l'identità di mana dei Terreni. Continuo — Ogni volta che paghi vegetali per un'abilità attivata, puoi copiarla una volta senza ripagare i vegetali. Innesco — Quando va al cimitero, crea un Piccolo uomo verdura nella stessa lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Florastasia Papvonka",
@@ -1120,7 +1181,8 @@
    "difensiva": false,
    "testo": "Leggendaria. Mantenimento speciale: 2 vegetali. Attacco e vita massima pari ai tuoi vegetali. Continuo — Le creature scoperte che controlli, compresa questa, hanno Incorruttibile e «Quando va al cimitero, ottieni Rinvigorisci».",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Bolle d'erba",
@@ -1136,7 +1198,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, aggiungi 1 mana Botanico e crea un token Bollicine d'erba 0/1 nella stessa lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "G.R. Evolving Machine 0.1",
@@ -1150,7 +1213,8 @@
    "difensiva": false,
    "testo": "Solo Upgrade. Innesco — Ogni volta che attacca o difende, esperienza +25%: a 100% torna a 0, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 10 ingranaggi: diventa G.R. Evolving Machine 0.2.",
    "alias": [],
-   "stato": "solo Upgrade"
+   "stato": "solo Upgrade",
+   "edizione": 1
   },
   {
    "name": "G.R. Evolving Machine 0.2",
@@ -1164,7 +1228,8 @@
    "difensiva": false,
    "testo": "Solo Upgrade. Trascendenza. Innesco — Ogni volta che attacca o difende, esperienza +20%: a 100% torna a 0, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 30 ingranaggi: diventa G.R. Perfect Machine.",
    "alias": [],
-   "stato": "solo Upgrade"
+   "stato": "solo Upgrade",
+   "edizione": 1
   },
   {
    "name": "G.R. Perfect Machine",
@@ -1178,7 +1243,8 @@
    "difensiva": false,
    "testo": "Solo Upgrade. Trascendenza, Doppio colpo.",
    "alias": [],
-   "stato": "solo Upgrade"
+   "stato": "solo Upgrade",
+   "edizione": 1
   },
   {
    "name": "Ingegnere Mk II",
@@ -1192,7 +1258,8 @@
    "difensiva": false,
    "testo": "Solo Upgrade.",
    "alias": [],
-   "stato": "solo Upgrade"
+   "stato": "solo Upgrade",
+   "edizione": 1
   },
   {
    "name": "Rottami",
@@ -1206,7 +1273,8 @@
    "difensiva": false,
    "testo": "Token. Può essere spostato solo da effetti di altre carte, anche dentro o fuori da una Struttura.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Bollicine d'erba",
@@ -1220,7 +1288,8 @@
    "difensiva": false,
    "testo": "Token. Attivata — Paga 1 vegetale: aggiungi 1 mana Botanico.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Aberrazione filiforme",
@@ -1234,7 +1303,8 @@
    "difensiva": false,
    "testo": "Mantenimento speciale: 1 vegetale.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Cubo di pseudohumus",
@@ -1248,7 +1318,8 @@
    "difensiva": false,
    "testo": "Token trappola. Risposta — Quando una creatura avversaria attiva un'abilità o fa innescare un effetto, puoi rivelare e scartare questo token: annulla quell'abilità o effetto e ottieni 1 vegetale.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Fiore di pietra",
@@ -1262,7 +1333,8 @@
    "difensiva": false,
    "testo": "Forma assunta tramite Florealizzazione.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Poltiglia di carne",
@@ -1276,7 +1348,8 @@
    "difensiva": false,
    "testo": "Forma assunta tramite Carnificazione.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Organigramma della disperazione",
@@ -1292,7 +1365,8 @@
    "difensiva": false,
    "testo": "Ogni giocatore, per ciascuna propria Struttura vuota, sceglie una propria creatura scoperta e la mette coperta lì, rispettando l'identità di mana della lane: quella creatura diventa Depressa. Le altre creature scoperte vanno al cimitero.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cannibale di pietra",
@@ -1308,7 +1382,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, distruggi una Magia reliquia bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Angelus Novus",
@@ -1324,7 +1399,8 @@
    "difensiva": false,
    "testo": "Non può attaccare. Continuo:\n• Se la tua vita è sotto 10 prima di un danno letale, non perdi e resti a 1.\n• Se la tua vita supera 11, perdi subito.\n• Le cure da carte Luce ti fanno perdere altrettanta vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Decafantasia del prodotto mentale",
@@ -1340,7 +1416,8 @@
    "difensiva": false,
    "testo": "Ostruisci un giocatore avversario bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Malattia del prione",
@@ -1357,7 +1434,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando una creatura infligge danno letale a un'altra creatura, contrae il Prione.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Obliterare",
@@ -1373,7 +1451,8 @@
    "difensiva": false,
    "testo": "Rapida — Annulla una creatura o una Struttura avversaria mentre viene giocata.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Necronegoziare",
@@ -1389,7 +1468,8 @@
    "difensiva": false,
    "testo": "Rapida — Annulla una Magia avversaria mentre viene giocata. Il suo proprietario guadagna vita pari al costo totale di quella Magia. Pesca una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Nanoparticella involontaria",
@@ -1406,7 +1486,8 @@
    "difensiva": false,
    "testo": "Trappola permanente — All'inizio del tuo turno, tira 1d6: se esce un numero dispari, ogni giocatore scarta una carta a caso e sacrifica una creatura a sua scelta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Periodo",
@@ -1423,7 +1504,8 @@
    "difensiva": false,
    "testo": "Pesca una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Rimorso",
@@ -1439,7 +1521,8 @@
    "difensiva": false,
    "testo": "Pesca una carta, poi scarta una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Microrivelazione",
@@ -1456,7 +1539,8 @@
    "difensiva": false,
    "testo": "Guarda le prime quattro carte del tuo mazzo, mettine una nella tua mano e scegli uno:\n• Scarta le altre.\n• Metti le altre in fondo al mazzo in qualsiasi ordine, poi scarta una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ricerca del povero",
@@ -1472,7 +1556,8 @@
    "difensiva": false,
    "testo": "Cerca nel tuo mazzo una carta Magia, rivelala e mettila nella tua mano. Poi mescola il mazzo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sentinella metaforica",
@@ -1488,7 +1573,8 @@
    "difensiva": false,
    "testo": "Continuo — Le carte Mente che giochi costano 1 mana generico in meno. Si cumula.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Macchina per le macchine",
@@ -1505,7 +1591,8 @@
    "difensiva": false,
    "testo": "Attivata (una volta per turno) — Scarta una carta: guarda la mano dell'avversario. Innesco — Quando una creatura è coperta qui da 2 turni, acquisisce Ossessione.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Congegno per malati",
@@ -1521,7 +1608,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — Ogni volta che una tua creatura o Struttura va al cimitero, puoi pagare 3 vita per pescare una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Mangiapietrame",
@@ -1537,7 +1625,8 @@
    "difensiva": false,
    "testo": "Pesca due carte e perdi 2 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Viadotto qualunque",
@@ -1553,7 +1642,8 @@
    "difensiva": false,
    "testo": "Ospita creature di qualsiasi identità di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Pietra di Pulsar",
@@ -1569,7 +1659,8 @@
    "difensiva": false,
    "testo": "Reliquia. Attivata (una volta per turno) — Aggiungi 2 mana generico.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Pietra di legno",
@@ -1585,7 +1676,8 @@
    "difensiva": false,
    "testo": "Reliquia. Attivata (una volta per turno) — Aggiungi 1 mana di un elemento a tua scelta e perdi 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sentiero dei miracoli",
@@ -1601,7 +1693,8 @@
    "difensiva": false,
    "testo": "Produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Citta del risentimento",
@@ -1619,7 +1712,8 @@
    "alias": [
     "Città del risentimento"
    ],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sala studi",
@@ -1636,7 +1730,8 @@
    "difensiva": false,
    "testo": "Studia — Dopo lo studio la creatura coperta acquisisce Trascendenza e Dolore. Uno Studioso ottiene anche un counter +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Biblioliblioteca",
@@ -1653,7 +1748,8 @@
    "difensiva": false,
    "testo": "Studia — Dopo lo studio la creatura coperta acquisisce Trascendenza e Risveglio. Uno Studioso ottiene anche un counter +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Trasmigratore",
@@ -1669,7 +1765,8 @@
    "difensiva": false,
    "testo": "Reliquia. Attivata — Manda questa carta al cimitero: sposta una creatura bersaglio che controlli in un'altra tua lane legale; si scopre.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Arciere di mais",
@@ -1686,7 +1783,8 @@
    "difensiva": false,
    "testo": "Non può attaccare la lane centrale: dal centro attacca solo una lane laterale. Un attaccante avversario nella lane centrale può attaccare questa creatura anche in una lane laterale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Studioso generico",
@@ -1703,7 +1801,8 @@
    "difensiva": false,
    "testo": "Viaggiare. Continuo — Quando completa uno Studio ottiene un counter +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Globo della piramide",
@@ -1720,7 +1819,8 @@
    "difensiva": false,
    "testo": "Reliquia. Mantenimento: 1 vita. Continuo — Nessuna creatura può attaccare.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cava di cristalloidi",
@@ -1736,7 +1836,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che l'avversario pesca una carta, puoi spendere 2 conoscenze per pescare una carta. Questa pesca non innesca altre Cave.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Neroinina di Gulliver",
@@ -1752,7 +1853,8 @@
    "difensiva": false,
    "testo": "Mantenimento: 1 conoscenza.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Lago di ghiacciavite",
@@ -1768,7 +1870,8 @@
    "difensiva": false,
    "testo": "Terreno Marino. Innesco — Quando la tua conoscenza raggiunge 20 o più, trasforma questo Terreno in Fossa Aberrante, conservando tutto ciò che c'è in questa lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fossa Aberrante",
@@ -1784,7 +1887,8 @@
    "difensiva": false,
    "testo": "Terreno Marino speciale: entra in campo solo quando il Lago di ghiacciavite si trasforma. Innesco — Ogni volta che peschi una carta, l'avversario subisce 1 danno.",
    "alias": [],
-   "stato": "solo trasformazione"
+   "stato": "solo trasformazione",
+   "edizione": 1
   },
   {
    "name": "Bomba mentale",
@@ -1801,7 +1905,8 @@
    "difensiva": false,
    "testo": "Una creatura bersaglio che controlli scambia attacco e vita massima.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Golem schizofrenico",
@@ -1818,7 +1923,8 @@
    "difensiva": false,
    "testo": "Mantenimento: 1 mana generico. Innesco — Ogni volta che infligge danno letale a una creatura, Espandi la conoscenza.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Drago marino",
@@ -1835,7 +1941,8 @@
    "difensiva": false,
    "testo": "Marino. Continuo — Le Magie Mente che giochi costano 1 mana generico in meno. Si cumula.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Torturatore di Valdiria",
@@ -1852,7 +1959,8 @@
    "difensiva": false,
    "testo": "Marino. Innesco — Quando entra in campo, scegli uno:\n• Distruggi una Magia trappola avversaria bersaglio.\n• L'avversario scarta una carta a caso.\nPoi Espandi la conoscenza.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Simulatore di finzioni",
@@ -1868,7 +1976,8 @@
    "difensiva": false,
    "testo": "Cerca nel tuo mazzo una carta Terreno, rivelala e mettila nella tua mano. Poi mescola il mazzo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Inciampare",
@@ -1885,7 +1994,8 @@
    "difensiva": false,
    "testo": "Manda al cimitero una creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Camera di prismi",
@@ -1902,7 +2012,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando una creatura entra in questa Struttura, diventa Depressa. Continuo — Finché copre una creatura Depressa, l'avversario non può attivare Magie trappola.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fantasma della spazzatura",
@@ -1918,7 +2029,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che giochi una Magia, ottiene +1 attacco, fino a un massimo di +3.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fantamasma",
@@ -1935,7 +2047,8 @@
    "difensiva": false,
    "testo": "Continuo — Se ha completato uno Studio, ha Incorruttibile e le Magie reliquia che giochi costano 1 mana generico in meno. Si cumula.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Legge caldaica",
@@ -1952,7 +2065,8 @@
    "difensiva": false,
    "testo": "Osserva 3. Pesca tre carte.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Multa mentale",
@@ -1969,7 +2083,8 @@
    "difensiva": false,
    "testo": "Reliquia. Mantenimento: 1 vita. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi tipo. Se non lo fa, guadagni 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cristallo di Botan",
@@ -1985,7 +2100,8 @@
    "difensiva": false,
    "testo": "Costo aggiuntivo: scarta due carte. Aggiungi 3 mana Mente.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Levitazione",
@@ -2001,7 +2117,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando l'avversario gioca una Magia con un bersaglio, puoi rivelare questa carta: scegli un nuovo bersaglio legale per quella Magia.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Agorrare",
@@ -2017,7 +2134,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando subisci danno diretto da un attacco, esilia una carta Magia dalla tua mano. Nel tuo prossimo turno puoi giocarla senza pagarne il costo di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Torre di controllo",
@@ -2034,7 +2152,8 @@
    "difensiva": false,
    "testo": "Non può coprire creature. Innesco — Ogni volta che giochi una Magia, metti un counter Controllo su questa Struttura. Attivata (fase principale o secondaria) — Togli 5 counter Controllo: prendi il controllo di una creatura avversaria bersaglio e spostala scoperta in questa lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Osservare il noumeno",
@@ -2050,7 +2169,8 @@
    "difensiva": false,
    "testo": "Pesca sei carte. Guarda la mano dell'avversario.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Agorà dell'agape",
@@ -2066,7 +2186,8 @@
    "difensiva": false,
    "testo": "Continuo — Ogni creatura in questa lane che ha completato uno Studio fa produrre a questo Terreno 1 mana Mente aggiuntivo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Drago volante dei novi pensieri",
@@ -2083,7 +2204,8 @@
    "difensiva": false,
    "testo": "Trascendenza. Innesco — Ogni volta che giochi una Magia, questa creatura ha +1/+1 fino alla fine del turno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sismocronimetro alato",
@@ -2097,7 +2219,8 @@
    "difensiva": false,
    "testo": "Trascendenza.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Pietra di Howller",
@@ -2113,7 +2236,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Mente.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Banca di mana",
@@ -2129,7 +2253,8 @@
    "difensiva": false,
    "testo": "Continuo — Alla fine del turno avversario, conserva in questa Struttura fino a 3 mana non spesi invece di farli bruciare. Puoi spenderli in qualunque momento; quelli rimasti tornano nella tua riserva all'inizio della tua fase Produzioni. Se questa Struttura viene distrutta, vanno persi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Manipolazione",
@@ -2146,7 +2271,8 @@
    "difensiva": false,
    "testo": "Rapida — Annulla una Magia o una creatura avversaria mentre viene giocata.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Legge imparziale",
@@ -2163,7 +2289,8 @@
    "difensiva": false,
    "testo": "Reliquia. Continuo — Per ogni creatura che dichiara attaccante, un giocatore deve pagare 1 mana generico.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sfondacatrami",
@@ -2180,7 +2307,8 @@
    "difensiva": false,
    "testo": "Distruggi una Magia reliquia bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Anziano",
@@ -2197,7 +2325,8 @@
    "difensiva": false,
    "testo": "Innesco — La prima volta che peschi una carta in ogni turno, Osserva 1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Stregone della solitudine",
@@ -2214,7 +2343,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando entra in campo, se è l'unica creatura in questa lane, pesca una carta. Innesco — La prima volta che peschi una carta in ogni turno, puoi spostare una tua creatura scoperta in una tua Struttura, in una lane legale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Testuggine temporale",
@@ -2230,7 +2360,8 @@
    "difensiva": false,
    "testo": "Incorruttibile. Non può essere coperta. Innesco — Ogni volta che subisce danno, anche se la uccide, pesca una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Pioggia",
@@ -2247,7 +2378,8 @@
    "difensiva": false,
    "testo": "Incantesimo su un Terreno bersaglio per 3 turni. Quando la giochi, scegli un tipo di mana prodotto da quel Terreno. Continuo — Quel Terreno ne produce 1 in meno, senza cambiare identità di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Igiene mentale",
@@ -2264,7 +2396,8 @@
    "difensiva": false,
    "testo": "Se controlli una Magia reliquia, pesca una carta e guadagni 2 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Bisturi di mana",
@@ -2280,7 +2413,8 @@
    "difensiva": false,
    "testo": "Resta in campo. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 1 mana generico in meno. Non si cumula con altri Bisturi di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ansiolitico d'emergenza",
@@ -2297,7 +2431,8 @@
    "difensiva": false,
    "testo": "Rapida — Se controlli una Magia reliquia, Pacifizza una creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Endocanalizzatore",
@@ -2314,7 +2449,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — Ogni volta che peschi una carta, puoi pagare 1 mana Mente per infliggere 2 danni a un giocatore bersaglio. Prima della tua fase Produzioni puoi pagarlo con il mana Mente che produrrai in quel turno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fiume di sangue",
@@ -2330,7 +2466,8 @@
    "difensiva": false,
    "testo": "Terreno Marino e normale. Innesco — All'inizio del tuo turno, ogni creatura scoperta non Zombie in questa lane e nella lane avversaria di fronte subisce 1 danno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Caveau sinistro",
@@ -2346,7 +2483,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura in questa lane va al cimitero, metti un Contatore Sangue su questo Terreno. Attivata — Togli un Contatore Sangue: infliggi 1 danno a una creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Pianura lancinante",
@@ -2362,7 +2500,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, ogni creatura scoperta in questa lane e nella lane avversaria di fronte subisce 1 danno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Festa delle baccanti",
@@ -2378,7 +2517,8 @@
    "difensiva": false,
    "testo": "Continuo — Questo Terreno non può essere bersaglio di Incantesimi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Landa Laida",
@@ -2394,7 +2534,8 @@
    "difensiva": false,
    "testo": "Continuo — Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1. Innesco — Ogni volta che una Struttura in questa lane viene distrutta, crea qui un token Zombie 1/1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sacrificio del sangue",
@@ -2410,7 +2551,8 @@
    "difensiva": false,
    "testo": "Perdi 2 vita. Aggiungi 2 mana Sangue.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Muro di carne",
@@ -2426,7 +2568,8 @@
    "difensiva": false,
    "testo": "Non può attaccare. Innesco — Quando va al cimitero, guadagni 2 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Vortice del terrore",
@@ -2442,7 +2585,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando una creatura in questa lane va al cimitero durante un attacco contro questa lane, ci va anche la creatura attaccante.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Rianimare",
@@ -2459,7 +2603,8 @@
    "difensiva": false,
    "testo": "Rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Zombo",
@@ -2475,7 +2620,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, crea nella sua lane un token Zombie 1/1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Emomagia",
@@ -2491,7 +2637,8 @@
    "difensiva": false,
    "testo": "Costo aggiuntivo: sacrifica una creatura. Guadagni vita pari alla sua vita attuale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Emorragia",
@@ -2508,7 +2655,8 @@
    "difensiva": false,
    "testo": "Rapida — Infliggi 3 danni a una creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Psicoemorragia",
@@ -2525,7 +2673,8 @@
    "difensiva": false,
    "testo": "Rapida — Infliggi 3 danni a una creatura bersaglio. Il suo controllore Macina 2.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Pira di Zusan",
@@ -2541,7 +2690,8 @@
    "difensiva": false,
    "testo": "Costo aggiuntivo: sacrifica una creatura. Esilia una carta bersaglio da un cimitero.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Paura",
@@ -2558,7 +2708,8 @@
    "difensiva": false,
    "testo": "Rapida — Nel suo prossimo turno, l'avversario può attaccare con una sola creatura.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Contratto vampirico",
@@ -2574,7 +2725,8 @@
    "difensiva": false,
    "testo": "Cerca nel tuo mazzo una Magia reliquia con Sangue nel costo, rivelala e mettila nella tua mano. Poi mescola il mazzo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Campi di fango",
@@ -2590,7 +2742,8 @@
    "difensiva": false,
    "testo": "Innesco — Dopo che una creatura Umano o Bestia con costo totale 3 o inferiore ha attaccato questa lane e ha inflitto o subito danno da combattimento, se è ancora in campo si sposta in questa lane e resta Imprigionata.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Boschi di sempricerna",
@@ -2606,7 +2759,8 @@
    "difensiva": false,
    "testo": "Continuo — Se in questa lane non ci sono Strutture, all'inizio della tua fase Produzioni ottieni 1 vegetale. Continuo — Se in questa lane c'è una creatura Umano, questo Terreno produce 1 mana Botanico in meno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Clessidra vegetale",
@@ -2623,7 +2777,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — Quando entra in campo, ottieni Rinvigorisci. Attivata — Paga 2 vegetali: guadagni 2 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Crescita disumana",
@@ -2639,7 +2794,8 @@
    "difensiva": false,
    "testo": "Rapida — Una creatura bersaglio ha +3/+3 fino alla fine del turno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Lapide animale",
@@ -2655,7 +2811,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — Ogni volta che una Bestia che controlli va al cimitero, guadagni 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Pietra di Shekara",
@@ -2671,7 +2828,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — All'inizio della tua fase Produzioni, aggiungi 1 mana Botanico, o 2 se hai 10 o più vegetali.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Spinomostro",
@@ -2688,7 +2846,8 @@
    "difensiva": false,
    "testo": "Incorruttibile. Sorpassare. Mantenimento: 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fontana della beatitudine",
@@ -2704,7 +2863,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura entra in questa Struttura, guadagni 1 vita. Innesco — Quando questa Struttura viene distrutta, l'avversario perde 5 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Taglio viperico",
@@ -2720,7 +2880,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando l'avversario gioca una Magia, puoi rivelare questa carta: annulla quella Magia. Se paghi anche 1 vegetale, pesca una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Deformazione innaturale",
@@ -2736,7 +2897,8 @@
    "difensiva": false,
    "testo": "Rapida — Una creatura bersaglio ha +3 attacco fino alla fine del turno e la sua vita attuale diventa 1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Blob di liane",
@@ -2752,7 +2914,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, crea un token Cristallo di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fantasma silvestre",
@@ -2769,7 +2932,8 @@
    "difensiva": false,
    "testo": "Furtivo. Innesco — Quando va al cimitero, puoi pagare 2 vegetali per creare un token Cristallo di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Lande di cemento",
@@ -2785,7 +2949,8 @@
    "difensiva": false,
    "testo": "Aperta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cittadella d'argento",
@@ -2801,7 +2966,8 @@
    "difensiva": false,
    "testo": "Aperta. Continuo — Le creature generiche scoperte in questa lane sono Incorruttibili.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Frutteto del tutto",
@@ -2817,7 +2983,8 @@
    "difensiva": false,
    "testo": "Produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Piedistallo promateriale",
@@ -2833,7 +3000,8 @@
    "difensiva": false,
    "testo": "Reliquia. Quando entra in campo, scegli un Terreno bersaglio e un tipo di mana che potrebbe produrre. Continuo — Quel Terreno produce 2 mana aggiuntivi del tipo scelto.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Accumulatore",
@@ -2849,7 +3017,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — All'inizio del tuo turno, metti qui un counter Accumulo. Attivata — Togli 3 counter Accumulo: crea un token Cristallo di mana e perdi 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Banca della memoria",
@@ -2865,7 +3034,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — Quando una creatura generica che controlli muore, metti qui un counter Memoria. Continuo — Alla fine del turno avversario, conserva qui invece di far bruciare fino a 1 mana generico non speso per ogni counter Memoria: torna nella tua riserva nella tua fase Produzioni. Attivata — Togli un counter Memoria: previeni 1 danno a una creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Gigante severo",
@@ -2881,7 +3051,8 @@
    "difensiva": false,
    "testo": "Nessuna abilità.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Macinatore",
@@ -2897,7 +3068,8 @@
    "difensiva": false,
    "testo": "Reliquia. Attivata — Paga 1 mana generico: l'avversario Macina 1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Soldato di pietra",
@@ -2913,7 +3085,8 @@
    "difensiva": false,
    "testo": "Incorruttibile. Innesco — Quando muore, crea un token Cristallo di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Porta sul futuro",
@@ -2930,7 +3103,8 @@
    "difensiva": false,
    "testo": "Reliquia. Continuo — Se il tuo mazzo è finito, vinci la partita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ragno delle fogne",
@@ -2946,7 +3120,8 @@
    "difensiva": false,
    "testo": "Letale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Becchino Benson",
@@ -2963,7 +3138,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando muore, puoi pagare 2 vita per rimettere in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cubo d'erba",
@@ -2979,7 +3155,8 @@
    "difensiva": false,
    "testo": "Reliquia. Continuo — Puoi contenere 4 vegetali in più.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Grande tundra piangente",
@@ -2995,7 +3172,8 @@
    "difensiva": false,
    "testo": "Aperta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Mecenate erbivoro",
@@ -3012,7 +3190,8 @@
    "difensiva": false,
    "testo": "Continuo — Le altre creature botaniche scoperte in questa lane hanno +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Malumaca",
@@ -3028,7 +3207,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando muore, scegli uno:\n• Crea un token Cristallo di mana.\n• Ottieni 1 vegetale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fauno performativo",
@@ -3045,7 +3225,8 @@
    "difensiva": false,
    "testo": "Ciclo 1. Innesco — Quando entra in campo, distruggi una Magia trappola bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Richiamo della natura",
@@ -3061,7 +3242,8 @@
    "difensiva": false,
    "testo": "Rapida — Puoi pagare 4 vegetali invece del costo di mana di questa carta. Le creature scoperte che controlli hanno +3/+3 fino alla fine del turno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Severance",
@@ -3077,7 +3259,8 @@
    "difensiva": false,
    "testo": "Perdi metà della tua vita attuale, arrotondata per eccesso. Un giocatore bersaglio Macina metà del suo mazzo, arrotondata per eccesso.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Rubino dell'immortalità",
@@ -3093,7 +3276,8 @@
    "difensiva": false,
    "testo": "Trappola — All'inizio del tuo turno, se non hai carte in mano, guadagni vita pari alla tua vita attuale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Amuleto spinato",
@@ -3109,7 +3293,8 @@
    "difensiva": false,
    "testo": "Reliquia. Mantenimento: 1 vita. Innesco — Ogni volta che una creatura che controlli va al cimitero, crea un token Bolla di sangue.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Statua di sangue",
@@ -3126,7 +3311,8 @@
    "difensiva": false,
    "testo": "Reliquia. Attivata — Sacrifica una creatura che controlli: una creatura bersaglio acquisisce Drenaggio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Villa Morte",
@@ -3143,7 +3329,8 @@
    "difensiva": false,
    "testo": "Patto di sangue.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Castello soffrire",
@@ -3159,7 +3346,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, la creatura coperta subisce 1 danno, poi ottiene +1 attacco e Incorruttibile.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Prigioni di Saegan",
@@ -3176,7 +3364,8 @@
    "difensiva": false,
    "testo": "Attivata (fase principale o secondaria) — Se hai perso vita in questo turno, paga 3 mana Sangue: una creatura bersaglio diventa Imprigionata finché questa Struttura resta in campo. Nella fase principale o secondaria del suo turno, il suo controllore può liberarla pagando vita pari al suo costo totale, minimo 1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fumatore incallito",
@@ -3192,7 +3381,8 @@
    "difensiva": false,
    "testo": "Continuo — Se hai perso vita in questo turno, questa creatura ha Sorpassare.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Necropoli",
@@ -3208,7 +3398,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura in questa lane va al cimitero, puoi pagare 2 vita per creare qui un token Zombie 1/1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Valanga di sangue",
@@ -3225,7 +3416,8 @@
    "difensiva": false,
    "testo": "Ciascun giocatore sceglie un Terreno che controlla. Distruggi quei Terreni e, nelle loro lane, Strutture, creature scoperte, Magie trappola e Incantesimi. Le creature coperte si scoprono e si spostano in un'altra lane legale; se non c'è, vanno al cimitero.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Paladino di Combrance",
@@ -3242,7 +3434,8 @@
    "difensiva": false,
    "testo": "Entra in campo con un counter Scudo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Urlatore onesto",
@@ -3259,7 +3452,8 @@
    "difensiva": false,
    "testo": "Continuo — Le creature Umano scoperte che controlli hanno +1 attacco.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cataclisma divino",
@@ -3276,7 +3470,8 @@
    "difensiva": false,
    "testo": "Distruggi tutte le Strutture e tutte le creature scoperte. Le creature coperte sopravvivono e si scoprono.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Tempesta mentale",
@@ -3293,7 +3488,8 @@
    "difensiva": false,
    "testo": "Tutte le creature scoperte e tutte le Strutture tornano in mano ai rispettivi proprietari. Le creature coperte restano in campo e si scoprono.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Terremoto meccanico",
@@ -3310,7 +3506,8 @@
    "difensiva": false,
    "testo": "Nelle prossime 3 fasi Produzioni di ciascun giocatore, i Terreni non producono mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ritorno all'humus",
@@ -3327,7 +3524,8 @@
    "difensiva": false,
    "testo": "Distruggi tutte le Magie reliquia.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Zombie",
@@ -3341,7 +3539,8 @@
    "difensiva": false,
    "testo": "Token.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Cristallo di mana",
@@ -3355,7 +3554,8 @@
    "difensiva": false,
    "testo": "Token oggetto. Attivata — Sacrifica questo token: aggiungi 1 mana di un elemento a tua scelta.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Bolla di sangue",
@@ -3369,7 +3569,8 @@
    "difensiva": false,
    "testo": "Token oggetto. Attivata — Sacrifica questo token: infliggi 3 danni a una creatura o a un giocatore bersaglio.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Regolatore MKULTRA",
@@ -3385,7 +3586,8 @@
    "difensiva": false,
    "testo": "Attivata (fase principale o secondaria) — Sacrifica questa reliquia: fino alla fine del turno prendi il controllo di una creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino rosso",
@@ -3402,7 +3604,8 @@
    "difensiva": false,
    "testo": "Attivata (fase principale o secondaria) — Sacrifica un Omino rosso, un Omino verde e un Omino blu scoperti nella stessa lane: evoca lì Ominidi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino verde",
@@ -3419,7 +3622,8 @@
    "difensiva": false,
    "testo": "Attivata (fase principale o secondaria) — Sacrifica un Omino rosso, un Omino verde e un Omino blu scoperti nella stessa lane: evoca lì Ominidi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino blu",
@@ -3436,7 +3640,8 @@
    "difensiva": false,
    "testo": "Attivata (fase principale o secondaria) — Sacrifica un Omino rosso, un Omino verde e un Omino blu scoperti nella stessa lane: evoca lì Ominidi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ominidi",
@@ -3450,7 +3655,8 @@
    "difensiva": false,
    "testo": "Solo speciale: si evoca sacrificando Omino rosso, Omino verde e Omino blu. Incorruttibile. Ossessione. Innesco — Ogni volta che infligge danno a una creatura, crea un token Cristallo di mana.",
    "alias": [],
-   "stato": "solo speciale"
+   "stato": "solo speciale",
+   "edizione": 1
   },
   {
    "name": "Omino divertente",
@@ -3467,7 +3673,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando entra in campo, scegli uno:\n• Un Omino bersaglio che controlli diventa Indistruttibile.\n• Tutti gli Omini scoperti che controlli in questa lane, compreso questo, prendono un counter +1/+1.\n• Rianima un Omino dal tuo cimitero in una lane legale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino nero",
@@ -3483,7 +3690,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, cerca nel tuo mazzo un Omino e mettilo in campo in una lane legale, poi mescola il mazzo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino del male",
@@ -3497,7 +3705,8 @@
    "difensiva": false,
    "testo": "Mantenimento: 1 vita. Incorruttibile. Innesco — Quando va al cimitero, cerca nel tuo mazzo Omino del bene e mettilo in campo in una lane legale, poi mescola il mazzo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino del bene",
@@ -3511,7 +3720,8 @@
    "difensiva": false,
    "testo": "Mantenimento: 1 vita. Trascendenza. Innesco — Quando va al cimitero, cerca nel tuo mazzo Omino del male e mettilo in campo in una lane legale, poi mescola il mazzo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Re omino",
@@ -3529,7 +3739,8 @@
    "difensiva": false,
    "testo": "Comitato 3. Può essere giocato solo se non controlli Omino del male. Continuo — Ogni Omino del male che controlli va al cimitero.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino di cristallo",
@@ -3545,7 +3756,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che un altro Omino che controlli va al cimitero, puoi sacrificare questa creatura per creare un token Cristallo di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino fantasma",
@@ -3559,7 +3771,8 @@
    "difensiva": false,
    "testo": "Viaggiare.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Macina omini",
@@ -3575,7 +3788,8 @@
    "difensiva": false,
    "testo": "Attivata (una volta per turno, fase principale o secondaria) — Sacrifica un Omino che controlli: crea un token Cubo di carne nella sua lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Coppia di omini",
@@ -3591,7 +3805,8 @@
    "difensiva": false,
    "testo": "Costo aggiuntivo: sacrifica due Omini che controlli. Attacco e vita massima pari alla somma di quelli sacrificati.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Stampante di omini",
@@ -3607,7 +3822,8 @@
    "difensiva": false,
    "testo": "Attivata (una volta per turno, fase principale o secondaria) — Paga 3 vita: crea un token Omino bianco 1/2 in una tua lane a tua scelta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Duplicazione",
@@ -3624,7 +3840,8 @@
    "difensiva": false,
    "testo": "Sospendi per 2 turni una creatura bersaglio che controlli con costo totale 3 o inferiore. Alla fine della sospensione, crea una sua copia token nella stessa lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ominopoli",
@@ -3640,7 +3857,8 @@
    "difensiva": false,
    "testo": "Continuo — Gli Omini scoperti in questa lane hanno +1 attacco.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Casa di cura",
@@ -3656,7 +3874,8 @@
    "difensiva": false,
    "testo": "Salute. Innesco — Quando Omino pazzo entra in questa Struttura, diventa Omino per bene, conservando i danni.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino pazzo",
@@ -3672,7 +3891,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando attacca, tira 1d6: se il risultato è dispari, una tua creatura scoperta a caso perde 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino per bene",
@@ -3689,7 +3909,8 @@
    "difensiva": false,
    "testo": "Non può attaccare. Continuo — Gli Omini scoperti in questa lane hanno Trascendenza.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Affetto reciproco",
@@ -3707,7 +3928,8 @@
    "difensiva": false,
    "testo": "Fino alla fine del turno, una creatura bersaglio che controlli ha +2/+2 e le altre creature scoperte che controlli che condividono un tipo con essa hanno +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino amore",
@@ -3724,7 +3946,8 @@
    "difensiva": false,
    "testo": "Continuo — Gli altri Omini scoperti che controlli hanno Primo colpo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino triste",
@@ -3741,7 +3964,8 @@
    "difensiva": false,
    "testo": "Continuo — Gli altri Omini che controlli entrano in campo con un counter Scudo. Quando entra in campo Omino triste, lo ottengono gli altri Omini scoperti che controlli, se non l'hanno già avuto da questa abilità.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino di omini",
@@ -3758,7 +3982,8 @@
    "difensiva": false,
    "testo": "Costo aggiuntivo: sacrifica tre Omini che controlli. Sorpassare.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Catapulta di omini",
@@ -3774,7 +3999,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando un Omino entra in questa Struttura, puoi sacrificarlo per infliggere 2 danni all'avversario.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Bordello immane",
@@ -3790,7 +4016,8 @@
    "difensiva": false,
    "testo": "Ospita fino a due Omini. Un Omino rimasto coperto qui per 2 turni del suo controllore esce scoperto nella stessa lane. Quando esce l'ultimo, crea un token Omino bianco 1/2 in questa lane.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino vampiro",
@@ -3806,7 +4033,8 @@
    "difensiva": false,
    "testo": "Drenaggio. Incorruttibile.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino obeso",
@@ -3822,7 +4050,8 @@
    "difensiva": false,
    "testo": "Continuo — Alla fine del turno avversario, se questa creatura è scoperta, puoi conservare su di essa 1 mana non speso: torna nella tua riserva nella tua prossima fase Produzioni. Innesco — Quando va al cimitero, quel mana è perso e infliggi 1 danno all'avversario.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino bianco",
@@ -3836,7 +4065,8 @@
    "difensiva": false,
    "testo": "Token.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Cubo di carne",
@@ -3850,7 +4080,8 @@
    "difensiva": false,
    "testo": "Token. Attivata — Sacrifica questo token: guadagni 2 vita.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Cava di cristalli",
@@ -3864,7 +4095,8 @@
    "difensiva": false,
    "testo": "Leggendaria. Se una Cava di cristalli è già in campo, di chiunque sia, non puoi giocarne un'altra. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un altro effetto ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Ospita creature di qualsiasi identità di mana, che qui non possono attaccare.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Akranos impazzirà",
@@ -3880,7 +4112,8 @@
    "difensiva": false,
    "testo": "Rapida — Una creatura leggendaria bersaglio è Indistruttibile fino alla fine del turno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Akranos sovrano dei cieli",
@@ -3897,7 +4130,8 @@
    "difensiva": false,
    "testo": "Leggendaria. Mantenimento cumulativo: 1 mana Luce. Viaggiare. Innesco — Quando Akranos attacca, gli altri attaccanti con identità Luce hanno +1/+1 fino alla fine del turno. Innesco — Quando Akranos muore, guadagni 6 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Laghetto celeste",
@@ -3913,7 +4147,8 @@
    "difensiva": false,
    "testo": "Aperto. Continuo — Può ospitare creature Marine di qualsiasi identità di mana.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Grande tempio di Akranos",
@@ -3929,7 +4164,8 @@
    "difensiva": false,
    "testo": "Aperto. Continuo — Le carte non leggendarie su questo Terreno non possono entrare nelle Strutture.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Guerriero disonesto",
@@ -3946,7 +4182,8 @@
    "difensiva": false,
    "testo": "Primo colpo. Entra in campo con un counter Scudo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Guerriero divergente",
@@ -3963,7 +4200,8 @@
    "difensiva": false,
    "testo": "Entra in campo con un counter Scudo. Innesco — Quando muore, un Guerriero bersaglio prende un counter +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Riposo",
@@ -3979,7 +4217,8 @@
    "difensiva": false,
    "testo": "Cura completamente una creatura bersaglio.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sangue del martire",
@@ -3995,7 +4234,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — Nella tua fase Produzioni, produci 1 mana Luce, o 2 se controlli una creatura leggendaria.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Plasmic",
@@ -4011,7 +4251,8 @@
    "difensiva": false,
    "testo": "Attivata (una volta per turno, fase principale o secondaria) — Paga 2 mana generici più il costo di un'altra creatura scoperta che controlli: Plasmic ne diventa una copia, ma conserva danno, counter, copertura, mal d'evocazione e questa abilità. Gli effetti di entrata non si attivano. Resta sul suo Terreno anche se la copia non vi è ammessa; una copia leggendaria coesiste con l'originale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Duplodiota",
@@ -4027,7 +4268,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura avversaria muore, ogni Duplodiota non token che controlli in quel momento, anche coperto, crea nella sua lane un token copia Duplodiota 1/1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cervo felice",
@@ -4044,7 +4286,8 @@
    "difensiva": false,
    "testo": "Primo colpo. Viaggiare.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Giocattolo eterno",
@@ -4061,7 +4304,8 @@
    "difensiva": false,
    "testo": "Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Paga questo mana Luce:\n• 1: crea un token Miracolo.\n• 2: cura completamente una creatura bersaglio o togli tutti i colpi da una Struttura bersaglio.\n• 3: una creatura bersaglio acquisisce Salute.\n• 4: la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Miracolo",
@@ -4075,7 +4319,8 @@
    "difensiva": false,
    "testo": "Token oggetto. Attivata (fase principale o secondaria) — Consuma questo token: rimetti in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale. Entra senza mal d'evocazione e torna al cimitero alla fine del turno.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Serie R.Z. Modello d'assalto base",
@@ -4092,7 +4337,8 @@
    "difensiva": false,
    "testo": "Nessuna abilità.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Volontario Esperimento BioLib",
@@ -4109,7 +4355,8 @@
    "difensiva": false,
    "testo": "Nessuna abilità.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Kit di disassemblaggio",
@@ -4125,7 +4372,8 @@
    "difensiva": false,
    "testo": "Scegli uno:\n• Distruggi un Robot o Bioguerriero bersaglio con 1 vita.\n• Infliggi 1 colpo a una Struttura bersaglio.\nPoi crea un token Rottami 0/1 in una tua lane a scelta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Mina a elettroni Zap",
@@ -4142,7 +4390,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando una creatura avversaria attacca questa lane, subisce 1 danno, viene Sospesa per 2 turni e il suo attacco è annullato.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Serie S.Z. Modello di supporto tecnico",
@@ -4159,7 +4408,8 @@
    "difensiva": false,
    "testo": "Non può usare Upgrade.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Prototipo Biolib Mk Ultra: Insuccesso",
@@ -4175,7 +4425,8 @@
    "difensiva": false,
    "testo": "Sorpassare. Innesco — Quando attacca, prima dell'attacco tira 1d6:\n• Pari: l'attacco è annullato e l'avversario ne prende il controllo, ignorando l'identità di mana.\n• Dispari: tira un altro 1d6. Pari, ha Drenaggio per questo combattimento; dispari, subisci lo stesso danno che causa all'avversario.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Stazione ferroviaria adiacente",
@@ -4191,7 +4442,8 @@
    "difensiva": false,
    "testo": "Le creature in questa lane possono attaccare anche le lane adiacenti.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Monastero di W.B.",
@@ -4208,7 +4460,8 @@
    "difensiva": false,
    "testo": "In questa lane può stare una sola creatura scoperta. Se qui nessuna creatura è coperta, la creatura scoperta ha Trascendenza.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "W.B. Monaco d'alluminio",
@@ -4225,7 +4478,8 @@
    "difensiva": false,
    "testo": "Primo colpo. Innesco — Quando entra in campo, fra le altre creature scoperte:\n• Le Robot vengono curate completamente e ottengono +1/+1.\n• Le Spirito ottengono +1/+1.\nSe viene evocato nel Monastero di W.B., ha Doppio colpo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Sito Test Mine Radnite",
@@ -4242,7 +4496,8 @@
    "difensiva": false,
    "testo": "Le creature evocate in questo Terreno hanno Prione. Entra in campo con 6 counter Mina. Innesco — Quando una creatura attacca da o verso questa lane, tira 1d6 e togli altrettanti counter Mina: a fine combattimento quella creatura subisce 2 danni per ogni counter tolto e contrae Prione.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Axis 001, Macchina di Carne",
@@ -4258,7 +4513,8 @@
    "difensiva": false,
    "testo": "Leggendaria. Trascendenza. Drenaggio. Costo aggiuntivo: sacrifica una creatura Robot o Bioguerriero che controlli e paga 10 ingranaggi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Fante luriano",
@@ -4275,7 +4531,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando viene scelto come difensore sul Terreno Luria, ottiene +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cavaliere di Dyo",
@@ -4292,7 +4549,8 @@
    "difensiva": false,
    "testo": "Ossessione.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cavaliere di Kryo",
@@ -4309,7 +4567,8 @@
    "difensiva": false,
    "testo": "Trascendenza. Attacca solo la lane frontale. Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Se attaccando distruggerebbe una creatura, quella resta invece in campo Pacifizzata con 1 vita. Se poi la attacca e la distruggerebbe di nuovo, ne prendi il controllo per 2 turni, una volta sola. Non può togliere l'ultimo punto vita all'avversario.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Predicatore",
@@ -4325,7 +4584,8 @@
    "difensiva": false,
    "testo": "Pacifizzata. Innesco — Quando entra in campo, dai Fede al suo Terreno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino di cioccolata",
@@ -4341,7 +4601,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, ottieni 3 ingranaggi e metti un counter +1/+1 su un altro Omino scoperto che controlli.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino cannuccia",
@@ -4357,7 +4618,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando un Omino che controlli lascia il campo, compreso questo, Osserva 3.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Omino di cavi",
@@ -4374,7 +4636,8 @@
    "difensiva": false,
    "testo": "Continuo — Gli altri Omini scoperti che controlli hanno +1 vita massima.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Areoplanino di carta di lame",
@@ -4390,7 +4653,8 @@
    "difensiva": false,
    "testo": "Attivata — Paga 3 ingranaggi: questa creatura ha Trascendenza e Doppio colpo fino alla fine del turno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Donna di latta",
@@ -4406,7 +4670,8 @@
    "difensiva": false,
    "testo": "Incorruttibile. Doppio colpo. Mantenimento: 1 ingranaggio. Innesco — Quando va al cimitero, ottieni 3 ingranaggi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Singolo bestione frammentario",
@@ -4423,7 +4688,8 @@
    "difensiva": false,
    "testo": "Primo colpo. Ossessione. Mantenimento: 1 ingranaggio. Innesco — Quando entra in campo, ottieni 1 ingranaggio. Innesco — Quando lascia il campo, crea un token Frammento.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Drugo",
@@ -4440,7 +4706,8 @@
    "difensiva": false,
    "testo": "Viaggiare. Salute.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Babbo Natale Metallizzato",
@@ -4457,7 +4724,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che infligge danno a un giocatore, puoi scartare una carta per ottenere 2 ingranaggi.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Dreamland Deponia",
@@ -4473,7 +4741,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando una creatura in questa lane riceve uno o più counter +1/+1, mettine un altro su di essa. Il counter aggiunto così non fa scattare di nuovo questo effetto.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Lago di pesci titanio",
@@ -4489,7 +4758,8 @@
    "difensiva": false,
    "testo": "Terreno Marino e normale. Innesco — Una volta per turno, quando una creatura non token va al cimitero da questa lane, crea qui un token Pesce titanio 3/2 Marino.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Poste comunali",
@@ -4505,7 +4775,8 @@
    "difensiva": false,
    "testo": "Continuo — Le creature scoperte in questa lane hanno Viaggiare.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ponte sconveniente",
@@ -4521,7 +4792,8 @@
    "difensiva": false,
    "testo": "Continuo — Questo Terreno produce 1 mana Meccanico in più per ogni Struttura in questa lane, o 2 in più se è Difensiva. Continuo — Le creature Meccanico scoperte in questa lane hanno +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Via Boiardo 27",
@@ -4537,7 +4809,8 @@
    "difensiva": false,
    "testo": "Continuo — Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ascensore tubolare",
@@ -4553,7 +4826,8 @@
    "difensiva": false,
    "testo": "Mantenimento: 1 ingranaggio, solo se copre una creatura. Innesco — All'inizio del tuo turno, la creatura coperta ottiene +1 attacco.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Lucius Infundo",
@@ -4570,7 +4844,8 @@
    "difensiva": false,
    "testo": "Pesca una carta. Metti un counter +1/+1 su una creatura bersaglio che controlli con identità Luce o Meccanico.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Alba di Eternit",
@@ -4587,7 +4862,8 @@
    "difensiva": false,
    "testo": "Cura tutte le creature scoperte che controlli. Se c'è almeno una carta in esilio, di chiunque sia, metti un counter +1/+1 su ognuna di esse.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Griglia di calcolo",
@@ -4603,7 +4879,8 @@
    "difensiva": false,
    "testo": "Ogni giocatore divide le proprie creature scoperte in due gruppi, anche vuoti. Poi ognuno sceglie un gruppo dell'avversario: quelle creature vanno al cimitero.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Ciao!",
@@ -4620,7 +4897,8 @@
    "difensiva": false,
    "testo": "Una creatura bersaglio con costo totale 3 o inferiore va al cimitero.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Addio!",
@@ -4637,7 +4915,8 @@
    "difensiva": false,
    "testo": "Esilia una creatura bersaglio con costo totale 3 o inferiore.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Rendere luce",
@@ -4653,7 +4932,8 @@
    "difensiva": false,
    "testo": "Ciclo 1. Distruggi una Magia reliquia, una Magia oggetto o un token reliquia bersaglio. Il suo controllore crea un token Miracolo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Chiedere il permesso",
@@ -4670,7 +4950,8 @@
    "difensiva": false,
    "testo": "Scegli uno:\n• Una creatura avversaria bersaglio in campo acquisisce Educazione.\n• Mentre l'avversario gioca una creatura, quella creatura entra in campo con Educazione.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Abaco di lame",
@@ -4687,7 +4968,8 @@
    "difensiva": false,
    "testo": "Reliquia. Innesco — Per ogni ingranaggio che ottieni, fino a 2 volte per turno, l'avversario perde 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Bulloni a sorpresa",
@@ -4703,7 +4985,8 @@
    "difensiva": false,
    "testo": "Trappola — Dopo che l'avversario ha pescato una carta fuori dalla sua fase Pesca, scarta una carta a sua scelta e perde 2 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Incudine su testa",
@@ -4720,7 +5003,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando una creatura avversaria senza Trascendenza attacca questa lane, subisce 10 danni. Se per questo danno andrebbe al cimitero, esiliala invece.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Bomg!",
@@ -4737,7 +5021,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando due o più creature avversarie attaccano questa lane, prima dell'attacco ognuna subisce danni pari a metà del proprio attacco, arrotondata per difetto.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Drimaldello di pasticci",
@@ -4754,7 +5039,8 @@
    "difensiva": false,
    "testo": "Trappola — Quando una o più creature avversarie attaccano questa lane, annulla quegli attacchi e perdi 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Religioso",
@@ -4771,7 +5057,8 @@
    "difensiva": false,
    "testo": "Continuo — Secondo la Fede del Terreno di questa lane, questa creatura ha:\n• Agnostico: -2 attacco.\n• Credente: +1 attacco.\n• Devoto: +2/+2.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Prete di Golash",
@@ -4788,7 +5075,8 @@
    "difensiva": false,
    "testo": "Continuo — Tutti i tuoi Terreni che possono avere Fede la hanno.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Paladino di Golash",
@@ -4805,7 +5093,8 @@
    "difensiva": false,
    "testo": "Continuo — Secondo la Fede del Terreno di questa lane, questa creatura:\n• Agnostico: non può difendere.\n• Credente: ha +1 attacco.\n• Devoto: ha +1/+1 e Doppio colpo.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Liberatore di Golash",
@@ -4822,7 +5111,8 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una cura toglie danno a una creatura, crea un token Umano Guerriero 1/1 in una tua lane legale.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Chiesa diroccata",
@@ -4838,7 +5128,8 @@
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, secondo la Fede del Terreno di questa lane, la creatura coperta:\n• Agnostico: subisce 1 danno.\n• Credente: ottiene +1 vita massima.\n• Devoto: riceve un counter +1/+1.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Cattedrale di Golash",
@@ -4854,7 +5145,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando entra in campo e all'inizio di ogni tuo turno, se in questa lane non ci sono creature, crea qui un token Umano Guerriero 1/1. Continuo — Il Terreno di questa lane ha Fede e non scende sotto Credente. La creatura coperta acquisisce Risveglio e Incorruttibile.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Serenizzare",
@@ -4870,7 +5162,8 @@
    "difensiva": false,
    "testo": "La lane di un Terreno bersaglio non può essere attaccata nel prossimo turno avversario.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Frammento",
@@ -4884,7 +5177,8 @@
    "difensiva": false,
    "testo": "Token reliquia. Attivata — Sacrifica questo token: perdi 1 vita e ottieni 1 ingranaggio.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Pesce titanio",
@@ -4898,7 +5192,8 @@
    "difensiva": false,
    "testo": "Token. Marino.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Umano Guerriero",
@@ -4912,7 +5207,8 @@
    "difensiva": false,
    "testo": "Token.",
    "alias": [],
-   "stato": "token/forma"
+   "stato": "token/forma",
+   "edizione": 1
   },
   {
    "name": "Ombra del notturno",
@@ -4929,7 +5225,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando attacca, fino alla fine del turno il suo attacco diventa pari al numero di carte Magia che hai in mano in quel momento.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Don Gately",
@@ -4946,7 +5243,8 @@
    "difensiva": false,
    "testo": "Innesco — Quando va al cimitero, perdi 1 vita e peschi una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Yurakren",
@@ -4962,7 +5260,8 @@
    "difensiva": false,
    "testo": "Trascendenza. Innesco — Quando va al cimitero, scarta una carta.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Zorakren",
@@ -4978,7 +5277,8 @@
    "difensiva": false,
    "testo": "Trascendenza. Innesco — Quando va al cimitero, guadagni 1 vita e puoi scoprire una creatura coperta che controlli, senza pagare niente.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Aborto ambulante",
@@ -4994,7 +5294,8 @@
    "difensiva": false,
    "testo": "Letale. Mantenimento: 1 vita. Può stare su qualsiasi Terreno, anche Marino. Continuo — Se sta per andare al cimitero, togli invece tutto il danno da questa creatura: l'avversario ne prende il controllo e Macina 2. Va al cimitero davvero solo se l'avversario non ha Terreni o se anche senza danno la sua vita è 0.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Esiliatore",
@@ -5011,7 +5312,8 @@
    "difensiva": false,
    "testo": "Letale. Attivata (una volta per turno, fase principale o secondaria) — Esilia una creatura che controlli con costo totale 3 o superiore, anche questa: esilia una creatura bersaglio con costo totale 3 o inferiore.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   },
   {
    "name": "Jorren di Mira",
@@ -5027,7 +5329,8 @@
    "difensiva": false,
    "testo": "Continuo — Se un'altra creatura non token che controlli sta per andare al cimitero, puoi sacrificare questa creatura: quella viene invece mischiata nel mazzo del suo proprietario e guadagni 1 vita.",
    "alias": [],
-   "stato": "definitiva"
+   "stato": "definitiva",
+   "edizione": 1
   }
  ]
 }

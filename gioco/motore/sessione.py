@@ -76,7 +76,7 @@ def descrivi_carta(c):
             "attacco": c.attacco, "vita": c.vita, "produzione": dict(c.produzione), "slot": c.slot,
             "sottotipi": list(c.sottotipi), "testo": c.testo, "identita": sorted(c.identita),
             "keyword": sorted(c.keyword_stampate), "leggendaria": c.leggendaria, "difensiva": c.difensiva,
-            "iniziale": c.iniziale, "a_scelta": c.elemento_a_scelta,
+            "iniziale": c.iniziale, "edizione": c.edizione, "a_scelta": c.elemento_a_scelta,
             "token": c.fuori_mazzo, "copie": 1 if c.leggendaria or c.tipo in ("Terreno", "Struttura") else 4}
 
 

@@ -322,6 +322,7 @@ def test_mazzi_e_catalogo():
         assert valida(m["carte"], m["terreno"])["ok"], m
         assert not valida(m["carte"], next(n for n in m["carte"] if s_carte()[n].tipo == "Terreno" and n != m["terreno"]))["ok"]
     assert not valida(["Maiale"] * 30, "Praterie")["ok"]
+    assert all(x["edizione"] == s_carte()[x["nome"]].edizione for x in c["carte"])      # regola 1.14
     json.dumps(c)
 
 

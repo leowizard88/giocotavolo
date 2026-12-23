@@ -27,6 +27,8 @@
 .c-valori{left:0;right:0;display:flex;justify-content:center;gap:.7em}.targhetta{height:2.3em;display:block;overflow:visible;flex:none}
 .targhetta text{font-family:'Alegreya Sans',sans-serif;font-weight:800;font-feature-settings:'lnum';fill:#fff8e8}.targhetta .n{font-size:33px}.targhetta .p{font-size:16.5px;letter-spacing:.8px;fill:#e6d9bd}
 .targhetta.su .n{fill:#a9e28c}.targhetta.giu .n{fill:#ff9c86}
+/* il segno dell'edizione sta a cavallo fra l'angolo del riquadro e il filo colorato */
+.c-edizione{left:21.65em;top:32.35em;width:1.9em;height:1.9em;overflow:visible}
 .c-tipo{left:10.2%;right:10.2%;padding-bottom:.4em;border-bottom:.08em solid #cfae83}
 .c-tipo span{display:block;white-space:nowrap;font-weight:800;letter-spacing:.053em;text-transform:uppercase;color:#6d4736}
 /* il testo sta al centro del riquadro, giustificato, con l'ultima riga al centro; gli elenchi hanno un rombo e il rientro */

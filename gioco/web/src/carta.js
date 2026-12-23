@@ -1,6 +1,6 @@
 // Una carta come elemento della pagina. Tutte le misure sono in em: la grandezza si decide con font-size (1em = 1/25 della larghezza).
 import { EL, haIcona, I, icona, ORDINE, tipoIcona } from './disegni.js';
-import { BARRA, disco, FONDO, FORMA, segnoElemento, segnoIcona, segnoScelta, targhetta, telaio } from './disegni-carta.js';
+import { BARRA, disco, FONDO, FORMA, segnoEdizione, segnoElemento, segnoIcona, segnoScelta, targhetta, telaio } from './disegni-carta.js';
 import ARTE from './dati/arte.json';
 import METRICHE from './dati/metriche.json';
 import SOGGETTI from './dati/soggetti.json';
@@ -107,7 +107,7 @@ export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
     <div class="c-pillola" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q}"><span>${icona(pillola[1])}${pillola[0]}</span>${c.leggendaria ? `<em class="c-corona" title="Leggendaria">${icona('Leggendaria')}</em>` : ''}</div>
     ${v ? `<div class="c-valori" style="top:${(cima / 7).toFixed(2)}%">${v}</div>` : ''}
     <div class="c-tipo" style="top:${((giu + 15) / 7).toFixed(2)}%;font-size:${(Math.min(17, 17 * COLONNA / lt) / 20).toFixed(3)}em"><span>${pulisci(tipo)}</span></div>
-    <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${pagina(testo)}</div></div>`;
+    <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${pagina(testo)}</div></div>${segnoEdizione(c.edizione, el.at(-1))}`;
   return d;
 }
 export { EL, haIcona };

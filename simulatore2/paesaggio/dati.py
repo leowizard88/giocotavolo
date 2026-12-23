@@ -31,6 +31,7 @@ class CartaDef:
     stato: str
     alias: tuple
     iniziale: bool = False       # regola 1.7: è una Radura, il Terreno da cui si comincia
+    edizione: int = 0            # regola 1.14: il numero stampato in basso a destra; 0 se la carta non è ancora in un'edizione
 
     @cached_property
     def costo_totale(self):
@@ -137,6 +138,7 @@ def carica_carte(percorso):
             sottotipi=tuple((c.get("sottotipo") or "").split()), difensiva=bool(c.get("difensiva")),
             testo=c.get("testo") or "", stato=c.get("stato") or "definitiva",
             alias=tuple(c.get("alias") or ()), iniziale=bool(c.get("iniziale")),
+            edizione=int(c.get("edizione") or 0),
         )
         carte[d.nome] = d
         for a in d.alias:

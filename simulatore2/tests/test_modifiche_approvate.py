@@ -70,6 +70,8 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
         if c.nome in COSTI_23:
             assert ora.costo == COSTI_23[c.nome] != c.costo
             ora = dataclasses.replace(ora, costo=c.costo)
+        assert ora.edizione == 1                            # regola 1.14, arrivata dopo: il resto non deve cambiare
+        ora = dataclasses.replace(ora, edizione=c.edizione)
         for campo_ in dataclasses.fields(c):
             assert getattr(ora, campo_.name) == getattr(c, campo_.name), (nome, campo_.name)
 
