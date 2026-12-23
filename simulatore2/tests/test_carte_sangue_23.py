@@ -218,7 +218,7 @@ def test_ossessione_viene_prima_di_jorren():
 # ---- Duplodiota e Botanico ------------------------------------------------------------------------------
 
 def test_costi_ritoccati():
-    assert CARTE["Duplodiota"].costo == {"Generico": 2} and CARTE["Lilla oscuro"].costo == {"Botanico": 2}
+    assert CARTE["Duplodiota"].costo == {"Generico": 2} and CARTE["Lillà oscuro"].costo == {"Botanico": 2}
 
 
 def test_3_10_ogni_giocatore_tiene_5_vegetali_senza_contenitori():

@@ -1,6 +1,6 @@
 {
- "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci + carte Luce Akranos Leonardo 2026-12-20: 8 carte (Akranos impazzirà, Akranos sovrano dei cieli, Laghetto celeste, Grande tempio di Akranos, Guerriero disonesto, Guerriero divergente, Riposo cura completa, Sangue del martire) — pool 239 voci + carte Leonardo 2026-12-20 notte: Plasmic, Duplodiota, Cervo felice, Giocattolo eterno + token Miracolo fuori mazzo — pool 244 voci (226 giocabili, 18 fuori mazzo) + set Leonardo 2026-12-21: 15 carte (Serie R.Z., Volontario Esperimento BioLib, Kit di disassemblaggio, Mina a elettroni Zap, Serie S.Z., Prototipo Biolib Mk Ultra: Insuccesso, Stazione ferroviaria adiacente, Monastero di W.B., W.B. Monaco d'alluminio, Sito Test Mine Radnite, Axis 001 Macchina di Carne, Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo, Predicatore) + meccanica Fede — pool 259 voci (241 giocabili, 18 fuori mazzo) + decisioni Leonardo 2026-12-21: Ominopoli costo 0/produce 1 Mente, Biblioliblioteca Risveglio 7.29 (non Rianimare), Comitato 3 regolamento 7.2 senza furto controllo, Cava di cristalli ospita qualsiasi elemento, Cubo di carne sottotipo Carne — pool invariato 259 voci (241 giocabili, 18 fuori mazzo) + modifiche approvate da Leonardo il 2026-12-22 (docs/bilanciamento): 6 Radure come Terreno iniziale, testi di Big EB 7600, Omino divertente, Pianura lancinante e Fiume di sangue, 27 creature e 27 Terreni ribilanciati — pool 265 voci (247 giocabili, 18 fuori mazzo) + Radura unica per tutti i mazzi, approvata il 2026-12-22 (2 mana di un elemento a scelta, ospita ogni identità; i nomi delle sei Radure di prima sono alias) — pool 260 voci (242 giocabili, 18 fuori mazzo)",
- "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi. Formato: mazzo 30, vita 22, mano 5, primo pesca, limite mano 6. Capienza Struttura 1, entrare/uscire niente mana solo spostamento, creatura coperta non bersagliabile e immune agli effetti globali (solo le scoperte ne sono colpite). Foresta degli spiriti animali: con Cervo felice esiste una creatura Animale Luce, ma nessuna creatura Spirito, quindi i suoi effetti restano inerti nel pool attuale. Omini: nomi canonici completi di Leonardo ovunque (Omino del male, Omino del bene, Omino di cristallo, Omino fantasma, Coppia di omini, Omino amore, Omino triste, Omino pazzo, Omino per bene, Omino vampiro, Omino obeso, Re omino, Omino di omini, Macina omini, Stampante di omini, Catapulta di omini, Bordello immane, Affetto reciproco); tutte le creature del gruppo hanno tipo Omino. Ominopoli costa 0 e produce 2 Mente (bilanciamento 2026-12-22). Cubo di carne 0/1 (statistiche non dette: interpretazione dichiarata). Cava di cristalli: costo 0 come gli altri Terreni; ospita creature di qualsiasi elemento e qualsiasi identità di mana (decisione Leonardo 2026-12-21, scritta sul testo; restano i divieti Marino e Monastero di W.B.); il cristallo si crea in fase Produzioni e il bonus vale solo per effetti diversi dalla Cava stessa, +1 per evento di creazione. Cava di cristalli è Terreno leggendario: singleton nel mazzo e unico in campo (globale). Plasmic/Duplodiota/Cervo felice/Giocattolo eterno/Miracolo (Leonardo 2026-12-20 notte), interpretazioni dichiarate: Plasmic paga il solo costo di mana stampato della creatura copiata +2 generici (niente costi aggiuntivi né sconti, niente effetti di entrata; bersaglio un'altra tua creatura scoperta; attivabile anche coperto o con mal d'evocazione, che conserva con danno e counter; copia di leggendaria coesiste con l'originale). Duplodiota innesca anche coperto (innesco proprio, non bersaglio, come Anziano/magic_played nel simulatore); snapshot dei Duplodiota presenti alla morte, i nuovi token non innescano la stessa morte. Giocattolo eterno: una modalità per turno per copia; Salute acquisita è permanente e cura a fine turno del controllore solo se la creatura è coperta (coerente col glossario Salute; il bersaglio deve essere scoperto perché le coperte non sono bersagliabili); il Terreno protetto non riceve dichiarazioni di attacco nel prossimo turno (quello avversario). Miracolo è un token fuori mazzo che resta finché non viene consumato; la creatura rianimata (costo convertito <=3, lane legale, senza mal d'evocazione) torna al cimitero a fine turno con i normali inneschi di morte. Set Leonardo 2026-12-21, interpretazioni dichiarate: Kit di disassemblaggio è Magia oggetto persistente che resta a destra con effetto alla giocata (riuso Monti dei miracoli ripete l'effetto); bersaglio Robot/Bioguerriero scoperto proprio o avversario con vita attuale inferiore a 2 (coperte non bersagliabili, Incorruttibile avversaria no), Scudo impedisce la distruzione, 1 danno a Struttura = 1 colpo, token Rottami in entrambi i modi in una propria lane legale (Marino/Monastero rispettati, altrimenti nessun token). Mina a elettroni Zap: costo al posizionamento, massimo una trappola per Terreno, attacco annullato come Confinamento, sospensione anche se Scudo previene il danno, Sorpassare non la innesca. Serie S.Z. è Ingegnere di tipo (conta per Fonderia BioTech) ma non ha Upgrade. Prototipo: controllo avversario permanente, attacco in corso annullato, qualsiasi lane ignorando identità (Marino/Monastero rispettati), mal d'evocazione; Drenaggio solo per quel combattimento; danno riflesso solo sul danno al giocatore. Stazione: lane laterali adiacenti; Cavaliere di Kryo attacca sempre frontale. Monastero di W.B.: seconda scoperta illegale anche da effetti/token/rianimazione; uscire da una Struttura è bloccato se creerebbe la seconda scoperta; scoperta forzata (Struttura distrutta, sospensione) sposta l'eccesso in un'altra lane legale o al cimitero. W.B.: bonus globali solo a scoperte, avversarie incluse, sé escluso, Robot Spirito altrui prende entrambi i bonus; Doppio colpo permanente se entra nel Monastero. Sito Test Mine Radnite: Prione a ogni creatura evocata/creata lì; ogni Sito attaccato da/verso (Sorpassare incluso) innesca una volta per attaccante, counter rimossi con cap ai rimasti, più attaccanti innescano ciascuno, difensori no; danno e Prione a fine fase di combattimento, Prione anche con 0 counter rimossi o danno prevenuto da Scudo. Axis 001: costo aggiuntivo pagato alla giocata anche se counterata, sacrificio di una propria creatura Robot o Bioguerriero coperta o scoperta. Fante luriano: innesco alla scelta come difensore su Luria, cumulativo. Cavaliere di Kryo: difensore scelto dall'avversario; marcatura legata alla copia di Kryo; controllo per 2 turni quando la seconda distruzione della creatura marcata avverrebbe (ritorno a fine del prossimo turno del controllore di Kryo, lane originale se legale); danno diretto limitato a vita avversaria meno 1. Fede: contatore a fine turno del proprietario del Terreno, 2 turni senza distruzioni in lane = Credente, 3 totali = Devoto, una distruzione in lane (morte, sacrificio o Struttura distrutta) resetta ad Agnostico, zero creature o Terreno perso = Fede cade; nessun effetto proprio per ora. Foresta degli spiriti animali non è più inerte: esistono creature Spirito (W.B., Cavaliere di Kryo). Decisioni Leonardo 2026-12-21 applicate a fonte testi e simulatore-kill-v2: Ominopoli costo 0/produce 2 Mente (2 dal bilanciamento 2026-12-22); Biblioliblioteca concede Risveglio (regolamento 7.29), da non confondere con la Magia normale Rianimare; Comitato 3 secondo regolamento 7.2 (tre proprie creature scoperte diverse da Re omino, tipo in comune, spostate ignorando l'identità di mana, niente furto di controllo, protezione finché un membro resta sotto controllo); Cava di cristalli ospita qualsiasi elemento; Cubo di carne sottotipo Carne (non Token Carne).",
+ "versione": "2026-12-20 sera, decisioni Leonardo: Ingegnere coperto da Struttura Meccanico, Sigilla Purghe, Foresta spiriti animali inerte dichiarata, globali solo scoperte, singolari Strutture, Bombospino overflow, Severance 2 generici, wipe 4 elementali + 2 generici, buff Carnificazione/Parassita/Richiamo/Organigramma/Casa fungo — pool 200 voci (197 carte + 3 token), 186 giocabili, fonte unica + Omini Leonardo 2026-12-20: 27 carte da mazzo + Ominidi solo speciale + token Omino bianco/Cubo di carne — pool 230 voci + Cava di cristalli Leonardo 2026-12-20 — pool 231 voci + carte Luce Akranos Leonardo 2026-12-20: 8 carte (Akranos impazzirà, Akranos sovrano dei cieli, Laghetto celeste, Grande tempio di Akranos, Guerriero disonesto, Guerriero divergente, Riposo cura completa, Sangue del martire) — pool 239 voci + carte Leonardo 2026-12-20 notte: Plasmic, Duplodiota, Cervo felice, Giocattolo eterno + token Miracolo fuori mazzo — pool 244 voci (226 giocabili, 18 fuori mazzo) + set Leonardo 2026-12-21: 15 carte (Serie R.Z., Volontario Esperimento BioLib, Kit di disassemblaggio, Mina a elettroni Zap, Serie S.Z., Prototipo Biolib Mk Ultra: Insuccesso, Stazione ferroviaria adiacente, Monastero di W.B., W.B. Monaco d'alluminio, Sito Test Mine Radnite, Axis 001 Macchina di Carne, Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo, Predicatore) + meccanica Fede — pool 259 voci (241 giocabili, 18 fuori mazzo) + decisioni Leonardo 2026-12-21: Ominopoli costo 0/produce 1 Mente, Biblioliblioteca Risveglio 7.29 (non Rianimare), Comitato 3 regolamento 7.2 senza furto controllo, Cava di cristalli ospita qualsiasi elemento, Cubo di carne sottotipo Carne — pool invariato 259 voci (241 giocabili, 18 fuori mazzo) + modifiche approvate da Leonardo il 2026-12-22 (docs/bilanciamento): 6 Radure come Terreno iniziale, testi di Big EB 7600, Omino divertente, Pianura lancinante e Fiume di sangue, 27 creature e 27 Terreni ribilanciati — pool 265 voci (247 giocabili, 18 fuori mazzo) + Radura unica per tutti i mazzi, approvata il 2026-12-22 (2 mana di un elemento a scelta, ospita ogni identità; i nomi delle sei Radure di prima sono alias) — pool 260 voci (242 giocabili, 18 fuori mazzo) + batch di Leonardo del 2026-12-23: circa 70 carte ritoccate, mazzo da 40 carte, tre nomi (Luria, Città del risentimento, Lillà oscuro; i vecchi sono alias)",
+ "nota": "Fonte unica per facce carta (tools/generate_cards.py), PDF regole, simulatore (CARD_TEXTS) e Godot (card_pool). Modificare qui e rigenerare con tools/sync_carte_testi.py; non modificare i testi nelle singole sedi. Formato: mazzo 40, vita 22, mano 5, primo pesca, limite mano 6. Capienza Struttura 1, entrare/uscire niente mana solo spostamento, creatura coperta non bersagliabile e immune agli effetti globali (solo le scoperte ne sono colpite). Foresta degli spiriti animali: con Cervo felice esiste una creatura Animale Luce, ma nessuna creatura Spirito, quindi i suoi effetti restano inerti nel pool attuale. Omini: nomi canonici completi di Leonardo ovunque (Omino del male, Omino del bene, Omino di cristallo, Omino fantasma, Coppia di omini, Omino amore, Omino triste, Omino pazzo, Omino per bene, Omino vampiro, Omino obeso, Re omino, Omino di omini, Macina omini, Stampante di omini, Catapulta di omini, Bordello immane, Affetto reciproco); tutte le creature del gruppo hanno tipo Omino. Ominopoli costa 0 e produce 2 Mente (bilanciamento 2026-12-22). Cubo di carne 0/1 (statistiche non dette: interpretazione dichiarata). Cava di cristalli: costo 0 come gli altri Terreni; ospita creature di qualsiasi elemento e qualsiasi identità di mana (decisione Leonardo 2026-12-21, scritta sul testo; restano i divieti Marino e Monastero di W.B.); il cristallo si crea in fase Produzioni e il bonus vale solo per effetti diversi dalla Cava stessa, +1 per evento di creazione. Cava di cristalli è Terreno leggendario: singleton nel mazzo e uno in campo per giocatore (23 dicembre 2026). Plasmic/Duplodiota/Cervo felice/Giocattolo eterno/Miracolo (Leonardo 2026-12-20 notte), interpretazioni dichiarate: Plasmic paga il solo costo di mana stampato della creatura copiata +2 generici (niente costi aggiuntivi né sconti, niente effetti di entrata; bersaglio un'altra tua creatura scoperta; attivabile anche coperto o con mal d'evocazione, che conserva con danno e counter; copia di leggendaria coesiste con l'originale). Duplodiota innesca anche coperto (innesco proprio, non bersaglio, come Anziano/magic_played nel simulatore); snapshot dei Duplodiota presenti alla morte, i nuovi token non innescano la stessa morte. Giocattolo eterno: una modalità per turno per copia; Salute acquisita è permanente e cura a fine turno del controllore solo se la creatura è coperta (coerente col glossario Salute; il bersaglio deve essere scoperto perché le coperte non sono bersagliabili); il Terreno protetto non riceve dichiarazioni di attacco nel prossimo turno (quello avversario). Miracolo è un token fuori mazzo che resta finché non viene consumato; la creatura rianimata (costo convertito <=3, lane legale, senza mal d'evocazione) torna al cimitero a fine turno con i normali inneschi di morte. Set Leonardo 2026-12-21, interpretazioni dichiarate: Kit di disassemblaggio è una Magia oggetto che dopo l'effetto va al cimitero; bersaglio una creatura scoperta con identità Meccanico, propria o avversaria, con vita attuale inferiore a 2 (coperte non bersagliabili, Incorruttibile avversaria no), Scudo impedisce la distruzione, 1 danno a Struttura = 1 colpo, token Rottami in entrambi i modi in una propria lane legale (Marino/Monastero rispettati, altrimenti nessun token). Mina a elettroni Zap: costo al posizionamento, massimo una trappola per Terreno, attacco annullato come Confinamento, sospensione anche se Scudo previene il danno, Sorpassare non la innesca. Serie S.Z. è Ingegnere di tipo (conta per Fonderia BioTech) ma non ha Upgrade. Prototipo: controllo avversario permanente, attacco in corso annullato, qualsiasi lane ignorando identità (Marino/Monastero rispettati), mal d'evocazione; Drenaggio solo per quel combattimento; danno riflesso solo sul danno al giocatore. Stazione: lane laterali adiacenti; Cavaliere di Kryo attacca sempre frontale. Monastero di W.B.: seconda scoperta illegale anche da effetti/token/rianimazione; uscire da una Struttura è bloccato se creerebbe la seconda scoperta; scoperta forzata (Struttura distrutta, sospensione) sposta l'eccesso in un'altra lane legale o al cimitero. W.B.: bonus globali solo a scoperte, avversarie incluse, sé escluso, Robot Spirito altrui prende entrambi i bonus; Doppio colpo permanente se entra nel Monastero. Sito Test Mine Radnite: Prione a ogni creatura evocata/creata lì; ogni Sito attaccato da/verso (Sorpassare incluso) innesca una volta per attaccante, counter rimossi con cap ai rimasti, più attaccanti innescano ciascuno, difensori no; danno e Prione a fine fase di combattimento, Prione anche con 0 counter rimossi o danno prevenuto da Scudo. Axis 001: costo aggiuntivo pagato alla giocata anche se counterata, sacrificio di una propria creatura con costo totale 3 o superiore, coperta o scoperta. Fante luriano: innesco alla scelta come difensore su Luria, cumulativo. Cavaliere di Kryo: difensore scelto dall'avversario; marcatura legata alla copia di Kryo; controllo per 2 turni quando la seconda distruzione della creatura marcata avverrebbe (ritorno a fine del prossimo turno del controllore di Kryo, lane originale se legale). Fede: contatore a fine turno del proprietario del Terreno, 2 turni senza distruzioni in lane = Credente, 3 totali = Devoto, una distruzione in lane (morte, sacrificio o Struttura distrutta) resetta ad Agnostico, zero creature o Terreno perso = Fede cade; nessun effetto proprio per ora. Foresta degli spiriti animali non è più inerte: esistono creature Spirito (W.B., Cavaliere di Kryo). Decisioni Leonardo 2026-12-21 applicate a fonte testi e simulatore-kill-v2: Ominopoli costo 0/produce 2 Mente (2 dal bilanciamento 2026-12-22); Biblioliblioteca concede Risveglio (regolamento 7.29), da non confondere con la Magia normale Rianimare; Comitato 3 secondo regolamento 7.2 (tre proprie creature scoperte diverse da Re omino, tipo in comune, spostate ignorando l'identità di mana, niente furto di controllo, protezione finché un membro resta sotto controllo); Cava di cristalli ospita qualsiasi elemento; Cubo di carne sottotipo Carne (non Token Carne).",
  "proxy_pool": {
   "Luce": "POOL LUCE AMPLIATO 2026-12-21 (set 15 carte): creature Luce Fante luriano, Cavaliere di Dyo, Cavaliere di Kryo (Spirito, Trascendenza), Predicatore (Fede), W.B. Monaco d'alluminio (Meccanico/Luce, Robot Spirito) e Terreno Monastero di W.B. (1 Meccanico + 2 Luce). Esistono creature Spirito: Foresta degli spiriti animali può attivarsi. Resta assente una Struttura Luce propria. Lo starter Luce del simulatore usa Monastero/Stazione come splash Meccanico dichiarato per W.B.; lo starter Luce puro in starter_deck.py usa solo carte Luce/generiche.",
   "Meccanico": "POOL MECCANICO AMPLIATO 2026-12-21 (set 15 carte): creature Serie R.Z., Volontario Esperimento BioLib, Serie S.Z., Prototipo Biolib Mk Ultra, W.B. Monaco d'alluminio, Axis 001; Magie Kit di disassemblaggio e Mina a elettroni Zap; Terreni Stazione ferroviaria adiacente, Monastero di W.B. (anche Luce), Sito Test Mine Radnite (anche Sangue). Lo starter Meccanico del simulatore non usa più splash Botanico; lo starter Meccanico puro in starter_deck.py esclude Monastero/Sito/W.B. (splash).",
@@ -35,7 +35,7 @@
   "Annulla": "Parola chiave delle Magie che annullano una carta mentre viene giocata (Obliterare, Necronegoziare, Manipolazione). La carta annullata va al cimitero del proprietario senza risolversi e senza entrare in campo; i suoi effetti di entrata non scattano e i suoi costi non si rimborsano. Vedi Pila di risposta.",
   "Pila di risposta": "Quando una carta viene giocata o un'abilità attivata/innescata viene annunciata, l'avversario può rispondere con Magie rapide e token Cubo di pseudohumus legali; poi il primo giocatore può rispondere a sua volta, e così via. Le risposte si risolvono in ordine inverso (l'ultima annunciata si risolve per prima). Una carta annullata va al cimitero senza risolversi. Le Magie trappola, una volta rivelate, non sono rispondibili con Magie rapide. I costi si pagano all'annuncio e non vengono rimborsati se la carta viene annullata.",
   "Reliquia": "Magia che resta nel Reliquiario dopo essere stata giocata, finché non viene distrutta o sacrificata. Non è una creatura né una Struttura: non occupa slot e non può essere attaccata.",
-  "Magia oggetto": "Magia che dopo essersi risolta va al cimitero, come una Magia normale. Resta in campo solo se il suo testo dice «Resta in campo» (Lilla oscuro, Bisturi di mana, Cubo convertitore verde).",
+  "Magia oggetto": "Magia che dopo essersi risolta va al cimitero, come una Magia normale. Resta in campo solo se il suo testo dice «Resta in campo» (Cubo convertitore verde).",
   "Reliquiario": "Zona di ogni giocatore, accanto alle lane, dove restano le Magie reliquia e i token oggetto. Le Magie oggetto non ci restano: dopo l'effetto vanno al cimitero. Non è una lane: non si può attaccare e non ha un limite di carte.",
   "Incantesimo": "Tipo di carta a sé, che si gioca come una Magia normale (fase principale o secondaria del proprio turno) su un Terreno bersaglio e resta attaccato a quel Terreno per la durata scritta sulla carta; poi va al cimitero. Ai fini di inneschi ed effetti che riguardano le Magie giocate, conta come una Magia; in campo non è una creatura, una Struttura né una reliquia, non occupa slot Struttura e non può essere attaccato. La durata si conta in turni del controllore del Terreno incantato: un contatore viene rimosso alla fine di ciascuno di quei turni e, rimosso l'ultimo, l'Incantesimo va al cimitero. Se il Terreno lascia il campo, l'Incantesimo va al cimitero.",
   "Leggendaria": "Massimo 1 copia nel mazzo. Se ne controlli già una con lo stesso nome, non puoi giocarne un'altra.",
@@ -60,7 +60,7 @@
   "Letale": "Una creatura con Letale uccide ogni creatura a cui infligge danno, indipendentemente dalla vita che le resterebbe. Se tutto il danno viene prevenuto, Letale non uccide.",
   "Ciclo 1": "Invece di giocare questa carta, in fase principale o secondaria puoi scartarla dalla mano: crea 1 token Cristallo di mana. La carta scartata va al cimitero.",
   "Drenaggio": "Ogni volta che una creatura con Drenaggio infligge danno, il suo controllore guadagna vita pari a quel danno. Vale per il danno da combattimento e per il danno inflitto dalle abilità di quella creatura; il danno prevenuto non fa guadagnare vita. Più Drenaggio sulla stessa creatura non si cumula.",
-  "Patto di sangue": "Patto di Villa Morte: una creatura coperta da Villa Morte non può uscire finché non ha completato 3 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1, minimo 1, e la sua vita attuale non supera la nuova vita massima. Se Villa Morte viene distrutta prima, la creatura si scopre nella stessa lane senza completare il patto e senza la riduzione di vita massima.",
+  "Patto di sangue": "Patto di Villa Morte: una creatura coperta da Villa Morte non può uscire finché non ha completato 2 turni coperta. Quando esce dopo aver completato il patto, la sua vita massima si riduce di 1, minimo 1, e la sua vita attuale non supera la nuova vita massima. Se Villa Morte viene distrutta prima, la creatura si scopre nella stessa lane senza completare il patto e senza la riduzione di vita massima.",
   "Scudo": "Counter Scudo: se una creatura con un counter Scudo sta per subire danno o essere distrutta, rimuovi un counter Scudo da essa: previeni tutto quel danno oppure impedisci quella distruzione. Non impedisce sacrificio, esilio, riduzione della vita massima né effetti che mandano la creatura al cimitero senza distruggerla. Paladino di Combrance entra in campo con un counter Scudo.",
   "Bolla di sangue": "Token oggetto creato da Amuleto spinato ogni volta che una creatura del suo controllore va al cimitero. Attivata — Sacrifica questo token: infliggi 3 danni a un bersaglio a scelta tra una creatura e un giocatore. Non è una carta del mazzo, non occupa slot Struttura e non può essere attaccato.",
   "Mazzo vuoto / pescare": "Regola generale: se un giocatore deve pescare una carta e il suo mazzo è vuoto, quel giocatore perde immediatamente la partita. Macinare fino a svuotare un mazzo non fa perdere da solo: la sconfitta scatta alla prima pesca impossibile. Se Porta sul futuro è in campo e il mazzo del suo controllore è finito, quel giocatore vince invece, come scritto sulla carta.",
@@ -78,8 +78,8 @@
   "Agnostico": "Primo stadio della Fede di un Terreno. Vedi Fede.",
   "Credente": "Secondo stadio della Fede: il contatore è a 2. Vedi Fede.",
   "Devoto": "Terzo e ultimo stadio della Fede: il contatore è a 3. Vedi Fede.",
-  "Bioguerriero": "Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Kit di disassemblaggio, costo aggiuntivo di Axis 001 e Raffinamento BioTech come i Robot.",
-  "Radura": "Il Terreno iniziale di ogni mazzo, uguale per tutti. Ogni mazzo contiene esattamente una Radura, che conta tra le 30 carte. In fase Produzioni produce 2 mana di un elemento a tua scelta, diverso ogni volta se vuoi; ha 2 slot Struttura e ospita creature di qualsiasi identità di mana. In campo è un Terreno come gli altri: si può sostituire (regolamento 1.7 e 4.4).",
+  "Bioguerriero": "Tipo di creatura (Volontario Esperimento BioLib, Prototipo Biolib Mk Ultra: Insuccesso, Axis 001, Ingegnere Mk II). Conta per Raffinamento BioTech come i Robot.",
+  "Radura": "Il Terreno iniziale di ogni mazzo, uguale per tutti. Ogni mazzo contiene esattamente una Radura, che conta tra le 40 carte. In fase Produzioni produce 2 mana di un elemento a tua scelta, diverso ogni volta se vuoi; ha 2 slot Struttura e ospita creature di qualsiasi identità di mana. In campo è un Terreno come gli altri: si può sostituire (regolamento 1.7 e 4.4).",
   "Ingranaggi": "Risorsa Meccanico del giocatore, che resta da un turno all'altro. Ogni giocatore ne può tenere 5 anche senza contenitori; Fonderia BioTech ne contiene altri 10 e Raffinamento BioTech altri 20. Quelli oltre la capacità si perdono e non contano come ottenuti.",
   "Educazione": "Ogni volta che questa creatura attacca, il giocatore attaccato può pagare 2 mana di qualsiasi tipo per annullare quell'attacco: lo decide prima di scegliere i difensori. Con Doppio colpo, chi paga annulla anche il secondo attacco. Resta finché la creatura è in campo.",
   "Frammento": "Token reliquia creato da Singolo bestione frammentario. Resta nel Reliquiario. Attivata — Sacrifica questo token: perdi 1 vita e ottieni 1 ingranaggio. Non è una carta del mazzo né una Magia reliquia: lo toccano solo gli effetti che nominano i token reliquia.",
@@ -172,7 +172,7 @@
    "produzione": {
     "Botanico": 2
    },
-   "slot_struttura": 0,
+   "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
    "testo": "Innesco — Ogni volta che una creatura entra in questa lane, puoi pagare 1 vegetale e 1 mana Botanico per creare qui un token Cubo di pseudohumus. Nessun limite al numero di token.",
@@ -192,7 +192,7 @@
    "slot_struttura": 1,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Attivata (fase principale o secondaria):\n• Paga 1 vegetale: una creatura bersaglio recupera 1 vita.\n• Paga 1 vegetale: aggiungi 1 mana Botanico.\n• Paga 2 vegetali: rimetti in campo in questa lane un Agricoltore dal tuo cimitero con costo totale 4 o inferiore.",
+   "testo": "Attivata (fase principale o secondaria):\n• Paga 1 vegetale: cura completamente una creatura bersaglio.\n• Paga 2 vegetali: aggiungi 1 mana Botanico.\n• Paga 3 vegetali: rimetti in campo in questa lane una creatura Botanico dal tuo cimitero con costo totale 3 o inferiore. Può attaccare subito; alla fine del turno esiliala.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -209,7 +209,7 @@
    "slot_struttura": 2,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Mantenimento speciale: 2 vegetali, più 1 per ogni Struttura in questa lane. Continuo — Solo creature con Trascendenza possono attaccare questa lane. Continuo — Le creature Guerriero coperte in questa lane hanno +3 attacco.",
+   "testo": "Mantenimento speciale: 2 vegetali, più 1 per ogni Struttura in questa lane. Continuo — Solo creature con Trascendenza possono attaccare questa lane. Innesco — Quando una creatura viene coperta in questa lane, acquisisce Incorruttibile e Salute.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -267,7 +267,7 @@
    "edizione": 1
   },
   {
-   "name": "Luria (Citta)",
+   "name": "Luria",
    "kind": "Terreno",
    "cost": {},
    "atk": 0,
@@ -275,12 +275,12 @@
    "produzione": {
     "Luce": 2
    },
-   "slot_struttura": 2,
+   "slot_struttura": 3,
    "sottotipo": "",
    "difensiva": false,
    "testo": "Innesco — All'inizio del tuo turno, guadagni 1 vita ogni tre creature coperte che controlli.",
    "alias": [
-    "Luria"
+    "Luria (Citta)"
    ],
    "stato": "definitiva",
    "edizione": 1
@@ -315,7 +315,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale Spirito infligge danno diretto all'avversario, guadagni altrettanta vita.",
+   "testo": "Continuo — Per ogni creatura Spirito coperta in questa lane, una creatura Animale scoperta a tua scelta in questa lane ha +1/+1. Innesco — Ogni volta che una tua creatura Animale o Spirito infligge danno diretto all'avversario, guadagni altrettanta vita.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -393,7 +393,7 @@
    "name": "Granaio",
    "kind": "Struttura",
    "cost": {
-    "Generico": 1
+    "Luce": 1
    },
    "atk": 0,
    "hp": 0,
@@ -410,7 +410,7 @@
    "name": "Caverna",
    "kind": "Struttura",
    "cost": {
-    "Generico": 1
+    "Generico": 2
    },
    "atk": 0,
    "hp": 0,
@@ -516,7 +516,8 @@
    "name": "Raffinamento BioTech",
    "kind": "Struttura",
    "cost": {
-    "Meccanico": 1
+    "Meccanico": 2,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -869,8 +870,8 @@
    "name": "Olio per guarnizioni",
    "kind": "Magia rapida",
    "cost": {
-    "Generico": 3,
-    "Meccanico": 1
+    "Meccanico": 1,
+    "Generico": 2
    },
    "atk": 0,
    "hp": 0,
@@ -907,7 +908,7 @@
    "name": "Florealizzazione",
    "kind": "Magia normale",
    "cost": {
-    "Botanico": 3,
+    "Botanico": 2,
     "Generico": 1
    },
    "atk": 0,
@@ -943,7 +944,8 @@
    "name": "Parassita del maiale",
    "kind": "Magia normale",
    "cost": {
-    "Botanico": 1
+    "Botanico": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -960,7 +962,7 @@
    "name": "Ripristino del Paesaggio",
    "kind": "Magia normale",
    "cost": {
-    "Generico": 3
+    "Generico": 4
    },
    "atk": 0,
    "hp": 0,
@@ -985,7 +987,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Tutte le creature scoperte diventano Poltiglia di carne 2/2 e perdono tutte le abilità. I counter restano.",
+   "testo": "Tutte le creature scoperte diventano Poltiglia di carne 2/2 e perdono tutte le abilità. Perdono anche tutti i counter.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -1011,7 +1013,7 @@
    "name": "Elisir abietto",
    "kind": "Magia normale",
    "cost": {
-    "Generico": 3
+    "Generico": 2
    },
    "atk": 0,
    "hp": 0,
@@ -1025,7 +1027,7 @@
    "edizione": 1
   },
   {
-   "name": "Lilla oscuro",
+   "name": "Lillà oscuro",
    "kind": "Magia oggetto",
    "cost": {
     "Botanico": 2
@@ -1036,9 +1038,9 @@
    "slot_struttura": 0,
    "sottotipo": "Leggendaria",
    "difensiva": false,
-   "testo": "Leggendaria. Resta in campo. Innesco — Quando entra in campo, Germoglia e ottieni Rinvigorisci.",
+   "testo": "Leggendaria. Germoglia e ottieni Rinvigorisci.",
    "alias": [
-    "Lillà oscuro"
+    "Lilla oscuro"
    ],
    "stato": "definitiva",
    "edizione": 1
@@ -1144,7 +1146,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Attivata — Paga 2 vegetali e sacrifica la creatura coperta: prendi il controllo di una creatura avversaria bersaglio e mettila qui, coperta. Innesco — All'inizio del tuo turno, se la creatura coperta è rubata, subisce 1 danno.",
+   "testo": "Attivata — Paga 2 vegetali e sacrifica la creatura coperta: prendi il controllo di una creatura avversaria bersaglio e mettila qui, coperta. Innesco — All'inizio del tuo turno, se la creatura coperta è rubata, subisci 1 danno.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -1171,7 +1173,8 @@
    "name": "Florastasia Papvonka",
    "kind": "Creatura",
    "cost": {
-    "Botanico": 5
+    "Botanico": 4,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -1372,7 +1375,7 @@
    "name": "Cannibale di pietra",
    "kind": "Creatura",
    "cost": {
-    "Generico": 5
+    "Generico": 4
    },
    "atk": 2,
    "hp": 5,
@@ -1389,7 +1392,7 @@
    "name": "Angelus Novus",
    "kind": "Creatura",
    "cost": {
-    "Luce": 4
+    "Luce": 3
    },
    "atk": 0,
    "hp": 1,
@@ -1441,7 +1444,8 @@
    "name": "Obliterare",
    "kind": "Magia rapida",
    "cost": {
-    "Mente": 1
+    "Mente": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -1466,7 +1470,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Rapida — Annulla una Magia avversaria mentre viene giocata. Il suo proprietario guadagna vita pari al costo totale di quella Magia. Pesca una carta.",
+   "testo": "Rapida — Annulla una Magia avversaria mentre viene giocata. Il suo proprietario guadagna vita pari al costo totale di quella Magia.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -1484,7 +1488,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Trappola permanente — All'inizio del tuo turno, tira 1d6: se esce un numero dispari, ogni giocatore scarta una carta a caso e sacrifica una creatura a sua scelta.",
+   "testo": "Trappola — All'inizio del tuo turno, tira 1d6. Se esce un numero dispari, ogni giocatore scarta una carta a caso e sacrifica una creatura a sua scelta. Se esce un numero pari, questa carta resta in campo e ritira all'inizio del tuo prossimo turno.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -1563,7 +1567,8 @@
    "name": "Sentinella metaforica",
    "kind": "Creatura",
    "cost": {
-    "Mente": 1
+    "Mente": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 1,
@@ -1697,7 +1702,7 @@
    "edizione": 1
   },
   {
-   "name": "Citta del risentimento",
+   "name": "Città del risentimento",
    "kind": "Terreno",
    "cost": {},
    "atk": 0,
@@ -1710,7 +1715,7 @@
    "difensiva": false,
    "testo": "Innesco — Ogni volta che peschi una carta, se una creatura in questa lane sta Studiando, Espandi la conoscenza.",
    "alias": [
-    "Città del risentimento"
+    "Citta del risentimento"
    ],
    "stato": "definitiva",
    "edizione": 1
@@ -1776,7 +1781,7 @@
     "Generico": 1
    },
    "atk": 2,
-   "hp": 1,
+   "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Arciere",
@@ -1903,7 +1908,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Una creatura bersaglio che controlli scambia attacco e vita massima.",
+   "testo": "Una creatura bersaglio scambia attacco e vita attuale: il suo attacco diventa la sua vita attuale, la sua vita diventa il suo attacco.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -1931,7 +1936,7 @@
    "kind": "Creatura",
    "cost": {
     "Mente": 2,
-    "Generico": 4
+    "Generico": 2
    },
    "atk": 2,
    "hp": 2,
@@ -1966,7 +1971,7 @@
    "name": "Simulatore di finzioni",
    "kind": "Magia normale",
    "cost": {
-    "Mente": 3
+    "Mente": 2
    },
    "atk": 0,
    "hp": 0,
@@ -2001,8 +2006,7 @@
    "name": "Camera di prismi",
    "kind": "Struttura",
    "cost": {
-    "Mente": 3,
-    "Generico": 2
+    "Mente": 3
    },
    "atk": 0,
    "hp": 0,
@@ -2054,7 +2058,7 @@
    "name": "Legge caldaica",
    "kind": "Magia normale",
    "cost": {
-    "Mente": 5,
+    "Mente": 3,
     "Generico": 1
    },
    "atk": 0,
@@ -2072,8 +2076,7 @@
    "name": "Multa mentale",
    "kind": "Magia reliquia",
    "cost": {
-    "Mente": 1,
-    "Generico": 3
+    "Mente": 3
    },
    "atk": 0,
    "hp": 0,
@@ -2081,7 +2084,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Reliquia. Mantenimento: 1 vita. Innesco — Ogni volta che l'avversario pesca una carta, può pagare 1 mana di qualsiasi tipo. Se non lo fa, guadagni 1 vita.",
+   "testo": "Reliquia. Innesco — Ogni volta che l'avversario pesca una carta oltre la prima del turno, può pagare 1 mana di qualsiasi tipo. Se non lo fa, guadagni 1 vita.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -2107,7 +2110,8 @@
    "name": "Levitazione",
    "kind": "Magia trappola",
    "cost": {
-    "Mente": 2
+    "Mente": 2,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -2159,7 +2163,7 @@
    "name": "Osservare il noumeno",
    "kind": "Magia normale",
    "cost": {
-    "Mente": 7
+    "Mente": 6
    },
    "atk": 0,
    "hp": 0,
@@ -2401,7 +2405,7 @@
   },
   {
    "name": "Bisturi di mana",
-   "kind": "Magia oggetto",
+   "kind": "Magia normale",
    "cost": {
     "Mente": 2
    },
@@ -2411,7 +2415,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Resta in campo. Continuo — Finché controlli una Magia reliquia, le carte Magia nella tua mano costano 1 mana generico in meno. Non si cumula con altri Bisturi di mana.",
+   "testo": "Se controlli una Magia reliquia, le carte Magia che hai in mano costano 1 mana generico in meno finché restano nella tua mano. Non si cumula.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -2680,7 +2684,7 @@
    "name": "Pira di Zusan",
    "kind": "Magia normale",
    "cost": {
-    "Sangue": 4
+    "Sangue": 1
    },
    "atk": 0,
    "hp": 0,
@@ -2688,14 +2692,14 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Costo aggiuntivo: sacrifica una creatura. Esilia una carta bersaglio da un cimitero.",
+   "testo": "Esilia una carta bersaglio da un cimitero.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
   },
   {
    "name": "Paura",
-   "kind": "Magia rapida",
+   "kind": "Magia normale",
    "cost": {
     "Sangue": 1,
     "Generico": 1
@@ -2706,7 +2710,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Rapida — Nel suo prossimo turno, l'avversario può attaccare con una sola creatura.",
+   "testo": "Nel suo prossimo turno, l'avversario può attaccare con una sola creatura.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -2735,7 +2739,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Sangue": 2
+    "Sangue": 3
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -2976,12 +2980,12 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Generico": 2
+    "Generico": 3
    },
-   "slot_struttura": 1,
+   "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Produce 2 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.",
+   "testo": "Produce 3 mana di un elemento a tua scelta. Ospita creature di qualsiasi identità di mana.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -3058,7 +3062,7 @@
    "name": "Macinatore",
    "kind": "Magia reliquia",
    "cost": {
-    "Generico": 4
+    "Generico": 2
    },
    "atk": 0,
    "hp": 0,
@@ -3136,7 +3140,7 @@
    "slot_struttura": 0,
    "sottotipo": "Non-morto",
    "difensiva": false,
-   "testo": "Innesco — Quando muore, puoi pagare 2 vita per rimettere in campo dal tuo cimitero una creatura con costo totale 3 o inferiore, in una lane legale.",
+   "testo": "Innesco — Quando muore, puoi pagare 2 vita per rimettere in campo dal tuo cimitero un'altra creatura con costo totale 3 o inferiore, in una lane legale.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -3165,7 +3169,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Botanico": 3
+    "Botanico": 4
    },
    "slot_struttura": 1,
    "sottotipo": "",
@@ -3300,8 +3304,7 @@
    "name": "Statua di sangue",
    "kind": "Magia reliquia",
    "cost": {
-    "Sangue": 3,
-    "Generico": 1
+    "Sangue": 2
    },
    "atk": 0,
    "hp": 0,
@@ -3318,8 +3321,7 @@
    "name": "Villa Morte",
    "kind": "Struttura",
    "cost": {
-    "Sangue": 2,
-    "Generico": 2
+    "Sangue": 2
    },
    "atk": 0,
    "hp": 0,
@@ -3327,7 +3329,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Patto di sangue.",
+   "testo": "Patto di sangue. Innesco — Quando la creatura coperta esce dopo aver completato il patto, acquisisce Trascendenza e ottiene +1 attacco.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -3336,7 +3338,7 @@
    "name": "Castello soffrire",
    "kind": "Struttura",
    "cost": {
-    "Sangue": 4
+    "Sangue": 3
    },
    "atk": 0,
    "hp": 0,
@@ -3405,7 +3407,7 @@
    "name": "Valanga di sangue",
    "kind": "Magia normale",
    "cost": {
-    "Sangue": 4,
+    "Sangue": 3,
     "Generico": 2
    },
    "atk": 0,
@@ -3441,7 +3443,7 @@
    "name": "Urlatore onesto",
    "kind": "Creatura",
    "cost": {
-    "Luce": 3,
+    "Luce": 2,
     "Generico": 1
    },
    "atk": 1,
@@ -3460,7 +3462,7 @@
    "kind": "Magia normale",
    "cost": {
     "Luce": 4,
-    "Generico": 2
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -3496,7 +3498,7 @@
    "kind": "Magia normale",
    "cost": {
     "Meccanico": 4,
-    "Generico": 2
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -3514,7 +3516,7 @@
    "kind": "Magia normale",
    "cost": {
     "Botanico": 4,
-    "Generico": 2
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -3778,7 +3780,7 @@
    "name": "Macina omini",
    "kind": "Magia reliquia",
    "cost": {
-    "Generico": 4
+    "Generico": 3
    },
    "atk": 0,
    "hp": 0,
@@ -3794,9 +3796,7 @@
   {
    "name": "Coppia di omini",
    "kind": "Creatura",
-   "cost": {
-    "Generico": 2
-   },
+   "cost": {},
    "atk": 0,
    "hp": 0,
    "produzione": {},
@@ -3812,7 +3812,7 @@
    "name": "Stampante di omini",
    "kind": "Magia reliquia",
    "cost": {
-    "Generico": 5
+    "Generico": 4
    },
    "atk": 0,
    "hp": 0,
@@ -4093,7 +4093,7 @@
    "slot_struttura": 2,
    "sottotipo": "Leggendaria",
    "difensiva": false,
-   "testo": "Leggendaria. Se una Cava di cristalli è già in campo, di chiunque sia, non puoi giocarne un'altra. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un altro effetto ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Ospita creature di qualsiasi identità di mana, che qui non possono attaccare.",
+   "testo": "Leggendaria. Innesco — Nella tua fase Produzioni, crea un token Cristallo di mana. Continuo — Ogni volta che un altro effetto ti fa creare uno o più token Cristallo di mana, creane uno in più. Continuo — Ospita creature di qualsiasi identità di mana, che qui non possono attaccare.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -4120,7 +4120,7 @@
    "kind": "Creatura",
    "cost": {
     "Luce": 3,
-    "Generico": 5
+    "Generico": 1
    },
    "atk": 6,
    "hp": 6,
@@ -4140,7 +4140,7 @@
    "atk": 0,
    "hp": 0,
    "produzione": {
-    "Luce": 2
+    "Luce": 3
    },
    "slot_struttura": 2,
    "sottotipo": "",
@@ -4175,7 +4175,7 @@
     "Sangue": 1
    },
    "atk": 3,
-   "hp": 2,
+   "hp": 1,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Umano Guerriero",
@@ -4190,7 +4190,8 @@
    "kind": "Creatura",
    "cost": {
     "Luce": 1,
-    "Meccanico": 1
+    "Meccanico": 1,
+    "Generico": 1
    },
    "atk": 2,
    "hp": 2,
@@ -4302,7 +4303,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Paga questo mana Luce:\n• 1: crea un token Miracolo.\n• 2: cura completamente una creatura bersaglio o togli tutti i colpi da una Struttura bersaglio.\n• 3: una creatura bersaglio acquisisce Salute.\n• 4: la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario.",
+   "testo": "Reliquia. Attivata (una volta per turno, fase principale o secondaria) — Paga questo mana Luce:\n• 1: una creatura bersaglio acquisisce Salute.\n• 2: cura completamente una creatura bersaglio o togli tutti i colpi da una Struttura bersaglio.\n• 3: crea un token Miracolo.\n• 4: la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -4370,7 +4371,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Scegli uno:\n• Distruggi un Robot o Bioguerriero bersaglio con 1 vita.\n• Infliggi 1 colpo a una Struttura bersaglio.\nPoi crea un token Rottami 0/1 in una tua lane a scelta.",
+   "testo": "Scegli uno:\n• Distruggi una creatura bersaglio con identità Meccanico e 1 vita.\n• Infliggi 1 colpo a una Struttura bersaglio.\nPoi crea un token Rottami 0/1 in una tua lane a scelta.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -4503,7 +4504,8 @@
    "name": "Axis 001, Macchina di Carne",
    "kind": "Creatura",
    "cost": {
-    "Meccanico": 7
+    "Meccanico": 4,
+    "Sangue": 3
    },
    "atk": 11,
    "hp": 11,
@@ -4511,7 +4513,7 @@
    "slot_struttura": 0,
    "sottotipo": "Robot Bioguerriero Leggendaria",
    "difensiva": false,
-   "testo": "Leggendaria. Trascendenza. Drenaggio. Costo aggiuntivo: sacrifica una creatura Robot o Bioguerriero che controlli e paga 10 ingranaggi.",
+   "testo": "Leggendaria. Trascendenza. Drenaggio. Costo aggiuntivo: sacrifica una creatura che controlli con costo totale 3 o superiore e paga 10 ingranaggi.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -4524,7 +4526,7 @@
     "Luce": 1
    },
    "atk": 1,
-   "hp": 1,
+   "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Umano",
@@ -4541,8 +4543,8 @@
     "Generico": 3,
     "Luce": 1
    },
-   "atk": 1,
-   "hp": 3,
+   "atk": 4,
+   "hp": 2,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Umano",
@@ -4565,7 +4567,7 @@
    "slot_struttura": 0,
    "sottotipo": "Spirito",
    "difensiva": false,
-   "testo": "Trascendenza. Attacca solo la lane frontale. Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Se attaccando distruggerebbe una creatura, quella resta invece in campo Pacifizzata con 1 vita. Se poi la attacca e la distruggerebbe di nuovo, ne prendi il controllo per 2 turni, una volta sola. Non può togliere l'ultimo punto vita all'avversario.",
+   "testo": "Trascendenza. Attacca solo la lane frontale. Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Se attaccando distruggerebbe una creatura, quella resta invece in campo Pacifizzata con 1 vita. Se poi la attacca e la distruggerebbe di nuovo, ne prendi il controllo per 2 turni, una volta sola.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -4680,8 +4682,8 @@
     "Meccanico": 2,
     "Generico": 2
    },
-   "atk": 5,
-   "hp": 5,
+   "atk": 4,
+   "hp": 4,
    "produzione": {},
    "slot_struttura": 0,
    "sottotipo": "Bestia Congegno",
@@ -4722,7 +4724,7 @@
    "slot_struttura": 0,
    "sottotipo": "Mitica",
    "difensiva": false,
-   "testo": "Innesco — Ogni volta che infligge danno a un giocatore, puoi scartare una carta per ottenere 2 ingranaggi.",
+   "testo": "Innesco — Ogni volta che infligge danno a un giocatore, puoi scartare una carta per ottenere 3 ingranaggi.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -4816,7 +4818,7 @@
    "name": "Ascensore tubolare",
    "kind": "Struttura",
    "cost": {
-    "Meccanico": 2
+    "Meccanico": 3
    },
    "atk": 0,
    "hp": 0,
@@ -4905,7 +4907,8 @@
    "kind": "Magia normale",
    "cost": {
     "Luce": 1,
-    "Meccanico": 1
+    "Meccanico": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -4975,7 +4978,7 @@
    "name": "Bulloni a sorpresa",
    "kind": "Magia trappola",
    "cost": {
-    "Meccanico": 3
+    "Meccanico": 2
    },
    "atk": 0,
    "hp": 0,
@@ -5118,7 +5121,8 @@
    "name": "Chiesa diroccata",
    "kind": "Struttura",
    "cost": {
-    "Luce": 1
+    "Luce": 1,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,
@@ -5135,7 +5139,8 @@
    "name": "Cattedrale di Golash",
    "kind": "Struttura",
    "cost": {
-    "Luce": 3
+    "Luce": 3,
+    "Generico": 1
    },
    "atk": 0,
    "hp": 0,

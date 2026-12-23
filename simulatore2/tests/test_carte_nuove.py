@@ -176,7 +176,7 @@ def test_bestione_lascia_un_frammento_ma_il_ritorno_di_ossessione_non_conta():
     cr = crea(p, 0, 0, "Singolo bestione frammentario")
     assert {"Primo colpo", "Ossessione"} <= cr.carta.keyword_stampate
     p.giocatori[0].ingranaggi = 0
-    emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))    # non paga: 5/5 torna 2/2, poi 1/1, poi muore
+    emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))    # non paga: 4/4 torna 2/2, poi 1/1, poi muore
     assert corpo(cr) == (2, 2) and oggetti(p, 0) == []
     keyword.sacrifica(p, cr)
     assert corpo(cr) == (1, 1) and oggetti(p, 0) == []
@@ -192,7 +192,7 @@ def test_bestione_entra_con_1_ingranaggio_ma_non_quando_torna_per_ossessione():
     cr = crea(p, 0, 0, "Singolo bestione frammentario")
     assert p.giocatori[0].ingranaggi == 1
     emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
-    assert corpo(cr) == (5, 5) and p.giocatori[0].ingranaggi == 0
+    assert corpo(cr) == (4, 4) and p.giocatori[0].ingranaggi == 0
     keyword.sacrifica(p, cr)
     assert corpo(cr) == (2, 2) and p.giocatori[0].ingranaggi == 0
     p.giocatori[0].ingranaggi = 5
@@ -239,7 +239,7 @@ def test_ascensore_da_1_attacco_permanente_alla_coperta_a_ogni_tuo_turno():
     assert corpo(cr) == (CARTE["Maiale"].attacco + 2, CARTE["Maiale"].vita)
 
 
-def test_babbo_natale_scarta_una_carta_per_2_ingranaggi_se_vuole():
+def test_babbo_natale_scarta_una_carta_per_3_ingranaggi_se_vuole():
     for voglia in (True, False):
         p = tavolo()
         cr = crea(p, 0, 0, "Babbo Natale Metallizzato")
@@ -247,7 +247,7 @@ def test_babbo_natale_scarta_una_carta_per_2_ingranaggi_se_vuole():
         p.scegli = lambda p, g, tema, o, v=voglia: o[1] if v else None
         assalto(p, cr)
         g = p.giocatori[0]
-        assert (g.ingranaggi, len(g.mano), len(g.cimitero)) == ((2, 1, 1) if voglia else (0, 2, 0))
+        assert (g.ingranaggi, len(g.mano), len(g.cimitero)) == ((3, 1, 1) if voglia else (0, 2, 0))
 
 
 def test_babbo_natale_non_scatta_se_e_difeso_e_senza_carte_in_mano_non_chiede():
@@ -480,7 +480,7 @@ def test_rendere_luce_distrugge_una_reliquia_e_il_suo_controllore_ha_un_miracolo
 def test_rendere_luce_distrugge_anche_una_magia_oggetto_ma_non_un_token_oggetto():
     from paesaggio.stato import CartaInCampo
     p = tavolo()
-    oggetto = CartaInCampo(CARTE["Bisturi di mana"], p.uid(), 1, 1, coperta=False)
+    oggetto = CartaInCampo(CARTE["Cubo convertitore verde"], p.uid(), 1, 1, coperta=False)
     p.giocatori[1].reliquiario.append(oggetto)
     for n in ("Cristallo di mana", "Miracolo", "Bolla di sangue"):
         abilita.crea_token_oggetto(p, 1, CARTE[n])
@@ -489,7 +489,7 @@ def test_rendere_luce_distrugge_anche_una_magia_oggetto_ma_non_un_token_oggetto(
     assert {a.bersagli[0] for a in azioni_legali(p, 0) if a.tipo == "gioca" and a.carta == "Rendere luce"} == {oggetto.uid}
     applica(p, Azione("gioca", carta="Rendere luce", bersagli=(oggetto.uid,)), g=0)
     assert oggetti(p, 1) == ["Cristallo di mana", "Miracolo", "Bolla di sangue", "Miracolo"]
-    assert p.giocatori[1].cimitero == [CARTE["Bisturi di mana"]]
+    assert p.giocatori[1].cimitero == [CARTE["Cubo convertitore verde"]]
 
 
 def test_rendere_luce_ha_ciclo_1():

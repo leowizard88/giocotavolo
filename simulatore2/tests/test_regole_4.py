@@ -192,7 +192,7 @@ def test_4_5_terreno_via():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Praterie")
     terreno(p, 0, 1, "Praterie")
-    terreno(p, 0, 2, "Luria (Citta)")
+    terreno(p, 0, 2, "Luria")
     ln = p.giocatori[0].lane[0]
     s = p.metti_struttura(0, 0, CARTE["Granaio"])
     ln.trappole.append(CartaInCampo(CARTE["Praterie"], p.uid(), 0, 0))
@@ -214,7 +214,7 @@ def test_4_5_terreno_via():
 def test_4_5_senza_lane_legale_la_creatura_va_al_cimitero():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Praterie")
-    terreno(p, 0, 1, "Luria (Citta)")  # Luce: non legale per Botanico
+    terreno(p, 0, 1, "Luria")  # Luce: non legale per Botanico
     cr = p.metti_creatura(0, 0, CARTE["Maiale"])
     rimuovi_terreno(p, 0, 0)
     assert cr not in list(p.creature(0))
@@ -225,7 +225,7 @@ def test_4_5_durante_la_rimozione_chi_aspetta_non_viola_gli_invarianti():
     from paesaggio.invarianti import controlla_invarianti
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Praterie")
-    terreno(p, 0, 1, "Luria (Citta)")
+    terreno(p, 0, 1, "Luria")
     p.metti_creatura(0, 0, CARTE["Maiale"])                  # Botanico: nessuna lane legale, muore per prima
     attende = p.metti_creatura(0, 0, CARTE["Cannibale di pietra"])    # generica: si sposta dopo
     visti = []
@@ -262,7 +262,7 @@ def test_4_5_creatura_spostata_senza_mal_evocazione_nuovo():
 def test_4_7_gioca_struttura_paga_e_occupa_slot():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Campo agricolo")  # 2 slot
-    aggiungi_mana(p, 0, {"Generico": 1})
+    aggiungi_mana(p, 0, {"Luce": 1})
     s = gioca_struttura(p, 0, CARTE["Granaio"], 0)
     assert s in p.giocatori[0].lane[0].strutture
     assert p.giocatori[0].mana == {}
@@ -271,7 +271,7 @@ def test_4_7_gioca_struttura_paga_e_occupa_slot():
 def test_4_6_slot_esauriti():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Mercato")  # 1 slot
-    aggiungi_mana(p, 0, {"Generico": 2})
+    aggiungi_mana(p, 0, {"Luce": 2})
     gioca_struttura(p, 0, CARTE["Granaio"], 0)
     with pytest.raises(AzioneIllegale, match="4.6"):
         gioca_struttura(p, 0, CARTE["Granaio"], 0)
@@ -415,7 +415,7 @@ def test_4_13_lane_senza_terreno_illegale_per_tutte():
 
 def test_4_13_lane_non_legale_rifiutata_senza_spendere_mana():
     p = in_principale(partita_vuota())
-    terreno(p, 0, 0, "Luria (Citta)")
+    terreno(p, 0, 0, "Luria")
     aggiungi_mana(p, 0, {"Botanico": 1, "Generico": 1})
     with pytest.raises(AzioneIllegale, match="4.13"):
         gioca_creatura(p, 0, CARTE["Maiale"], 0)
@@ -485,7 +485,7 @@ def test_4_19_cambio_controllo_senza_terreni():
 def test_4_19_cambio_controllo_lane_legale_e_mal_evocazione():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Praterie")
-    terreno(p, 1, 0, "Luria (Citta)")
+    terreno(p, 1, 0, "Luria")
     terreno(p, 1, 2, "Praterie")
     cr = p.metti_creatura(0, 0, CARTE["Maiale"])
     cr.mal_evocazione = False
@@ -498,7 +498,7 @@ def test_4_19_cambio_controllo_lane_legale_e_mal_evocazione():
 def test_4_19_senza_lane_legale_ripiega_su_qualunque_lane_con_terreno():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Praterie")
-    terreno(p, 1, 1, "Luria (Citta)")
+    terreno(p, 1, 1, "Luria")
     cr = p.metti_creatura(0, 0, CARTE["Maiale"])
     assert cambia_controllo(p, cr, 1) is True
     assert cr in p.giocatori[1].lane[1].creature

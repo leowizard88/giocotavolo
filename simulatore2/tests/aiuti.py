@@ -8,14 +8,15 @@ from paesaggio.stato import Partita
 CARTE = carica_carte(percorso_carte_predefinito())
 
 CREATURE_BOTANICO = ["Maiale", "Malumaca", "Agricoltore solitario", "Piccolo uomo verdura",
-                     "Mecenate erbivoro", "Bombospino", "Negania dei Fiori"]
+                     "Mecenate erbivoro", "Bombospino", "Negania dei Fiori", "Grande uomo verdura", "Arciere di mais",
+                     "Fauno performativo"]
 
 
 def mazzo_semplice(terreni=("Radura", "Campo agricolo")):
     nomi = list(terreni)
     for n in CREATURE_BOTANICO:
         nomi += [n] * 4
-    return nomi[:30] if len(nomi) >= 30 else nomi
+    return nomi[:40]
 
 
 def partita_vuota(seme=1, formato=None):

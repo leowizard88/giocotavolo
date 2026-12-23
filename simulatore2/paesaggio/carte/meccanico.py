@@ -269,7 +269,7 @@ def _kit():
         for b in voce.validi:
             fatto = False
             if isinstance(b, CreaturaInCampo):
-                if {"Robot", "Bioguerriero"} & set(b.carta.sottotipi) and vita_massima(b) - b.danno < 2:
+                if "Meccanico" in b.carta.identita and vita_massima(b) - b.danno < 2:
                     keyword.distruggi(p, b, voce.carta)
                     campo.controlla_morti(p)
                     fatto = True
@@ -283,7 +283,7 @@ def _kit():
     def bersagli(p, g, extra):
         """Le due modalità; senza bersagli il Kit si gioca lo stesso."""
         deboli = [c.uid for h in (1 - g, g) for c in p.creature(h) if c.coperta_da is None
-                  and {"Robot", "Bioguerriero"} & set(c.carta.sottotipi) and vita_massima(c) - c.danno < 2]
+                  and "Meccanico" in c.carta.identita and vita_massima(c) - c.danno < 2]
         return [(u,) for u in (*deboli, *[s.uid for h in (1 - g, g) for s in p.strutture(h)])] or [()]
     return EffettiCarta(effetto=effetto, bersagli_possibili=bersagli)
 

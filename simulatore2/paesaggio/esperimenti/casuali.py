@@ -18,9 +18,9 @@ GENERICO = "Generico"
 GRUPPI = ELEMENTI + (GENERICO,)
 COPPIE = tuple("+".join(x) for x in itertools.combinations(ELEMENTI, 2))       # mazzi a due colori: "Sangue+Luce"
 TERNE = tuple("+".join(x) for x in itertools.combinations(ELEMENTI, 3))
-TERRENI = (5, 9)
+TERRENI = (7, 12)
 TEMPERATURA = 1.0            # punti di valore che moltiplicano per e la probabilità di entrare in un mazzo competitivo
-MIN_CREATURE = 10
+MIN_CREATURE = 13
 
 
 def colori(gruppo):
@@ -71,7 +71,7 @@ def _aggiungi_carte(nomi, altre, rng, n, terreni, valori):
     """Riempie il mazzo fino a n carte: almeno MIN_CREATURE creature, copie casuali entro i limiti (1.4)."""
     creature = _estrai(rng, [c for c in altre if c.tipo == "Creatura"], valori)
     resto = _estrai(rng, [c for c in altre if c.tipo != "Creatura"], valori)
-    n_creature = rng.randint(MIN_CREATURE, min(n - terreni, 20))
+    n_creature = rng.randint(MIN_CREATURE, min(n - terreni, 27))
     gia = {c.nome for c in creature}
     fino = len(nomi) + max(0, n_creature - sum(x in gia for x in nomi))
     minimo = 1 if valori is None else 3
@@ -127,8 +127,8 @@ def _quote(suoi, altre, rng, minimo, valori, posti):
     return nomi
 
 
-def mazzo_casuale(gruppo, carte, rng, n=30, valori=None, max_iniziale=0, radura=True, minimo=0):
-    """(nomi, Terreno iniziale): da 5 a 9 Terreni, almeno 10 creature, copie casuali entro i limiti (1.4). Con
+def mazzo_casuale(gruppo, carte, rng, n=40, valori=None, max_iniziale=0, radura=True, minimo=0):
+    """(nomi, Terreno iniziale): da 7 a 12 Terreni, almeno 13 creature, copie casuali entro i limiti (1.4). Con
     `valori` ({nome: punti per copia}) il mazzo è "competitivo": le carte migliori escono più spesso e in più copie.
     Con `radura` il Terreno iniziale è la Radura (1.7) e conta fra i Terreni. Un gruppo misto la vuole.
     `minimo`: carte di ogni colore, Terreni esclusi, che il mazzo deve avere; anche un mazzo di un colore, se lo riceve,
@@ -323,7 +323,7 @@ def valori_competitivi(partite, gruppi=GRUPPI):
     return out
 
 
-def mazzo_migliore(valori, gruppo, carte, terreni=7, creature=12, n=30):
+def mazzo_migliore(valori, gruppo, carte, terreni=10, creature=16, n=40):
     """(nomi, Terreno iniziale): la Radura e le carte di valore più alto, con almeno `creature` creature."""
     ordine = [v for v in sorted(valori, key=lambda v: (-v.punti, v.nome)) if not carte[v.nome].iniziale]
     nomi = [nome_radura(carte)]

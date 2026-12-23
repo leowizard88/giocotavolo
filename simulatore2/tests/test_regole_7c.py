@@ -242,7 +242,7 @@ def test_7_16_leggendaria_dell_avversario_non_conta():
 def test_7_16_leggendaria_nel_mazzo_al_massimo_una_copia():
     from paesaggio.regole.preparazione import valida_mazzo
     from paesaggio.config import FormatoPartita
-    nomi = ["Akranos sovrano dei cieli"] * 2 + ["Praterie"] * 28
+    nomi = ["Akranos sovrano dei cieli"] * 2 + ["Praterie"] * 38
     with pytest.raises(AzioneIllegale, match="7.16"):
         valida_mazzo(nomi, CARTE, FormatoPartita())
 
@@ -417,13 +417,12 @@ def _struttura_con(p, g, lane, **dati):
     return s
 
 
-def test_7_25_patto_non_esce_prima_di_3_turni():
+def test_7_25_patto_non_esce_prima_di_2_turni():
     p = base()
     cr = crea(p, 0, 1, vita=4)
     s = _struttura_con(p, 0, 1, patto=True)
     campo.copri(p, 0, cr, s)
-    for _ in range(2):
-        fine_turno(p, 0)
+    fine_turno(p, 0)
     p.giocatori[0].spostamento_usato = False
     with pytest.raises(AzioneIllegale, match="7.25"):
         campo.scopri(p, 0, cr)

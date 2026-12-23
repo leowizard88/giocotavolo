@@ -348,10 +348,6 @@ def _non_difeso(p, g, cr, d):
             return
     if n > 0:                                              # 5.15: danno diretto
         gio = p.giocatori[1 - g]
-        if "Non può togliere l'ultimo punto vita all'avversario" in cr.carta.testo:
-            n = min(n, max(0, gio.vita - 1))
-            if n == 0:
-                return
         gio.vita -= n
         if _ha(cr, "Drenaggio"):                           # 7.7: vale anche per il danno diretto
             guadagna_vita(p, g, n, cr, controlla=False)

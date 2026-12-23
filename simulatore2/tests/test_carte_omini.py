@@ -118,14 +118,6 @@ def test_cava_di_cristalli_ospita_creature_di_qualsiasi_identita_di_mana():
         assert 1 in campo.lane_legali(p, 0, CARTE[nome]), nome
 
 
-def test_cava_di_cristalli_unica_in_campo_anche_se_e_dell_avversario():
-    p = base("Praterie")
-    p.metti_terreno(1, 0, CARTE["Cava di cristalli"])
-    p.giocatori[0].mano.append(CARTE["Cava di cristalli"])
-    with pytest.raises(AzioneIllegale):
-        campo.sostituisci_terreno(p, 0, CARTE["Cava di cristalli"], 0)
-
-
 # ---- Strutture ------------------------------------------------------------------------------------
 
 def test_casa_di_cura_ripristina_la_vita_a_fine_turno_e_trasforma_omino_pazzo_in_omino_per_bene():
@@ -508,5 +500,5 @@ def test_lo_starter_omini_completo_passa_la_verifica_del_mazzo():
     import paesaggio.esperimenti.mazzi                       # carica gli effetti di tutte le carte: il mazzo ne usa anche di altri elementi
     from paesaggio.carte.registro import verifica_mazzo
     carte = json.load(open("paesaggio/esperimenti/starter.json"))["Omini"]["carte"]
-    assert sum(carte.values()) == 30
+    assert sum(carte.values()) == 40
     verifica_mazzo(list(carte), CARTE)

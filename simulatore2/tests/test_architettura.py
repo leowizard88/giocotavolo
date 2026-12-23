@@ -83,11 +83,11 @@ def test_nome_inesistente_nel_registro_e_un_errore(registro_pulito):
 
 
 def test_alias_porta_agli_stessi_effetti(registro_pulito):
-    @carta("Lilla oscuro")
+    @carta("Lillà oscuro")
     def _l():
         return EffettiCarta()
-    assert effetti_di("Lillà oscuro", CARTE) is effetti_di("Lilla oscuro", CARTE)
-    assert {"Lilla oscuro", "Lillà oscuro"} <= carte_implementate(CARTE)
+    assert effetti_di("Lillà oscuro", CARTE) is effetti_di("Lillà oscuro", CARTE)
+    assert {"Lillà oscuro", "Lillà oscuro"} <= carte_implementate(CARTE)
 
 
 def test_creature_senza_abilita(registro_pulito):

@@ -205,7 +205,7 @@ def test_6_9_creatura_non_annullata_entra():
 
 def test_6_9_creatura_lane_illegale_rifiutata_all_annuncio():
     p = in_principale(partita_vuota())
-    terreno(p, 0, 0, "Luria (Citta)")
+    terreno(p, 0, 0, "Luria")
     aggiungi_mana(p, 0, {"Botanico": 1, "Generico": 1})
     with pytest.raises(AzioneIllegale, match="4.13"):
         annuncia(p, 0, CARTE["Maiale"], lane=0)
@@ -229,9 +229,9 @@ def test_6_10_normali_e_rapide_al_cimitero():
 def test_6_11_oggetto_resta_a_destra():
     p = in_principale(partita_vuota())
     ricco(p, 0)
-    annuncia(p, 0, CARTE["Bisturi di mana"])
+    annuncia(p, 0, CARTE["Cubo convertitore verde"])
     risolvi_cima(p)
-    assert [o.carta.nome for o in p.giocatori[0].reliquiario] == ["Bisturi di mana"]
+    assert [o.carta.nome for o in p.giocatori[0].reliquiario] == ["Cubo convertitore verde"]
     assert p.giocatori[0].cimitero == []
 
 
@@ -437,8 +437,11 @@ def test_6_16_dopo_l_effetto_cimitero_salvo_permanenti():
     ricco(p, 0)
     a = piazza_trappola(p, 0, CARTE["Confinamento"], 0)
     b = piazza_trappola(p, 0, CARTE["Nanoparticella involontaria"], 1)
+    resta = []
+    iscrivi(p, "trappola_rivelata", 1, lambda p, e: resta.append(e.dati["permanente"]))
     rivela_trappola(p, 0, a, lambda p: None)
     rivela_trappola(p, 0, b, lambda p: None, permanente=True)
+    assert resta == [False, True]
     assert CARTE["Confinamento"] in p.giocatori[0].cimitero
     assert b in p.giocatori[0].lane[1].trappole and b.coperta is False
     assert CARTE["Nanoparticella involontaria"] not in p.giocatori[0].cimitero
@@ -491,7 +494,7 @@ def test_entra_creatura_non_paga():
 def test_6_9_struttura_passa_dalla_pila_ed_e_annullabile():
     p = in_principale(partita_vuota())
     terreno(p, 0, 0, "Campo agricolo")
-    aggiungi_mana(p, 0, {"Generico": 2})
+    aggiungi_mana(p, 0, {"Luce": 2})
     v = annuncia(p, 0, CARTE["Granaio"], lane=0)
     risolvi_cima(p)
     assert len(p.giocatori[0].lane[0].strutture) == 1

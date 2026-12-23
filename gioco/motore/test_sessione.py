@@ -470,3 +470,34 @@ def test_risponde_solo_chi_ha_ricevuto_la_domanda():
     assert s.rispondi(d["n"], {"passa": True}, 1 - d["g"]) is False
     assert s.domanda is not None
     assert s.rispondi(d["n"], {"passa": True}, d["g"]) is True
+
+
+def pubblico(v):
+    """Ciò che i due giocatori devono vedere uguale: turno, fase, vita, cimiteri, e tutto il campo (4.21: tranne chi è coperto)."""
+    return [v["turno"], v["fase"], v["di_turno"]] + [
+        [x["vita"], x["cimitero"], x["conoscenza"], x["carte_in_mano"], x["mazzo"], [
+            [ln["terreno"] and ln["terreno"]["nome"], sorted(t["uid"] for t in ln["trappole"]), sorted(i["uid"] for i in ln["incantesimi"]),
+             sorted((s["uid"], s["colpi"]) for s in ln["strutture"]), sorted((c["uid"], sorted(c["stati"] or [])) for c in ln["creature"] if c["coperta_da"] is None)]
+            for ln in x["lane"]]] for x in v["giocatori"]]
+
+
+@pytest.mark.parametrize("seme", range(12))
+def test_a_ogni_domanda_chi_guarda_vede_lo_stesso_tavolo_di_chi_risponde(seme):
+    """Una trappola scattata è al cimitero (6.16) per tutti e due: chi non ha la domanda non la rivede in campo."""
+    rng = random.Random(seme)
+    s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "mente"}, {"tipo": "umano", "mazzo": rng.choice(MAZZI)}], "seme": seme})
+    scattate, viste = set(), 0
+    for _ in range(3000):
+        r = s.avanza()
+        scattate |= {x["dati"][0]["trappola"]["uid"] for x in r["passi"] if x["tipo"] == "trappola_rivelata"}
+        for g in (0, 1):
+            v = s.pacchetto(r, g)["vista"]
+            assert not scattate & {t["uid"] for x in v["giocatori"] for ln in x["lane"] for t in ln["trappole"]}
+        if r["fine"]:
+            break
+        d = r["domanda"]
+        if s.p.turno:                                                   # nella preparazione le prime lane sono segrete
+            assert pubblico(s.pacchetto(r, 1 - d["g"])["vista"]) == pubblico(d["vista"]), d["tipo"]
+            viste += 1
+        s.rispondi(d["n"], risposta_a_caso(d, rng))
+    assert viste > 20

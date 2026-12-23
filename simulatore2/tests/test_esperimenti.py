@@ -117,15 +117,15 @@ def test_formati_di_partenza_sono_dieci():
 
 
 @pytest.mark.parametrize("nome", STARTER_DECKS)
-def test_ogni_mazzo_pronto_arriva_a_40_carte_anche_se_ha_gia_tutte_le_copie(nome):
+def test_ogni_mazzo_pronto_arriva_a_50_carte_anche_se_ha_gia_tutte_le_copie(nome):
     """Difetto trovato il 22 dicembre: con molte carte già in 4 copie (1.4) il confronto fra formati si fermava."""
     nomi, terreno = mazzo_starter(nome)
-    nuovi = adatta_mazzo(nomi, 40, CARTE)
-    valida_mazzo(nuovi, CARTE, FormatoPartita(carte_mazzo=40))
+    nuovi = adatta_mazzo(nomi, 50, CARTE)
+    valida_mazzo(nuovi, CARTE, FormatoPartita(carte_mazzo=50))
     verifica_mazzo(nuovi, CARTE)
-    assert nuovi[:30] == list(nomi) and nuovi.count(terreno) == 1
+    assert nuovi[:40] == list(nomi) and nuovi.count(terreno) == 1
     colori = {e for n in nomi for e in CARTE[n].identita}
-    assert all(CARTE[n].identita <= colori and CARTE[n].tipo != "Terreno" for n in nuovi[30:])
+    assert all(CARTE[n].identita <= colori and CARTE[n].tipo != "Terreno" for n in nuovi[40:])
 
 
 def test_confronta_formati_piccolo():
@@ -168,7 +168,7 @@ def test_diagnosi_carta_rotta():
     carte = dict(CARTE)
     carte["Gigante finto"] = _carta_finta("Gigante finto", 10, 10, {"Generico": 1})
     mazzo = _mazzo_con("Gigante finto")
-    ab = ab_carta("Gigante finto", mazzo, [mazzo_starter("Sangue")], carte, 20, IARapida, processi=1)
+    ab = ab_carta("Gigante finto", mazzo, [mazzo_starter("Sangue")], carte, 160, IARapida, processi=1)
     seg = diagnosi(DatiDiagnosi(esiti=[], ab_carte={"Gigante finto": [ab]}))
     rotte = [s for s in seg if s.tipo == "rotta" and s.oggetto == "Gigante finto"]
     assert rotte and rotte[0].numeri["differenza"] >= 10
@@ -244,7 +244,7 @@ def test_variante_comitato_prima_prende_creature_avversarie():
     def scena():
         p = partita_vuota(seme=1)
         for g in (0, 1):
-            p.metti_terreno(g, 0, CARTE["Citta del risentimento"] if g == 0 else CARTE["Praterie"])
+            p.metti_terreno(g, 0, CARTE["Città del risentimento"] if g == 0 else CARTE["Praterie"])
         for _ in range(3):
             p.metti_creatura(1, 0, CARTE["Omino di omini"])
         re = p.metti_creatura(0, 0, CARTE["Re omino"])

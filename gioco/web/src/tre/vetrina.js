@@ -5,7 +5,7 @@ import { Passo } from './passo.js';
 import { pulviscolo } from './sfondo.js';
 import { quadro, RUMORE, TEMPO } from './tele.js';
 
-export const QUADRI = ['Grande tundra piangente', 'Praterie', 'Luria (Citta)', 'Monti dei miracoli', 'Boschi di sempricerna'];
+export const QUADRI = ['Grande tundra piangente', 'Praterie', 'Luria', 'Monti dei miracoli', 'Boschi di sempricerna'];
 export class Vetrina {
   constructor(tela, { quadro: q = null, occupato } = {}) {
     this.passo = new Passo(occupato); this.tela = tela; const r = this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: false }); r.setClearColor('#0b0a0c'); this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(35, 1.6, 0.1, 50); this.cam.position.z = 10;

@@ -226,12 +226,6 @@ def _ripristino_strutture():
 
 @carta("Pira di Zusan")
 def _pira():
-    def costo(p, g, c, extra, voce):
-        if voce is None:
-            return isinstance(extra, CreaturaInCampo) and extra.controllore == g and p.trova(extra.uid) is extra
-        keyword.sacrifica(p, extra)
-        return True
-
     def effetto(p, voce):
         for c in voce.validi:
             for gio in p.giocatori:
@@ -239,8 +233,7 @@ def _pira():
                     gio.cimitero.remove(c)
                     gio.esilio.append(c)
                     break
-    return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo, extra_possibili=lambda p, g, c: list(p.creature(g)),
-                        bersagli_possibili=lambda p, g, extra: [
+    return EffettiCarta(effetto=effetto, bersagli_possibili=lambda p, g, extra: [
                             (("c", h, n),) for h in (1 - g, g) for n in dict.fromkeys(c.nome for c in p.giocatori[h].cimitero)])
 
 
@@ -315,12 +308,11 @@ def _drago_marino():
 
 @carta("Bisturi di mana")
 def _bisturi():
-    def sconto(p, o, g, c):
-        if not c.tipo.startswith("Magia") or not _ha_reliquia(p, g):
-            return 0
-        primo = next(x for x in p.giocatori[g].reliquiario if x.carta.nome == "Bisturi di mana")
-        return 1 if o is primo else 0                      # non si cumula con altre copie
-    return EffettiCarta(riduzione_costo=sconto)
+    def effetto(p, voce):
+        gio = p.giocatori[voce.g]
+        if _ha_reliquia(p, voce.g):                        # non si cumula: 1 in meno per copia, mai di più
+            gio.sconti = {**gio.sconti, **{c.nome: gio.mano.count(c) for c in gio.mano if c.tipo.startswith("Magia")}}
+    return EffettiCarta(effetto=effetto)
 
 
 # ==== Lotto B2 =====================================================================================
@@ -346,7 +338,6 @@ def _necronegoziare():
             if v in p.pila and v.g != voce.g and v.tipo in SONO_MAGIE:
                 annulla(p, v)
                 guadagna_vita(p, v.g, _costo_totale(v.carta), voce.carta)
-                pesca(p, voce.g)
     return EffettiCarta(effetto=effetto, bersagli_possibili=lambda p, g, extra: annullabili(p, g, SONO_MAGIE))
 
 
@@ -366,7 +357,7 @@ def _malattia():
 def _nanoparticella():
     def effetto(p, t):
         if p.rng.randint(1, 6) % 2 == 0:
-            return
+            return False
         for g in (p.giocatore_di_turno, 1 - p.giocatore_di_turno):
             mano = p.giocatori[g].mano
             if mano:
@@ -374,6 +365,9 @@ def _nanoparticella():
             mie = [cr for cr in p.creature(g)]
             if mie:
                 keyword.sacrifica(p, abilita.scegli(p, g, "sacrifica", mie))
+        if p.trova(t.uid) is t:                            # uscito il dispari ha finito
+            abilita.sacrifica_oggetto(p, t)
+        return True
 
     def inizio(p, t, ev):
         if ev.dati["giocatore"] != t.controllore:
@@ -604,11 +598,11 @@ def _giardini():
         t.dati["mantenimento"] = {"costo": {}, "costo_fn": _giardini_mantenimento, "tipo": "speciale",
                                   "cumulativo": False}
 
-    def piu3(p, t, cr):
-        g, i = _lane_di(p, t)
-        if cr.coperta_da is not None and cr.controllore == g and cr.lane == i and "Guerriero" in cr.carta.sottotipi:
-            return {"attacco": 3}
-    return EffettiCarta(entra=entra, continui=[Modificatore(piu3, solo_scoperte=False)])
+    def coperta(p, t, ev):
+        cr = ev.dati["creatura"]
+        if (cr.controllore, cr.lane) == _lane_di(p, t):
+            cr.keyword.update(("Incorruttibile", "Salute"))
+    return EffettiCarta(entra=entra, inneschi={"creatura_coperta": coperta})
 
 
 @carta("Promontorio Fatato")
@@ -766,6 +760,8 @@ def _carnificazione():
     def effetto(p, voce):
         for cr in [c for c in p.creature() if c.coperta_da is None]:
             _forma(p, cr, "Poltiglia di carne")
+            campo.togli_tutti_i_counter(p, cr)
+        campo.controlla_morti(p)
     return EffettiCarta(effetto=effetto)
 
 
@@ -1037,7 +1033,7 @@ def _vegefabbrica():
         if ev.dati["giocatore"] == s.controllore:
             for cr in list(s.coperte):
                 if cr.dati.get("rubata"):
-                    infliggi_danno(p, s, cr, 1)
+                    perdi_vita(p, s.controllore, 1)
     return EffettiCarta(inneschi={"inizio_turno": inizio},
                         attivate=[Attivata("ruba", ruba, costo={"vegetali": 2}, rapida=True, valida=valida,
                                            bersagli_possibili=fra_le_creature(mie=False),
@@ -1159,7 +1155,7 @@ def _wb_monaco():
 def _axis():
     def costo(p, g, c, extra, voce):
         valido = isinstance(extra, CreaturaInCampo) and extra.controllore == g and p.trova(extra.uid) is extra \
-            and bool({"Robot", "Bioguerriero"} & set(extra.carta.sottotipi))
+            and extra.carta.costo_totale >= 3
         if voce is None:
             return valido and p.giocatori[g].ingranaggi >= 10
         keyword._paga_costo(p, g, {"ingranaggi": 10})
@@ -1181,34 +1177,34 @@ def _modo_giocattolo(p, g, o, scelte, esegui):
 def _giocattolo():
     def valida(p, g, o, bersagli, scelte):
         modo, b = scelte if scelte else (None, None)
-        if modo == 1:
+        if modo == 3:
             return True
         if modo == 2:
             return (isinstance(b, CreaturaInCampo) and b.coperta_da is None) or b in list(p.strutture())
-        if modo == 3:
+        if modo == 1:
             return isinstance(b, CreaturaInCampo) and b.coperta_da is None
         return modo == 4 and b is not None and any(ln.terreno is b for ln in p.giocatori[g].lane)
 
     def effetto(p, o, voce, scelte):
         g = o.controllore
         modo, b = scelte
-        if modo == 1:
+        if modo == 3:
             abilita.crea_token_oggetto(p, g, p.carte["Miracolo"])
         elif modo == 2:
             if isinstance(b, CreaturaInCampo):
                 campo.cura_creatura(p, b)
             else:
                 campo.cura_struttura(p, b)
-        elif modo == 3:
+        elif modo == 1:
             b.keyword.add("Salute")
         else:
             next(ln for ln in p.giocatori[g].lane if ln.terreno is b).protetta = p.turno + 1
 
     def modi(p, g, o):
         scoperte = [c for c in p.creature() if c.coperta_da is None]
-        return [(1, None), *[(2, ("uid", x.uid)) for x in (*[c for c in scoperte if c.danno],
+        return [(3, None), *[(2, ("uid", x.uid)) for x in (*[c for c in scoperte if c.danno],
                                                           *[s for s in p.strutture() if s.colpi])],
-                *[(3, ("uid", c.uid)) for c in scoperte],
+                *[(1, ("uid", c.uid)) for c in scoperte if "Salute" not in c.keyword],
                 *[(4, ("uid", ln.terreno.uid)) for ln in p.giocatori[g].lane if ln.terreno is not None]]
     return EffettiCarta(attivate=[Attivata("modo", effetto, una_volta_per_turno=True, valida=valida,
                                            costo_extra=_modo_giocattolo, scelte_possibili=modi)])

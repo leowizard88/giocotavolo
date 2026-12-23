@@ -98,6 +98,8 @@ def pesca(p, g, n=1, origine=None):
     l'ordinale: 1 se è la prima che g pesca in questo turno (6.4). Finita la pesca segnala "pesca_finita"."""
     gio = p.giocatori[g]
     pescate = []
+    gio = p.giocatori[g]
+    gio.sconti = {n: q for n, q in ((n, min(q, sum(c.nome == n for c in gio.mano))) for n, q in gio.sconti.items()) if q}
     for _ in range(n):
         if not gio.mazzo:
             if p.esito is None:

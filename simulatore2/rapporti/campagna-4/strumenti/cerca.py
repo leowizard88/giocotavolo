@@ -77,8 +77,8 @@ def ritocca(nome, m):
         n = list(m); k = rng.choice((1, 2, 2, 3, 4, 5))
         for _ in range(k):
             x = [c for c in n if c != R]; n.remove(rng.choices(x, [2.718 ** (-val.get(c, 0) / 2) for c in x])[0])
-        while len(n) < 30:
-            q = sum(c in T for c in n); scelte = terreni if q < 5 or (q < 8 and rng.random() < 0.22) else altre
+        while len(n) < F.carte_mazzo:
+            q = sum(c in T for c in n); scelte = terreni if q < 7 or (q < 11 and rng.random() < 0.22) else altre
             scelte = [c for c in scelte if n.count(c.nome) < _massimo_copie(c)]; gia = {c for c in n}
             n.append(rng.choices(scelte, [2.718 ** (val.get(c.nome, 0) / 1.5) * (2 if c.nome in gia else 1) for c in scelte])[0].nome)
         if collections.Counter(n) != collections.Counter(m) and valido(n): return n

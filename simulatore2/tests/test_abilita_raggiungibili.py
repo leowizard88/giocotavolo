@@ -87,7 +87,7 @@ def _imprigiona(p, prigioni):
 
 def _foto(p, eventi):
     return repr([(g.vita, g.mano, g.mazzo, g.cimitero, g.esilio, g.lane, g.reliquiario, g.mana, g.vegetali, g.ingranaggi,
-                  g.conoscenza, g.rinvigorisci) for g in p.giocatori]) + repr(p.effetti) + repr(p.limiti_attacco) + repr(eventi)
+                  g.conoscenza, g.rinvigorisci, g.sconti) for g in p.giocatori]) + repr(p.effetti) + repr(p.limiti_attacco) + repr(eventi)
 
 
 def _prova(p, a):
@@ -197,6 +197,10 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
     p.giocatori[0].mano.append(c)
     for n in ("Omino bianco", "Omino bianco", "Omino bianco", *(["Akranos sovrano dei cieli"] if not c.leggendaria else [])):
         p.metti_creatura(0, 2, CARTE[n])
+    if nome.startswith("Axis"):                                  # una creatura da 3 da sacrificare
+        p.metti_creatura(0, 1, CARTE["Cannibale di pietra"])
+    if nome == "Bisturi di mana":                                # una Magia da scontare
+        p.giocatori[0].mano.append(CARTE["Legge caldaica"])
     p.giocatori[0].mazzo += [CARTE[n] for n in ("Emorragia", "Statua di sangue", "Laghetto celeste")]
     p.giocatori[0].cimitero.append(CARTE["Granaio"])
     if nome == "Ripristino del Paesaggio":                       # la foto si fa alla fine del turno precedente
@@ -242,7 +246,7 @@ def test_8_2_chi_ha_un_bersaglio_nel_testo_lo_dichiara_nel_registro():
     assert senza == []
 
 
-@pytest.mark.parametrize("nome,mie,sue", [("Bomba mentale", True, False), ("Affetto reciproco", True, False),
+@pytest.mark.parametrize("nome,mie,sue", [("Bomba mentale", True, True), ("Affetto reciproco", True, False),
                                           ("Emorragia", True, True)])
 def test_8_2_le_creature_proposte_sono_solo_quelle_che_la_carta_permette(nome, mie, sue):
     p, _ = scena("Maiale", False)

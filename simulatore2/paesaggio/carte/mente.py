@@ -58,7 +58,7 @@ def _cava():
     return EffettiCarta(inneschi={"carta_pescata": pesca_anche_tu})
 
 
-@carta("Citta del risentimento")
+@carta("Città del risentimento")
 def _citta():
     def espandi(p, t, ev):
         if ev.dati["giocatore"] != t.controllore:
@@ -242,15 +242,14 @@ def _studioso():
 def _bomba():
     def effetto(p, voce):
         for cr in voce.validi:
-            if cr.controllore != voce.g or not isinstance(cr, CreaturaInCampo):
+            if not isinstance(cr, CreaturaInCampo):
                 continue
             a, vm = campo.attacco(cr), campo.vita_massima(cr)
-            attuale = min(vm - cr.danno, a)               # la vita attuale non supera la nuova massima
-            cr.attacco_perm += vm - a
-            cr.vita_perm += a - vm
-            cr.danno = a - attuale
+            cr.attacco_perm += vm - cr.danno - a          # l'attacco diventa la vita attuale
+            cr.vita_perm += a - vm                        # la vita, attuale e massima, diventa l'attacco di prima
+            cr.danno = 0
         campo.controlla_morti(p)
-    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature(sue=False))
+    return EffettiCarta(effetto=effetto, bersagli_possibili=fra_le_creature())
 
 
 @carta("Endocanalizzatore")
@@ -302,12 +301,9 @@ def _manipolazione():
 
 @carta("Multa mentale")
 def _multa():
-    def entra(p, o):
-        o.dati["mantenimento"] = {"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}
-
     def pesca_avversario(p, o, ev):
         avv = ev.dati["giocatore"]
-        if avv == o.controllore:
+        if avv == o.controllore or ev.dati["ordinale"] < 2:   # la prima carta di ogni turno è libera
             return
         costo = {"Generico": 1}                            # 1 mana di qualsiasi colore
         if keyword.puo_pagare_ora(p, avv, costo, o) is not None and \
@@ -315,7 +311,7 @@ def _multa():
             keyword._paga_costo(p, avv, costo, o)
         else:
             guadagna_vita(p, o.controllore, 1, o)
-    return EffettiCarta(entra=entra, inneschi={"carta_pescata": pesca_avversario})
+    return EffettiCarta(inneschi={"carta_pescata": pesca_avversario})
 
 
 @carta("Pietra di Howller")

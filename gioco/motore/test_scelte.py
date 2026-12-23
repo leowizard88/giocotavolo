@@ -4,6 +4,7 @@ import json
 import random
 
 import pytest
+from paesaggio.stato import CartaInCampo
 from paesaggio.regole import abilita
 from paesaggio.dati import carica_carte, percorso_carte_predefinito
 from sessione import FASI, Sessione, costi_scritti
@@ -370,11 +371,12 @@ def test_7_40_chi_e_attaccato_da_una_creatura_educata_sceglie_se_annullare(paga)
 
 
 def test_un_pagamento_che_non_e_un_mantenimento_lo_dice():
-    """Multa mentale chiede 1 mana a chi pesca: non è il suo mantenimento, e se non si paga non va al cimitero."""
+    """Multa mentale chiede 1 mana a chi pesca una seconda carta nel turno: non è il suo mantenimento, e se non si paga non va al cimitero."""
     from paesaggio.regole.mana import aggiungi_mana
     s, g = tavolo("secondaria")
     o = abilita.crea_token_oggetto(s.p, 1 - g, s.carte["Multa mentale"])
     aggiungi_mana(s.p, g, {"Mente": 5})
+    s.p.giocatori[g].pescate_turno = (s.p.turno, 1)                     # la prima carta di ogni turno è libera
     d = parti(s)
     a = next(a for a in d["azioni"] if a["tipo"] == "pesca_pagata")
     s.rispondi(d["n"], {"azione": a["i"]})
@@ -389,3 +391,44 @@ def test_i_costi_scritti_comprendono_la_sigilla():
     assert costi_scritti(carte["Purghe di Porcupine"]) == [("2", "Sangue")]
     assert costi_scritti(carte["Prigioni di Saegan"]) == [("3", "Sangue")]
     assert costi_scritti(carte["Maiale"]) == []
+
+
+def test_la_risposta_dell_avversario_dice_su_chi_va():
+    s, g = con_una_rapida()
+    maiale = next(iter(s.p.creature(g))).uid
+    for _ in range(12):
+        r = s.avanza()
+        passi = [x["dati"] for x in s.pacchetto(r, g)["passi"] if x["tipo"] == "risposta"]
+        if passi:
+            break
+        d = r["domanda"]
+        su = [a["i"] for a in d.get("azioni", []) if a["carta"] == "Emorragia"]
+        s.rispondi(d["n"], {"azione": su[0]} if su else {"passa": True})
+    assert passi == [{"g": 1 - g, "carta": "Emorragia", "bersagli": [{"uid": maiale, "nome": "Maiale"}]}]
+
+
+def test_due_trappole_nello_stesso_attacco_scattano_una_volta_e_vanno_al_cimitero():
+    """6.16: ogni trappola scatta una volta e va al cimitero; il passo dice se resta in campo (solo le permanenti), così chi guarda la vede uscire."""
+    s, g = tavolo("combattimento")
+    p, C = s.p, s.carte
+    for i in (0, 1):
+        p.giocatori[1 - g].lane[i].trappole.append(CartaInCampo(C["Confinamento"], p.uid(), 1 - g, 1 - g, coperta=True))
+        p.metti_creatura(g, i, C["Maiale"]).mal_evocazione = False
+    s.domanda = None
+    s._istantanea()
+    r = s.avanza()
+    d = r["domanda"]
+    assert d["tipo"] == "attacco"
+    s.rispondi(d["n"], {"attacchi": [[int(u), *v[0]] for u, v in d["attaccanti"].items()]})
+    scatti = []
+    for _ in range(8):
+        r = s.avanza()
+        scatti += [x["dati"][1 - g] for x in r["passi"] if x["tipo"] == "trappola_rivelata"]
+        for q in (0, 1):
+            assert not {x["trappola"]["uid"] for x in scatti} & {t["uid"] for ln in s.pacchetto(r, q)["vista"]["giocatori"][1 - g]["lane"] for t in ln["trappole"]}
+        if r["domanda"] is None or r["domanda"]["tipo"] == "azione":
+            break
+        s.rispondi(r["domanda"]["n"], {"difese": {}} if r["domanda"]["tipo"] == "difesa" else {"ordine": [0, 1]} if r["domanda"]["tipo"] == "ordina" else {"passa": True})
+    assert len(scatti) == 2 and len({x["trappola"]["uid"] for x in scatti}) == 2
+    assert [x["permanente"] for x in scatti] == [False, False]
+    assert [c.nome for c in s.p.giocatori[1 - g].cimitero].count("Confinamento") == 2

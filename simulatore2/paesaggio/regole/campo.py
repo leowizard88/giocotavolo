@@ -314,7 +314,17 @@ def metti_counter(p, cr, n=1, fonte=None):
         return
     cr.attacco_perm += n
     cr.vita_perm += n
+    cr.dati["counter_piu"] = cr.dati.get("counter_piu", 0) + n
     emetti(p, Evento("counter_messi", {"creatura": cr, "quantita": n, "fonte": fonte}))
+
+
+def togli_tutti_i_counter(p, cr):
+    """Regola 8.13: i counter +1/+1 si portano via le modifiche che davano; senza counter Sospensione non è più Sospesa."""
+    n = cr.dati.pop("counter_piu", 0)
+    cr.attacco_perm -= n
+    cr.vita_perm -= n
+    cr.counter = {}
+    cr.stati.discard("Sospesa")
 
 
 def controlla_morti(p):
@@ -474,13 +484,16 @@ def perche_non_si_muove(cr):
     return f"4.20: {cr.carta.nome} può essere spostato solo da effetti di altre carte" if e_ferma(cr.carta) else None
 
 
+TURNI_PATTO = 2               # 7.25
+
+
 def perche_non_esce(p, cr):
     """Regole 7.12, 7.25 e 7.36: il motivo per cui una creatura coperta non può uscire di sua volontà, oppure None."""
     if "Imprigionata" in cr.stati:
         return f"7.12: {cr.carta.nome} è Imprigionata e non esce da una Struttura"
     s, passati = p.trova(cr.coperta_da), cr.dati.get("turni_coperta", 0)
-    if s.dati.get("patto") and passati < 3:
-        return f"7.25: {cr.carta.nome} non esce dal patto prima di 3 turni coperta ({passati})"
+    if s.dati.get("patto") and passati < TURNI_PATTO:
+        return f"7.25: {cr.carta.nome} non esce dal patto prima di {TURNI_PATTO} turni coperta ({passati})"
     if s.dati.get("studia") and passati < 2:
         return f"7.36: {cr.carta.nome} non esce prima di 2 turni di studio ({passati})"
     return None
@@ -495,6 +508,7 @@ def esce(p, cr):
         if vita_massima(cr) > 1:
             cr.vita_perm -= 1
             cr.danno = max(0, cr.danno - 1)
+        emetti(p, Evento("patto_completato", {"creatura": cr, "struttura": s}))
     if studia:                                     # 7.36
         cr.stati.add("Studiata")
     emetti(p, Evento("creatura_scoperta", {"creatura": cr, "struttura": s, "studio": bool(studia)}))

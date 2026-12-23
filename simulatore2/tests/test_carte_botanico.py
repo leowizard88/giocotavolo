@@ -107,41 +107,6 @@ def test_campo_agricolo_vegetale_con_agricoltore():
     assert p.giocatori[0].vegetali == 1
 
 
-def test_mercato_cura_una_creatura_pagando_un_vegetale():
-    p = base()
-    t = terreno(p, 0, 0, "Mercato")
-    cap(p)
-    p.giocatori[0].vegetali = 1
-    cr = crea(p, 0, 1, "Blob di liane")
-    cr.danno = 3
-    abilita.usa_attivata(p, 0, t, "cura", bersagli=[cr])
-    risolvi_cima(p)
-    assert cr.danno == 2 and p.giocatori[0].vegetali == 0
-
-
-def test_mercato_un_vegetale_un_mana_botanico_senza_pila():
-    p = base()
-    t = terreno(p, 0, 0, "Mercato")
-    cap(p)
-    p.giocatori[0].vegetali = 2
-    abilita.usa_attivata(p, 0, t, "mana")
-    abilita.usa_attivata(p, 0, t, "mana")
-    assert p.pila == [] and p.giocatori[0].mana == {"Botanico": 2} and p.giocatori[0].vegetali == 0
-
-
-def test_mercato_rimette_un_agricoltore_dal_cimitero_in_questa_lane():
-    p = base()
-    t = terreno(p, 0, 1, "Mercato")
-    cap(p)
-    p.giocatori[0].vegetali = 2
-    ag = CARTE["Agricoltore solitario"]
-    p.giocatori[0].cimitero.append(ag)
-    abilita.usa_attivata(p, 0, t, "rimetti", scelte=ag)
-    risolvi_cima(p)
-    assert p.giocatori[0].cimitero == [] and p.giocatori[0].lane[1].creature[0].carta is ag
-    assert p.giocatori[0].vegetali == 0
-
-
 def test_mercato_non_rimette_chi_costa_piu_di_4():
     p = base()
     t = terreno(p, 0, 1, "Mercato")
@@ -476,26 +441,16 @@ def test_cubo_d_erba_quattro_vegetali_in_piu():
     assert p.capacita(0, "vegetali") == 9          # 5 di base (3.10) più 4
 
 
-def test_lilla_oscuro_germoglia_rinvigorisce_e_resta_in_campo():
+def test_lilla_oscuro_germoglia_e_rinvigorisce():
     p = base()
     s = p.metti_struttura(0, 0, CARTE["Granaio"])
-    c = CARTE["Lilla oscuro"]
+    c = CARTE["Lillà oscuro"]
     p.giocatori[0].mano.append(c)
     aggiungi_mana(p, 0, {"Botanico": 4})
     abilita.gioca_magia(p, 0, c)
     risolvi_cima(p)
     assert campo.colpi_necessari(s) == 3 and p.giocatori[0].rinvigorisci == 1
-    assert p.giocatori[0].reliquiario[0].carta is c and c not in p.giocatori[0].cimitero
-
-
-def test_lilla_oscuro_leggendaria_una_sola():
-    p = base()
-    p.giocatori[0].mano.append(CARTE["Lilla oscuro"])
-    aggiungi_mana(p, 0, {"Botanico": 4})
-    abilita.gioca_magia(p, 0, CARTE["Lilla oscuro"])
-    risolvi_cima(p)
-    with pytest.raises(AzioneIllegale, match="7.16"):
-        abilita.gioca_magia(p, 0, CARTE["Lilla oscuro"])
+    assert p.giocatori[0].reliquiario == [] and c in p.giocatori[0].cimitero
 
 
 def test_ritorno_all_humus_distrugge_tutte_le_reliquie_di_entrambi():
@@ -517,10 +472,7 @@ def test_ritorno_all_humus_distrugge_tutte_le_reliquie_di_entrambi():
 
 def test_ritorno_all_humus_non_tocca_gli_oggetti():
     p = base()
-    p.giocatori[0].mano.append(CARTE["Lilla oscuro"])
-    aggiungi_mana(p, 0, {"Botanico": 4})
-    abilita.gioca_magia(p, 0, CARTE["Lilla oscuro"])
-    risolvi_cima(p)
+    abilita.crea_token_oggetto(p, 0, CARTE["Cubo convertitore verde"])
     p.giocatori[0].mano.append(CARTE["Ritorno all'humus"])
     aggiungi_mana(p, 0, {"Botanico": 4, "Generico": 2})
     abilita.gioca_magia(p, 0, CARTE["Ritorno all'humus"])
@@ -626,6 +578,6 @@ def test_lo_starter_botanico_e_legale_e_implementato():
     from paesaggio.esperimenti.mazzi import mazzo_starter
     from paesaggio.regole.preparazione import valida_mazzo
     nomi, _ = mazzo_starter("Botanico")
-    assert len(nomi) == 30
+    assert len(nomi) == 40
     valida_mazzo(nomi, CARTE, FormatoPartita())
     verifica_mazzo(nomi + ["Cristallo di mana", "Cubo di pseudohumus"], CARTE)

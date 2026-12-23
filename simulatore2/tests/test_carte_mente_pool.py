@@ -192,19 +192,6 @@ def test_sentinella_e_drago_marino_riducono_il_costo_delle_carte_mente_e_si_cumu
     assert riduzione_costo(p, 0, CARTE["Sentinella metaforica"]) == 2      # il Drago vuole una Magia
 
 
-def test_bisturi_di_mana_riduce_le_magie_solo_con_una_reliquia_e_non_si_cumula():
-    p = base()
-    mana(p, 0, Mente=2)
-    gioca(p, 0, "Bisturi di mana")
-    assert p.giocatori[0].reliquiario[0].carta.nome == "Bisturi di mana"
-    assert riduzione_costo(p, 0, CARTE["Periodo"]) == 0
-    reliquia(p)
-    assert riduzione_costo(p, 0, CARTE["Periodo"]) == 1 and riduzione_costo(p, 0, CARTE["Maiale"]) == 0
-    mana(p, 0, Mente=2)
-    gioca(p, 0, "Bisturi di mana")
-    assert riduzione_costo(p, 0, CARTE["Periodo"]) == 1
-
-
 def test_elisir_abietto_rende_furiosa():
     p = base(); m = crea(p, 1, 0, "Maiale")
     mana(p, 0, Generico=3)
@@ -221,12 +208,11 @@ def test_ripristino_strutture_cura_le_proprie():
     assert a.colpi == 0 and b.colpi == 1
 
 
-def test_pira_di_zusan_sacrifica_una_creatura_ed_esilia_una_carta_da_un_cimitero():
+def test_pira_di_zusan_esilia_una_carta_da_un_cimitero():
     p = base(); p.giocatori[1].cimitero.append(CARTE["Malumaca"])
-    s = crea(p, 0, 0, "Maiale")
-    mana(p, 0, Sangue=4)
-    gioca(p, 0, "Pira di Zusan", [CARTE["Malumaca"]], extra=s)
-    assert s not in p.creature() and CARTE["Malumaca"] in p.giocatori[1].esilio
+    mana(p, 0, Sangue=1)
+    gioca(p, 0, "Pira di Zusan", [CARTE["Malumaca"]])
+    assert CARTE["Malumaca"] in p.giocatori[1].esilio
 
 
 def test_microrivelazione_modo_1_prende_una_e_scarta_le_altre():
@@ -280,14 +266,14 @@ def test_obliterare_non_annulla_una_magia():
     assert not voce.annullata
 
 
-def test_necronegoziare_annulla_la_magia_il_proprietario_guadagna_il_costo_e_chi_annulla_pesca():
+def test_necronegoziare_annulla_la_magia_il_proprietario_guadagna_il_costo():
     p = base(); mazzo(p, 0, "Maiale"); p.giocatori[1].vita = 10
     p.giocatore_di_turno = 1
     voce = gioca_pagata(p, 1, "Periodo")                   # costo totale 2
     p.giocatore_di_turno = 0
     gioca_pagata(p, 0, "Necronegoziare", [voce])
     risolvi_cima(p)
-    assert voce.annullata and p.giocatori[1].vita == 12 and len(p.giocatori[0].mano) == 1
+    assert voce.annullata and p.giocatori[1].vita == 12 and p.giocatori[0].mano == []
 
 
 def test_malattia_del_prione_infetta_chi_infligge_danno_letale():
@@ -305,25 +291,6 @@ def test_malattia_del_prione_non_scatta_senza_danno_letale():
     a = crea(p, 0, 0, "Maiale"); b = crea(p, 1, 0, "Grande uomo verdura")
     keyword.infliggi_danno(p, a, b, 1)
     assert "Prione" not in a.stati
-
-
-def test_nanoparticella_dispari_scarta_a_caso_e_sacrifica_poi_resta_in_campo():
-    p = base()
-    t = trappola(p, 0, "Nanoparticella involontaria")
-    mano(p, 0, "Maiale"); mano(p, 1, "Malumaca")
-    a = crea(p, 0, 0, "Maiale"); b = crea(p, 1, 0, "Maiale")
-    p.rng.randint = lambda x, y: 3
-    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
-    assert p.giocatori[0].mano == [] and p.giocatori[1].mano == []
-    assert a not in p.creature() and b not in p.creature()
-    assert t in p.giocatori[0].lane[0].trappole and not t.coperta
-    crea(p, 0, 0, "Maiale")
-    p.rng.randint = lambda x, y: 4
-    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
-    assert len(list(p.creature(0))) == 1
-    p.rng.randint = lambda x, y: 5
-    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
-    assert len(list(p.creature(0))) == 0                   # la trappola resta e scatta di nuovo
 
 
 def test_rubino_dell_immortalita_raddoppia_la_vita_a_mano_vuota():
@@ -490,19 +457,13 @@ def test_giardini_superiori_mantenimento_2_piu_1_per_struttura_o_si_distrugge():
     assert p.giocatori[0].lane[0].terreno is None
 
 
-def test_giardini_superiori_solo_trascendenza_attacca_la_lane_e_guerrieri_coperti_piu3():
+def test_giardini_superiori_solo_trascendenza_attacca_la_lane():
     p = base(); terreno_nuovo(p, 1, 0, "Giardini superiori")
     a = crea(p, 0, 0, "Maiale"); p.fase = "combattimento"
     with pytest.raises(AzioneIllegale):
         svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
     a.keyword.add("Trascendenza")
     svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
-    p.fase = "principale"
-    w = crea(p, 1, 0, "Cavalier Arbusto")
-    s = struttura(p, 1, 0, "Granaio")
-    base_att = attacco(w)
-    copri(p, w, s)
-    assert attacco(w) == base_att + 3
 
 
 def test_promontorio_fatato_converte_mana_prodotto_in_vegetali():
@@ -567,10 +528,10 @@ def test_cittadella_d_argento_rende_incorruttibili_le_generiche_scoperte():
     assert not keyword.ha_keyword(l, "Incorruttibile")
 
 
-def test_frutteto_del_tutto_produce_2_mana_a_scelta_e_ospita_qualsiasi_identita():
+def test_frutteto_del_tutto_produce_3_mana_a_scelta_e_ospita_qualsiasi_identita():
     p = base(); terreno_nuovo(p, 0, 0, "Frutteto del tutto")
     p.scegli = lambda p, g, tema, opzioni: "Sangue" if tema == "produce" else opzioni[0]
-    assert {k: v for k, v in produce(p, 0, 0).items() if v} == {"Sangue": 2}      # 2 mana in tutto, non 2 in più
+    assert {k: v for k, v in produce(p, 0, 0).items() if v} == {"Sangue": 3}      # 3 mana in tutto, non 3 in più
     assert 0 in campo.lane_legali(p, 0, CARTE["Botanico zombie"])
 
 
@@ -784,18 +745,6 @@ def test_treno_dei_tulipani_scambia_le_lane_di_due_strutture_scopre_le_coperte_e
         abilita.usa_attivata(p, 0, a, "scambia", bersagli=[b])
 
 
-def test_vegefabbrica_sacrifica_la_coperta_e_ruba_una_scoperta_avversaria_che_subisce_1_danno():
-    p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 5
-    s = struttura(p, 0, 0, "Vegefabbrica di vegetorture")
-    mia = crea(p, 0, 0, "Maiale"); copri(p, mia, s)
-    nem = crea(p, 1, 0, "Grande uomo verdura")
-    p.giocatori[0].vegetali = 2
-    abilita.usa_attivata(p, 0, s, "ruba", bersagli=[nem]); risolvi_cima(p)
-    assert mia not in p.creature() and nem.controllore == 0 and nem.coperta_da == s.uid and s.coperte == [nem]
-    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
-    assert nem.danno == 1
-
-
 def test_vegefabbrica_senza_creatura_coperta_non_si_attiva():
     p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 5
     s = struttura(p, 0, 0, "Vegefabbrica di vegetorture"); nem = crea(p, 1, 0, "Maiale")
@@ -829,7 +778,7 @@ def test_organigramma_mette_coperte_e_depresse_e_manda_le_altre_al_cimitero():
 def test_parassita_del_maiale_infetta_e_poi_si_diffonde_pagando_1_vegetale_nella_stessa_lane():
     p = base(); struttura(p, 0, 2, "Sede del seme").capacita["vegetali"] = 5
     a = crea(p, 1, 0, "Maiale"); b = crea(p, 1, 0, "Grande uomo verdura"); c = crea(p, 1, 1, "Maiale")
-    mana(p, 0, Botanico=1)
+    mana(p, 0, Botanico=1, Generico=1)
     gioca(p, 0, "Parassita del maiale", [a])
     assert "Infetta" in a.stati
     p.giocatori[0].vegetali = 2
@@ -864,30 +813,30 @@ def test_wb_monaco_d_alluminio_cura_e_potenzia_robot_e_spiriti_scoperti_non_se_s
     assert monaco.attacco_perm == 0 and not keyword.ha_keyword(monaco, "Doppio colpo")
 
 
-def test_axis_001_sacrifica_un_robot_e_paga_10_ingranaggi():
+def test_axis_001_sacrifica_una_creatura_da_3_e_paga_10_ingranaggi():
     p = base()
-    r = crea(p, 0, 0, "G.R. Perfect Machine")
+    r = crea(p, 0, 0, "Cavalier Arbusto")
     terreno_nuovo(p, 0, 1, "Frutteto del tutto")
     p.giocatori[0].ingranaggi = 10
-    mana(p, 0, Meccanico=7)
+    mana(p, 0, Meccanico=4, Sangue=3)
     gioca(p, 0, "Axis 001, Macchina di Carne", lane=1, extra=r)
     assert r not in p.creature() and p.giocatori[0].ingranaggi == 0
 
 
-def test_axis_001_senza_robot_o_ingranaggi_non_si_gioca():
+def test_axis_001_senza_una_creatura_da_3_o_ingranaggi_non_si_gioca():
     p = base(); terreno_nuovo(p, 0, 1, "Frutteto del tutto")
-    p.giocatori[0].mano.append(CARTE["Axis 001, Macchina di Carne"]); mana(p, 0, Meccanico=7)
+    p.giocatori[0].mano.append(CARTE["Axis 001, Macchina di Carne"]); mana(p, 0, Meccanico=4, Sangue=3)
     with pytest.raises(AzioneIllegale):
         abilita.gioca_magia(p, 0, CARTE["Axis 001, Macchina di Carne"], lane=1, extra=crea(p, 0, 0, "Maiale"))
 
 
-def test_giocattolo_eterno_modo_1_crea_un_miracolo_e_il_miracolo_rianima_fino_a_fine_turno():
+def test_giocattolo_eterno_modo_3_crea_un_miracolo_e_il_miracolo_rianima_fino_a_fine_turno():
     p = base()
     mana(p, 0, Luce=2, Generico=1)
     gioca(p, 0, "Giocattolo eterno")
     g = p.giocatori[0].reliquiario[0]
-    p.giocatori[0].mana.clear(); mana(p, 0, Luce=1)
-    abilita.usa_attivata(p, 0, g, "modo", scelte=(1, None)); risolvi_cima(p)
+    p.giocatori[0].mana.clear(); mana(p, 0, Luce=3)
+    abilita.usa_attivata(p, 0, g, "modo", scelte=(3, None)); risolvi_cima(p)
     miracolo = next(o for o in p.giocatori[0].reliquiario if o.carta.nome == "Miracolo")
     p.giocatori[0].cimitero.extend([CARTE["Maiale"], CARTE["Gigante severo"]])
     abilita.usa_attivata(p, 0, miracolo, "rianima", scelte=CARTE["Maiale"]); risolvi_cima(p)
@@ -905,7 +854,7 @@ def test_miracolo_non_rianima_creature_con_costo_convertito_oltre_3():
         abilita.usa_attivata(p, 0, miracolo, "rianima", scelte=CARTE["Gigante severo"])
 
 
-def test_giocattolo_eterno_modi_2_3_4_e_una_modalita_per_turno():
+def test_giocattolo_eterno_modi_2_1_4_e_una_modalita_per_turno():
     p = base(); principale(p)
     mana(p, 0, Luce=2, Generico=1)
     gioca(p, 0, "Giocattolo eterno")
@@ -916,9 +865,9 @@ def test_giocattolo_eterno_modi_2_3_4_e_una_modalita_per_turno():
     abilita.usa_attivata(p, 0, g, "modo", scelte=(2, m)); risolvi_cima(p)
     assert m.danno == 0
     with pytest.raises(AzioneIllegale):
-        abilita.usa_attivata(p, 0, g, "modo", scelte=(3, m))
+        abilita.usa_attivata(p, 0, g, "modo", scelte=(1, m))
     p.turno += 1
-    abilita.usa_attivata(p, 0, g, "modo", scelte=(3, m)); risolvi_cima(p)
+    abilita.usa_attivata(p, 0, g, "modo", scelte=(1, m)); risolvi_cima(p)
     assert keyword.ha_keyword(m, "Salute")
     p.turno += 1
     t = p.giocatori[0].lane[2].terreno
@@ -972,7 +921,7 @@ def test_ripristino_del_paesaggio_riporta_la_lane_allo_stato_di_fine_turno_prece
     emetti(p, Evento("fine_turno", {"giocatore": 0}))
     keyword.manda_al_cimitero(p, c); campo.colpisci_struttura(p, s, None)
     nuova = crea(p, 0, 0, "Maiale"); c.attacco_perm = 5
-    mana(p, 0, Generico=3)
+    mana(p, 0, Generico=4)
     p.scegli = lambda p, g, tema, opzioni: 0 if tema == "lane" else opzioni[0]
     gioca(p, 0, "Ripristino del Paesaggio")
     nomi = [x.carta.nome for x in p.giocatori[0].lane[0].creature]
@@ -983,7 +932,7 @@ def test_ripristino_del_paesaggio_riporta_la_lane_allo_stato_di_fine_turno_prece
 
 
 def _ripristina_lane_0(p):
-    mana(p, 0, Generico=3)
+    mana(p, 0, Generico=4)
     p.scegli = lambda p, g, tema, opzioni: 0 if tema == "lane" else opzioni[0]
     gioca(p, 0, "Ripristino del Paesaggio")
 
@@ -1138,7 +1087,7 @@ def test_sigilla_se_il_sacrificio_porta_via_la_carta_dal_cimitero(monkeypatch):
 
 def test_due_omini_divertenti_non_rianimano_la_stessa_carta():
     """Il primo rianima il secondo, che entrando rianima a sua volta: la carta va tolta dal cimitero prima."""
-    p = base("Luria (Citta)")
+    p = base("Luria")
     p.scegli = lambda q, g, cosa, opzioni: "rianima" if "rianima" in opzioni else opzioni[0]
     altro = CARTE["Omino divertente"]
     p.giocatori[0].cimitero.append(altro)
@@ -1166,7 +1115,8 @@ def test_il_terreno_iniziale_ha_le_condizioni_di_entrata():
 
     def mazzo(terreno):
         return [terreno, "Praterie", "Campo agricolo"] + ["Maiale"] * 4 + ["Agricoltore solitario"] * 4 + \
-            ["Bombospino"] * 4 + ["Blob di liane"] * 4 + ["Bolle d'erba"] * 4 + ["Malumaca"] * 4 + ["Omino pazzo"] * 3
+            ["Bombospino"] * 4 + ["Blob di liane"] * 4 + ["Bolle d'erba"] * 4 + ["Malumaca"] * 4 + ["Omino pazzo"] * 4 + \
+            ["Grande uomo verdura"] * 4 + ["Mecenate erbivoro"] * 4 + ["Duplodiota"]
     senza_radura = FormatoPartita(radura=False)             # con la Radura nessun Terreno iniziale ha condizioni
     p = prepara_partita(senza_radura, CARTE, (mazzo("Giardini superiori"), mazzo("Sito Test Mine Radnite")),
                         (("Giardini superiori", 0), ("Sito Test Mine Radnite", 1)), 1)

@@ -19,8 +19,8 @@ def test_carica_303_voci():
 
 
 def test_alias():
-    assert CARTE["Luria"].nome == "Luria (Citta)"
-    assert CARTE["Lillà oscuro"].nome == "Lilla oscuro"
+    assert CARTE["Luria"].nome == "Luria"
+    assert CARTE["Lillà oscuro"].nome == "Lillà oscuro"
 
 
 def test_ominopoli_costo_zero():
@@ -39,7 +39,7 @@ def test_identita():
 
 
 def test_costo_totale():
-    assert CARTE["Akranos sovrano dei cieli"].costo_totale == 8
+    assert CARTE["Akranos sovrano dei cieli"].costo_totale == 4
     assert CARTE["Gigante severo"].costo_totale == 10
 
 
@@ -53,7 +53,7 @@ def test_leggendaria_e_fuori_mazzo():
 
 def test_formato_predefinito():
     f = FormatoPartita()
-    assert (f.vita, f.carte_mazzo, f.mano, f.extra_secondo) == (22, 30, 5, 1)
+    assert (f.vita, f.carte_mazzo, f.mano, f.extra_secondo) == (22, 40, 5, 1)
     assert f.primo_pesca and f.limite_mano == 6
     assert (f.max_turni, f.max_eventi_turno) == (200, 500)
     with pytest.raises(Exception):

@@ -114,7 +114,7 @@ def _babbo():
         c = abilita.scegli(p, g, "babbo_natale", [None, *p.giocatori[g].mano])
         if c is not None:
             _scarta(p, g, c)
-            aggiungi_ingranaggi(p, g, 2)
+            aggiungi_ingranaggi(p, g, 3)
     return EffettiCarta(inneschi={"danno_diretto": danno})
 
 

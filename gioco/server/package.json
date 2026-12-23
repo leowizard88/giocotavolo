@@ -1,0 +1,13 @@
+{
+  "name": "paesaggio-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prova": "node --test --test-force-exit prova-server.mjs",
+    "pubblica": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

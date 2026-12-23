@@ -82,11 +82,8 @@ def _cava():
         ln = _lane(p, t)
         return {"keyword": {"Solo difendere"}} if ln is not None and cr in ln.creature else None
 
-    def unica(p, g):
-        return not any(ln.terreno is not None and ln.terreno.carta.nome == "Cava di cristalli"
-                       for gio in p.giocatori for ln in gio.lane)
     return EffettiCarta(inneschi={"produzioni": produce, "cristalli_creati": in_piu}, fuori_pila=("cristalli_creati",),
-                        continui=[Modificatore(non_attaccano)], condizione_gioco=unica)
+                        continui=[Modificatore(non_attaccano)])
 
 
 # ---- Strutture --------------------------------------------------------------------------------

@@ -25,7 +25,7 @@ export const SPIEGA = {
   Prione: 'All’inizio di ogni turno del suo controllore perde 1 attacco e subisce 1 danno. Passa alle creature con cui combatte.',
   Depressa: 'Per uscire dalla Struttura deve ripagare il suo costo, oltre a usare lo spostamento del turno.',
   Studia: 'Dentro la Struttura non può uscire per 2 tuoi turni. Quando esce è Studiata e guadagna ciò che dice la Struttura.',
-  'Patto di sangue': 'Dentro la Struttura non può uscire per 3 tuoi turni. Quando esce, la sua vita massima cala di 1.',
+  'Patto di sangue': 'Dentro la Struttura non può uscire per 2 tuoi turni. Quando esce, la sua vita massima cala di 1.',
   Educazione: 'Ogni volta che attacca, il giocatore attaccato può pagare 2 mana di qualsiasi tipo per annullare l’attacco. Resta finché la creatura è in campo.',
   'Non può difendere': 'Finché dura, non puoi sceglierla come difensore.',
   Salute: 'Se è dentro la Struttura, torna alla vita massima alla fine del turno del suo controllore.',

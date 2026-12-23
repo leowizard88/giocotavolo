@@ -18,9 +18,62 @@ from test_carte_nuove import NUOVE
 from test_carte_sangue_23 import SANGUE
 
 CAMPAGNA = os.path.join(os.path.dirname(__file__), "..", "rapporti", "campagna-2")
-# Duplodiota e Lilla oscuro costano diversamente dal 23 dicembre. I testi sono stati riscritti più corti lo stesso giorno: che
+# Duplodiota e Lillà oscuro costano diversamente dal 23 dicembre. I testi sono stati riscritti più corti lo stesso giorno: che
 # dicano al motore le stesse cose di prima lo controlla test_testi_e_motore.py.
-COSTI_23 = {"Duplodiota": {"Generico": 2}, "Lilla oscuro": {"Botanico": 2}, "Confinamento": {"Generico": 3}}
+# Costi e valori cambiati con la batch del 23 dicembre: i valori nuovi stanno in test_batch_23.py.
+BATCH_23 = {
+    "Pira di Zusan",
+    "Valanga di sangue",
+    "Statua di sangue",
+    "Villa Morte",
+    "Castello soffrire",
+    "Campi di fango",
+    "Paura",
+    "Cataclisma divino",
+    "Akranos sovrano dei cieli",
+    "Urlatore onesto",
+    "Cavaliere di Dyo",
+    "Angelus Novus",
+    "Guerriero disonesto",
+    "Fante luriano",
+    "Luria",
+    "Laghetto celeste",
+    "Terremoto meccanico",
+    "Olio per guarnizioni",
+    "Raffinamento BioTech",
+    "Axis 001, Macchina di Carne",
+    "Guerriero divergente",
+    "Osservare il noumeno",
+    "Legge caldaica",
+    "Multa mentale",
+    "Simulatore di finzioni",
+    "Levitazione",
+    "Bisturi di mana",
+    "Obliterare",
+    "Camera di prismi",
+    "Drago marino",
+    "Sentinella metaforica",
+    "Ritorno all'humus",
+    "Florealizzazione",
+    "Lillà oscuro",
+    "Parassita del maiale",
+    "Florastasia Papvonka",
+    "Arciere di mais",
+    "Serra di Yuva",
+    "Grande tundra piangente",
+    "Stampante di omini",
+    "Macinatore",
+    "Macina omini",
+    "Ripristino del Paesaggio",
+    "Elisir abietto",
+    "Caverna",
+    "Granaio",
+    "Cannibale di pietra",
+    "Coppia di omini",
+    "Frutteto del tutto",
+    "Città del risentimento",
+}
+COSTI_23 = {"Duplodiota": {"Generico": 2}, "Confinamento": {"Generico": 3}}
 RIPETE_PRODUZIONE = {"Frutteto del tutto", "Sentiero dei miracoli"}
 
 
@@ -28,7 +81,7 @@ def mazzo(radura="Radura", altri=("Praterie",)):
     nomi = ([radura] if radura else []) + list(altri)
     for n in CREATURE_BOTANICO:
         nomi += [n] * 4
-    return nomi + ["Lilla oscuro"] * (30 - len(nomi))
+    return nomi[:40]
 
 
 def base(terreno="Viadotto qualunque"):
@@ -62,9 +115,9 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
     with open(os.path.join(CAMPAGNA, "proposte", "r5noM.json"), encoding="utf-8") as f:
         proposta = json.load(f)
     atteso = applica_proposta(prima, proposta)[0]
-    assert {c.nome for c in CARTE.values()} - set(atteso) == {"Radura", *NUOVE, *SANGUE, "Frammento", "Pesce titanio", "Umano Guerriero"}
+    assert {c.nome for c in CARTE.values()} - {CARTE[n].nome for n in atteso} == {"Radura", *NUOVE, *SANGUE, "Frammento", "Pesce titanio", "Umano Guerriero"}
     for nome, c in atteso.items():
-        if nome != c.nome:                                  # un alias: la carta è già controllata col suo nome
+        if nome != c.nome or CARTE[nome].nome in BATCH_23:   # un alias, o una carta cambiata dopo
             continue
         ora = dataclasses.replace(CARTE[nome], testo=c.testo)
         if c.nome in COSTI_23:
@@ -101,7 +154,7 @@ def test_1_7_si_comincia_dalla_radura_e_solo_da_quella():
     assert p.giocatori[1].lane[2].terreno.carta.nome == "Radura"
     for g in p.giocatori:
         assert not any(c.iniziale for c in g.mazzo + g.mano)
-        assert len(g.mazzo) + len(g.mano) == 29
+        assert len(g.mazzo) + len(g.mano) == 39
     with pytest.raises(AzioneIllegale, match="1.7"):
         prepara_partita(f, CARTE, (mazzo(), mazzo()), (("Praterie", 0), ("Radura", 2)), 5)
 
