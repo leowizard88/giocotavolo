@@ -1,0 +1,38 @@
+@import '@fontsource/cormorant/latin-500.css';
+@import '@fontsource/cormorant/latin-600.css';
+@import '@fontsource/cormorant/latin-600-italic.css';
+@import '@fontsource/alegreya-sc/latin-500.css';
+@import '@fontsource/alegreya-sc/latin-700.css';
+@import '@fontsource/alegreya/latin-500.css';
+@import '@fontsource/alegreya/latin-500-italic.css';
+@import '@fontsource/alegreya/latin-700.css';
+@import '@fontsource/alegreya/latin-800.css';
+@import '@fontsource/alegreya-sans/latin-500.css';
+@import '@fontsource/alegreya-sans/latin-800.css';
+/* gemme del mana e valori, uguali sulle carte, sul tavolo e nel menu */
+.gemma{overflow:visible}.quadrante{width:5.6em;height:5.6em;display:block;overflow:visible}.num{font-family:'Alegreya',serif;font-weight:800;font-size:58px;font-feature-settings:'lnum';fill:#fff6e0;stroke:#120d0a;stroke-width:8px;paint-order:stroke;stroke-linejoin:round}
+.quadrante.att{transform:scale(1.12)}.quadrante.su .num{fill:#b8e6a0}.quadrante.giu .num{fill:#ffab97}
+/* Una carta: 1em = 1/25 della larghezza, 20 unità del disegno (500×700). Le sagome sono in disegni-carta.js. */
+.carta{position:relative;width:25em;height:35em;flex:none;user-select:none;-webkit-user-select:none;color:#241c19;font-family:'Alegreya Sans',sans-serif;line-height:1;text-align:left;border-radius:1.35em;contain:layout style}
+.carta>*{position:absolute}
+.c-arte{inset:0;overflow:hidden;clip-path:inset(.75em round .85em);background:#17120e}
+.c-tela{position:absolute}.c-tela img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}.c-tela .sopra{top:-99.8%;transform:scaleY(-1)}.c-tela .sotto{top:99.8%;transform:scaleY(-1)}.orlo img{clip-path:inset(1%)}.orlo .sopra{top:-98%}.orlo .sotto{top:98%}
+.c-cornice{inset:0;background-size:100% 100%}
+.c-nome{left:1.35em;right:1.35em;top:1.5em;height:3.1em;display:flex;align-items:center;justify-content:space-between;gap:.4em;padding:0 .45em 0 .9em}
+.c-nome>span{font-family:'Alegreya',serif;font-weight:800;color:#fbf2dc;line-height:.92;letter-spacing:.002em;white-space:nowrap;text-shadow:0 .05em 0 rgba(0,0,0,.5);padding-bottom:.06em}.c-nome.due>span{line-height:.86;padding-bottom:.5em}
+.c-costo{display:flex;gap:.1em;flex:none}.disco{width:2.4em;height:2.4em;display:block}.disco text{font:800 60px 'Alegreya Sans',sans-serif;font-feature-settings:'lnum';fill:#fffaf0}
+.c-pillola{left:1.55em;top:4.2em;display:flex;align-items:center;gap:.4em}
+.c-pillola span{display:flex;align-items:center;gap:.35em;height:1.98em;padding:0 .8em 0 .55em;border-radius:1em;background:linear-gradient(var(--p),var(--q));box-shadow:0 0 0 .13em #fbf2dc,0 0 0 .26em #201917,.12em .3em 0 .2em rgba(11,8,7,.6);color:#fff8e8;font-weight:800;font-size:.92em;letter-spacing:.055em;text-transform:uppercase;text-shadow:0 .06em .08em rgba(0,0,0,.45)}.c-pillola .icona{width:1.3em;height:1.3em;vertical-align:0;flex:none}
+.c-corona{display:grid;place-items:center;width:1.82em;height:1.82em;margin-left:.15em;border-radius:50%;background:linear-gradient(#f0cf7c,#a8741c);box-shadow:0 0 0 .12em #fbf2dc,0 0 0 .24em #201917,.12em .3em 0 .18em rgba(11,8,7,.6);color:#2b1a08}.c-corona .icona{width:1.2em;height:1.2em;vertical-align:0}
+.c-valori{left:0;right:0;display:flex;justify-content:center;gap:.7em}.targhetta{height:2.3em;display:block;overflow:visible;flex:none}
+.targhetta text{font-family:'Alegreya Sans',sans-serif;font-weight:800;font-feature-settings:'lnum';fill:#fff8e8}.targhetta .n{font-size:33px}.targhetta .p{font-size:16.5px;letter-spacing:.8px;fill:#e6d9bd}
+.targhetta.su .n{fill:#a9e28c}.targhetta.giu .n{fill:#ff9c86}
+/* il segno dell'edizione sta a cavallo fra l'angolo del riquadro e il filo colorato */
+.c-edizione{left:21.2em;top:32.5em;width:2.5em;height:1.72em;overflow:visible}.c-edizione text{font:800 58px 'Alegreya',serif}
+.c-tipo{left:10.2%;right:10.2%;padding-bottom:.4em;border-bottom:.08em solid #cfae83}
+.c-tipo span{display:block;white-space:nowrap;font-weight:800;letter-spacing:.053em;text-transform:uppercase;color:#6d4736}
+/* il testo sta al centro del riquadro, giustificato, con l'ultima riga al centro; gli elenchi hanno un rombo e il rientro */
+.c-testo{left:10.2%;right:10.2%;bottom:6.2%}.c-testo>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font-weight:500;line-height:1.17;text-align:justify;text-align-last:center;text-wrap:wrap;hyphens:manual}
+.c-testo .riga{display:block}.c-testo>div>*+*,.c-testo .riga+.riga{margin-top:.3em}
+.c-testo .lista{align-self:center;max-width:100%}.lista .riga{position:relative;padding-left:.95em;text-align-last:left}.lista .riga::before{content:'';position:absolute;left:.2em;top:.45em;width:.33em;height:.33em;background:#8a5236;transform:rotate(45deg)}
+.c-testo .detto{font-family:'Alegreya',serif;font-style:italic;font-weight:500}.c-testo b,.c-testo .kw{font-style:normal;font-weight:800;color:#1b1412}

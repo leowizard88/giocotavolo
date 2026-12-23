@@ -1,0 +1,308 @@
+{
+"Radura": {
+"p": [
+0.34,
+0.71,
+0.96
+]
+},
+"Praterie": {
+"p": [
+0.3,
+0.62,
+1.0
+]
+},
+"Campo agricolo": {
+"p": [
+0.16,
+0.53,
+1.0
+]
+},
+"Campi giurati": {
+"p": [
+0.12,
+0.5,
+1.0
+]
+},
+"Serra di Yuva": {
+"p": [
+0.12,
+0.56,
+1.0
+]
+},
+"Mercato": {
+"p": [
+0.2,
+0.62,
+1.0
+]
+},
+"Giardini superiori": {
+"p": [
+0.2,
+0.62,
+1.0
+]
+},
+"Promontorio Fatato": {
+"p": [
+0.1,
+0.5,
+1.0
+]
+},
+"Purghe di Porcupine": {
+"p": [
+0.1,
+0.6,
+0.98
+]
+},
+"Luria (Citta)": {
+"p": [
+0.34,
+0.68,
+1.0
+]
+},
+"Rovine proibite": {
+"p": [
+0.26,
+0.62,
+1
+]
+},
+"Foresta degli spiriti animali": {
+"p": [
+0.14,
+0.64,
+1.0
+]
+},
+"Monti dei miracoli": {
+"p": [
+0.04,
+0.56,
+1.0
+]
+},
+"Yorkweather City": {
+"p": [
+0.04,
+0.5,
+1.0
+]
+},
+"Centrale di produzione R-13": {
+"p": [
+0.05,
+0.55,
+1.0
+]
+},
+"Big EB 7600": {
+"p": [
+0.16,
+0.66,
+1.0
+]
+},
+"Viadotto qualunque": {
+"p": [
+0.4,
+0.76,
+1.0
+]
+},
+"Sentiero dei miracoli": {
+"p": [
+0.2,
+0.52,
+1.0
+]
+},
+"Citta del risentimento": {
+"p": [
+0.1,
+0.6,
+1.0
+]
+},
+"Cava di cristalloidi": {
+"p": [
+0.1,
+0.52,
+1.0
+]
+},
+"Neroinina di Gulliver": {
+"p": [
+0.05,
+0.55,
+1.0
+]
+},
+"Lago di ghiacciavite": {
+"p": [
+0.1,
+0.62,
+1.0
+]
+},
+"Fossa Aberrante": {
+"p": [
+0.3,
+0.78,
+1.0
+]
+},
+"Agorà dell'agape": {
+"p": [
+0.22,
+0.66,
+1.0
+]
+},
+"Fiume di sangue": {
+"p": [
+0.14,
+0.5,
+1.0
+]
+},
+"Caveau sinistro": {
+"p": [
+0.3,
+0.72,
+1.0
+]
+},
+"Pianura lancinante": {
+"p": [
+0.34,
+0.7,
+1.0
+]
+},
+"Festa delle baccanti": {
+"p": [
+0.3,
+0.72,
+1.0
+]
+},
+"Landa Laida": {
+"p": [
+0.26,
+0.62,
+1.0
+]
+},
+"Campi di fango": {
+"p": [
+0.1,
+0.48,
+1.0
+]
+},
+"Boschi di sempricerna": {
+"p": [
+0.22,
+0.7,
+1.0
+]
+},
+"Lande di cemento": {
+"p": [
+0.1,
+0.5,
+1
+]
+},
+"Cittadella d'argento": {
+"p": [
+0.42,
+0.78,
+1.0
+]
+},
+"Frutteto del tutto": {
+"p": [
+0.2,
+0.56,
+1
+]
+},
+"Grande tundra piangente": {
+"p": [
+0.1,
+0.56,
+1.0
+]
+},
+"Necropoli": {
+"p": [
+0.3,
+0.74,
+1.0
+]
+},
+"Ominopoli": {
+"p": [
+0.14,
+0.54,
+1.0
+]
+},
+"Cava di cristalli": {
+"p": [
+0.3,
+0.72,
+1.0
+]
+},
+"Laghetto celeste": {
+"p": [
+0.04,
+0.36,
+0.95
+]
+},
+"Grande tempio di Akranos": {
+"p": [
+0.22,
+0.62,
+1.0
+]
+},
+"Stazione ferroviaria adiacente": {
+"p": [
+0.26,
+0.6,
+1
+]
+},
+"Monastero di W.B.": {
+"p": [
+0.16,
+0.5,
+1
+]
+},
+"Sito Test Mine Radnite": {
+"p": [
+0.46,
+0.7,
+1
+]
+},
+"Dreamland Deponia": {"p": [0.16, 0.6, 1.0]},
+"Via Boiardo 27": {"p": [0.16, 0.7, 1.0]},
+"Lago di pesci titanio": {"p": [0.16, 0.64, 1.0]},
+"Poste comunali": {"p": [0.16, 0.69, 1.0]},
+"Ponte sconveniente": {"p": [0.16, 0.62, 1.0]}
+}

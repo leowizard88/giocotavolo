@@ -1,0 +1,20 @@
+{
+  "name": "paesaggio",
+  "productName": "Paesaggio",
+  "private": true,
+  "version": "1.0.0",
+  "guscio": 1,
+  "description": "Paesaggio, gioco di carte",
+  "author": "Paesaggio",
+  "main": "principale.cjs",
+  "scripts": {
+    "prove": "node --test prove/*.test.cjs",
+    "prepara": "node prepara.mjs",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.60.0"
+  }
+}

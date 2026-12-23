@@ -1,0 +1,141 @@
+{
+ "carte": {
+  "Grande tempio di Akranos": {
+   "produzione": {
+    "Luce": 3
+   }
+  },
+  "Laghetto celeste": {
+   "produzione": {
+    "Luce": 2
+   }
+  },
+  "Monastero di W.B.": {
+   "produzione": {
+    "Luce": 1,
+    "Meccanico": 1
+   }
+  },
+  "Rovine proibite": {
+   "produzione": {
+    "Luce": 4
+   }
+  },
+  "Stazione ferroviaria adiacente": {
+   "produzione": {
+    "Meccanico": 2
+   }
+  },
+  "Yorkweather City": {
+   "produzione": {
+    "Meccanico": 2
+   }
+  },
+  "Neroinina di Gulliver": {
+   "produzione": {
+    "Mente": 3
+   }
+  },
+  "Cava di cristalloidi": {
+   "produzione": {
+    "Mente": 2
+   }
+  },
+  "Citta del risentimento": {
+   "produzione": {
+    "Mente": 2
+   }
+  },
+  "Fiume di sangue": {
+   "produzione": {
+    "Sangue": 4
+   }
+  },
+  "Caveau sinistro": {
+   "produzione": {
+    "Sangue": 2
+   }
+  },
+  "Necropoli": {
+   "produzione": {
+    "Sangue": 2
+   }
+  },
+  "Boschi di sempricerna": {
+   "produzione": {
+    "Botanico": 3
+   }
+  },
+  "Grande tundra piangente": {
+   "produzione": {
+    "Botanico": 3
+   }
+  },
+  "Campi giurati": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Campo agricolo": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Mercato": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Praterie": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Promontorio Fatato": {
+   "produzione": {
+    "Botanico": 2
+   }
+  },
+  "Cittadella d'argento": {
+   "produzione": {
+    "Generico": 3
+   }
+  },
+  "Lande di cemento": {
+   "produzione": {
+    "Generico": 3
+   }
+  },
+  "Frutteto del tutto": {
+   "produzione": {
+    "Generico": 2
+   }
+  },
+  "Sentiero dei miracoli": {
+   "produzione": {
+    "Generico": 2
+   }
+  },
+  "Pianura lancinante": {
+   "produzione": {
+    "Sangue": 4
+   }
+  },
+  "Sito Test Mine Radnite": {
+   "produzione": {
+    "Meccanico": 2,
+    "Sangue": 2
+   }
+  },
+  "Giardini superiori": {
+   "produzione": {
+    "Botanico": 3
+   }
+  },
+  "Cava di cristalli": {
+   "produzione": {
+    "Generico": 1
+   }
+  }
+ }
+}

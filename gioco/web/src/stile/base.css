@@ -1,0 +1,19 @@
+:root{--notte:#0c0b0e;--ink:#1a130d;--avorio:#efe5cd;--spento:#a89a80;--oro:#d3ab62;--oro2:#8f6c36;--sangue:#7a1420;--linea:rgba(211,171,98,.42);--u:min(1vw,1.78vh);--titolo:'Cormorant',serif;--sc:'Alegreya SC',serif;--testo:'Alegreya',serif;
+  --lastra:linear-gradient(rgba(38,33,34,.94),rgba(19,16,18,.96));--smalto:linear-gradient(#3a4256,#1d2130)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* cifre alte ovunque: quelle basse scambiano lo zero per una o (la scorciatoia font: le azzererebbe) */
+*{font-variant-numeric:lining-nums!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--notte);color:var(--avorio);font-family:var(--testo);font-size:16px;touch-action:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #f0d08a;outline-offset:3px}
+.icona{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
+h1,h2,h3{font-family:var(--titolo);font-weight:600;margin:0;line-height:1;letter-spacing:.005em}
+.fregio{display:block;width:calc(var(--u)*22);height:calc(var(--u)*1.32);color:var(--oro);margin:0 auto}
+/* targa di smalto bordata d'oro */
+.grande,.opz,.secondario,.tasto{font-family:var(--sc);font-weight:700;letter-spacing:.02em;color:#fbf1d8;--fondo:var(--smalto);background:var(--fondo);border:1px solid #1a1209;outline:1px solid transparent;border-radius:calc(var(--u)*.42);box-shadow:0 0 0 calc(var(--u)*.14) var(--oro2),0 0 0 calc(var(--u)*.2) #120c07,0 calc(var(--u)*.45) calc(var(--u)*1.1) rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,205,.35),inset 0 0 0 calc(var(--u)*.22) rgba(0,0,0,.18),inset 0 0 0 calc(var(--u)*.27) rgba(222,184,112,.34);transition:filter .16s,transform .16s,box-shadow .16s;position:relative;user-select:none;-webkit-user-select:none;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.grande span,.opz span,.tasto span{display:inline-block;line-height:1.05}
+.grande:hover:not(:disabled),.opz:hover,.secondario:hover,.tasto:hover{filter:brightness(1.22);transform:translateY(-1px)}
+.grande:active:not(:disabled),.opz:active,.secondario:active,.tasto:active{filter:brightness(.92);transform:translateY(1px)}
+.rosso{--fondo:linear-gradient(#96232c,#560d17)}.pronto,.verde{--fondo:linear-gradient(#3f7048,#1c3c26)}.oro{--fondo:linear-gradient(#b98b42,#6f4a1a)}.grigio,.secondario{--fondo:linear-gradient(#3b3638,#211e20)}
+.secondario{font-size:calc(var(--u)*1.25);padding:calc(var(--u)*.6) calc(var(--u)*1.5)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}

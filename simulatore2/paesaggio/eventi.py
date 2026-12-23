@@ -1,0 +1,86 @@
+"""Eventi del motore e risoluzione degli inneschi (regola 2.3)."""
+from dataclasses import dataclass, field
+
+import sys
+
+from .errori import CicloInfinito
+
+# Gli inneschi si richiamano a catena dentro emetti: 500 eventi nidificati superano il limite predefinito.
+sys.setrecursionlimit(max(sys.getrecursionlimit(), 8000))
+
+# Funzioni che, data la partita e un evento, restituiscono [(controllore, funzione)] dalle carte in campo.
+FORNITORI = []
+# Funzioni (p) chiamate dopo ogni evento, per ricalcolare gli effetti continui.
+DOPO_EVENTO = []
+# Funzioni (p, evento, innesco) -> bool: chi porta un Innesco nella pila di risposta (6.6). True: ci ha pensato lui.
+IN_PILA = []
+
+
+@dataclass
+class Evento:
+    tipo: str
+    dati: dict = field(default_factory=dict)
+
+
+@dataclass(eq=False)
+class Innesco:
+    """Regola 6.5: un effetto di una carta che scatta da solo. È un oggetto e non una funzione chiusa sulla carta, così si
+    sa da dove viene (2.3: chi ne ha più d'uno li ordina) e una copia della partita lo ritrova nella propria pila (6.6)."""
+    funzione: object              # (p, oggetto, evento), oppure (p, oggetto) se solo_oggetto; con annuncio, più la scelta
+    oggetto: object
+    evento: object
+    solo_oggetto: bool = False
+    in_pila: bool = False         # il testo lo chiama "Innesco": l'avversario può rispondere
+    trappola: bool = False        # 6.17
+    vale: object = None           # (p, evento) -> bool, chiesto quando tocca a lui: se intanto non vale più, non scatta
+    annuncio: object = None       # (p, oggetto, evento) -> la scelta fatta quando scatta (6.8), per esempio il bersaglio
+    scelta: object = None
+    annunciato: bool = False
+
+    def annuncia(self, p):
+        """Regole 6.6 e 6.8: i bersagli si scelgono quando l'effetto scatta, prima delle risposte."""
+        if self.annuncio is not None and not self.annunciato:
+            self.scelta, self.annunciato = self.annuncio(p, self.oggetto, self.evento), True
+
+    def __call__(self, p, evento):
+        if self.vale is not None and not self.vale(p, evento):
+            return None
+        self.annuncia(p)
+        dati = (self.oggetto,) if self.solo_oggetto else (self.oggetto, evento)
+        return self.funzione(p, *dati, *((self.scelta,) if self.annuncio is not None else ()))
+
+
+def iscrivi(p, tipo, controllore, funzione):
+    """Iscrizione diretta (usata dai test e dagli effetti temporanei)."""
+    p.inneschi_extra.append((tipo, controllore, funzione))
+
+
+def emetti(p, evento):
+    """Regola 2.3: prima gli inneschi del giocatore di turno, nell'ordine che sceglie; poi quelli dell'avversario."""
+    p.eventi_turno += 1
+    p.ultimi_eventi.append(evento.tipo)
+    del p.ultimi_eventi[:-40]
+    if p.eventi_turno > p.formato.max_eventi_turno:
+        recenti = list(p.ultimi_eventi)
+        p.cicli.append({"seme": p.seme, "turno": p.turno, "eventi_recenti": recenti})
+        raise CicloInfinito(f"oltre {p.formato.max_eventi_turno} eventi nel turno {p.turno} (ultimo: {evento.tipo})",
+                            seme=p.seme, eventi=recenti)
+    if p.osservatore is not None:
+        p.osservatore(p, evento)
+    raccolti = [(c, f) for (t, c, f) in list(p.inneschi_extra) if t == evento.tipo]
+    for fornitore in FORNITORI:
+        raccolti.extend(fornitore(p, evento))
+    for g in (p.giocatore_di_turno, 1 - p.giocatore_di_turno):
+        lista = [f for (c, f) in raccolti if c == g]
+        if p.ordina_inneschi is not None and len(lista) > 1:
+            lista = p.ordina_inneschi(p, g, lista)
+        for f in lista:
+            if p.esito is not None:
+                return evento
+            if not (isinstance(f, Innesco) and f.in_pila and any(h(p, evento, f) for h in IN_PILA)):
+                f(p, evento)
+    for f in DOPO_EVENTO:
+        f(p)
+    if p.verifica is not None:
+        p.verifica(p)
+    return evento

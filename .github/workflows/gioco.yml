@@ -1,0 +1,39 @@
+# Costruisce Paesaggio e lo pubblica su GitHub Pages (Impostazioni > Pages > Source: GitHub Actions).
+name: Paesaggio
+on:
+  push:
+    branches: [main]
+    paths: ['gioco/**', 'simulatore2/paesaggio/**', 'carte-testi.json', '.github/workflows/gioco.yml']
+  pull_request:
+    paths: ['gioco/**', 'simulatore2/paesaggio/**', 'carte-testi.json', '.github/workflows/gioco.yml']
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/web/package-lock.json }
+      - run: pip install pytest
+      - run: python -m pytest -q
+        working-directory: gioco/motore
+      - run: npm ci && node --test prova-sillabe.mjs && npm run costruisci
+        working-directory: gioco/web
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: gioco/web/dist }
+  pubblica:
+    needs: costruisci
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.p.outputs.page_url }}
+    steps:
+      - id: p
+        uses: actions/deploy-pages@v4

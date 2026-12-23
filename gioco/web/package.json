@@ -1,0 +1,22 @@
+{
+  "name": "paesaggio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "costruisci": "node costruisci.mjs",
+    "start": "node costruisci.mjs --servi"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/alegreya-sc": "^5.3.1",
+    "@fontsource/cormorant": "^5.3.1",
+    "peerjs": "1.5.5",
+    "pyodide": "314.0.8",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

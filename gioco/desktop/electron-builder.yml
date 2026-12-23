@@ -1,0 +1,43 @@
+# Gli installatori: un exe per Windows, un dmg solo per i Mac Intel e Apple. Niente firma a pagamento, quindi al primo avvio
+# il sistema chiede conferma; gli aggiornamenti passano dai contenuti (archivio.cjs) e non toccano il programma.
+appId: it.paesaggio.gioco
+productName: Paesaggio
+copyright: Paesaggio
+directories: { output: uscita, buildResources: risorse }
+files: [principale.cjs, ponte.cjs, archivio.cjs, guardia.cjs, package.json]
+extraResources:
+  - { from: costruito/gioco, to: gioco }
+  - { from: costruito/gioco.json, to: gioco.json }
+electronLanguages: [it, en]
+publish: null
+npmRebuild: false
+electronFuses: { runAsNode: false, enableNodeOptionsEnvironmentVariable: false, enableNodeCliInspectArguments: false, onlyLoadAppFromAsar: true }
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  icon: risorse/icona.png
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  shortcutName: Paesaggio
+  installerLanguages: [it_IT]
+  language: '1040'
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+  artifactName: Paesaggio-Windows.${ext}
+mac:
+  target: [{ target: dmg, arch: [universal] }]
+  icon: risorse/icona.png
+  category: public.app-category.card-games
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  darkModeSupport: true
+dmg:
+  title: Paesaggio
+  artifactName: Paesaggio-Mac.${ext}
+  writeUpdateInfo: false
+linux:
+  target: [dir]
+  icon: risorse/icona.png
+  category: Game

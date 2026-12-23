@@ -1,0 +1,6 @@
+nuovi                    nuovo Botanico    88.0 ±5.7  Bota 94 Ment 98 Sang 98 Luce 88 Mecc 86 Omin 64
+nuovi                    nuovo Mente       93.7 ±5.7  Bota 92 Ment 100 Sang 94 Luce 100 Mecc 86 Omin 90
+nuovi                    nuovo Sangue      88.3 ±5.7  Bota 96 Ment 94 Sang 92 Luce 90 Mecc 88 Omin 70
+nuovi                    nuovo Luce        93.7 ±5.7  Bota 98 Ment 98 Sang 98 Luce 92 Mecc 96 Omin 80
+nuovi                    nuovo Meccanico   91.0 ±5.7  Bota 84 Ment 98 Sang 100 Luce 96 Mecc 94 Omin 74
+nuovi                    nuovo Omini       87.3 ±5.7  Bota 92 Ment 88 Sang 92 Luce 92 Mecc 90 Omin 70

@@ -1,0 +1,125 @@
+{
+ "Botanico": {
+  "terreno": "Radura",
+  "carte": {
+   "Radura": 1,
+   "Boschi di sempricerna": 1,
+   "Campi giurati": 1,
+   "Campo agricolo": 1,
+   "Lande di cemento": 1,
+   "Serra di Yuva": 1,
+   "Bonosmaitropekia": 1,
+   "Duplodiota": 4,
+   "Grande uomo verdura": 3,
+   "Maiale": 1,
+   "Mecenate erbivoro": 4,
+   "Spinomostro": 1,
+   "Confinamento": 4,
+   "Lilla oscuro": 1,
+   "Organigramma della disperazione": 3,
+   "Richiamo della natura": 2
+  }
+ },
+ "Mente": {
+  "terreno": "Radura",
+  "carte": {
+   "Radura": 1,
+   "Cava di cristalloidi": 1,
+   "Citta del risentimento": 1,
+   "Lago di ghiacciavite": 1,
+   "Lande di cemento": 1,
+   "Monti dei miracoli": 1,
+   "Sentiero dei miracoli": 1,
+   "Drago volante dei novi pensieri": 4,
+   "Duplodiota": 4,
+   "Soldato di pietra": 1,
+   "Testuggine temporale": 1,
+   "Torturatore di Valdiria": 2,
+   "Carnificazione": 1,
+   "Confinamento": 4,
+   "Inciampare": 3,
+   "Obliterare": 3
+  }
+ },
+ "Sangue": {
+  "terreno": "Radura",
+  "carte": {
+   "Radura": 1,
+   "Caveau sinistro": 1,
+   "Cittadella d'argento": 1,
+   "Fiume di sangue": 1,
+   "Frutteto del tutto": 1,
+   "Pianura lancinante": 1,
+   "Purghe di Porcupine": 1,
+   "Cannibale di pietra": 3,
+   "Don Gately": 4,
+   "Esiliatore": 3,
+   "Ragno delle fogne": 3,
+   "Yurakren": 2,
+   "Zorakren": 4,
+   "Amuleto spinato": 4
+  }
+ },
+ "Luce": {
+  "terreno": "Radura",
+  "carte": {
+   "Radura": 1,
+   "Dreamland Deponia": 1,
+   "Grande tempio di Akranos": 1,
+   "Lande di cemento": 1,
+   "Sentiero dei miracoli": 1,
+   "Via Boiardo 27": 1,
+   "Cattedrale di Golash": 1,
+   "Akranos sovrano dei cieli": 1,
+   "Duplodiota": 4,
+   "Paladino di Combrance": 4,
+   "Paladino di Golash": 2,
+   "Religioso": 4,
+   "Akranos impazzirà": 1,
+   "Ciao!": 4,
+   "Confinamento": 3
+  }
+ },
+ "Meccanico": {
+  "terreno": "Radura",
+  "carte": {
+   "Radura": 1,
+   "Big EB 7600": 1,
+   "Lago di pesci titanio": 1,
+   "Lande di cemento": 1,
+   "Ponte sconveniente": 1,
+   "Yorkweather City": 1,
+   "Areoplanino di carta di lame": 4,
+   "Cannibale di pietra": 4,
+   "Duplodiota": 4,
+   "Omino cannuccia": 4,
+   "Omino di cioccolata": 2,
+   "Confinamento": 4,
+   "Mina a elettroni Zap": 2
+  }
+ },
+ "Omini": {
+  "terreno": "Radura",
+  "carte": {
+   "Radura": 1,
+   "Agorà dell'agape": 1,
+   "Big EB 7600": 1,
+   "Boschi di sempricerna": 1,
+   "Cava di cristalloidi": 1,
+   "Citta del risentimento": 1,
+   "Lago di ghiacciavite": 1,
+   "Lago di pesci titanio": 1,
+   "Serra di Yuva": 1,
+   "Cannibale di pietra": 2,
+   "Omino blu": 2,
+   "Omino cannuccia": 1,
+   "Omino del bene": 4,
+   "Omino del male": 2,
+   "Omino divertente": 4,
+   "Omino obeso": 1,
+   "Re omino": 3,
+   "Confinamento": 1,
+   "Ripristino del Paesaggio": 1
+  }
+ }
+}
