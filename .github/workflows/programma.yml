@@ -7,7 +7,7 @@ on:
     paths: ['gioco/desktop/**', 'gioco/web/src/dati/novita.json', '.github/workflows/programma.yml']
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: programma, cancel-in-progress: false }
+concurrency: { group: 'programma-${{ github.ref }}', cancel-in-progress: false }
 jobs:
   contenuti:
     runs-on: ubuntu-latest
@@ -133,9 +133,9 @@ jobs:
   # Niente si pubblica da solo. Dal ramo principale i file provati qui sopra finiscono in una bozza, che vede solo chi possiede il progetto:
   # la rende pubblica a mano, se e quando vuole. Gli altri rami costruiscono e provano, e i file restano nella pagina della corsa.
   bozza:
-    needs: [contenuti, windows, mac, mac-apple]
-    # se un Mac Apple non si libera (cancelled) la bozza si fa lo stesso; se la prova lì fallisce no
-    if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch && needs.contenuti.outputs.nuova == 'true' && needs.windows.result == 'success' && needs.mac.result == 'success' && needs.mac-apple.result != 'failure' }}
+    # non aspetta mac-apple: un Mac Apple può restare in coda per ore. Prima di rendere pubblica la bozza si guarda com'è andata lì
+    needs: [contenuti, windows, mac]
+    if: ${{ github.ref_name == github.event.repository.default_branch && needs.contenuti.outputs.nuova == 'true' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', V: 'v${{ needs.contenuti.outputs.versione }}' }
