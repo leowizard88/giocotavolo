@@ -28,7 +28,7 @@ Che cosa è stato tolto e quale regola lo dice già:
 * «rivela questa carta» sulle trappole obbligatorie: 6.16. Resta dove la scelta è tua («puoi rivelare»).
 * «Non è distruzione» (Inciampare, Griglia di calcolo): 8.9.
 * dove si mette una creatura quando cambia controllo: 4.19. «I token scompaiono»: 4.22. «Senza usare lo spostamento del turno»: 2.4.
-* «In fase Produzioni» sui tre Terreni a scelta: 1.3. «Nessuna abilità» dove c'è già altro testo.
+* «In fase Produzioni» sui tre Terreni a scelta: 4.3. «Nessuna abilità» dove c'è già altro testo.
 
 Il motore leggeva «ignorando l'identità di mana» sul Prototipo e lo applicava a ogni suo spostamento: la carta lo dice solo per quando passa
 all'avversario. Corretto, con una prova.

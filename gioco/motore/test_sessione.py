@@ -3,6 +3,7 @@ import json
 import random
 
 import pytest
+from paesaggio.errori import AzioneIllegale
 from sessione import MAZZI_PRONTI, Sessione, catalogo, valida
 
 MAZZI = [m["id"] for m in MAZZI_PRONTI]
@@ -301,6 +302,16 @@ def test_una_risposta_non_valida_non_rompe_la_partita():
     assert r["errore"] and r["domanda"]["tipo"] == d["tipo"] and json.dumps(s.vista(0)) == prima
     s.rispondi(d["n"] + 77, {"passa": True})                              # risposta a una domanda vecchia: ignorata
     assert s.avanza()["domanda"]["tipo"] == d["tipo"]
+
+
+def test_con_un_mazzo_non_valido_la_partita_non_comincia():
+    """1.4: prima la domanda della Radura tornava all'infinito, perché il controllo arrivava solo dopo la risposta."""
+    m = MAZZI_PRONTI[0]
+    doppio = [*m["carte"][:-1], next(n for n in m["carte"] if s_carte()[n].tipo == "Terreno" and n != m["terreno"])]
+    for tipi in (("umano", "ia"), ("ia", "umano")):
+        with pytest.raises(AzioneIllegale, match="1.4: 2 copie"):
+            Sessione({"giocatori": [{"tipo": tipi[0], "mazzo": {"carte": doppio, "terreno": m["terreno"]}},
+                                    {"tipo": tipi[1], "mazzo": MAZZI[1]}], "seme": 5})
 
 
 def test_mazzi_e_catalogo():

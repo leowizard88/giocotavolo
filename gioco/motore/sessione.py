@@ -273,6 +273,8 @@ class Sessione:
             if isinstance(m, str):
                 m = next(x for x in MAZZI_PRONTI if x["id"] == m)
             mazzi.append((list(m["carte"]), m["terreno"]))
+            if not (esito := valida(*mazzi[-1]))["ok"]:
+                raise AzioneIllegale(esito["motivo"])
         self.mazzi = tuple(mazzi)
         self.umani = {g for g, x in enumerate(config["giocatori"]) if x["tipo"] == "umano"}
         self.p = prepara(FormatoPartita(), self.carte, self.mazzi, self.seme) if not self.umani else self._tavolo_vuoto()
