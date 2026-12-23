@@ -8,7 +8,8 @@ Partite giocate il 22 e il 23 dicembre 2026 con l'IA rapida. Ogni sezione dice c
 |---|---|
 | `mazzi-prima.json`, `mazzi-nuovi.json` | Le liste di prima e quelle rifatte il 22 dicembre (Task 56), prima del ritocco di cinque carte |
 | `mazzi-22-sera.json` | Meccanico e Botanico ritoccati la sera del 22 (Task 59) |
-| `mazzi-finali.json` | Le liste di oggi, le stesse di `paesaggio/esperimenti/starter.json`: Omini, Botanico e Sangue ritoccati il 23 (Task 61) |
+| `mazzi-finali.json` | Le liste di oggi, le stesse di `paesaggio/esperimenti/starter.json`: Mente, Botanico e Meccanico ritoccati la sera del 23 (Task 73) |
+| `23-dicembre-confinamento/mazzi-prima.json` | Le liste di prima di Confinamento: Omini, Botanico e Sangue ritoccati il 23 (Task 61) |
 | `mazzi-nuovi-verifica.txt` | 6.000 partite su semi mai usati (607): ogni mazzo contro gli altri cinque, margine 2,2 |
 | `nuovi-contro-vecchi.txt` | Ogni mazzo nuovo contro i sei vecchi, 300 partite ciascuno, margine 5,7 |
 | `ricerca/` | I giri della ricerca (`cerca*.log`) e le verifiche dopo ogni giro (`mat*.txt`) |
@@ -73,6 +74,26 @@ di prima, rimisurati solo per le 14 carte cambiate o nuove.
 | Aborto ambulante | -5,3 | 90 |
 
 Margine 1,5 (Duplodiota 0,6).
+
+### Confinamento a 3 mana, sera del 23 dicembre
+
+Confinamento costa 3 e sospende per 3 turni tutti gli attaccanti della lane (`dati/23-dicembre-confinamento/`). Mente, che ne gioca 4,
+era salito a 57,9 e Botanico sceso a 41,4. Ritoccati uno alla volta con `--pari`, rifacendo la matrice dopo ognuno.
+
+| Mazzo | Liste di prima (620) | Mente nuovo (621) | Anche Botanico (622) | Anche Meccanico (623) |
+|---|---|---|---|---|
+| Botanico | 41,4 | 43,2 | 48,9 | 50,2 |
+| Mente | 57,9 | 50,0 | 47,6 | 47,2 |
+| Sangue | 48,7 | 48,2 | 47,2 | 48,8 |
+| Luce | 50,3 | 53,8 | 50,9 | 51,5 |
+| Meccanico | 53,2 | 57,2 | 53,8 | 49,9 |
+| Omini | 48,5 | 47,5 | 51,6 | 52,4 |
+
+Ogni colonna sono 6.000 partite, margine 2,2. L'ultima è la verifica finale, su semi che nessuna ricerca ha visto. Gli scontri più
+sbilanciati sono Sangue contro Mente (63), Luce contro Botanico (38) e Meccanico contro Sangue (61).
+
+Durata e affollamento non cambiano (`strumenti/lunghezza.py`, 300 partite per gruppo di liste): 14,3 turni in media prima e dopo, il 95%
+delle partite entro 34, e al massimo 6,8 creature per giocatore prima e 6,9 dopo, in media.
 
 ## Quanto vale ogni carta
 

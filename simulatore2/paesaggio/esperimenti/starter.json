@@ -4,37 +4,41 @@
   "carte": {
    "Radura": 1,
    "Boschi di sempricerna": 1,
-   "Cittadella d'argento": 1,
-   "Foresta degli spiriti animali": 1,
-   "Grande tundra piangente": 1,
+   "Campi giurati": 1,
+   "Campo agricolo": 1,
    "Lande di cemento": 1,
-   "Cannibale di pietra": 1,
+   "Serra di Yuva": 1,
+   "Bonosmaitropekia": 1,
    "Duplodiota": 4,
-   "Grande uomo verdura": 2,
-   "Maiale": 4,
+   "Grande uomo verdura": 3,
+   "Maiale": 1,
    "Mecenate erbivoro": 4,
-   "Negania dei Fiori": 2,
+   "Spinomostro": 1,
    "Confinamento": 4,
-   "Ripristino del Paesaggio": 3
+   "Lilla oscuro": 1,
+   "Organigramma della disperazione": 3,
+   "Richiamo della natura": 2
   }
  },
  "Mente": {
   "terreno": "Radura",
   "carte": {
    "Radura": 1,
-   "Agorà dell'agape": 1,
+   "Cava di cristalloidi": 1,
    "Citta del risentimento": 1,
    "Lago di ghiacciavite": 1,
    "Lande di cemento": 1,
-   "Ominopoli": 1,
+   "Monti dei miracoli": 1,
    "Sentiero dei miracoli": 1,
-   "Drago volante dei novi pensieri": 3,
+   "Drago volante dei novi pensieri": 4,
    "Duplodiota": 4,
-   "Torturatore di Valdiria": 3,
+   "Soldato di pietra": 1,
+   "Testuggine temporale": 1,
+   "Torturatore di Valdiria": 2,
+   "Carnificazione": 1,
    "Confinamento": 4,
    "Inciampare": 3,
-   "Obliterare": 4,
-   "Organigramma della disperazione": 2
+   "Obliterare": 3
   }
  },
  "Sangue": {
@@ -81,20 +85,17 @@
   "carte": {
    "Radura": 1,
    "Big EB 7600": 1,
-   "Cittadella d'argento": 1,
-   "Frutteto del tutto": 1,
    "Lago di pesci titanio": 1,
    "Lande di cemento": 1,
-   "Monastero di W.B.": 1,
    "Ponte sconveniente": 1,
-   "Stazione ferroviaria adiacente": 1,
-   "Fonderia BioTech": 1,
+   "Yorkweather City": 1,
    "Areoplanino di carta di lame": 4,
+   "Cannibale di pietra": 4,
    "Duplodiota": 4,
-   "Omino cannuccia": 3,
-   "Omino di cioccolata": 4,
+   "Omino cannuccia": 4,
+   "Omino di cioccolata": 2,
    "Confinamento": 4,
-   "Organigramma della disperazione": 1
+   "Mina a elettroni Zap": 2
   }
  },
  "Omini": {
