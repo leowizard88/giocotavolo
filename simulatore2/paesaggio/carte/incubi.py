@@ -52,9 +52,7 @@ def _zorakren():
 
 @carta(ABORTO)
 def _aborto():
-    def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}
-    return EffettiCarta(entra=entra)
+    return EffettiCarta(mantenimento={"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False})
 
 
 def _aborto_passa(p, cr):

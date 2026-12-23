@@ -419,26 +419,24 @@ def _bombospino():
     def troppi(p, b, ev):
         if ev.dati["giocatore"] == b.controllore and b in p.creature():
             keyword.manda_al_cimitero(p, b)               # i vegetali contenuti si perdono con la capacità
-    return EffettiCarta(entra=lambda p, b: b.capacita.update(vegetali=5), inneschi={"eccesso_vegetali": troppi})
+    return EffettiCarta(capacita={"vegetali": 5}, inneschi={"eccesso_vegetali": troppi})
 
 
 @carta("Draghetto del frutteto")
 def _draghetto():
     def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"vegetali": 1}, "tipo": "speciale", "cumulativo": False}
         aggiungi_vegetali(p, cr.controllore, 2)
 
     def piu(p, cr, ev):
         if ev.dati["giocatore"] == cr.controllore and ev.dati["lane"] == cr.lane:
             ev.dati["mana"]["Botanico"] = ev.dati["mana"].get("Botanico", 0) + 1
-    return EffettiCarta(entra=entra, inneschi={"produzione_terreno": piu})
+    return EffettiCarta(mantenimento={"costo": {"vegetali": 1}, "tipo": "speciale", "cumulativo": False},
+                        entra=entra, inneschi={"produzione_terreno": piu})
 
 
 @carta("Spinomostro")
 def _spinomostro():
-    def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"vegetali": 1}, "tipo": "normale", "cumulativo": False}
-    return EffettiCarta(entra=entra)
+    return EffettiCarta(mantenimento={"costo": {"vegetali": 1}, "tipo": "normale", "cumulativo": False})
 
 
 @carta("Florucertola")
@@ -468,7 +466,8 @@ def _bolle():
 
 @carta(BOLLICINE)
 def _bollicine():
-    return EffettiCarta()
+    return EffettiCarta(attivate=[Attivata("mana", lambda p, b, v, s: aggiungi_mana(p, b.controllore, {"Botanico": 1}),
+                                           costo={"vegetali": 1}, rapida=True, di_mana=True)])
 
 
 @carta("Crescita disumana")
@@ -682,7 +681,7 @@ def _frassino():
 
 @carta(ABERRAZIONE)
 def _aberrazione():
-    return EffettiCarta()
+    return EffettiCarta(mantenimento={"costo": {"vegetali": 1}, "tipo": "speciale", "cumulativo": False})
 
 
 def _tempio_extra(p, g):

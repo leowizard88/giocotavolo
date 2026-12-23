@@ -1,6 +1,8 @@
 """Funzioni di supporto per i test."""
 from paesaggio.config import FormatoPartita
 from paesaggio.dati import carica_carte, percorso_carte_predefinito
+from paesaggio.regole import abilita
+from paesaggio.regole.pila import risolvi_cima
 from paesaggio.stato import Partita
 
 CARTE = carica_carte(percorso_carte_predefinito())
@@ -18,3 +20,9 @@ def mazzo_semplice(terreni=("Radura", "Campo agricolo")):
 
 def partita_vuota(seme=1, formato=None):
     return Partita.nuova(formato or FormatoPartita(), CARTE, seme=seme)
+
+
+def viaggia(p, g, cr, lane):
+    """Usa Viaggiare (7.39) e risolve l'abilità."""
+    abilita.usa_attivata(p, g, cr, "Viaggiare", scelte=lane)
+    risolvi_cima(p)

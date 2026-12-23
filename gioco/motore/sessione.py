@@ -726,6 +726,8 @@ class Sessione:
                 modo, su = a.scelte                                    # un effetto numerato sulla carta e il suo bersaglio
                 d["modo"] = {"testo": _frase(self.carte[d["carta"]].testo, modo)}
                 d["scelta"] = None if su is None else self._descrivi_scelta(p, su)
+            elif a.nome == "Viaggiare":                                    # la scelta è la lane: si tocca sul tavolo
+                d["lane"] = a.scelte
             elif a.scelte is not None:
                 d["scelta"] = self._descrivi_scelta(p, a.scelte)
                 if a.tipo == "attivata" and self._si_paga(p, a):

@@ -7,7 +7,7 @@ import paesaggio.carte.meccanico  # noqa: F401
 import paesaggio.carte.mente  # noqa: F401
 import paesaggio.carte.omini  # noqa: F401
 import paesaggio.carte.sangue  # noqa: F401
-from aiuti import CARTE, partita_vuota
+from aiuti import CARTE, partita_vuota, viaggia
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import abilita, campo, keyword
@@ -370,7 +370,7 @@ def test_omino_di_cristallo_se_rifiuti_non_sacrifica_e_non_vale_per_non_omini():
 def test_omino_fantasma_viaggia():
     p = base("Praterie")
     f = crea(p, 0, 0, "Omino fantasma")
-    keyword.viaggia(p, 0, f, 2)
+    viaggia(p, 0, f, 2)
     assert f.lane == 2
 
 

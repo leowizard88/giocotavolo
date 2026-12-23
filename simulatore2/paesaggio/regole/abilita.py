@@ -188,6 +188,11 @@ def _risveglio():
 
 
 ATTIVATE_DI_KEYWORD["Risveglio"] = _risveglio()
+# Regola 7.39: senza un momento indicato si usa quando si vuole, anche nel turno avversario (6.3), e anche da coperta (4.21).
+ATTIVATE_DI_KEYWORD["Viaggiare"] = Attivata(
+    "Viaggiare", lambda p, cr, voce, lane: keyword.viaggia(p, cr, lane), rapida=True, una_volta_per_turno=True,
+    valida=lambda p, g, cr, bersagli, lane: lane in keyword.lane_viaggio(p, cr),
+    scelte_possibili=lambda p, g, cr: keyword.lane_viaggio(p, cr))
 
 
 def scegli(p, g, tema, opzioni):

@@ -56,7 +56,13 @@ class EffettiCarta:
     inneschi: dict = field(default_factory=dict)          # tipo_evento -> (p, oggetto, evento)
     attivate: list = field(default_factory=list)
     continui: list = field(default_factory=list)
-    mantenimento: object = None                           # dict {costo, tipo, cumulativo} per 7.19
+    # Ciò che una creatura ha per il solo fatto di essere quella carta, non per un Innesco d'entrata: lo prende entrando
+    # in campo e anche diventando quella carta (7.38), e lo perde diventandone un'altra.
+    mantenimento: dict = None                             # {costo, tipo, cumulativo} per 7.19
+    capacita: dict = field(default_factory=dict)          # vegetali o ingranaggi che contiene (3.10, 3.11)
+    keyword: frozenset = frozenset()                      # divieti scritti per esteso, per esempio "Solo difendere"
+    ferma: bool = False                                   # non entra e non esce da una Struttura con lo spostamento del
+                                                          # turno (4.20): la muovono solo gli effetti di altre carte
     condizione_gioco: object = None                       # (p, g) -> bool
     costo_aggiuntivo: object = None                       # (p, g, carta) -> costo extra
     non_bersaglio_di: tuple = ()                          # tipi di carta che non possono prendere questa come bersaglio
@@ -110,6 +116,30 @@ def effetti_di(nome, carte=None):
         if c is not None and c.tipo == "Creatura" and c.solo_keyword:
             return _VUOTI
     raise CartaNonImplementata(f"{nome}: nessun effetto registrato")
+
+
+def prendi_caratteristiche(cr):
+    """La creatura prende il mantenimento, i contenitori e i divieti scritti sulla sua carta."""
+    e = _EFFETTI.get(cr.carta.nome, _VUOTI)
+    if e.mantenimento:
+        cr.dati["mantenimento"] = dict(e.mantenimento)
+    cr.capacita.update(e.capacita)
+    cr.keyword |= e.keyword
+
+
+def perdi_caratteristiche(cr):
+    """L'inverso, un attimo prima di diventare un'altra carta (7.38)."""
+    e = _EFFETTI.get(cr.carta.nome, _VUOTI)
+    if e.mantenimento:
+        cr.dati.pop("mantenimento", None)
+    for risorsa in e.capacita:
+        cr.capacita.pop(risorsa, None)
+    cr.keyword -= e.keyword
+
+
+def e_ferma(carta):
+    """Se la muovono solo gli effetti di altre carte."""
+    return _EFFETTI.get(carta.nome, _VUOTI).ferma
 
 
 def carte_implementate(carte):

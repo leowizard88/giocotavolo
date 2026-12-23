@@ -17,7 +17,7 @@ from .regole.preparazione import controlla_fine
 @dataclass(frozen=True)
 class Azione:
     """tipo: passa, terreno, gioca (creatura, Struttura, Magia), trappola, incantesimo, ciclo, copri, scopri,
-    viaggia, attivata, solace, esilio, attacco, pesca_pagata, conoscenza.
+    attivata, solace, esilio, attacco, pesca_pagata, conoscenza.
     carta: nome della carta in mano (o nel cimitero/esilio); uid: l'oggetto in campo che agisce;
     bersagli: uid (int), ("g", giocatore), ("v", posizione nella pila), ("c", giocatore, nome) per una carta in un
     cimitero; scelte: scelta per l'abilità;
@@ -44,7 +44,7 @@ PASSA = Azione("passa")
 
 # Regola 6.2: nome della regola di riferimento per ogni tipo di azione (per il registro).
 REGOLA = {"passa": "2.2", "terreno": "4.2", "gioca": "6.2", "trappola": "6.14", "incantesimo": "6.13",
-          "ciclo": "6.19", "copri": "4.20", "scopri": "4.20", "viaggia": "7.39", "attivata": "6.4",
+          "ciclo": "6.19", "copri": "4.20", "scopri": "4.20", "attivata": "6.4",
           "solace": "7.33", "esilio": "6.2", "pesca_pagata": "2.6", "conoscenza": "3.13", "attacco": "5.6", "difesa": "5.8"}
 
 
@@ -306,16 +306,14 @@ def _azioni_campo(p, g, res):
     gio = p.giocatori[g]
     for ln in gio.lane:
         for cr in ln.creature:
+            if campo.perche_non_si_muove(cr):
+                continue
             if cr.coperta_da is None:
                 for s in ln.strutture:
                     if len(s.coperte) < s.capienza:
                         res.append(Azione("copri", uid=cr.uid, bersagli=(s.uid,)))
             else:
                 res.append(Azione("scopri", uid=cr.uid))
-            if keyword.ha_keyword(cr, "Viaggiare") and cr.coperta_da is None:
-                for lane in campo.lane_legali(p, g, cr.carta):
-                    if lane != cr.lane:
-                        res.append(Azione("viaggia", uid=cr.uid, lane=lane))
     _azioni_attivate(p, g, res, rapide=False)
 
 
@@ -523,8 +521,6 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
         campo.copri(p, g, _decodifica(p, azione.uid), _decodifica(p, azione.bersagli[0]))
     elif t == "scopri":
         campo.scopri(p, g, _decodifica(p, azione.uid))
-    elif t == "viaggia":
-        keyword.viaggia(p, g, _decodifica(p, azione.uid), azione.lane)
     elif t == "attivata":
         o = _decodifica(p, azione.uid)
         abilita.usa_attivata(p, g, o, azione.nome, [_decodifica(p, b) for b in azione.bersagli],

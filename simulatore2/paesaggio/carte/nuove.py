@@ -29,9 +29,7 @@ def _pos_trappola(p, t):
     return None, None
 
 
-def _mantenimento_ingranaggi(p, o):
-    """Regola 7.19: mantenimento normale di 1 ingranaggio."""
-    o.dati["mantenimento"] = {"costo": {"ingranaggi": 1}, "tipo": "normale", "cumulativo": False}
+UN_INGRANAGGIO = {"costo": {"ingranaggi": 1}, "tipo": "normale", "cumulativo": False}      # 7.19
 
 
 @carta(FRAMMENTO)
@@ -96,15 +94,14 @@ def _areoplanino():
 
 @carta("Donna di latta")
 def _donna():
-    return EffettiCarta(entra=_mantenimento_ingranaggi, muore=lambda p, cr: aggiungi_ingranaggi(p, cr.controllore, 3))
+    return EffettiCarta(mantenimento=UN_INGRANAGGIO, muore=lambda p, cr: aggiungi_ingranaggi(p, cr.controllore, 3))
 
 
 @carta("Singolo bestione frammentario")
 def _bestione():
     def entra(p, cr):
-        _mantenimento_ingranaggi(p, cr)
         aggiungi_ingranaggi(p, cr.controllore, 1)
-    return EffettiCarta(entra=entra,
+    return EffettiCarta(mantenimento=UN_INGRANAGGIO, entra=entra,
                         lascia=lambda p, cr: abilita.crea_token_oggetto(p, cr.controllore, p.carte[FRAMMENTO]))
 
 

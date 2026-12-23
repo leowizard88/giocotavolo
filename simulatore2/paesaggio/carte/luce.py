@@ -42,7 +42,7 @@ def _angelus():
 
     def cure(p, o, g, fonte):
         return g == o.controllore and "Luce" in identita_di(fonte)
-    return EffettiCarta(entra=lambda p, cr: cr.keyword.add("Solo difendere"), vittoria=vittoria,
+    return EffettiCarta(keyword=frozenset({"Solo difendere"}), vittoria=vittoria,
                         inneschi={"vita_persa": previeni}, cure_invertite=cure)
 
 
@@ -64,9 +64,6 @@ def _urlatore():
 
 @carta("Akranos sovrano dei cieli")
 def _akranos():
-    def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"Luce": 1}, "tipo": "normale", "cumulativo": True}
-
     def attacca(p, ak, ev):
         if ev.dati["attaccante"] is not ak or ev.dati["secondo"]:
             return
@@ -78,7 +75,8 @@ def _akranos():
 
     def muore(p, cr):
         guadagna_vita(p, cr.controllore, 6, cr)
-    return EffettiCarta(entra=entra, muore=muore, inneschi={"attacco_dichiarato": attacca})
+    return EffettiCarta(mantenimento={"costo": {"Luce": 1}, "tipo": "normale", "cumulativo": True},
+                        muore=muore, inneschi={"attacco_dichiarato": attacca})
 
 
 # ---- Magie ------------------------------------------------------------------------------

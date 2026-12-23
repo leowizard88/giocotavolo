@@ -278,7 +278,9 @@ def entra_creatura(p, g, carta, lane, token=False, keyword=()):
         if not token:
             p.giocatori[g].cimitero.append(carta)
         return None
+    from ..carte.registro import prendi_caratteristiche
     cr = p.metti_creatura(g, lane, carta, token=token)
+    prendi_caratteristiche(cr)
     cr.keyword.update(keyword)
     emetti(p, Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr}))
     return cr
@@ -442,6 +444,8 @@ def copri(p, g, cr, s, gratis=False):
     fare) non è un'azione del giocatore e vale in qualunque fase."""
     if not gratis:
         _proprio_turno(p, g, "4.20")
+        if perche_non_si_muove(cr):
+            raise AzioneIllegale(perche_non_si_muove(cr))
     if cr.controllore != g or s.controllore != g:
         raise AzioneIllegale("4.20: solo una propria creatura in una propria Struttura")
     if "Imprigionata" in cr.stati:
@@ -462,28 +466,28 @@ def copri(p, g, cr, s, gratis=False):
     emetti(p, Evento("creatura_coperta", {"creatura": cr, "struttura": s}))
 
 
-def scopri(p, g, cr):
-    """Regola 4.20: uscire scoperta nella stessa lane."""
-    _proprio_turno(p, g, "4.20")
-    if cr.controllore != g:
-        raise AzioneIllegale("4.20: solo una propria creatura")
-    if cr.coperta_da is None:
-        raise AzioneIllegale(f"4.20: {cr.carta.nome} non è coperta")
+def perche_non_si_muove(cr):
+    """Una creatura che solo gli effetti di altre carte spostano non usa lo spostamento del turno (4.20)."""
+    from ..carte.registro import e_ferma
+    return f"4.20: {cr.carta.nome} può essere spostato solo da effetti di altre carte" if e_ferma(cr.carta) else None
+
+
+def perche_non_esce(p, cr):
+    """Regole 7.12, 7.25 e 7.36: il motivo per cui una creatura coperta non può uscire di sua volontà, oppure None."""
     if "Imprigionata" in cr.stati:
-        raise AzioneIllegale(f"7.12: {cr.carta.nome} è Imprigionata e non esce da una Struttura")
+        return f"7.12: {cr.carta.nome} è Imprigionata e non esce da una Struttura"
+    s, passati = p.trova(cr.coperta_da), cr.dati.get("turni_coperta", 0)
+    if s.dati.get("patto") and passati < 3:
+        return f"7.25: {cr.carta.nome} non esce dal patto prima di 3 turni coperta ({passati})"
+    if s.dati.get("studia") and passati < 2:
+        return f"7.36: {cr.carta.nome} non esce prima di 2 turni di studio ({passati})"
+    return None
+
+
+def esce(p, cr):
+    """Uscita voluta, con lo spostamento del turno o con Viaggiare: chiude il patto (7.25) e lo studio (7.36)."""
     s = p.trova(cr.coperta_da)
-    passati = cr.dati.get("turni_coperta", 0)
     patto, studia = s.dati.get("patto"), s.dati.get("studia")
-    if patto and passati < 3:
-        raise AzioneIllegale(f"7.25: {cr.carta.nome} non esce dal patto prima di 3 turni coperta ({passati})")
-    if studia and passati < 2:
-        raise AzioneIllegale(f"7.36: {cr.carta.nome} non esce prima di 2 turni di studio ({passati})")
-    depressa = "Depressa" in cr.stati
-    if depressa and not puo_pagare(p, g, cr.carta.costo):
-        raise AzioneIllegale(f"7.3: {cr.carta.nome} è Depressa: per uscire deve pagare di nuovo il costo")
-    usa_spostamento(p, g)
-    if depressa:
-        paga(p, g, cr.carta.costo)
     scopri_forzata(p, cr)
     if patto:                                      # 7.25: vita massima -1 (minimo 1), la vita attuale non cresce
         if vita_massima(cr) > 1:
@@ -492,6 +496,25 @@ def scopri(p, g, cr):
     if studia:                                     # 7.36
         cr.stati.add("Studiata")
     emetti(p, Evento("creatura_scoperta", {"creatura": cr, "struttura": s, "studio": bool(studia)}))
+
+
+def scopri(p, g, cr):
+    """Regola 4.20: uscire scoperta nella stessa lane."""
+    _proprio_turno(p, g, "4.20")
+    if cr.controllore != g:
+        raise AzioneIllegale("4.20: solo una propria creatura")
+    if cr.coperta_da is None:
+        raise AzioneIllegale(f"4.20: {cr.carta.nome} non è coperta")
+    motivo = perche_non_si_muove(cr) or perche_non_esce(p, cr)
+    if motivo:
+        raise AzioneIllegale(motivo)
+    depressa = "Depressa" in cr.stati
+    if depressa and not puo_pagare(p, g, cr.carta.costo):
+        raise AzioneIllegale(f"7.3: {cr.carta.nome} è Depressa: per uscire deve pagare di nuovo il costo")
+    usa_spostamento(p, g)
+    if depressa:
+        paga(p, g, cr.carta.costo)
+    esce(p, cr)
 
 
 def creature_scoperte(p, g=None):

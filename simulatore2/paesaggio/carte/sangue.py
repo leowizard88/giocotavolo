@@ -231,7 +231,7 @@ def _fumatore():
 def _muro():
     def muore(p, cr):
         guadagna_vita(p, cr.controllore, 2, cr)
-    return EffettiCarta(entra=lambda p, cr: cr.keyword.add("Solo difendere"), muore=muore)
+    return EffettiCarta(keyword=frozenset({"Solo difendere"}), muore=muore)
 
 
 @carta("Zombo")

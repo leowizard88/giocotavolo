@@ -527,17 +527,6 @@ def _mantenimenti(p, g, tipo):
 
 # ---- Abilità: Sigilla, Solace, Upgrade, Viaggiare (Risveglio è in abilita.py) ----
 
-def _abilita_ok(p, g, cr, nome, regola):
-    if not ha_keyword(cr, nome):
-        raise AzioneIllegale(f"{regola}: {cr.carta.nome} non ha {nome}")
-    if cr.controllore != g:
-        raise AzioneIllegale(f"{regola}: {nome} si usa solo su una propria creatura")
-    if "Imprigionata" in cr.stati:
-        raise AzioneIllegale(f"7.12: {cr.carta.nome} è Imprigionata e non usa abilità attivate")
-    if "Sospesa" in cr.stati:
-        raise AzioneIllegale(f"7.35: {cr.carta.nome} è Sospesa e non usa abilità attivate")
-
-
 def sigilla(p, g, carta, lane, sacrificio):
     """Regola 7.32: rievoca la creatura dal cimitero in quella lane pagando 2 mana Sangue e sacrificando una
     creatura che si controlla. Se gli inneschi del sacrificio tolgono la carta dal cimitero, non torna niente."""
@@ -580,22 +569,30 @@ def upgrade(p, g, cr, nuova, ingranaggi, richiede=None):
 
 def trasforma(p, cr, nuova):
     """Regola 7.38: la creatura diventa un'altra carta e conserva lane, copertura, counter e danno."""
+    from ..carte.registro import perdi_caratteristiche, prendi_caratteristiche
+    perdi_caratteristiche(cr)
     cr.carta = nuova
     cr.stati |= nuova.stati_stampati
+    prendi_caratteristiche(cr)
     emetti(p, Evento("upgrade", {"creatura": cr}))
 
 
-def viaggia(p, g, cr, lane):
-    """Regola 7.39: una volta per turno la creatura si sposta in un'altra lane legale e si scopre, senza
-    consumare lo spostamento del turno."""
-    _abilita_ok(p, g, cr, "Viaggiare", "7.39")
-    chiave = (p.turno, ("viaggiare", cr.uid))
-    if chiave in p.usi_turno:
-        raise AzioneIllegale("7.39: Viaggiare si usa una volta per turno")
-    if lane == cr.lane or lane not in campo.lane_legali(p, g, cr.carta):
-        raise AzioneIllegale(f"7.39: la lane {lane + 1} non è una lane legale diversa")
-    p.usi_turno.add(chiave)
-    campo.scopri_forzata(p, cr)
+def lane_viaggio(p, cr):
+    """Regola 7.39: le lane dove la creatura può passare con Viaggiare. Da coperta serve che possa uscire: Depressa no,
+    perché uscirebbe solo pagando il costo e usando lo spostamento (7.3)."""
+    if cr.coperta_da is not None and ("Depressa" in cr.stati or campo.perche_non_esce(p, cr)):
+        return []
+    return [i for i in campo.lane_legali(p, cr.controllore, cr.carta) if i != cr.lane]
+
+
+def viaggia(p, cr, lane):
+    """Regola 7.39: la creatura passa in quella lane e si scopre, senza consumare lo spostamento del turno. Se intanto
+    non può più farlo, non succede niente."""
+    g = cr.controllore
+    if p.trova(cr.uid) is not cr or lane not in lane_viaggio(p, cr):
+        return
+    if cr.coperta_da is not None:
+        campo.esce(p, cr)
     if cr not in p.giocatori[g].lane[cr.lane].creature:      # uscendo dalla Struttura un innesco l'ha tolta o spostata
         return
     p.giocatori[g].lane[cr.lane].creature.remove(cr)

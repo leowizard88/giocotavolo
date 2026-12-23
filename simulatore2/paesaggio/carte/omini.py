@@ -247,12 +247,9 @@ def _pazzo():
 
 @carta(OMINO_DEL_BENE)
 def _del_bene():
-    def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}
-
     def muore(p, cr):
         _cerca_e_metti(p, cr.controllore, lambda c: c.nome == OMINO_DEL_MALE)
-    return EffettiCarta(entra=entra, muore=muore)
+    return EffettiCarta(mantenimento={"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}, muore=muore)
 
 
 @carta("Re omino")

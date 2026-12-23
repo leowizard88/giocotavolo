@@ -396,14 +396,12 @@ def _rubino():
 
 @carta("Golem schizofrenico")
 def _golem():
-    def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"Generico": 1}, "tipo": "normale", "cumulativo": False}
-
     def letale(p, cr, ev):
         b = ev.dati["bersaglio"]
         if ev.dati["fonte"] is cr and isinstance(b, CreaturaInCampo) and campo.vita_massima(b) - b.danno <= 0:
             espandi_conoscenza(p, cr.controllore)
-    return EffettiCarta(entra=entra, inneschi={"danno_inflitto": letale})
+    return EffettiCarta(mantenimento={"costo": {"Generico": 1}, "tipo": "normale", "cumulativo": False},
+                        inneschi={"danno_inflitto": letale})
 
 
 @carta("Torturatore di Valdiria")
@@ -862,12 +860,9 @@ def _omino(cr):
 
 @carta("Omino del male")
 def _omino_del_male():
-    def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}
-
     def muore(p, cr):
         _cerca_e_metti(p, cr.controllore, lambda c: c.nome == "Omino del bene")
-    return EffettiCarta(entra=entra, muore=muore)
+    return EffettiCarta(mantenimento={"costo": {"vita": 1}, "tipo": "normale", "cumulativo": False}, muore=muore)
 
 
 def _costo_sacrifica_omini(n, somma):
@@ -1051,9 +1046,6 @@ def _vegefabbrica():
 
 @carta("Florastasia Papvonka")
 def _florastasia():
-    def entra(p, cr):
-        cr.dati["mantenimento"] = {"costo": {"vegetali": 2}, "tipo": "speciale", "cumulativo": False}
-
     def stat(p, f, cr):
         if cr is f:
             n = p.giocatori[f.controllore].vegetali
@@ -1067,7 +1059,8 @@ def _florastasia():
         cr = ev.dati["creatura"]
         if cr is not f and cr.controllore == f.controllore and cr.coperta_da is None:
             keyword.ottieni_rinvigorisci(p, f.controllore)
-    return EffettiCarta(entra=entra, continui=[Modificatore(stat), Modificatore(incorruttibile)],
+    return EffettiCarta(mantenimento={"costo": {"vegetali": 2}, "tipo": "speciale", "cumulativo": False},
+                        continui=[Modificatore(stat), Modificatore(incorruttibile)],
                         muore=lambda p, cr: keyword.ottieni_rinvigorisci(p, cr.controllore),
                         inneschi={"creatura_al_cimitero": rinvigorisci})
 
@@ -1136,6 +1129,8 @@ def _duplodiota():
         cr = ev.dati["creatura"]
         if cr.controllore == d.controllore:
             return
+        # I token non contano: è una divergenza aperta dal testo. Contandoli raddoppiano a ogni morte e 16 partite su 200
+        # si fermano per un ciclo infinito, con quasi 500 Duplodiota in campo. Decide l'autore.
         presenti = ev.dati.setdefault("duplo_snapshot", {x.uid for x in p.creature()
                                                           if x.carta.nome == "Duplodiota" and not x.token})
         if d.uid in presenti and p.trova(d.uid) is d:

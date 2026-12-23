@@ -5,7 +5,7 @@ import paesaggio.carte.botanico  # noqa: F401
 import paesaggio.carte.luce  # noqa: F401
 import paesaggio.carte.mente  # noqa: F401
 import paesaggio.carte.sangue  # noqa: F401
-from aiuti import CARTE, partita_vuota
+from aiuti import CARTE, partita_vuota, viaggia
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import abilita, campo, keyword
@@ -217,10 +217,10 @@ def test_akranos_e_leggendaria_una_sola_copia_in_campo():
 def test_akranos_viaggiare_sposta_e_scopre_una_volta_per_turno():
     p = base()
     ak = crea(p, 0, 0, "Akranos sovrano dei cieli")
-    keyword.viaggia(p, 0, ak, 2)
+    viaggia(p, 0, ak, 2)
     assert ak.lane == 2
     with pytest.raises(AzioneIllegale):
-        keyword.viaggia(p, 0, ak, 1)
+        viaggia(p, 0, ak, 1)
 
 
 def test_akranos_impazzira_rende_indistruttibile_una_leggendaria_fino_a_fine_turno():

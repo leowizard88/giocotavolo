@@ -1,7 +1,7 @@
 """Sezione 7, blocco C: keyword di risorse, mazzo, lane e azioni."""
 import pytest
 
-from aiuti import CARTE, partita_vuota
+from aiuti import CARTE, partita_vuota, viaggia
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
 from paesaggio.carte import tutte  # noqa: F401
@@ -631,29 +631,29 @@ def test_7_39_viaggiare_una_volta_per_turno_senza_spostamento():
     p = base()
     cr = crea(p, 0, 0)
     cr.keyword.add("Viaggiare")
-    keyword.viaggia(p, 0, cr, 2)
+    viaggia(p, 0, cr, 2)
     assert cr.lane == 2 and not p.giocatori[0].spostamento_usato
-    with pytest.raises(AzioneIllegale, match="7.39"):
-        keyword.viaggia(p, 0, cr, 1)
+    with pytest.raises(AzioneIllegale, match="Viaggiare"):
+        viaggia(p, 0, cr, 1)
     p.turno += 2
-    keyword.viaggia(p, 0, cr, 1)
+    viaggia(p, 0, cr, 1)
     assert cr.lane == 1
 
 
 def test_7_39_viaggiare_si_scopre_e_serve_la_keyword_e_la_lane_legale():
     p = base()
     cr = crea(p, 0, 0)
-    with pytest.raises(AzioneIllegale, match="7.39"):
-        keyword.viaggia(p, 0, cr, 1)
+    with pytest.raises(AzioneIllegale, match="Viaggiare"):
+        viaggia(p, 0, cr, 1)
     cr.keyword.add("Viaggiare")
     s = p.metti_struttura(0, 0, CARTE["Granaio"])
     s.coperte.append(cr)
     cr.coperta_da = s.uid
-    keyword.viaggia(p, 0, cr, 1)
+    viaggia(p, 0, cr, 1)
     assert cr.coperta_da is None and cr in p.giocatori[0].lane[1].creature
     assert cr not in p.giocatori[0].lane[0].creature
-    with pytest.raises(AzioneIllegale, match="7.39"):
-        keyword.viaggia(p, 0, cr, 1)
+    with pytest.raises(AzioneIllegale, match="Viaggiare"):
+        viaggia(p, 0, cr, 1)
 
 
 def test_7_39_viaggiare_imprigionata_no():
@@ -662,4 +662,4 @@ def test_7_39_viaggiare_imprigionata_no():
     cr.keyword.add("Viaggiare")
     cr.stati.add("Imprigionata")
     with pytest.raises(AzioneIllegale, match="7.12"):
-        keyword.viaggia(p, 0, cr, 1)
+        viaggia(p, 0, cr, 1)

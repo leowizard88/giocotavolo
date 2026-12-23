@@ -1,7 +1,7 @@
 """Task 54: le 33 carte approvate il 22 dicembre e i loro 3 token, una prova (o più) per ogni frase del testo."""
 import pytest
 
-from aiuti import CARTE, partita_vuota
+from aiuti import CARTE, partita_vuota, viaggia
 from paesaggio.azioni import Azione, applica, azioni_legali
 from paesaggio.carte import tutte  # noqa: F401
 from paesaggio.errori import AzioneIllegale
@@ -266,7 +266,7 @@ def test_drugo_viaggia_e_ha_salute_quando_e_coperto():
     p = tavolo()
     cr = crea(p, 0, 0, "Drugo")
     assert {"Viaggiare", "Salute"} <= cr.carta.keyword_stampate
-    keyword.viaggia(p, 0, cr, 2)
+    viaggia(p, 0, cr, 2)
     cr.danno = 1
     emetti(p, Evento("fine_turno", {"giocatore": 0}))
     assert cr.lane == 2 and cr.danno == 1
@@ -341,8 +341,8 @@ def test_poste_comunali_da_viaggiare_alle_scoperte_della_lane():
     terreno(p, 0, 0, "Poste comunali")
     qui, altrove, suo = crea(p, 0, 0, "Omino di cavi"), crea(p, 0, 1, "Omino di cavi"), crea(p, 1, 0, "Omino di cavi")
     assert [keyword.ha_keyword(c, "Viaggiare") for c in (qui, altrove, suo)] == [True, False, False]
-    assert {a.lane for a in azioni_legali(p, 0) if a.tipo == "viaggia" and a.uid == qui.uid} == {1, 2}
-    keyword.viaggia(p, 0, qui, 1)
+    assert {a.scelte for a in azioni_legali(p, 0) if a.nome == "Viaggiare" and a.uid == qui.uid} == {1, 2}
+    viaggia(p, 0, qui, 1)
     assert not keyword.ha_keyword(qui, "Viaggiare")
 
 

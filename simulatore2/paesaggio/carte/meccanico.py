@@ -239,7 +239,7 @@ def _mk2():
 
 @carta(ROTTAMI)
 def _rottami():
-    return EffettiCarta()
+    return EffettiCarta(ferma=True)
 
 
 # ---- Magie ----------------------------------------------------------------------------------

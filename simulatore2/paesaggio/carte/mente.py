@@ -233,18 +233,7 @@ def _stregone():
 
 @carta("Studioso generico")
 def _studioso():
-    def viaggia(p, cr, voce, scelte):
-        try:
-            keyword.viaggia(p, cr.controllore, cr, scelte)
-        except keyword.AzioneIllegale:
-            pass                                          # la lane scelta non era legale: l'abilità non ha effetto
-
-    def disponibile(p, cr):
-        return (p.turno, ("viaggiare", cr.uid)) not in p.usi_turno
-    return EffettiCarta(attivate=[Attivata("viaggia", viaggia, condizione=disponibile, rapida=True,
-                                           valida=lambda p, g, cr, b, s: isinstance(s, int),
-                                           scelte_possibili=lambda p, g, cr: [
-                                               i for i in campo.lane_legali(p, g, cr.carta) if i != cr.lane])])
+    return EffettiCarta()                                  # Viaggiare è la keyword stampata (7.39)
 
 
 # ---- Magie ----------------------------------------------------------------------------------

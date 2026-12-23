@@ -3,7 +3,7 @@ import pytest
 
 import paesaggio.carte.botanico  # noqa: F401
 import paesaggio.carte.mente  # noqa: F401
-from aiuti import CARTE, partita_vuota
+from aiuti import CARTE, partita_vuota, viaggia
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import abilita, campo, keyword
@@ -429,11 +429,10 @@ def test_stregone_della_solitudine_solo_la_prima_pesca_del_turno():
 def test_studioso_generico_viaggiare_una_volta_per_turno():
     p = base()
     cr = crea(p, 0, 0, "Studioso generico")
-    abilita.usa_attivata(p, 0, cr, "viaggia", scelte=2)
-    risolvi_cima(p)
+    viaggia(p, 0, cr, 2)
     assert cr.lane == 2
     with pytest.raises(AzioneIllegale):
-        abilita.usa_attivata(p, 0, cr, "viaggia", scelte=1)
+        viaggia(p, 0, cr, 1)
 
 
 # ---- Magie -------------------------------------------------------------------------------
