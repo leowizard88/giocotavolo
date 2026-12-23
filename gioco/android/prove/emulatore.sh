@@ -2,6 +2,8 @@
 # Accende un telefono Android emulato sulle macchine Linux di GitHub e aspetta che sia pronto
 set -euo pipefail
 SDK=${ANDROID_HOME:?}; export PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH"; immagine="system-images;android-35;google_apis;x86_64"
+# i passi seguenti della prova usano adb
+[ -z "${GITHUB_PATH:-}" ] || echo "$SDK/platform-tools" >> "$GITHUB_PATH"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 (yes || true) | sdkmanager --licenses > /dev/null 2>&1 || true; sdkmanager --install emulator platform-tools "$immagine" > /dev/null
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; echo no | avdmanager create avd -n telefono -k "$immagine" -d pixel_6 --force > /dev/null
