@@ -13,7 +13,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm i --no-save --prefix sonda playwright@1.56.1
-      - run: npx --prefix sonda playwright install chromium
+      - run: npm i --no-save --prefix sonda playwright-core@1.56.1
       - run: node gioco/web/sonda-rete.mjs
-        env: { PLAYWRIGHT: '${{ github.workspace }}/sonda/node_modules/playwright/index.js' }
+        env: { PLAYWRIGHT: '${{ github.workspace }}/sonda/node_modules/playwright-core/index.js' }

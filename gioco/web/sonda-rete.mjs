@@ -8,7 +8,7 @@ const PONTI = {
   'peerjs us': { urls: 'turn:us-0.turn.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
   'peerjs eu tcp': { urls: 'turn:eu-0.turn.peerjs.com:3478?transport=tcp', username: 'peerjs', credential: 'peerjsp' },
 };
-const b = await chromium.launch(), p = await b.newPage(); await p.goto('about:blank');
+const b = await chromium.launch(process.env.PLAYWRIGHT ? { channel: 'chrome' } : {}), p = await b.newPage(); await p.goto('about:blank');
 for (const [nome, ponte] of Object.entries(PONTI)) {
   const r = await p.evaluate(async (ponte) => {
     const c = ponte ? { iceServers: [ponte], iceTransportPolicy: 'relay' } : { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }, a = new RTCPeerConnection(c), z = new RTCPeerConnection(c), t = performance.now(), visti = new Set(), guai = new Set();
