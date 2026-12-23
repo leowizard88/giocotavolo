@@ -1,5 +1,14 @@
 [
   {
+    "versione": "1.0.3",
+    "data": "2026-12-23",
+    "voci": [
+      "Quando crei un mazzo e passi sopra una carta, accanto vedi anche le carte che ne nascono: token, Upgrade, trasformazioni ed evocazioni speciali, fino all’ultima forma.",
+      "Le loro parole chiave sono spiegate insieme a quelle della carta madre.",
+      "Cercando il nome di un token o di un’evoluzione trovi la carta che li mette in campo."
+    ]
+  },
+  {
     "versione": "1.0.2",
     "data": "2026-12-23",
     "voci": [
