@@ -290,7 +290,8 @@ def puo_giocare(p, g, carta):
 
 def riduzione_costo(p, g, carta):
     """Mana generico in meno per la carta che g sta giocando, dalle carte in campo (si cumula)."""
-    tot = 0
+    gio = p.giocatori[g]
+    tot = 1 if gio.sconti.get(carta.nome) and carta in gio.mano else 0         # Bisturi di mana
     for o in _oggetti_in_campo(p):
         e = _EFFETTI.get(o.carta.nome)
         if e is not None and e.riduzione_costo is not None and o.controllore == g \

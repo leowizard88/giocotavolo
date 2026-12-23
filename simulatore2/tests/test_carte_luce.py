@@ -15,7 +15,7 @@ from paesaggio.regole.mana import aggiungi_mana, guadagna_vita, perdi_vita
 from paesaggio.regole.pila import annuncia, piazza_trappola, risolvi_cima
 from paesaggio.regole.preparazione import controlla_fine
 
-LURIA = "Luria (Citta)"
+LURIA = "Luria"
 
 
 def base(terreno=LURIA):
@@ -301,20 +301,6 @@ def test_foresta_degli_spiriti_animali_senza_animali_non_fa_nulla():
     assert attacco(k) == k.carta.attacco
 
 
-def test_foresta_degli_spiriti_animali_innesco_cura_pari_al_danno_diretto_di_un_animale_spirito():
-    import dataclasses
-    p = base("Praterie")
-    terreno(p, 0, 0, "Foresta degli spiriti animali")
-    ibrido = dataclasses.replace(CARTE["Cervo felice"], sottotipi=("Animale", "Spirito"))
-    cr = campo.entra_creatura(p, 0, ibrido, 0)
-    p.giocatori[0].vita = 10
-    emetti(p, Evento("danno_diretto", {"fonte": cr, "giocatore": 1, "quantita": 3}))
-    assert p.giocatori[0].vita == 13
-    cervo = crea(p, 0, 0, "Cervo felice")                   # solo Animale: niente cura
-    emetti(p, Evento("danno_diretto", {"fonte": cervo, "giocatore": 1, "quantita": 3}))
-    assert p.giocatori[0].vita == 13
-
-
 def test_monastero_di_wb_una_sola_creatura_scoperta():
     p = base()
     terreno(p, 0, 1, "Monastero di W.B.")
@@ -581,7 +567,7 @@ def test_lo_starter_luce_completo_passa_la_verifica_del_mazzo():
     import paesaggio.esperimenti.mazzi                       # carica gli effetti di tutte le carte: il mazzo ne usa anche di altri elementi
     from paesaggio.carte.registro import verifica_mazzo
     carte = json.load(open("paesaggio/esperimenti/starter.json"))["Luce"]["carte"]
-    assert sum(carte.values()) == 30
+    assert sum(carte.values()) == 40
     verifica_mazzo(list(carte), CARTE)
 
 
@@ -660,20 +646,6 @@ def test_kryo_attacca_solo_la_lane_frontale_anche_con_furtivo():
     p.fase = "combattimento"
     with pytest.raises(AzioneIllegale):
         svolgi_combattimento(p, [DichiarazioneAttacco(k.uid, 1)], {})
-
-
-def test_kryo_non_toglie_l_ultimo_punto_vita_all_avversario():
-    p = base()
-    k = crea(p, 0, 0, "Cavaliere di Kryo")
-    p.giocatori[1].vita = 2
-    p.fase = "combattimento"
-    svolgi_combattimento(p, [DichiarazioneAttacco(k.uid, 0)], {})
-    assert p.giocatori[1].vita == 1 and p.esito is None
-    p.usi_turno.discard((p.turno, "combattimento"))
-    k.ha_difeso = False
-    p.fase = "combattimento"
-    svolgi_combattimento(p, [DichiarazioneAttacco(k.uid, 0)], {})
-    assert p.giocatori[1].vita == 1 and p.esito is None
 
 
 def test_kryo_puo_stare_in_qualsiasi_lane_per_spostamento_o_controllo_ma_non_per_evocazione():

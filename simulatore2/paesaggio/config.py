@@ -5,7 +5,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class FormatoPartita:
     vita: int = 22               # 1.6
-    carte_mazzo: int = 30        # 1.4
+    carte_mazzo: int = 40        # 1.4
     mano: int = 5                # 1.7
     extra_secondo: int = 1       # 1.7
     primo_pesca: bool = True     # 1.8

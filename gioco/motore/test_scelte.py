@@ -370,11 +370,12 @@ def test_7_40_chi_e_attaccato_da_una_creatura_educata_sceglie_se_annullare(paga)
 
 
 def test_un_pagamento_che_non_e_un_mantenimento_lo_dice():
-    """Multa mentale chiede 1 mana a chi pesca: non è il suo mantenimento, e se non si paga non va al cimitero."""
+    """Multa mentale chiede 1 mana a chi pesca una seconda carta nel turno: non è il suo mantenimento, e se non si paga non va al cimitero."""
     from paesaggio.regole.mana import aggiungi_mana
     s, g = tavolo("secondaria")
     o = abilita.crea_token_oggetto(s.p, 1 - g, s.carte["Multa mentale"])
     aggiungi_mana(s.p, g, {"Mente": 5})
+    s.p.giocatori[g].pescate_turno = (s.p.turno, 1)                     # la prima carta di ogni turno è libera
     d = parti(s)
     a = next(a for a in d["azioni"] if a["tipo"] == "pesca_pagata")
     s.rispondi(d["n"], {"azione": a["i"]})

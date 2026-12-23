@@ -92,7 +92,7 @@ def _impazzira():
 
 # ---- Terreni ----------------------------------------------------------------------------
 
-@carta("Luria (Citta)")
+@carta("Luria")
 def _luria():
     def cura(p, t, ev):
         g = t.controllore
@@ -118,7 +118,7 @@ def _foresta():
     def cura(p, t, ev):
         fonte = ev.dati["fonte"]
         if isinstance(fonte, CreaturaInCampo) and fonte.controllore == t.controllore \
-                and "Animale" in fonte.carta.sottotipi and "Spirito" in fonte.carta.sottotipi \
+                and {"Animale", "Spirito"} & set(fonte.carta.sottotipi) \
                 and ev.dati["giocatore"] != t.controllore:
             guadagna_vita(p, t.controllore, ev.dati["quantita"], t)
     return EffettiCarta(continui=[Modificatore(potenzia)], inneschi={"danno_diretto": cura})
@@ -179,7 +179,7 @@ def _fante():
         if ev.dati["difensore"] is not cr:
             return
         t = p.giocatori[cr.controllore].lane[cr.lane].terreno
-        if t is not None and t.carta.nome == "Luria (Citta)":
+        if t is not None and t.carta.nome == "Luria":
             cr.attacco_perm += 1
             cr.vita_perm += 1
     return EffettiCarta(inneschi={"difensore_scelto": cresce})

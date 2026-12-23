@@ -88,6 +88,9 @@ def svolgi_fase(p, fase, azioni_fase):
             azioni_fase(p, fase)
     elif fase == "finale":
         emetti(p, Evento("fine_turno", {"giocatore": g}))
+        from .campo import esilia
+        for cr in [c for c in p.creature() if c.dati.get("esilia_a_fine_turno")]:
+            esilia(p, cr)
         applica_limite_mano(p, g, p.scegli_scarti or _scarti_predefiniti)
         brucia_mana(p)
     controlla_fine(p)

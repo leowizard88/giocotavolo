@@ -83,6 +83,7 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
     mano = p.giocatori[g].mano
     if not abilita and carta in mano:
         mano.remove(carta)
+        p.giocatori[g].sconti[carta.nome] = max(0, p.giocatori[g].sconti.get(carta.nome, 0) - 1)
     voce = VocePila(g, carta, tipo, list(bersagli), effetto, persiste, dati={"fonte_oggetto": fonte})
     p.pila.append(voce)
     if tipo in SONO_MAGIE:

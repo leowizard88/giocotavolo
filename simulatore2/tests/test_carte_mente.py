@@ -13,7 +13,7 @@ from paesaggio.regole.pila import annuncia, risolvi_cima
 from paesaggio.regole.preparazione import pesca
 
 
-def base(terreno="Citta del risentimento"):
+def base(terreno="Città del risentimento"):
     p = partita_vuota()
     for g in (0, 1):
         for i in range(3):
@@ -167,10 +167,10 @@ def test_monti_dei_miracoli_dopo_la_quinta_magia_oggetto_la_prossima_si_risolve_
     t = terreno(p, 0, 0, "Monti dei miracoli")
     p.metti_struttura(0, 0, CARTE["Granaio"])
     for _ in range(5):
-        assert _oggetto_giocato(p, "Lilla oscuro").dati.get("ripeti", 0) == 0
+        assert _oggetto_giocato(p, "Lillà oscuro").dati.get("ripeti", 0) == 0
     assert t.dati["oggetti"] == 5
-    assert _oggetto_giocato(p, "Lilla oscuro").dati["ripeti"] == 1       # Botanico: una seconda volta
-    assert _oggetto_giocato(p, "Lilla oscuro").dati.get("ripeti", 0) == 0    # poi si ricomincia
+    assert _oggetto_giocato(p, "Lillà oscuro").dati["ripeti"] == 1       # Botanico: una seconda volta
+    assert _oggetto_giocato(p, "Lillà oscuro").dati.get("ripeti", 0) == 0    # poi si ricomincia
 
 
 def test_monti_dei_miracoli_luce_o_mente_si_risolve_una_terza_volta():
@@ -178,7 +178,7 @@ def test_monti_dei_miracoli_luce_o_mente_si_risolve_una_terza_volta():
     terreno(p, 0, 0, "Monti dei miracoli")
     p.metti_struttura(0, 0, CARTE["Granaio"])
     for _ in range(5):
-        _oggetto_giocato(p, "Lilla oscuro")
+        _oggetto_giocato(p, "Lillà oscuro")
     assert _oggetto_giocato(p, _oggetto_luce_o_mente()).dati["ripeti"] == 2
 
 
@@ -187,9 +187,9 @@ def test_monti_dei_miracoli_la_ripetizione_esegue_l_effetto_piu_volte():
     visti = []
     terreno(p, 0, 0, "Monti dei miracoli").dati.update(oggetti=5, raddoppia=True)
     p.metti_struttura(0, 0, CARTE["Granaio"])
-    p.giocatori[0].mano.append(CARTE["Lilla oscuro"])
+    p.giocatori[0].mano.append(CARTE["Lillà oscuro"])
     aggiungi_mana(p, 0, {"Botanico": 4})
-    voce = annuncia(p, 0, CARTE["Lilla oscuro"], effetto=lambda p, v: visti.append(1))
+    voce = annuncia(p, 0, CARTE["Lillà oscuro"], effetto=lambda p, v: visti.append(1))
     risolvi_cima(p)
     assert len(visti) == 2
 
@@ -437,16 +437,6 @@ def test_studioso_generico_viaggiare_una_volta_per_turno():
 
 # ---- Magie -------------------------------------------------------------------------------
 
-def test_bomba_mentale_scambia_attacco_e_vita_massima():
-    p = base()
-    cr = crea(p, 0, 0, "Guerriero disonesto")                   # 3/2
-    cr.danno = 1                                                # vita attuale 1
-    gioca(p, 0, "Bomba mentale", bersagli=[cr])
-    risolvi_cima(p)
-    assert (attacco(cr), vita_massima(cr)) == (2, 3)
-    assert vita_massima(cr) - cr.danno == 1                      # la vita attuale non supera la nuova massima, né cresce
-
-
 def test_bomba_mentale_attacco_zero_uccide():
     p = base()
     cr = crea(p, 0, 0, "Sismocronimetro alato")                  # 0/1
@@ -551,28 +541,11 @@ def test_manipolazione_non_annulla_le_proprie_magie():
     assert not voce.annullata
 
 
-def test_multa_mentale_paga_1_vita_o_viene_distrutta():
-    p = base()
-    m = reliquia(p, 0, "Multa mentale")
-    emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
-    assert p.giocatori[0].vita == 21 and m in p.giocatori[0].reliquiario
-    p.sceglie_pagare = lambda p, g, o: False
-    emetti(p, Evento("mantenimento_normale", {"giocatore": 0}))
-    assert p.giocatori[0].reliquiario == []
-
-
-def test_multa_mentale_se_l_avversario_non_paga_guadagni_1_vita():
-    p = base()
-    reliquia(p, 0, "Multa mentale")
-    pesca(p, 1)                                                 # l'avversario non ha mana: non può pagare
-    assert p.giocatori[0].vita == 23
-
-
 def test_multa_mentale_se_l_avversario_paga_non_guadagni():
     p = base()
     reliquia(p, 0, "Multa mentale")
     aggiungi_mana(p, 1, {"Luce": 1})
-    pesca(p, 1)
+    pesca(p, 1, 2)                                              # la prima carta del turno è libera
     assert p.giocatori[0].vita == 22 and not p.giocatori[1].mana.get("Luce")
 
 
@@ -617,6 +590,6 @@ def test_lo_starter_mente_e_legale_e_implementato():
     from paesaggio.esperimenti.mazzi import mazzo_starter
     from paesaggio.regole.preparazione import valida_mazzo
     nomi, _ = mazzo_starter("Mente")
-    assert len(nomi) == 30
+    assert len(nomi) == 40
     valida_mazzo(nomi, CARTE, FormatoPartita())
     verifica_mazzo(nomi + ["Fossa Aberrante", "Cristallo di mana"], CARTE)

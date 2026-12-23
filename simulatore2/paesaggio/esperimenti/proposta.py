@@ -50,6 +50,6 @@ def applica_proposta(carte, proposta):
             nomi.extend([nome] * n)
         terreno = cambi.get("terreno", terreno)
         if cambi:
-            valida_mazzo(nomi, pool, dataclasses.replace(formato, carte_mazzo=30))
+            valida_mazzo(nomi, pool, formato)
         mazzi[elemento] = (nomi, terreno)
     return pool, mazzi, formato

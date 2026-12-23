@@ -73,17 +73,18 @@ def _campo_agricolo():
 def _mercato():
     def cura(p, t, voce, scelte):
         for b in voce.validi:
-            campo.cura_creatura(p, b, 1)
+            campo.cura_creatura(p, b)
 
     def mana(p, t, voce, scelte):
         aggiungi_mana(p, t.controllore, {"Botanico": 1})
 
     def valida(p, g, t, bersagli, c):
         _, i = _pos(p, t)
-        return i is not None and c in p.giocatori[g].cimitero and "Agricoltore" in c.sottotipi and c.costo_totale <= 4 \
+        return i is not None and c in p.giocatori[g].cimitero and c.tipo == "Creatura" \
+            and "Botanico" in c.identita and c.costo_totale <= 3 \
             and i in campo.lane_legali(p, g, c)
 
-    def agricoltori(p, g, t):
+    def botaniche(p, g, t):
         nomi = dict.fromkeys(c.nome for c in p.giocatori[g].cimitero)
         return [("carta", n) for n in nomi if valida(p, g, t, (), p.carte[n])]
 
@@ -91,12 +92,13 @@ def _mercato():
         g, i = _pos(p, t)
         if valida(p, g, t, (), scelte):
             p.giocatori[g].cimitero.remove(scelte)
-            campo.entra_creatura(p, g, scelte, i)
+            cr = campo.entra_creatura(p, g, scelte, i)
+            cr.mal_evocazione, cr.dati["esilia_a_fine_turno"] = False, True
     return EffettiCarta(attivate=[Attivata("cura", cura, costo={"vegetali": 1},
                                            bersagli_possibili=fra_le_creature()),
-                                  Attivata("mana", mana, costo={"vegetali": 1}, di_mana=True),
-                                  Attivata("rimetti", rimetti, costo={"vegetali": 2}, valida=valida,
-                                           scelte_possibili=agricoltori)])
+                                  Attivata("mana", mana, costo={"vegetali": 2}, di_mana=True),
+                                  Attivata("rimetti", rimetti, costo={"vegetali": 3}, valida=valida,
+                                           scelte_possibili=botaniche)])
 
 
 @carta("Praterie")
@@ -323,12 +325,12 @@ def _cubo_erba():
     return EffettiCarta(entra=lambda p, o: o.capacita.update(vegetali=4))
 
 
-@carta("Lilla oscuro")
+@carta("Lillà oscuro")
 def _lilla():
-    def entra(p, o):
-        keyword.germoglia(p, o.controllore)
-        keyword.ottieni_rinvigorisci(p, o.controllore)
-    return EffettiCarta(entra=entra)
+    def effetto(p, voce):
+        keyword.germoglia(p, voce.g)
+        keyword.ottieni_rinvigorisci(p, voce.g)
+    return EffettiCarta(effetto=effetto)
 
 
 @carta("Ritorno all'humus")

@@ -22,7 +22,7 @@ RADURE = sorted(n for n, c in UNICHE.items() if c.iniziale)
 def mazzo(rng):
     radura = rng.choice(RADURE)
     carte = [radura, *rng.sample(TERRENI, 11)]
-    while len(carte) < 30:
+    while len(carte) < 40:
         c = UNICHE[rng.choice(CON_INNESCO)]
         if carte.count(c.nome) < (1 if c.leggendaria or c.tipo == "Struttura" else 4):
             carte.append(c.nome)

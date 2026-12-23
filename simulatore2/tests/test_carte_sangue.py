@@ -551,6 +551,6 @@ def test_lo_starter_sangue_e_legale_e_implementato():
     from paesaggio.esperimenti.mazzi import mazzo_starter
     from paesaggio.regole.preparazione import valida_mazzo
     nomi, _ = mazzo_starter("Sangue")
-    assert len(nomi) == 30
+    assert len(nomi) == 40
     valida_mazzo(nomi, CARTE, FormatoPartita())
     verifica_mazzo(nomi + ["Zombie", "Bolla di sangue"], CARTE)

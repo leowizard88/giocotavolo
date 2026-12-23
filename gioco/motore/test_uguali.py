@@ -63,11 +63,13 @@ OMINI = (("Radura", 1), ("Cava di cristalloidi", 1), ("Monti dei miracoli", 1), 
          ("Omino obeso", 1), ("Omino pazzo", 1), ("Re omino", 1), ("Affetto reciproco", 1), ("Duplicazione", 1),
          ("Grande tempio di Akranos", 1), ("Omino del bene", 1), ("Boschi di sempricerna", 1), ("Re omino", 1),
          ("Omino del bene", 1), ("Omino del male", 1), ("Omino fantasma", 1), ("Omino del male", 1),
-         ("Soldato di pietra", 1), ("Omino pazzo", 1))
+         ("Soldato di pietra", 1), ("Omino pazzo", 1),
+         ("Caverna", 1), ("Fiume di sangue", 1), ("Coppia di omini", 2), ("Omino blu", 2), ("Omino di cristallo", 2), ("Soldato di pietra", 2))
 SANGUE = (("Radura", 1), ("Caveau sinistro", 1), ("Festa delle baccanti", 1), ("Fiume di sangue", 1),
           ("Lande di cemento", 1), ("Pianura lancinante", 1), ("Cannibale di pietra", 4), ("Duplodiota", 3),
           ("Fumatore incallito", 2), ("Ragno delle fogne", 3), ("Zombo", 2), ("Amuleto spinato", 4), ("Emorragia", 4),
-          ("Sacrificio del sangue", 1), ("Valanga di sangue", 1))
+          ("Sacrificio del sangue", 1), ("Valanga di sangue", 1),
+          ("Campi di fango", 1), ("Fumatore incallito", 2), ("Ragno delle fogne", 1), ("Zombo", 2), ("Maiale", 4))
 
 
 def test_una_carta_giocata_mentre_si_fa_il_mana_per_pagarla_non_ferma_la_partita():

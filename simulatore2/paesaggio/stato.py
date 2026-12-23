@@ -161,6 +161,7 @@ class Giocatore:
     mana: dict = field(default_factory=dict)
     spostamento_usato: bool = False
     terreno_giocato: bool = False
+    sconti: dict = field(default_factory=dict)   # Bisturi di mana: {nome: copie in mano che costano 1 generico in meno}
     pescate_turno: tuple = (-1, 0)     # 6.4: (turno, carte pescate in quel turno)
 
 

@@ -257,7 +257,8 @@ def _azioni_mano(p, g, res):
             continue
         t = carta.tipo
         if t == "Terreno":
-            if gio.terreno_giocato:
+            if gio.terreno_giocato or carta.leggendaria and any(
+                    ln.terreno is not None and ln.terreno.carta is carta for ln in gio.lane):       # 7.16
                 continue
             for i, ln in enumerate(gio.lane):
                 if ln.terreno is None or campo.ostacolo_sostituzione(p, g, carta, i) is None:

@@ -477,5 +477,5 @@ def test_lo_starter_meccanico_completo_passa_la_verifica_del_mazzo():
     import paesaggio.esperimenti.mazzi                       # carica gli effetti di tutte le carte: il mazzo ne usa anche di altri elementi
     from paesaggio.carte.registro import verifica_mazzo
     carte = json.load(open("paesaggio/esperimenti/starter.json"))["Meccanico"]["carte"]
-    assert sum(carte.values()) == 30
+    assert sum(carte.values()) == 40
     verifica_mazzo(list(carte), CARTE)

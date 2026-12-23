@@ -9,13 +9,19 @@ export function elimina(id) { localStorage.setItem(CHIAVE, JSON.stringify(miei()
 export const nuovoId = () => 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
 /* Ogni mazzo comincia dalla Radura: è una sola, uguale per tutti, e dà mana di un elemento a scelta. */
 export const RADURA = 'Radura';
+/* Quante carte ha un mazzo (regolamento 1.4). I mazzi salvati quando erano 30 si tengono e si completano. */
+export const TAGLIA = 40;
 const VECCHIE = new Set(['Radura di sangue', 'Radura di luce', 'Radura meccanica', 'Radura della mente', 'Radura botanica', 'Radura generica']);
-const nomeDiOggi = (n) => (VECCHIE.has(n) ? RADURA : n);
+/* carte che hanno cambiato nome: i mazzi salvati e i codici già scambiati continuano a valere */
+const RINOMINATE = { 'Luria (Citta)': 'Luria', 'Citta del risentimento': 'Città del risentimento', 'Lilla oscuro': 'Lillà oscuro' };
+const nomeDiOggi = (n) => (VECCHIE.has(n) ? RADURA : RINOMINATE[n] || n);
+/* i mazzi del giocatore rimasti corti (per esempio quelli da 30): si dice quanti sono, invece di farli sparire dalla scelta */
+export const daCompletare = (l) => l.filter((m) => !m.pronto && m.carte.length < TAGLIA);
 const conUnaRadura = (m) => ({ ...m, carte: [RADURA, ...m.carte.filter((n) => n !== RADURA)], terreno: RADURA });
 /* I mazzi salvati quando le Radure erano sei, o prima che ci fossero: allora il vecchio Terreno iniziale le lascia il posto. */
 export function conRadura(m) {
   const carte = m.carte.map(nomeDiOggi), terreno = nomeDiOggi(m.terreno), quante = carte.filter((n) => n === RADURA).length;
-  if (!quante && carte.includes(terreno)) carte.splice(carte.indexOf(terreno), 1); return quante === 1 && terreno === RADURA ? { ...m, carte, terreno } : conUnaRadura({ ...m, carte });
+  if (!quante && carte.includes(terreno)) carte.splice(carte.indexOf(terreno), 1); const volto = m.volto && nomeDiOggi(m.volto), n = volto ? { ...m, carte, volto } : { ...m, carte }; return quante === 1 && terreno === RADURA ? { ...n, terreno } : conUnaRadura(n);
 }
 export function tutti(cat) { return [...miei().map(conRadura), ...cat.mazzi.map((m) => ({ ...m, volto: VOLTI[m.id], pronto: true }))]; }
 export function conta(carte) { const m = new Map(); for (const n of carte) m.set(n, (m.get(n) || 0) + 1); return m; }
@@ -25,12 +31,12 @@ export function volto(m, cat) { if (m.volto) return m.volto; const l = [...new S
 /* codice da scambiare: nomi e quantità in base64 */
 export function codice(m) { const d = [m.nome, m.terreno, [...conta(m.carte)]]; return 'PAE1.' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))); }
 export function daCodice(t) { const m = /PAE1\.([A-Za-z0-9+/=]+)/.exec(t.trim()); if (!m) throw new Error('Codice non valido'); const [nome, terreno, l] = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0)))); return conRadura({ id: nuovoId(), nome, terreno, carte: l.flatMap(([n, k]) => Array(k).fill(n)) }); }
-/* Completa un mazzo: Terreni fino a 8 con la Radura, poi creature e magie giocabili con gli elementi voluti (al massimo tre), seguendo una curva di costi. */
-export function completa(mazzo, cat, voluti = [], totale = 30) {
+/* Completa un mazzo: Terreni fino a 11 con la Radura, poi creature e magie giocabili con gli elementi voluti (al massimo tre), seguendo una curva di costi. */
+export function completa(mazzo, cat, voluti = [], totale = TAGLIA) {
   const altre = mazzo.carte.filter((n) => n !== RADURA); let el = (voluti.length ? voluti : elementi(altre.length ? altre : mazzo.carte, cat)).filter((e) => e !== 'Generico').slice(0, voluti.length ? 3 : 2); if (!el.length) el = [ORDINE[Math.floor(Math.random() * 5)]];
   const m = conRadura(mazzo); const carte = [...m.carte]; const lista = Object.values(cat).filter((c) => !c.token && !c.iniziale); const quante = conta(carte);
   const va = (c) => c.identita.every((e) => el.includes(e)) && (quante.get(c.nome) || 0) < c.copie; const caso = (l) => l.sort(() => Math.random() - 0.5); const metti = (c, n = 1) => { for (let i = 0; i < n && carte.length < totale && (quante.get(c.nome) || 0) < c.copie; i++) { carte.push(c.nome); quante.set(c.nome, (quante.get(c.nome) || 0) + 1); } }; const nT = () => carte.filter((n) => cat[n].tipo === 'Terreno').length;
-  const resa = (c) => el.reduce((s, e) => s + (c.produzione[e] || 0), 0) * 1.2 + (c.produzione.Generico || 0) * (c.a_scelta ? 1.2 : 0.7); for (const c of caso(lista.filter((x) => x.tipo === 'Terreno' && va(x))).sort((a, b) => resa(b) - resa(a))) { if (nT() >= 8) break; metti(c); }
+  const resa = (c) => el.reduce((s, e) => s + (c.produzione[e] || 0), 0) * 1.2 + (c.produzione.Generico || 0) * (c.a_scelta ? 1.2 : 0.7); for (const c of caso(lista.filter((x) => x.tipo === 'Terreno' && va(x))).sort((a, b) => resa(b) - resa(a))) { if (nT() >= 11) break; metti(c); }
   const CURVA = { 1: 5, 2: 7, 3: 5, 4: 3, 5: 2, 6: 1 }; const cre = caso(lista.filter((c) => c.tipo === 'Creatura' && va(c) && c.attacco + c.vita > 1)); for (const [k, q] of Object.entries(CURVA)) { let ho = carte.filter((n) => cat[n].tipo === 'Creatura' && Math.max(1, Math.min(6, cat[n].costo_totale)) === Number(k)).length; for (const c of cre.filter((x) => Math.max(1, Math.min(6, x.costo_totale)) === Number(k))) { if (ho >= q) break; const prima = carte.length; metti(c, Math.min(3, q - ho)); ho += carte.length - prima; } }
   for (const c of caso(lista.filter((x) => !['Creatura', 'Terreno'].includes(x.tipo) && va(x) && x.costo_totale <= 5))) { if (carte.length >= totale) break; metti(c, c.tipo === 'Struttura' ? 1 : 2); } for (const c of cre) { if (carte.length >= totale) break; metti(c, 2); }
   return { ...m, carte };

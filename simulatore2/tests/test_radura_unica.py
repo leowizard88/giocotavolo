@@ -131,7 +131,7 @@ def test_piedistallo_promateriale_sceglie_fra_gli_elementi_che_il_terreno_potreb
     assert chieste[1][1:] == ("tipo_mana", ELEMENTI)
     p.turno, p.giocatori[0].mana = 3, {}
     produci(p, 0)
-    assert p.giocatori[0].mana == {"Sangue": 2, "Luce": 2}
+    assert p.giocatori[0].mana == {"Sangue": 2 + (nome == "Frutteto del tutto"), "Luce": 2}
 
 
 @pytest.mark.parametrize("nome", [R, "Frutteto del tutto", "Sentiero dei miracoli"])
@@ -150,7 +150,7 @@ def test_pioggia_toglie_1_mana_solo_se_si_produce_l_elemento_scelto(nome, prodot
     assert chieste == [(0, "mana_pioggia", ELEMENTI)]
     p.turno, p.giocatore_di_turno = 2, 1
     produci(p, 1)
-    assert p.giocatori[1].mana == atteso
+    assert p.giocatori[1].mana == {e: q + (nome == "Frutteto del tutto") for e, q in atteso.items()}
 
 
 # ---- l'IA ----

@@ -16,9 +16,9 @@ F = FormatoPartita(radura=False)          # le varianti del Terreno iniziale val
 
 def mazzo(terreno):
     altri = [t for t in ("Praterie", "Campo agricolo") if t != terreno]
-    n = 30 - 1 - len(altri)
+    n = 40 - 1 - len(altri)
     m = [terreno, *altri]
-    for c in ("Maiale", "Agricoltore solitario", "Bombospino", "Blob di liane", "Bolle d'erba", "Malumaca", "Omino pazzo"):
+    for c in ("Maiale", "Agricoltore solitario", "Bombospino", "Blob di liane", "Bolle d'erba", "Malumaca", "Omino pazzo", "Grande uomo verdura", "Mecenate erbivoro", "Duplodiota"):
         m += [c] * min(4, n - (len(m) - 1 - len(altri)))
     return m
 
@@ -44,7 +44,7 @@ def test_rampa_limita_il_mana_prodotto(turno, atteso):
     p = partita()
     g = (turno - 1) % 2
     p.primo, p.giocatore_di_turno, p.turno = 0, g, turno
-    p.metti_terreno(g, 0, CARTE["Grande tundra piangente"])
+    p.metti_terreno(g, 0, CARTE["Giardini superiori"])
     p.metti_terreno(g, 1, CARTE["Praterie"])
     produci(con(p, rampa=2), g)
     assert sum(p.giocatori[g].mana.values()) == atteso
@@ -53,7 +53,7 @@ def test_rampa_limita_il_mana_prodotto(turno, atteso):
 def test_senza_rampa_produce_tutto():
     p = partita()
     p.turno = 1
-    p.metti_terreno(0, 0, CARTE["Grande tundra piangente"])
+    p.metti_terreno(0, 0, CARTE["Giardini superiori"])
     produci(p, 0)
     assert sum(p.giocatori[0].mana.values()) == 3
 

@@ -10,10 +10,10 @@ from paesaggio.regole.preparazione import (applica_limite_mano, controlla_fine,
 F = FormatoPartita()
 
 
-def test_1_4_mazzo_30():
+def test_1_4_mazzo_40():
     valida_mazzo(mazzo_semplice(), CARTE, F)
     with pytest.raises(AzioneIllegale, match="1.4"):
-        valida_mazzo(mazzo_semplice()[:29], CARTE, F)
+        valida_mazzo(mazzo_semplice()[:39], CARTE, F)
     with pytest.raises(AzioneIllegale, match="1.4"):
         valida_mazzo(mazzo_semplice() + ["Maiale"], CARTE, F)
 
@@ -47,7 +47,7 @@ def test_1_7_mano_iniziale():
     p = prepara_partita(F, CARTE, (mazzo_semplice(), mazzo_semplice()),
                         (("Radura", 1), ("Radura", 0)), seme=3, primo=0)
     assert len(p.giocatori[0].mano) == 5 and len(p.giocatori[1].mano) == 6
-    assert len(p.giocatori[0].mazzo) == 24 and len(p.giocatori[1].mazzo) == 23
+    assert len(p.giocatori[0].mazzo) == 34 and len(p.giocatori[1].mazzo) == 33
     assert p.giocatore_di_turno == 0
 
 

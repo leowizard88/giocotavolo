@@ -200,7 +200,11 @@ def _prigioni():
 
 @carta("Villa Morte")
 def _villa_morte():
-    return EffettiCarta(entra=lambda p, s: s.dati.update(patto=True))
+    def premio(p, s, ev):
+        if ev.dati["struttura"] is s:
+            ev.dati["creatura"].keyword.add("Trascendenza")
+            ev.dati["creatura"].attacco_perm += 1
+    return EffettiCarta(entra=lambda p, s: s.dati.update(patto=True), inneschi={"patto_completato": premio})
 
 
 # ---- Creature -----------------------------------------------------------------------------

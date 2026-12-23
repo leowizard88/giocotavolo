@@ -19,7 +19,7 @@ ATTESI = [
     ("Miracolo", "con costo totale 3 o inferiore"), ("Banca di mana", "Alla fine del turno avversario, conserva"),
     ("Banca della memoria", "Alla fine del turno avversario, conserva"),
     ("Omino obeso", "Alla fine del turno avversario, se questa creatura è scoperta"),
-    ("Giocattolo eterno", "• 1: crea un token Miracolo."),
+    ("Giocattolo eterno", "• 3: crea un token Miracolo."),
     ("Giocattolo eterno", "la lane di un Terreno bersaglio che controlli non può essere attaccata nel prossimo turno avversario"),
     ("Landa Laida", "Le Strutture in questa lane cadono con 1 colpo in meno, minimo 1."),
 ]
@@ -39,7 +39,7 @@ def test_re_omino_nomina_comitato_senza_spiegarlo():
 
 
 # 6.11: una Magia oggetto va al cimitero dopo l'effetto. Restano in campo solo quelle che lo dicono nel proprio testo.
-RESTANO_IN_CAMPO = {"Lilla oscuro", "Bisturi di mana", "Cubo convertitore verde"}
+RESTANO_IN_CAMPO = {"Cubo convertitore verde"}
 
 
 def test_6_11_nessuna_magia_oggetto_resta_nel_reliquiario():
@@ -53,7 +53,7 @@ def test_6_11_nessuna_magia_oggetto_resta_nel_reliquiario():
         p.metti_terreno(0, 0, CARTE["Viadotto qualunque"])
         g.mazzo = [CARTE["Maiale"]] * 5
         g.mano = [CARTE["Maiale"]] * 2 + [CARTE[n]]
-        g.mana = {"Mente": 5, "Meccanico": 5, "Generico": 5}
+        g.mana = {"Mente": 5, "Meccanico": 5, "Botanico": 5, "Generico": 5}
         abilita.gioca_magia(p, 0, CARTE[n], extra=[CARTE["Maiale"]] * 2 if "scarta due carte" in CARTE[n].testo else None)
         risolvi_cima(p)
         assert not g.reliquiario and CARTE[n] in g.cimitero, n

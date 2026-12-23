@@ -203,7 +203,7 @@ def test_cubo_di_pseudohumus_non_annulla_l_innesco_di_un_terreno():
 
 def test_2_3_chi_ordina_sa_da_quale_carta_viene_ogni_innesco():
     p = in_fase(partita_vuota())
-    in_campo(p, 0, 0, "Maiale", "Luria (Citta)")
+    in_campo(p, 0, 0, "Maiale", "Luria")
     in_campo(p, 0, 1, "Maiale", "Pianura lancinante")
     visti = []
 
@@ -212,7 +212,7 @@ def test_2_3_chi_ordina_sa_da_quale_carta_viene_ogni_innesco():
         return lista
     p.ordina_inneschi = ordina
     emetti(p, Evento("inizio_turno", {"giocatore": 0}))
-    assert ["Luria (Citta)", "Pianura lancinante"] in visti
+    assert ["Luria", "Pianura lancinante"] in visti
 
 
 # ---- 5.10: l'ordine degli scambi si sceglie quando si danno i danni ---------------------------------------------
@@ -292,7 +292,7 @@ def test_multa_mentale_si_paga_con_un_mana_qualsiasi():
     p.giocatori[1].mazzo = [CARTE["Maiale"]] * 3
     aggiungi_mana(p, 1, {"Luce": 1, "Sangue": 2})
     p.scegli_pagamento = lambda p, g, modi, per: next(m for m in modi if m.get("Luce"))
-    pesca(p, 1)
+    pesca(p, 1, 2)
     assert p.giocatori[1].mana == {"Luce": 1, "Sangue": 1}
 
 

@@ -127,7 +127,7 @@ def main(argv=None):
     ap.add_argument("--continuazioni", type=int, default=4)
     ap.add_argument("--partite", type=int, default=100)
     ap.add_argument("--processi", type=int, default=4)
-    ap.add_argument("--formato", default="22,30,5", help="vita,carte,mano[,senza]")
+    ap.add_argument("--formato", default="22,40,5", help="vita,carte,mano[,senza]")
     ap.add_argument("--formato-b", default=None)
     ap.add_argument("--mazzi", default=None, help="due starter separati da virgola")
     ap.add_argument("--cartella", default=None, help="dove scrivere rapporto.json e rapporto.html")

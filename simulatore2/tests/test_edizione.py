@@ -12,7 +12,7 @@ def test_la_prima_edizione_sono_le_303_carte_del_23_dicembre():
     Se una di queste carte cambia nome, qui si aggiorna l'impronta."""
     nomi = sorted(c["name"] for c in GREZZE if c.get("edizione") == 1)
     assert len(nomi) == 303
-    assert hashlib.sha256("\n".join(nomi).encode()).hexdigest()[:16] == "ef3b220d159dbc6d"
+    assert hashlib.sha256("\n".join(nomi).encode()).hexdigest()[:16] == "be76527f795924d1"
 
 
 def test_il_motore_conosce_l_edizione_di_ogni_carta():

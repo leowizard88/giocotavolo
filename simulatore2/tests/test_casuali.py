@@ -22,8 +22,8 @@ def test_mazzo_casuale_valido_e_del_suo_elemento(gruppo):
                 assert c.identita <= ({gruppo} if gruppo != GENERICO else set())
             elif gruppo != GENERICO:
                 assert gruppo in c.identita or not c.identita
-        assert 5 <= sum(CARTE[n].tipo == "Terreno" for n in nomi) <= 9
-        assert sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 10
+        assert 7 <= sum(CARTE[n].tipo == "Terreno" for n in nomi) <= 12
+        assert sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 13
 
 
 def test_mazzo_casuale_deterministico():
@@ -180,7 +180,7 @@ def test_mazzo_davvero_misto_ha_un_minimo_di_carte_per_ogni_colore(gruppo, minim
     for s in range(25):
         nomi, terreno = mazzo_casuale(gruppo, CARTE, random.Random(s), valori=valori, minimo=minimo)
         valida_mazzo(nomi, CARTE, FormatoPartita())
-        assert len(nomi) == 30 and sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 10
+        assert len(nomi) == 40 and sum(CARTE[n].tipo == "Creatura" for n in nomi) >= 10
         chiede = richiesta_di_mana(nomi, CARTE)
         for e in colori(gruppo):
             assert sum(e in CARTE[n].identita for n in nomi if CARTE[n].tipo != "Terreno") >= minimo

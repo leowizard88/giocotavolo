@@ -8,16 +8,16 @@
    "Campo agricolo": 1,
    "Lande di cemento": 1,
    "Serra di Yuva": 1,
-   "Bonosmaitropekia": 1,
+   "Bonosmaitropekia": 4,
    "Duplodiota": 4,
-   "Grande uomo verdura": 3,
-   "Maiale": 1,
+   "Grande uomo verdura": 4,
+   "Maiale": 4,
    "Mecenate erbivoro": 4,
    "Spinomostro": 1,
    "Confinamento": 4,
-   "Lilla oscuro": 1,
-   "Organigramma della disperazione": 3,
-   "Richiamo della natura": 2
+   "Lillà oscuro": 1,
+   "Organigramma della disperazione": 4,
+   "Richiamo della natura": 4
   }
  },
  "Mente": {
@@ -25,20 +25,20 @@
   "carte": {
    "Radura": 1,
    "Cava di cristalloidi": 1,
-   "Citta del risentimento": 1,
+   "Città del risentimento": 1,
    "Lago di ghiacciavite": 1,
    "Lande di cemento": 1,
    "Monti dei miracoli": 1,
    "Sentiero dei miracoli": 1,
    "Drago volante dei novi pensieri": 4,
    "Duplodiota": 4,
-   "Soldato di pietra": 1,
+   "Soldato di pietra": 4,
    "Testuggine temporale": 1,
-   "Torturatore di Valdiria": 2,
-   "Carnificazione": 1,
+   "Torturatore di Valdiria": 4,
+   "Carnificazione": 4,
    "Confinamento": 4,
-   "Inciampare": 3,
-   "Obliterare": 3
+   "Inciampare": 4,
+   "Obliterare": 4
   }
  },
  "Sangue": {
@@ -51,13 +51,15 @@
    "Frutteto del tutto": 1,
    "Pianura lancinante": 1,
    "Purghe di Porcupine": 1,
-   "Cannibale di pietra": 3,
+   "Cannibale di pietra": 4,
    "Don Gately": 4,
-   "Esiliatore": 3,
-   "Ragno delle fogne": 3,
-   "Yurakren": 2,
+   "Esiliatore": 4,
+   "Ragno delle fogne": 4,
+   "Yurakren": 4,
    "Zorakren": 4,
-   "Amuleto spinato": 4
+   "Amuleto spinato": 4,
+   "Aborto ambulante": 4,
+   "Pira di Zusan": 1
   }
  },
  "Luce": {
@@ -73,11 +75,13 @@
    "Akranos sovrano dei cieli": 1,
    "Duplodiota": 4,
    "Paladino di Combrance": 4,
-   "Paladino di Golash": 2,
+   "Paladino di Golash": 4,
    "Religioso": 4,
-   "Akranos impazzirà": 1,
+   "Akranos impazzirà": 4,
    "Ciao!": 4,
-   "Confinamento": 3
+   "Confinamento": 4,
+   "Granaio": 1,
+   "Predicatore": 3
   }
  },
  "Meccanico": {
@@ -93,9 +97,12 @@
    "Cannibale di pietra": 4,
    "Duplodiota": 4,
    "Omino cannuccia": 4,
-   "Omino di cioccolata": 2,
+   "Omino di cioccolata": 4,
    "Confinamento": 4,
-   "Mina a elettroni Zap": 2
+   "Mina a elettroni Zap": 4,
+   "Fonderia BioTech": 1,
+   "Ingegnere": 4,
+   "Bulloni a sorpresa": 1
   }
  },
  "Omini": {
@@ -106,19 +113,19 @@
    "Big EB 7600": 1,
    "Boschi di sempricerna": 1,
    "Cava di cristalloidi": 1,
-   "Citta del risentimento": 1,
+   "Città del risentimento": 1,
    "Lago di ghiacciavite": 1,
    "Lago di pesci titanio": 1,
    "Serra di Yuva": 1,
-   "Cannibale di pietra": 2,
-   "Omino blu": 2,
+   "Cannibale di pietra": 4,
+   "Omino blu": 4,
    "Omino cannuccia": 1,
    "Omino del bene": 4,
-   "Omino del male": 2,
+   "Omino del male": 4,
    "Omino divertente": 4,
    "Omino obeso": 1,
-   "Re omino": 3,
-   "Confinamento": 1,
+   "Re omino": 4,
+   "Confinamento": 4,
    "Ripristino del Paesaggio": 1
   }
  }
