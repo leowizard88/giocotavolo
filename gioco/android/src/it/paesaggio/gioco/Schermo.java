@@ -83,7 +83,10 @@ public final class Schermo extends Activity {
 
     @SuppressLint("SetJavaScriptEnabled") private void apri() {
         if (web != null) { cornice.removeView(web); web.destroy(); } web = new WebView(this); web.setBackgroundColor(Color.rgb(12, 11, 14)); web.setOverScrollMode(View.OVER_SCROLL_NEVER); web.setVerticalScrollBarEnabled(false); web.setHorizontalScrollBarEnabled(false);
-        WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setTextZoom(100); s.setSupportZoom(false); s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setTextZoom(100);
+        /* di suo il WebView non scende sotto gli 8 punti: le carte piccole misurano in em molto meno, e i testi uscivano dalla carta */
+        s.setMinimumFontSize(1); s.setMinimumLogicalFontSize(1);
+        s.setSupportZoom(false); s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         web.setWebViewClient(new Pagina()); web.addJavascriptInterface(new Ponte(), "PAESAGGIO_ANDROID"); cornice.addView(web, new FrameLayout.LayoutParams(-1, -1)); carica();
     }
     private void carica() { guardia.ferma(); if (davanti && !archivio.confermata()) guardia.parti(); web.loadUrl(CASA); }
