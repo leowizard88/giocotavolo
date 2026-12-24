@@ -196,7 +196,10 @@ export class Partita {
   // ---- la mano ----
   aggiungiInMano(nome) { const c = this.cat[nome]; if (!c) return null; const e = el('<div class="in-mano nuova"></div>'); e.append(carta(c)); this.eMano.append(e); const k = { nome, c, e }; e._k = k; this.mano.push(k); this.disponi(); requestAnimationFrame(() => requestAnimationFrame(() => e.classList.remove('nuova'))); quadro(nome); return k; }
   allineaMano(l) { const vuole = l.map((c) => c.nome); const resto = [...vuole]; for (const k of [...this.mano]) { const i = resto.indexOf(k.nome); if (i >= 0) resto.splice(i, 1); else { this.mano.splice(this.mano.indexOf(k), 1); k.e.classList.add('scartata'); setTimeout(() => k.e.remove(), 400); } } for (const n of resto) this.aggiungiInMano(n); this.mano.forEach((k) => { k.giocata = false; }); this.disponi(); }
-  disponi() { const n = this.mano.length; const passo = Math.min(1, 7.2 / Math.max(1, n)); this.mano.forEach((k, i) => { const x = i - (n - 1) / 2; k.e.style.setProperty('--x', (x * passo).toFixed(3)); k.e.style.setProperty('--r', (x * Math.min(4, 22 / Math.max(4, n))).toFixed(2)); k.e.style.setProperty('--y', (x * x * passo * passo * 0.055).toFixed(3)); k.e.style.zIndex = i + 1; k.i = i; }); }
+  /* il ventaglio della mano; sugli schermi stretti le carte si accostano, perché anche il costo della prima resti in vista */
+  disponi() {
+    const n = this.mano.length, em = n > 1 ? parseFloat(getComputedStyle(this.mano[0].e).fontSize) || 1 : 1, posto = (this.r.clientWidth / 2 - 5) / em - 12.5 - 35 * Math.sin((n - 1) / 2 * Math.min(4, 22 / Math.max(4, n)) * Math.PI / 180);
+    const passo = Math.min(1, 7.2 / Math.max(1, n), n > 1 ? Math.max(0.2, posto / (17.5 * (n - 1) / 2)) : 1); this.mano.forEach((k, i) => { const x = i - (n - 1) / 2; k.e.style.setProperty('--x', (x * passo).toFixed(3)); k.e.style.setProperty('--r', (x * Math.min(4, 22 / Math.max(4, n))).toFixed(2)); k.e.style.setProperty('--y', (x * x * passo * passo * 0.055).toFixed(3)); k.e.style.zIndex = i + 1; k.i = i; }); }
 
   // ---- messaggi ----
   async nastroTurno(t, mio) { const e = this.q('.striscia'); e.className = 'striscia turno ' + (mio ? 'mio' : 'suo'); e.innerHTML = `<span>${pulisci(t)}</span>`; void e.offsetWidth; e.classList.add('su'); await attendi(mio ? 850 : 620); e.classList.remove('su'); }
@@ -381,7 +384,7 @@ export class Partita {
   // ---- gesti ----
   eventi() {
     const r = this.r; const q = (e) => { const b = r.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
-    this.suMisura = () => this.t.ridimensiona(); addEventListener('resize', this.suMisura); this.grande.onclick = () => { suona('tocco'); this.fa?.(); }; this.secondario.onclick = () => { suona('tocco'); this.fb?.(); }; this.q('.passa-tutto').onclick = () => { suona('tocco'); this.fc?.(); }; this.q('.tasto-menu').onclick = () => this.menuPartita();
+    this.suMisura = () => { this.t.ridimensiona(); this.disponi(); }; addEventListener('resize', this.suMisura); this.grande.onclick = () => { suona('tocco'); this.fa?.(); }; this.secondario.onclick = () => { suona('tocco'); this.fb?.(); }; this.q('.passa-tutto').onclick = () => { suona('tocco'); this.fc?.(); }; this.q('.tasto-menu').onclick = () => this.menuPartita();
     this.suTasto = (e) => { if (e.key === 'Escape' && (this.sel || this.mnu)) this.annulla(); if ((e.key === ' ' || e.key === 'Enter') && !this.dlg && this.fa && !e.repeat) { e.preventDefault(); this.fa(); } }; addEventListener('keydown', this.suTasto); r.addEventListener('contextmenu', (e) => { e.preventDefault(); if (this.sel) this.annulla(); });
     r.addEventListener('pointerdown', (e) => {
       if (e.button || !e.isPrimary) return; if (!e.target.closest('.faccine,.mio .ritratto')) this.chiudiFaccine(); const p = q(e); const im = e.target.closest('.in-mano'); this.nascondiLente();
