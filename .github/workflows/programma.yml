@@ -165,6 +165,13 @@ jobs:
       - run: node prove/programma.mjs - foto
         working-directory: gioco/desktop
         env: { ANDROID: ../android/uscita/Paesaggio-Android.apk }
+      # il telefono crea la stanza, un browser entra con il codice: prima come viene, poi come fra due reti che non si vedono
+      - run: node prove/in-rete.mjs
+        working-directory: gioco/desktop
+        env: { ANDROID: '1' }
+      - run: node prove/in-rete.mjs
+        working-directory: gioco/desktop
+        env: { ANDROID: '1', STRADA: inoltro }
       - name: Che cosa ha detto il telefono
         if: always()
         run: adb logcat -d | grep -E "chromium|Paesaggio|AndroidRuntime|it.paesaggio|EGL|GLES|lowmemory" | tail -150 | cut -c1-400
