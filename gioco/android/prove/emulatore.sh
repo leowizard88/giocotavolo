@@ -7,7 +7,8 @@ SDK=${ANDROID_HOME:?}; export PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 (yes || true) | sdkmanager --licenses > /dev/null 2>&1 || true; sdkmanager --install emulator platform-tools "$immagine" > /dev/null
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; echo no | avdmanager create avd -n telefono -k "$immagine" -d pixel_6 --force > /dev/null
-export GPU; nohup sh -c 'emulator -avd telefono -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${GPU:-swiftshader_indirect} -memory 4096 -cores 4; echo "l’emulatore si è chiuso con codice $?"' > /tmp/emulatore.log 2>&1 &
+# swangle e non swiftshader: con quello l'emulatore stesso cade (codice 139) dopo una, due o tre partite, 3 macchine su 3; con swangle e lavapipe mai in 36
+nohup sh -c 'emulator -avd telefono -no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect -memory 4096 -cores 4; echo "l’emulatore si è chiuso con codice $?"' > /tmp/emulatore.log 2>&1 &
 timeout 60 adb wait-for-device || { tail -30 /tmp/emulatore.log; exit 1; }
 for _ in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
 # appena acceso è lentissimo e la sua schermata iniziale può bloccarsi: l'avviso coprirebbe l'app e si prenderebbe il tasto Indietro
