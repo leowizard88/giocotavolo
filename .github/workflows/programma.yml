@@ -166,19 +166,10 @@ jobs:
         timeout-minutes: 15
         working-directory: gioco/desktop
         env: { ANDROID: ../android/uscita/Paesaggio-Android.apk }
-      # il telefono crea la stanza, un browser entra con il codice: prima come viene, poi come fra due reti che non si vedono
-      - run: node prove/in-rete.mjs
-        working-directory: gioco/desktop
-        timeout-minutes: 9
-        env: { ANDROID: '1' }
-      - run: node prove/in-rete.mjs
-        working-directory: gioco/desktop
-        timeout-minutes: 9
-        env: { ANDROID: '1', STRADA: inoltro }
       - name: Che cosa ha detto il telefono
         if: always()
         timeout-minutes: 2
-        run: free -m; tail -15 /tmp/emulatore.log; timeout 60 adb logcat -d | grep -E "chromium|Paesaggio|AndroidRuntime|it.paesaggio|EGL|GLES|lowmemory" | tail -150 | cut -c1-400
+        run: free -m; df -h /; tail -15 /tmp/emulatore.log; timeout 60 adb logcat -d | grep -E "chromium|Paesaggio|AndroidRuntime|it.paesaggio|EGL|GLES|lowmemory" | tail -150 | cut -c1-400
       - name: Foto nel registro
         if: always()
         working-directory: gioco/desktop
@@ -188,11 +179,40 @@ jobs:
       - name: Un'app con la firma di prova non si distribuisce
         if: github.ref_name == github.event.repository.default_branch
         run: grep -qx vera uscita/firma.txt
+  # il telefono crea la stanza, un browser entra con il codice: prima come viene, poi come fra due reti che non si vedono.
+  # Su una macchina a parte: telefono emulato e browser insieme sono pesanti, e quella della prova qui sopra si era bloccata
+  android-rete:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: gioco/desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/desktop/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: costruito, path: gioco/desktop/costruito }
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: app }
+      - run: npm ci --ignore-scripts
+      - run: ../android/prove/emulatore.sh; free -m; df -h /
+      - run: adb install -r "$GITHUB_WORKSPACE/app/Paesaggio-Android.apk"
+      - run: |
+          (while sleep 10; do echo "    $(free -m | awk 'NR==2 {print $7}') MB liberi, disco $(df -m / | awk 'NR==2 {print $4}') MB"; done) & timeout 480 node prove/in-rete.mjs
+        env: { ANDROID: '1' }
+        timeout-minutes: 9
+      - run: timeout 480 node prove/in-rete.mjs
+        env: { ANDROID: '1', STRADA: inoltro }
+        timeout-minutes: 9
+      - name: Che cosa ha detto il telefono
+        if: always()
+        timeout-minutes: 2
+        run: free -m; df -h /; tail -15 /tmp/emulatore.log; timeout 60 adb logcat -d | grep -E "chromium|Paesaggio|AndroidRuntime|it.paesaggio|lowmemory" | tail -120 | cut -c1-400
   # Niente si pubblica da solo. Dal ramo principale i file provati qui sopra finiscono in una bozza, che vede solo chi possiede il progetto:
   # la rende pubblica a mano, se e quando vuole. Gli altri rami costruiscono e provano, e i file restano nella pagina della corsa.
   bozza:
     # non aspetta mac-apple: un Mac Apple può restare in coda per ore. Prima di rendere pubblica la bozza si guarda com'è andata lì
-    needs: [contenuti, windows, mac, android]
+    needs: [contenuti, windows, mac, android, android-rete]
     if: ${{ github.ref_name == github.event.repository.default_branch && needs.contenuti.outputs.nuova == 'true' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
