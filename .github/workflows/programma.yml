@@ -183,6 +183,7 @@ jobs:
   # Su una macchina a parte: telefono emulato e browser insieme sono pesanti, e quella della prova qui sopra si era bloccata
   android-rete:
     needs: android
+    strategy: { fail-fast: false, matrix: { strada: [diretta, inoltro] } }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults: { run: { working-directory: gioco/desktop } }
@@ -198,16 +199,14 @@ jobs:
       - run: ../android/prove/emulatore.sh; free -m; df -h /
       - run: adb install -r "$GITHUB_WORKSPACE/app/Paesaggio-Android.apk"
       - run: |
-          (while sleep 10; do echo "    $(free -m | awk 'NR==2 {print $7}') MB liberi, disco $(df -m / | awk 'NR==2 {print $4}') MB"; done) & timeout 480 node prove/in-rete.mjs
-        env: { ANDROID: '1' }
+          (while sleep 10; do echo "    $(free -m | awk 'NR==2 {print $7}') MB liberi, disco $(df -m / | awk 'NR==2 {print $4}') MB, emulatore $(pgrep -c qemu-system || true)"; done) &
+          (adb logcat -v time > /tmp/telefono.log 2>&1) & timeout 480 node prove/in-rete.mjs
+        env: { ANDROID: '1', STRADA: '${{ matrix.strada }}' }
         timeout-minutes: 9
-      - run: timeout 480 node prove/in-rete.mjs
-        env: { ANDROID: '1', STRADA: inoltro }
-        timeout-minutes: 9
-      - name: Che cosa ha detto il telefono
+      - name: Che cosa hanno detto il telefono e l'emulatore
         if: always()
         timeout-minutes: 2
-        run: free -m; df -h /; tail -15 /tmp/emulatore.log; timeout 60 adb logcat -d | grep -E "chromium|Paesaggio|AndroidRuntime|it.paesaggio|lowmemory" | tail -120 | cut -c1-400
+        run: tail -8 /tmp/emulatore.log; sudo dmesg | grep -iE "qemu|segfault|oom|killed" | tail; sudo coredumpctl list --no-pager 2>&1 | tail -5; ls -la /var/crash /tmp/android-*/ 2>/dev/null | tail; tail -60 /tmp/telefono.log | cut -c1-300; echo ---; grep -E "AndroidRuntime|FATAL|Paesaggio|chromium|lowmemory" /tmp/telefono.log | tail -40 | cut -c1-300
   # Niente si pubblica da solo. Dal ramo principale i file provati qui sopra finiscono in una bozza, che vede solo chi possiede il progetto:
   # la rende pubblica a mano, se e quando vuole. Gli altri rami costruiscono e provano, e i file restano nella pagina della corsa.
   bozza:
