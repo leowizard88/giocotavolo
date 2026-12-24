@@ -212,7 +212,7 @@ Difensiva. Attivata:
 ### Casa fungo
 Struttura · 1 Botanico, 1 Generico · stato: definitiva
 
-Copre solo creature Bestia. Innesco — Quando la Bestia coperta esce, fino alla fine del turno ha «Paga 1 vegetale: crea una copia token di questa creatura nella stessa lane».
+Copre solo creature Bestia. Innesco — Quando la Bestia coperta esce, fino alla fine del turno ha «Attivata (una volta per turno) — Paga 1 vegetale: crea una copia token di questa creatura nella stessa lane».
 
 ### Triste castello di Caroto
 Struttura · 1 Botanico, 3 Generico · stato: definitiva

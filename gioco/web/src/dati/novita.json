@@ -1,5 +1,12 @@
 [
   {
+    "versione": "1.0.6",
+    "data": "2026-12-24",
+    "voci": [
+      "Corretto: con Casa fungo e Draghetto del frutteto si potevano creare copie senza fine nello stesso turno. Ora la Bestia che esce da Casa fungo si copia una volta per turno."
+    ]
+  },
+  {
     "versione": "1.0.5",
     "data": "2026-12-24",
     "voci": [
