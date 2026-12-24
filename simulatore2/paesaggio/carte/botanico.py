@@ -613,7 +613,7 @@ def _casa_fungo():
         cr = ev.dati["creatura"]
         if ev.dati["struttura"] is s and "Bestia" in cr.carta.sottotipi:
             cr.dati.setdefault("attivate_turno", []).append(
-                Attivata("copia", copia, costo={"vegetali": 1}, rapida=True))
+                Attivata("copia", copia, costo={"vegetali": 1}, rapida=True, una_volta_per_turno=True))
     return EffettiCarta(inneschi={"creatura_uscita": uscita})
 
 

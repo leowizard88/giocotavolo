@@ -472,7 +472,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Copre solo creature Bestia. Innesco — Quando la Bestia coperta esce, fino alla fine del turno ha «Paga 1 vegetale: crea una copia token di questa creatura nella stessa lane».",
+   "testo": "Copre solo creature Bestia. Innesco — Quando la Bestia coperta esce, fino alla fine del turno ha «Attivata (una volta per turno) — Paga 1 vegetale: crea una copia token di questa creatura nella stessa lane».",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
