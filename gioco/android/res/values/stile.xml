@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="notte">#0c0b0e</color>
+    <style name="Paesaggio" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/notte</item>
+        <item name="android:statusBarColor">@color/notte</item>
+        <item name="android:navigationBarColor">@color/notte</item>
+    </style>
+</resources>

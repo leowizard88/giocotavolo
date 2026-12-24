@@ -1,10 +1,10 @@
-# Costruisce Paesaggio per Mac e Windows, lo installa e lo prova su macchine vere.
+# Costruisce Paesaggio per Mac, Windows e Android, lo installa e lo prova: su macchine vere, e per Android su un telefono emulato.
 # Parte solo quando cambia il programma o quando novita.json annuncia una versione: gli altri commit non lo toccano.
-name: Programma per Mac e Windows
+name: Programma per Mac, Windows e Android
 on:
   push:
     branches: [main, claude/laughing-faraday-ddajuk]
-    paths: ['gioco/desktop/**', 'gioco/web/src/dati/novita.json', '.github/workflows/programma.yml']
+    paths: ['gioco/desktop/**', 'gioco/android/**', 'gioco/web/src/dati/novita.json', '.github/workflows/programma.yml']
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: 'programma-${{ github.ref }}', cancel-in-progress: false }
@@ -143,11 +143,75 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: foto-mac-apple, path: gioco/desktop/foto, retention-days: 7 }
+  android:
+    needs: contenuti
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults: { run: { working-directory: gioco/android } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/desktop/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: costruito, path: gioco/desktop/costruito }
+      - run: prove/archivio.sh ../desktop/costruito
+      - run: ./costruisci.sh
+        env: { FIRMA_ANDROID: '${{ secrets.FIRMA_ANDROID }}' }
+      # la firma nuova esce cifrata, com'è nel progetto: la frase che la apre resta fra i secret
+      - run: if [ -f uscita/firma.p12 ]; then echo "FIRMA NUOVA $(sha256sum < uscita/firma.p12)"; base64 -w 4000 uscita/firma.p12 | sed 's/^/P12 /'; fi
+      - run: npm ci --ignore-scripts
+        working-directory: gioco/desktop
+      - run: prove/emulatore.sh
+      - run: node prove/programma.mjs - foto
+        timeout-minutes: 15
+        working-directory: gioco/desktop
+        env: { ANDROID: ../android/uscita/Paesaggio-Android.apk }
+      - name: Che cosa ha detto il telefono
+        if: always()
+        timeout-minutes: 2
+        run: free -m; df -h /; tail -15 /tmp/emulatore.log; timeout 60 adb logcat -d | grep -E "chromium|Paesaggio|AndroidRuntime|it.paesaggio|EGL|GLES|lowmemory" | tail -150 | cut -c1-400
+      - name: Foto nel registro
+        if: always()
+        working-directory: gioco/desktop
+        run: for f in foto/*.jpg; do [ -f "$f" ] && echo "FOTO $f" && base64 < "$f" | tr -d '\n' | fold -w 4000 | sed 's/^/B64 /' && echo; done; echo "FOTO fine"
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: gioco/android/uscita/Paesaggio-Android.apk, retention-days: 90, compression-level: 0 }
+      - name: Un'app con la firma di prova non si distribuisce
+        if: github.ref_name == github.event.repository.default_branch
+        run: grep -qx vera uscita/firma.txt
+  # il telefono crea la stanza, un browser entra con il codice: prima come viene, poi come fra due reti che non si vedono.
+  # Su una macchina a parte: telefono emulato e browser insieme sono pesanti, e quella della prova qui sopra si era bloccata
+  android-rete:
+    needs: android
+    strategy: { fail-fast: false, matrix: { strada: [diretta, inoltro] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: gioco/desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: gioco/desktop/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: costruito, path: gioco/desktop/costruito }
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: app }
+      - run: npm ci --ignore-scripts
+      - run: ../android/prove/emulatore.sh; free -m; df -h /
+      - run: adb install -r "$GITHUB_WORKSPACE/app/Paesaggio-Android.apk"
+      - run: |
+          (while sleep 10; do echo "    $(free -m | awk 'NR==2 {print $7}') MB liberi, disco $(df -m / | awk 'NR==2 {print $4}') MB, emulatore $(pgrep -c qemu-system || true)"; done) &
+          (adb logcat -v time > /tmp/telefono.log 2>&1) & timeout 480 node prove/in-rete.mjs
+        env: { ANDROID: '1', STRADA: '${{ matrix.strada }}' }
+        timeout-minutes: 9
+      - name: Che cosa hanno detto il telefono e l'emulatore
+        if: always()
+        timeout-minutes: 2
+        run: tail -8 /tmp/emulatore.log; sudo dmesg | grep -iE "qemu|segfault|oom|killed" | tail; sudo coredumpctl list --no-pager 2>&1 | tail -5; ls -la /var/crash /tmp/android-*/ 2>/dev/null | tail; tail -60 /tmp/telefono.log | cut -c1-300; echo ---; grep -E "AndroidRuntime|FATAL|Paesaggio|chromium|lowmemory" /tmp/telefono.log | tail -40 | cut -c1-300
   # Niente si pubblica da solo. Dal ramo principale i file provati qui sopra finiscono in una bozza, che vede solo chi possiede il progetto:
   # la rende pubblica a mano, se e quando vuole. Gli altri rami costruiscono e provano, e i file restano nella pagina della corsa.
   bozza:
     # non aspetta mac-apple: un Mac Apple può restare in coda per ore. Prima di rendere pubblica la bozza si guarda com'è andata lì
-    needs: [contenuti, windows, mac]
+    needs: [contenuti, windows, mac, android, android-rete]
     if: ${{ github.ref_name == github.event.repository.default_branch && needs.contenuti.outputs.nuova == 'true' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
@@ -156,5 +220,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: costruito, path: costruito }
       - uses: actions/download-artifact@v4
-        with: { pattern: '{windows,mac}', path: installatori, merge-multiple: true }
-      - run: gh release create "$V" --draft --target "$GITHUB_SHA" --title "Paesaggio ${V#v}" --notes-file costruito/uscita/note.md installatori/Paesaggio-Windows.exe installatori/Paesaggio-Mac.dmg costruito/uscita/Paesaggio-contenuti.bin costruito/uscita/aggiornamento.json
+        with: { pattern: '{windows,mac,android}', path: installatori, merge-multiple: true }
+      - run: gh release create "$V" --draft --target "$GITHUB_SHA" --title "Paesaggio ${V#v}" --notes-file costruito/uscita/note.md installatori/Paesaggio-Windows.exe installatori/Paesaggio-Mac.dmg installatori/Paesaggio-Android.apk costruito/uscita/Paesaggio-contenuti.bin costruito/uscita/aggiornamento.json

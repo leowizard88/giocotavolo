@@ -9,11 +9,12 @@ import * as Conto from './gioco/conto.js';
 import { apriCostruttore } from './gioco/costruttore.js';
 import { gemma, fregio, icona } from './disegni.js';
 import { dorso } from './disegni-carta.js';
+import { indietro } from './gioco/indietro.js';
 import { el, avviso, chiediTesto, finestra, pulisci } from './gioco/pezzi.js';
 import * as Mazzi from './gioco/mazzi.js';
 import { Partita } from './gioco/partita.js';
 import { codiceStanza, creaStanza, entraInStanza } from './gioco/rete.js';
-import { serverVivo } from './gioco/server.js';
+import { quandoVivo } from './gioco/server.js';
 import { disaccordo } from './gioco/versione.js';
 import { Motore } from './motore.js';
 import { accendi, anticipa, opzioni, pulsante, suona, volume } from './suoni.js';
@@ -23,7 +24,7 @@ import { Vetrina } from './tre/vetrina.js';
 document.documentElement.style.setProperty('--dorso', dorso());
 const R = document.getElementById('gioco'); const Q = new URLSearchParams(location.search);
 const S = { motore: new Motore(), cat: null, grezzo: null, vetrina: null, partita: null, filo: null, schermo: null };
-window.PAESAGGIO = S; anticipa(); addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
+window.PAESAGGIO = S; S.indietro = () => indietro(R, S.partita); anticipa(); addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
 document.addEventListener('click', (e) => { if (e.target.closest?.('button')) pulsante(); });
 const nome = () => localStorage.getItem('paesaggio.nome') || 'Tu';
 
@@ -45,7 +46,7 @@ function menu() {
 /* l'account si vede solo se il server del gioco risponde (o se si è già dentro); intanto i mazzi si aggiornano */
 function accesso(e) {
   if (SENZA_RETE) return; const b = e.querySelector('.conto'), scrivi = () => { const io = Conto.chiSono(); b.textContent = io ? io.nome : 'Account'; b.title = io ? 'Il tuo account' : 'Ritrova i tuoi mazzi su ogni computer'; }; scrivi();
-  if (Conto.chiSono()) { b.hidden = false; Conto.sincronizza().catch(() => {}).then(scrivi); } else serverVivo().then((si) => { b.hidden = !si; });
+  if (Conto.chiSono()) { b.hidden = false; Conto.sincronizza().catch(() => {}).then(scrivi); } else quandoVivo(() => e.isConnected).then((si) => { b.hidden = !si; });
 }
 const quando = (n) => (n === 1 ? '1 mazzo salvato' : `${n} mazzi salvati`);
 function conto(modo = 'entra') {
@@ -60,8 +61,8 @@ function conto(modo = 'entra') {
   e.addEventListener('click', (x) => {
     if (x.target.closest('.dietro')) return menu(); const m = x.target.closest('[data-m]'); if (m) return conto(m.dataset.m); const f = x.target.closest('[data-f]')?.dataset.f;
     if (f === 'salva') fai('Salvo…', async () => { await Conto.sincronizza(); conto(); S.schermo.querySelector('.stato').textContent = 'Tutto salvato.'; });
-    else if (f === 'esci') finestra('Uscire dall’account?', '<p>I tuoi mazzi restano nell’account e spariscono da questo computer finché non rientri.</p>', { tasti: [['Esci', () => { fai('Salvo ed esco…', async () => { await Conto.esci(); menu(); }); }], ['Annulla', null, 'grigio']] });
-    else if (f === 'elimina') finestra('Eliminare l’account?', '<p>Il nome, la password e i mazzi salvati online si cancellano per sempre. I mazzi su questo computer restano.</p><label class="campo">Password <input type="password" autocomplete="current-password"></label>', { tasti: [['Elimina', (w) => { const p = w.querySelector('input').value; fai('Elimino…', async () => { await Conto.elimina(p); menu(); avviso('L’account è stato eliminato.'); }); }, 'rosso'], ['Annulla', null, 'grigio']] });
+    else if (f === 'esci') finestra('Uscire dall’account?', '<p>I tuoi mazzi restano nell’account e spariscono da qui finché non rientri.</p>', { tasti: [['Esci', () => { fai('Salvo ed esco…', async () => { await Conto.esci(); menu(); }); }], ['Annulla', null, 'grigio']] });
+    else if (f === 'elimina') finestra('Eliminare l’account?', '<p>Il nome, la password e i mazzi salvati online si cancellano per sempre. I mazzi salvati qui restano.</p><label class="campo">Password <input type="password" autocomplete="current-password"></label>', { tasti: [['Elimina', (w) => { const p = w.querySelector('input').value; fai('Elimino…', async () => { await Conto.elimina(p); menu(); avviso('L’account è stato eliminato.'); }); }, 'rosso'], ['Annulla', null, 'grigio']] });
   });
   const form = e.querySelector('form'); if (form) form.onsubmit = (x) => {
     x.preventDefault(); const v = Object.fromEntries(new FormData(form)); if (!Conto.nomeBuono(v.nome)) return stato('Il nome deve avere da 3 a 16 lettere o numeri, senza spazi.', true); if (!v.password) return stato('Scrivi la password.', true);
@@ -136,5 +137,5 @@ function comeSiGioca() { finestra('Come si gioca', `<div class="regole">${REGOLE
 // avvio
 S.pronto.then(Agg.partito, Agg.fermo);
 const c3d = document.createElement('canvas'); const HA_3D = !!c3d.getContext('webgl2');
-if (!HA_3D) finestra('Qui il 3D è spento', window.PROGRAMMA ? '<p>Il tavolo di Paesaggio è in 3D e questo computer non riesce a disegnarlo (manca WebGL 2).</p><p>Aggiorna il sistema e i driver della scheda video, poi riprova.</p>' : '<p>Il tavolo di Paesaggio è in 3D e questo browser non riesce a disegnarlo (manca WebGL 2).</p><p>Aggiorna il browser, oppure attiva l’accelerazione grafica nelle sue impostazioni e ricarica la pagina.</p>', { tasti: [['Ricarica', () => { location.reload(); return false; }]] });
+if (!HA_3D) finestra('Qui il 3D è spento', window.PROGRAMMA?.sistema === 'android' ? '<p>Il tavolo di Paesaggio è in 3D e questo telefono non riesce a disegnarlo (manca WebGL 2).</p><p>Aggiorna «Android System WebView» e Chrome dal Play Store, poi riprova.</p>' : window.PROGRAMMA ? '<p>Il tavolo di Paesaggio è in 3D e questo computer non riesce a disegnarlo (manca WebGL 2).</p><p>Aggiorna il sistema e i driver della scheda video, poi riprova.</p>' : '<p>Il tavolo di Paesaggio è in 3D e questo browser non riesce a disegnarlo (manca WebGL 2).</p><p>Aggiorna il browser, oppure attiva l’accelerazione grafica nelle sue impostazioni e ricarica la pagina.</p>', { tasti: [['Ricarica', () => { location.reload(); return false; }]] });
 else if (Q.has('prova')) { catalogo().then(() => { const l = Mazzi.tutti(S.cat); const t = (id) => l.find((m) => m.id === id); const [a, b, liv] = Q.get('prova').split(','); giocaIA(t(a || 'botanico'), t(b || 'sangue'), liv || 'normale'); }); } else if (Q.has('mazzo')) catalogo().then(() => costruisci({ id: 'prova', nome: 'Mazzo di prova', carte: [...Mazzi.tutti(S.cat).find((m) => m.id === Q.get('mazzo')).carte], terreno: Mazzi.tutti(S.cat).find((m) => m.id === Q.get('mazzo')).terreno })); else menu();

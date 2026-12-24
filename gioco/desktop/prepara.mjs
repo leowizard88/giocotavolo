@@ -21,6 +21,7 @@ fs.writeFileSync(path.join(FUORI, 'uscita/note.md'), `${novita[0].voci.map((v) =
 
 * **Windows**: scarica \`Paesaggio-Windows.exe\` e aprilo. Se compare "PC protetto da Windows", premi "Ulteriori informazioni" e poi "Esegui comunque".
 * **Mac**: scarica \`Paesaggio-Mac.dmg\`, aprilo e trascina Paesaggio in Applicazioni. Se il Mac non lo apre, vai in Impostazioni di Sistema, Privacy e sicurezza, e premi "Apri comunque".
+* **Android**: scarica \`Paesaggio-Android.apk\` e aprilo. Se il telefono lo chiede, consenti al browser di installare app, poi premi "Installa".
 
 La conferma serve solo la prima volta. Chi ha già il gioco si aggiorna dal menu, scheda Aggiornamenti: gli altri file qui sotto servono a quello.
 `);

@@ -4,6 +4,8 @@
 /* cifre alte ovunque: quelle basse scambiano lo zero per una o (la scorciatoia font: le azzererebbe) */
 *{font-variant-numeric:lining-nums!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--notte);color:var(--avorio);font-family:var(--testo);font-size:16px;touch-action:none;overscroll-behavior:none}
+/* un dito fermo su un numero del tavolo non deve selezionarlo: Android toglierebbe il gesto al gioco */
+body{user-select:none;-webkit-user-select:none}input,textarea,.grande-codice{user-select:text;-webkit-user-select:text}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #f0d08a;outline-offset:3px}
 .icona{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
