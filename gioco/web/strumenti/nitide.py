@@ -68,7 +68,7 @@ def quattro_volte(rete, im):
     return (np.clip(r[:h * 4, :w * 4], 0, 1) * 255).round().astype(np.uint8)[..., ::-1]
 
 
-def finisci(orig, nuova, visi=(), misto=.7, grana=2.2):
+def finisci(orig, nuova, visi=(), misto=.3, grana=1.6, netto=.95):
     """`visi`: (x, y, raggio) sull'originale, dove il modello non deve toccare niente."""
     h, w = nuova.shape[:2]
     k = w / orig.shape[1]
@@ -84,6 +84,9 @@ def finisci(orig, nuova, visi=(), misto=.7, grana=2.2):
     fine, larga = (sfoca(caso.normal(0, 1, (h, w)).astype(np.float32), s) for s in (.8, 1.6))
     luce = f.mean(2) / 255
     f += ((fine / fine.std() + .6 * larga / larga.std()) * grana * (.45 + 1.1 * np.sqrt(np.clip(luce * (1 - luce), 0, 1))))[..., None]
+    y = np.clip(f, 0, 255).mean(2)                               # contrasto sui segni; dove non ce ne sono non si alza la grana
+    segno = y - sfoca(y, 1.3)
+    f += np.clip((segno * netto + (y - sfoca(y, 5)) * netto * .35) * np.clip(sfoca(np.abs(segno), 2) / 2.2, .25, 1), -26, 26)[..., None]
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
