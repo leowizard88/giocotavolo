@@ -54,13 +54,14 @@ export function sincronizza() {
 Mazzi.quandoCambia(() => { if (chiSono()) sincronizza().catch(() => {}); });
 
 /* ---- la borsa: rubini, bustine e carte trovate stanno sul server ---- */
-const conMe = (metodo, via, corpo) => { const io = chiSono(); if (!io) throw new Rifiuto('Per rubini e bustine serve un account: creane uno dal menu.', 401); return chiedi(metodo, via, corpo, io); };
+const conMe = (metodo, via, corpo, io = chiSono()) => { if (!io) throw new Rifiuto('Per rubini e bustine serve un account: creane uno dal menu.', 401); return chiedi(metodo, via, corpo, io); };
 export const Borsa = { borsa: async () => conMe('GET', '/conto/borsa', null), compra: async () => conMe('POST', '/conto/compra', {}), apri: async () => conMe('POST', '/conto/apri', {}), compraSet: async (set) => conMe('POST', '/conto/caveau', { set }), riscatta: async (codice) => conMe('POST', '/conto/riscatta', { codice }) };
 Raccolta.collega(Borsa);
 /* la stanza come la chiama ponte.js */
 const stanza = async (codice) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', T.encode('stanza ' + codice))), (x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
 /* Una partita online premiata: si dice al server quando comincia e com'è finita. Senza account, o senza server, si gioca lo stesso */
 export function partitaPremiata(codice, lato) {
-  if (!chiSono()) return { fine: async () => ({ rubini: 0, perche: 'Con un account le partite online danno rubini.' }) }; const via = stanza(codice).then((s) => conMe('POST', '/conto/partita', { stanza: s, lato }).then(() => s)); via.catch(() => {});
-  return { fine: async (x) => { try { return await conMe('POST', '/conto/partita/fine', { stanza: await via, lato, ...x }); } catch (e) { return { rubini: 0, perche: e.message }; } } };
+  const io = chiSono();          // chi gioca si fissa all'inizio: se l'iscrizione tarda e intanto si cambia account, il risultato resta suo
+  if (!io) return { iscritto: Promise.resolve(), fine: async () => ({ rubini: 0, perche: 'Con un account le partite online danno rubini.' }) }; const via = stanza(codice).then((s) => conMe('POST', '/conto/partita', { stanza: s, lato }, io).then(() => s));
+  return { iscritto: via.catch(() => {}), fine: async (x) => { try { return await conMe('POST', '/conto/partita/fine', { stanza: await via, lato, ...x }, io); } catch (e) { return { rubini: 0, perche: e.message }; } } };
 }
