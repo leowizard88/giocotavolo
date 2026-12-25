@@ -204,3 +204,23 @@ def test_4_21_florastasia_coperta_muore_prima_degli_effetti_della_copertura():
     iscrivi(p, "creatura_coperta", 0, lambda q, ev: visti.append(len(list(q.creature()))))
     campo.copri(p, 0, f, s, gratis=True)
     assert visti == [0] and f.carta in p.giocatori[0].cimitero
+
+
+def test_1_3_organigramma_non_mette_creature_in_una_struttura_che_non_puo_coprirne():
+    p = tavolo()
+    campo.gioca_struttura(p, 0, _in_mano(p, "Torre di controllo"), 0)
+    m = cr(p, 0, 0, "Maiale")
+    p.scegli = lambda q, g, tema, opzioni: opzioni[0]
+    o = CARTE["Organigramma della disperazione"]
+    p.giocatori[0].mano, p.giocatori[0].mana = [o], {n: 9 for n in ("Generico", *o.costo)}
+    abilita.gioca_magia(p, 0, o)
+    from paesaggio.regole.pila import risolvi_cima
+    risolvi_cima(p)
+    assert m not in list(p.creature()) and not p.giocatori[0].lane[0].strutture[0].coperte
+
+
+def _in_mano(p, nome):
+    c = CARTE[nome]
+    p.giocatori[0].mano.append(c)
+    p.giocatori[0].mana.update({n: 9 for n in ("Generico", *c.costo)})
+    return c

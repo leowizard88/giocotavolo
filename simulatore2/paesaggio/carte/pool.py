@@ -1072,7 +1072,7 @@ def _organigramma():
         ordine = [p.giocatore_di_turno, 1 - p.giocatore_di_turno]
         for g in ordine:
             gia = {c.uid for c in p.creature(g) if c.coperta_da is not None}      # già coperte: non colpite
-            vuote = [s for s in p.strutture(g) if not s.coperte]
+            vuote = [s for s in p.strutture(g) if not s.coperte and s.capienza > 0]      # 1.3 e 4.11
             for s in vuote:
                 candidate = [c for c in p.creature(g) if c.coperta_da is None
                              and s.lane in campo.lane_legali(p, g, c.carta)
