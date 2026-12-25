@@ -42,7 +42,7 @@ async function apriTelefono() {
   figlio = { detto: () => adb('logcat', '-d', '-t', '400', 'Paesaggio:V', 'chromium:V', 'AndroidRuntime:E', 'cr_*:W', '*:S'), kill() {} };
 }
 /* dal menu: Indietro due volte esce. La memoria della pagina si scrive poco dopo, quindi si aspetta prima di chiudere il processo */
-async function chiudiTelefono() { if (await p.evaluate(() => !!document.querySelector('.schermo .dietro'))) { tasto('KEYCODE_BACK'); await p.waitForSelector('.menu .agg', { timeout: 20000 }); } tasto('KEYCODE_BACK'); await dorme(700); assert.ok(davanti(), 'un solo Indietro non deve chiudere il gioco'); tasto('KEYCODE_BACK'); await dorme(8000); assert.ok(!davanti(), 'due Indietro devono chiudere il gioco'); adb('shell', 'am', 'force-stop', APP); await collega(); }
+async function chiudiTelefono() { if (await p.evaluate(() => !!document.querySelector('.schermo .dietro'))) { tasto('KEYCODE_BACK'); await p.waitForSelector('.menu .agg', { timeout: 20000 }); } tasto('KEYCODE_BACK'); await dorme(4000); assert.ok(davanti(), 'un solo Indietro non deve chiudere il gioco'); /* le due pressioni in un comando solo: fra due comandi un emulatore carico può metterci più dei 2,5 secondi concessi */ adb('shell', 'input keyevent KEYCODE_BACK; sleep 0.4; input keyevent KEYCODE_BACK'); await dorme(8000); assert.ok(!davanti(), 'due Indietro devono chiudere il gioco'); adb('shell', 'am', 'force-stop', APP); await collega(); }
 /* un collegamento nuovo: quello vecchio ricorda le pagine che non ci sono più */
 async function collega() { await telefono?.close(); telefono = (await _android.devices())[0]; assert.ok(telefono, 'nessun telefono collegato'); telefono.setDefaultTimeout(ATTESA); }
 async function apri() {

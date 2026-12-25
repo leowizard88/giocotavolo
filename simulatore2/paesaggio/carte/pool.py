@@ -384,7 +384,7 @@ def _nanoparticella():
 def _rubino():
     def inizio(p, t, ev):
         g = t.controllore
-        if ev.dati["giocatore"] == g and t.coperta and not p.giocatori[g].mano:
+        if ev.dati["giocatore"] == g and t.coperta and len(p.giocatori[g].mano) <= 1:     # 2.2: ha già pescato
             rivela_trappola(p, g, t, lambda p: guadagna_vita(p, g, p.giocatori[g].vita, t))
     return EffettiCarta(inneschi={"inizio_turno": inizio})
 

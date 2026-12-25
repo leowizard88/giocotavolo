@@ -17,8 +17,7 @@ export async function apri(caso = dado) { const r = server ? await server.apri()
 /* i codici li conosce solo il server */
 export async function riscatta(codice) { if (!server) throw new Error('Questo codice non esiste.'); const r = await server.riscatta(String(codice).trim().toUpperCase()); scrivi(r.borsa); return r.effetto; }
 export const quante = () => { const s = stato(), t = Object.keys(BUSTINE); return [t.filter((n) => s.carte[n]).length, t.length]; };
-/* quante copie si possono mettere nel mazzo: la prima edizione è di tutti, la seconda va trovata */
-export const copie = (c, s = stato()) => (c.edizione === 2 && !c.token ? Math.min(c.copie, s.carte[c.nome] || 0) : c.copie);
+export const copie = (c, s = stato()) => R.copie(c, s);
 /* le vesti che il giocatore ha per una carta: ★ è la variante delle bustine, ◆nome quella di un set del Caveau */
 export const vesti = (n, s = stato()) => [...(VARIANTI.includes(n) && s.varianti[n] ? ['★'] : []), ...CAVEAU.filter((x) => s.caveau.includes(x.id) && x.carte.includes(n)).map((x) => '◆' + x.id)];
 export const nomeVeste = (v) => (!v ? 'Originale' : v === '★' ? 'Variante' : CAVEAU.find((x) => '◆' + x.id === v)?.nome || 'Variante');

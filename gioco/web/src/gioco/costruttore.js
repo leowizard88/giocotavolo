@@ -15,7 +15,7 @@ const STELLA = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C35 24
 const EDIZIONI = [[1, 'Prima edizione', 'Generico'], [2, 'Guerra di Morath', 'Luce']];
 const TIPI = [['Terreno', 'Terreni'], ['Creatura', 'Creature'], ['Struttura', 'Strutture'], ['Magia', 'Magie']]; const PESO = { Terreno: 0, Creatura: 1, Struttura: 2 };
 const liscio = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-/* Della seconda edizione si usano solo le copie trovate nelle bustine; una carta con la variante può mostrarla o no, mazzo per mazzo. */
+/* Della seconda edizione si usano solo le carte trovate nelle bustine, in tutte le copie permesse; una carta con la variante può mostrarla o no, mazzo per mazzo. */
 export function apriCostruttore({ radice, mazzo, cat: tutto, valida, chiudi }) {
   const ho = raccolta(), cat = Object.defineProperty(Object.fromEntries(Object.entries(tutto).map(([n, c]) => [n, { ...c, copie: copie(c, ho) }])), 'mazzi', { value: tutto.mazzi });
   const m = Mazzi.conRadura(mazzo), scelte = new Map([...leggiVesti(mazzo.varianti)].filter(([n, v]) => vesti(n, ho).includes(v))), veste = (n) => ({ ...cat[n], variante: scelte.get(n) }), figlie = (n) => derivate(cat[n], cat).map((x) => ({ ...x, carta: veste(x.carta.nome) })); const f = { el: new Set(), tipo: '', testo: '', costo: null, ed: 0 }; let sporco = false; const tutte = Object.values(cat).filter((c) => !c.token && !c.iniziale).sort((a, b) => (PESO[a.tipo] ?? 3) - (PESO[b.tipo] ?? 3) || a.costo_totale - b.costo_totale || a.nome.localeCompare(b.nome, 'it'));
