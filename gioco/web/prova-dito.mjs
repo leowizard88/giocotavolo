@@ -16,3 +16,10 @@ test('se il telefono si prende il gesto a un dito (scorrere), non si apre', () =
 test('dove non c’è una carta non succede niente', () => { const m = mano(() => null); assert.equal(m.d.giu(1, 0, 0, {}, true), false); assert.equal(m.d.giu(2, 0, 60, {}, false), false); m.d.muovi(2, 0, 300); assert.deepEqual(m.aperte, []); assert.equal(m.scatta, null); });
 test('un rilascio perso non lascia un dito fantasma', () => { const m = mano(); m.d.giu(1, 0, 0, {}, true); m.d.giu(7, 0, 0, {}, true); assert.equal(m.d.dita.size, 1); assert.equal(m.lasciati, 0); });
 test('con i timer veri, chiamati come vuole il browser', async () => { const vero = globalThis.clearTimeout; globalThis.clearTimeout = function (t) { if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation'); vero(t); }; try { let n = 0; const d = new Dito({ trova: () => CARTA, apri: () => n++, lascia: () => {} }); d.giu(1, 0, 0, {}, true); await new Promise((si) => setTimeout(si, 420)); assert.equal(n, 1); } finally { globalThis.clearTimeout = vero; } });
+test('telefono lento: il movimento arriva in ritardo, dopo il tempo della pressione, e la carta si trascina invece di aprirsi', () => {
+  const fatti = []; let scade, quadro; const d = new Dito({ trova: () => 'carta', apri: (c) => fatti.push(c), lascia: () => fatti.push('lascia'), timer: (f) => { scade = f; return 1; }, ferma: () => { scade = null; }, quadro: (f) => { quadro = f; } });
+  d.giu(1, 50, 50, 'b', true); scade(); d.muovi(1, 50, 80); quadro(); assert.deepEqual(fatti, []);              // il fotogramma porta prima il movimento
+  d.su(1); d.giu(2, 50, 50, 'b', true); scade(); d.su(2); quadro(); assert.deepEqual(fatti, []);              // alzato prima del fotogramma: era un tocco
+  d.giu(3, 50, 50, 'b', true); scade(); const vecchio = quadro; d.giu(4, 60, 60, 'b', true); vecchio(); assert.deepEqual(fatti, []);      // il fotogramma di un gesto già finito non conta
+  scade(); quadro(); assert.deepEqual(fatti, ['lascia', 'carta']);
+});
