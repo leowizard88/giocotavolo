@@ -1964,20 +1964,16 @@
 0,
 0.6
 ],
-"Spegnere la notte": [
-0.58,
-0.17,
-0.76
-],
+"Spegnere la notte": [0.49, 0.17, 0.76],
 "Studioso suicida": [
 0.53,
 0.15,
 0.8
 ],
 "Suonatore con capra verde": [
-0.48,
-0.01,
-0.65
+0.49,
+0.045,
+0.72
 ],
 "Trattoria": [
 0.52,
@@ -2159,11 +2155,7 @@
 0.25,
 0.92
 ],
-"Testata nucleare": [
-0.5,
-0.08,
-0.95
-],
+"Testata nucleare": [0.484, 0.0, 0.96],
 "Villa diroccata": [
 0.5,
 0.13,

@@ -64,7 +64,7 @@ copia(path.join(QUI, 'pubblico'), DIST, (x) => PROVE || path.basename(x) === 'in
 if (PACCHI) { const f = path.join(DIST, 'index.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</title>', `</title>
 <meta name="claude:search" content="Paesaggio, gioco di carte in italiano per una persona contro il computer. Ogni terreno è un dipinto che diventa palcoscenico: si schierano creature, strutture e magie, si attacca in tre lane e si costruiscono i mazzi. Menu con partita contro l'AI e creazione del mazzo. Somiglia a Hearthstone, Magic Arena e Card Wars.">`)); }
 const comuni = { bundle: true, define: { __PACCHI__: String(PACCHI) }, format: 'esm', target: 'es2022', minify: !process.argv.includes('--servi'), outdir: DIST,
-  loader: { '.woff2': 'file', '.webp': 'file', '.woff': 'empty', '.glsl': 'text' }, logLevel: 'warning' };
+  loader: { '.woff2': 'file', '.webp': 'file', '.png': 'file', '.woff': 'empty', '.glsl': 'text' }, logLevel: 'warning' };
 await build({ ...comuni, entryPoints: { 'motore.worker': path.join(QUI, 'src/motore.worker.js') },
   external: ['node:*', 'fs', 'path', 'url', 'crypto', 'child_process', 'vm', 'ws'] });
 const ingressi = fs.readdirSync(path.join(QUI, 'src')).filter((f) => /^pagina-.*\.js$/.test(f) && (PROVE || f === 'pagina-gioco.js'));

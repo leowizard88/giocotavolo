@@ -57,15 +57,15 @@ def main():
         if nome in a_mano:
             x, y, su, giu = (*a_mano[nome], su, giu)[:2] + tuple(a_mano[nome][2:] or (su, giu))
         out[nome] = {"f": s, "w": img.width, "h": img.height, "x": x, "y": y, "su": su, "giu": giu}
-        for k, lato in (("g", 1280 if nome.endswith("★") else 640), ("p", 300)):      # ★: varianti a tutta carta
+        for k, lato in (("g", 1100 if nome.endswith("★") else 960), ("p", 300)):      # ★: varianti a tutta carta
             d = USCITA / f"{s}.{k}.webp"
             if not d.exists() or d.stat().st_mtime < f.stat().st_mtime:
                 q = img.copy()
-                q.thumbnail((lato if img.height >= img.width else 10 ** 4, lato * 4 // 3 if img.height >= img.width else lato * 3 // 4), Image.LANCZOS)
+                q.thumbnail((lato, lato * 4 // 3) if img.height >= img.width else (10 ** 4, lato * (7 if k == "g" else 6) // 8), Image.LANCZOS)      # quelle larghe si vedono in altezza
                 if q.size == img.size and f.suffix == ".webp":                       # già della misura giusta: non si ricomprime
                     d.write_bytes(f.read_bytes())
                 else:
-                    q.save(d, quality=84, method=5)
+                    q.save(d, quality=83 if k == "g" else 84, method=5)
     (QUI / "src/dati/arte.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     storte = [(n, v["x"], v["y"]) for n, v in out.items() if abs(v["x"] - 0.5) > 0.06]
     print(len(out), "illustrazioni;", len(storte), "decentrate", storte[:60])

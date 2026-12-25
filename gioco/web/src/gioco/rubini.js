@@ -5,7 +5,7 @@ export const PREZZO = 10000, VITTORIA = 2000, SCONFITTA = 1120;       // 5 vitto
 export const TURNI = 8, MINUTI = 5, CARTE = 0.5;                      // partita intera; carte giocate per ogni turno proprio
 export const AL_GIORNO = 10, STESSO = 5, GIORNO = 86400_000;          // partite pagate in 24 ore: in tutto, e contro lo stesso avversario
 /* La bustina: calcolata su collezioni simulate e su 1.814 mazzi competitivi (bustine.py). */
-export const BUSTINA = { Comune: 7, 'Non comune': 3, Rara: 1 }, JOLLY = 1 / 3, LEGGENDARIA = 1 / 6, GARANZIA = 12, VARIANTE = 1 / 40;
+export const BUSTINA = { Comune: 7, 'Non comune': 3, Rara: 1 }, JOLLY = 1 / 3, LEGGENDARIA = 1 / 6, GARANZIA = 12, VARIANTE = 1 / 10;
 export const RESO = { Comune: 100, 'Non comune': 300, Rara: 500, Leggendaria: 1000 };   // una copia di troppo torna in rubini
 export const ORDINE = ['Comune', 'Non comune', 'Rara', 'Leggendaria'];
 
@@ -18,7 +18,7 @@ export function premio({ vinta, resa = false, turni, minuti, carte, oggi = 0, co
 }
 
 const intero = (x) => (Number.isInteger(x) && x > 0 ? x : 0), conti = (x) => Object.fromEntries(Object.entries(x && typeof x === 'object' ? x : {}).filter(([, n]) => intero(n)));
-export const borsaSana = (d) => ({ rubini: intero(d?.rubini), buste: intero(d?.buste), aperte: intero(d?.aperte), senza: intero(d?.senza), infiniti: d?.infiniti === true, carte: conti(d?.carte), varianti: conti(d?.varianti), caveau: [...new Set(Array.isArray(d?.caveau) ? d.caveau.filter((x) => typeof x === 'string' && x.length < 40) : [])].slice(0, 200) });
+export const borsaSana = (d) => ({ rubini: intero(d?.rubini), buste: intero(d?.buste), aperte: intero(d?.aperte), senza: intero(d?.senza), infiniti: d?.infiniti === true, carte: conti(d?.carte), varianti: conti(d?.varianti), caveau: [...new Set(Array.isArray(d?.caveau) ? d.caveau.filter((x) => typeof x === 'string' && x.length < 40) : [])].slice(0, 200), codici: [...new Set(Array.isArray(d?.codici) ? d.codici.filter((x) => typeof x === 'string' && x.length < 40) : [])].slice(0, 200) });
 /* Il Caveau: un set di varianti che si compra intero, una volta sola, e non si trova nelle bustine */
 export function compraSet(b, set) { if (!set || b.caveau.includes(set.id) || !(b.infiniti || b.rubini >= set.prezzo)) return null; return { ...b, rubini: b.infiniti ? b.rubini : b.rubini - set.prezzo, caveau: [...b.caveau, set.id] }; }
 export const puoComprare = (b) => b.infiniti || b.rubini >= PREZZO;
@@ -30,10 +30,14 @@ export function apri(borsa, carte, varianti, caso) {
   const metti = (n, r, variante = false) => { prese.add(n); const massimo = carte[n]?.[1] || 0, ho = b.carte[n] || 0, x = { nome: n, rarita: r, nuova: variante ? !b.varianti[n] : !ho }; if (massimo && ho < massimo) b.carte[n] = ho + 1; else if (massimo && !variante) { x.reso = RESO[r]; b.rubini += x.reso; } if (variante) { x.variante = true; b.varianti[n] = (b.varianti[n] || 0) + 1; } fuori.push(x); };
   /* finché di una rarità mancano copie, escono solo quelle che mancano */
   const pesca = (r) => { const l = di(r), utili = l.filter((n) => (b.carte[n] || 0) < carte[n][1]); if (l.length) metti(uno(utili.length ? utili : l), r); };
-  const speciale = varianti.length && caso() < VARIANTE, jolly = caso() < JOLLY ? 'Rara' : 'Non comune', legg = caso() < LEGGENDARIA || b.senza + 1 >= GARANZIA; b.senza = legg ? 0 : b.senza + 1;
-  let v = null; if (speciale) { const m = varianti.filter((n) => !b.varianti[n]); v = uno(m.length ? m : varianti); prese.add(v); }
-  for (let i = 0; i < BUSTINA.Comune - (v ? 1 : 0); i++) pesca('Comune'); for (let i = 0; i < BUSTINA['Non comune']; i++) pesca('Non comune'); pesca(jolly); pesca(legg ? 'Leggendaria' : 'Rara'); if (v) metti(v, carte[v]?.[0] || 'Token', true);
+  const speciale = varianti.length && caso() < VARIANTE, jolly = caso() < JOLLY ? 'Rara' : 'Non comune', legg = caso() < LEGGENDARIA || b.senza + 1 >= GARANZIA;
+  const posti = [...Array(BUSTINA.Comune).fill('Comune'), ...Array(BUSTINA['Non comune']).fill('Non comune'), jolly, legg ? 'Leggendaria' : 'Rara'];
+  /* la variante esce al posto di una carta della sua rarità; i token, che non ne hanno, al posto di una comune */
+  let v = null, qui = -1; if (speciale) { const m = varianti.filter((n) => !b.varianti[n]); v = uno(m.length ? m : varianti); prese.add(v); const r = carte[v]?.[0] || 'Comune', p = posti.indexOf('Rara'); qui = r === 'Leggendaria' ? posti.length - 1 : r === 'Rara' ? (p < 0 ? posti.length - 2 : p) : posti.lastIndexOf(r, posti.length - 3); }
+  posti.forEach((r, i) => (i === qui ? metti(v, carte[v]?.[0] || 'Token', true) : pesca(r))); b.senza = fuori.some((x) => x.rarita === 'Leggendaria') ? 0 : b.senza + 1;
   return { borsa: b, trovate: fuori };
 }
 /* I codici da riscattare. Quali sono lo sa chi li controlla, non questo file */
-export const EFFETTI = { infiniti: (b) => ({ ...b, infiniti: true }), zero: (b) => ({ ...b, infiniti: false, rubini: 0 }) };
+export const EFFETTI = { infiniti: (b) => ({ ...b, infiniti: true }), zero: (b) => ({ ...b, infiniti: false, rubini: 0 }), bustina: (b) => ({ ...b, buste: b.buste + 1 }) };
+const UNA_VOLTA = new Set(['bustina']);       // i regali: ogni account usa quel codice una volta sola
+export function riscatta(b, codice, effetto) { if (!UNA_VOLTA.has(effetto)) return EFFETTI[effetto](b); return b.codici.includes(codice) ? null : { ...EFFETTI[effetto](b), codici: [...b.codici, codice] }; }

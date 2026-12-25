@@ -37,10 +37,10 @@ Per sapere quale versione è in linea: `curl -H 'X-Conto: provaprova' https://gi
 
 ## Accendere i codici da riscattare
 
-Nella schermata Espansioni si può riscattare un codice. I codici validi stanno solo su Cloudflare: senza questa voce ogni codice risponde «Questo codice non esiste».
+Nella schermata Espansioni si può riscattare un codice. I regali per tutti (oggi `BUONNATALE`, un pacchetto gratis una volta per account) stanno in `REGALI`, in `src/index.js`. I codici riservati stanno solo su Cloudflare: senza questa voce rispondono «Questo codice non esiste».
 
 1. Apri il progetto `paesaggio`, poi **Settings**, poi **Variables and Secrets**.
-2. Aggiungi una voce di tipo **Secret** con nome `CODICI`. Il valore è un elenco in JSON: a sinistra il codice in maiuscolo, a destra l'effetto, che può essere `infiniti` (rubini infiniti) oppure `zero` (i rubini tornano a zero). Per esempio `{"UN-CODICE-LUNGO":"infiniti","UN-ALTRO-CODICE":"zero"}`.
+2. Aggiungi una voce di tipo **Secret** con nome `CODICI`. Il valore è un elenco in JSON: a sinistra il codice in maiuscolo, a destra l'effetto, che può essere `infiniti` (rubini infiniti) `zero` (i rubini tornano a zero) oppure `bustina` (un pacchetto gratis, una volta per account). Per esempio `{"UN-CODICE-LUNGO":"infiniti","UN-ALTRO-CODICE":"zero"}`.
 3. Scegli codici lunghi e difficili da indovinare: chiunque abbia un account può provarli, 20 volte all'ora. Non scriverli nel codice né in chat.
 
 ## Che cosa conserva
