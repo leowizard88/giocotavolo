@@ -39,6 +39,8 @@ export function testoRicco(t) {
   return pulisci(t.replace(/^(?:Leggendaria|Reliquia|Token)\.(?:\s+|$)/, '') || 'Nessuna abilità.').split('\n').flatMap((r) => (r.startsWith('• ') ? [{ punto: true, html: formatta(r.slice(2)) }] : r.replace(SOLE, (k) => k.trim() + '\n').split('\n').flatMap((p) => p.split(A_CAPO)).map((p) => ({ punto: false, html: formatta(p) }))));
 }
 const pagina = (blocchi) => blocchi.map((b, i) => `${b.punto && !blocchi[i - 1]?.punto ? '<span class="lista">' : ''}<span class="riga">${b.html}</span>${b.punto && !blocchi[i + 1]?.punto ? '</span>' : ''}`).join('');
+/* il testo da solo, per leggerlo in grande fuori dalla carta */
+export const elencoTesto = (c) => pagina(testoRicco(c.testo));
 /* quanto è largo un testo, in em: 'nome', 'testo' o 'forte' (dati/metriche.json, da strumenti/metriche.py) */
 const largo = (s, f) => { let n = 0; for (const ch of s) n += METRICHE[f][ch] ?? 560; return n / 1000; };
 const nudo = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<');
@@ -123,6 +125,6 @@ export function carta(c, { arte = 'g', stat = null, classe = '', variante = c.va
     ${v ? `<div class="c-valori" style="top:${((variante ? giu - 88 : cima) / 7).toFixed(2)}%">${v}</div>` : ''}
     <div class="c-tipo" style="top:${((giu + 15) / 7).toFixed(2)}%;font-size:${(Math.min(17, 17 * COLONNA / lt) / 20).toFixed(3)}em"><span>${pulisci(tipo)}</span></div>
     <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${pagina(testo)}</div></div>${segnoEdizione(c.edizione, el.at(-1), c.rarita)}`;
-  return d;
+  d._c = { c: { ...c, variante }, stat }; return d;
 }
 export { EL, haIcona };

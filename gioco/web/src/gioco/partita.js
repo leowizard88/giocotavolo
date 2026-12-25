@@ -432,12 +432,12 @@ export class Partita {
     this.suTasto = (e) => { if (e.key === 'Escape' && (this.sel || this.mnu)) this.annulla(); if ((e.key === ' ' || e.key === 'Enter') && !this.dlg && this.fa && !e.repeat) { e.preventDefault(); this.fa(); } }; addEventListener('keydown', this.suTasto); r.addEventListener('contextmenu', (e) => { e.preventDefault(); if (this.sel) this.annulla(); });
     r.addEventListener('pointerdown', (e) => {
       if (e.button || !e.isPrimary) return; if (!e.target.closest('.faccine,.mio .ritratto')) this.chiudiFaccine(); const p = q(e); const im = e.target.closest('.in-mano'); this.nascondiLente();
-      if (im) { const k = im._k; this.pre = { k, x: p.x, y: p.y, id: e.pointerId, t: performance.now() }; if (e.pointerType !== 'mouse') this.toccoLente = setTimeout(() => this.mostraLente(k.c), 420); e.preventDefault(); return; }
-      if (e.target.closest('button,.velo,.menu-figura')) return; const c = this.sotto(p, e.target); if (c?.uid != null && this.azioniAttive()) { this.pre = { uid: c.uid, x: p.x, y: p.y, id: e.pointerId }; } if (e.pointerType !== 'mouse' && c) this.toccoLente = setTimeout(() => this.ispeziona(c), 420);
+      if (im) { const k = im._k; this.pre = { k, x: p.x, y: p.y, id: e.pointerId, t: performance.now() }; e.preventDefault(); return; }
+      if (e.target.closest('button,.velo,.menu-figura')) return; const c = this.sotto(p, e.target); if (c?.uid != null && this.azioniAttive()) { this.pre = { uid: c.uid, x: p.x, y: p.y, id: e.pointerId }; }
     });
     /* conta solo il primo dito: un secondo appoggiato per sbaglio non deve giocare la carta che si sta trascinando */
     this.suMosso = (e) => { if (!e.isPrimary) return; const p = q(e); this.t.mouse = { x: p.x / this.t.w * 2 - 1, y: p.y / this.t.h * 2 - 1 }; this.muovi(p, e); }; addEventListener('pointermove', this.suMosso);
-    this.suLasciato = (e) => { if (!e.isPrimary) return; clearTimeout(this.toccoLente); this.lascia(q(e), e); }; addEventListener('pointerup', this.suLasciato);
+    this.suLasciato = (e) => { if (!e.isPrimary) return; this.lascia(q(e), e); }; addEventListener('pointerup', this.suLasciato);
     this.suInterrotto = (e) => { if (e.isPrimary) this.interrompi(); }; addEventListener('pointercancel', this.suInterrotto);
     r.addEventListener('click', (e) => { const b = e.target.closest('[data-uid]'); if (b && !e.target.closest('.velo')) this.tocca({ tipo: 'gettone', uid: Number(b.dataset.uid) }); if (e.target.closest(`[data-guarda="${this.io}"]`)) return this.guardaMazzo(); const c = e.target.closest('[data-cim],[data-esilio]'); if (c) { const es = c.dataset.esilio != null, g = Number(es ? c.dataset.esilio : c.dataset.cim), x = this.vista.giocatori[g]; if (!this.dlg) this.guarda(`${es ? 'Esilio' : 'Cimitero'} di ${this.nomi[g]}`, es ? x.esilio : x.cimitero).then(() => this.domanda && this.chiedi(this.domanda)); } const rt = e.target.closest('[data-gioc]'); if (rt) { const f = this.mira.get('g' + rt.dataset.gioc); if (f) f(); else if (Number(rt.dataset.gioc) === this.io && !this.sel && !this.dlg) this.scegliFaccina(); } });
     r.addEventListener('pointerover', (e) => { const k = e.target.closest('.in-mano'); if (k && k !== this.sopra) { this.sopra = k; suona('sfiora'); } else if (!k) this.sopra = null; });
@@ -448,7 +448,7 @@ export class Partita {
 
   muovi(p, e) {
     const pre = this.pre;
-    if (pre && !this.trascina && Math.hypot(p.x - pre.x, p.y - pre.y) > 9) { clearTimeout(this.toccoLente); this.nascondiLente(); const attivo = this.azioniAttive(); if (pre.k && attivo && !this.scartando) { const l = this.azioniDi({ nome: pre.k.nome }); if (l.length) this.inizia({ k: pre.k, nome: pre.k.nome }, l); else { this.pre = null; this.striscia(this.perche(pre.k), 'avviso'); } } else if (pre.uid != null && attivo) { const l = this.azioniDi({ uid: pre.uid }); const cr = this.mieCreature().find((c) => c.uid === pre.uid); if (l.length || (cr && this.puoAttaccare && !cr.mal)) this.inizia({ uid: pre.uid, cr }, l); else this.pre = null; } }
+    if (pre && !this.trascina && Math.hypot(p.x - pre.x, p.y - pre.y) > 9) { this.nascondiLente(); const attivo = this.azioniAttive(); if (pre.k && attivo && !this.scartando) { const l = this.azioniDi({ nome: pre.k.nome }); if (l.length) this.inizia({ k: pre.k, nome: pre.k.nome }, l); else { this.pre = null; this.striscia(this.perche(pre.k), 'avviso'); } } else if (pre.uid != null && attivo) { const l = this.azioniDi({ uid: pre.uid }); const cr = this.mieCreature().find((c) => c.uid === pre.uid); if (l.length || (cr && this.puoAttaccare && !cr.mal)) this.inizia({ uid: pre.uid, cr }, l); else this.pre = null; } }
     if (this.trascina) { const T = this.trascina; T.p = p; const sotto = this.sotto(p, document.elementFromPoint(e.clientX, e.clientY)); if (T.k) { const fuori = p.y < this.t.h * 0.76; T.k.e.style.setProperty('--dx', p.x + 'px'); T.k.e.style.setProperty('--dy', p.y + 'px'); T.k.e.classList.toggle('mira', fuori && T.conMira); } const ks = this.chiavi(sotto).filter((k) => T.valide.has(k)); const ora = ks[0] || null; if (ora !== T.sopra) { if (T.sopra) this.illumina(T.sopra, T.colori.get(T.sopra)); T.sopra = ora; if (ora) { this.illumina(ora, '#ffffff'); suona('sfiora', { v: 2 }); } } return; }
     if (e.pointerType !== 'mouse') return; const c = this.dlg ? null : this.sotto(p, e.target); const k = c ? (c.uid != null ? 'u' + c.uid : c.tipo === 'lane' ? `l${c.g}${c.lane}` : '') : ''; const nomeEl = e.target.closest?.(this.dlg ? '.velo [data-nome]' : '[data-nome]'); const kk = nomeEl ? 'n' + nomeEl.dataset.nome : k; this.r.style.cursor = c && this.chiavi(c).some((x) => this.mira.has(x)) ? 'pointer' : ''; if (kk !== this.sopraK) { this.sopraK = kk; clearTimeout(this.tl); this.nascondiLente(); if (kk) this.tl = setTimeout(() => (nomeEl ? this.mostraLente(this.cat[nomeEl.dataset.nome], nomeEl.matches('.dentro') ? this.creatura(Number(nomeEl.dataset.uid)) : null, nomeEl) : this.ispeziona(c)), c?.tipo === 'lane' ? 480 : 140); }
   }
@@ -461,14 +461,13 @@ export class Partita {
   }
   posa() { const T = this.trascina; this.trascina = null; this.frecce.togli('trascina'); this.r.classList.remove('porta'); if (T.k) T.k.e.classList.remove('presa', 'mira'); }
   /* il sistema si è preso il gesto a metà (barra del telefono, notifica, telefonata): la carta torna in mano */
-  interrompi() { clearTimeout(this.toccoLente); this.pre = null; this.nascondiLente(); if (this.trascina) { this.posa(); this.annulla(); } }
+  interrompi() { this.pre = null; this.nascondiLente(); if (this.trascina) { this.posa(); this.annulla(); } }
   lascia(p, e) {
     const pre = this.pre; this.pre = null; const T = this.trascina;
     if (T) {
       this.posa(); const c = this.sotto(p, document.elementFromPoint(e.clientX, e.clientY)); const ks = this.chiavi(c).filter((k) => T.valide.has(k)); const d = this.domanda; if (!d) return;
       const prove = ks.flatMap((k) => T.valide.get(k)); if (prove.includes('attacco')) { this.attaccoPronto = { uid: T.uid, b: c?.uid ?? null, lane: c?.lane ?? (c?.uid != null ? this.t.figure.get(c.uid)?.lane : null) }; return this.rispondi({ passa: true }); } const az = [...new Set(prove)]; if (az.length) return this.restringi(az, T.k ? { k: T.k } : { uid: T.uid }); if (T.k && p.y < this.t.h * 0.72 && (T.altrove || !T.valide.size)) return soloCiclo(T.l) ? this.conferma(T.k, T.l) : this.restringi(T.l, { k: T.k }); return this.annulla();
     }
-    if (this.lenteTocco) { this.nascondiLente(); return; }
     if (pre?.k) { const k = pre.k; if (this.scartando) return this.scartando(k); if (this.sel) return this.annulla(); if (!this.azioniAttive()) return; const l = this.azioniDi({ nome: k.nome }); if (!l.length) { suona('negato'); return this.striscia(this.perche(k), 'avviso'); } suona('tocco'); const tutte = l.every((a) => a.lane == null && !a.bersagli.length); if (tutte && l.length === 1) return this.conferma(k, l); return this.restringi(l, { k }); }
     if (e.target.closest?.('button,.velo,.menu-figura,.in-mano') || !this.r.contains(e.target)) return; this.tocca(this.sotto(p, e.target));
   }
@@ -485,15 +484,18 @@ export class Partita {
   // ---- lente ----
   padrone(uid) { return Math.max(0, this.vista.giocatori.findIndex((g) => g.lane.some((l) => l.creature.some((x) => x.uid === uid)))); }
   creatura(uid) { return this.vista.giocatori.flatMap((g) => g.lane.flatMap((l) => l.creature)).find((x) => x.uid === uid); }
-  ispeziona(c) { if (!c) return; if (c.uid != null) { const n = c.nome || this.nomeDi(c.uid); const f = this.creatura(c.uid); if (n && this.cat[n]) this.mostraLente(this.veste(n, f ? this.padrone(f.uid) : c.g), f); } else if (c.tipo === 'lane') { const t = this.vista.giocatori[c.g].lane[c.lane].terreno; if (t) this.mostraLente(this.cat[t.nome]); } }
+  ispeziona(c) { const l = this.letta(c); if (l) this.mostraLente(l.c, l.stat); }
+  /* la carta di una cosa sul tavolo, con i suoi numeri di adesso */
+  letta(c) { if (!c) return null; if (c.uid != null) { const n = c.nome || this.nomeDi(c.uid), f = this.creatura(c.uid); return n && this.cat[n] ? { c: this.veste(n, f ? this.padrone(f.uid) : c.g), stat: f } : null; } const t = c.tipo === 'lane' && this.vista.giocatori[c.g].lane[c.lane].terreno; return t && this.cat[t.nome] ? { c: this.cat[t.nome] } : null; }
+  /* per la lettura col dito (lettura.js) */
+  daLeggere(bersaglio, x, y) { if (!this.vista || this.trascina) return null; const n = bersaglio.closest('[data-nome]'), b = this.r.getBoundingClientRect(); if (n && !n.dataset.uid && this.cat[n.dataset.nome]) return { c: this.cat[n.dataset.nome] }; return this.letta(this.sotto({ x: x - b.left, y: y - b.top }, bersaglio)); }
   nomeTerreno(uid) { const p = this.laneDi(uid); return p ? this.vista.giocatori[p.g].lane[p.i].terreno.nome : this.nomeDi(uid) || ''; }
   nomeDi(uid) { return this.t.figure.get(uid)?.nome; }
   /* sempre a sinistra; passa a destra solo in una finestra, se coprirebbe proprio la carta indicata */
   mostraLente(c, stat = null, da = null) {
     if (!c || this.trascina) return; const l = this.lente; riempiLente(l, c, stat); l.className = 'lente su'; const mia = this.dlg && da?.getBoundingClientRect(); if (mia && mia.left < l.getBoundingClientRect().right) l.classList.add('dx');
-    this.lenteTocco = !!this.pre && !matchMedia('(hover:hover)').matches;
   }
-  nascondiLente() { clearTimeout(this.tl); this.lente.classList.remove('su'); this.lenteTocco = false; }
+  nascondiLente() { clearTimeout(this.tl); this.lente.classList.remove('su'); }
 
   // ---- menu e fine ----
   /* il tasto Indietro del telefono: annulla la scelta aperta, altrimenti apre o chiude la pausa. Una domanda del gioco resta lì */
