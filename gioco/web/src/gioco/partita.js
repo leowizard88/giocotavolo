@@ -9,6 +9,7 @@ import { COLORI } from '../tre/effetti.js';
 import { quadro } from '../tre/tele.js';
 import { Tavolo } from '../tre/tavolo.js';
 import { Frecce } from './frecce.js';
+import { esito } from '../tre/tiro.js';
 import { detto, doveTrappola, inCampo, quantoResta, scatta } from './detto.js';
 import { eFaccina, faccina, FACCINE, RIPOSO } from './faccine.js';
 import { creaturaIn, guadagni } from './guadagni.js';
@@ -105,6 +106,7 @@ export class Partita {
       case 'carta_rivelata': suona('rivelata'); await this.mostraCarta(nome(d.carta), d.giocatore, 'Rivelata', 1100); break;
       case 'carta_scartata': case 'ciclo': suona('scarta'); if (d.giocatore !== io) await this.mostraCarta(nome(d.carta), d.giocatore, tipo === 'ciclo' ? 'Scarta per un Cristallo' : 'Scarta', 700); break;
       case 'mano_guardata': if (d.carte) await this.guarda('La mano dell’avversario', d.carte, 1 - this.io); break;
+      case 'dado_tirato': await this.dado(d, v); break;
       case 'macinato': suona('macina'); this.numero(this.lato(d.giocatore, '.scorte'), `−${d.quantita} carte`); await attendi(300); break;
       case 'counter_messi': suona('forza', { pan: this.panDi(d.creatura.uid) }); this.numeroSu(d.creatura.uid, d.quantita > 1 ? `+${d.quantita}/+${d.quantita}` : '+1/+1', 'bene'); await t.bagliore(d.creatura.uid, ['#ffe9a8', '#ffffff'], 1); break;
       case 'creatura_curata': suona('cura', { v: 0.8, pan: this.panDi(d.creatura.uid) }); this.numeroSu(d.creatura.uid, `+${d.quantita}`, 'bene'); await attendi(160); break;
@@ -238,6 +240,12 @@ export class Partita {
     this.scattate.add(uid); if (e?.isConnected) { const da = this.centro(e); e.remove(); await this.vola(icona('Magia trappola'), da, this.centro(this.lato(d.giocatore, '.cim')), 520); }
   }
   async mostraCarta(nome, g, titolo, ms, lato = '') { const e = this.q('.scena-carta'); e.innerHTML = titolo ? `<b>${pulisci(titolo)}</b>` : ''; if (nome && this.cat[nome]) e.append(carta(this.veste(nome, g))); else e.append(el('<div class="dorso grande-dorso"></div>')); e.className = 'scena-carta su ' + (g === this.io ? 'mia' : 'sua') + lato; await attendi(ms); e.classList.remove('su'); }
+  /* il motore ha tirato un dado: lo si vede rotolare da chi l'ha tirato e fermarsi su quel numero */
+  async dado(d, v) {
+    const o = d.oggetto, t = this.t, u = o?.uid; let da = t.puntoDi(u, 0.6);
+    if (!da) for (const g of [0, 1]) v.giocatori[g].lane.forEach((l, i) => { if (l.terreno?.uid === u || l.trappole.some((x) => x.uid === u)) da = t.puntoLane(g, i); });
+    await t.dado(d.numero, da || t.puntoGiocatore(o?.g ?? this.io), (p, q) => { const sotto = [...this.segni.values()].filter((e) => { const b = this.centro(e); return Math.hypot(b.x - q.x, b.y - q.y) < 0.09 * Math.min(t.w, t.h * 1.6) + e.offsetWidth / 2; }); sotto.forEach((e) => e.classList.add('sotto-dado')); const chi = d.per || o?.carta, e = el(`<div class="esito-dado">${chi ? `<i>${pulisci(chi)}</i>` : ''}<b>${esito(d)}</b></div>`); this.r.append(e); e.style.left = this.dentro(p.x, e) + 'px'; e.style.top = p.y + 'px'; return () => { sotto.forEach((x) => x.classList.remove('sotto-dado')); e.classList.add('via'); setTimeout(() => e.remove(), 220); }; });
+  }
   registra(d) { if (d.azione === 'copri' || d.azione === 'scopri') return; if (['gioca', 'terreno', 'trappola', 'incantesimo'].includes(d.azione)) this.giocate[d.g]++; const e = this.q('.cronaca'); const c = this.cat[d.carta]; const x = el(`<button class="voce ${d.g === this.io ? 'mia' : 'sua'}" data-g="${d.g}" ${c ? `data-nome="${pulisci(d.carta)}"` : ''}>${c ? `<u style="${this.voltoDi(d.carta, d.g, 1.6)}"></u>` : '<i>?</i>'}</button>`); e.prepend(x); while (e.childElementCount > 6) e.lastChild.remove(); }
 
   // ---- faccine ----

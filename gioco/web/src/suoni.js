@@ -26,12 +26,12 @@ export function accendi() {
   for (const n in ELENCO) for (let i = 0; i < ELENCO[n]; i++) scarica(file(n, i));
 }
 export function volume(v) { opzioni.volume = v; localStorage.setItem('paesaggio.volume', v); if (uscita) uscita.gain.value = v; }
-/* v: volume; pan: da sinistra (-1) a destra (1); quale: una variante precisa (le note del mana), altrimenti una a caso ma mai la stessa di prima */
-export function suona(n, { v = 1, pan = 0, quale = null } = {}) {
+/* v: volume; pan: da sinistra (-1) a destra (1); tono: più di 1 più acuto; quale: una variante precisa (le note del mana), altrimenti una a caso ma mai la stessa di prima */
+export function suona(n, { v = 1, pan = 0, quale = null, tono = 1 } = {}) {
   mossa = performance.now(); const k = ELENCO[n]; if (!ctx || !k || !opzioni.volume) return; const ora = ctx.currentTime; let i;
   if (quale != null) i = quale % k; else { if (ora - (quando[n] ?? -1) < 0.05) return; quando[n] = ora; i = Math.floor(Math.random() * (k > 1 && ultima[n] != null ? k - 1 : k)); if (k > 1 && ultima[n] != null && i >= ultima[n]) i++; ultima[n] = i; }
   apri(file(n, i)).then((x) => {
-    if (!x || ctx.currentTime - ora > 0.5) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = x.b; g.gain.value = v; let u = s.connect(g);
+    if (!x || ctx.currentTime - ora > 0.5) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = x.b; if (tono !== 1) s.playbackRate.value = tono; g.gain.value = v; let u = s.connect(g);
     if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); u = u.connect(p); } u.connect(tavolo); s.start(0, x.da);
   });
 }

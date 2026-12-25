@@ -4,6 +4,7 @@ from itertools import combinations
 from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, combattimento, keyword, pila
+from ..regole.dado import tira_dado
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, aggiungi_vegetali, espandi_conoscenza, guadagna_vita, perdi_vita
 from ..regole.pila import SONO_MAGIE, annulla, annullabili, fra_le_creature, rivela_trappola
@@ -356,7 +357,7 @@ def _malattia():
 @carta("Nanoparticella involontaria")
 def _nanoparticella():
     def effetto(p, t):
-        if p.rng.randint(1, 6) % 2 == 0:
+        if tira_dado(p, t) % 2 == 0:
             return False
         for g in (p.giocatore_di_turno, 1 - p.giocatore_di_turno):
             mano = p.giocatori[g].mano
@@ -1501,11 +1502,11 @@ def _prototipo():
         if ev.dati["attaccante"] is not cr or ev.dati["secondo"]:
             return
         g = cr.controllore
-        if p.rng.randint(1, 6) % 2 == 0:
+        if tira_dado(p, cr) % 2 == 0:
             if campo.cambia_controllo(p, cr, 1 - g, ignora=True):
                 ev.dati["attacco"].annullato = True
             return
-        if p.rng.randint(1, 6) % 2 == 0:
+        if tira_dado(p, cr) % 2 == 0:
             cr.dati.setdefault("keyword_turno", set()).add("Drenaggio")
         else:
             cr.dati.setdefault("keyword_turno", set()).add("Riflesso")
@@ -1530,7 +1531,7 @@ def _sito():
         verso = p.giocatori[1 - cr.controllore].lane[ev.dati["lane"]].terreno is t
         if not (da or verso):
             return
-        tolti = min(p.rng.randint(1, 6), t.counter.get("Mina", 0))
+        tolti = min(tira_dado(p, t, "numero"), t.counter.get("Mina", 0))
         if tolti:
             t.counter["Mina"] -= tolti
         t.dati.setdefault("pendenti", []).append((cr.uid, tolti))

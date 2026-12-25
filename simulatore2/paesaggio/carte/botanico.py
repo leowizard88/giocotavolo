@@ -5,6 +5,7 @@ from itertools import combinations
 from ..dati import ELEMENTI
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword, mana
+from ..regole.dado import tira_dado
 from ..stato import CreaturaInCampo, Giocatore
 from ..regole.keyword import infliggi_danno
 from ..regole.mana import aggiungi_mana, aggiungi_vegetali, guadagna_vita
@@ -674,7 +675,7 @@ def _frassino():
         if ev.dati["giocatore"] != s.controllore:
             return
         cr = s.coperte[0] if s.coperte else None
-        if cr is not None and cr.dati.get("turni_coperta", 0) > 3 and p.rng.randint(1, 6) >= 5:
+        if cr is not None and cr.dati.get("turni_coperta", 0) > 3 and tira_dado(p, s, "5 o 6") >= 5:
             keyword.trasforma(p, cr, p.carte[ABERRAZIONE])
         else:
             aggiungi_vegetali(p, s.controllore, 1)

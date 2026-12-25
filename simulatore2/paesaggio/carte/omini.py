@@ -3,6 +3,7 @@ from itertools import combinations
 
 from ..eventi import Evento, emetti
 from ..regole import abilita, campo, keyword
+from ..regole.dado import tira_dado
 from ..regole.pila import fra_le_creature
 from ..regole.mana import guadagna_vita
 from ..stato import CreaturaInCampo
@@ -233,7 +234,7 @@ def _nero():
 @carta("Omino pazzo")
 def _pazzo():
     def attacca(p, cr, ev):
-        if ev.dati["attaccante"] is not cr or p.rng.randint(1, 6) % 2 == 0:
+        if ev.dati["attaccante"] is not cr or tira_dado(p, cr) % 2 == 0:
             return
         candidate = [c for c in p.creature(cr.controllore) if c.coperta_da is None]
         if candidate:

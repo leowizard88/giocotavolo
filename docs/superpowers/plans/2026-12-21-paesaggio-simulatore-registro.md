@@ -456,3 +456,11 @@ Task 99: 1.1.2, lettura dal telefono, tre set del Caveau, peso.
 - Col dito, in partita, non si leggevano le carte che sono pulsanti (Reliquiario, incantesimi, registro delle mosse): corretto in `lettura.js`.
 - Creatore di mazzi: con tre o più versioni di una carta i tasti affiancati non dicevano quale fosse quale. Ora un tasto solo col nome dell'aspetto in uso apre le carte vere, una accanto all'altra.
 - Trovato dalla prova su Android, prima di uscire: su un telefono lento i movimenti del dito arrivano in ritardo, scadeva il tempo della pressione lunga e trascinare una carta apriva la lettura. Ora, scaduto il tempo, si aspettano due fotogrammi, che portano i movimenti in coda. Rifatto con la pagina a 5 fotogrammi al secondo: prima 3 trascinamenti su 4 sbagliati, dopo nessuno.
+
+Task 100: 1.1.2, il dado che si vede.
+- Richiesta dell'autore: quando un effetto fa tirare un dado, una piccola animazione con un dado vero. Prima il numero usciva e basta: nessun segno sul tavolo, si vedeva solo l'effetto, e con un risultato senza effetto non si capiva niente.
+- Motore: gli otto tiri sparsi fra keyword e carte passano tutti da `regole/dado.py` (`tira_dado`). Il tiro si racconta solo a chi guarda la partita (`dado_tirato`: numero, chi ha tirato, keyword, che cosa si legge): non è un evento delle regole, non fa scattare niente, non conta nel limite degli eventi e non cambia la sequenza del caso. Le regole non cambiano. Una prova impedisce di tirare un dado altrove.
+- Gioco: `tre/tiro.js` calcola il moto (volo, due rimbalzi, ultimo spigolo) partendo dal numero già deciso dal motore, `tre/dado.js` è il modello. Parte da chi l'ha tirato, si ferma al centro del tavolo, si gira verso chi guarda e una targa dice chi ha tirato e il numero, con pari o dispari quando conta. I numeri delle creature sotto il dado si attenuano finché si legge. Circa due secondi e mezzo in tutto.
+- Peso: nessun file nuovo, i suoni sono quelli che c'erano, resi più acuti.
+- Prove: `test_dado.py`, una prova in `test_sessione.py`, `prova-dado.mjs`. Partita online vera fra due browser: 4 dadi, stessi numeri dalle due parti e faccia in alto uguale al numero del motore.
+- Programma Android della 1.1.2, prima del dado: tutte le prove passate, 59 MB contro i 91 della 1.1.1; Windows 161 contro 192, Mac 286 contro 318.

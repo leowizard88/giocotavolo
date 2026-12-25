@@ -511,3 +511,22 @@ def test_a_ogni_domanda_chi_guarda_vede_lo_stesso_tavolo_di_chi_risponde(seme):
             viste += 1
         s.rispondi(d["n"], risposta_a_caso(d, rng))
     assert viste > 20
+
+
+def test_un_dado_lo_vedono_tutti_e_due_con_lo_stesso_numero():
+    """Il numero che il gioco fa rotolare è quello del motore, e quale carta in campo ha tirato non è un segreto."""
+    visti = 0
+    for seme in (0, 2):
+        rng = random.Random(seme)
+        s = Sessione({"giocatori": [{"tipo": "umano", "mazzo": "omini"}, {"tipo": "umano", "mazzo": "omini"}], "seme": seme})
+        for _ in range(3000):
+            r = s.avanza()
+            miei, suoi = ([x["dati"] for x in s.pacchetto(r, g)["passi"] if x["tipo"] == "dado_tirato"] for g in (0, 1))
+            assert miei == suoi
+            for d in miei:
+                visti += 1
+                assert 1 <= d["numero"] <= 6 and d["conta"] == "parità" and d["per"] is None and d["oggetto"]["carta"]
+            if r["fine"]:
+                break
+            s.rispondi(r["domanda"]["n"], risposta_a_caso(r["domanda"], rng))
+    assert visti
