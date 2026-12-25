@@ -19,7 +19,7 @@ export function apriLettura(radice, { c, stat = null }, cat) {
 /* la carta disegnata sotto il dito; se lì c'è solo il suo nome (la riga di un mazzo) si legge il nome */
 function sottoIlDito(b, x, y, S) {
   if (!b?.closest || b.closest('.lettura,.coperta,input,.cambia-v')) return null; const P = S.partita, k = b.closest('.carta') || b.closest('.pezzo,.in-mano,.trovata,.opz-carta')?.querySelector('.carta'); if (k?._c) return k._c;
-  if (P && P.r.contains(b) && !b.closest('button,.velo,.menu-figura')) return P.daLeggere(b, x, y);
+  if (P && P.r.contains(b) && (b.closest('button[data-nome]') || !b.closest('button,.velo,.menu-figura'))) return P.daLeggere(b, x, y);
   const n = b.closest('[data-nome]')?.dataset.nome; return n && S.cat?.[n] ? document.querySelector(`.pezzo[data-nome="${CSS.escape(n)}"] .carta`)?._c || { c: S.cat[n] } : null;
 }
 export function accendiLettura(S, radice) {

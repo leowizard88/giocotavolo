@@ -233,7 +233,7 @@ def _vista_creatura(p, cr, nascosta):
     if nascosta:
         return {"uid": cr.uid, "nascosta": True, "g": cr.controllore, "lane": cr.lane, "coperta_da": cr.coperta_da}
     vm = campo.vita_massima(cr)
-    return {"uid": cr.uid, "nome": cr.carta.nome, "g": cr.controllore, "lane": cr.lane, "attacco": campo.attacco(cr),
+    return {"uid": cr.uid, "nome": cr.carta.nome, "g": cr.controllore, "di": cr.proprietario, "lane": cr.lane, "attacco": campo.attacco(cr),
             "vita": max(0, vm - cr.danno), "vita_massima": vm, "base": [cr.carta.attacco, cr.carta.vita],
             "keyword": _keyword(cr), "stati": sorted(cr.stati), "counter": {k: v for k, v in cr.counter.items() if v},
             "mal": cr.mal_evocazione, "coperta_da": cr.coperta_da, "token": cr.token,
@@ -272,7 +272,7 @@ def _vista_giocatore(p, gio, per):
             "fede": {"nome": keyword.NOMI_FEDE[ln.fede["stadio"]], "stadio": ln.fede["stadio"]} if ln.fede else None,    # 7.8
             "protetta": ln.protetta >= p.turno,                                    # non si può attaccare (5.3)
             "counter": {k: v for k, v in ln.counter.items() if v},
-            "strutture": [{"uid": s.uid, "nome": s.carta.nome, "g": s.controllore, "capienza": s.capienza,
+            "strutture": [{"uid": s.uid, "nome": s.carta.nome, "g": s.controllore, "di": s.proprietario, "capienza": s.capienza,
                            "colpi": max(0, campo.colpi_necessari(s, p) - s.colpi), "colpi_max": campo.colpi_necessari(s, p),
                            "counter": {k: v for k, v in s.counter.items() if v},
                            "coperte": [c.uid for c in s.coperte]} for s in ln.strutture],

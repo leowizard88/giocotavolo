@@ -1,1 +1,73 @@
-[]
+[
+ {
+  "id": "depressione",
+  "nome": "Depressione",
+  "detto": "Nove dipinti notturni, olografici da bordo a bordo.",
+  "prezzo": 200000,
+  "carte": [
+   "Bomba mentale",
+   "Città del risentimento",
+   "Inciampare",
+   "Obliterare",
+   "Organigramma della disperazione",
+   "Periodo",
+   "Pietra di Pulsar",
+   "Rimorso",
+   "Studioso generico"
+  ]
+ },
+ {
+  "id": "citta",
+  "nome": "Città",
+  "detto": "Cinque città ad acquerello, olografiche.",
+  "prezzo": 100000,
+  "carte": [
+   "Cittadella d'argento",
+   "Città del risentimento",
+   "Luria",
+   "Ominopoli",
+   "Yorkweather City"
+  ]
+ },
+ {
+  "id": "suprematismo",
+  "nome": "Suprematismo",
+  "detto": "Trentatré manifesti per le carte di Guerra di Morath.",
+  "prezzo": 300000,
+  "carte": [
+   "Landa delle costruzioni",
+   "Landa della felicità",
+   "Lande di Morath",
+   "Lande di Golash",
+   "Pioggia di coltelli",
+   "Deuterohiggins",
+   "Ser polvo",
+   "Cromoutopia",
+   "Antivigilia del massacro",
+   "Terrorismo mentale",
+   "Sbudellare",
+   "Agricoltore sanguinario",
+   "Comandante Du Bois",
+   "Dragorosa mangiaorsi",
+   "Bloodhunter Model 028",
+   "Prezius Malhorn",
+   "Psicocaccia nucleotemporale",
+   "Golash pontefice rovinato",
+   "Vino",
+   "Focaccia",
+   "Munizioni",
+   "Ultima siga",
+   "Vaso della memoria",
+   "Ghast di Morath",
+   "Morath, signore dell’incubo",
+   "Duchesse de Caca",
+   "Landa dei misteri",
+   "Landa delle atrocità",
+   "Landa del progresso",
+   "Landa degli angeli",
+   "Landa delle aberrazioni",
+   "Landa dello studio",
+   "Landa dei verdetti"
+  ]
+ }
+]

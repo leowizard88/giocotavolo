@@ -1,6 +1,7 @@
 // Paesaggio: il guscio del gioco. Menu, scelta del mazzo, partita contro l'AI, partita in rete, costruttore di mazzi.
 import './stile/base.css';
 import './stile/carta.css';
+import './stile/vesti.css';
 import './stile/partita.css';
 import './stile/menu.css';
 import './stile/espansioni.css';

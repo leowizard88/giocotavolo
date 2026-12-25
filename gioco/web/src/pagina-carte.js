@@ -1,5 +1,6 @@
 // Foglio di controllo delle carte: carte([nomi] | da, quante, em)
 import './stile/carta.css';
+import './stile/vesti.css';
 import { carta } from './carta.js';
 import { dorso } from './disegni-carta.js';
 window.carte = async (da, n, em = 9, col = 8) => { const t = await (await fetch('catalogo.json')).json(); const l = Array.isArray(da) ? da.map((x) => { const m = / ([★◆]\S*)$/.exec(x), c = t.carte.find((y) => y.nome === x.replace(/ [★◆]\S*$/, '')); return c && m ? { ...c, variante: m[1] } : c; }) : t.carte.slice(da, da + n); document.body.style.cssText = `margin:0;padding:18px;background:#1b1c26;display:grid;grid-template-columns:repeat(${col},auto);gap:22px 20px;justify-content:center`; for (const c of l) { const k = c ? carta(c) : Object.assign(document.createElement('div'), { className: 'carta', style: `background-image:${dorso()};background-size:100% 100%` }); k.style.fontSize = em + 'px'; if (window.LUCE) { const n = document.body.children.length; k.style.setProperty('--mx', (18 + n * 23 % 70) + '%'); k.style.setProperty('--my', (25 + n * 17 % 50) + '%'); } k.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); document.body.append(k); } await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => 0))); };

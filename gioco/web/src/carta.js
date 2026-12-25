@@ -7,6 +7,7 @@ import CAVEAU from './dati/caveau.json';
 import SOGGETTI from './dati/soggetti.json';
 import { SPIEGA } from './gioco/parole.js';
 import { divisibile } from './sillabe.js';
+import { VESTI } from './vesti.js';
 
 export const elementiDi = (c) => { const e = c.identita || []; return e.length ? e.slice(0, 2) : ['Generico']; };
 /* Nella versione a pacchi (costruisci.mjs --pacchi) le illustrazioni arrivano in pochi file: prima le piccole, poi le grandi in sottofondo. */
@@ -46,11 +47,11 @@ const largo = (s, f) => { let n = 0; for (const ch of s) n += METRICHE[f][ch] ??
 const nudo = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<');
 /* quante righe occupa il testo in una colonna larga `colonna` em; un punto d'elenco ha il rientro, una parola si spezza fra due sillabe */
 const RIENTRO = 0.95;
-function righe(blocchi, colonna) {
-  const spazio = largo(' ', 'testo'), trattino = largo('-', 'testo'); let n = 0;
+function righe(blocchi, colonna, chiaro = 'testo', scuro = 'forte') {
+  const spazio = largo(' ', chiaro), trattino = largo('-', chiaro); let n = 0;
   for (const { punto, html } of blocchi) {
     const parole = [[0]]; let forte = false;
-    for (const pezzo of html.split(/(<[^>]+>)/)) { if (pezzo[0] === '<') { forte = pezzo[1] !== '/'; continue; } for (const ch of nudo(pezzo)) { const p = parole.at(-1); if (ch === ' ') parole.push([0]); else if (ch === '\u00ad') p.push(0); else p[p.length - 1] += ch === '\u00a0' ? spazio : largo(ch, forte ? 'forte' : 'testo'); } }
+    for (const pezzo of html.split(/(<[^>]+>)/)) { if (pezzo[0] === '<') { forte = pezzo[1] !== '/'; continue; } for (const ch of nudo(pezzo)) { const p = parole.at(-1); if (ch === ' ') parole.push([0]); else if (ch === '\u00ad') p.push(0); else p[p.length - 1] += ch === '\u00a0' ? spazio : largo(ch, forte ? scuro : chiaro); } }
     const posto = colonna - (punto ? RIENTRO : 0); let x = 0; n++;
     for (const p of parole) {
       const tutta = p.reduce((s, w) => s + w, 0), da = x ? x + spazio : 0; if (da + tutta <= posto || !x) { x = da + tutta; continue; }
@@ -65,6 +66,13 @@ function misure(blocchi) {
   for (const [corpo, tetto] of CORPI) { const n = righe(blocchi, COLONNA / corpo - 0.15), alto = (n * RIGA + (blocchi.length - 1) * STACCO) * corpo; if (alto <= tetto) return { corpo, giu: Math.round(FONDO - 20 - Math.max(58, alto) - 50) }; }
   return { corpo: 16, giu: 250 };
 }
+/* lo stesso conto per le carte vestite dei set del Caveau, che hanno i loro caratteri e finiscono tutte alla stessa altezza */
+const intero = (blocchi) => blocchi.map((b) => ({ ...b, html: b.html.replaceAll('\u00ad', '') }));
+const misuraVeste = (blocchi) => ({ corpi, tetto, colonna, f, forte, riga, fondo, prima, minimo = 0 }) => {
+  const l = intero(prima ? [...testoRicco(prima), ...blocchi] : blocchi); let t;
+  for (const corpo of corpi) { const alto = (righe(l, colonna / corpo - 0.2, f, forte) * riga + (l.length - 1) * STACCO) * corpo; t = { corpo, alto: Math.max(minimo, alto), ci_sta: alto <= tetto }; if (t.ci_sta) break; }
+  return { ...t, lato: (500 - colonna) / 2, su: fondo - t.alto, html: pagina(l) };
+};
 /* il nome su una riga, o su due righe pari se non ci sta */
 function targa(nome, spazio) {
   const uno = Math.min(35, spazio / largo(nome, 'nome')); if (uno >= 23) return { corpo: uno, righe: [nome] }; const p = nome.split(' '); let m = null;
@@ -111,9 +119,16 @@ const settoDi = (v) => CAVEAU.find((x) => '◆' + x.id === v), vesteDi = (nome, 
 export const chiaveArte = (nome, v) => { v = vesteDi(nome, v); return v && ARTE[`${nome} ${v}`] ? `${nome} ${v}` : nome; };
 const ROMBO = '<svg viewBox="0 0 64 64"><path d="M32 6L54 32L32 58L10 32Z" fill="none" stroke="currentColor" stroke-width="7"/><path d="M32 22L41 32L32 42L23 32Z" fill="currentColor"/></svg>';
 const STELLA = '<svg viewBox="0 0 64 64"><path d="M32 4C35 24 40 29 60 32C40 35 35 40 32 60C29 40 24 35 4 32C24 29 29 24 32 4Z" fill="currentColor"/></svg>';
+/* una carta con la veste di un set: il titolo è dipinto, tutto il resto viene dalla carta vera (vesti.js) */
+function vestita(d, c, set, quale, arte, stat, token) {
+  const a = ARTE[quale], att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita, rapporto = a.w / a.h; d.classList.add('vestita');
+  const dipinto = (x, y, w) => `<div class="c-tela" style="left:${(x / 5).toFixed(2)}%;top:${(y / 7).toFixed(2)}%;width:${(w / 5).toFixed(2)}%;height:${(w / rapporto / 7).toFixed(2)}%"><img alt="" draggable="false" loading="lazy" width="${a.w}" height="${a.h}" src="${urlArte(quale, arte)}"></div>`;
+  d.innerHTML = `${VESTI[set]({ ...c, token }, { misura: misuraVeste(testoRicco(c.testo)), att, vit, dipinto })}<i class="olo"></i><div class="c-cornice"></div><span class="nome-letto">${pulisci(c.nome)}</span><div class="c-costo">${costoHtml(c)}</div>${segnoEdizione(c.edizione, elementiDi(c).at(-1), c.rarita)}`;
+}
 export function carta(c, { arte = 'g', stat = null, classe = '', variante = c.variante } = {}) {
   variante = vesteDi(c.nome, variante); const set = variante[0] === '◆' ? variante.slice(1) : '', quale = chiaveArte(c.nome, variante), olo = c.leggendaria || variante;
   const el = elementiDi(c), cre = c.tipo === 'Creatura', token = c.sottotipi.includes('Token') || (c.token && !FORME.has(c.nome)), forma = FORMA(c, token); const d = document.createElement('div'); d.className = `carta ${classe} ${c.leggendaria ? 'leggendaria' : ''} ${olo ? 'holo' : ''} ${variante ? 'variante' : ''} ${set ? 'veste-' + set : ''} ${costoHtml(c) ? 'c-paga' : ''}`; d.dataset.nome = c.nome;
+  if (VESTI[set] && ARTE[quale]) { vestita(d, c, set, quale, arte, stat, token); d._c = { c: { ...c, variante }, stat }; return d; }
   const testo = testoRicco(c.testo), { corpo, giu } = misure(testo), att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita; const costo = costoHtml(c), n = (costo.match(/<svg/g) || []).length;
   const nome = targa(c.nome, 446 - 36 - (n ? n * 50 + 4 : 0)), v = valori(c, el, forma, att, vit), cima = giu - (forma === 'arco' ? 50 : 54);
   const sotto = c.sottotipi.filter((s) => s !== 'Token' && s !== 'Leggendaria'); const pillola = token ? ['Token', 'Token'] : c.tipo === 'Magia reliquia' ? ['Reliquia', 'Magia reliquia'] : [c.tipo.startsWith('Magia') || c.tipo === 'Incantesimo' ? 'Magia' : c.tipo, tipoIcona(c.tipo)];

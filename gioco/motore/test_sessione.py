@@ -107,6 +107,16 @@ def test_la_vista_non_svela_le_carte_nascoste():
     assert "mazzo_carte" not in io
 
 
+def test_la_vista_dice_di_chi_e_ogni_carta_anche_se_la_controlla_l_altro():
+    """Serve all'interfaccia: la carta si mostra come la vuole chi la possiede, non chi la controlla in quel momento."""
+    s = umani(4)
+    fino_ad_azione(s)
+    c = s.p.metti_creatura(0, 1, s.carte["Fante della resistenza"])
+    c.proprietario = 1
+    v = next(x for l in s.vista(0)["giocatori"][0]["lane"] for x in l["creature"] if x["uid"] == c.uid)
+    assert (v["g"], v["di"]) == (0, 1)
+
+
 def fino_ad_azione(s, lane=0):
     """Risponde alla scelta della Radura e a tutto il resto passando, fino alla prima domanda di azione."""
     r = s.avanza()
