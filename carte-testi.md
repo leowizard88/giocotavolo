@@ -1054,7 +1054,7 @@ Perdi metà della tua vita attuale, arrotondata per eccesso. Un giocatore bersag
 ### Rubino dell'immortalità
 Magia trappola · 5 Generico · stato: definitiva
 
-Trappola — All'inizio del tuo turno, se non hai carte in mano, guadagni vita pari alla tua vita attuale.
+Trappola — All'inizio del tuo turno, se hai al massimo una carta in mano, guadagni vita pari alla tua vita attuale.
 
 ### Amuleto spinato
 Magia reliquia · 2 Sangue · stato: definitiva
@@ -1665,7 +1665,7 @@ Trascendenza. Innesco — Quando va al cimitero, guadagni 1 vita e puoi scoprire
 ### Aborto ambulante
 Creatura · Deformità · 1 Sangue 1/1 · stato: definitiva
 
-Letale. Mantenimento: 1 vita. Può stare su qualsiasi Terreno, anche Marino. Continuo — Se sta per andare al cimitero, togli invece tutto il danno da questa creatura: l'avversario ne prende il controllo e Macina 2. Va al cimitero davvero solo se l'avversario non ha Terreni o se anche senza danno la sua vita è 0.
+Letale. Mantenimento: 1 vita. Può stare su qualsiasi Terreno. Continuo — Se sta per andare al cimitero, invece si cura del tutto e passa all'avversario, che Macina 2.
 
 ### Esiliatore
 Creatura · Incubo · 2 Sangue, 2 Generico 1/4 · stato: definitiva

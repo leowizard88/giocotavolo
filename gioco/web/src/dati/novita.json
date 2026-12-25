@@ -1,5 +1,15 @@
 [
   {
+    "versione": "1.1.3",
+    "data": "2026-12-25",
+    "voci": [
+      "Rubino dell’immortalità ora funziona: scatta all’inizio del tuo turno se hai al massimo una carta in mano. Prima chiedeva la mano vuota, ma a quel punto del turno avevi già pescato.",
+      "Una carta trovata in una bustina è tua in tutte le copie che un mazzo può avere: per metterne 4 non serve più trovarla 4 volte. Vale anche per le carte che hai già.",
+      "Se ritrovi una carta che hai già, torna subito in rubini: 100, 300, 500 o 1.000 secondo la rarità.",
+      "Testo di Aborto ambulante riscritto: più corto e più chiaro. La carta fa le stesse cose di prima."
+    ]
+  },
+  {
     "versione": "1.1.2",
     "data": "2026-12-25",
     "voci": [

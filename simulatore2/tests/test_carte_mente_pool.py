@@ -12,6 +12,7 @@ from paesaggio.eventi import Evento, emetti
 from paesaggio.regole import abilita, campo, keyword
 from paesaggio.regole.mana import aggiungi_mana, produzione_stampata
 from paesaggio.regole.pila import risolvi_cima
+from paesaggio.regole.turno import inizia_turno, svolgi_fase
 from test_carte_botanico_pool import base, copri, crea, gioca, mana, struttura
 
 
@@ -293,15 +294,28 @@ def test_malattia_del_prione_non_scatta_senza_danno_letale():
     assert "Prione" not in a.stati
 
 
-def test_rubino_dell_immortalita_raddoppia_la_vita_a_mano_vuota():
+@pytest.mark.parametrize("in_mano,vita", [(0, 14), (1, 14), (2, 7)])
+def test_rubino_dell_immortalita_raddoppia_la_vita_con_al_massimo_una_carta_in_mano(in_mano, vita):
     p = base(); p.giocatori[0].vita = 7
     trappola(p, 0, "Rubino dell'immortalità")
-    mano(p, 0, "Maiale")
+    mano(p, 0, *["Maiale"] * in_mano)
+    emetti(p, Evento("inizio_turno", {"giocatore": 1}))
+    assert p.giocatori[0].vita == 7                                  # il turno dell'avversario non conta
     emetti(p, Evento("inizio_turno", {"giocatore": 0}))
-    assert p.giocatori[0].vita == 7
-    p.giocatori[0].mano.clear()
-    emetti(p, Evento("inizio_turno", {"giocatore": 0}))
-    assert p.giocatori[0].vita == 14
+    assert p.giocatori[0].vita == vita
+    assert (CARTE["Rubino dell'immortalità"] in p.giocatori[0].cimitero) is (vita == 14)
+
+
+@pytest.mark.parametrize("in_mano,vita", [(0, 14), (1, 7)])
+def test_rubino_dell_immortalita_scatta_in_un_turno_vero_anche_se_si_pesca_prima(in_mano, vita):
+    """Regola 2.2: la fase Pesca viene prima di Inizio turno, quindi chi comincia il turno a mano vuota ha una carta."""
+    p = base(); p.giocatori[0].vita = 7; p.turno, p.giocatore_di_turno = 5, 0
+    trappola(p, 0, "Rubino dell'immortalità")
+    mazzo(p, 0, "Maiale", "Maiale"); mano(p, 0, *["Maiale"] * in_mano)
+    inizia_turno(p)
+    for fase in ("pesca", "inizio"):
+        svolgi_fase(p, fase, lambda p, fase: None)
+    assert len(p.giocatori[0].mano) == in_mano + 1 and p.giocatori[0].vita == vita
 
 
 def test_golem_schizofrenico_mantenimento_generico_ed_espande_con_danno_letale():

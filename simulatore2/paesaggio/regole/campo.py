@@ -244,7 +244,7 @@ def terreno_ospita(t, carta, movimento=False, ignora=False):
     """Regole 4.13 e 7.20: la carta Terreno t condivide un elemento con la creatura, che se è generica sta ovunque.
     movimento: la creatura arriva per spostamento o cambio di controllo, e il suo testo può ignorare l'identità.
     ignora: l'effetto che la muove dice di ignorare l'identità."""
-    if "Può stare su qualsiasi Terreno, anche Marino" in carta.testo:
+    if "Può stare su qualsiasi Terreno" in carta.testo:
         return True
     marina = "Marino" in carta.keyword_stampate
     if t.terreno_marino and (marina or not t.terreno_anche_normale):       # 7.20: ospita solo creature Marine

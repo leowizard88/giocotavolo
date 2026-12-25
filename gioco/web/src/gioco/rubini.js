@@ -6,7 +6,7 @@ export const TURNI = 8, MINUTI = 5, CARTE = 0.5;                      // partita
 export const AL_GIORNO = 10, STESSO = 5, GIORNO = 86400_000;          // partite pagate in 24 ore: in tutto, e contro lo stesso avversario
 /* La bustina: calcolata su collezioni simulate e su 1.814 mazzi competitivi (bustine.py). */
 export const BUSTINA = { Comune: 7, 'Non comune': 3, Rara: 1 }, JOLLY = 1 / 3, LEGGENDARIA = 1 / 6, GARANZIA = 12, VARIANTE = 1 / 10;
-export const RESO = { Comune: 100, 'Non comune': 300, Rara: 500, Leggendaria: 1000 };   // una copia di troppo torna in rubini
+export const RESO = { Comune: 100, 'Non comune': 300, Rara: 500, Leggendaria: 1000 };   // una carta che si ha già torna in rubini
 export const ORDINE = ['Comune', 'Non comune', 'Rara', 'Leggendaria'];
 
 /* Quanti rubini vale una partita online per un giocatore, e se non vale perché. `carte`: quelle giocate da lui. */
@@ -23,13 +23,15 @@ export const borsaSana = (d) => ({ rubini: intero(d?.rubini), buste: intero(d?.b
 export function compraSet(b, set) { if (!set || b.caveau.includes(set.id) || !(b.infiniti || b.rubini >= set.prezzo)) return null; return { ...b, rubini: b.infiniti ? b.rubini : b.rubini - set.prezzo, caveau: [...b.caveau, set.id] }; }
 export const puoComprare = (b) => b.infiniti || b.rubini >= PREZZO;
 export function compra(b) { if (!puoComprare(b)) return null; return { ...b, rubini: b.infiniti ? b.rubini : b.rubini - PREZZO, buste: b.buste + 1 }; }
+/* Quante copie di una carta si possono mettere nel mazzo: la prima edizione è di tutti; una carta della seconda va trovata, e basta trovarla una volta. */
+export const copie = (c, b) => (c.edizione !== 2 || c.token || b.carte[c.nome] ? c.copie : 0);
 /* Apre una bustina. `carte`: {nome: [rarità, copie massime]}; `varianti`: i nomi con una seconda illustrazione. Dalle comuni in su. */
 export function apri(borsa, carte, varianti, caso) {
   if (!borsa.buste) return null; const b = { ...borsa, carte: { ...borsa.carte }, varianti: { ...borsa.varianti }, buste: borsa.buste - 1, aperte: borsa.aperte + 1 }, prese = new Set(), fuori = [];
   const uno = (l) => l[Math.min(l.length - 1, Math.floor(caso() * l.length))], di = (r) => Object.keys(carte).filter((n) => carte[n][0] === r && !prese.has(n));
-  const metti = (n, r, variante = false) => { prese.add(n); const massimo = carte[n]?.[1] || 0, ho = b.carte[n] || 0, x = { nome: n, rarita: r, nuova: variante ? !b.varianti[n] : !ho }; if (massimo && ho < massimo) b.carte[n] = ho + 1; else if (massimo && !variante) { x.reso = RESO[r]; b.rubini += x.reso; } if (variante) { x.variante = true; b.varianti[n] = (b.varianti[n] || 0) + 1; } fuori.push(x); };
-  /* finché di una rarità mancano copie, escono solo quelle che mancano */
-  const pesca = (r) => { const l = di(r), utili = l.filter((n) => (b.carte[n] || 0) < carte[n][1]); if (l.length) metti(uno(utili.length ? utili : l), r); };
+  const metti = (n, r, variante = false) => { prese.add(n); const massimo = carte[n]?.[1] || 0, ho = b.carte[n] || 0, x = { nome: n, rarita: r, nuova: variante ? !b.varianti[n] : !ho }; if (massimo && !ho) b.carte[n] = massimo; else if (massimo && !variante) { x.reso = RESO[r]; b.rubini += x.reso; } if (variante) { x.variante = true; b.varianti[n] = (b.varianti[n] || 0) + 1; } fuori.push(x); };
+  /* finché di una rarità manca qualche carta, escono solo quelle che mancano */
+  const pesca = (r) => { const l = di(r), utili = l.filter((n) => !b.carte[n]); if (l.length) metti(uno(utili.length ? utili : l), r); };
   const speciale = varianti.length && caso() < VARIANTE, jolly = caso() < JOLLY ? 'Rara' : 'Non comune', legg = caso() < LEGGENDARIA || b.senza + 1 >= GARANZIA;
   const posti = [...Array(BUSTINA.Comune).fill('Comune'), ...Array(BUSTINA['Non comune']).fill('Non comune'), jolly, legg ? 'Leggendaria' : 'Rara'];
   /* la variante esce al posto di una carta della sua rarità; i token, che non ne hanno, al posto di una comune */

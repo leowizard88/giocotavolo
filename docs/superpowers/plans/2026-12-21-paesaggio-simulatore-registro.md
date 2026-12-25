@@ -464,3 +464,10 @@ Task 100: 1.1.2, il dado che si vede.
 - Peso: nessun file nuovo, i suoni sono quelli che c'erano, resi più acuti.
 - Prove: `test_dado.py`, una prova in `test_sessione.py`, `prova-dado.mjs`. Partita online vera fra due browser: 4 dadi, stessi numeri dalle due parti e faccia in alto uguale al numero del motore.
 - Programma Android della 1.1.2, prima del dado: tutte le prove passate, 59 MB contro i 91 della 1.1.1; Windows 161 contro 192, Mac 286 contro 318.
+
+Task 101: 1.1.3, Rubino dell'immortalità, copie delle bustine, testo di Aborto ambulante.
+- Rubino dell'immortalità (deciso dall'autore): scatta con al massimo una carta in mano, non più a mano vuota. Nel turno la fase Pesca viene prima di Inizio turno (2.2), quindi la mano vuota non c'era quasi mai. Decisione scritta nel regolamento. Una prova gioca le fasi vere del turno, quella vecchia mandava solo l'evento e non vedeva il difetto.
+- Forza misurata con 1.200 partite per caso, mazzi pronti, 4 carte sostituite con 4 Rubini: 51,2% di vittorie senza, 35,8% al posto di carte a caso, 34,9% al posto delle 4 più care (margine circa 2,8 punti). Vita guadagnata: metà delle volte 14 o meno, massimo visto 148. In questi mazzi la carta resta debole. Non è misurato un mazzo costruito apposta per svuotare la mano, dove più copie si moltiplicano fra loro.
+- Bustine (deciso dall'autore): una carta trovata una volta vale per tutte le copie che un mazzo può avere, anche per chi ne aveva già una sola. Ritrovarla dà subito rubini. Il server segna subito il numero massimo di copie, così anche un gioco non aggiornato le mostra tutte. Misurato su 400 raccolte: per avere tutto servono 51 bustine invece di 66; i rubini resi a raccolta piena non cambiano, 2.530 per bustina su 10.000 di prezzo.
+- Aborto ambulante: testo quasi dimezzato, effetto uguale. I casi rari (coperto, avversario senza Terreni, vita 0 anche senza danno) stanno nel regolamento.
+- Prove: simulatore 2.133, motore 609, server 25, gioco 124. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.

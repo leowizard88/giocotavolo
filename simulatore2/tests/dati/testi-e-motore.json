@@ -299,7 +299,7 @@
 "Don Gately": {"inneschi": ["muore"]},
 "Yurakren": {"keyword_stampate": ["Trascendenza"], "inneschi": ["muore"]},
 "Zorakren": {"keyword_stampate": ["Trascendenza"], "inneschi": ["muore"]},
-"Aborto ambulante": {"keyword_stampate": ["Letale"], "frasi": ["Può stare su qualsiasi Terreno, anche Marino"]},
+"Aborto ambulante": {"keyword_stampate": ["Letale"], "frasi": ["Può stare su qualsiasi Terreno"]},
 "Esiliatore": {"keyword_stampate": ["Letale"]},
 "Jorren di Mira": {}
 }
