@@ -40,7 +40,7 @@ def ricavati():
     """Per ogni carta, solo ciò che è diverso dal caso comune."""
     frasi, tutto = frasi_cercate(), {}
     for nome, c in carica_carte(percorso_carte_predefinito()).items():
-        if nome != c.nome:
+        if nome != c.nome or c.edizione != 1:     # il file congelato fotografa la prima edizione
             continue
         d = {k: sorted(v) if isinstance(v, frozenset) else v for k in PROPRIETA if (v := getattr(c, k))}
         e = _EFFETTI.get(nome)

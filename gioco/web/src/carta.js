@@ -3,6 +3,7 @@ import { EL, haIcona, I, icona, ORDINE, tipoIcona } from './disegni.js';
 import { BARRA, disco, FONDO, FORMA, segnoEdizione, segnoElemento, segnoIcona, segnoScelta, targhetta, telaio } from './disegni-carta.js';
 import ARTE from './dati/arte.json';
 import METRICHE from './dati/metriche.json';
+import CAVEAU from './dati/caveau.json';
 import SOGGETTI from './dati/soggetti.json';
 import { SPIEGA } from './gioco/parole.js';
 import { divisibile } from './sillabe.js';
@@ -22,11 +23,11 @@ export async function arteCerta(nome, k = 'g', limite = 2500) {
 
 const TITOLI = /(Innesco|Continuo|Attivata|Rapida|Mantenimento speciale|Mantenimento cumulativo|Mantenimento|Studia|Salute|Comitato \d|Reliquia|Oggetto|Trappola|Incantesimo|Coperta|Scoperta|Leggendaria|Fede)(?=\s*(?:—|:|\.|\([^)]*\)\s*(?:—|:)))/g;
 /* in grassetto le parole che l'anteprima spiega, solo se scritte con la maiuscola come sulla carta */
-const PAROLE = [...Object.keys(SPIEGA), 'Rianimare', 'Aperta'].filter((x) => !['Rapida', 'Leggendaria', 'Salute', 'Studia', 'Comitato'].includes(x)).sort((a, b) => b.length - a.length);
+const PAROLE = [...Object.keys(SPIEGA), 'Rianimare', 'Aperta', 'Infette', 'Pacifizza', 'Sospende', 'Sospendi', 'Sospendile', 'macina', 'arti oscure', 'psicologia'].filter((x) => !['Rapida', 'Leggendaria', 'Studia', 'Comitato'].includes(x)).sort((a, b) => b.length - a.length);
 const RE_PAROLE = new RegExp(`(?<![\\p{L}<>/])(${PAROLE.join('|')})(?![\\p{L}])`, 'gu');
 const pulisci = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /* le parole chiave in testa al testo stanno su una riga loro */
-const IN_TESTA = `(?:${PAROLE.join('|')}|(?:Ciclo|Comitato) \\d)`, SOLE = new RegExp(`^(?:${IN_TESTA}(?:, ${IN_TESTA})*\\. )+(?=\\S)`, 'u');
+const IN_TESTA = `(?:${PAROLE.join('|')}|(?:Ciclo|Comitato|Temporalizza) \\d)`, SOLE = new RegExp(`^(?:${IN_TESTA}(?:, ${IN_TESTA})*\\. )+(?=\\S)`, 'u');
 /* dove comincia o finisce un'abilità si va a capo */
 const A_CAPO = /(?<=\.)\s+(?=(?:Innesco|Continuo|Attivata|Rapida|Mantenimento|Upgrade|Solace|Risposta|Costo aggiuntivo)\b[^.]{0,60}?(?:—|:))|(?<=(?:^|\s)(?:Mantenimento|Costo aggiuntivo)\b[^.]*\.)\s+|(?<=\.)\s+(?=«[^»]+»$)/;
 /* le righe di un testo: { punto, html }. In carte-testi.json un elenco ha un punto per riga ("\n• "). */
@@ -78,6 +79,12 @@ function quadro(nome, alto, basso, img) {
   y = Math.min(alto + 2 - orlo * h, Math.max(basso + 4 - h + orlo * h, y)); const copia = (cl) => `<img class="${cl}" ${img}>`;
   return `<div class="c-tela${orlo ? ' orlo' : ''}" style="left:${(x / 5).toFixed(2)}%;top:${(y / 7).toFixed(2)}%;width:${(w / 5).toFixed(2)}%;height:${(h / 7).toFixed(2)}%">${copia('')}${y > 15 ? copia('sopra') : ''}${y + h < 685 ? copia('sotto') : ''}</div>`;
 }
+/* Le varianti sono a tutto dipinto: si vede intero da bordo a bordo, e sale quanto serve perché la figura stia sopra il testo */
+function pieno(nome, basso, img) {
+  const a = ARTE[nome], [ax, su, giu] = SOGGETTI[nome] || [a.x, a.su, a.giu], r = a.w / a.h, w = Math.max(500, 700 * r), h = w / r, x = Math.min(0, Math.max(500 - w, 250 - ax * w)), vede = basso - 12;
+  const y = Math.min(0, Math.max(-0.75 * (700 - basso), h * (giu - su) <= vede ? 6 + vede / 2 - h * (su + giu) / 2 : 14 - h * su)), copia = (cl) => `<img class="${cl}" ${img}>`;
+  return `<div class="c-tela" style="left:${(x / 5).toFixed(2)}%;top:${(y / 7).toFixed(2)}%;width:${(w / 5).toFixed(2)}%;height:${(h / 7).toFixed(2)}%">${copia('')}${y + h < 698 ? copia('sotto') : ''}</div>`;
+}
 /* sfondo CSS con il volto di una carta al centro di un riquadro largo r volte la sua altezza */
 export function volto(nome, r = 1, zoom = 1.5) {
   const a = ARTE[nome]; if (!a) return ''; const ri = a.w / a.h; let W = ri > r ? ri / r : 1, H = ri > r ? 1 : r / ri; const alto = a.giu - a.su; const z = Math.max(1, Math.min(zoom, 0.98 / (alto * H))); W *= z; H *= z; const fy = Math.abs(a.y - (a.su + a.giu) / 2) > 0.12 ? a.y : Math.min(a.y - 0.04, a.su + 0.36 * alto); const pos = (f, D) => (D <= 1.0001 ? 50 : Math.min(100, Math.max(0, (f * D - 0.5) / (D - 1) * 100)));
@@ -92,22 +99,30 @@ function valori(c, el, forma, att, vit) {
   const seg = (x, b) => (x > b ? 'su' : x < b ? 'giu' : ''); let l;
   if (c.tipo === 'Creatura') l = [{ el: 'Sangue', segno: segnoIcona(I['Primo colpo']), num: att, testo: 'attacco', stato: seg(att, c.attacco) }, { el: el[0], segno: segnoIcona(I.Ossessione), num: vit, testo: 'vita', stato: seg(vit, c.vita) }];
   else if (c.tipo === 'Terreno') { const m = Object.entries(c.produzione); l = [...m.map(([e, n]) => (c.a_scelta && e === 'Generico' ? { el: e, segno: segnoScelta, num: '+' + n, testo: 'a scelta' } : { el: e, segno: segnoElemento(e), num: '+' + n, testo: e })), { el: el[0], segno: segnoIcona(I.casa), num: c.slot, testo: c.slot === 1 ? 'struttura' : PLURALI.Struttura }]; } else return '';
-  const larga = l.length > 2 ? 138 : l.length > 1 ? 204 : 204, stretta = l.length > 2;
-  return l.map((x) => targhetta({ ...x, forma, larga, testo: stretta ? '' : x.testo.toUpperCase(), spazi: { num: largo(String(x.num), 'forte') * 33, testo: largo(x.testo.toUpperCase(), 'forte') * 16.5 + x.testo.length * 0.8 } })).join('');
+  const larga = l.length > 3 ? 104 : l.length > 2 ? 138 : 204, stretta = l.length > 2, scala = l.length > 3 ? Math.min(1, 432 / l.length / 104) : 1;
+  return l.map((x) => targhetta({ ...x, forma, larga, scala, testo: stretta ? '' : x.testo.toUpperCase(), spazi: { num: largo(String(x.num), 'forte') * 33, testo: largo(x.testo.toUpperCase(), 'forte') * 16.5 + x.testo.length * 0.8 } })).join('');
 }
-export function carta(c, { arte = 'g', stat = null, classe = '' } = {}) {
-  const el = elementiDi(c), cre = c.tipo === 'Creatura', token = c.sottotipi.includes('Token') || (c.token && !FORME.has(c.nome)), forma = FORMA(c, token); const d = document.createElement('div'); d.className = `carta ${classe} ${c.leggendaria ? 'leggendaria' : ''} ${costoHtml(c) ? 'c-paga' : ''}`; d.dataset.nome = c.nome;
+/* `variante`: la seconda illustrazione, sempre olografica. Può arrivare anche dentro la carta (c.variante) */
+export const conVariante = (nome) => !!ARTE[nome + ' ★'];
+/* le varianti del Caveau hanno il loro dipinto, con la chiave «nome ◆set»; ogni set può avere anche il suo stile (.veste-set) */
+const settoDi = (v) => CAVEAU.find((x) => '◆' + x.id === v), vesteDi = (nome, v) => { v = v === true ? '★' : v; return v === '★' ? (conVariante(nome) ? v : '') : settoDi(v)?.carte.includes(nome) ? v : ''; };
+export const chiaveArte = (nome, v) => { v = vesteDi(nome, v); return v && ARTE[`${nome} ${v}`] ? `${nome} ${v}` : nome; };
+const ROMBO = '<svg viewBox="0 0 64 64"><path d="M32 6L54 32L32 58L10 32Z" fill="none" stroke="currentColor" stroke-width="7"/><path d="M32 22L41 32L32 42L23 32Z" fill="currentColor"/></svg>';
+const STELLA = '<svg viewBox="0 0 64 64"><path d="M32 4C35 24 40 29 60 32C40 35 35 40 32 60C29 40 24 35 4 32C24 29 29 24 32 4Z" fill="currentColor"/></svg>';
+export function carta(c, { arte = 'g', stat = null, classe = '', variante = c.variante } = {}) {
+  variante = vesteDi(c.nome, variante); const set = variante[0] === '◆' ? variante.slice(1) : '', quale = chiaveArte(c.nome, variante), olo = c.leggendaria || variante;
+  const el = elementiDi(c), cre = c.tipo === 'Creatura', token = c.sottotipi.includes('Token') || (c.token && !FORME.has(c.nome)), forma = FORMA(c, token); const d = document.createElement('div'); d.className = `carta ${classe} ${c.leggendaria ? 'leggendaria' : ''} ${olo ? 'holo' : ''} ${variante ? 'variante' : ''} ${set ? 'veste-' + set : ''} ${costoHtml(c) ? 'c-paga' : ''}`; d.dataset.nome = c.nome;
   const testo = testoRicco(c.testo), { corpo, giu } = misure(testo), att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita; const costo = costoHtml(c), n = (costo.match(/<svg/g) || []).length;
   const nome = targa(c.nome, 446 - 36 - (n ? n * 50 + 4 : 0)), v = valori(c, el, forma, att, vit), cima = giu - (forma === 'arco' ? 50 : 54);
   const sotto = c.sottotipi.filter((s) => s !== 'Token' && s !== 'Leggendaria'); const pillola = token ? ['Token', 'Token'] : c.tipo === 'Magia reliquia' ? ['Reliquia', 'Magia reliquia'] : [c.tipo.startsWith('Magia') || c.tipo === 'Incantesimo' ? 'Magia' : c.tipo, tipoIcona(c.tipo)];
   const tipo = [c.tipo, ...(cre && sotto.length ? [sotto.join(' ')] : []), ...(c.leggendaria ? ['Leggendaria'] : []), ...(c.iniziale ? ['Iniziale'] : [])].join(' · '); const lt = largo(tipo.toUpperCase(), 'forte') * 17 + tipo.length * 0.9;
-  const img = `alt="" draggable="false" loading="lazy" width="${ARTE[c.nome]?.w || 3}" height="${ARTE[c.nome]?.h || 4}" src="${urlArte(c.nome, arte)}"`;
-  d.innerHTML = `<div class="c-arte">${quadro(c.nome, BARRA.giu, v ? cima : giu - 4, img)}</div><div class="c-cornice" style='background-image:${telaio(el, forma, giu, c.leggendaria)}'></div>
-    <div class="c-nome${nome.righe.length > 1 ? ' due' : ''}"><span style="font-size:${(nome.corpo / 20).toFixed(3)}em">${nome.righe.map(pulisci).join('<br>')}</span><div class="c-costo">${costo}</div></div>
-    <div class="c-pillola" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q}"><span>${icona(pillola[1])}${pillola[0]}</span>${c.leggendaria ? `<em class="c-corona" title="Leggendaria">${icona('Leggendaria')}</em>` : ''}</div>
-    ${v ? `<div class="c-valori" style="top:${(cima / 7).toFixed(2)}%">${v}</div>` : ''}
+  const img = `alt="" draggable="false" loading="lazy" width="${ARTE[quale]?.w || 3}" height="${ARTE[quale]?.h || 4}" src="${urlArte(quale, arte)}"`;
+  d.innerHTML = `<div class="c-arte">${(variante ? pieno(quale, giu - (v ? 86 : 30), img) : quadro(quale, BARRA.giu, v ? cima : giu - 4, img)) || `<i class="c-vuota" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q};bottom:${((700 - (v ? cima : giu)) / 7).toFixed(1)}%">${icona(pillola[1])}</i>`}${olo ? '<i class="olo"></i>' : ''}</div>${variante ? `<i class="c-ombra" style="top:${((giu - 150) / 7).toFixed(2)}%;--fermo:${(150 / (850 - giu) * 100).toFixed(1)}%"></i>` : ''}<div class="c-cornice"${variante ? '' : ` style='background-image:${telaio(el, forma, giu, c.leggendaria, c.edizione)}'`}></div>
+    <div class="c-nome${nome.righe.length > 1 ? ' due' : ''}"><span style="font-size:${(nome.corpo / 20).toFixed(3)}em${variante ? `;top:${((giu - 34) / nome.corpo).toFixed(3)}em` : ''}">${nome.righe.map(pulisci).join('<br>')}</span><div class="c-costo">${costo}</div></div>
+    <div class="c-pillola" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q}"><span>${icona(pillola[1])}${variante ? '' : pillola[0]}</span>${c.leggendaria ? `<em class="c-corona" title="Leggendaria">${icona('Leggendaria')}</em>` : ''}${variante ? `<em class="c-corona c-stella" title="${set ? settoDi(variante).nome : 'Variante'}">${set ? ROMBO : STELLA}</em>` : ''}</div>
+    ${v ? `<div class="c-valori" style="top:${((variante ? giu - 88 : cima) / 7).toFixed(2)}%">${v}</div>` : ''}
     <div class="c-tipo" style="top:${((giu + 15) / 7).toFixed(2)}%;font-size:${(Math.min(17, 17 * COLONNA / lt) / 20).toFixed(3)}em"><span>${pulisci(tipo)}</span></div>
-    <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${pagina(testo)}</div></div>${segnoEdizione(c.edizione, el.at(-1))}`;
+    <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${pagina(testo)}</div></div>${segnoEdizione(c.edizione, el.at(-1), c.rarita)}`;
   return d;
 }
 export { EL, haIcona };

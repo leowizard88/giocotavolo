@@ -3,19 +3,19 @@ import { adesivo, C, due, massa, manto, occhi, bocca, omino, PI, S, scala, sopra
 import { naso } from './sartoria.js';
 import { capo } from './bestiario-macchine.js';
 
-const piu = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), caso = (i, j = 1) => { const v = S(i * 12.9898 * j + j * 4.1) * 43758.5; return v - Math.floor(v); };
+export const piu = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), caso = (i, j = 1) => { const v = S(i * 12.9898 * j + j * 4.1) * 43758.5; return v - Math.floor(v); };
 /* un dito: tre punti, dal nodo alla punta */
-const dito = (m, P, r, q) => { m.metti(tubo(P, r, r * 0.62, { seg: 7, passi: 7 }), { lucido: 0.2, macchia: 0.03, ...q }); m.metti(massa({ liv: 1, bozzi: 0 }), { t: P[P.length - 1], s: r * 0.64, lucido: 0.2, macchia: 0, ...q }); };
+export const dito = (m, P, r, q) => { m.metti(tubo(P, r, r * 0.62, { seg: 7, passi: 7 }), { lucido: 0.2, macchia: 0.03, ...q }); m.metti(massa({ liv: 1, bozzi: 0 }), { t: P[P.length - 1], s: r * 0.64, lucido: 0.2, macchia: 0, ...q }); };
 /* un occhio piccolo e nero posato sulla pelle, col suo riflesso e un'ombra attorno */
-function perla(m, x, y, r, { orlo = null, c = '#0c080c' } = {}) {
+export function perla(m, x, y, r, { orlo = null, c = '#0c080c' } = {}) {
   if (orlo) adesivo(m, x, y, tondo(r * 1.75, r * 1.45), { c: orlo, alza: 0.003, n: 16, anelli: 2 }); const p = m.davanti(x, y), n = m.normale(...p); m.metti(massa({ liv: 3, bozzi: 0 }), { t: piu(p, n, -r * 0.25), s: r, c, lucido: 0.8, macchia: 0 }); m.metti(massa({ liv: 1, bozzi: 0 }), { t: [p[0] - r * 0.3, p[1] + r * 0.35, p[2] + r * 0.72], s: r * 0.24, c: '#ffffff', luce: 1, macchia: 0 });
 }
 /* ciuffi di pelo tutt'attorno a una massa: ne sfrangiano il contorno */
-function pelliccia(m, p, r, n, { l = 0.13, w = 0.048, c = '#12131b', b = '#2c2e3e', seme = 1, giu = 1.1, salta = () => false } = {}) {
+export function pelliccia(m, p, r, n, { l = 0.13, w = 0.048, c = '#12131b', b = '#2c2e3e', seme = 1, giu = 1.1, salta = () => false } = {}) {
   for (let i = 0; i < n; i++) { const q = 1 - 2 * (i + 0.5) / n, s = Math.sqrt(1 - q * q), a = i * 2.39996 + seme, d = [S(a) * s, q, C(a) * s], t = [p[0] + d[0] * r[0] * 0.95, p[1] + d[1] * r[1] * 0.95, p[2] + d[2] * r[2] * 0.95]; if (salta(t)) continue; const k = l * (0.7 + 0.7 * caso(i, seme)), f = [d[0] + (caso(i, 2) - 0.5) * 0.7, d[1] * 0.5 - giu, d[2] + (caso(i, 3) - 0.5) * 0.7]; m.metti(tubo([piu(t, d, -0.03), piu(piu(t, d, k * 0.22), f, k * 0.25), piu(piu(t, d, k * 0.20), f, k * 0.85)], w, w * 0.16, { seg: 5, passi: 4 }), { c: i % 3 ? c : scala(c, 0.8), b: i % 3 ? b : scala(b, 0.8), mat: 'pelo', lucido: 0 }); }
 }
 /* un braccio lungo e sottile con le dita: spalla, gomito, polso */
-function braccione(m, L, s, A, G, H, { r = [0.05, 0.034, 0.026], c, b, mat = 'liscio', dita = 4, l = 0.15, apri = 0.036, avanti = 0.05, rd = 0.015, padre = 'busto', k = 0.07 } = {}) {
+export function braccione(m, L, s, A, G, H, { r = [0.05, 0.034, 0.026], c, b, mat = 'liscio', dita = 4, l = 0.15, apri = 0.036, avanti = 0.05, rd = 0.015, padre = 'busto', k = 0.07 } = {}) {
   const q = { c, b, mat }; m.osso('braccio' + L, padre, A, 'braccio', { lato: s }).osso('avambraccio' + L, 'braccio' + L, G, 'avambraccio', { lato: s }); const tondino = (p, a, b2 = a, c2 = a) => m.metti(massa({ liv: 3, bozzi: 0 }), { t: p, s: [a, b2, c2], ...q, lucido: 0.2, macchia: 0.03 }), arto = (a, b2, ra, rb) => m.metti(tubo([a, a.map((v, i) => (v + b2[i]) / 2 + (i === 0 ? s * 0.010 : 0)), b2], ra, rb, { seg: 10, passi: 8 }), { ...q, lucido: 0.2, macchia: 0.03 }); m.su('braccio' + L, () => { arto(A, G, r[0], r[1]); m.palla(A, r[0] * 1.02, { ...q, k }); }); m.su('avambraccio' + L, () => { tondino(G, r[1] * 1.12); arto(G, H, r[1], r[2]); tondino(H, r[2] * 1.5, r[2] * 1.7, r[2] * 1.25); for (let i = 0; i < dita; i++) { const o = i - (dita - 1) / 2; dito(m, [[H[0] + o * apri * 0.45, H[1] - 0.012, H[2]], [H[0] + o * apri, H[1] - l * 0.52, H[2] + avanti], [H[0] + o * apri * 1.15, H[1] - l * (1 - 0.08 * Math.abs(o)), H[2] + avanti * 0.7]], rd, { c, b }); } });
 }
 /* i due gemelli: un corpo solo, sottile, con le braccia fino a terra */

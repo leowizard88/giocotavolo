@@ -701,22 +701,22 @@ def test_omino_obeso_conserva_1_mana_fino_alla_produzione_e_alla_morte_ferisce()
     assert p.giocatori[1].vita == 21
 
 
-def test_evolving_machine_esperienza_counter_e_upgrade():
+def test_evolving_machine_ogni_4_volte_counter_e_upgrade():
     p = base()
     m = crea(p, 0, 0, "G.R. Evolving Machine 0.1")
     for _ in range(3):
         emetti(p, Evento("attacco_dichiarato", {"attaccante": m, "lane": 0, "sorpassare": False, "attacco": None}))
-    assert m.dati["esperienza"] == 75 and m.attacco_perm == 0
+    assert m.dati["conteggio"] == (3, 4) and m.attacco_perm == 0
     with pytest.raises(AzioneIllegale):
         abilita.usa_attivata(p, 0, m, "upgrade")
     emetti(p, Evento("difensore_scelto", {"difensore": m, "attaccante": None}))
-    assert m.attacco_perm == 1 and m.vita_perm == 1 and m.dati["esperienza"] == 0
+    assert m.attacco_perm == 1 and m.vita_perm == 1 and m.dati["conteggio"] == (0, 4)
     p.giocatori[0].ingranaggi = 10
     abilita.usa_attivata(p, 0, m, "upgrade"); risolvi_cima(p)
     assert m.carta.nome == "G.R. Evolving Machine 0.2" and m.attacco_perm == 1
 
 
-def test_evolving_machine_0_2_guadagna_il_20_per_cento_e_poi_diventa_perfect():
+def test_evolving_machine_0_2_ogni_5_volte_e_poi_diventa_perfect():
     p = base()
     m = crea(p, 0, 0, "G.R. Evolving Machine 0.2")
     for _ in range(5):

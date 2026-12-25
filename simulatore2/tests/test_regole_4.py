@@ -1,13 +1,16 @@
 import pytest
 
 from aiuti import CARTE, partita_vuota
+from paesaggio.carte import tutte  # noqa: F401
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import iscrivi
 from paesaggio.regole.campo import (cambia_controllo, colpi_necessari, colpisci_struttura, controlla_morti,
                                     copri, creature_scoperte, cura_creatura, cura_struttura, entra_creatura, entra_struttura, gioca_creatura,
                                     gioca_struttura, gioca_terreno, lane_legali, rimuovi_terreno,
-                                    scopri, sostituisci_terreno)
+                                    scopri, sostituisci_terreno, vita_massima)
+from paesaggio.regole.keyword import infliggi_danno
 from paesaggio.regole.mana import aggiungi_mana, produci
+from paesaggio.regole.turno import svolgi_fase
 
 
 def in_principale(p, g=0):
@@ -625,3 +628,31 @@ def test_4_13_in_una_lane_senza_terreno_non_entra_niente():
     assert entra_struttura(p, 0, struttura, 1) is None
     assert not p.giocatori[0].lane[1].creature and not p.giocatori[0].lane[1].strutture
     assert p.giocatori[0].cimitero == [maiale, struttura]          # le carte al cimitero, il token da nessuna parte
+
+
+# ---- 8.16: bonus momentanei e danno --------------------------------------
+
+@pytest.mark.parametrize("danno, viva", [(0, True), (1, False)])
+def test_8_16_quando_finisce_un_piu_uno_momentaneo_il_danno_resta(danno, viva):
+    """Una 1/1 con +1/+1 fino alla fine del turno che subisce 1 danno muore quando il bonus finisce."""
+    p = in_principale(partita_vuota())
+    cr = p.metti_creatura(0, 0, CARTE["Maiale"])
+    cr.vita_perm = 1 - cr.carta.vita
+    cr.attacco_temp = cr.vita_temp = 1
+    if danno:
+        infliggi_danno(p, None, cr, danno)
+    assert p.trova(cr.uid) is cr and vita_massima(cr) - cr.danno == 2 - danno
+    svolgi_fase(p, "finale", lambda p, fase: None)
+    assert (p.trova(cr.uid) is cr) == viva
+    assert (cr.carta in p.giocatori[0].cimitero) == (not viva)
+
+
+def test_8_16_chi_guarisce_prima_che_il_bonus_finisca_sopravvive():
+    p = in_principale(partita_vuota())
+    cr = p.metti_creatura(0, 0, CARTE["Maiale"])
+    cr.vita_perm = 1 - cr.carta.vita
+    cr.vita_temp = 1
+    infliggi_danno(p, None, cr, 1)
+    cura_creatura(p, cr)
+    svolgi_fase(p, "finale", lambda p, fase: None)
+    assert p.trova(cr.uid) is cr and vita_massima(cr) == 1 and cr.danno == 0

@@ -4,8 +4,8 @@ from ..eventi import DOPO_EVENTO, FORNITORI, Evento, emetti
 from ..stato import CreaturaInCampo
 from . import campo
 from .campo import FASI_PRINCIPALI, attacco, vita_massima
-from .mana import guadagna_vita, paga, paga_vita, puo_pagare
-from .preparazione import pesca
+from .mana import guadagna_vita, paga, paga_vita, perdi_vita, puo_pagare
+from .preparazione import controlla_fine, pesca
 
 # Regola 7.2: restrizioni di lane che le carte (per esempio un Terreno che ospita una sola creatura scoperta)
 # aggiungono: funzioni (p, creatura, g, lane) -> bool, False se la creatura non può stare in quella lane.
@@ -27,7 +27,9 @@ STATI_CHE_BLOCCANO_ABILITA = frozenset({"Imprigionata", "Sospesa"})   # 7.12, 7.
 
 def ha_keyword(cr, nome):
     """Una keyword stampata, acquisita o data da un'aura (cr.dati["keyword_aura"], aggiornato dalle carte)."""
-    return (nome in cr.carta.keyword_stampate or nome in cr.keyword
+    if nome in cr.dati.get("keyword_tolte", ()):
+        return False
+    return (nome in cr.carta.keyword_stampate and not cr.dati.get("senza_effetti") or nome in cr.keyword
             or nome in cr.dati.get("keyword_aura", ()) or nome in cr.dati.get("keyword_turno", ()))
 
 
@@ -43,6 +45,8 @@ def infliggi_danno(p, fonte, cr, n, combattimento=False):
     """Regole 4.16, 7.5, 7.7, 7.17, 7.27, 7.31. Restituisce il danno inflitto (0 se prevenuto)."""
     if n <= 0:
         return 0
+    if not combattimento and ha_keyword(cr, "Resiliente"):  # 7.45
+        return 0
     prevenuto = min(n, cr.dati.get("previeni", 0))         # danno prevenuto da un effetto di carta
     if prevenuto:
         cr.dati["previeni"] -= prevenuto
@@ -53,7 +57,11 @@ def infliggi_danno(p, fonte, cr, n, combattimento=False):
         _togli_counter(cr, "Scudo")
         emetti(p, Evento("scudo_consumato", {"creatura": cr}))
         return 0
+    if ha_keyword(cr, "Liminale") and vita_massima(cr) - cr.danno <= 0:
+        cr.dati["oltre"] = True                            # 7.41: altro danno a 0 vita
     cr.danno += n
+    cr.dati["ferita"] = True                               # ha subito danno in questa partita
+    cr.dati["colpita_da"] = getattr(fonte, "uid", None)
     emetti(p, Evento("danno_inflitto", {"fonte": fonte, "bersaglio": cr, "quantita": n}))
     if combattimento and isinstance(fonte, CreaturaInCampo):
         for sostituzione in SOSTITUZIONI_DANNO_COMBATTIMENTO:
@@ -99,6 +107,12 @@ def vita_zero(p, cr):
     if ha_keyword(cr, "Indistruttibile") or comitato_attivo(p, cr):
         cr.danno = max(0, vita_massima(cr) - 1)
         return False
+    if ha_keyword(cr, "Liminale"):                         # 7.41
+        if cr.dati.pop("oltre", False):
+            campo.esilia(p, cr, morta=True)
+            return True
+        cr.danno = max(0, vita_massima(cr))
+        return False
     campo._muori(p, cr)
     return True
 
@@ -138,6 +152,7 @@ def ossessione_ritorna(p, cr):
     cr.attacco_temp = cr.vita_temp = 0
     cr.danno = 0
     cr.dati.pop("counter_piu", None)
+    cr.dati.pop("counter_senza_vita", None)
     cr.counter = {}                                        # le keyword acquisite restano, come le altre modifiche permanenti
     cr.stati = set(cr.carta.stati_stampati)
     cr.mal_evocazione = True
@@ -171,6 +186,8 @@ def infetta(p, cr):
 
 def sospendi(p, cr, x):
     """Regola 7.35: la creatura si scopre e riceve X counter Sospensione."""
+    if ha_keyword(cr, "Corrotta"):                         # 7.42
+        return
     campo.scopri_forzata(p, cr)
     cr.counter["Sospensione"] = cr.counter.get("Sospensione", 0) + x
     cr.stati.add("Sospesa")
@@ -183,9 +200,128 @@ def puo_usare_abilita(cr):
 
 # ---- Inizio e fine turno ----------------------------------------------------
 
+def inizia_nuclearizzazione(p):
+    """Regola 7.57: comincia dal turno dopo e dura 4 turni; se c'è già, il conto riparte da 4."""
+    p.effetti["nucleare"] = {"dal": p.turno + 1, "fino": p.turno + 4}
+
+
+def nucleare(p):
+    n = p.effetti.get("nucleare")
+    return n is not None and n["dal"] <= p.turno <= n["fino"]
+
+
+def stati_della_partita(p, g):
+    """Regole 7.56 e 7.57, all'inizio del turno di g."""
+    if g in p.effetti.get("radiazioni", ()):
+        perdi_vita(p, g, 1, controlla=False)
+    if nucleare(p):
+        for cr in [c for c in p.creature() if c.coperta_da is None]:
+            infliggi_danno(p, None, cr, 1)
+        for s in list(p.strutture()):
+            campo.colpisci_struttura(p, s, None)
+        for h in (g, 1 - g):
+            perdi_vita(p, h, 1, controlla=False)
+        campo.controlla_morti(p)
+    controlla_fine(p)
+
+
+def _parole_nuove(p, evento):
+    """Regole 7.43, 7.44, 7.46, 7.48, 7.51, 7.53 e 7.54."""
+    tipo, d, out = evento.tipo, evento.dati, []
+    if tipo in ("creatura_al_cimitero", "creatura_esiliata"):
+        cr = d["creatura"]
+        if ha_keyword(cr, "Sopravvivenza"):
+            out.append((cr.controllore, _sopravvive))
+        if tipo == "creatura_al_cimitero" or d.get("morta"):
+            for c in p.giocatori[cr.controllore].lane[cr.lane].creature:
+                if c is not cr and c.coperta_da is None:
+                    if ha_keyword(c, "Rinforzo"):
+                        out.append((c.controllore, lambda p, e, c=c: setattr(c, "vita_perm", c.vita_perm + 1)))
+                    if ha_keyword(c, "Sinfonia"):
+                        out.append((c.controllore, lambda p, e, h=cr.controllore: guadagna_vita(p, h, 1)))
+            if nucleare(p):
+                out.append((cr.controllore, _mostruosita))
+    elif tipo == "attacco_dichiarato":
+        cr = d["attaccante"]
+        for nome, f in (("Stratega", _stratega), ("Follia", _follia), ("Cieca", _cieca)):
+            if ha_keyword(cr, nome):
+                out.append((d["giocatore"], f))
+    elif tipo == "danno_diretto":
+        cr = d["fonte"]
+        if isinstance(cr, CreaturaInCampo) and ha_keyword(cr, "Benedetta"):
+            out.append((cr.controllore, lambda p, e, h=cr.controllore: guadagna_vita(p, h, 1)))
+    elif tipo == "fine_combattimento":
+        out.append((d["giocatore"], _fine_stratega))
+    return out
+
+
+def _sopravvive(p, evento):
+    from .abilita import crea_token_oggetto
+    crea_token_oggetto(p, evento.dati["creatura"].controllore, p.carte["Pacco di risorse"])
+
+
+def _mostruosita(p, evento):
+    cr = evento.dati["creatura"]
+    campo.entra_creatura(p, cr.controllore, p.carte["Mostruosità"], cr.lane, token=True)
+
+
+def _stratega(p, evento):
+    cr, ln = evento.dati["attaccante"], p.giocatori[1 - evento.dati["giocatore"]].lane[evento.dati["lane"]]
+    if ln.terreno is not None and len(ln.strutture) in (0, ln.terreno.carta.slot) and not cr.dati.get("stratega"):
+        cr.dati["stratega"] = True
+        cr.attacco_temp += 2
+
+
+def _fine_stratega(p, evento):
+    for cr in p.creature():
+        if cr.dati.pop("stratega", None):
+            cr.attacco_temp -= 2
+
+
+def _follia(p, evento):
+    from .abilita import scegli
+    cr = evento.dati["attaccante"]
+    if p.trova(cr.uid) is not cr or p.rng.randint(1, 6) % 2:
+        return
+    altre = [c for c in p.creature(cr.controllore) if c is not cr]
+    sacrifica(p, scegli(p, cr.controllore, "sacrifica", altre) if altre else cr)
+
+
+def _cieca(p, evento):
+    if p.rng.randint(1, 6) % 2:
+        evento.dati["attacco"].cieco = True
+
+
+if _parole_nuove not in FORNITORI:
+    FORNITORI.append(_parole_nuove)
+
+
+def _senza_counter(p):
+    """Regola 7.42."""
+    for cr in p.creature():
+        if cr.counter and ha_keyword(cr, "Corrotta"):
+            campo.togli_tutti_i_counter(p, cr)
+
+
+DOPO_EVENTO.append(_senza_counter)
+
+
+def _pesante(p, cr, g, lane):
+    """Regola 7.49. cr è una carta oppure una creatura in campo."""
+    altre = [c for c in p.giocatori[g].lane[lane].creature if c is not cr]
+    if not altre:
+        return True
+    sua = "Pesante" in cr.keyword_stampate if hasattr(cr, "keyword_stampate") else ha_keyword(cr, "Pesante")
+    return not sua and not any(ha_keyword(c, "Pesante") for c in altre)
+
+
+RESTRIZIONI_LANE.append(_pesante)
+
+
 def _inizio_turno(p, evento):
     """Regole 7.15 (Infetta), 7.27 (Prione), 7.35 (Sospensione): all'inizio di ogni turno del controllore."""
     g = evento.dati["giocatore"]
+    stati_della_partita(p, g)
     for ln in p.giocatori[g].lane:                         # 7.8: si contano le distruzioni del proprio turno
         if isinstance(ln.fede, dict):
             ln.fede["distrutto"] = False
@@ -202,6 +338,18 @@ def _inizio_turno(p, evento):
             cr.attacco_perm -= 1
             infliggi_danno(p, None, cr, 1)
     campo.controlla_morti(p)
+
+
+# Regola 7.36: Terreni che accorciano gli studi: funzioni (p, struttura) -> turni in meno.
+STUDI_PIU_BREVI = []
+
+
+def turni_di_studio(p, cr):
+    """Quanti turni di studio valgono quelli che la creatura ha passato coperta."""
+    n, s = cr.dati.get("turni_coperta", 0), p.trova(cr.coperta_da)
+    if s is not None and s.dati.get("studia"):
+        n += sum(f(p, s) for f in STUDI_PIU_BREVI)
+    return n
 
 
 def _fine_turno(p, evento):
@@ -227,6 +375,9 @@ def _fine_turno(p, evento):
             continue
         cr.dati["turni_coperta"] = cr.dati.get("turni_coperta", 0) + 1
         s = p.trova(cr.coperta_da)
+        emetti(p, Evento("turno_coperta", {"creatura": cr, "struttura": s, "turni": turni_di_studio(p, cr)}))
+        if cr.coperta_da is None:
+            continue
         if (s is not None and s.dati.get("salute")) or ha_keyword(cr, "Salute"):
             campo.cura_creatura(p, cr)                     # 7.30 e 8.7: è una cura
     for ln in p.giocatori[g].lane:

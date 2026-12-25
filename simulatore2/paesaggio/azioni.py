@@ -95,7 +95,7 @@ def _extra_possibili(p, g, carta, e):
 
 
 def _codifica_extra(x):
-    if x is None or isinstance(x, bool):
+    if x is None or isinstance(x, (bool, int)):
         return x
     if isinstance(x, list):
         return tuple(_codifica_extra(i) for i in x)
@@ -392,6 +392,9 @@ def _azioni_cimitero(p, g, res):
                 res.append(Azione("solace", carta=carta.nome, nome=att.nome))
     for permesso in p.effetti.get("gratis_da_esilio", {}).get(g, []):
         carta, turno = permesso[0], permesso[1]
+        if len(permesso) > 2 and (carta.tipo not in ("Creatura", "Struttura", "Magia normale", "Magia rapida", "Magia oggetto",
+                                                    "Magia reliquia") or not puo_pagare(p, g, permesso[2])):
+            continue
         if turno == p.turno and carta in gio.esilio:
             if carta.tipo in ("Creatura", "Struttura"):
                 res += [Azione("esilio", carta=carta.nome, lane=lane) for lane in range(3)]
@@ -507,12 +510,7 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
         carta = _carta_in(gio.mano, azione.carta)
         if carta is None:
             raise AzioneIllegale(f"6.13: {azione.carta} non è nella tua mano")
-        gio.mano.remove(carta)
-        try:
-            pila.gioca_incantesimo(p, g, carta, _decodifica(p, azione.bersagli[0]))
-        except Exception:
-            gio.mano.append(carta)
-            raise
+        pila.gioca_incantesimo(p, g, carta, _decodifica(p, azione.bersagli[0]))      # la toglie dalla mano l'annuncio
     elif t == "ciclo":
         carta = _carta_in(gio.mano, azione.carta)
         if carta is None:

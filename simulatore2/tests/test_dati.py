@@ -12,8 +12,13 @@ def nomi_unici():
     return {c.nome: c for c in CARTE.values()}
 
 
+def test_la_seconda_edizione_ha_115_carte_da_mazzo_e_16_token():
+    carte = [c for c in nomi_unici().values() if c.edizione == 2]
+    assert len(carte) == 131 and sum(1 for c in carte if not c.fuori_mazzo) == 115
+
+
 def test_carica_303_voci():
-    carte = nomi_unici()
+    carte = {n: c for n, c in nomi_unici().items() if c.edizione == 1}
     assert len(carte) == 303
     assert sum(1 for c in carte.values() if not c.fuori_mazzo) == 282
 

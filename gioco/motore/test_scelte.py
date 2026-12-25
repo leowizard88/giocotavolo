@@ -432,3 +432,13 @@ def test_due_trappole_nello_stesso_attacco_scattano_una_volta_e_vanno_al_cimiter
     assert len(scatti) == 2 and len({x["trappola"]["uid"] for x in scatti}) == 2
     assert [x["permanente"] for x in scatti] == [False, False]
     assert [c.nome for c in s.p.giocatori[1 - g].cimitero].count("Confinamento") == 2
+
+
+def test_il_conteggio_di_una_creatura_che_conta_gli_attacchi_si_vede():
+    from paesaggio.eventi import Evento, emetti
+    from sessione import _vista_creatura
+    s, g = tavolo("principale")
+    m = s.p.metti_creatura(g, 0, s.carte["G.R. Evolving Machine 0.1"])
+    assert "conteggio" not in _vista_creatura(s.p, m, False)
+    emetti(s.p, Evento("attacco_dichiarato", {"attaccante": m, "lane": 0, "sorpassare": False, "attacco": None}))
+    assert _vista_creatura(s.p, m, False)["conteggio"] == [1, 4]

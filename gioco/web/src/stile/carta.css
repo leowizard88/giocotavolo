@@ -24,7 +24,7 @@
 .c-pillola{left:1.55em;top:4.2em;display:flex;align-items:center;gap:.4em}
 .c-pillola span{display:flex;align-items:center;gap:.35em;height:1.98em;padding:0 .8em 0 .55em;border-radius:1em;background:linear-gradient(var(--p),var(--q));box-shadow:0 0 0 .13em #fbf2dc,0 0 0 .26em #201917,.12em .3em 0 .2em rgba(11,8,7,.6);color:#fff8e8;font-weight:800;font-size:.92em;letter-spacing:.055em;text-transform:uppercase;text-shadow:0 .06em .08em rgba(0,0,0,.45)}.c-pillola .icona{width:1.3em;height:1.3em;vertical-align:0;flex:none}
 .c-corona{display:grid;place-items:center;width:1.82em;height:1.82em;margin-left:.15em;border-radius:50%;background:linear-gradient(#f0cf7c,#a8741c);box-shadow:0 0 0 .12em #fbf2dc,0 0 0 .24em #201917,.12em .3em 0 .18em rgba(11,8,7,.6);color:#2b1a08}.c-corona .icona{width:1.2em;height:1.2em;vertical-align:0}
-.c-valori{left:0;right:0;display:flex;justify-content:center;gap:.7em}.targhetta{height:2.3em;display:block;overflow:visible;flex:none}
+.c-valori{left:0;right:0;display:flex;justify-content:center;align-items:center;gap:.7em}.c-valori:has(>:nth-child(4)){gap:.2em}.targhetta{height:2.3em;display:block;overflow:visible;flex:none}
 .targhetta text{font-family:'Alegreya Sans',sans-serif;font-weight:800;font-feature-settings:'lnum';fill:#fff8e8}.targhetta .n{font-size:33px}.targhetta .p{font-size:16.5px;letter-spacing:.8px;fill:#e6d9bd}
 .targhetta.su .n{fill:#a9e28c}.targhetta.giu .n{fill:#ff9c86}
 /* il segno dell'edizione sta a cavallo fra l'angolo del riquadro e il filo colorato */
@@ -36,3 +36,29 @@
 .c-testo .riga{display:block}.c-testo>div>*+*,.c-testo .riga+.riga{margin-top:.3em}
 .c-testo .lista{align-self:center;max-width:100%}.lista .riga{position:relative;padding-left:.95em;text-align-last:left}.lista .riga::before{content:'';position:absolute;left:.2em;top:.45em;width:.33em;height:.33em;background:#8a5236;transform:rotate(45deg)}
 .c-testo .detto{font-family:'Alegreya',serif;font-style:italic;font-weight:500}.c-testo b,.c-testo .kw{font-style:normal;font-weight:800;color:#1b1412}
+/* le leggendarie sono olografiche: pellicola arcobaleno a stelle sopra il dipinto, più il lampo dove sta il puntatore */
+@property --mx{syntax:'<percentage>';inherits:true;initial-value:34%}@property --my{syntax:'<percentage>';inherits:true;initial-value:28%}
+.olo,.olo::before,.olo::after{position:absolute;inset:0;pointer-events:none}.olo{mix-blend-mode:hard-light;opacity:.6;
+  background:repeating-linear-gradient(112deg,#ff4d6d 0,#ffb347 5%,#f7f36b 10%,#5af2a0 15%,#4fc3ff 20%,#b47bff 25%,#ff4d6d 30%);background-size:260% 260%;background-position:var(--mx) var(--my);
+  filter:saturate(.9);
+  -webkit-mask-image:var(--stelle),linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2));mask-image:var(--stelle),linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2));-webkit-mask-size:5.2em 5.2em,auto;mask-size:5.2em 5.2em,auto;
+  --stelle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104'%3E%3Cpath d='M26 4C28 20 32 24 48 26C32 28 28 32 26 48C24 32 20 28 4 26C20 24 24 20 26 4ZM78 58C79.500 70 82 72.500 94 74C82 75.500 79.500 78 78 90C76.500 78 74 75.500 62 74C74 72.500 76.500 70 78 58ZM80 12C80.800 18 82 19.200 88 20C82 20.800 80.800 22 80 28C79.200 22 78 20.800 72 20C78 19.200 79.200 18 80 12ZM24 70C24.800 76 26 77.200 32 78C26 78.800 24.800 80 24 86C23.200 80 22 78.800 16 78C22 77.200 23.200 76 24 70Z'/%3E%3C/svg%3E")}
+.holo .c-arte::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.42),rgba(255,255,255,.08) 26%,rgba(20,10,60,.2) 72%)}
+.holo .c-cornice::after{content:'';position:absolute;inset:.42em;border-radius:1.1em;pointer-events:none;mix-blend-mode:screen;opacity:.75;padding:.34em;background:linear-gradient(115deg,transparent 15%,#ff7a8a 28%,#ffe07a 38%,#7dffb0 48%,#74c7ff 58%,#cf9bff 68%,transparent 82%);background-size:260% 260%;background-position:var(--mx) var(--my);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.holo.viva,.lente .holo{transform:perspective(70em) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}.holo.viva:not(.sotto-mano),.lente>.holo:not(.sotto-mano){animation:olo 7s ease-in-out infinite}
+@keyframes olo{0%,100%{--mx:12%;--my:20%}50%{--mx:88%;--my:74%}}
+@media(prefers-reduced-motion:reduce){.holo.viva,.lente>.holo{animation:none!important;transform:none}}
+/* le varianti: il dipinto resta pulito; ci passa sopra una lama di luce iridata che segue il mouse, e la cornice è di pellicola olografica */
+.variante .olo{mix-blend-mode:hard-light;opacity:.5;filter:none;background:linear-gradient(116deg,transparent 36%,rgba(255,120,170,.55) 41%,rgba(255,214,110,.6) 45%,rgba(190,255,180,.6) 49%,rgba(120,220,255,.6) 53%,rgba(190,150,255,.55) 57%,transparent 62%);background-size:300% 300%;background-position:var(--mx) var(--my)}
+.variante .c-arte::after{mix-blend-mode:screen;background:linear-gradient(116deg,transparent 46.5%,rgba(255,255,255,.2) 48.6%,rgba(255,255,255,.2) 49.4%,transparent 51.5%);background-size:300% 300%;background-position:var(--mx) var(--my)}
+.variante{background:linear-gradient(125deg,#ff9fb8,#ffe39a 18%,#a4f5cd 36%,#9ad2ff 54%,#d3b0ff 72%,#ffb3cf 88%,#ffe39a);background-size:220% 220%;background-position:var(--mx) var(--my);box-shadow:inset 0 0 0 .1em rgba(20,12,18,.85)}
+.variante .c-arte{inset:0;clip-path:inset(.42em round 1em)}.variante .c-cornice{inset:.42em;border-radius:1em;box-shadow:inset 0 0 0 .09em rgba(16,10,16,.9),inset 0 0 0 .16em rgba(255,244,214,.5)}.variante .c-cornice::after{display:none}
+.variante .c-ombra{left:.42em;right:.42em;bottom:.42em;border-radius:0 0 1em 1em;background:linear-gradient(rgba(14,9,17,0),rgba(14,9,17,.62) calc(var(--fermo)*.62),rgba(14,9,17,.88) var(--fermo),rgba(14,9,17,.94))}
+.variante .c-nome{position:static;display:block}.variante .c-nome>span{position:absolute;left:0;right:0;text-align:center;padding:0;text-shadow:0 .04em .06em #0e0911,0 0 .3em rgba(14,9,17,.9)}
+.variante .c-costo{position:absolute;right:1.05em;top:1.05em}.variante .c-costo .disco{filter:drop-shadow(0 .12em .14em rgba(8,5,10,.75))}
+.variante .c-pillola{left:1.2em;top:1.2em}.variante .c-pillola span{width:1.98em;padding:0;justify-content:center}
+.variante .c-tipo{border-bottom:0;text-align:center}.variante .c-tipo span{color:#e7c98c}.variante .c-testo{color:#f6ecda}.variante .c-testo b,.variante .c-testo .kw{color:#fff}.variante .lista .riga::before{background:#e7c98c}
+.variante .c-tipo::before,.variante .c-tipo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:.07em;background:linear-gradient(90deg,transparent,#e7c98c 30%,#e7c98c 70%,transparent)}.variante .c-tipo::after{display:none}
+.c-corona.c-stella{background:linear-gradient(135deg,#ff8fa8,#ffd977 35%,#7ff0b8 60%,#8ab8ff 80%,#d7a0ff);color:#23131b}
+/* carta senza illustrazione: il colore dell'elemento e il segno del tipo */
+.c-vuota{position:absolute;inset:0;top:6em;display:grid;place-items:center;font-size:1em}.c-arte:has(.c-vuota){background:radial-gradient(90% 60% at 50% 34%,rgba(255,240,205,.16),transparent 70%),url(../materia/velluto.webp),linear-gradient(#3a3134,#17120e)}.c-vuota .icona{width:7.5em;height:7.5em;color:var(--p);opacity:.75;filter:drop-shadow(0 .12em 0 rgba(0,0,0,.55))}

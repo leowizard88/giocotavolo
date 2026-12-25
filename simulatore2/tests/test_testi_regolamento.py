@@ -53,8 +53,10 @@ def test_6_11_nessuna_magia_oggetto_resta_nel_reliquiario():
         p.metti_terreno(0, 0, CARTE["Viadotto qualunque"])
         g.mazzo = [CARTE["Maiale"]] * 5
         g.mano = [CARTE["Maiale"]] * 2 + [CARTE[n]]
-        g.mana = {"Mente": 5, "Meccanico": 5, "Botanico": 5, "Generico": 5}
-        abilita.gioca_magia(p, 0, CARTE[n], extra=[CARTE["Maiale"]] * 2 if "scarta due carte" in CARTE[n].testo else None)
+        g.mana = {"Mente": 5, "Meccanico": 5, "Botanico": 5, "Generico": 5, "Sangue": 5, "Luce": 5, "Omino": 5}
+        tua = campo.entra_creatura(p, 0, CARTE["Maiale"], 0)
+        abilita.gioca_magia(p, 0, CARTE[n], extra=[CARTE["Maiale"]] * 2 if "scarta due carte" in CARTE[n].testo else None,
+                            bersagli=[tua] if "Scegli una tua creatura" in CARTE[n].testo else ())
         risolvi_cima(p)
         assert not g.reliquiario and CARTE[n] in g.cimitero, n
 
@@ -74,6 +76,9 @@ def test_nessuna_carta_ripete_una_regola_generale(frase):
 def test_gli_elenchi_sono_puntati_e_ogni_punto_e_una_frase():
     """Un elenco: una riga che finisce con i due punti, poi almeno due punti su righe proprie. Una riga senza punto lo chiude."""
     for n, c in CARTE.items():
+        if not c.testo:                 # una creatura senza abilità
+            assert c.tipo == "Creatura", n
+            continue
         righe = c.testo.split("\n")
         assert all(r == r.strip() and r for r in righe) and "•" not in righe[0] and "  " not in c.testo, n
         assert all("•" not in r[1:] for r in righe), n

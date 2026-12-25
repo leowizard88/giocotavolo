@@ -102,7 +102,7 @@ def pesca(p, g, n=1, origine=None):
     gio.sconti = {n: q for n, q in ((n, min(q, sum(c.nome == n for c in gio.mano))) for n, q in gio.sconti.items()) if q}
     for _ in range(n):
         if not gio.mazzo:
-            if p.esito is None:
+            if p.esito is None and not non_perde(p, g):
                 p.esito = Esito(1 - g, f"1.11: il giocatore {g} deve pescare con il mazzo vuoto")
             return pescate
         c = gio.mazzo.pop()
@@ -127,16 +127,28 @@ def applica_limite_mano(p, g, scegli):
         gio.cimitero.append(gio.mano.pop(i))
 
 
+def non_perde(p, g):
+    """Un effetto di carta: fino all'inizio del suo prossimo turno g non può perdere."""
+    dal = p.effetti.get("non_perde", {}).get(g)
+    return dal is not None and not (p.giocatore_di_turno == g and p.turno > dal)
+
+
+def perde(p, g, motivo):
+    """Un effetto che fa perdere la partita."""
+    if p.esito is None and not non_perde(p, g):
+        p.esito = Esito(1 - g, motivo)
+
+
 def controlla_fine(p):
     """Regole 1.10 e 1.12. Le eccezioni delle carte (1.13) si aggiungono con gli effetti."""
     if p.esito is not None:
         return p.esito
     for condizione in CONDIZIONI_TESTO:                    # 1.2: il testo della carta vince sulla regola
         esito = condizione(p)
-        if esito is not None:
+        if esito is not None and not (esito.vincitore is not None and non_perde(p, 1 - esito.vincitore)):
             p.esito = esito
             return esito
-    morti = [g.idx for g in p.giocatori if g.vita <= 0]
+    morti = [g.idx for g in p.giocatori if g.vita <= 0 and not non_perde(p, g.idx)]
     if len(morti) == 2:
         p.esito = Esito(None, "1.12: entrambi a 0 vita nello stesso momento")
     elif morti:

@@ -2,7 +2,7 @@
 carte coperte (Magie trappola e creature coperte avversarie): solo quanti sono."""
 from dataclasses import dataclass, field
 
-from ..carte.registro import ricalcola_continui
+from ..carte.registro import effetti_di, ricalcola_continui
 from ..regole import campo, keyword
 
 PRIMA_DEL_COMBATTIMENTO = ("pesca", "inizio", "mantenimenti_speciali", "produzioni", "mantenimenti_normali", "principale",
@@ -22,6 +22,8 @@ class VistaCreatura:
     coperta: bool
     mantenibile: bool = True   # False se gli ingranaggi non basteranno per il suo prossimo mantenimento (7.19)
     di_turno: tuple = ()       # le keyword che ha solo fino alla fine del turno
+    scudi: int = 0
+    promessa: float = 0.0      # quanto vale restare coperta dove sta (premi e servizi della Struttura)
     attacca: bool = False      # può ancora attaccare in questo turno, o sta attaccando
 
 
@@ -64,6 +66,7 @@ class VistaGiocatore:
     lane: tuple
     reliquiario: tuple
     mano: tuple = ()                        # solo per chi guarda: i nomi delle proprie carte in mano
+    futuro: float = 0.0
     elementi_mazzo: tuple = ()              # solo per chi guarda: gli elementi di tutte le proprie carte, ovunque siano
 
 
@@ -129,14 +132,58 @@ PESO_STADIO_CHE_ARRIVA = 0.75
 
 def _creatura(p, cr, mantenibile=True, dopo=None):
     pronta = (cr.coperta_da is None and not cr.mal_evocazione and "Pacifizzata" not in cr.stati
-              and "Sospesa" not in cr.stati and "Imprigionata" not in cr.stati)
+              and "Sospesa" not in cr.stati and "Imprigionata" not in cr.stati
+              and not keyword.ha_keyword(cr, "Solo difendere")
+              and not (keyword.ha_keyword(cr, "Liminale") and campo.vita_massima(cr) - cr.danno <= 0))
     forza, vita, nomi = campo.attacco(cr), campo.vita_massima(cr), _keyword(cr)
     if dopo is not None:
         w = PESO_STADIO_CHE_ARRIVA
         forza, vita, nomi = (1 - w) * forza + w * dopo[0], (1 - w) * vita + w * dopo[1], dopo[2]
     return VistaCreatura(cr.uid, cr.carta.nome, forza, max(0, vita - cr.danno), vita, nomi, tuple(sorted(cr.stati)), pronta,
                          cr.coperta_da is not None, mantenibile,
-                         tuple(sorted(set(cr.dati.get("keyword_turno", ())) - set(nomi))), _attacca(p, cr, pronta))
+                         tuple(sorted(set(cr.dati.get("keyword_turno", ())) - set(nomi))),
+                         cr.counter.get("Scudo", 0), _promessa(p, cr), _attacca(p, cr, pronta))
+
+
+def _promessa(p, cr):
+    s = p.trova(cr.coperta_da) if cr.coperta_da is not None else None
+    if s is None or s.controllore != cr.controllore:
+        return 0.0
+    f = effetti_di(s.carta.nome, p.carte).promessa
+    if f is not None:
+        return f(p, s, cr) - 0.25 * campo.attacco(cr)
+    return 1.3 if s.dati.get("studia") and cr.dati.get("turni_coperta", 0) < 2 else 0.0
+
+
+def _futuro(p, g):
+    """Ciò che è già pagato e arriverà: carte Temporalizzate, permessi, stati della partita."""
+    s, e, gio = 0.0, p.effetti, p.giocatori[g]
+    for h, nome, _ in e.get("temporalizzate", ()):
+        if h == g:
+            s += 0.8 + 0.45 * p.carte[nome].costo_totale
+    if g in e.get("radiazioni", ()):
+        s -= 6.0
+    if g in e.get("fuga", {}):
+        minaccia = sum(campo.attacco(c) for c in p.creature(1 - g) if c.coperta_da is None)
+        s += 9.0 if minaccia >= gio.vita else -4.0
+    s += 1.1 * e.get("nascere", {}).get(g, 0)
+    for ln in gio.lane:
+        f = effetti_di(ln.terreno.carta.nome, p.carte).promessa if ln.terreno is not None else None
+        if f is not None:
+            s += f(p, ln.terreno, None)
+    for ln in gio.lane:                                    # Incantesimi che continueranno a farsi sentire su questa lane
+        for o in ln.incantesimi:
+            f = effetti_di(o.carta.nome, p.carte).promessa
+            if f is not None:
+                s += f(p, o, [c for c in ln.creature if c.coperta_da is None])
+    costi = sorted((x[0].costo_totale for x in e.get("gratis_da_esilio", {}).get(g, ()) if len(x) > 2 and x[1] == p.turno
+                    and x[0].tipo not in ("Terreno", "Magia trappola", "Incantesimo")), reverse=True)
+    s += sum(0.9 + 0.7 * n for n in costi[:gio.mana.get("Mente", 0)])
+    n = e.get("nucleare")
+    if n is not None and n["fino"] > p.turno or any(o.carta.nome == "Testata nucleare" and not o.dati.get("esplosa")
+                                                    for h in p.giocatori for o in h.reliquiario):
+        s -= 0.3 * sum(campo.attacco(c) + campo.vita_massima(c) for c in p.creature(g)) + (9.0 if gio.vita <= 5 else 1.5)
+    return s
 
 
 def _protetta(p, g, ln):
@@ -169,7 +216,7 @@ def _giocatore(p, gio, mia, dopo):
         lane=tuple(_lane(p, gio.idx, ln, mia, fuori, dopo) for ln in gio.lane),
         reliquiario=tuple(o.carta.nome for o in gio.reliquiario),
         mano=tuple(c.nome for c in gio.mano) if mia else (),
-        elementi_mazzo=_elementi(gio) if mia else ())
+        futuro=_futuro(p, gio.idx), elementi_mazzo=_elementi(gio) if mia else ())
 
 
 def _elementi(gio):

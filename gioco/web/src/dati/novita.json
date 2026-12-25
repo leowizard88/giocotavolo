@@ -1,5 +1,20 @@
 [
   {
+    "versione": "1.1.0",
+    "data": "2026-12-25",
+    "voci": [
+      "Arriva Guerra di Morath, la prima espansione: 115 carte nuove con illustrazioni, modelli sul tavolo e il simbolo delle due spade incrociate, che cambia colore secondo la rarità.",
+      "Nel menu c’è la voce Espansioni. Con i rubini si comprano le bustine da 12 carte: si tagliano lungo il bordo e si scoprono una alla volta. Le carte trovate si usano subito nei mazzi. La prima edizione resta tutta tua.",
+      "I rubini si guadagnano solo giocando partite online, di più se vinci. Le partite contro l’AI non ne danno. I doppioni si trasformano in rubini.",
+      "33 carte hanno anche una variante olografica, molto rara. Nei tuoi mazzi scegli se usarla.",
+      "Regole e parole nuove: Nuclearizzazione, Radiazioni, Temporalizza, Benedetta, Insonnia, Sinfonia e altre. Ognuna è spiegata nel riquadro accanto alla carta.",
+      "Corretto: con Cristallo di Botan e le altre carte che chiedono più scelte insieme, ora tocchi le carte una per una e puoi ripensarci. Prima la seconda sembrava scelta a caso.",
+      "Corretto: una creatura che aveva già subito danno restava in campo con 0 vita quando finiva un bonus fino alla fine del turno. Ora va al cimitero.",
+      "G.R. Evolving Machine ora dice quello che fa: ogni 4 volte che attacca o difende (5 per la 0.2) riceve un counter +1/+1 e può fare Upgrade. Il conto si legge sulla creatura.",
+      "Testi più chiari: «questa lane» è sempre e solo il tuo lato, e chi riguarda anche l’altro scrive «lane avversaria di fronte». Prete di Golash dice che serve almeno una creatura per avere Fede."
+    ]
+  },
+  {
     "versione": "1.0.6",
     "data": "2026-12-24",
     "voci": [

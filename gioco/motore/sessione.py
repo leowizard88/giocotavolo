@@ -177,6 +177,18 @@ TEMI = {
                                "scarta": "L'avversario scarta una carta a caso"}),
     "trappola": ("Scegli una trappola", {}),
     "vegetali": ("Paghi 1 vegetale per pescare una carta?", {1: "Paga e pesca", 0: "Non pagare"}),
+    "angeli": ("Fai 1 danno alla creatura per ottenere 1 ingranaggio e 1 vita?", {True: "Fai 1 danno", False: "Lascia stare"}),
+    "cibo": ("Quale reliquia crei?", {}),
+    "danno_nemico": ("A quale creatura fai danno?", {}),
+    "danno_sparso": ("A chi fai 1 danno?", {}),
+    "colpi_sparsi": ("Quale Struttura prende 1 colpo?", {}),
+    "omino": ("Quale Omino prende +1 attacco?", {}),
+    "ricordo": ("Sacrifichi il Ricordo per pescare un'altra carta?", {True: "Sacrifica e pesca", False: "Tienilo"}),
+    "vaso": ("Rimetti nel mazzo un Vaso della memoria dal tuo cimitero?", {True: "Rimettilo", False: "Lascialo lì"}),
+    "sospende_la_sua": ("Quale tua creatura Sospendi per 2 turni?", {}),
+    "tipo": ("Quale tipo acquisisce Follia e +2 attacco?", {}),
+    "vita_o_scarta": ("Mina di rose: scegli", {"vita": "Perdi 2 vita", "scarta": "Scarta una carta"}),
+    "vita_per_vegetale": ("Paghi 2 vita per ottenere 1 vegetale?", {True: "Paga 2 vita", False: "Non pagare"}),
     "zorakren": ("Quale creatura coperta fai uscire?", {None: "Nessuna"}),
 }
 
@@ -224,7 +236,8 @@ def _vista_creatura(p, cr, nascosta):
     return {"uid": cr.uid, "nome": cr.carta.nome, "g": cr.controllore, "lane": cr.lane, "attacco": campo.attacco(cr),
             "vita": max(0, vm - cr.danno), "vita_massima": vm, "base": [cr.carta.attacco, cr.carta.vita],
             "keyword": _keyword(cr), "stati": sorted(cr.stati), "counter": {k: v for k, v in cr.counter.items() if v},
-            "mal": cr.mal_evocazione, "coperta_da": cr.coperta_da, "token": cr.token}
+            "mal": cr.mal_evocazione, "coperta_da": cr.coperta_da, "token": cr.token,
+            **({"conteggio": list(cr.dati["conteggio"])} if cr.dati.get("conteggio") else {})}
 
 
 def _vista_giocatore(p, gio, per):
@@ -470,6 +483,10 @@ class Sessione:
         testi = TEMI.get(tema, ("", {}))[1]
         if (o is None or isinstance(o, (str, int))) and o in testi:
             return {"testo": testi[o]}
+        if isinstance(o, tuple) and len(o) == 2 and o[0] == "g":       # un giocatore fra i bersagli possibili
+            return {"testo": "Tu" if o[1] == g else "L'avversario", "giocatore": o[1]}
+        if isinstance(o, str) and o in self.carte:                     # una carta da creare
+            return {"testo": o, "carta": o}
         d = _descrivi_opzione(p, o)
         if tema == "giocatore" and isinstance(o, int):
             d = {"testo": "Tu" if o == g else "L'avversario", "giocatore": o}
@@ -715,6 +732,8 @@ class Sessione:
     def _extra(self, p, x):
         if x is None or isinstance(x, bool):
             return [{"testo": "Paga anche il costo in più"}] if x else None
+        if isinstance(x, int):                                         # una X pagata in vita
+            return [{"testo": f"{x} vita"}]
         if isinstance(x, tuple) and x and x[0] == "uid":
             o = p.trova(x[1])
             return [{"uid": x[1], "nome": _nome(o)}]

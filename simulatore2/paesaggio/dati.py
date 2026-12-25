@@ -12,7 +12,9 @@ GENERICO = "Generico"
 KEYWORD_STAMPABILI = frozenset({"Comitato 3", "Dolore", "Doppio colpo", "Drenaggio", "Furiosa", "Furtivo",
                                 "Incorruttibile", "Indistruttibile", "Leggendaria", "Letale", "Marino", "Ossessione",
                                 "Pacifizzata", "Primo colpo", "Salute", "Sorpassare", "Trascendenza",
-                                "Viaggiare"})
+                                "Viaggiare",
+                                "Liminale", "Corrotta", "Rinforzo", "Stratega", "Resiliente", "Follia",
+                                "Insonnia", "Benedetta", "Pesante", "Presagio", "Cieca", "Sopravvivenza", "Sinfonia", "Scudo"})
 STATI_STAMPABILI = frozenset({"Furiosa", "Pacifizzata"})   # keyword che sono anche stati della creatura
 
 
@@ -100,7 +102,7 @@ class CartaDef:
     @cached_property
     def durata(self):
         """Regola 6.13: il numero di turni scritto sulla carta (Incantesimo)."""
-        m = re.search(r"per (\d+) turni", self.testo) if self.tipo == "Incantesimo" else None
+        m = re.search(r"(?:per|Dura) (\d+) turni", self.testo) if self.tipo == "Incantesimo" else None
         return int(m.group(1)) if m else None
 
     @cached_property

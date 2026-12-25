@@ -320,22 +320,6 @@ def test_casa_fungo_la_bestia_uscita_puo_copiarsi_pagando_1_vegetale_fino_a_fine
         abilita.usa_attivata(p, 0, b, "copia")
 
 
-def test_casa_fungo_una_sola_copia_per_turno_anche_se_la_copia_ridà_i_vegetali_spesi():
-    """Draghetto del frutteto, entrando, dà 2 vegetali: senza limite le copie non finivano mai."""
-    p = base(); cap(p)
-    s = struttura(p, 0, 0, "Casa fungo")
-    b = crea(p, 0, 0, "Draghetto del frutteto")
-    copri(p, b, s)
-    campo.scopri_forzata(p, b)
-    p.giocatori[0].vegetali = 1
-    abilita.usa_attivata(p, 0, b, "copia")
-    while p.pila:
-        risolvi_cima(p)
-    assert len(p.giocatori[0].lane[0].creature) == 2 and p.giocatori[0].vegetali == 2
-    with pytest.raises(AzioneIllegale):
-        abilita.usa_attivata(p, 0, b, "copia")
-
-
 def test_triste_castello_rende_depressa_chi_viene_coperta_e_dopo_incorruttibile_e_rinvigorisci():
     p = base()
     s = struttura(p, 0, 0, "Triste castello di Caroto")

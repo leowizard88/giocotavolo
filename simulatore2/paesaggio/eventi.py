@@ -1,4 +1,5 @@
 """Eventi del motore e risoluzione degli inneschi (regola 2.3)."""
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 import sys
@@ -14,6 +15,18 @@ FORNITORI = []
 DOPO_EVENTO = []
 # Funzioni (p, evento, innesco) -> bool: chi porta un Innesco nella pila di risposta (6.6). True: ci ha pensato lui.
 IN_PILA = []
+
+
+@contextmanager
+def fonte(p, oggetto):
+    """Di quale carta è l'effetto in corso: (uid, controllore, lane), per chi guarda da dove arriva una risorsa."""
+    pila = p.effetti.setdefault("fonti", [])
+    pila.append((oggetto.uid, oggetto.controllore, getattr(oggetto, "lane", None)))
+    try:
+        yield
+    finally:
+        if pila:
+            pila.pop()
 
 
 @dataclass
@@ -47,7 +60,8 @@ class Innesco:
             return None
         self.annuncia(p)
         dati = (self.oggetto,) if self.solo_oggetto else (self.oggetto, evento)
-        return self.funzione(p, *dati, *((self.scelta,) if self.annuncio is not None else ()))
+        with fonte(p, self.oggetto):
+            return self.funzione(p, *dati, *((self.scelta,) if self.annuncio is not None else ()))
 
 
 def iscrivi(p, tipo, controllore, funzione):

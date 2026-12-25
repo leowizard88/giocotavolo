@@ -937,24 +937,28 @@ def _omino_obeso():
                         fuori_pila=("prima_di_bruciare", "inizio_fase"))
 
 
-def _evolving(forma, passo, prossima, ingranaggi):
-    def esperienza(cr, p):
-        cr.dati["esperienza"] = cr.dati.get("esperienza", 0) + passo
-        if cr.dati["esperienza"] >= 100:
-            cr.dati["esperienza"] = 0
+def _evolving(ogni, prossima, ingranaggi, dopo=None):
+    """Ogni tante volte che attacca o difende. "conteggio" (volte, ogni) si vede in campo; passa alla forma seguente."""
+    def conta(cr, p):
+        volte = cr.dati.get("conteggio", (0, ogni))[0] + 1
+        cr.dati["conteggio"] = (volte % ogni, ogni)
+        if volte >= ogni:
             cr.dati["upgrade_pronto"] = True
             campo.metti_counter(p, cr)
 
     def attacca(p, cr, ev):
         if ev.dati["attaccante"] is cr:
-            esperienza(cr, p)
+            conta(cr, p)
 
     def difende(p, cr, ev):
         if ev.dati["difensore"] is cr:
-            esperienza(cr, p)
+            conta(cr, p)
 
     def upgrade(p, cr, voce, scelte):
         cr.dati["upgrade_pronto"] = False
+        volte = cr.dati.pop("conteggio", (0, ogni))[0]
+        if dopo and volte:
+            cr.dati["conteggio"] = (volte, dopo)
         keyword.trasforma(p, cr, p.carte[prossima])
     return EffettiCarta(
         inneschi={"attacco_dichiarato": attacca, "difensore_scelto": difende},
@@ -964,12 +968,12 @@ def _evolving(forma, passo, prossima, ingranaggi):
 
 @carta("G.R. Evolving Machine 0.1")
 def _evolving_01():
-    return _evolving("0.1", 25, "G.R. Evolving Machine 0.2", 10)
+    return _evolving(4, "G.R. Evolving Machine 0.2", 10, dopo=5)
 
 
 @carta("G.R. Evolving Machine 0.2")
 def _evolving_02():
-    return _evolving("0.2", 20, "G.R. Perfect Machine", 30)
+    return _evolving(5, "G.R. Perfect Machine", 30)
 
 
 @carta("G.R. Perfect Machine")

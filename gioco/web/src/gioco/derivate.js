@@ -8,8 +8,9 @@ function dirette(c, cat) {
   const l = []; let t = c.testo; if (/\bCiclo \d/.test(t)) l.push({ i: -1, come: 'Crea', carta: cat['Cristallo di mana'] });
   for (const n of nomi(cat)) for (let i; (i = t.indexOf(n)) >= 0;) {      // dal nome più lungo: «Ingegnere Mk II» non è «Ingegnere»
     const frase = t.slice(0, i).split(/[.\n]\s*(?=[A-Z•])/).at(-1), v = [...frase.matchAll(VERBO)].at(-1)?.[1].toLowerCase(); t = t.slice(0, i) + '\u0001'.repeat(n.length) + t.slice(i + n.length);
-    if (n !== c.nome && v) l.push({ i, come: /\bUpgrade\b/.test(frase) ? 'Upgrade' : COME[v], carta: cat[n] });
+    const su = /\bUpgrade\b/.test(frase); if (n !== c.nome && (v || su)) l.push({ i, come: su ? 'Upgrade' : COME[v], carta: cat[n] });
   }
+  if (/\bNuclearizzazione\b/.test(c.testo) && cat['Mostruosità']) l.push({ i: 999, come: 'Diventa', carta: cat['Mostruosità'] });      // lo dice la regola della Nuclearizzazione, non la carta
   return l.sort((a, b) => a.i - b.i);
 }
 /* tutta la catena: prima ciò che nasce dalla carta, poi ciò che nasce da quelle */

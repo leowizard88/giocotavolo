@@ -4,7 +4,7 @@ import copy
 from ..carte.registro import Attivata, effetti_di
 from ..carte.token import CRISTALLO_DI_MANA
 from ..errori import AzioneIllegale
-from ..eventi import Evento, emetti
+from ..eventi import FORNITORI, Evento, emetti, fonte
 from ..stato import CartaInCampo, CreaturaInCampo
 from . import campo, keyword
 from .campo import FASI_PRINCIPALI
@@ -30,6 +30,8 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
     persiste = carta.tipo != "Magia oggetto" or "Resta in campo" in carta.testo
     if e.bersagli_possibili is not None and not bersagli and () not in e.bersagli_possibili(p, g, extra):
         raise AzioneIllegale(f"6.8: {carta.nome} vuole un bersaglio")
+    if e.temporalizza:
+        return _temporalizza(p, g, carta, e, pagamento)
     voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane,
                     persiste=persiste)
     if alternativo:
@@ -37,6 +39,33 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
     if e.costo_aggiuntivo is not None and p.esito is None:
         e.costo_aggiuntivo(p, g, carta, extra, voce)
     return voce
+
+
+def _temporalizza(p, g, carta, e, pagamento):
+    """Regola 7.52: si paga e si esilia coperta; non passa dalla pila, quindi non si annulla."""
+    voce = annuncia(p, g, carta, pagamento=pagamento, effetto=e.effetto)
+    if voce in p.pila:
+        p.pila.remove(voce)
+    p.effetti.setdefault("temporalizzate", []).append([g, carta.nome, e.temporalizza])
+    return voce
+
+
+def _scala_temporalizzate(p, evento):
+    """Regola 7.52: all'inizio di ogni proprio Mantenimento speciale si toglie un turno; tolto l'ultimo si risolve."""
+    from .pila import VocePila
+    attesa = p.effetti.get("temporalizzate", [])
+    for x in [x for x in attesa if x[0] == evento.dati["giocatore"]]:
+        x[2] -= 1
+        if x[2] <= 0:
+            attesa.remove(x)
+            c = p.carte[x[1]]
+            effetti_di(c.nome, p.carte).effetto(p, VocePila(x[0], c, "normale", [], None))
+            p.giocatori[x[0]].cimitero.append(c)
+            campo.controlla_morti(p)
+
+
+FORNITORI.append(lambda p, ev: [(ev.dati["giocatore"], _scala_temporalizzate)]
+                 if ev.tipo == "mantenimento_speciale" and p.effetti.get("temporalizzate") else [])
 
 
 def crea_token_oggetto(p, g, carta):
@@ -76,7 +105,8 @@ ATTIVATE_DI_KEYWORD = {}
 
 def attivate_di(p, oggetto):
     """Le abilità attivate di un oggetto in campo: quelle della carta, quelle ricevute e quelle delle keyword."""
-    tutte = [*effetti_di(oggetto.carta.nome, p.carte).attivate, *oggetto.dati.get("attivate_extra", ()),
+    sue = () if oggetto.dati.get("senza_effetti") else effetti_di(oggetto.carta.nome, p.carte).attivate
+    tutte = [*sue, *oggetto.dati.get("attivate_extra", ()),
              *oggetto.dati.get("attivate_turno", ())]
     if isinstance(oggetto, CreaturaInCampo):
         tutte += [a for k, a in ATTIVATE_DI_KEYWORD.items() if keyword.ha_keyword(oggetto, k)]
@@ -145,7 +175,9 @@ def usa_attivata(p, g, oggetto, nome, bersagli=(), scelte=None):
     def risolvi(p, voce):
         # L'oggetto si ritrova per uid: una copia della partita (simulazioni, ripristini) non deve toccare
         # l'oggetto di un'altra copia. Se ha lasciato il campo si usa l'ultima informazione.
-        att.effetto(p, p.trova(uid) or ultimo, voce, _per_uid(scelte, p.trova))
+        o = p.trova(uid) or ultimo
+        with fonte(p, o):
+            att.effetto(p, o, voce, _per_uid(scelte, p.trova))
 
     if att.di_mana:
         risolvi(p, None)
@@ -254,14 +286,15 @@ def gioca_gratis_da_esilio(p, g, carta, bersagli=(), lane=None):
     (p.effetti["gratis_da_esilio"][g]); rispetta le normali regole di tempo."""
     permessi = p.effetti.get("gratis_da_esilio", {}).get(g, [])
     voce_permesso = next((x for x in permessi if x[0] == carta and x[1] == p.turno), None)
+    costo = voce_permesso[2] if voce_permesso is not None and len(voce_permesso) > 2 else {}
     if voce_permesso is None or carta not in p.giocatori[g].esilio:
         raise AzioneIllegale(f"6.2: {carta.nome} non si può giocare gratis dall'esilio ora")
     p.giocatori[g].esilio.remove(carta)
     p.giocatori[g].mano.append(carta)
     permessi.remove(voce_permesso)
     try:
-        return gioca_magia(p, g, carta, bersagli=bersagli, pagamento={"costo": {}}, lane=lane)
-    except Exception:
+        return gioca_magia(p, g, carta, bersagli=bersagli, pagamento={"costo": dict(costo)}, lane=lane)
+    except AzioneIllegale:                                # rifiutata prima dell'annuncio: la carta torna dov'era
         p.giocatori[g].mano.remove(carta)
         p.giocatori[g].esilio.append(carta)
         permessi.append(voce_permesso)

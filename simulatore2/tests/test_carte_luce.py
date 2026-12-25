@@ -2,6 +2,7 @@
 import pytest
 
 import paesaggio.carte.botanico  # noqa: F401
+import paesaggio.carte.tutte  # noqa: F401
 import paesaggio.carte.luce  # noqa: F401
 import paesaggio.carte.mente  # noqa: F401
 import paesaggio.carte.sangue  # noqa: F401

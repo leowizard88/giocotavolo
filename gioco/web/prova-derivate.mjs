@@ -27,3 +27,5 @@ test('una carta soltanto nominata non è una derivata, e nessuna mostra sé stes
   for (const n of ['Re omino', 'Omino del bene', 'Omino del male', 'Fonderia BioTech', 'W.B. Monaco d\'alluminio', 'Duplodiota', 'Radura']) assert.deepEqual(di(n), [], n);
   for (const c of carte) { const l = derivate(c, cat).map((x) => x.carta.nome); assert.ok(!l.includes(c.nome), c.nome); assert.equal(new Set(l).size, l.length, c.nome); assert.ok(l.length <= 3, `${c.nome}: ${l.length}, l'anteprima ne tiene tre`); }
 });
+
+test('Guerra di Morath: Upgrade col costo e Nuclearizzazione', () => { assert.deepEqual(di('Cannone'), ['Upgrade: Mortaio', 'Upgrade: Testata biologica', 'Diventa: Mostruosità']); assert.deepEqual(di('Testata nucleare'), ['Diventa: Mostruosità']); });

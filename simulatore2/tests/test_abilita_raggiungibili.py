@@ -9,10 +9,11 @@ from paesaggio.carte import tutte  # noqa: F401
 from paesaggio.carte.registro import _EFFETTI, effetti_di
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
+from paesaggio.regole import keyword
 from paesaggio.stato import CartaInCampo
 
 TERNA = ("Omino blu", "Omino rosso", "Omino verde")
-COUNTER = ("Memoria", "Contatore Sangue", "Accumulo", "Controllo", "Mina", "Sangue", "Scudo")
+COUNTER = ("Memoria", "Contatore Sangue", "Accumulo", "Controllo", "Mina", "Sangue", "Scudo", "Arma")
 
 
 def scena(nome, coperta):
@@ -51,7 +52,11 @@ def scena(nome, coperta):
     if c.tipo == "Struttura" and nome == "Torre di controllo":
         emetti(p, Evento("struttura_giocata", {"giocatore": 0, "lane": 0, "struttura": o}))
     o.counter.update({k: 6 for k in COUNTER})
-    o.dati["upgrade_pronto"] = True                        # Evolving Machine: esperienza al 100%
+    if nome == "Studioso suicida":
+        o.stati.add("Studiata")
+    if nome in ("Mangialetame", "Cavauomini", "Pacco di risorse", "Vino", "Osservatorio"):
+        _seconda_edizione(p)
+    o.dati["upgrade_pronto"] = True                        # Evolving Machine: ha già contato le sue volte
     p.usi_turno.add((p.turno, ("persa", 0)))               # il giocatore 0 ha perso vita in questo turno
     if nome in TERNA:
         for altro in TERNA:
@@ -65,9 +70,21 @@ def scena(nome, coperta):
             cr.danno, cr.mal_evocazione = cr.carta.vita - 1, False
         ferita = p.metti_struttura(g, 2, CARTE["Granaio"])
         ferita.colpi = 1
-    if c.tipo == "Struttura" and nome != "Torre di controllo":
+    if nome == "Osservatorio":                                 # chi guarda mette in fondo
+        p.scegli = lambda q, g, tema, o: o[-1]
+    if c.tipo == "Struttura" and nome not in ("Torre di controllo", "Cavauomini"):
         _copri(o, p.metti_creatura(0, 0, CARTE["G.R. Imperfect Machine"]))
     return p, o
+
+
+def _seconda_edizione(p):
+    """Le risorse che servono alle carte nuove: un Escremento, una reliquia non token e una nel cimitero, una creatura morta ora."""
+    for n in ("Escremento", "Armi sepolte"):
+        p.giocatori[0].reliquiario.append(CartaInCampo(CARTE[n], p.uid(), 0, 0, coperta=False))
+    p.giocatori[0].cimitero.append(CARTE["Armi sepolte"])
+    p.giocatori[0].mazzo += [CARTE["Emorragia"], CARTE["Granaio"], CARTE["Omino triste"]]
+    morta = p.metti_creatura(0, 2, CARTE["Maiale"])
+    keyword.distruggi(p, morta)
 
 
 def _copri(s, cr):
@@ -209,6 +226,11 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
             next(iter(p.giocatori[0].lane[i].creature)).danno = 1
     if nome == "Griglia di calcolo":                             # tutte nel primo gruppo, che poi viene scelto
         p.scegli = lambda q, g, tema, o: o[-1] if tema == "griglia_dividi" else o[0]
+    if nome == "Lettera di guerra":                              # nel mazzo, una creatura con un tipo in comune
+        p.giocatori[0].mazzo += [CARTE["Omino triste"], CARTE["Agricoltore solitario"]]
+    if nome in ("Gigante obeso brasiliano", "Reclamo naturale"):  # 7.49: una lane senza creature
+        for g in (0, 1):
+            p.giocatori[g].lane[2].creature.clear()
     p.giocatori[0].reliquiario.append(CartaInCampo(CARTE["Statua di sangue"], p.uid(), 0, 0, coperta=False))
     e = effetti_di(nome, CARTE)
     if nome in IN_RISPOSTA:
@@ -234,7 +256,7 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
             vuota = _prova(p, a)
         finally:
             e.effetto = effetto
-        if vera != vuota:
+        if vera != vuota or e.temporalizza:                      # Temporalizza: l'effetto arriva nei turni dopo (provato altrove)
             return
     pytest.fail(f"{nome} ({c.tipo}): {len(azioni)} azioni proposte, nessuna con un effetto")
 
