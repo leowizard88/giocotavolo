@@ -31,7 +31,7 @@ jobs:
         working-directory: gioco/motore
       - run: node --test prove/*.test.cjs
         working-directory: gioco/desktop
-      - run: npm ci && node --test prova-versione.mjs prova-passo.mjs && npm run costruisci
+      - run: npm ci && node --test prova-versione.mjs prova-passo.mjs prova-ritmo.mjs && npm run costruisci
         working-directory: gioco/web
       - run: node prepara.mjs
         working-directory: gioco/desktop

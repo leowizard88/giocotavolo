@@ -5,6 +5,7 @@ import { anima, attendi, avanza, mescola } from './anima.js';
 import { daLane } from '../suoni.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
+import { ritmoDi } from './ritmo.js';
 import { piano, pulviscolo, VELENO } from './sfondo.js';
 import { Creatura, larghezza } from './creatura.js';
 import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
@@ -37,14 +38,14 @@ function stringi(l, larghe) {
 
 export class Tavolo {
   constructor(tela, { sfondo = 'notte', qualita = 1 } = {}) {
-    this.tela = tela; this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, stencil: true, powerPreference: 'high-performance' });
+    this.tela = tela; this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, stencil: true, powerPreference: 'high-performance' }); this.r.debug.checkShaderErrors = false; this.ritmo = ritmoDi('tavolo');
     this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.r.setClearColor('#08090d'); this.qualita = qualita; luciRiflesse(this.r); conNitidezza(Math.min(8, this.r.capabilities.getMaxAnisotropy()));
     const s = this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 16 / 9, 1, 120);
     this.sfondo = sfondo; const fondo = piano(sfondo), polvere = pulviscolo(), aria = new THREE.AmbientLight('#8c93b0', 0.35); s.add(fondo, polvere); const luce = new THREE.DirectionalLight('#ffe3bd', 1.6); luce.position.set(-6, 12, 7); s.add(luce, aria); this.veleno = { ora: 0, meta: 0, tinte: this.tinteVeleno(fondo, polvere, luce, aria) };
     this.scintille = new Scintille(); s.add(this.scintille.o);
     this.figure = new Map(); this.lane = [[], []]; this.mira = V(0, 0, 0.35); this.scossa = 0; this.mouse = { x: 0, y: 0 }; this.par = { x: 0, y: 0 }; this.raggio = new THREE.Raycaster(); this.prese = []; this.ascolta = new Set();
     for (const riga of [0, 1]) for (let i = 0; i < 3; i++) this.lane[riga].push(this.nuovaLane(riga, i));
-    this.ridimensiona(); this.orologio = performance.now(); this.vivo = true; this.lenti = 0;
+    this.ridimensiona(); this.orologio = performance.now(); this.vivo = true; this.nato = TEMPO.value;
     this.giro = this.giro.bind(this); requestAnimationFrame(this.giro);
   }
 
@@ -64,7 +65,7 @@ export class Tavolo {
   }
 
   ridimensiona() {
-    const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight; const pr = Math.min(window.devicePixelRatio || 1, 2) * this.qualita;
+    const w = this.tela.clientWidth || innerWidth, h = this.tela.clientHeight || innerHeight; const pr = Math.min(window.devicePixelRatio || 1, 2) * this.qualita * this.ritmo.k;
     this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.w = w; this.h = h; const asp = w / h; this.cam.aspect = asp; if (asp > 1.3) this.cam.setViewOffset(w, h, 0, h * 0.052, w, h); else this.cam.clearViewOffset();
     // le sei lane riempiono lo schermo in larghezza: ritratti, mano e pulsanti stanno negli angoli
     const alt = asp > 1.72 ? 1 : 1.72 / asp; this.dist = 23.0 * alt * (asp < 1 ? 0.95 : 1); this.pendenza = asp < 1 ? 1.15 : 0.93; this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
@@ -74,10 +75,8 @@ export class Tavolo {
 
   giro(ora) {
     if (!this.vivo) return; requestAnimationFrame(this.giro);
-    const vero = Math.min(0.4, (ora - this.orologio) / 1000), dt = Math.min(0.06, vero); this.orologio = ora; TEMPO.value += dt; avanza(vero); this.disegna(dt); this.regola(dt);
+    const vero = Math.min(0.4, (ora - this.orologio) / 1000), dt = Math.min(0.06, vero); this.orologio = ora; TEMPO.value += dt; avanza(vero); this.disegna(dt); if (TEMPO.value - this.nato > 3 && this.ritmo.quadro(vero * 1000) !== null) this.ridimensiona();
   }
-  /* se il dispositivo non regge si abbassa la risoluzione */
-  regola(dt) { this.media = mescola(this.media || dt, dt, 0.03); if (this.media > 0.036 && TEMPO.value > 6 && ++this.lenti > 90 && this.qualita > 0.5) { this.qualita *= 0.8; this.lenti = 0; this.media = 0.016; this.ridimensiona(); } }
 
   disegna(dt = 0.016) {
     const t = TEMPO.value; this.par.x += (this.mouse.x - this.par.x) * Math.min(1, dt * 3); this.par.y += (this.mouse.y - this.par.y) * Math.min(1, dt * 3);

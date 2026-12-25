@@ -24,6 +24,7 @@ import { Motore } from './motore.js';
 import { accendi, anticipa, opzioni, pulsante, suona, volume } from './suoni.js';
 import { prepara } from './tre/creatura.js';
 import { Vetrina } from './tre/vetrina.js';
+import { scenaBuste, scordaBuste } from './buste/scena.js';
 
 document.documentElement.style.setProperty('--dorso', dorso());
 const R = document.getElementById('gioco'); const Q = new URLSearchParams(location.search);
@@ -46,6 +47,8 @@ function menu() {
     <div class="piccoli"><button class="tondo" data-v="come">Come si gioca</button><button class="tondo conto" data-v="conto" hidden></button><button class="tondo agg" data-v="agg">Aggiornamenti</button><button class="tondo" data-v="suono" title="Suono">${icona(opzioni.volume ? 'suono' : 'muto')}</button></div></div>${borsa().replace('<button', '<button data-v="rubini"')}<p class="didascalia"><b>${pulisci(S.vetrina.nome)}</b>dalla collezione</p>`, 'menu');
   e.addEventListener('click', (x) => { const v = x.target.closest('[data-v]')?.dataset.v; ({ ia: scegliIA, rete: () => (SENZA_RETE ? avviso('In questa anteprima il multiplayer è spento: funziona nel gioco pubblicato su GitHub.') : rete()), mazzi: () => mazzi(), espansioni: () => espansioni(), rubini: comeRubini, come: comeSiGioca, agg: aggiornamenti, conto: () => conto(), suono: () => { volume(opzioni.volume ? 0 : 0.7); x.target.closest('button').innerHTML = icona(opzioni.volume ? 'suono' : 'muto'); } })[v]?.(); });
   segnale(); Agg.cerca(true); accesso(e);
+  /* chi ha un account può aprire le espansioni: le scatole si costruiscono piano, mentre legge il menu */
+  S.pronto.then(() => setTimeout(() => { if (S.schermo === e && Conto.chiSono()) scenaBuste(false); }, 1200)).catch(() => {});
 }
 /* l'account si vede solo se il server del gioco risponde (o se si è già dentro); intanto i mazzi si aggiornano */
 function accesso(e) {
@@ -95,7 +98,7 @@ async function scegliIA() {
 async function espansioni() { if (!Conto.chiSono()) return finestra('Serve un account', '<p>Rubini, bustine e carte trovate si salvano nel tuo account, così li ritrovi su ogni computer.</p>', { tasti: [['Entra o crea un account', () => conto()], ['Più tardi', null, 'grigio']] }); await conAttesa(catalogo(), 'Apro le scatole…'); try { await conAttesa(Raccolta.aggiorna(), 'Conto i rubini…'); } catch (x) { return avviso(x.message, menu); } sfondo(false); S.schermo?.remove(); S.schermo = new Espansioni({ radice: R, testata, cat: S.cat, chiudi: menu }); }
 const testata = (t) => `<header><button class="tasto grigio dietro" title="Indietro">${icona('indietro')}</button><h1>${t}</h1></header>`;
 const perMotore = (m) => ({ carte: m.carte, terreno: m.terreno });
-function apriPartita(o) { prepara(o.mazzi.flat()); sfondo(false); S.schermo?.remove(); S.schermo = null; S.partita?.chiudi(); S.partita = new Partita({ radice: R, catalogo: S.cat, ...o }); return S.partita; }
+function apriPartita(o) { scordaBuste(); prepara(o.mazzi.flat()); sfondo(false); S.schermo?.remove(); S.schermo = null; S.partita?.chiudi(); S.partita = new Partita({ radice: R, catalogo: S.cat, ...o }); return S.partita; }
 const SALE = { Botanico: 'bosco', Luce: 'bruma', Sangue: 'brace', Mente: 'notte', Meccanico: 'brace', Generico: 'bruma' };
 /* un mazzo importato o salvato prima di un cambio di regole può non essere più valido: si dice subito perché */
 async function giocabile(m) { const v = await S.motore.chiama('valida', m.carte, m.terreno); if (!v.ok) avviso('Il tuo mazzo non è valido: ' + v.motivo); return v.ok; }
