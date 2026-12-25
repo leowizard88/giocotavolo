@@ -1,5 +1,16 @@
 [
   {
+    "versione": "1.1.4",
+    "data": "2026-12-25",
+    "voci": [
+      "Le creature che arrivano a 0 vita nello stesso momento lasciano il campo insieme. Prima uscivano una alla volta: se la prima faceva scegliere qualcosa, come la lane per Omino del male, l’altra restava in campo a 0 vita finché non rispondevi.",
+      "Un effetto di una creatura che muore non può più salvare quella che muore insieme a lei.",
+      "Le carte che chiedono di scartare o sacrificare per essere giocate, come Cristallo di Botan, fanno pagare tutto il costo prima che scatti qualunque altro effetto.",
+      "Coppia di omini e Florastasia Papvonka entrano già con il loro attacco e la loro vita, non a 0/0.",
+      "Se Predicatore muore appena entrato, la mossa non viene più rifiutata."
+    ]
+  },
+  {
     "versione": "1.1.3",
     "data": "2026-12-25",
     "voci": [

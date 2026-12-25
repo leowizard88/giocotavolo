@@ -1,6 +1,6 @@
 """Sezione 4: Terreni, Strutture, creature e copertura."""
 from ..errori import AzioneIllegale
-from ..eventi import Evento, emetti
+from ..eventi import Evento, accade, aggiorna, emetti, raccogli, risolvi
 from ..stato import CartaInCampo
 from .mana import paga, puo_pagare
 from .turno import usa_spostamento
@@ -294,11 +294,21 @@ def entra_creatura(p, g, carta, lane, token=False, keyword=()):
         if not token:
             p.giocatori[g].cimitero.append(carta)
         return None
-    from ..carte.registro import prendi_caratteristiche
+    from ..carte.registro import effetti_registrati, prendi_caratteristiche
     cr = p.metti_creatura(g, lane, carta, token=token)
     prendi_caratteristiche(cr)
     cr.keyword.update(keyword)
-    emetti(p, Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr}))
+    nasce = getattr(effetti_registrati(carta.nome), "nasce", None)
+    if nasce is not None:
+        nasce(p, cr)
+    aggiorna(p)                                            # attacco e vita giusti già da adesso, anche se dipendono da altro
+    evento = Evento("creatura_entrata", {"giocatore": g, "lane": lane, "creatura": cr})
+    accade(p, evento)
+    raccolti = raccogli(p, evento)
+    if vita_massima(cr) <= 0:                              # 4.17: entrata con 0 vita, muore prima degli effetti
+        controlla_morti(p, [lambda p: risolvi(p, evento, raccolti)])
+    else:
+        risolvi(p, evento, raccolti)
     return cr
 
 
@@ -344,22 +354,50 @@ def togli_tutti_i_counter(p, cr):
     cr.stati.discard("Sospesa")
 
 
-def controlla_morti(p):
-    """Regola 4.17: vita 0 o meno va al cimitero, salvo le protezioni della sezione 7 (Indistruttibile,
-    Comitato); si ripete finché ce ne sono. Regola 4.9: una Struttura che ha già subito i colpi
-    ora necessari cade."""
+def controlla_morti(p, effetti=()):
+    """Regola 4.17: vita 0 o meno va al cimitero, salvo le protezioni della sezione 7 (Indistruttibile, Comitato); si
+    ripete finché ce ne sono. Chi è a 0 nello stesso momento lascia il campo insieme e gli effetti scattano dopo, prima
+    quelli del giocatore di turno (2.3): nessuno di loro salva gli altri.
+    Regola 4.9: una Struttura che ha già subito i colpi ora necessari cade.
+    effetti: funzioni (p) che aspettano le morti, come gli effetti dei danni di uno scambio (5.10)."""
     from . import keyword as kw
-    esaminate = set()
+    esaminate, dopo, effetti = set(), [], list(effetti)    # esaminate: chi resta in campo così com'è, con quella vita
     while True:
-        for s in list(p.strutture()):
-            if s.colpi >= colpi_necessari(s, p):
-                _cade(p, s)
-        morte = next((cr for cr in p.creature()
-                      if cr.uid not in esaminate and vita_massima(cr) - cr.danno <= 0), None)
-        if morte is None:
-            return
-        esaminate.add(morte.uid)
-        kw.vita_zero(p, morte)
+        a_zero = [cr for g in (p.giocatore_di_turno, 1 - p.giocatore_di_turno) for cr in p.creature(g)
+                  if cr.dati.get("letale") or vita_massima(cr) - cr.danno <= 0
+                  and (cr.uid, vita_massima(cr) - cr.danno) not in esaminate]
+        if a_zero:                                         # si ripete prima degli effetti: chi esce può portarsi via un'aura
+            vanno = [cr for cr in a_zero if not kw.resta_a_zero(p, cr)]
+            esaminate.update((cr.uid, vita_massima(cr) - cr.danno) for cr in a_zero if cr not in vanno)
+            for cr in sorted(vanno, key=lambda cr: _ordine_di_uscita(p, cr)):
+                if p.trova(cr.uid) is cr:
+                    kw.vita_zero(p, cr, dopo)
+            aggiorna(p)
+        elif effetti or dopo:
+            effetti += [lambda p, e=e: risolvi(p, e, raccogli(p, e)) for e in dopo]
+            dopo = []
+            effetti.pop(0)(p)                              # uno alla volta: anche un effetto può uccidere
+        else:
+            cadute = [s for s in p.strutture() if s.uid not in esaminate and s.colpi >= colpi_necessari(s, p)]
+            if not cadute:
+                return
+            esaminate.update(s.uid for s in cadute)
+            for s in cadute:
+                if p.trova(s.uid) is s:
+                    _cade(p, s)
+
+
+# Funzioni (p, creatura) -> True se, al posto del cimitero, un effetto chiede qualcosa a un giocatore.
+SOSTITUZIONI_CHE_CHIEDONO = []
+
+
+def _ordine_di_uscita(p, cr):
+    """Prima chi ci va e basta, poi chi torna con Ossessione (7.21), per ultimo chi fa scegliere: così chi sceglie vede il
+    campo com'è."""
+    from . import keyword as kw
+    if kw.ha_keyword(cr, "Ossessione"):
+        return 1
+    return 2 if any(f(p, cr) for f in SOSTITUZIONI_CHE_CHIEDONO) else 0
 
 
 # Effetti che valgono al posto dell'andare al cimitero (4.17): funzioni (p, creatura) -> True se la creatura non ci va. Prima
@@ -367,13 +405,14 @@ def controlla_morti(p):
 SOSTITUZIONI_CIMITERO = []
 
 
-def _muori(p, cr, distrutta=True):
+def _muori(p, cr, distrutta=True, dopo=None):
     """Regole 4.17 e 4.22: i token vanno al cimitero il tempo di far scattare gli effetti, poi scompaiono.
     Qualunque via verso il cimitero passa di qui, quindi vale la sostituzione di Ossessione (7.21). distrutta: False se è
-    un sacrificio o un effetto che la manda al cimitero (8.9), che per la Fede non sono distruzioni (7.8)."""
+    un sacrificio o un effetto che la manda al cimitero (8.9), che per la Fede non sono distruzioni (7.8).
+    dopo: la lista in cui lasciare l'evento, se altre creature stanno lasciando il campo con lei (4.17)."""
     from . import keyword as kw
     if cr.dati.pop("esilia_se_muore", None):               # 6.18: un effetto la esilia invece di farla andare al cimitero
-        return esilia(p, cr)
+        return esilia(p, cr, dopo=dopo)
     if kw.ossessione_ritorna(p, cr):
         return
     if any(f(p, cr) for f in SOSTITUZIONI_CIMITERO):
@@ -390,10 +429,19 @@ def _muori(p, cr, distrutta=True):
         ln.creature.remove(cr)
     if not cr.token:
         p.giocatori[cr.proprietario].cimitero.append(cr.carta)
-    emetti(p, Evento("creatura_al_cimitero", {"creatura": cr}))   # un token scompare dopo gli effetti
+    _segnala(p, Evento("creatura_al_cimitero", {"creatura": cr}), dopo)     # un token scompare dopo gli effetti
 
 
-def esilia(p, cr, morta=False):
+def _segnala(p, evento, dopo):
+    """Un'uscita dal campo. Con dopo si vede subito, ma i suoi effetti aspettano le altre uscite (4.17)."""
+    if dopo is None:
+        emetti(p, evento)
+    else:
+        accade(p, evento)
+        dopo.append(evento)
+
+
+def esilia(p, cr, morta=False, dopo=None):
     """Regola 6.18: la carta esce dal gioco senza passare dal cimitero (non scatta Ossessione, 7.21)."""
     ln = p.giocatori[cr.controllore].lane[cr.lane]
     scopri_forzata(p, cr)
@@ -401,7 +449,7 @@ def esilia(p, cr, morta=False):
         ln.creature.remove(cr)
     if not cr.token:
         p.giocatori[cr.proprietario].esilio.append(cr.carta)
-    emetti(p, Evento("creatura_esiliata", {"creatura": cr, "morta": morta}))       # 7.41 e 8.19
+    _segnala(p, Evento("creatura_esiliata", {"creatura": cr, "morta": morta}), dopo)       # 7.41 e 8.19
 
 
 def nel_mazzo(p, cr):
@@ -492,7 +540,14 @@ def copri(p, g, cr, s, gratis=False):
     s.coperte.append(cr)
     cr.coperta_da = s.uid
     cr.dati["turni_coperta"] = 0
-    emetti(p, Evento("creatura_coperta", {"creatura": cr, "struttura": s}))
+    evento = Evento("creatura_coperta", {"creatura": cr, "struttura": s})
+    accade(p, evento)
+    raccolti = raccogli(p, evento)
+    aggiorna(p)
+    if vita_massima(cr) - cr.danno <= 0:                   # 4.21: da coperta ha perso il suo effetto continuo, e con lui la vita
+        controlla_morti(p, [lambda p: risolvi(p, evento, raccolti)])
+    else:
+        risolvi(p, evento, raccolti)
 
 
 def perche_non_si_muove(cr):

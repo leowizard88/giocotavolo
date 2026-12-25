@@ -170,7 +170,11 @@ def _cannibale():
 
 @carta("Predicatore")
 def _predicatore():
-    return EffettiCarta(entra=lambda p, cr: keyword.dai_fede(p, cr.controllore, cr.lane))
+    def entra(p, cr):
+        ln = p.giocatori[cr.controllore].lane[cr.lane]
+        if ln.terreno is not None and ln.creature:         # 7.8: se intanto la lane si è svuotata, niente Fede
+            keyword.dai_fede(p, cr.controllore, cr.lane)
+    return EffettiCarta(entra=entra)
 
 
 @carta("Fante luriano")

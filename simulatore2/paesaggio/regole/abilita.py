@@ -32,12 +32,14 @@ def gioca_magia(p, g, carta, bersagli=(), pagamento=None, extra=None, lane=None,
         raise AzioneIllegale(f"6.8: {carta.nome} vuole un bersaglio")
     if e.temporalizza:
         return _temporalizza(p, g, carta, e, pagamento)
+
+    def altri_costi(voce):
+        if alternativo:
+            keyword._paga_costo(p, g, e.costo_alternativo, carta)
+        if e.costo_aggiuntivo is not None and p.esito is None:
+            e.costo_aggiuntivo(p, g, carta, extra, voce)
     voce = annuncia(p, g, carta, bersagli=bersagli, pagamento=pagamento, effetto=e.effetto, lane=lane,
-                    persiste=persiste)
-    if alternativo:
-        keyword._paga_costo(p, g, e.costo_alternativo, carta)
-    if e.costo_aggiuntivo is not None and p.esito is None:
-        e.costo_aggiuntivo(p, g, carta, extra, voce)
+                    persiste=persiste, altri_costi=altri_costi)
     return voce
 
 

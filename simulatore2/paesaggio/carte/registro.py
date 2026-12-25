@@ -50,6 +50,7 @@ class Modificatore:
 @dataclass
 class EffettiCarta:
     effetto: object = None                                # (p, voce): risoluzione di una Magia
+    nasce: object = None                                  # (p, creatura): i valori con cui entra, prima di ogni effetto
     entra: object = None                                  # (p, oggetto): quando la carta entra in campo
     muore: object = None                                  # (p, creatura): quando una creatura va al cimitero
     lascia: object = None                                 # (p, creatura): quando lascia il campo (vedi LASCIA_CAMPO)
@@ -105,6 +106,11 @@ def _nome_canonico(nome, carte):
         return nome
     c = carte.get(nome)
     return c.nome if c is not None else nome
+
+
+def effetti_registrati(nome):
+    """Gli effetti scritti per quella carta, o None se non ne ha."""
+    return _EFFETTI.get(nome)
 
 
 def effetti_di(nome, carte=None):

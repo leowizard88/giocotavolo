@@ -69,8 +69,14 @@ def iscrivi(p, tipo, controllore, funzione):
     p.inneschi_extra.append((tipo, controllore, funzione))
 
 
-def emetti(p, evento):
-    """Regola 2.3: prima gli inneschi del giocatore di turno, nell'ordine che sceglie; poi quelli dell'avversario."""
+def emetti(p, evento, dopo_ognuno=None):
+    """Regola 2.3: un evento accade e i suoi effetti si risolvono subito. dopo_ognuno(p): vedi risolvi."""
+    accade(p, evento)
+    return risolvi(p, evento, raccogli(p, evento), dopo_ognuno)
+
+
+def accade(p, evento):
+    """L'evento avviene: lo vedono il registro e l'interfaccia. Gli effetti si risolvono con raccogli e risolvi."""
     p.eventi_turno += 1
     p.ultimi_eventi.append(evento.tipo)
     del p.ultimi_eventi[:-40]
@@ -81,9 +87,25 @@ def emetti(p, evento):
                             seme=p.seme, eventi=recenti)
     if p.osservatore is not None:
         p.osservatore(p, evento)
+
+
+def aggiorna(p):
+    """Ricalcola gli effetti continui sul campo com'è adesso."""
+    for f in DOPO_EVENTO:
+        f(p)
+
+
+def raccogli(p, evento):
+    """Gli inneschi che scattano con questo evento, viste le carte in campo adesso: [(controllore, funzione)]."""
     raccolti = [(c, f) for (t, c, f) in list(p.inneschi_extra) if t == evento.tipo]
     for fornitore in FORNITORI:
         raccolti.extend(fornitore(p, evento))
+    return raccolti
+
+
+def risolvi(p, evento, raccolti, dopo_ognuno=None):
+    """Regola 2.3: prima gli inneschi del giocatore di turno, nell'ordine che sceglie; poi quelli dell'avversario.
+    dopo_ognuno(p): ciò che si controlla dopo ogni effetto, prima del successivo (4.17)."""
     for g in (p.giocatore_di_turno, 1 - p.giocatore_di_turno):
         lista = [f for (c, f) in raccolti if c == g]
         if p.ordina_inneschi is not None and len(lista) > 1:
@@ -93,8 +115,9 @@ def emetti(p, evento):
                 return evento
             if not (isinstance(f, Innesco) and f.in_pila and any(h(p, evento, f) for h in IN_PILA)):
                 f(p, evento)
-    for f in DOPO_EVENTO:
-        f(p)
+            if dopo_ognuno is not None and p.esito is None:
+                dopo_ognuno(p)
+    aggiorna(p)
     if p.verifica is not None:
         p.verifica(p)
     return evento

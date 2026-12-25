@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 
 from .carte.registro import effetti_di, riduzione_costo
 from .errori import AzioneIllegale, CicloInfinito, ConflittoRegole
+from .eventi import aggiorna
 from .regole import abilita, campo, combattimento, keyword, pila, turno
 from .regole.campo import FASI_PRINCIPALI
 from .regole.mana import guarda_mazzo, manca, puo_pagare, quante_guardare
@@ -463,6 +464,8 @@ def _azioni_attacco(p, g, res):
 def _chiudi(p, risolvi):
     """Dopo un'azione: risposte e risoluzione della pila, morti, fine partita."""
     if risolvi and p.pila:
+        aggiorna(p)
+        campo.controlla_morti(p)                           # 4.17: pagare un costo può togliere vita, prima delle risposte
         pila.finestra_risposte(p)
     campo.controlla_morti(p)
     controlla_fine(p)

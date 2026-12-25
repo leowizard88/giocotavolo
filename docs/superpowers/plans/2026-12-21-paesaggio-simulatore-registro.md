@@ -472,3 +472,14 @@ Task 101: 1.1.3, Rubino dell'immortalità, copie delle bustine, testo di Aborto 
 - Aborto ambulante: testo quasi dimezzato, effetto uguale. I casi rari (coperto, avversario senza Terreni, vita 0 anche senza danno) stanno nel regolamento.
 - Android, due volte Indietro per uscire: il tempo concesso (2,5 secondi) si misurava alla risposta della pagina e non alla pressione, quindi su un telefono lento il gioco non si chiudeva. Trovato perché la costruzione Android della 1.1.2 su main è fallita lì; per questo la bozza 1.1.2 non è nata, e la 1.1.3 la comprende. Ora conta la pressione. La prova dà le due pressioni in un comando solo.
 - Prove: simulatore 2.133, motore 609, server 25, gioco 124. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
+
+Task 102: 1.1.4, chi è a 0 vita lascia il campo prima di ogni scelta.
+- Segnalato dall'autore con uno screenshot: Omino di cioccolata in campo a 0 vita mentre il gioco chiedeva la lane per Omino del male. Le creature morte nello stesso scambio uscivano una alla volta, e la domanda della prima fermava tutto con l'altra ancora in campo. Peggio: contava l'ordine dei giocatori, quindi un effetto della prima poteva salvare la seconda.
+- Ora chi è a 0 nello stesso momento esce insieme e gli effetti scattano dopo (4.17, scritto nel regolamento). In uno scambio prima si segnano i due danni, poi escono i morti, poi si risolvono gli effetti (5.10): `keyword.danni_insieme`, `campo.controlla_morti`. `eventi.emetti` è diviso in `accade`, `raccogli` e `risolvi`.
+- Lo stesso controllo si fa fra un effetto e l'altro delle fasi, dopo i costi pagati, all'entrata e alla copertura. Jorren di Mira non salva chi muore con lui.
+- 6.2: scarti e sacrifici per giocare una carta si pagano prima degli effetti di "quando giochi una carta".
+- Predicatore ucciso prima di dare Fede faceva rifiutare tutta la mossa: corretto.
+- Misura: partite a caso con due persone simulate. A ogni domanda si cerca una creatura che dovrebbe essere già morta (escluse Liminale, Indistruttibile a vita massima 0 e la creatura di cui parla la domanda). Prima 25 in 32.000 domande, dopo nessuna in 103.000 (resta segnalato solo il caso di due creature che muoiono insieme e aspettano entrambe una scelta, che è giusto).
+- Prove nuove: `test_morti_insieme.py`, 18.
+- Una prova vecchia (4.4) partiva da un Maiale 2/1 con 1 danno, cioè già morto: ora ha 1 vita in più, quello che controlla non cambia.
+- Prove: simulatore 2.151, motore 609, server 25, gioco 124. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.

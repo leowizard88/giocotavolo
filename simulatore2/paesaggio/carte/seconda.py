@@ -326,6 +326,7 @@ def _invece_del_cimitero(p, cr):
 
 
 campo.SOSTITUZIONI_CIMITERO.append(_invece_del_cimitero)
+campo.SOSTITUZIONI_CHE_CHIEDONO.append(lambda p, cr: cr.carta.nome == PSICO)
 
 
 @carta("Donnine succinte")

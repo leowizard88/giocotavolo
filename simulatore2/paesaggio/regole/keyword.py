@@ -1,6 +1,6 @@
 """Sezione 7: keyword. Ogni funzione porta nella docstring la regola che applica."""
 from ..errori import AzioneIllegale
-from ..eventi import DOPO_EVENTO, FORNITORI, Evento, emetti
+from ..eventi import DOPO_EVENTO, FORNITORI, Evento, accade, emetti, raccogli, risolvi
 from ..stato import CreaturaInCampo
 from . import campo
 from .campo import FASI_PRINCIPALI, attacco, vita_massima
@@ -44,6 +44,30 @@ def _togli_counter(cr, nome):
 
 def infliggi_danno(p, fonte, cr, n, combattimento=False):
     """Regole 4.16, 7.5, 7.7, 7.17, 7.27, 7.31. Restituisce il danno inflitto (0 se prevenuto)."""
+    n = _segna_danno(p, cr, n, fonte, combattimento)
+    if n:
+        dopo = []
+        _conseguenze(p, fonte, cr, n, combattimento, dopo)
+        for f in dopo:
+            f(p)
+        if cr.dati.pop("letale", False):
+            distruggi(p, cr, fonte)
+    return n
+
+
+def danni_insieme(p, colpi):
+    """Regola 5.10: danni di combattimento nello stesso momento. colpi: [(fonte, creatura, danno)]. Prima si segnano tutti,
+    poi chi muore lascia il campo (4.17), e solo allora si risolvono gli effetti dei danni e delle morti."""
+    inflitti = [(fonte, cr, _segna_danno(p, cr, n, fonte, True)) for fonte, cr, n in colpi]
+    dopo = []
+    for fonte, cr, n in inflitti:
+        if n:
+            _conseguenze(p, fonte, cr, n, True, dopo)
+    campo.controlla_morti(p, dopo)
+
+
+def _segna_danno(p, cr, n, fonte, combattimento):
+    """Il danno che passa le prevenzioni si segna sulla creatura (4.16)."""
     if n <= 0:
         return 0
     if not combattimento and ha_keyword(cr, "Resiliente"):  # 7.45
@@ -63,22 +87,30 @@ def infliggi_danno(p, fonte, cr, n, combattimento=False):
     cr.danno += n
     cr.dati["ferita"] = True                               # ha subito danno in questa partita
     cr.dati["colpita_da"] = getattr(fonte, "uid", None)
-    emetti(p, Evento("danno_inflitto", {"fonte": fonte, "bersaglio": cr, "quantita": n}))
+    return n
+
+
+def _conseguenze(p, fonte, cr, n, combattimento, dopo):
+    """Ciò che un danno appena segnato cambia da solo; in dopo va ciò che si risolve quando tutti i danni sono segnati."""
+    evento = Evento("danno_inflitto", {"fonte": fonte, "bersaglio": cr, "quantita": n,
+                                       "letale": vita_massima(cr) - cr.danno <= 0})
+    accade(p, evento)
+    raccolti = raccogli(p, evento)                         # adesso: chi muore per questo danno reagisce lo stesso
+    dopo.append(lambda p: risolvi(p, evento, raccolti))
     if combattimento and isinstance(fonte, CreaturaInCampo):
         for sostituzione in SOSTITUZIONI_DANNO_COMBATTIMENTO:
             sostituzione(p, fonte, cr)
     if ha_keyword(cr, "Dolore"):                           # 7.5
         cr.attacco_perm -= 1
-        pesca(p, cr.controllore)
+        dopo.append(lambda p: pesca(p, cr.controllore))
     if isinstance(fonte, CreaturaInCampo):
         if ha_keyword(fonte, "Drenaggio"):                 # 7.7: per intero, senza sommarsi
-            guadagna_vita(p, fonte.controllore, n, fonte, controlla=False)
+            dopo.append(lambda p: guadagna_vita(p, fonte.controllore, n, fonte, controlla=False))
         if combattimento and ("Prione" in fonte.stati or "Prione" in cr.stati):   # 7.27
             fonte.stati.add("Prione")
             cr.stati.add("Prione")
         if ha_keyword(fonte, "Letale"):                    # 7.17
-            distruggi(p, cr, fonte)
-    return n
+            cr.dati["letale"] = True
 
 
 def comitato_attivo(p, cr):
@@ -102,20 +134,29 @@ def distruggi(p, cr, fonte=None):
     return True
 
 
-def vita_zero(p, cr):
-    """Regola 4.17 con 7.2 e 7.14: vita 0 o meno. Lo Scudo non c'entra: protegge dal danno, non dalla
-    riduzione della vita massima."""
+def resta_a_zero(p, cr):
+    """Regola 4.17 con 7.2, 7.14 e 7.41: chi non va al cimitero anche con vita 0 o meno. Lo Scudo non c'entra: protegge
+    dal danno, non dalla riduzione della vita massima."""
+    letale = cr.dati.pop("letale", False)                  # 7.17
+    if letale:
+        cr.dati.pop("oltre", None)
     if ha_keyword(cr, "Indistruttibile") or comitato_attivo(p, cr):
-        cr.danno = max(0, vita_massima(cr) - 1)
-        return False
-    if ha_keyword(cr, "Liminale"):                         # 7.41
-        if cr.dati.pop("oltre", False):
-            campo.esilia(p, cr, morta=True)
-            return True
+        if vita_massima(cr) - cr.danno <= 0 or not ha_keyword(cr, "Indistruttibile"):
+            cr.danno = max(0, vita_massima(cr) - 1)
+        return True
+    if ha_keyword(cr, "Liminale") and not letale and not cr.dati.get("oltre"):
         cr.danno = max(0, vita_massima(cr))
-        return False
-    campo._muori(p, cr)
-    return True
+        return True
+    return False
+
+
+def vita_zero(p, cr, dopo=None):
+    """Regola 4.17: una creatura con vita 0 o meno e senza protezioni lascia il campo; Liminale oltre lo 0 va in esilio
+    (7.41). dopo: vedi campo._muori."""
+    if cr.dati.pop("oltre", False) and ha_keyword(cr, "Liminale"):
+        campo.esilia(p, cr, morta=True, dopo=dopo)
+    else:
+        campo._muori(p, cr, dopo=dopo)
 
 
 def sacrifica(p, cr):
@@ -388,6 +429,7 @@ def _fine_turno(p, evento):
             ln.fede.update(stadio=1, distrutto=False)
         else:
             ln.fede["stadio"] = min(3, ln.fede["stadio"] + 1)
+    campo.controlla_morti(p)                               # 8.16: i bonus sono finiti
 
 
 _PER_EVENTO = {"inizio_turno": _inizio_turno, "fine_turno": _fine_turno,

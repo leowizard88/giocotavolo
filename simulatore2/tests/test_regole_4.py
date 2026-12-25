@@ -107,7 +107,7 @@ def lane_occupata():
     terreno(p, 0, 0, "Campo agricolo")
     s1, s2 = p.metti_struttura(0, 0, CARTE["Granaio"]), p.metti_struttura(0, 0, CARTE["Caverna"])
     m = p.metti_creatura(0, 0, CARTE["Maiale"])
-    m.danno, s1.colpi = 1, 1
+    m.danno, m.vita_perm, s1.colpi = 1, 1, 1               # ferito ma vivo: un Maiale ha 1 vita
     copri(p, 0, m, s1)
     return p, s1, s2, m
 
