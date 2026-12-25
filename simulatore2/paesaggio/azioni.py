@@ -118,7 +118,9 @@ def _decodifica_extra(p, g, x):
 
 # ---- elenco delle azioni legali -----------------------------------------------------------------
 
-def _puo_pagare_carta(p, g, carta, e):
+def _puo_pagare_carta(p, g, carta, e, costo=None):
+    if costo is not None:
+        return puo_pagare(p, g, costo, riduzione_costo(p, g, carta))
     if e.costo_alternativo and keyword._puo_pagare_costo(p, g, e.costo_alternativo):
         return True
     return puo_pagare(p, g, carta.costo, riduzione_costo(p, g, carta))
@@ -244,10 +246,11 @@ def sguardi_possibili(p, g):
     return [Azione("conoscenza", scelte=x) for x in range(1, quante_guardare(p, g) + 1)]
 
 
-def _azioni_mano(p, g, res):
+def _azioni_mano(p, g, res, carte=None, costo=None):
+    """`carte` e `costo`: una carta che si gioca da un'altra zona, con un costo diverso dal suo."""
     gio = p.giocatori[g]
     visti = set()
-    for carta in gio.mano:
+    for carta in gio.mano if carte is None else carte:
         if carta.nome in visti:
             continue
         visti.add(carta.nome)
@@ -256,35 +259,36 @@ def _azioni_mano(p, g, res):
         except Exception:
             continue
         t = carta.tipo
+        suo = carta.costo if costo is None else costo
         if t == "Terreno":
-            if gio.terreno_giocato or carta.leggendaria and any(
+            if costo and not puo_pagare(p, g, costo) or gio.terreno_giocato or carta.leggendaria and any(
                     ln.terreno is not None and ln.terreno.carta is carta for ln in gio.lane):       # 7.16
                 continue
             for i, ln in enumerate(gio.lane):
                 if ln.terreno is None or campo.ostacolo_sostituzione(p, g, carta, i) is None:
                     res.append(Azione("terreno", carta=carta.nome, lane=i))
             continue
-        if carta.ciclo:
+        if carta.ciclo and costo is None:
             res.append(Azione("ciclo", carta=carta.nome))
         if t == "Magia trappola":
-            if puo_pagare(p, g, carta.costo):
+            if puo_pagare(p, g, suo):
                 for i, ln in enumerate(gio.lane):
                     if ln.terreno is not None and not ln.terreno.carta.senza_trappole \
                             and not any(not x.dati.get("token") for x in ln.trappole):
                         res.append(Azione("trappola", carta=carta.nome, lane=i))
             continue
         if t == "Incantesimo":
-            if puo_pagare(p, g, carta.costo, riduzione_costo(p, g, carta)):
+            if puo_pagare(p, g, suo, riduzione_costo(p, g, carta)):
                 for gi in (1 - g, g):
                     for ln in p.giocatori[gi].lane:
                         if ln.terreno is not None:
                             res.append(Azione("incantesimo", carta=carta.nome, bersagli=(ln.terreno.uid,)))
             continue
-        if t == "Creatura":
+        if t == "Creatura" and costo is None:
             _modi_in_piu(p, g, carta, res)
-        if not _puo_pagare_carta(p, g, carta, e):
+        if not _puo_pagare_carta(p, g, carta, e, costo):
             continue
-        alt = bool(e.costo_alternativo) and keyword._puo_pagare_costo(p, g, e.costo_alternativo) \
+        alt = costo is None and bool(e.costo_alternativo) and keyword._puo_pagare_costo(p, g, e.costo_alternativo) \
             and not puo_pagare(p, g, carta.costo, riduzione_costo(p, g, carta))
         extras = _extra_possibili(p, g, carta, e)
         if t == "Creatura":
@@ -318,20 +322,45 @@ def _azioni_campo(p, g, res):
     _azioni_attivate(p, g, res, rapide=False)
 
 
+def _azioni_da_fuori(p, g, res, rapide):
+    """Le carte che un effetto permette di giocare da fuori della mano: dall'esilio senza costo di mana, oppure dal cimitero
+    al costo scritto nel permesso. Valgono i tempi, i bersagli e i costi aggiuntivi di sempre (6.2)."""
+    gio, visti = p.giocatori[g], set()
+    for permesso in p.effetti.get("gratis_da_esilio", {}).get(g, []):
+        carta, turno = permesso[:2]
+        costo = permesso[2] if len(permesso) > 2 else {}
+        chiave = (carta.nome, tuple(costo.items()))
+        if turno != p.turno or chiave in visti or carta not in abilita.zona_del_permesso(gio, permesso):
+            continue
+        visti.add(chiave)
+        mano, trovate = gio.mano, []
+        gio.mano = [*mano, carta]                              # si gioca come se fosse in mano
+        try:
+            (_rapide_di if rapide else _azioni_mano)(p, g, trovate, [carta], costo)
+        finally:
+            gio.mano = mano
+        res += [replace(a, tipo="esilio") for a in trovate]
+
+
 def _azioni_rapide(p, g, res, gio):
-    for carta in gio.mano:
+    _rapide_di(p, g, res, gio.mano)
+    _azioni_da_fuori(p, g, res, rapide=True)
+    _azioni_attivate(p, g, res, rapide=True)
+
+
+def _rapide_di(p, g, res, carte, costo=None):
+    for carta in carte:
         if carta.tipo != "Magia rapida":
             continue
         try:
             e = effetti_di(carta.nome, p.carte)
         except Exception:
             continue
-        if not _puo_pagare_carta(p, g, carta, e):
+        if not _puo_pagare_carta(p, g, carta, e, costo):
             continue
         for x in _extra_possibili(p, g, carta, e):
             for bers in _bersagli_magia(p, g, e, x):
                 res.append(Azione("gioca", carta=carta.nome, bersagli=bers, extra=_codifica_extra(x)))
-    _azioni_attivate(p, g, res, rapide=True)
 
 
 def _oggetti_di(p, g):
@@ -390,17 +419,7 @@ def _azioni_cimitero(p, g, res):
         for att in e.attivate:
             if att.dal_cimitero and keyword._puo_pagare_costo(p, g, att.costo):
                 res.append(Azione("solace", carta=carta.nome, nome=att.nome))
-    for permesso in p.effetti.get("gratis_da_esilio", {}).get(g, []):
-        carta, turno = permesso[0], permesso[1]
-        if len(permesso) > 2 and (carta.tipo not in ("Creatura", "Struttura", "Magia normale", "Magia rapida", "Magia oggetto",
-                                                    "Magia reliquia") or not puo_pagare(p, g, permesso[2])):
-            continue
-        if turno == p.turno and carta in gio.esilio:
-            if carta.tipo in ("Creatura", "Struttura"):
-                res += [Azione("esilio", carta=carta.nome, lane=lane) for lane in range(3)]
-            else:
-                res += [Azione("esilio", carta=carta.nome, bersagli=bers)
-                        for bers in _bersagli_magia(p, g, effetti_di(carta.nome, p.carte))]
+    _azioni_da_fuori(p, g, res, rapide=False)
 
 
 def dichiarazioni_possibili(p, g):
@@ -530,10 +549,8 @@ def applica(p, azione, g=None, risolvi=True, difesa=None):
             raise AzioneIllegale(f"7.33: {azione.carta} non è nel tuo cimitero")
         abilita.usa_solace(p, g, carta, azione.nome)
     elif t == "esilio":
-        carta = _carta_in(gio.esilio, azione.carta)
-        if carta is None:
-            raise AzioneIllegale(f"6.2: {azione.carta} non è nel tuo esilio")
-        abilita.gioca_gratis_da_esilio(p, g, carta, [_decodifica(p, b) for b in azione.bersagli], azione.lane)
+        abilita.gioca_da_fuori(p, g, p.carte[azione.carta], [_decodifica(p, b) for b in azione.bersagli], azione.lane,
+                               _decodifica_extra(p, g, azione.extra))
     elif t == "pesca_pagata":
         turno.pesca_a_pagamento(p, g)
     elif t == "conoscenza":

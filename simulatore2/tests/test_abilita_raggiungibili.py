@@ -9,7 +9,8 @@ from paesaggio.carte import tutte  # noqa: F401
 from paesaggio.carte.registro import _EFFETTI, effetti_di
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
-from paesaggio.regole import keyword
+from paesaggio.regole import campo, keyword
+from paesaggio.regole.abilita import attivate_di
 from paesaggio.stato import CartaInCampo
 
 TERNA = ("Omino blu", "Omino rosso", "Omino verde")
@@ -122,13 +123,25 @@ ABILITA = [(n, a.nome) for n, e in sorted(_EFFETTI.items()) if n in CARTE for a 
            if not a.dal_cimitero]
 
 
+def _ricevute():
+    """Le abilità che una creatura riceve entrando in campo: non sono nel registro, ma vanno offerte come le altre."""
+    for n in sorted(_EFFETTI):
+        if n in CARTE and CARTE[n].tipo == "Creatura" and _EFFETTI[n].entra is not None:
+            p, _ = scena("Maiale", False)
+            o = campo.entra_creatura(p, 0, CARTE[n], 1)
+            yield from ((n, a.nome) for a in (o.dati.get("attivate_extra", ()) if o is not None else ()))
+
+
+ABILITA += [x for x in _ricevute() if x not in ABILITA]
+
+
 @pytest.mark.parametrize("nome,abilita", ABILITA, ids=lambda x: x)
 def test_ogni_abilita_attivata_si_puo_usare_e_fa_qualcosa(nome, abilita):
     for coperta in (False, True):
         p, o = scena(nome, coperta)
         if abilita == "libera":                              # la usa chi controlla la creatura imprigionata
             _imprigiona(p, o)
-        att = next(a for a in effetti_di(nome, CARTE).attivate if a.nome == abilita)
+        att = next(a for a in attivate_di(p, o) if a.nome == abilita)
         azioni = [a for a in azioni_legali(p, 0) if a.tipo == "attivata" and a.uid == o.uid and a.nome == abilita]
         for a in azioni:
             vera = _prova(p, a)

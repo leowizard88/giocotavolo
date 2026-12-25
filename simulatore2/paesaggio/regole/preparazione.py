@@ -102,7 +102,8 @@ def pesca(p, g, n=1, origine=None):
     gio.sconti = {n: q for n, q in ((n, min(q, sum(c.nome == n for c in gio.mano))) for n, q in gio.sconti.items()) if q}
     for _ in range(n):
         if not gio.mazzo:
-            if p.esito is None and not non_perde(p, g):
+            # 1.2: chi vince a mazzo finito ha già vinto con l'ultima carta, prima della pesca impossibile
+            if controlla_fine(p) is None and not non_perde(p, g):
                 p.esito = Esito(1 - g, f"1.11: il giocatore {g} deve pescare con il mazzo vuoto")
             return pescate
         c = gio.mazzo.pop()

@@ -163,7 +163,12 @@ def _fine_turno(p, ev):
         del fuga[g]
         p.effetti.setdefault("radiazioni", set()).add(g)
     if p.effetti.pop("collasso", None):
-        p.effetti["gratis_da_esilio"][g] = [x for x in p.effetti["gratis_da_esilio"].get(g, []) if len(x) < 3]
+        gio, permessi = p.giocatori[g], p.effetti.get("gratis_da_esilio", {}).get(g, [])
+        for x in [x for x in permessi if len(x) > 2]:
+            permessi.remove(x)
+            if x[0] in gio.cimitero:
+                gio.cimitero.remove(x[0])
+                gio.esilio.append(x[0])
 
 
 FORNITORI.append(_dopo)
@@ -967,9 +972,7 @@ def _():
         gio.cimitero += carte
         emetti(p, Evento("macinato", {"giocatore": g, "quantita": len(carte)}))
         for c in carte:
-            if c in gio.cimitero:
-                gio.cimitero.remove(c)
-                gio.esilio.append(c)                      # si giocano da qui; chi resta è esiliato a fine turno
+            if c in gio.cimitero:                         # si giocano da qui; chi resta è esiliato a fine turno
                 p.effetti.setdefault("gratis_da_esilio", {}).setdefault(g, []).append((c, p.turno, {"Mente": 1}))
         p.effetti["collasso"] = True
     return EffettiCarta(effetto=effetto, costo_aggiuntivo=costo, extra_possibili=lambda p, g, c: [

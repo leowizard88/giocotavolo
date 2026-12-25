@@ -6,9 +6,9 @@ from ..carte.token import CRISTALLO_DI_MANA
 from ..errori import AzioneIllegale
 from ..eventi import FORNITORI, Evento, emetti, fonte
 from ..stato import CartaInCampo, CreaturaInCampo
-from . import campo, keyword
+from . import campo, keyword, mana
 from .campo import FASI_PRINCIPALI
-from .pila import annuncia, controlla_bersagli
+from .pila import annuncia, controlla_bersagli, gioca_incantesimo, piazza_trappola
 
 
 # Regola 6.4: carte che permettono di copiare un'abilità attivata pagata con certe risorse: funzioni
@@ -59,6 +59,7 @@ def _scala_temporalizzate(p, evento):
         if x[2] <= 0:
             attesa.remove(x)
             c = p.carte[x[1]]
+            emetti(p, Evento("carta_rivelata", {"giocatore": x[0], "carta": c}))
             effetti_di(c.nome, p.carte).effetto(p, VocePila(x[0], c, "normale", [], None))
             p.giocatori[x[0]].cimitero.append(c)
             campo.controlla_morti(p)
@@ -281,21 +282,36 @@ def usa_solace(p, g, carta, nome):
     return keyword.solace(p, g, carta, lambda p, voce: att.effetto(p, carta, voce, None))
 
 
-def gioca_gratis_da_esilio(p, g, carta, bersagli=(), lane=None):
-    """Una carta esiliata con il permesso di giocarla senza pagarne il costo di mana nel turno `turno`
-    (p.effetti["gratis_da_esilio"][g]); rispetta le normali regole di tempo."""
-    permessi = p.effetti.get("gratis_da_esilio", {}).get(g, [])
-    voce_permesso = next((x for x in permessi if x[0] == carta and x[1] == p.turno), None)
-    costo = voce_permesso[2] if voce_permesso is not None and len(voce_permesso) > 2 else {}
-    if voce_permesso is None or carta not in p.giocatori[g].esilio:
-        raise AzioneIllegale(f"6.2: {carta.nome} non si può giocare gratis dall'esilio ora")
-    p.giocatori[g].esilio.remove(carta)
-    p.giocatori[g].mano.append(carta)
-    permessi.remove(voce_permesso)
+def zona_del_permesso(gio, permesso):
+    """Dove sta la carta di un permesso: in esilio se si gioca senza costo di mana, nel cimitero se ha un costo suo."""
+    return gio.cimitero if len(permesso) > 2 else gio.esilio
+
+
+def gioca_da_fuori(p, g, carta, bersagli=(), lane=None, extra=None):
+    """Una carta che un effetto permette di giocare da fuori della mano nel turno `turno`: (carta, turno) dall'esilio senza
+    pagarne il costo di mana, (carta, turno, costo) dal cimitero pagando quel costo. Rispetta le normali regole di tempo
+    (6.2) e vale per ogni tipo di carta."""
+    gio, permessi = p.giocatori[g], p.effetti.get("gratis_da_esilio", {}).get(g, [])
+    permesso = next((x for x in permessi if x[0] == carta and x[1] == p.turno and carta in zona_del_permesso(gio, x)), None)
+    if permesso is None:
+        raise AzioneIllegale(f"6.2: {carta.nome} non si può giocare da fuori della mano ora")
+    costo, zona = dict(permesso[2]) if len(permesso) > 2 else {}, zona_del_permesso(gio, permesso)
+    zona.remove(carta)
+    gio.mano.append(carta)
+    permessi.remove(permesso)
     try:
-        return gioca_magia(p, g, carta, bersagli=bersagli, pagamento={"costo": dict(costo)}, lane=lane)
+        if carta.tipo == "Terreno":
+            if not mana.puo_pagare(p, g, costo):
+                raise AzioneIllegale(f"3.8: non puoi pagare {carta.nome}")
+            (campo.gioca_terreno if gio.lane[lane].terreno is None else campo.sostituisci_terreno)(p, g, carta, lane)
+            return mana.paga(p, g, costo, per=carta)
+        if carta.tipo == "Magia trappola":
+            return piazza_trappola(p, g, carta, lane, costo=costo)
+        if carta.tipo == "Incantesimo":
+            return gioca_incantesimo(p, g, carta, bersagli[0], pagamento={"costo": costo})
+        return gioca_magia(p, g, carta, bersagli=bersagli, pagamento={"costo": costo}, extra=extra, lane=lane)
     except AzioneIllegale:                                # rifiutata prima dell'annuncio: la carta torna dov'era
-        p.giocatori[g].mano.remove(carta)
-        p.giocatori[g].esilio.append(carta)
-        permessi.append(voce_permesso)
+        gio.mano.remove(carta)
+        zona.append(carta)
+        permessi.append(permesso)
         raise

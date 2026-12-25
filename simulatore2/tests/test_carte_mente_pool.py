@@ -889,6 +889,18 @@ def test_plasmic_diventa_copia_di_un_altra_creatura_scoperta_pagando_costo_piu_2
     assert pl.carta.nome == "Maiale"
 
 
+def test_plasmic_propone_solo_le_proprie_creature_scoperte_che_puo_pagare():
+    from paesaggio.azioni import applica, azioni_legali, possibile
+    p = base(); p.fase = "principale"; p.giocatore_di_turno = 0
+    pl, uomo = crea(p, 0, 0, "Plasmic"), crea(p, 0, 1, "Grande uomo verdura")
+    crea(p, 1, 0, "Maiale")
+    mana(p, 0, Botanico=1, Generico=6)
+    copie = [a for a in azioni_legali(p, 0) if a.uid == pl.uid and a.nome == "copia"]
+    assert [a.bersagli for a in copie] == [(uomo.uid,)] and possibile(p, copie[0], 0)
+    applica(p, copie[0])
+    assert pl.carta.nome == "Grande uomo verdura"
+
+
 # ---- Lotto D3 --------------------------------------------------------------------------------
 
 def test_purghe_di_porcupine_1_danno_agli_attaccanti_avversari_prima_della_difesa():
@@ -996,7 +1008,7 @@ def test_agorrare_esilia_una_magia_e_si_gioca_gratis_al_prossimo_turno():
     svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
     assert CARTE["Periodo"] in p.giocatori[1].esilio and CARTE["Periodo"] not in p.giocatori[1].mano
     p.turno += 1; p.giocatore_di_turno, p.fase = 1, "principale"
-    abilita.gioca_gratis_da_esilio(p, 1, CARTE["Periodo"]); risolvi_cima(p)
+    abilita.gioca_da_fuori(p, 1, CARTE["Periodo"]); risolvi_cima(p)
     assert CARTE["Periodo"] in p.giocatori[1].cimitero and len(p.giocatori[1].mano) == 2
 
 

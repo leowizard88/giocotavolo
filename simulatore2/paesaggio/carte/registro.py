@@ -10,7 +10,7 @@ from ..errori import CartaNonImplementata
 from ..eventi import DOPO_EVENTO, FORNITORI, Innesco
 from ..regole.combattimento import innesca_trappole
 from ..regole.mana import CURE_INVERTITE
-from ..regole.preparazione import CONDIZIONI_TESTO
+from ..regole.preparazione import CONDIZIONI_TESTO, non_perde
 
 _EFFETTI = {}          # nome registrato -> EffettiCarta
 
@@ -322,8 +322,8 @@ def _vittoria_da_testo(p):
         e = _EFFETTI.get(o.carta.nome)
         if e is not None and e.vittoria is not None and not _tace(o, e):
             esito = e.vittoria(p, o)
-            if esito is not None:
-                return esito
+            if esito is not None and not (esito.vincitore is not None and non_perde(p, 1 - esito.vincitore)):
+                return esito                               # chi non può perdere non ferma le altre condizioni
     return None
 
 

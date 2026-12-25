@@ -365,7 +365,7 @@ if _fornitore_incantesimi not in FORNITORI:
 
 # ---- Magie trappola (6.14-6.17) -------------------------------------------
 
-def piazza_trappola(p, g, carta, lane, token=False):
+def piazza_trappola(p, g, carta, lane, token=False, costo=None):
     """Regole 6.14 e 6.15: coperta, su un proprio Terreno, pagando il costo al piazzamento.
     I token creati da una carta non hanno limite e non seguono i tempi di gioco."""
     if carta.tipo != "Magia trappola":
@@ -379,7 +379,7 @@ def piazza_trappola(p, g, carta, lane, token=False):
         raise AzioneIllegale(f"6.14: {ln.terreno.carta.nome} è un Terreno Aperto")
     if not token and any(not t.dati.get("token") for t in ln.trappole):
         raise AzioneIllegale(f"6.14: la lane {lane + 1} ha già una Magia trappola")
-    paga(p, g, carta.costo, per=carta)
+    paga(p, g, carta.costo if costo is None else costo, per=carta)
     mano = p.giocatori[g].mano
     if carta in mano:
         mano.remove(carta)

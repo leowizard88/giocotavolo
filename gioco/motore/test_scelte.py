@@ -442,3 +442,26 @@ def test_il_conteggio_di_una_creatura_che_conta_gli_attacchi_si_vede():
     assert "conteggio" not in _vista_creatura(s.p, m, False)
     emetti(s.p, Evento("attacco_dichiarato", {"attaccante": m, "lane": 0, "sorpassare": False, "attacco": None}))
     assert _vista_creatura(s.p, m, False)["conteggio"] == [1, 4]
+
+
+def test_nuclearizzazione_radiazioni_e_carte_in_attesa_si_vedono():
+    """7.52, 7.56 e 7.57: senza una carta in campo che li mostri, chi gioca deve comunque sapere che cosa è attivo."""
+    from paesaggio.regole.keyword import inizia_nuclearizzazione
+    s, g = tavolo("principale")
+    p = s.p
+    assert s.vista(g)["nucleare"] is None and s.vista(g)["giocatori"][g]["stati"] == []
+    inizia_nuclearizzazione(p)
+    assert s.vista(g)["nucleare"] == {"attiva": False, "turni": 4}
+    p.turno += 1
+    assert s.vista(1 - g)["nucleare"] == {"attiva": True, "turni": 4}
+    p.turno += 3
+    assert s.vista(g)["nucleare"] == {"attiva": True, "turni": 1}
+    p.turno += 1
+    assert s.vista(g)["nucleare"] is None
+    p.effetti["radiazioni"] = {g}
+    p.effetti["temporalizzate"] = [[g, "Antivigilia del massacro", 2]]
+    p.effetti["non_perde"] = {1 - g: p.turno}
+    p.effetti["nascere"] = {g: 1}
+    assert s.vista(1 - g)["giocatori"][g]["stati"] == [
+        {"tipo": "radiazioni"}, {"tipo": "nascere", "n": 1}, {"tipo": "temporalizzata", "carta": "Antivigilia del massacro", "n": 2}]
+    assert s.vista(g)["giocatori"][1 - g]["stati"] == [{"tipo": "non_perde"}]

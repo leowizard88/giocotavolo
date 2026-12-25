@@ -1278,7 +1278,8 @@ def _plasmic():
 
     def entra(p, o):
         o.dati.setdefault("attivate_extra", []).append(
-            Attivata("copia", effetto, una_volta_per_turno=True, valida=valida, costo_fn=costo))
+            Attivata("copia", effetto, una_volta_per_turno=True, valida=valida, costo_fn=costo,
+                     bersagli_possibili=lambda p, g, o: [b for b in fra_le_creature(sue=False)(p, g) if b != (o.uid,)]))
     return EffettiCarta(entra=entra)
 
 

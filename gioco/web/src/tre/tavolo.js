@@ -5,7 +5,7 @@ import { anima, attendi, avanza, mescola } from './anima.js';
 import { daLane } from '../suoni.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
-import { piano, pulviscolo } from './sfondo.js';
+import { piano, pulviscolo, VELENO } from './sfondo.js';
 import { Creatura, larghezza } from './creatura.js';
 import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
 
@@ -40,13 +40,20 @@ export class Tavolo {
     this.tela = tela; this.r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, stencil: true, powerPreference: 'high-performance' });
     this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.05; this.r.setClearColor('#08090d'); this.qualita = qualita; luciRiflesse(this.r); conNitidezza(Math.min(8, this.r.capabilities.getMaxAnisotropy()));
     const s = this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 16 / 9, 1, 120);
-    this.sfondo = sfondo; s.add(piano(sfondo), pulviscolo()); const luce = new THREE.DirectionalLight('#ffe3bd', 1.6); luce.position.set(-6, 12, 7); s.add(luce, new THREE.AmbientLight('#8c93b0', 0.35));
+    this.sfondo = sfondo; const fondo = piano(sfondo), polvere = pulviscolo(), aria = new THREE.AmbientLight('#8c93b0', 0.35); s.add(fondo, polvere); const luce = new THREE.DirectionalLight('#ffe3bd', 1.6); luce.position.set(-6, 12, 7); s.add(luce, aria); this.veleno = { ora: 0, meta: 0, tinte: this.tinteVeleno(fondo, polvere, luce, aria) };
     this.scintille = new Scintille(); s.add(this.scintille.o);
     this.figure = new Map(); this.lane = [[], []]; this.mira = V(0, 0, 0.35); this.scossa = 0; this.mouse = { x: 0, y: 0 }; this.par = { x: 0, y: 0 }; this.raggio = new THREE.Raycaster(); this.prese = []; this.ascolta = new Set();
     for (const riga of [0, 1]) for (let i = 0; i < 3; i++) this.lane[riga].push(this.nuovaLane(riga, i));
     this.ridimensiona(); this.orologio = performance.now(); this.vivo = true; this.lenti = 0;
     this.giro = this.giro.bind(this); requestAnimationFrame(this.giro);
   }
+
+  /* 7.57: finché dura la Nuclearizzazione velluto, luci e polvere passano piano al verde */
+  tinteVeleno(fondo, polvere, luce, aria) {
+    const u = fondo.material.uniforms, v = VELENO.map((x) => new THREE.Color().setStyle(x, THREE.LinearSRGBColorSpace)), coppie = [[u.a.value, v[0]], [u.b.value, v[1]], [u.c.value, v[2]], [luce.color, new THREE.Color('#c9ff8a')], [aria.color, new THREE.Color('#6fd05a')], [polvere.material.uniforms.tinta.value, new THREE.Vector3(0.55, 1.5, 0.3)]].map(([dove, poi]) => ({ dove, prima: dove.clone(), poi }));
+    return (k) => { for (const { dove, prima, poi } of coppie) dove.copy(prima).lerp(poi, k); aria.intensity = 0.35 + 0.45 * k; };
+  }
+  nucleare(su) { this.veleno.meta = su ? 1 : 0; }
 
   /* riga 0: la mia (in basso); riga 1: l'avversario */
   nuovaLane(riga, i) {
@@ -75,6 +82,7 @@ export class Tavolo {
   disegna(dt = 0.016) {
     const t = TEMPO.value; this.par.x += (this.mouse.x - this.par.x) * Math.min(1, dt * 3); this.par.y += (this.mouse.y - this.par.y) * Math.min(1, dt * 3);
     for (const f of this.figure.values()) f.v.muovi?.(dt);
+    const ve = this.veleno; if (ve.ora !== ve.meta) { ve.ora = ve.meta > ve.ora ? Math.min(1, ve.ora + dt / 1.6) : Math.max(0, ve.ora - dt / 1.6); ve.tinte(ve.ora * ve.ora * (3 - 2 * ve.ora)); }
     for (const l of [...this.lane[0], ...this.lane[1]]) l.palco.muovi(dt);
     const sc = this.scossa; this.scossa = Math.max(0, this.scossa - dt * 2.4); const d = this.dist, a = this.pendenza;
     this.cam.position.set(this.mira.x + this.par.x * 1.1 + Math.sin(t * 0.11) * 0.14 + Math.sin(t * 61) * sc * 0.16, this.mira.y + Math.sin(a) * d - this.par.y * 0.6 + Math.cos(t * 73) * sc * 0.16, this.mira.z + Math.cos(a) * d + this.par.y * 0.35);

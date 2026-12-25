@@ -5577,7 +5577,7 @@
    "slot_struttura": 0,
    "sottotipo": "Fantasma Leggendaria",
    "difensiva": false,
-   "testo": "Trascendenza. Liminale. Finché è scoperto, tutti i tuoi Fantasmi hanno Trascendenza e +1 vita, e i tuoi Terreni producono 1 Mente in più.",
+   "testo": "Trascendenza. Liminale. Finché è scoperto, tutti i tuoi Fantasmi hanno Trascendenza e +1 vita, e ogni tuo Terreno produce 1 Mente in più.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2
@@ -5865,7 +5865,7 @@
    "slot_struttura": 0,
    "sottotipo": "Congegno",
    "difensiva": false,
-   "testo": "Una volta per turno, paga 1 ingranaggio e fagli 1 danno: Pacifizza una creatura.",
+   "testo": "Una volta per turno, paga 1 ingranaggio e subisce 1 danno: Pacifizza una creatura.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2
@@ -6239,7 +6239,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Se copre una creatura:\n• Paga 1 mana: Osserva 2.\n• Paga 2 mana: l’avversario mostra la mano.",
+   "testo": "Se copre una creatura:\n• Paga 1 mana: Osserva 2.\n• Una volta per turno, paga 2 mana: l’avversario mostra la mano.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2
@@ -6349,7 +6349,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Quando una creatura viene coperta qui: Ostruisci. Quando quella creatura muore: ottieni vegetali pari alla sua vita.",
+   "testo": "Quando una creatura viene coperta qui: Ostruisci. Quando quella creatura muore: ottieni vegetali pari alla sua vita massima.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2
@@ -6690,7 +6690,7 @@
    "slot_struttura": 3,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Terreno Marino. Quando viene distrutto o sostituito: pesca 3 carte.",
+   "testo": "Terreno Marino. Quando lascia il campo: pesca 3 carte.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2
@@ -7010,7 +7010,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Distruggi un Terreno senza creature scoperte. Le creature coperte e le trappole di quella lane tornano in mano al controllore, il resto va al cimitero.",
+   "testo": "Distruggi un Terreno senza creature scoperte. Le creature coperte e le trappole di quella lane tornano in mano ai proprietari, il resto va al cimitero.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2
@@ -7203,7 +7203,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Paga 3 mana: subisci 2 danni, scarta questa carta e crea un Ricordo.",
+   "testo": "Paga 3 mana: subisci 2 danni, sacrifica questa carta e crea un Ricordo.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2
@@ -7365,7 +7365,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Dura 3 turni. A ogni turno le creature scoperte qui subiscono 1 danno.",
+   "testo": "Dura 3 turni. All’inizio di ognuno le creature scoperte qui subiscono 1 danno.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 2

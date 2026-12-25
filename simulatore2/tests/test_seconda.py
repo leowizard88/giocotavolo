@@ -895,7 +895,8 @@ def test_collasso():
     p = tavolo()
     p.giocatori[0].mazzo = [CARTE["Scrofa gigante"]] * 5
     magia(p, 0, "Collasso", extra=3)
-    assert p.giocatori[0].vita == 19 and len(p.giocatori[0].mazzo) == 2 and len(p.giocatori[0].esilio) == 3
+    assert p.giocatori[0].vita == 19 and len(p.giocatori[0].mazzo) == 2 and not p.giocatori[0].esilio
+    assert p.giocatori[0].cimitero.count(CARTE["Scrofa gigante"]) == 3         # macinate: esiliate solo a fine turno
     p.giocatori[0].mana = {"Mente": 2}
     for _ in range(2):
         applica(p, next(a for a in azioni_legali(p, 0) if a.carta == "Scrofa gigante"), g=0)
@@ -903,6 +904,30 @@ def test_collasso():
     turni(p, 1)
     p.giocatori[0].mana = {"Mente": 2}
     assert not [a for a in azioni_legali(p, 0) if a.carta == "Scrofa gigante"]
+    assert p.giocatori[0].esilio == [CARTE["Scrofa gigante"]] and CARTE["Scrofa gigante"] not in p.giocatori[0].cimitero
+
+
+@pytest.mark.parametrize("nome", ["Praterie", "Bulloni a sorpresa", "Naturalizzare", "Emomagia"])
+def test_collasso_fa_giocare_ogni_tipo_di_carta(nome):
+    """Quelle carte, tutte: anche un Terreno, una trappola, un Incantesimo o una carta con un costo aggiuntivo."""
+    p = tavolo()
+    cr(p, 0, 0, "Scrofa gigante"), cr(p, 1, 0, "Maiale")
+    gio = p.giocatori[0]
+    gio.mazzo = [CARTE[nome]] * 2
+    magia(p, 0, "Collasso", extra=2)
+    gio.mana = {}
+    assert not [a for a in azioni_legali(p, 0) if a.carta == nome]              # 1 Mente si paga sempre
+    gio.mana, gio.terreno_giocato = {"Mente": 1}, False
+    az = [a for a in azioni_legali(p, 0) if a.carta == nome]
+    assert az and {a.tipo for a in az} == {"esilio"}
+    applica(p, az[0], g=0)
+    assert not sum(gio.mana.values()) and CARTE[nome] not in gio.mano
+    if nome == "Praterie":
+        assert gio.terreno_giocato and gio.lane[az[0].lane].terreno.carta.nome == nome
+    if nome == "Bulloni a sorpresa":
+        assert [t.carta.nome for t in gio.lane[az[0].lane].trappole] == [nome]
+    if nome == "Naturalizzare":
+        assert any(i.carta.nome == nome for h in p.giocatori for ln in h.lane for i in ln.incantesimi)
 
 
 def test_ser_polvo():
@@ -1400,4 +1425,24 @@ def test_una_domanda_mentre_si_gioca_dall_esilio_non_blocca_il_gioco():
         raise Domanda
     p.osservatore = lambda pp, ev: chiede() if ev.tipo == "magia_giocata" else None
     with pytest.raises(Domanda):
-        ab.gioca_gratis_da_esilio(p, 0, c)
+        ab.gioca_da_fuori(p, 0, c)
+
+
+def test_bloodhunter_paga_un_ingranaggio_a_turno_o_muore():
+    p = tavolo()
+    c = cr(p, 0, 0, "Bloodhunter Model 028", entra=True)
+    p.giocatori[0].ingranaggi = 1
+    turni(p, 1)
+    assert viva(p, c) and p.giocatori[0].ingranaggi == 0
+    turni(p, 2)                                               # l'avversario, poi il proprio turno senza ingranaggi
+    assert not viva(p, c)
+
+
+def test_bloodhunter_colpisce_per_primo_e_due_volte():
+    """7.6 e 7.26: il difensore muore prima di rispondere, e il secondo attacco, senza difensore, arriva al giocatore."""
+    p = tavolo()
+    c, d, vita = cr(p, 0, 0, "Bloodhunter Model 028", entra=True), cr(p, 1, 0, "Marciatore infallibile"), p.giocatori[1].vita
+    p.fase = "combattimento"
+    svolgi_combattimento(p, [DichiarazioneAttacco(c.uid, 0)], {c.uid: d})
+    assert not viva(p, d) and viva(p, c) and not c.danno
+    assert p.giocatori[1].vita == vita - 4 - 3                # 3 li toglie il Marciatore morendo

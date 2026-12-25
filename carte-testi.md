@@ -1740,7 +1740,7 @@ Liminale. Letale. Presagio. Quando muore: macina 1 per ogni carta che hai in man
 ### Morath, signore dell’incubo
 Creatura · Fantasma Leggendaria · 3 Sangue, 3 Mente 2/3 · stato: definitiva
 
-Trascendenza. Liminale. Finché è scoperto, tutti i tuoi Fantasmi hanno Trascendenza e +1 vita, e i tuoi Terreni producono 1 Mente in più.
+Trascendenza. Liminale. Finché è scoperto, tutti i tuoi Fantasmi hanno Trascendenza e +1 vita, e ogni tuo Terreno produce 1 Mente in più.
 
 ### Fante della resistenza
 Creatura · Umano Guerriero · 1 Luce, 1 Generico 2/2 · stato: definitiva
@@ -1820,7 +1820,7 @@ I Guerrieri in questa lane hanno +1 vita. Quando un Guerriero lascia il campo: c
 ### Stoner
 Creatura · Congegno · 1 Botanico, 2 Meccanico 2/2 · stato: definitiva
 
-Una volta per turno, paga 1 ingranaggio e fagli 1 danno: Pacifizza una creatura.
+Una volta per turno, paga 1 ingranaggio e subisce 1 danno: Pacifizza una creatura.
 
 ### Dragorosa mangiaorsi
 Creatura · Drago Leggendaria · 2 Botanico, 2 Sangue, 1 Generico 5/3 · stato: definitiva
@@ -1930,7 +1930,7 @@ Struttura · 1 Luce, 1 Mente · stato: definitiva
 
 Se copre una creatura:
 • Paga 1 mana: Osserva 2.
-• Paga 2 mana: l’avversario mostra la mano.
+• Una volta per turno, paga 2 mana: l’avversario mostra la mano.
 
 ### Bunker
 Struttura · 1 Meccanico, 1 Mente · stato: definitiva
@@ -1960,7 +1960,7 @@ A ogni tuo turno crea un Cristallo di mana se copre una creatura, altrimenti pro
 ### Villa diroccata
 Struttura · 1 Botanico, 1 Sangue, 1 Generico · stato: definitiva
 
-Quando una creatura viene coperta qui: Ostruisci. Quando quella creatura muore: ottieni vegetali pari alla sua vita.
+Quando una creatura viene coperta qui: Ostruisci. Quando quella creatura muore: ottieni vegetali pari alla sua vita massima.
 
 ### PTSD house
 Struttura · 2 Mente · stato: definitiva
@@ -2055,7 +2055,7 @@ Gli studi qui durano 1 turno in meno.
 ### Ponte di Miravia
 Terreno · produce 3 Mente, 3 slot Struttura · stato: definitiva
 
-Terreno Marino. Quando viene distrutto o sostituito: pesca 3 carte.
+Terreno Marino. Quando lascia il campo: pesca 3 carte.
 
 ### Cimitero sacro di Rea
 Terreno · Leggendaria · produce 1 Botanico, 1 Sangue, 0 slot Struttura · stato: definitiva
@@ -2145,7 +2145,7 @@ Distribuisci 3 colpi fra le Strutture.
 ### Reclamo naturale
 Magia normale · 4 Botanico · stato: definitiva
 
-Distruggi un Terreno senza creature scoperte. Le creature coperte e le trappole di quella lane tornano in mano al controllore, il resto va al cimitero.
+Distruggi un Terreno senza creature scoperte. Le creature coperte e le trappole di quella lane tornano in mano ai proprietari, il resto va al cimitero.
 
 ### Dente del giudizio
 Magia rapida · 1 Luce, 1 Generico · stato: definitiva
@@ -2200,7 +2200,7 @@ Scegli una tua creatura. Cerca nel mazzo un’altra creatura con un tipo in comu
 ### Vaso della memoria
 Magia reliquia · — · stato: definitiva
 
-Paga 3 mana: subisci 2 danni, scarta questa carta e crea un Ricordo.
+Paga 3 mana: subisci 2 danni, sacrifica questa carta e crea un Ricordo.
 
 ### Scorta di armi
 Magia reliquia · 2 Luce, 1 Generico · stato: definitiva
@@ -2245,7 +2245,7 @@ Rimescola questa carta nel mazzo: ottieni 1 ingranaggio per ogni creatura in cam
 ### Pioggia di coltelli
 Incantesimo · 1 Sangue, 1 Meccanico, 1 Generico · stato: definitiva
 
-Dura 3 turni. A ogni turno le creature scoperte qui subiscono 1 danno.
+Dura 3 turni. All’inizio di ognuno le creature scoperte qui subiscono 1 danno.
 
 ### Trombe di guerra
 Incantesimo · 1 Meccanico, 1 Luce, 2 Generico · stato: definitiva
