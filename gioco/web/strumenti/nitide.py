@@ -11,7 +11,7 @@ import sys
 import cv2
 import numpy as np
 
-BORDO, LATO, AREA = 24, 208, 140e3       # AREA: gli originali sono un po' molli, partendo da più piccoli i bordi vengono più puliti
+BORDO, LATO, AREA = 24, 144, 140e3       # AREA: gli originali sono un po' molli, partendo da più piccoli i bordi vengono più puliti
 sfoca = lambda a, g: cv2.GaussianBlur(a, (0, 0), float(g))
 
 
