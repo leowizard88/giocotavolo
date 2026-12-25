@@ -20,6 +20,13 @@ Da quel momento ogni modifica a `gioco/server` su `main` si pubblica da sola. I 
 
 Se la build dice «Could not detect a directory containing static files», la cartella principale non è `gioco/server`, oppure il ramo non ha ancora questa cartella.
 
+Se dopo una modifica su `main` non parte nessuna build, controlla due cose:
+
+* in `paesaggio`, **Settings**, **Builds**, il repository Git deve essere questo (`giocotavolo`), non un altro, e il comando di build deve essere vuoto;
+* su GitHub l'app «Cloudflare Workers and Pages» deve avere accesso a questo repository.
+
+Per sapere quale versione è in linea: `curl -H 'X-Conto: provaprova' https://gioco.mancuspie.com/conto/borsa` risponde 401 se il server conosce i rubini, 404 se è quello di prima.
+
 ## Vedere chi si è registrato
 
 `https://gioco.mancuspie.com/elenco` mostra il nome e il giorno di ogni account e si aggiorna da sola. Funziona solo dopo aver scelto una chiave, che resta su Cloudflare:
