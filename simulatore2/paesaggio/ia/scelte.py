@@ -124,8 +124,39 @@ def _primo_gruppo(p, creature):
     return [c for i, c in enumerate(creature) if meglio >> i & 1]
 
 
+def _chi_colpire(p, g, opzioni, uno):
+    """Dove mettere il prossimo punto di danno: chi si può finire e vale di più; altrimenti il giocatore avversario."""
+    gia = p.effetti.get("gia_dati", {})
+
+    def resta(c):
+        return campo.vita_massima(c) - c.danno - gia.get(c.uid, 0)
+    creature = [c for c in opzioni if not isinstance(c, tuple) and c.controllore != g and resta(c) > 0
+                and not keyword.ha_keyword(c, "Resiliente")]
+    vicine = [c for c in creature if resta(c) <= (1 if uno else 3)]
+    giocatori = [x for x in opzioni if isinstance(x, tuple) and x[1] != g]
+    if vicine:
+        return max(vicine, key=lambda c: (gia.get(c.uid, 0), _valore(p, c) / resta(c)))
+    if giocatori:
+        return giocatori[0]
+    if creature:
+        return max(creature, key=lambda c: (gia.get(c.uid, 0), _valore(p, c)))
+    return min(opzioni, key=lambda c: (getattr(c, "controllore", g) == g, 0 if isinstance(c, tuple) else _valore(p, c)))
+
+
 def _per_tema(p, g, tema, opzioni):
     """Le scelte che hanno un criterio proprio. Restituisce (True, scelta), oppure (False, None)."""
+    if tema in ("danno_nemico", "danno_sparso"):
+        return True, _chi_colpire(p, g, opzioni, tema == "danno_nemico")
+    if tema == "colpi_sparsi":
+        gia = p.effetti.get("gia_dati", {})
+        return True, min(opzioni, key=lambda s: (s.controllore == g, n if (n := campo.colpi_necessari(s, p) - s.colpi - gia.get(s.uid, 0)) > 0 else 99,
+                                                 -_valore(p, s)))
+    if tema == "sospende_la_sua":
+        return True, min(opzioni, key=lambda c: (c.coperta_da is None, _valore(p, c)))
+    if tema == "ostruisci":
+        return True, max(opzioni, key=lambda c: _valore(p, c))
+    if tema == "vita_per_vegetale":
+        return True, p.giocatori[g].vita > 15
     if tema == "osserva_in_fondo":
         return True, _in_fondo(p, g, [o for o in opzioni if o is not None])
     if tema == "scarta" and all(getattr(o, "tipo", None) for o in opzioni):
@@ -152,7 +183,7 @@ def predefinita(p, g, tema, opzioni, rng):
     opzioni = list(opzioni)
     if len(opzioni) == 1:
         return opzioni[0]
-    if tema == "copia":                                       # copiare un'abilità già pagata non costa niente
+    if tema in ("copia", "ricordo", "vaso"):                                       # copiare un'abilità già pagata non costa niente
         return True
     decisa, scelta = _per_tema(p, g, tema, opzioni)
     if decisa:

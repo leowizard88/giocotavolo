@@ -9,10 +9,12 @@ from paesaggio.carte import tutte  # noqa: F401
 from paesaggio.carte.registro import _EFFETTI, effetti_di
 from paesaggio.errori import AzioneIllegale
 from paesaggio.eventi import Evento, emetti
+from paesaggio.regole import campo, keyword
+from paesaggio.regole.abilita import attivate_di
 from paesaggio.stato import CartaInCampo
 
 TERNA = ("Omino blu", "Omino rosso", "Omino verde")
-COUNTER = ("Memoria", "Contatore Sangue", "Accumulo", "Controllo", "Mina", "Sangue", "Scudo")
+COUNTER = ("Memoria", "Contatore Sangue", "Accumulo", "Controllo", "Mina", "Sangue", "Scudo", "Arma")
 
 
 def scena(nome, coperta):
@@ -51,7 +53,11 @@ def scena(nome, coperta):
     if c.tipo == "Struttura" and nome == "Torre di controllo":
         emetti(p, Evento("struttura_giocata", {"giocatore": 0, "lane": 0, "struttura": o}))
     o.counter.update({k: 6 for k in COUNTER})
-    o.dati["upgrade_pronto"] = True                        # Evolving Machine: esperienza al 100%
+    if nome == "Studioso suicida":
+        o.stati.add("Studiata")
+    if nome in ("Mangialetame", "Cavauomini", "Pacco di risorse", "Vino", "Osservatorio"):
+        _seconda_edizione(p)
+    o.dati["upgrade_pronto"] = True                        # Evolving Machine: ha già contato le sue volte
     p.usi_turno.add((p.turno, ("persa", 0)))               # il giocatore 0 ha perso vita in questo turno
     if nome in TERNA:
         for altro in TERNA:
@@ -65,9 +71,21 @@ def scena(nome, coperta):
             cr.danno, cr.mal_evocazione = cr.carta.vita - 1, False
         ferita = p.metti_struttura(g, 2, CARTE["Granaio"])
         ferita.colpi = 1
-    if c.tipo == "Struttura" and nome != "Torre di controllo":
+    if nome == "Osservatorio":                                 # chi guarda mette in fondo
+        p.scegli = lambda q, g, tema, o: o[-1]
+    if c.tipo == "Struttura" and nome not in ("Torre di controllo", "Cavauomini"):
         _copri(o, p.metti_creatura(0, 0, CARTE["G.R. Imperfect Machine"]))
     return p, o
+
+
+def _seconda_edizione(p):
+    """Le risorse che servono alle carte nuove: un Escremento, una reliquia non token e una nel cimitero, una creatura morta ora."""
+    for n in ("Escremento", "Armi sepolte"):
+        p.giocatori[0].reliquiario.append(CartaInCampo(CARTE[n], p.uid(), 0, 0, coperta=False))
+    p.giocatori[0].cimitero.append(CARTE["Armi sepolte"])
+    p.giocatori[0].mazzo += [CARTE["Emorragia"], CARTE["Granaio"], CARTE["Omino triste"]]
+    morta = p.metti_creatura(0, 2, CARTE["Maiale"])
+    keyword.distruggi(p, morta)
 
 
 def _copri(s, cr):
@@ -105,13 +123,25 @@ ABILITA = [(n, a.nome) for n, e in sorted(_EFFETTI.items()) if n in CARTE for a 
            if not a.dal_cimitero]
 
 
+def _ricevute():
+    """Le abilità che una creatura riceve entrando in campo: non sono nel registro, ma vanno offerte come le altre."""
+    for n in sorted(_EFFETTI):
+        if n in CARTE and CARTE[n].tipo == "Creatura" and _EFFETTI[n].entra is not None:
+            p, _ = scena("Maiale", False)
+            o = campo.entra_creatura(p, 0, CARTE[n], 1)
+            yield from ((n, a.nome) for a in (o.dati.get("attivate_extra", ()) if o is not None else ()))
+
+
+ABILITA += [x for x in _ricevute() if x not in ABILITA]
+
+
 @pytest.mark.parametrize("nome,abilita", ABILITA, ids=lambda x: x)
 def test_ogni_abilita_attivata_si_puo_usare_e_fa_qualcosa(nome, abilita):
     for coperta in (False, True):
         p, o = scena(nome, coperta)
         if abilita == "libera":                              # la usa chi controlla la creatura imprigionata
             _imprigiona(p, o)
-        att = next(a for a in effetti_di(nome, CARTE).attivate if a.nome == abilita)
+        att = next(a for a in attivate_di(p, o) if a.nome == abilita)
         azioni = [a for a in azioni_legali(p, 0) if a.tipo == "attivata" and a.uid == o.uid and a.nome == abilita]
         for a in azioni:
             vera = _prova(p, a)
@@ -209,6 +239,11 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
             next(iter(p.giocatori[0].lane[i].creature)).danno = 1
     if nome == "Griglia di calcolo":                             # tutte nel primo gruppo, che poi viene scelto
         p.scegli = lambda q, g, tema, o: o[-1] if tema == "griglia_dividi" else o[0]
+    if nome == "Lettera di guerra":                              # nel mazzo, una creatura con un tipo in comune
+        p.giocatori[0].mazzo += [CARTE["Omino triste"], CARTE["Agricoltore solitario"]]
+    if nome in ("Gigante obeso brasiliano", "Reclamo naturale"):  # 7.49: una lane senza creature
+        for g in (0, 1):
+            p.giocatori[g].lane[2].creature.clear()
     p.giocatori[0].reliquiario.append(CartaInCampo(CARTE["Statua di sangue"], p.uid(), 0, 0, coperta=False))
     e = effetti_di(nome, CARTE)
     if nome in IN_RISPOSTA:
@@ -234,7 +269,7 @@ def test_ogni_carta_si_puo_giocare_e_le_magie_hanno_un_effetto(nome):
             vuota = _prova(p, a)
         finally:
             e.effetto = effetto
-        if vera != vuota:
+        if vera != vuota or e.temporalizza:                      # Temporalizza: l'effetto arriva nei turni dopo (provato altrove)
             return
     pytest.fail(f"{nome} ({c.tipo}): {len(azioni)} azioni proposte, nessuna con un effetto")
 

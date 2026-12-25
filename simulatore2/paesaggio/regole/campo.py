@@ -38,6 +38,13 @@ def al_cimitero(p, oggetto):
     I token scompaiono (4.22)."""
     if not oggetto.dati.get("token"):
         p.giocatori[oggetto.proprietario].cimitero.append(oggetto.carta)
+    if e_reliquia(oggetto.carta):
+        emetti(p, Evento("reliquia_al_cimitero", {"giocatore": oggetto.controllore, "carta": oggetto.carta}))
+
+
+def e_reliquia(carta):
+    """Regola 6.12: valgono come reliquie le Magie reliquia, i token reliquia e il Miracolo."""
+    return carta.tipo == "Magia reliquia" or bool({"reliquia", "Miracolo"} & set(carta.sottotipi))
 
 
 # ---- Terreni ---------------------------------------------------------------
@@ -112,7 +119,7 @@ def sostituisci_terreno(p, g, carta, lane):
     return t
 
 
-def rimuovi_terreno(p, g, lane):
+def rimuovi_terreno(p, g, lane, distrutto=True):
     """Regola 4.5, nell'ordine scritto: Strutture, trappole e Incantesimi al cimitero; creature coperte
     scoperte; ogni creatura in un'altra lane legale scelta dal controllore, o al cimitero; counter e Fede persi."""
     ln = p.giocatori[g].lane[lane]
@@ -142,7 +149,7 @@ def rimuovi_terreno(p, g, lane):
         p.giocatori[cr.controllore].lane[nuova].creature.append(cr)
         cr.lane = nuova
     ln.in_rimozione = False
-    emetti(p, Evento("terreno_rimosso", {"giocatore": g, "lane": lane, "terreno": terreno}))
+    emetti(p, Evento("terreno_rimosso", {"giocatore": g, "lane": lane, "terreno": terreno, "distrutto": distrutto}))
 
 
 # ---- Strutture -------------------------------------------------------------
@@ -199,8 +206,14 @@ def colpisci_struttura(p, s, fonte):
         _cade(p, s)
 
 
+# Carte che impediscono di curare un oggetto: funzioni (p, oggetto) -> bool.
+CURE_BLOCCATE = []
+
+
 def cura_struttura(p, s):
     """Regola 4.9: curare toglie tutti i colpi subiti."""
+    if any(f(p, s) for f in CURE_BLOCCATE):
+        return
     s.colpi = 0
 
 
@@ -217,6 +230,7 @@ def _cade(p, s, distrutta=True):
             return
         kw.nota_distruzione(p, s.controllore, s.lane)
     ln.strutture.remove(s)
+    s.dati["distrutta"] = distrutta
     for cr in list(s.coperte):
         scopri_forzata(p, cr)                          # 7.3, 7.25, 7.36: si scopre senza altri effetti
     s.coperte = []
@@ -301,6 +315,8 @@ def vita_massima(cr):
 def cura_creatura(p, cr, n=None):
     """Regole 4.16 e 8.7: curare toglie danno senza superare la vita massima; senza n lo toglie tutto. È una cura solo se
     c'era danno da togliere: allora segnala "creatura_curata". Restituisce il danno tolto."""
+    if any(f(p, cr) for f in CURE_BLOCCATE):
+        return 0
     tolto = max(0, cr.danno if n is None else min(cr.danno, n))
     if tolto:
         cr.danno -= tolto
@@ -310,7 +326,8 @@ def cura_creatura(p, cr, n=None):
 
 def metti_counter(p, cr, n=1, fonte=None):
     """Regola 8.13: n counter +1/+1 messi insieme. Sono modifiche permanenti; segnala "counter_messi"."""
-    if n <= 0:
+    from .keyword import ha_keyword
+    if n <= 0 or ha_keyword(cr, "Corrotta"):               # 7.42
         return
     cr.attacco_perm += n
     cr.vita_perm += n
@@ -322,7 +339,7 @@ def togli_tutti_i_counter(p, cr):
     """Regola 8.13: i counter +1/+1 si portano via le modifiche che davano; senza counter Sospensione non è più Sospesa."""
     n = cr.dati.pop("counter_piu", 0)
     cr.attacco_perm -= n
-    cr.vita_perm -= n
+    cr.vita_perm -= n - cr.dati.pop("counter_senza_vita", 0)
     cr.counter = {}
     cr.stati.discard("Sospesa")
 
@@ -376,7 +393,7 @@ def _muori(p, cr, distrutta=True):
     emetti(p, Evento("creatura_al_cimitero", {"creatura": cr}))   # un token scompare dopo gli effetti
 
 
-def esilia(p, cr):
+def esilia(p, cr, morta=False):
     """Regola 6.18: la carta esce dal gioco senza passare dal cimitero (non scatta Ossessione, 7.21)."""
     ln = p.giocatori[cr.controllore].lane[cr.lane]
     scopri_forzata(p, cr)
@@ -384,7 +401,7 @@ def esilia(p, cr):
         ln.creature.remove(cr)
     if not cr.token:
         p.giocatori[cr.proprietario].esilio.append(cr.carta)
-    emetti(p, Evento("creatura_esiliata", {"creatura": cr}))
+    emetti(p, Evento("creatura_esiliata", {"creatura": cr, "morta": morta}))       # 7.41 e 8.19
 
 
 def nel_mazzo(p, cr):
@@ -494,8 +511,10 @@ def perche_non_esce(p, cr):
     s, passati = p.trova(cr.coperta_da), cr.dati.get("turni_coperta", 0)
     if s.dati.get("patto") and passati < TURNI_PATTO:
         return f"7.25: {cr.carta.nome} non esce dal patto prima di {TURNI_PATTO} turni coperta ({passati})"
-    if s.dati.get("studia") and passati < 2:
-        return f"7.36: {cr.carta.nome} non esce prima di 2 turni di studio ({passati})"
+    from .keyword import turni_di_studio
+    durata = s.dati.get("turni_studio", 2)
+    if s.dati.get("studia") and (passati < 1 or turni_di_studio(p, cr) < durata):
+        return f"7.36: {cr.carta.nome} non esce prima di {durata} turn{'i' if durata > 1 else 'o'} di studio ({passati})"
     return None
 
 
@@ -511,6 +530,8 @@ def esce(p, cr):
         emetti(p, Evento("patto_completato", {"creatura": cr, "struttura": s}))
     if studia:                                     # 7.36
         cr.stati.add("Studiata")
+        if studia == "arti oscure":                        # 7.55
+            cr.dati["arti_oscure"] = True
     emetti(p, Evento("creatura_scoperta", {"creatura": cr, "struttura": s, "studio": bool(studia)}))
 
 

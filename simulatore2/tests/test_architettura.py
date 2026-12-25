@@ -41,7 +41,11 @@ def test_nessun_nome_di_carta_fuori_da_carte():
         for nodo in ast.walk(albero):
             if isinstance(nodo, ast.Constant) and isinstance(nodo.value, str) and nodo.value in nomi:
                 trovati.append((os.path.relpath(percorso, RADICE), nodo.lineno, nodo.value))
-    assert trovati == []
+    # token e tipi che il regolamento nomina da sé (7.x, 1.14): le regole e l'IA li cercano per nome
+    ammessi = {("regole/campo.py", "Miracolo"), ("regole/keyword.py", "Pacco di risorse"), ("regole/keyword.py", "Mostruosità"),
+               ("ia/vista.py", "Testata nucleare"), ("ia/valutazione.py", "Mostruosità"), ("ia/valutazione.py", "Muffa"),
+               ("ia/valutazione.py", "Ricordo"), ("ia/valutazione.py", "Polvere")}
+    assert {(f, n) for f, _, n in trovati} == ammessi
 
 
 def test_carta_non_implementata_blocca_il_mazzo(registro_pulito):
@@ -91,9 +95,11 @@ def test_alias_porta_agli_stessi_effetti(registro_pulito):
 
 
 def test_creature_senza_abilita(registro_pulito):
-    """Le 7 creature con solo keyword giocano con le statistiche, senza registrare niente."""
+    """Le 7 creature della prima edizione e le 11 della seconda con solo keyword giocano con le statistiche, senza registrare niente."""
     senza = ["Sismocronimetro alato", "Ragno delle fogne", "Omino vampiro", "Cervo felice", "Cavaliere di Dyo", "Drugo",
-             "Omino fantasma"]
+             "Omino fantasma",
+             "Agricoltore redivivo", "Capra depressa verde", "Demente folle", "Fante della resistenza", "Ghast di Morath",
+             "Guerriero di luce", "Incubo", "Linfoghast", "Minighast", "Povdonte di Turro", "Psicoghast"]
     assert {n for n, c in CARTE.items() if c.tipo == "Creatura" and c.solo_keyword} == set(senza)
     for nome in senza:
         e = effetti_di(nome, CARTE)

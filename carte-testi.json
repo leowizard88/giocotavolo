@@ -84,7 +84,25 @@
   "Educazione": "Ogni volta che questa creatura attacca, il giocatore attaccato può pagare 2 mana di qualsiasi tipo per annullare quell'attacco: lo decide prima di scegliere i difensori. Con Doppio colpo, chi paga annulla anche il secondo attacco. Resta finché la creatura è in campo.",
   "Frammento": "Token reliquia creato da Singolo bestione frammentario. Resta nel Reliquiario. Attivata — Sacrifica questo token: perdi 1 vita e ottieni 1 ingranaggio. Non è una carta del mazzo né una Magia reliquia: lo toccano solo gli effetti che nominano i token reliquia.",
   "Pesce titanio": "Token creatura Pesce titanio 3/2, tipo Pesce Marino, creato da Lago di pesci titanio. Non è una carta del mazzo.",
-  "Umano Guerriero": "Token creatura Umano Guerriero 1/1 creato da Cattedrale di Golash e Liberatore di Golash. Non è una carta del mazzo."
+  "Umano Guerriero": "Token creatura Umano Guerriero 1/1 creato da Cattedrale di Golash e Liberatore di Golash. Non è una carta del mazzo.",
+  "Liminale": "A 0 vita resta in campo: non attacca più, ma può difendere e usare le abilità. Se subisce altro danno viene esiliata, e conta come morire.",
+  "Corrotta": "Non può avere counter di nessun tipo, neanche Scudo o Sospensione.",
+  "Rinforzo": "Quando un’altra creatura muore nella sua lane, ottiene +1 vita.",
+  "Stratega": "Quando attacca una lane con gli slot Struttura tutti pieni o tutti vuoti, ha +2 attacco per quel combattimento.",
+  "Resiliente": "Subisce danno solo in combattimento.",
+  "Follia": "Quando attacca, tira un dado: con un numero pari sacrifichi un’altra tua creatura, o questa se non ne hai.",
+  "Insonnia": "Può essere bersaglio anche quando è coperta.",
+  "Benedetta": "Ogni volta che diventa bersaglio di un’altra carta, o che fa danno a un giocatore, il suo controllore ottiene 1 vita.",
+  "Pesante": "Sta da sola: nella sua lane non possono esserci altre creature, neanche coperte.",
+  "Presagio": "Può difendere anche contro attaccanti con Trascendenza o Sorpassare.",
+  "Cieca": "Quando attacca, tira un dado: con un numero dispari colpisce il suo controllore, e nessuno può difendere.",
+  "Temporalizza": "Paghi la carta e la esili coperta per quel numero di tuoi turni. Poi si risolve da sola, e non si può annullare.",
+  "Sopravvivenza": "Quando muore o viene esiliata, crea un Pacco di risorse.",
+  "Sinfonia": "Quando un’altra creatura muore nella sua lane, il controllore di quella creatura ottiene 1 vita.",
+  "Arti oscure": "Uno studio: la creatura resta coperta mentre impara, e quando esce è Studiata.",
+  "Psicologia": "Uno studio di 2 turni: la creatura resta coperta mentre impara, e quando esce è Studiata.",
+  "Radiazioni": "Uno stato del giocatore: perde 1 vita all’inizio di ogni suo turno. Non si può togliere.",
+  "Nuclearizzazione": "Dura 4 turni. A ogni turno 1 danno a giocatori e creature scoperte e 1 colpo alle Strutture. Chi muore diventa una Mostruosità 0/1. I Terreni producono solo Generico."
  },
  "carte": [
   {
@@ -1214,7 +1232,7 @@
    "slot_struttura": 0,
    "sottotipo": "Robot",
    "difensiva": false,
-   "testo": "Solo Upgrade. Innesco — Ogni volta che attacca o difende, esperienza +25%: a 100% torna a 0, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 10 ingranaggi: diventa G.R. Evolving Machine 0.2.",
+   "testo": "Solo Upgrade. Innesco — Ogni 4 volte che attacca o difende, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 10 ingranaggi: diventa G.R. Evolving Machine 0.2.",
    "alias": [],
    "stato": "solo Upgrade",
    "edizione": 1
@@ -1229,7 +1247,7 @@
    "slot_struttura": 0,
    "sottotipo": "Robot",
    "difensiva": false,
-   "testo": "Solo Upgrade. Trascendenza. Innesco — Ogni volta che attacca o difende, esperienza +20%: a 100% torna a 0, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 30 ingranaggi: diventa G.R. Perfect Machine.",
+   "testo": "Solo Upgrade. Trascendenza. Innesco — Ogni 5 volte che attacca o difende, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 30 ingranaggi: diventa G.R. Perfect Machine.",
    "alias": [],
    "stato": "solo Upgrade",
    "edizione": 1
@@ -2415,7 +2433,7 @@
    "slot_struttura": 0,
    "sottotipo": "",
    "difensiva": false,
-   "testo": "Se controlli una Magia reliquia, le carte Magia che hai in mano costano 1 mana generico in meno finché restano nella tua mano. Non si cumula.",
+   "testo": "Se controlli una Magia reliquia, le Magie che hai in mano in questo momento costano 1 mana generico in meno. Non si cumula.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -4567,7 +4585,7 @@
    "slot_struttura": 0,
    "sottotipo": "Spirito",
    "difensiva": false,
-   "testo": "Trascendenza. Attacca solo la lane frontale. Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Se attaccando distruggerebbe una creatura, quella resta invece in campo Pacifizzata con 1 vita. Se poi la attacca e la distruggerebbe di nuovo, ne prendi il controllo per 2 turni, una volta sola.",
+   "testo": "Trascendenza. Attacca solo la lane avversaria di fronte. Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Se attaccando distruggerebbe una creatura, quella resta invece in campo Pacifizzata con 1 vita. Se poi la attacca e la distruggerebbe di nuovo, ne prendi il controllo per 2 turni, una volta sola.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -5076,7 +5094,7 @@
    "slot_struttura": 0,
    "sottotipo": "Umano",
    "difensiva": false,
-   "testo": "Continuo — Tutti i tuoi Terreni che possono avere Fede la hanno.",
+   "testo": "Continuo — Tutti i tuoi Terreni con almeno una creatura nella lane hanno Fede.",
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
@@ -5336,6 +5354,2297 @@
    "alias": [],
    "stato": "definitiva",
    "edizione": 1
+  },
+  {
+   "name": "Omino soldato",
+   "kind": "Creatura",
+   "cost": {
+    "Generico": 1
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Omino",
+   "difensiva": false,
+   "testo": "Quando attacca: un altro Omino attaccante ha +1 attacco fino a fine turno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Robot servitore",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1
+   },
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Robot",
+   "difensiva": false,
+   "testo": "Quando muore: crea un Vino, una Focaccia o delle Munizioni.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Assassino d’ombra",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 1
+   },
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Ombra",
+   "difensiva": false,
+   "testo": "Primo colpo. Furtivo. Quando muore: scarta una carta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ghast di Morath",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 2
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Psicoghast",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 1,
+    "Mente": 1
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Trascendenza. Liminale.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ghast cannibale",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 1,
+    "Generico": 2
+   },
+   "atk": 3,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale. Quando manda al cimitero un’altra creatura: +1 vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ghast oscuro",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 3
+   },
+   "atk": 3,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale. Corrotta. Quando fa danno a un giocatore: quel giocatore scarta una carta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ghast benedetto",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale. Quando muore: crea un Miracolo.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Biblioghast",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Mente": 1,
+    "Generico": 1
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale. Quando muore: crea una Bibbia.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Linfoghast",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 3
+   },
+   "atk": 4,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale. Corrotta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Padre Ghast",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Mente": 2
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale. Quando muore: crea 2 Minighast.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Mimoghast",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 3
+   },
+   "atk": 3,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma",
+   "difensiva": false,
+   "testo": "Liminale. Letale. Presagio. Quando muore: macina 1 per ogni carta che hai in mano.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Morath, signore dell’incubo",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 3,
+    "Mente": 3
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Fantasma Leggendaria",
+   "difensiva": false,
+   "testo": "Trascendenza. Liminale. Finché è scoperto, tutti i tuoi Fantasmi hanno Trascendenza e +1 vita, e ogni tuo Terreno produce 1 Mente in più.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Fante della resistenza",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Generico": 1
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Guerriero",
+   "difensiva": false,
+   "testo": "Resiliente.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Demente folle",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Sangue": 1
+   },
+   "atk": 3,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Follia. Sorpassare.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Duchesse de Caca",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Mente": 1,
+    "Meccanico": 1
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Quando entra: crea un Escremento per ogni Guerriero che controlli.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Gigante obeso brasiliano",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Botanico": 1,
+    "Generico": 2
+   },
+   "atk": 6,
+   "hp": 5,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Pesante. Ciclo 1.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Balan Flamenco",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 1,
+    "Sangue": 2
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Mago",
+   "difensiva": false,
+   "testo": "Se ha studiato ha +1/+2; se ha studiato arti oscure, invece +2/+2. Quando lascia il campo: Ostruisci.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Servitore di Golash",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2
+   },
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Quando entra: gli altri tuoi Umani hanno Indistruttibile fino a fine turno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Deuterohiggins",
+   "kind": "Creatura",
+   "cost": {
+    "Sangue": 1,
+    "Generico": 2
+   },
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Incubo",
+   "difensiva": false,
+   "testo": "Gli Umani a cui fa danno prendono il Prione.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Suonatore con capra verde",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 1,
+    "Botanico": 1
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Animale",
+   "difensiva": false,
+   "testo": "Sinfonia. Quando andrebbe al cimitero, esilialo e crea una Capra depressa verde.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Donnine succinte",
+   "kind": "Creatura",
+   "cost": {
+    "Generico": 2
+   },
+   "atk": 0,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "I Guerrieri in questa lane hanno Ossessione.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Agricoltore redivivo",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 1,
+    "Mente": 1
+   },
+   "atk": 1,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Cieca. Sopravvivenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Generale V.",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 1,
+    "Meccanico": 2
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Le creature nella lane avversaria di fronte hanno Educazione.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Arciduca Dros",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2,
+    "Sangue": 2
+   },
+   "atk": 4,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Deforme",
+   "difensiva": false,
+   "testo": "Trascendenza. Quando lascia il campo: crea un Vino e macina 1.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Agricoltore sanguinario",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 1,
+    "Sangue": 2
+   },
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Quando fa danno a un giocatore, puoi pagare 2 vita: ottieni 1 vegetale.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Campagnola volgare",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 2,
+    "Generico": 1
+   },
+   "atk": 3,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Le creature in questa lane non hanno Educazione.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Comandante Du Bois",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Generico": 3
+   },
+   "atk": 3,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Guerriero",
+   "difensiva": false,
+   "testo": "I Guerrieri in questa lane hanno +1 vita. Quando un Guerriero lascia il campo: crea un Miracolo.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Stoner",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 1,
+    "Meccanico": 2
+   },
+   "atk": 2,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno",
+   "difensiva": false,
+   "testo": "Una volta per turno, paga 1 ingranaggio e subisce 1 danno: Pacifizza una creatura.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Dragorosa mangiaorsi",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 2,
+    "Sangue": 2,
+    "Generico": 1
+   },
+   "atk": 5,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Drago Leggendaria",
+   "difensiva": false,
+   "testo": "Trascendenza. Incorruttibile. Dolore. Quando muore: Rinvigorisci e perdi 2 vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Bloodhunter Model 028",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 2,
+    "Sangue": 1
+   },
+   "atk": 4,
+   "hp": 2,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno Leggendaria",
+   "difensiva": false,
+   "testo": "Primo colpo. Doppio colpo. Mantenimento: 1 ingranaggio.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Prezius Malhorn",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 1,
+    "Sangue": 1
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Mago Leggendaria",
+   "difensiva": false,
+   "testo": "Trascendenza. Follia. Quando attacca: l’avversario macina X, dove X è la tua conoscenza. Quando entra o lascia il campo: espandi la conoscenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Psicocaccia nucleotemporale",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 4,
+    "Meccanico": 1
+   },
+   "atk": 6,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno Leggendaria",
+   "difensiva": false,
+   "testo": "Primo colpo. Trascendenza. Quando andrebbe al cimitero, puoi pagare 3 ingranaggi: resta in campo.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Golash pontefice rovinato",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 2,
+    "Luce": 2
+   },
+   "atk": 2,
+   "hp": 5,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Leggendaria",
+   "difensiva": false,
+   "testo": "Sacrifica una creatura: ha Indistruttibile fino a fine turno. Quando muore: esilialo e crea 3 Miracoli.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Paggio di Lucernia",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 2
+   },
+   "atk": 2,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano",
+   "difensiva": false,
+   "testo": "Se il suo Terreno è Devoto, ha Trascendenza e Salute.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Studioso suicida",
+   "kind": "Creatura",
+   "cost": {
+    "Mente": 2
+   },
+   "atk": 0,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Mago",
+   "difensiva": false,
+   "testo": "Se ha studiato, sacrificalo: pesca una carta ed espandi la conoscenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Marciatore infallibile",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Mente": 1
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Guerriero",
+   "difensiva": false,
+   "testo": "Doppio colpo. Quando muore: perdi 3 vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Addetto ai disastri",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Meccanico": 2
+   },
+   "atk": 0,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Umano Guerriero",
+   "difensiva": false,
+   "testo": "Stratega. Quando giochi una Magia reliquia: 1 danno a una creatura.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Mangialetame",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 2
+   },
+   "atk": 2,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno",
+   "difensiva": false,
+   "testo": "Distruggi un Escremento: ha +1/+1 fino a fine turno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Scrofa gigante",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 4
+   },
+   "atk": 3,
+   "hp": 5,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Animale",
+   "difensiva": false,
+   "testo": "Non può attaccare. Quando muore: crea 3 Escrementi e un Maiale.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Povdonte di Turro",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 2,
+    "Botanico": 2,
+    "Generico": 1
+   },
+   "atk": 4,
+   "hp": 4,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno Bestia",
+   "difensiva": false,
+   "testo": "Resiliente. Scudo. Primo colpo. Salute.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Omino di merda",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1,
+    "Botanico": 1
+   },
+   "atk": 0,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Omino",
+   "difensiva": false,
+   "testo": "Le creature a cui fa danno diventano Infette.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Unicorno fucilato",
+   "kind": "Creatura",
+   "cost": {
+    "Botanico": 2
+   },
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Bestia Mitica",
+   "difensiva": false,
+   "testo": "Primo colpo. Furtivo. Quando muore: ottieni 1 vegetale per ogni carta che hai in mano; se hai più di 3 reliquie, Rinvigorisci.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Mangrew Alexander",
+   "kind": "Creatura",
+   "cost": {
+    "Meccanico": 1,
+    "Luce": 2
+   },
+   "atk": 4,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Congegno Guerriero",
+   "difensiva": false,
+   "testo": "Resiliente. Quando fa danno diretto: scambia il suo attacco con la sua vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Bobblino",
+   "kind": "Creatura",
+   "cost": {
+    "Luce": 1,
+    "Botanico": 1
+   },
+   "atk": 0,
+   "hp": 3,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Spirito",
+   "difensiva": false,
+   "testo": "Viaggiare. Indistruttibile. Sacrificalo: ottieni 2 vegetali.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Accademia di guerra",
+   "kind": "Struttura",
+   "cost": {
+    "Luce": 2,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": true,
+   "testo": "Difensiva. La creatura coperta acquisisce Rinforzo dopo 1 turno e Stratega dopo 2.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Campo militare",
+   "kind": "Struttura",
+   "cost": {
+    "Luce": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": true,
+   "testo": "Difensiva. Quando una creatura viene coperta qui: riceve Scudo.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Torre di Morath",
+   "kind": "Struttura",
+   "cost": {
+    "Sangue": 2,
+    "Mente": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Leggendaria",
+   "difensiva": false,
+   "testo": "La creatura coperta studia arti oscure:\n• Dopo 1 turno: +1 attacco.\n• Dopo 2 turni: Letale e +2 vita.\n• Dopo 3 turni: Indistruttibile e Follia.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Corte di Belisar",
+   "kind": "Struttura",
+   "cost": {
+    "Mente": 1,
+    "Sangue": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "La creatura coperta studia arti oscure per 1 turno, poi acquisisce Presagio.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Osservatorio",
+   "kind": "Struttura",
+   "cost": {
+    "Luce": 1,
+    "Mente": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Se copre una creatura:\n• Paga 1 mana: Osserva 2.\n• Una volta per turno, paga 2 mana: l’avversario mostra la mano.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Bunker",
+   "kind": "Struttura",
+   "cost": {
+    "Meccanico": 1,
+    "Mente": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "La creatura coperta acquisisce Sopravvivenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Trincea",
+   "kind": "Struttura",
+   "cost": {
+    "Botanico": 1,
+    "Sangue": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": true,
+   "testo": "Difensiva. Copre fino a 2 creature. Da coperte possono difendere, anche contro Sorpassare.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Cannone",
+   "kind": "Struttura",
+   "cost": {
+    "Meccanico": 1,
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": true,
+   "testo": "Difensiva. Se copre una creatura, una volta per turno: 1 danno a un bersaglio qualsiasi. Upgrade 3: Mortaio.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Cavauomini",
+   "kind": "Struttura",
+   "cost": {
+    "Meccanico": 1,
+    "Sangue": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Sacrifica una reliquia non token: metti coperta qui una creatura avversaria non Leggendaria. Torna dov’era al turno dopo. Acquisisce Follia e, se è Umano, perde quel tipo e i suoi effetti.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Trivella emergenza",
+   "kind": "Struttura",
+   "cost": {
+    "Meccanico": 1,
+    "Botanico": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "A ogni tuo turno crea un Cristallo di mana se copre una creatura, altrimenti produce 1 Generico.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Villa diroccata",
+   "kind": "Struttura",
+   "cost": {
+    "Botanico": 1,
+    "Sangue": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una creatura viene coperta qui: Ostruisci. Quando quella creatura muore: ottieni vegetali pari alla sua vita massima.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "PTSD house",
+   "kind": "Struttura",
+   "cost": {
+    "Mente": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "La creatura coperta studia psicologia: +3 attacco, ma non può più attaccare. Se ha subito danno in questa partita, acquisisce anche Trascendenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Mattatoio",
+   "kind": "Struttura",
+   "cost": {
+    "Botanico": 1,
+    "Sangue": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "La creatura coperta acquisisce Resiliente. Se non è Umano né Congegno, puoi sacrificarla: ottieni mana pari al suo costo.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Trattoria",
+   "kind": "Struttura",
+   "cost": {
+    "Meccanico": 1,
+    "Botanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Se copre una creatura, a ogni tuo turno crea un Vino o una Focaccia.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa dell’incubo",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Mente": 2,
+    "Sangue": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "I Ghast qui hanno Primo colpo.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa dei misteri",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Mente": 1,
+    "Luce": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "I Guerrieri e i Maghi qui hanno +1 vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa delle atrocità",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 2,
+    "Sangue": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "I Congegni e i Guerrieri qui hanno Insonnia e Trascendenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa del progresso",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 1,
+    "Botanico": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una creatura muore qui: crea un Contenitore di vegechiodi.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa degli angeli",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 1,
+    "Luce": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una creatura entra qui, puoi farle 1 danno: ottieni 1 ingranaggio e 1 vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa delle aberrazioni",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 1,
+    "Sangue": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Paga 1 vegetale e 1 vita: le creature qui hanno +1/+1 fino a fine turno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa dello studio",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 1,
+    "Mente": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Le Strutture qui reggono 1 colpo in più. Quando una viene distrutta: ottieni 2 vegetali.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa dei verdetti",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 1,
+    "Luce": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Una volta per turno, paga 1 vita: cura una creatura.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa delle costruzioni",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 1,
+    "Mente": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Ogni ingranaggio ottenuto da una carta in questa lane ne dà 1 in più.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa della felicità",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 1,
+    "Luce": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Se qui c’è una creatura con counter, quando ottieni vegetali ottieni 1 vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Lande di Morath",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 3
+   },
+   "slot_struttura": 2,
+   "sottotipo": "Leggendaria",
+   "difensiva": false,
+   "testo": "Le creature qui hanno Insonnia. Quando una creatura non token muore qui: crea un Incubo. Se Morath è qui, tutte le creature Sangue hanno Ossessione.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Lande di Golash",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 3
+   },
+   "slot_struttura": 3,
+   "sottotipo": "Leggendaria",
+   "difensiva": false,
+   "testo": "Se questo Terreno è Devoto, le creature qui hanno Benedetta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Cromoutopia",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 1,
+    "Meccanico": 1,
+    "Mente": 1,
+    "Botanico": 1,
+    "Sangue": 1
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Ogni suo mana che bruci ti fa 1 danno. Se viene distrutto, perdi la partita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Librerie bagnate",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Mente": 1,
+    "Luce": 1
+   },
+   "slot_struttura": 3,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Gli Umani e i Maghi qui hanno Trascendenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Giardini del filosofo",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Luce": 1,
+    "Botanico": 2
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Gli studi qui durano 1 turno in meno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ponte di Miravia",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Mente": 3
+   },
+   "slot_struttura": 3,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Terreno Marino. Quando lascia il campo: pesca 3 carte.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Cimitero sacro di Rea",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 1,
+    "Sangue": 1
+   },
+   "slot_struttura": 0,
+   "sottotipo": "Leggendaria",
+   "difensiva": false,
+   "testo": "Quando una creatura non token muore qui: da ora produce 1 Generico in più.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Campi bruciati",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 1
+   },
+   "slot_struttura": 4,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una tua reliquia va al cimitero: ottieni 1 vegetale. Quando una creatura muore qui: ottieni 1 mana Botanico.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Campagna spoglia",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 4
+   },
+   "slot_struttura": 1,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una creatura morirebbe qui, esiliala.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Uliveto",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Botanico": 1,
+    "Mente": 1
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando l’avversario gioca o usa una reliquia: ottieni 1 vegetale.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Landa devastata",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Sangue": 1,
+    "Generico": 1
+   },
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Le creature qui hanno Cieca e +3 attacco.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Distretto di fabbriche",
+   "kind": "Terreno",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {
+    "Meccanico": 3
+   },
+   "slot_struttura": 2,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando l’avversario ottiene vita: ottieni 1 ingranaggio.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Collasso",
+   "kind": "Magia normale",
+   "cost": {
+    "Mente": 3,
+    "Generico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Paga X vita e macina X. Fino a fine turno puoi giocare quelle carte a 1 Mente l’una. Poi esilia quelle non giocate.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ser polvo",
+   "kind": "Magia normale",
+   "cost": {
+    "Generico": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Una carta non Terreno in campo diventa una Polvere.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Spegnere la notte",
+   "kind": "Magia normale",
+   "cost": {
+    "Mente": 2,
+    "Luce": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Tutte le creature in campo acquisiscono Cieca.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Nascere sani e forti",
+   "kind": "Magia normale",
+   "cost": {
+    "Botanico": 1,
+    "Meccanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "La prossima creatura che giochi ha Salute e +1 attacco.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Espatriare",
+   "kind": "Magia normale",
+   "cost": {
+    "Meccanico": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Ogni giocatore sceglie una propria creatura e la Sospende per 2 turni.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ne quid nimis",
+   "kind": "Magia normale",
+   "cost": {
+    "Generico": 6
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Pareggia i due giocatori: chi ha più Terreni, Strutture, creature, reliquie, trappole, carte in mano, carte nel mazzo o vita scende al numero dell’altro.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Antivigilia del massacro",
+   "kind": "Magia normale",
+   "cost": {
+    "Sangue": 1,
+    "Mente": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Temporalizza 2. L’avversario macina X, dove X è il numero di carte nel suo cimitero. Pesca una carta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Terrorismo mentale",
+   "kind": "Magia normale",
+   "cost": {
+    "Mente": 2,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Temporalizza 1. Distribuisci X danni fra le creature, dove X è la tua conoscenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Laurea in violenza",
+   "kind": "Magia normale",
+   "cost": {
+    "Mente": 1,
+    "Sangue": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Una creatura acquisisce Follia ed Educazione.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Fuga di Morath",
+   "kind": "Magia normale",
+   "cost": {
+    "Sangue": 2,
+    "Mente": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Non puoi perdere fino all’inizio del tuo prossimo turno. Se alla fine di quel turno non hai vinto, ricevi Radiazioni.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Bombardamento invisibile",
+   "kind": "Magia normale",
+   "cost": {
+    "Meccanico": 2,
+    "Mente": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Distribuisci 3 colpi fra le Strutture.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Reclamo naturale",
+   "kind": "Magia normale",
+   "cost": {
+    "Botanico": 4
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Distruggi un Terreno senza creature scoperte. Le creature coperte e le trappole di quella lane tornano in mano ai proprietari, il resto va al cimitero.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Dente del giudizio",
+   "kind": "Magia rapida",
+   "cost": {
+    "Luce": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Manda al cimitero una creatura non Leggendaria e perdi vita pari alla sua. Se era tua, pesca una carta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "In guerra tocca",
+   "kind": "Magia rapida",
+   "cost": {
+    "Luce": 1,
+    "Botanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Sacrifica una creatura: ottieni vita pari alla sua. L’avversario può pagare 3 mana per impedirlo; se lo fa, peschi una carta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Sbudellare",
+   "kind": "Magia rapida",
+   "cost": {
+    "Sangue": 1,
+    "Botanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Distruggi una creatura con costo 4 o meno. Il suo controllore crea un Cubo di carne.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ultima siga",
+   "kind": "Magia rapida",
+   "cost": {
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Sacrifica una creatura: ottieni 3 vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Muffa nera",
+   "kind": "Magia trappola",
+   "cost": {
+    "Sangue": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una creatura che attacca questa lane fa danno diretto: diventa una Muffa.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ingerire informazioni",
+   "kind": "Magia trappola",
+   "cost": {
+    "Mente": 1,
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando l’avversario gioca una Magia: pesca una carta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Perdere un fratello",
+   "kind": "Magia trappola",
+   "cost": {
+    "Luce": 2,
+    "Mente": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando qui muore una creatura con un tipo in comune con un’altra tua creatura: tutte le creature di quel tipo acquisiscono Follia e +2 attacco.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Mina di rose",
+   "kind": "Magia trappola",
+   "cost": {
+    "Botanico": 1,
+    "Meccanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una creatura attacca questa lane: il suo controllore perde 2 vita o scarta una carta, a sua scelta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Fucile",
+   "kind": "Magia oggetto",
+   "cost": {
+    "Sangue": 1,
+    "Meccanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Distribuisci 3 danni fra creature e giocatori.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Lettera di guerra",
+   "kind": "Magia oggetto",
+   "cost": {
+    "Mente": 2,
+    "Luce": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Scegli una tua creatura. Cerca nel mazzo un’altra creatura con un tipo in comune e mettila nella stessa lane, senza mal d’evocazione. A fine turno rimescola nel mazzo lei e questa carta.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Vaso della memoria",
+   "kind": "Magia reliquia",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Paga 3 mana: subisci 2 danni, sacrifica questa carta e crea un Ricordo.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Scorta di armi",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Luce": 2,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Entra con 3 counter Arma. Una volta per turno, togli 1 counter Arma: una creatura ottiene +1 attacco.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Globo di luce",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Luce": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Paga 2 Luce: crea un Guerriero di luce.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Moltiplicatore fecale",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Meccanico": 2,
+    "Generico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una tua creatura muore: raddoppia i tuoi Escrementi.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Armi sepolte",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Meccanico": 1,
+    "Botanico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Quando una tua creatura muore o viene esiliata: aggiungi 1 counter Arma. Togli 1 counter Arma e subisci 1 danno: una creatura ha +1/+1 fino a fine turno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Nequidditas",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Mente": 2,
+    "Generico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Sacrifica questa carta: la tua vita diventa 1, l’avversario sacrifica tutte le sue creature e tu espandi la conoscenza.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Pacco di risorse",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Generico": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Sacrifica questa carta, solo se in questo turno è morta una tua creatura: crea un Vino, una Focaccia e delle Munizioni.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Testata nucleare",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Sangue": 1,
+    "Meccanico": 1,
+    "Botanico": 1,
+    "Generico": 5
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "All’inizio del tuo prossimo turno: inizia la Nuclearizzazione.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Mimic di ferro",
+   "kind": "Magia reliquia",
+   "cost": {
+    "Meccanico": 3
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Rimescola questa carta nel mazzo: ottieni 1 ingranaggio per ogni creatura in campo. Quando la ripeschi, ti fa 1 danno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Pioggia di coltelli",
+   "kind": "Incantesimo",
+   "cost": {
+    "Sangue": 1,
+    "Meccanico": 1,
+    "Generico": 1
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Dura 3 turni. All’inizio di ognuno le creature scoperte qui subiscono 1 danno.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Trombe di guerra",
+   "kind": "Incantesimo",
+   "cost": {
+    "Meccanico": 1,
+    "Luce": 1,
+    "Generico": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Dura 3 turni. Vale su tutti i Terreni: tutte le creature hanno +1 attacco.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Nessuna redenzione",
+   "kind": "Incantesimo",
+   "cost": {
+    "Sangue": 2
+   },
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": false,
+   "testo": "Dura 3 turni. Le creature e le Strutture qui non possono essere curate né ottenere vita.",
+   "alias": [],
+   "stato": "definitiva",
+   "edizione": 2
+  },
+  {
+   "name": "Ricordo",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Quando peschi una carta, puoi sacrificarlo: pesca una carta e puoi rimettere nel mazzo un Vaso della memoria dal tuo cimitero.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Muffa",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token",
+   "difensiva": false,
+   "testo": "All’inizio del tuo turno, se ci sono altre creature in questa lane, ti fa 1 danno.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Bibbia",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Sacrificala: Osserva 3 e ottieni 2 vita.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Guerriero di luce",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Guerriero",
+   "difensiva": false,
+   "testo": "Rinforzo.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Minighast",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Fantasma",
+   "difensiva": false,
+   "testo": "Trascendenza. Liminale.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Escremento",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Sacrificalo: 1 danno a una creatura.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Contenitore di vegechiodi",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Sacrificalo e perdi 1 vita: ottieni 1 vegetale e 1 ingranaggio.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Incubo",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 3,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Incubo",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Polvere",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Nessun effetto.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Capra depressa verde",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 1,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Animale",
+   "difensiva": false,
+   "testo": "",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Mortaio",
+   "kind": "Struttura",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": true,
+   "testo": "Difensiva. Se copre una creatura, una volta per turno: 3 danni a una creatura. Upgrade 6: Testata biologica.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Testata biologica",
+   "kind": "Struttura",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "",
+   "difensiva": true,
+   "testo": "Difensiva. Se copre una creatura, una volta per turno: 5 danni a una creatura. Quando viene distrutta: inizia la Nuclearizzazione.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Vino",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Sacrificalo e perdi 1 vita: metti in cima al mazzo una reliquia dal tuo cimitero.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Focaccia",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Sacrificala ed esilia una carta dalla tua mano: ottieni vita pari al suo attacco.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Munizioni",
+   "kind": "Magia oggetto",
+   "cost": {},
+   "atk": 0,
+   "hp": 0,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token reliquia",
+   "difensiva": false,
+   "testo": "Sacrificale e scarta una carta: una creatura ha +X/+X fino a fine turno, dove X è il costo della carta scartata.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
+  },
+  {
+   "name": "Mostruosità",
+   "kind": "Creatura",
+   "cost": {},
+   "atk": 0,
+   "hp": 1,
+   "produzione": {},
+   "slot_struttura": 0,
+   "sottotipo": "Token Mostruosità",
+   "difensiva": false,
+   "testo": "All’inizio del tuo turno ti fa 1 danno.",
+   "alias": [],
+   "stato": "token/forma",
+   "edizione": 2
   }
  ]
 }

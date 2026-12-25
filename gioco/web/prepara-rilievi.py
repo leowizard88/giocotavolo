@@ -99,7 +99,7 @@ def main():
     ordine = ("Sangue", "Luce", "Meccanico", "Mente", "Botanico")
     colori = {c["name"]: next((e for e in ordine if e in {**c["cost"], **c["produzione"]}), "Generico") for c in elenco}
     (QUI / "src/dati/carte.json").write_text(json.dumps(
-        {c["name"]: {"e": colori[c["name"]], **({"l": 1} if "Leggendaria" in c["testo"] else {})} for c in elenco},
+        {c["name"]: {"e": colori[c["name"]], **({"l": 1} if "Leggendaria" in c["sottotipo"] or c["testo"].startswith("Leggendaria") else {})} for c in elenco},
         ensure_ascii=False, separators=(",", ":")))
     (QUI / "src/dati/rilievi.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(len(out), "rilievi;", sum(r["s"] for r in out.values()), "figure che escono dalla cornice")

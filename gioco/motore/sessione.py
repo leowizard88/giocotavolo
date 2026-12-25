@@ -25,7 +25,7 @@ from paesaggio.impronta import impronta
 from paesaggio.regole import abilita, campo, keyword
 from paesaggio.regole.combattimento import COSTO_EDUCAZIONE, attaccano_prima, difensori_possibili
 from paesaggio.regole.pila import finestra_fine_fase
-from paesaggio.regole.preparazione import Esito, controlla_fine, valida_mazzo
+from paesaggio.regole.preparazione import Esito, controlla_fine, non_perde, valida_mazzo
 from paesaggio.regole.mana import puo_pagare
 from paesaggio.regole.turno import COSTO_PESCA, FASI, chiudi_turno, inizia_turno, svolgi_fase
 from paesaggio.stato import CreaturaInCampo, Partita
@@ -177,6 +177,18 @@ TEMI = {
                                "scarta": "L'avversario scarta una carta a caso"}),
     "trappola": ("Scegli una trappola", {}),
     "vegetali": ("Paghi 1 vegetale per pescare una carta?", {1: "Paga e pesca", 0: "Non pagare"}),
+    "angeli": ("Fai 1 danno alla creatura per ottenere 1 ingranaggio e 1 vita?", {True: "Fai 1 danno", False: "Lascia stare"}),
+    "cibo": ("Quale reliquia crei?", {}),
+    "danno_nemico": ("A quale creatura fai danno?", {}),
+    "danno_sparso": ("A chi fai 1 danno?", {}),
+    "colpi_sparsi": ("Quale Struttura prende 1 colpo?", {}),
+    "omino": ("Quale Omino prende +1 attacco?", {}),
+    "ricordo": ("Sacrifichi il Ricordo per pescare un'altra carta?", {True: "Sacrifica e pesca", False: "Tienilo"}),
+    "vaso": ("Rimetti nel mazzo un Vaso della memoria dal tuo cimitero?", {True: "Rimettilo", False: "Lascialo lì"}),
+    "sospende_la_sua": ("Quale tua creatura Sospendi per 2 turni?", {}),
+    "tipo": ("Quale tipo acquisisce Follia e +2 attacco?", {}),
+    "vita_o_scarta": ("Mina di rose: scegli", {"vita": "Perdi 2 vita", "scarta": "Scarta una carta"}),
+    "vita_per_vegetale": ("Paghi 2 vita per ottenere 1 vegetale?", {True: "Paga 2 vita", False: "Non pagare"}),
     "zorakren": ("Quale creatura coperta fai uscire?", {None: "Nessuna"}),
 }
 
@@ -224,7 +236,28 @@ def _vista_creatura(p, cr, nascosta):
     return {"uid": cr.uid, "nome": cr.carta.nome, "g": cr.controllore, "lane": cr.lane, "attacco": campo.attacco(cr),
             "vita": max(0, vm - cr.danno), "vita_massima": vm, "base": [cr.carta.attacco, cr.carta.vita],
             "keyword": _keyword(cr), "stati": sorted(cr.stati), "counter": {k: v for k, v in cr.counter.items() if v},
-            "mal": cr.mal_evocazione, "coperta_da": cr.coperta_da, "token": cr.token}
+            "mal": cr.mal_evocazione, "coperta_da": cr.coperta_da, "token": cr.token,
+            **({"conteggio": list(cr.dati["conteggio"])} if cr.dati.get("conteggio") else {})}
+
+
+def _stati_giocatore(p, g):
+    """Ciò che resta attivo su un giocatore senza una carta in campo che lo mostri (7.52, 7.56, 1.2)."""
+    e, out = p.effetti, []
+    if g in e.get("radiazioni", ()):
+        out.append({"tipo": "radiazioni"})
+    if non_perde(p, g):
+        out.append({"tipo": "non_perde"})
+    if e.get("nascere", {}).get(g):
+        out.append({"tipo": "nascere", "n": e["nascere"][g]})
+    return out + [{"tipo": "temporalizzata", "carta": nome, "n": n} for h, nome, n in e.get("temporalizzate", ()) if h == g]
+
+
+def _nucleare(p):
+    """7.57: i turni che restano, compreso quello in corso; `attiva` è falso nel turno in cui è stata accesa."""
+    n = p.effetti.get("nucleare")
+    if n is None or p.turno > n["fino"]:
+        return None
+    return {"attiva": p.turno >= n["dal"], "turni": n["fino"] - max(p.turno, n["dal"]) + 1}
 
 
 def _vista_giocatore(p, gio, per):
@@ -252,6 +285,7 @@ def _vista_giocatore(p, gio, per):
          "vegetali": [gio.vegetali, p.capacita(gio.idx, "vegetali")],
          "ingranaggi": [gio.ingranaggi, p.capacita(gio.idx, "ingranaggi")], "conoscenza": gio.conoscenza,
          "spostamento_usato": gio.spostamento_usato, "terreno_giocato": gio.terreno_giocato, "lane": lane,
+         "stati": _stati_giocatore(p, gio.idx),
          "reliquiario": [{"uid": o.uid, "nome": o.carta.nome, "counter": {k: n for k, n in getattr(o, "counter", {}).items() if n}}
                       for o in gio.reliquiario]}
     if mia:
@@ -420,7 +454,7 @@ class Sessione:
         p = self.p
         return {"io": g, "turno": p.turno, "fase": p.fase, "di_turno": p.giocatore_di_turno, "primo": p.primo,
                 "giocatori": [_vista_giocatore(p, x, g) for x in p.giocatori],
-                "sempre": self.sempre.get(g, False),
+                "sempre": self.sempre.get(g, False), "nucleare": _nucleare(p),
                 "pila": [{"carta": None if v.g != g and _nascosto(v.dati.get("fonte_oggetto")) else _nome(v), "g": v.g,
                           "tipo": v.tipo, "annullata": v.annullata, "uid": _uid(v.dati.get("fonte_oggetto"))}
                          for v in p.pila]}
@@ -470,6 +504,10 @@ class Sessione:
         testi = TEMI.get(tema, ("", {}))[1]
         if (o is None or isinstance(o, (str, int))) and o in testi:
             return {"testo": testi[o]}
+        if isinstance(o, tuple) and len(o) == 2 and o[0] == "g":       # un giocatore fra i bersagli possibili
+            return {"testo": "Tu" if o[1] == g else "L'avversario", "giocatore": o[1]}
+        if isinstance(o, str) and o in self.carte:                     # una carta da creare
+            return {"testo": o, "carta": o}
         d = _descrivi_opzione(p, o)
         if tema == "giocatore" and isinstance(o, int):
             d = {"testo": "Tu" if o == g else "L'avversario", "giocatore": o}
@@ -715,6 +753,8 @@ class Sessione:
     def _extra(self, p, x):
         if x is None or isinstance(x, bool):
             return [{"testo": "Paga anche il costo in più"}] if x else None
+        if isinstance(x, int):                                         # una X pagata in vita
+            return [{"testo": f"{x} vita"}]
         if isinstance(x, tuple) and x and x[0] == "uid":
             o = p.trova(x[1])
             return [{"uid": x[1], "nome": _nome(o)}]

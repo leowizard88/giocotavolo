@@ -417,6 +417,78 @@ def accordo(p, strumento, note, t=0.0, durata=0.8, v=-12, attacco=0.08, rilascio
         p.metti(x, t, v, largo * (2 * i / max(1, len(note) - 1) - 1) if len(note) > 1 else 0, sala)
 
 
+# --- bustine: stagnola vera, vicina, poi lo scoppio di luce ---
+@suono(-27, 1, 1.4)
+def compra(p, v):
+    p.metti(kit("money/money-coins-pour", 1.12, .8, .3), 0, -4, -.15, .1, .1)
+    p.metti(kit("foley/foley-plastic-slide", .9), .42, -5, .15, .06, .14)
+    arpeggio(p, "harp", ["D5", "A5"], .3, .09, -12, .8, .2)
+
+
+@suono(-28, 3, 0.7)
+def stagnola(p, v):
+    r = scegli([1, .86, 1.15], v)
+    p.metti(kit("foley/foley-plastic-touch", r), 0, -2, -.1, .03, .12)
+    p.metti(kit("foley/foley-plastic-slide", r * 1.1, .3, .12), .03, -5, .1, .04, .12)
+
+
+@suono(-26, 6, 0.32)
+def strappo(p, v):
+    c = p.caso
+    for nome, lungo, forte in (("everyday-props/props-tape", .16, -2), ("foley/foley-plastic-slide", .14, -5), ("foley/foley-paper-slide", .1, -9)):
+        x = kit(nome)
+        i = int(c.uniform(.06, .5) * max(1, len(x) - lungo * SR))
+        g = intona(x[i:i + int(lungo * SR)], c.uniform(1.0, 1.45))
+        g = sfuma(alto(g, 700), .002, .05)
+        p.metti(g / (np.abs(g).max() + 1e-9) * .5, c.uniform(0, .02), forte, c.uniform(-.2, .2), .03, .1)
+
+
+@suono(-22, 1, 2.6)
+def bustina_aperta(p, v):
+    p.metti(alto(kit("everyday-props/props-tape", 1.3, .3, .1), 600), 0, -3, .1, .06, .12)
+    p.metti(kit("foley/foley-plastic-slide", 1.25), .1, -3, .2, .08, .12)
+    p.metti(vento(p.caso, 1.1, 300, 3200, 1.4, (.4, 1.6)), .12, -9, 0, .3)
+    p.metti(kit("booms-and-bass/boom-hit-soft"), .2, -10, 0, .2)
+    p.metti(timpano("D2", 1.2, .7, 3), .2, -10, 0, .35)
+    accordo(p, "violins", ["D5", "A5"], .22, 1.3, -18, .2, .9, .5, .5)
+    arpeggio(p, "harp", ["D4", "A4", "D5", "Fs5", "A5", "D6"], .24, .05, -8, 1.3, .6)
+    p.metti(kit("shimmers/shimmer-medium-soft"), .25, -16, 0, .4)
+
+
+@suono(-28, 3, 0.7)
+def gira(p, v):
+    r = scegli([1, 1.09, .93], v)
+    p.metti(kit("appear-and-vanish/appear-flip-quick", r), 0, -7, -.1, .05, .1)
+    p.metti(kit("foley/foley-card-touch", .9 * r), .16, -1, .08, .04, .14)
+    p.metti(vero("Cajon/Cajon_hit1_mp_rr2", 1.7 * r, .08, .05), .16, -9, .08, .03, .14)
+
+
+@suono(-24, 1, 2.6)
+def gira_rara(p, v):
+    p.metti(kit("foley/foley-card-touch", .85), .16, -3, 0, .06, .14)
+    arpeggio(p, "harp", ["D4", "Fs4", "A4", "D5", "Fs5"], .14, .055, -5, 1.4, .6)
+    p.metti(nota("glockenspiel", "A5", 1.2), .44, -11, .1, .45)
+    accordo(p, "violins", ["Fs4", "A4", "D5"], .16, 1.2, -17, .15, .9, .5, .5)
+
+
+@suono(-19, 1, 4.6)
+def gira_leggendaria(p, v):
+    p.metti(vento(p.caso, .9, 200, 2600, 1.3, (1.8, .4)), 0, -8, 0, .3)
+    rullo = vero("Suspended Cymbal 1/susCymb1_cresc_1.5s", 1, 1.0, .05)
+    p.metti(rullo * np.linspace(.2, 1, len(rullo)), 0, -11, 0, .3)
+    t = .92
+    p.metti(vero("Bass Drum 1/BDrumNew_hit_v7_rr1_Sum", 1, 1.4, .8), t, -4, 0, .35)
+    p.metti(timpano("D2", 1.8, 1.0, 4), t, -4, 0, .35)
+    for i, n in enumerate(["D3", "A3", "D4", "Fs4"]):
+        p.metti(nota("horn", n, 1.7, .02, .7), t, -8, (-.4, .4, -.2, .2)[i], .5)
+    p.metti(nota("trombone", "D3", 1.6, .015, .6), t, -9, 0, .4)
+    p.metti(nota("trumpet", "A4", 1.4, .02, .5), t + .02, -11, .2, .5)
+    accordo(p, "violins", ["D5", "Fs5", "A5"], t, 2.0, -11, .05, 1.3, .5, .55, "-f")
+    p.metti(suonato("campane-forti", "D4", 3.0, .0008, 1.6), t, -8, 0, .5)
+    arpeggio(p, "harp", ["D4", "A4", "D5", "Fs5", "A5", "D6", "Fs6", "A6"], t + .1, .06, -8, 1.5, .7)
+    p.metti(kit("shimmers/shimmer-long-sparkle"), t + .15, -14, 0, .45)
+
+
 # --- tavolo e carte: vicini, asciutti, fisici ---
 @suono(-31, 3, 0.5)
 def tocco(p, v):

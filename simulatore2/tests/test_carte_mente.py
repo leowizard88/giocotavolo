@@ -2,6 +2,7 @@
 import pytest
 
 import paesaggio.carte.botanico  # noqa: F401
+import paesaggio.carte.luce  # noqa: F401
 import paesaggio.carte.mente  # noqa: F401
 from aiuti import CARTE, partita_vuota, viaggia
 from paesaggio.errori import AzioneIllegale
@@ -572,6 +573,55 @@ def test_porta_sul_futuro_con_il_mazzo_finito_vinci():
     from paesaggio.regole.preparazione import controlla_fine
     esito = controlla_fine(p)
     assert esito.vincitore == 0 and "1.2" in esito.motivo
+
+
+@pytest.mark.parametrize("restano,pesche", [(1, 1), (1, 2), (2, 3), (1, 3), (0, 1)])
+@pytest.mark.parametrize("g", [0, 1])
+def test_porta_sul_futuro_vince_anche_se_un_effetto_fa_pescare_piu_carte_di_quelle_rimaste(g, restano, pesche):
+    """1.2 e 1.11: il mazzo finisce prima della pesca impossibile, e il testo della carta vince sulla regola."""
+    from paesaggio.regole.preparazione import controlla_fine, pesca
+    p = base(); p.giocatore_di_turno = g
+    reliquia(p, g, "Porta sul futuro")
+    p.giocatori[g].mazzo, p.giocatori[1 - g].mazzo = [CARTE["Maiale"]] * restano, [CARTE["Maiale"]] * 5
+    pesca(p, g, pesche)
+    assert controlla_fine(p).vincitore == g and "1.2" in p.esito.motivo
+
+
+def test_2_6_porta_sul_futuro_vince_pescando_a_pagamento_l_ultima_carta():
+    from paesaggio.azioni import Azione, applica
+    p = base()
+    reliquia(p, 0, "Porta sul futuro")
+    p.giocatori[0].mazzo, p.fase = [CARTE["Maiale"]], "secondaria"
+    aggiungi_mana(p, 0, {"Generico": 4})
+    applica(p, Azione("pesca_pagata"))
+    assert p.esito is not None and p.esito.vincitore == 0
+
+
+def test_porta_sul_futuro_vince_anche_se_un_altra_carta_mi_farebbe_perdere_ma_non_posso():
+    """Fuga di Morath ferma la sconfitta di Angelus Novus, non la vittoria della Porta."""
+    from paesaggio.regole.preparazione import controlla_fine
+    p = base()
+    p.metti_creatura(0, 0, CARTE["Angelus Novus"])
+    reliquia(p, 0, "Porta sul futuro")
+    p.effetti["non_perde"], p.esito = {0: p.turno}, None
+    p.giocatori[0].vita, p.giocatori[0].mazzo = 20, [CARTE["Maiale"]]
+    assert controlla_fine(p) is None
+    p.giocatori[0].mazzo = []
+    assert controlla_fine(p).vincitore == 0
+    p.esito, p.effetti["non_perde"] = None, {1: p.turno}      # al contrario: l'avversario non può perdere, io sì
+    assert controlla_fine(p).vincitore == 1
+
+
+def test_senza_porta_o_con_la_porta_dell_avversario_la_pesca_impossibile_fa_perdere():
+    from paesaggio.regole.preparazione import pesca
+    for porta in (None, 1):
+        p = base()
+        if porta is not None:
+            p.giocatore_di_turno = porta
+            reliquia(p, porta, "Porta sul futuro")
+        p.giocatori[0].mazzo, p.giocatori[1].mazzo = [CARTE["Maiale"]], [CARTE["Maiale"]] * 5
+        pesca(p, 0, 2)
+        assert p.esito.vincitore == 1 and "1.11" in p.esito.motivo
 
 
 def test_porta_sul_futuro_con_il_mazzo_non_finito_non_vinci():

@@ -2,6 +2,7 @@
 // e una luce che si accende quando una creatura ci si ripara dentro.
 import { ala, adesivo, asta, blocco, bocca, buio, C, catena, condotto, cono, cordone, corona, cristallo, due, erbetta, falde, finestra, foglia, fumo, gira, goccia, libro, macchia, massa, mattone, merli, misto, muro, omarino, PI, pietruzze, poligono, porta, rampicante, rovo, S, sagoma, scala, sguardo, tondo, tornito, torre, tratto, tubo, VIVA } from './cantiere.js';
 import { STRUTTURE_NUOVE } from './strutture-nuove.js';
+import { STRUTTURE_MORATH } from './strutture-morath.js';
 
 const casa = (m) => m.osso('corpo', 'radice', [0, 0, 0], 'corpo');
 const nel = (m, o, fn) => m.su(o, () => fn(m));
@@ -154,4 +155,4 @@ const VECCHIE = {
       const L = { c: '#2c2834', b: '#5a5266', mat: 'legno' }; m.metti(tubo([[0.46, 0, 0.10], [0.44, 0.40, 0.10], [0.50, 0.80, 0.10], [0.44, 1.14, 0.10]], 0.055, 0.018), L); [[[0.45, 0.46, 0.1], [0.62, 0.66, 0.14], [0.66, 0.92, 0.12]], [[0.48, 0.66, 0.1], [0.34, 0.84, 0.14], [0.32, 1.02, 0.16]], [[0.49, 0.82, 0.1], [0.62, 1.00, 0.06], [0.72, 1.20, 0.06]], [[0.62, 0.68, 0.14], [0.74, 0.76, 0.18]], [[0.47, 0.98, 0.1], [0.38, 1.16, 0.08], [0.40, 1.30, 0.08]]].forEach((P) => m.metti(tubo(P, 0.028, 0.007), L)); [[0.30, 0.44, 0.1], [0.58, 0.46, -0.12]].forEach(([x, z, r]) => { m.metti(sagoma(poligono([[-0.075, 0], [0.075, 0], [0.075, 0.13], [0.04, 0.19], [-0.04, 0.19], [-0.075, 0.13]]), 0.035, 0.012), { t: [x, 0, z], r: [-0.08, r, r], c: '#7a8090', b: '#c8ccd8', mat: 'pietra' }); tacca(m, x, z); }); erbetta(m, [[-0.46, 0.30, 1.1], [0.16, 0.42], [0.70, 0.36]], { c: ['#5a6a68', '#a8b8a8'] }); });
     function tacca(m, x, z) { m.metti(mattone(0.012, 0.07, 0.01, { sm: 0.002 }), { t: [x, 0.12, z + 0.032], c: '#4a4c5a' }); m.metti(mattone(0.05, 0.012, 0.01, { sm: 0.002 }), { t: [x, 0.132, z + 0.032], c: '#4a4c5a' }); } m.osso('fantasma', 'corpo', [0.12, 0.30, 0.52], 'galla', { k: 0 }); m.su('fantasma', () => { m.metti(tornito([[0.09, -0.10], [0.105, -0.06], [0.10, 0.06], [0.07, 0.13], [0.001, 0.155]], { seg: 14, lobi: 5, fondo: 0.08 }), { t: [0.12, 0.32, 0.52], c: '#c8dcf0', b: '#ffffff', luce: 0.45, vento: 0.4 }); due((s) => m.metti(massa({ liv: 1, bozzi: 0 }), { t: [0.12 + s * 0.035, 0.38, 0.605], s: [0.014, 0.02, 0.01], c: '#241c28' })); m.metti(massa({ liv: 1, bozzi: 0 }), { t: [0.12, 0.335, 0.618], s: [0.012, 0.016, 0.008], c: '#241c28' }); }); } },
 };
-export const STRUTTURE = { ...VECCHIE, ...STRUTTURE_NUOVE };
+export const STRUTTURE = { ...VECCHIE, ...STRUTTURE_NUOVE, ...STRUTTURE_MORATH };

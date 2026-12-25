@@ -18,7 +18,7 @@ function zip(file) {
   return new Blob([...pezzi, ...indice, new Uint8Array(f.buffer)]);
 }
 async function opzioniPython(base) {
-  const o = { indexURL: base + 'pyodide/' };
+  const o = { indexURL: base + 'pyodide/', ...self.PYODIDE };      // PYODIDE: solo nel file unico, che porta tutto con sé
   if (typeof __PACCHI__ !== 'undefined' && __PACCHI__) o.stdLibURL = URL.createObjectURL(zip(await fetch(base + 'pyodide/libreria.json').then((r) => r.json())));
   return o;
 }

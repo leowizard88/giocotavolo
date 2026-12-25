@@ -28,6 +28,14 @@ Se la build dice «Could not detect a directory containing static files», la ca
 2. Aggiungi una voce di tipo **Secret** con nome `CHIAVE_ELENCO` e come valore una frase lunga inventata da te. Non scriverla nel codice né in chat.
 3. Apri la pagina e scrivi la chiave. Senza quella voce la pagina non esiste.
 
+## Accendere i codici da riscattare
+
+Nella schermata Espansioni si può riscattare un codice. I codici validi stanno solo su Cloudflare: senza questa voce ogni codice risponde «Questo codice non esiste».
+
+1. Apri il progetto `paesaggio`, poi **Settings**, poi **Variables and Secrets**.
+2. Aggiungi una voce di tipo **Secret** con nome `CODICI`. Il valore è un elenco in JSON: a sinistra il codice in maiuscolo, a destra l'effetto, che può essere `infiniti` (rubini infiniti) oppure `zero` (i rubini tornano a zero). Per esempio `{"UN-CODICE-LUNGO":"infiniti","UN-ALTRO-CODICE":"zero"}`.
+3. Scegli codici lunghi e difficili da indovinare: chiunque abbia un account può provarli, 20 volte all'ora. Non scriverli nel codice né in chat.
+
 ## Che cosa conserva
 
 * Il nome, il giorno in cui è nato l'account, i mazzi salvati e un'impronta con sale della chiave ricavata dalla password. La password non lascia il computer di chi gioca, e non si chiede l'email.

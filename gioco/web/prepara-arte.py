@@ -1,7 +1,7 @@
 """Prepara le illustrazioni per il gioco web: due misure per carta e il punto focale di ognuna (src/dati/arte.json).
 
 `python3 prepara-arte.py` dalla cartella gioco/web. I punti corretti a occhio stanno in src/dati/fuochi.json e vincono
-su quelli calcolati."""
+su quelli calcolati: [x, y], oppure [x, y, alto, basso]."""
 import json
 import re
 import unicodedata
@@ -55,14 +55,17 @@ def main():
         img = Image.open(f).convert("RGB")
         x, y, su, giu = fuoco(img)
         if nome in a_mano:
-            x, y = a_mano[nome]
+            x, y, su, giu = (*a_mano[nome], su, giu)[:2] + tuple(a_mano[nome][2:] or (su, giu))
         out[nome] = {"f": s, "w": img.width, "h": img.height, "x": x, "y": y, "su": su, "giu": giu}
-        for k, lato in (("g", 640), ("p", 300)):
+        for k, lato in (("g", 1280 if nome.endswith("★") else 640), ("p", 300)):      # ★: varianti a tutta carta
             d = USCITA / f"{s}.{k}.webp"
             if not d.exists() or d.stat().st_mtime < f.stat().st_mtime:
                 q = img.copy()
                 q.thumbnail((lato if img.height >= img.width else 10 ** 4, lato * 4 // 3 if img.height >= img.width else lato * 3 // 4), Image.LANCZOS)
-                q.save(d, quality=84, method=5)
+                if q.size == img.size and f.suffix == ".webp":                       # già della misura giusta: non si ricomprime
+                    d.write_bytes(f.read_bytes())
+                else:
+                    q.save(d, quality=84, method=5)
     (QUI / "src/dati/arte.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     storte = [(n, v["x"], v["y"]) for n, v in out.items() if abs(v["x"] - 0.5) > 0.06]
     print(len(out), "illustrazioni;", len(storte), "decentrate", storte[:60])

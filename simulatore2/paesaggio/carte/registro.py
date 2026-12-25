@@ -10,7 +10,7 @@ from ..errori import CartaNonImplementata
 from ..eventi import DOPO_EVENTO, FORNITORI, Innesco
 from ..regole.combattimento import innesca_trappole
 from ..regole.mana import CURE_INVERTITE
-from ..regole.preparazione import CONDIZIONI_TESTO
+from ..regole.preparazione import CONDIZIONI_TESTO, non_perde
 
 _EFFETTI = {}          # nome registrato -> EffettiCarta
 
@@ -79,6 +79,10 @@ class EffettiCarta:
                                                           # effetto già cominciato: non sono l'Innesco scritto sulla carta
     anche_coperta: bool = False                           # 4.21: i suoi inneschi parlano della copertura e valgono anche
                                                           # quando la creatura è coperta
+    continui_da_coperta: bool = False                     # i suoi effetti continui, che toccano solo lei, valgono da coperta
+    temporalizza: int = 0                                 # 7.52
+    tolto: object = None                                  # (p, terreno, distrutto): un Terreno distrutto o sostituito
+    promessa: object = None                               # (p, struttura, creatura coperta) -> quanto vale restare lì, per l'IA
     gioca_con: object = None                              # (possibili, esegui): un modo in più di giocare una carta dalla
                                                           # mano finché questa è in campo (vedi azioni.py)
 
@@ -198,6 +202,8 @@ def e_innesco(carta, momento):
     e = _EFFETTI[carta.nome]
     if momento in e.fuori_pila or carta.tipo == "Magia trappola":
         return False
+    if carta.edizione == 2:                                # 8.20: ogni "Quando..." è un Innesco
+        return True
     return bool(_MOMENTI[momento].search(carta.testo)) if momento in _MOMENTI else "Innesco —" in carta.testo
 
 
@@ -227,15 +233,25 @@ def _fornitore_carte(p, evento):
     tipo = evento.tipo
     for o in _oggetti_in_campo(p):
         e = _EFFETTI.get(o.carta.nome)
-        if e is None or _tace(o, e) and tipo not in e.fuori_pila:
+        if e is None or _tace(o, e) and tipo not in e.fuori_pila or o.dati.get("senza_effetti"):
             continue
         f = e.inneschi.get(tipo)
         if f is not None:                                 # una trappola coperta ascolta, poi decide se rivelarsi
             risultato.append((o.controllore, _innesco(f, tipo, o, evento)))
         if tipo in LASCIA_CAMPO and "lascia_campo" in e.inneschi:
             risultato.append((o.controllore, _innesco(e.inneschi["lascia_campo"], "lascia_campo", o, evento)))
+        if "morte" in e.inneschi and (tipo == "creatura_al_cimitero" or tipo == "creatura_esiliata" and evento.dati.get("morta")):
+            risultato.append((o.controllore, _innesco(e.inneschi["morte"], "morte", o, evento)))
+    if tipo in ("terreno_rimosso", "terreno_sostituito"):
+        t = evento.dati["terreno" if tipo == "terreno_rimosso" else "vecchio"]
+        f, distrutto = getattr(_EFFETTI.get(t.carta.nome), "tolto", None), evento.dati.get("distrutto", False)
+        if f is not None:
+            risultato.append((t.controllore, lambda p, ev: f(p, t, distrutto)))
     cr = evento.dati.get("creatura")
-    if cr is not None and tipo in ("creatura_entrata", "creatura_al_cimitero"):
+    if cr is not None and cr.dati.get("senza_effetti"):
+        cr = None
+    if cr is not None and (tipo in ("creatura_entrata", "creatura_al_cimitero")
+                           or tipo == "creatura_esiliata" and evento.dati.get("morta")):
         e, momento = _EFFETTI.get(cr.carta.nome), "entra" if tipo == "creatura_entrata" else "muore"
         f = getattr(e, momento, None)
         if f is not None:
@@ -306,8 +322,8 @@ def _vittoria_da_testo(p):
         e = _EFFETTI.get(o.carta.nome)
         if e is not None and e.vittoria is not None and not _tace(o, e):
             esito = e.vittoria(p, o)
-            if esito is not None:
-                return esito
+            if esito is not None and not (esito.vincitore is not None and non_perde(p, 1 - esito.vincitore)):
+                return esito                               # chi non può perdere non ferma le altre condizioni
     return None
 
 
@@ -318,11 +334,13 @@ def ricalcola_continui(p):
     for cr in creature:
         cr.dati["aura_attacco"] = cr.dati["aura_vita"] = 0
         cr.dati["keyword_aura"] = set()
+        cr.dati.pop("keyword_tolte", None)
     for o in _oggetti_in_campo(p):
         e = _EFFETTI.get(o.carta.nome)
         if e is None or not e.continui or _e_trappola_coperta(o):
             continue
-        if getattr(o, "coperta_da", None) is not None:       # una creatura coperta non ha effetti continui
+        coperta = getattr(o, "coperta_da", None) is not None and not e.continui_da_coperta
+        if coperta or o.dati.get("senza_effetti"):         # 4.21: una creatura coperta non ha effetti continui
             continue
         for mod in e.continui:
             for cr in creature:
@@ -334,6 +352,8 @@ def ricalcola_continui(p):
                 cr.dati["aura_attacco"] += r.get("attacco", 0)
                 cr.dati["aura_vita"] += r.get("vita", 0)
                 cr.dati["keyword_aura"] |= set(r.get("keyword", ()))
+                if "togli" in r:
+                    cr.dati.setdefault("keyword_tolte", set()).update(r["togli"])
 
 
 def _cure_invertite(p, g, fonte):

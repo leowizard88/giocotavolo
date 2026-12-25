@@ -701,22 +701,22 @@ def test_omino_obeso_conserva_1_mana_fino_alla_produzione_e_alla_morte_ferisce()
     assert p.giocatori[1].vita == 21
 
 
-def test_evolving_machine_esperienza_counter_e_upgrade():
+def test_evolving_machine_ogni_4_volte_counter_e_upgrade():
     p = base()
     m = crea(p, 0, 0, "G.R. Evolving Machine 0.1")
     for _ in range(3):
         emetti(p, Evento("attacco_dichiarato", {"attaccante": m, "lane": 0, "sorpassare": False, "attacco": None}))
-    assert m.dati["esperienza"] == 75 and m.attacco_perm == 0
+    assert m.dati["conteggio"] == (3, 4) and m.attacco_perm == 0
     with pytest.raises(AzioneIllegale):
         abilita.usa_attivata(p, 0, m, "upgrade")
     emetti(p, Evento("difensore_scelto", {"difensore": m, "attaccante": None}))
-    assert m.attacco_perm == 1 and m.vita_perm == 1 and m.dati["esperienza"] == 0
+    assert m.attacco_perm == 1 and m.vita_perm == 1 and m.dati["conteggio"] == (0, 4)
     p.giocatori[0].ingranaggi = 10
     abilita.usa_attivata(p, 0, m, "upgrade"); risolvi_cima(p)
     assert m.carta.nome == "G.R. Evolving Machine 0.2" and m.attacco_perm == 1
 
 
-def test_evolving_machine_0_2_guadagna_il_20_per_cento_e_poi_diventa_perfect():
+def test_evolving_machine_0_2_ogni_5_volte_e_poi_diventa_perfect():
     p = base()
     m = crea(p, 0, 0, "G.R. Evolving Machine 0.2")
     for _ in range(5):
@@ -889,6 +889,18 @@ def test_plasmic_diventa_copia_di_un_altra_creatura_scoperta_pagando_costo_piu_2
     assert pl.carta.nome == "Maiale"
 
 
+def test_plasmic_propone_solo_le_proprie_creature_scoperte_che_puo_pagare():
+    from paesaggio.azioni import applica, azioni_legali, possibile
+    p = base(); p.fase = "principale"; p.giocatore_di_turno = 0
+    pl, uomo = crea(p, 0, 0, "Plasmic"), crea(p, 0, 1, "Grande uomo verdura")
+    crea(p, 1, 0, "Maiale")
+    mana(p, 0, Botanico=1, Generico=6)
+    copie = [a for a in azioni_legali(p, 0) if a.uid == pl.uid and a.nome == "copia"]
+    assert [a.bersagli for a in copie] == [(uomo.uid,)] and possibile(p, copie[0], 0)
+    applica(p, copie[0])
+    assert pl.carta.nome == "Grande uomo verdura"
+
+
 # ---- Lotto D3 --------------------------------------------------------------------------------
 
 def test_purghe_di_porcupine_1_danno_agli_attaccanti_avversari_prima_della_difesa():
@@ -996,7 +1008,7 @@ def test_agorrare_esilia_una_magia_e_si_gioca_gratis_al_prossimo_turno():
     svolgi_combattimento(p, [DichiarazioneAttacco(a.uid, 0)], {})
     assert CARTE["Periodo"] in p.giocatori[1].esilio and CARTE["Periodo"] not in p.giocatori[1].mano
     p.turno += 1; p.giocatore_di_turno, p.fase = 1, "principale"
-    abilita.gioca_gratis_da_esilio(p, 1, CARTE["Periodo"]); risolvi_cima(p)
+    abilita.gioca_da_fuori(p, 1, CARTE["Periodo"]); risolvi_cima(p)
     assert CARTE["Periodo"] in p.giocatori[1].cimitero and len(p.giocatori[1].mano) == 2
 
 

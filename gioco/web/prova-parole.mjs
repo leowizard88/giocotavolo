@@ -1,17 +1,12 @@
-// Ogni parola chiave del catalogo ha la sua spiegazione, e nessuna spiegazione resta senza una carta che la usi.
-//   node prova-parole.mjs    (serve python3: il catalogo viene dal motore)
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { parole, SPIEGA } from './src/gioco/parole.js';
-
-const qui = fileURLToPath(new URL('../motore', import.meta.url));
-const { carte } = JSON.parse(execFileSync('python3', ['-c', 'import json, sessione; print(json.dumps(sessione.catalogo()))'], { cwd: qui, env: { ...process.env, PYTHONPATH: '../../simulatore2' }, maxBuffer: 1 << 26 }));
-const viste = new Map(); let rotte = 0;
-for (const c of carte) {
-  const p = parole(c).map((x) => x.nome); p.forEach((n) => viste.set(n, (viste.get(n) || 0) + 1));
-  for (const k of c.keyword) if (!SPIEGA[k] && k !== 'Solo difendere') { rotte++; console.log(`${c.nome}: "${k}" non è spiegata`); }
-}
-for (const stato of ['Sospesa', 'Imprigionata', 'Pacifizzata', 'Infetta', 'Depressa', 'Furiosa', 'Prione']) if (!parole({ nome: 'x', testo: '', keyword: [] }, { keyword: [], stati: [stato] }).some((x) => x.nome === stato && x.nuova)) { rotte++; console.log(`stato ${stato}: non è spiegato`); }
-for (const k of Object.keys(SPIEGA)) if (!viste.has(k) && !['Furiosa', 'Infetta', 'Imprigionata', 'Sospesa', 'Depressa', 'Pacifizzata', 'Non può difendere'].includes(k)) { rotte++; console.log(`"${k}": nessuna carta la nomina`); }
-const piene = carte.map((c) => [parole(c).length, c.nome]).sort((a, b) => b[0] - a[0]).slice(0, 4);
-console.log(`${carte.length} carte, ${viste.size} parole usate, ${rotte} da sistemare. Le più piene: ${piene.map(([n, x]) => `${x} ${n}`).join(', ')}`); process.exit(rotte ? 1 : 0);
+// Dove una carta nomina una parola chiave, quella è in grassetto.
+import { build } from 'esbuild'; import fs from 'node:fs'; import assert from 'node:assert/strict'; import path from 'node:path'; import os from 'node:os'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+const QUI = path.dirname(fileURLToPath(import.meta.url)), fuori = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'parole-')), 'p.mjs');
+await build({ stdin: { contents: "export { testoRicco } from './src/carta.js'; export { SPIEGA, parole } from './src/gioco/parole.js';", resolveDir: QUI }, bundle: true, format: 'esm', platform: 'node', outfile: fuori, loader: { '.webp': 'dataurl', '.woff2': 'empty' }, logLevel: 'error' });
+const finto = () => new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? [][Symbol.iterator] : finto()), apply: () => finto(), construct: () => finto(), set: () => true }); globalThis.document = finto(); globalThis.window ??= globalThis; globalThis.CSS ??= finto(); const { testoRicco, SPIEGA, parole } = await import(path.resolve(fuori)); fs.rmSync(fuori);
+const forme = { Infetta: 'Infett[ae]', Pacifizzata: 'Pacifizza(?:ta)?', Sospesa: 'Sospe(?:sa|nd[ei]|ndile)', Leggendaria: null, Rapida: null, Studia: null, Comitato: null, Vegetali: null, Ingranaggi: null, Conoscenza: null, Reliquia: null, 'Magia oggetto': null, Trappola: null, 'Arti oscure': 'arti oscure', Psicologia: 'psicologia', Macina: '[Mm]acina', Fede: null, Aperto: null, Incantesimo: null, 'Patto di sangue': null, Depressa: null };
+const { carte } = JSON.parse(execFileSync('python3', ['-c', 'import json, sessione; print(json.dumps(sessione.catalogo()))'], { cwd: path.join(QUI, '../motore'), env: { ...process.env, PYTHONPATH: path.join(QUI, '../../simulatore2'), PYTHONDONTWRITEBYTECODE: '1' }, maxBuffer: 1e8 })); const male = []; let viste = 0;
+for (const c of carte) { const h = testoRicco(c.testo).map((b) => b.html).join(' ').replace(/\u00ad/g, '').replace(/\u00a0/g, ' '), nudo = h.replace(/<(b|i class="kw")>.*?<\/(b|i)>/g, '§');
+  for (const k of Object.keys(SPIEGA)) { const f = k in forme ? forme[k] : k; if (!f || k === c.nome) continue; if (new RegExp(`(?<![\\p{L}])(?:${f})(?![\\p{L}])`, 'u').test(nudo)) male.push(`${c.nome}: ${k}`); viste++; } }
+assert.deepEqual(male, [], 'non in grassetto:\n' + male.join('\n'));
+for (const [n, k] of [['Lande di Golash', 'Benedetta'], ['Antivigilia del massacro', 'Temporalizza'], ['Fuga di Morath', 'Radiazioni'], ['Torre di Morath', 'Arti oscure'], ['PTSD house', 'Psicologia'], ['Espatriare', 'Sospesa']]) assert.ok(parole(carte.find((c) => c.nome === n)).some((p) => p.nome === k), `${n}: manca ${k} nell’anteprima`);
+console.log('parole: tutto bene,', viste, 'controlli');

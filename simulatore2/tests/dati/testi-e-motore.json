@@ -257,7 +257,7 @@
 "Axis 001, Macchina di Carne": {"keyword_stampate": ["Drenaggio", "Leggendaria", "Trascendenza"], "leggendaria": true},
 "Fante luriano": {"inneschi": ["difensore_scelto"]},
 "Cavaliere di Dyo": {"keyword_stampate": ["Ossessione"], "solo_keyword": true},
-"Cavaliere di Kryo": {"keyword_stampate": ["Trascendenza"], "frasi": ["Attacca solo la lane frontale", "per spostamento o controllo, ignorando l'identità di mana"]},
+"Cavaliere di Kryo": {"keyword_stampate": ["Trascendenza"], "frasi": ["Attacca solo la lane avversaria di fronte", "per spostamento o controllo, ignorando l'identità di mana"]},
 "Predicatore": {"keyword_stampate": ["Pacifizzata"], "stati_stampati": ["Pacifizzata"], "inneschi": ["entra"]},
 "Omino di cioccolata": {"inneschi": ["muore"]},
 "Omino cannuccia": {"inneschi": ["lascia", "lascia_campo"]},

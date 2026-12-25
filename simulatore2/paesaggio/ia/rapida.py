@@ -8,6 +8,7 @@ from ..errori import AzioneIllegale
 from ..esperimenti.partita import IACasuale
 from ..regole import campo
 from ..regole.combattimento import difensori_possibili
+from ..regole.keyword import ha_keyword
 from ..regole.pila import finestra_risposte
 from ..regole.preparazione import controlla_fine
 from .scelte import Copione, lane_predefinita, paga_predefinito, predefinita, scarti
@@ -144,6 +145,13 @@ class IARapida(IACasuale):
         w.scegli, w.scegli_lane, w.sceglie_pagare = scegli, scegli_lane, sceglie_pagare
 
     def valore_dopo(self, p, azione, risposte=()):
+        """Un attacco che dipende da un dado (7.46, 7.51) si prova più volte e se ne fa la media."""
+        if azione.tipo != "attacco" or not any(ha_keyword(p.trova(u), k) for u, _, _ in azione.dati for k in ("Follia", "Cieca")):
+            return self._valore_una_volta(p, azione, risposte)
+        valori = [self._valore_una_volta(p, azione, risposte) for _ in range(5)]
+        return None if None in valori else sum(valori) / len(valori)
+
+    def _valore_una_volta(self, p, azione, risposte=()):
         """Valore (dal punto di vista di g) del mondo dopo l'azione; None se le regole la vietano. `risposte`: le
         scelte da fare dentro gli effetti, le altre sono predefinite (tutte finiscono in self.provato)."""
         w = self.mondo(p)

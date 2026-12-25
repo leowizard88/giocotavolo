@@ -4,7 +4,7 @@ from .vista import Vista
 VINCITA = 1e6
 CREATURA = 1.0             # peso del corpo delle creature rispetto a un punto di vita del giocatore
 CARTA_IN_MANO = 0.6
-PESI = {"Solo difendere", "Non può difendere", "Educazione"}   # keyword che sono un peso, non un vantaggio
+PESI = {"Solo difendere", "Non può difendere", "Educazione", "Follia", "Cieca", "Pesante", "Corrotta", "Insonnia", "Scudo"}   # keyword che sono un peso, non un vantaggio
 SENZA_PREMIO = {"Comitato"}                                    # 7.2: averla stampata non basta, conta solo se il Comitato si forma
 DI_TURNO = {"Doppio colpo": 0.5, "Trascendenza": 0.35}         # quanto danno in più dà a chi attacca, per punto di attacco
 
@@ -17,6 +17,23 @@ def _vita(v):
 def _creatura(c):
     base = 1.15 * c.attacco + 0.9 * c.vita + 0.12 * c.vita_massima
     bonus = 0.6 * len(set(c.keyword) - PESI - SENZA_PREMIO)
+    if "Follia" in c.keyword:                              # 7.46: metà degli attacchi costa una creatura
+        bonus -= 0.6 + 0.2 * c.attacco
+    if "Cieca" in c.keyword:                               # 7.51: metà degli attacchi torna indietro
+        bonus -= 0.3 + 0.55 * c.attacco
+    if "Pesante" in c.keyword:
+        bonus -= 0.8
+    if "Solo difendere" in c.keyword:
+        bonus -= 0.35 * c.attacco
+    if "Liminale" in c.keyword:                            # 7.41: una vita in più, ma a 0 non attacca
+        bonus += 0.8
+        if c.vita <= 0:
+            base *= 0.6
+    if "Resiliente" in c.keyword or "Sopravvivenza" in c.keyword:
+        bonus += 0.4
+    bonus += 1.3 * c.scudi + c.promessa
+    if c.nome in ("Mostruosità", "Muffa"):                 # fanno danno a chi le controlla
+        bonus -= 3.0
     if "Educazione" in c.keyword:                          # 7.40
         bonus -= 0.3 + 0.3 * c.attacco
     if "Non può difendere" in c.keyword:
@@ -62,7 +79,7 @@ def _lato(gio, avversario):
         s += 0.8 * ln.creature_coperte * 3 + 0.8 * ln.trappole_coperte + 0.5 * len(ln.incantesimi)
         s += 0.5 * len(ln.trappole_scoperte)
     s += CARTA_IN_MANO * gio.carte_in_mano
-    s += 0.7 * len(gio.reliquiario)
+    s += 0.7 * len(gio.reliquiario) - 0.65 * gio.reliquiario.count("Polvere") + 1.6 * gio.reliquiario.count("Ricordo") + gio.futuro
     s += 0.15 * (gio.vegetali + gio.ingranaggi) + 0.1 * gio.conoscenza
     if gio.carte_nel_mazzo < 4:
         s -= (4 - gio.carte_nel_mazzo) * 1.5                # il mazzo che finisce è un pericolo (1.11)

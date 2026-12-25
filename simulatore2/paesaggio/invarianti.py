@@ -17,7 +17,8 @@ def controlla_invarianti(p):
                     v.append(f"4.18: {cr.carta.nome} registrata in lane {cr.lane + 1} ma si trova in lane {i + 1}")
                 if cr.coperta_da is not None:
                     s = p.trova(cr.coperta_da)
-                    if s is None or s not in ln.strutture:
+                    altrui = s is not None and s.controllore != g.idx and cr in s.coperte     # una Struttura che cattura
+                    if s is None or s not in ln.strutture and not altrui:
                         v.append(f"4.20: {cr.carta.nome} coperta da una Struttura di un'altra lane")
         for risorsa, regola in (("vegetali", "3.10"), ("ingranaggi", "3.11")):
             if getattr(g, risorsa) > p.capacita(g.idx, risorsa):

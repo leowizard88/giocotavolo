@@ -88,6 +88,24 @@ Generato da `carte-testi.json` con `godot-v2/tools/sync_carte_testi.py`. Non mod
 - **Frammento** — Token reliquia creato da Singolo bestione frammentario. Resta nel Reliquiario. Attivata — Sacrifica questo token: perdi 1 vita e ottieni 1 ingranaggio. Non è una carta del mazzo né una Magia reliquia: lo toccano solo gli effetti che nominano i token reliquia.
 - **Pesce titanio** — Token creatura Pesce titanio 3/2, tipo Pesce Marino, creato da Lago di pesci titanio. Non è una carta del mazzo.
 - **Umano Guerriero** — Token creatura Umano Guerriero 1/1 creato da Cattedrale di Golash e Liberatore di Golash. Non è una carta del mazzo.
+- **Liminale** — A 0 vita resta in campo: non attacca più, ma può difendere e usare le abilità. Se subisce altro danno viene esiliata, e conta come morire.
+- **Corrotta** — Non può avere counter di nessun tipo, neanche Scudo o Sospensione.
+- **Rinforzo** — Quando un’altra creatura muore nella sua lane, ottiene +1 vita.
+- **Stratega** — Quando attacca una lane con gli slot Struttura tutti pieni o tutti vuoti, ha +2 attacco per quel combattimento.
+- **Resiliente** — Subisce danno solo in combattimento.
+- **Follia** — Quando attacca, tira un dado: con un numero pari sacrifichi un’altra tua creatura, o questa se non ne hai.
+- **Insonnia** — Può essere bersaglio anche quando è coperta.
+- **Benedetta** — Ogni volta che diventa bersaglio di un’altra carta, o che fa danno a un giocatore, il suo controllore ottiene 1 vita.
+- **Pesante** — Sta da sola: nella sua lane non possono esserci altre creature, neanche coperte.
+- **Presagio** — Può difendere anche contro attaccanti con Trascendenza o Sorpassare.
+- **Cieca** — Quando attacca, tira un dado: con un numero dispari colpisce il suo controllore, e nessuno può difendere.
+- **Temporalizza** — Paghi la carta e la esili coperta per quel numero di tuoi turni. Poi si risolve da sola, e non si può annullare.
+- **Sopravvivenza** — Quando muore o viene esiliata, crea un Pacco di risorse.
+- **Sinfonia** — Quando un’altra creatura muore nella sua lane, il controllore di quella creatura ottiene 1 vita.
+- **Arti oscure** — Uno studio: la creatura resta coperta mentre impara, e quando esce è Studiata.
+- **Psicologia** — Uno studio di 2 turni: la creatura resta coperta mentre impara, e quando esce è Studiata.
+- **Radiazioni** — Uno stato del giocatore: perde 1 vita all’inizio di ogni suo turno. Non si può togliere.
+- **Nuclearizzazione** — Dura 4 turni. A ogni turno 1 danno a giocatori e creature scoperte e 1 colpo alle Strutture. Chi muore diventa una Mostruosità 0/1. I Terreni producono solo Generico.
 
 ## Carte
 
@@ -426,12 +444,12 @@ Innesco — Quando va al cimitero, aggiungi 1 mana Botanico e crea un token Boll
 ### G.R. Evolving Machine 0.1
 Creatura · Robot · — 2/2 · stato: solo Upgrade
 
-Solo Upgrade. Innesco — Ogni volta che attacca o difende, esperienza +25%: a 100% torna a 0, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 10 ingranaggi: diventa G.R. Evolving Machine 0.2.
+Solo Upgrade. Innesco — Ogni 4 volte che attacca o difende, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 10 ingranaggi: diventa G.R. Evolving Machine 0.2.
 
 ### G.R. Evolving Machine 0.2
 Creatura · Robot · — 4/4 · stato: solo Upgrade
 
-Solo Upgrade. Trascendenza. Innesco — Ogni volta che attacca o difende, esperienza +20%: a 100% torna a 0, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 30 ingranaggi: diventa G.R. Perfect Machine.
+Solo Upgrade. Trascendenza. Innesco — Ogni 5 volte che attacca o difende, ottiene un counter +1/+1 e può effettuare Upgrade. Upgrade — Paga 30 ingranaggi: diventa G.R. Perfect Machine.
 
 ### G.R. Perfect Machine
 Creatura · Robot · — 10/10 · stato: solo Upgrade
@@ -784,7 +802,7 @@ Se controlli una Magia reliquia, pesca una carta e guadagni 2 vita.
 ### Bisturi di mana
 Magia normale · 2 Mente · stato: definitiva
 
-Se controlli una Magia reliquia, le carte Magia che hai in mano costano 1 mana generico in meno finché restano nella tua mano. Non si cumula.
+Se controlli una Magia reliquia, le Magie che hai in mano in questo momento costano 1 mana generico in meno. Non si cumula.
 
 ### Ansiolitico d'emergenza
 Magia rapida · 2 Mente, 1 Generico · stato: definitiva
@@ -1426,7 +1444,7 @@ Ossessione.
 ### Cavaliere di Kryo
 Creatura · Spirito · 2 Luce, 2 Generico 2/1 · stato: definitiva
 
-Trascendenza. Attacca solo la lane frontale. Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Se attaccando distruggerebbe una creatura, quella resta invece in campo Pacifizzata con 1 vita. Se poi la attacca e la distruggerebbe di nuovo, ne prendi il controllo per 2 turni, una volta sola.
+Trascendenza. Attacca solo la lane avversaria di fronte. Può stare in qualsiasi lane per spostamento o controllo, ignorando l'identità di mana. Se attaccando distruggerebbe una creatura, quella resta invece in campo Pacifizzata con 1 vita. Se poi la attacca e la distruggerebbe di nuovo, ne prendi il controllo per 2 turni, una volta sola.
 
 ### Predicatore
 Creatura · Umano · 1 Luce 1/1 · stato: definitiva
@@ -1576,7 +1594,7 @@ Continuo — Secondo la Fede del Terreno di questa lane, questa creatura ha:
 ### Prete di Golash
 Creatura · Umano · 2 Luce, 1 Generico 1/4 · stato: definitiva
 
-Continuo — Tutti i tuoi Terreni che possono avere Fede la hanno.
+Continuo — Tutti i tuoi Terreni con almeno una creatura nella lane hanno Fede.
 
 ### Paladino di Golash
 Creatura · Umano Guerriero · 2 Luce, 1 Generico 2/3 · stato: definitiva
@@ -1658,3 +1676,663 @@ Letale. Attivata (una volta per turno, fase principale o secondaria) — Esilia 
 Creatura · Deformità · 2 Sangue 1/2 · stato: definitiva
 
 Continuo — Se un'altra creatura non token che controlli sta per andare al cimitero, puoi sacrificare questa creatura: quella viene invece mischiata nel mazzo del suo proprietario e guadagni 1 vita.
+
+### Omino soldato
+Creatura · Omino · 1 Generico 1/2 · stato: definitiva
+
+Quando attacca: un altro Omino attaccante ha +1 attacco fino a fine turno.
+
+### Robot servitore
+Creatura · Robot · 1 Meccanico 1/1 · stato: definitiva
+
+Quando muore: crea un Vino, una Focaccia o delle Munizioni.
+
+### Assassino d’ombra
+Creatura · Ombra · 1 Sangue 1/1 · stato: definitiva
+
+Primo colpo. Furtivo. Quando muore: scarta una carta.
+
+### Ghast di Morath
+Creatura · Fantasma · 2 Sangue 2/1 · stato: definitiva
+
+Liminale.
+
+### Psicoghast
+Creatura · Fantasma · 1 Sangue, 1 Mente 2/2 · stato: definitiva
+
+Trascendenza. Liminale.
+
+### Ghast cannibale
+Creatura · Fantasma · 1 Sangue, 2 Generico 3/1 · stato: definitiva
+
+Liminale. Quando manda al cimitero un’altra creatura: +1 vita.
+
+### Ghast oscuro
+Creatura · Fantasma · 3 Sangue 3/3 · stato: definitiva
+
+Liminale. Corrotta. Quando fa danno a un giocatore: quel giocatore scarta una carta.
+
+### Ghast benedetto
+Creatura · Fantasma · 2 Luce 2/2 · stato: definitiva
+
+Liminale. Quando muore: crea un Miracolo.
+
+### Biblioghast
+Creatura · Fantasma · 1 Luce, 1 Mente, 1 Generico 2/3 · stato: definitiva
+
+Liminale. Quando muore: crea una Bibbia.
+
+### Linfoghast
+Creatura · Fantasma · 3 Botanico 4/3 · stato: definitiva
+
+Liminale. Corrotta.
+
+### Padre Ghast
+Creatura · Fantasma · 1 Luce, 2 Mente 2/2 · stato: definitiva
+
+Liminale. Quando muore: crea 2 Minighast.
+
+### Mimoghast
+Creatura · Fantasma · 3 Mente 3/1 · stato: definitiva
+
+Liminale. Letale. Presagio. Quando muore: macina 1 per ogni carta che hai in mano.
+
+### Morath, signore dell’incubo
+Creatura · Fantasma Leggendaria · 3 Sangue, 3 Mente 2/3 · stato: definitiva
+
+Trascendenza. Liminale. Finché è scoperto, tutti i tuoi Fantasmi hanno Trascendenza e +1 vita, e ogni tuo Terreno produce 1 Mente in più.
+
+### Fante della resistenza
+Creatura · Umano Guerriero · 1 Luce, 1 Generico 2/2 · stato: definitiva
+
+Resiliente.
+
+### Demente folle
+Creatura · Umano · 1 Luce, 1 Sangue 3/1 · stato: definitiva
+
+Follia. Sorpassare.
+
+### Duchesse de Caca
+Creatura · Umano · 1 Luce, 1 Mente, 1 Meccanico 1/2 · stato: definitiva
+
+Quando entra: crea un Escremento per ogni Guerriero che controlli.
+
+### Gigante obeso brasiliano
+Creatura · Umano · 1 Luce, 1 Botanico, 2 Generico 6/5 · stato: definitiva
+
+Pesante. Ciclo 1.
+
+### Balan Flamenco
+Creatura · Umano Mago · 1 Mente, 2 Sangue 1/2 · stato: definitiva
+
+Se ha studiato ha +1/+2; se ha studiato arti oscure, invece +2/+2. Quando lascia il campo: Ostruisci.
+
+### Servitore di Golash
+Creatura · Umano · 2 Luce 1/1 · stato: definitiva
+
+Quando entra: gli altri tuoi Umani hanno Indistruttibile fino a fine turno.
+
+### Deuterohiggins
+Creatura · Incubo · 1 Sangue, 2 Generico 3/2 · stato: definitiva
+
+Gli Umani a cui fa danno prendono il Prione.
+
+### Suonatore con capra verde
+Creatura · Umano Animale · 1 Mente, 1 Botanico 1/2 · stato: definitiva
+
+Sinfonia. Quando andrebbe al cimitero, esilialo e crea una Capra depressa verde.
+
+### Donnine succinte
+Creatura · Umano · 2 Generico 0/3 · stato: definitiva
+
+I Guerrieri in questa lane hanno Ossessione.
+
+### Agricoltore redivivo
+Creatura · Umano · 1 Botanico, 1 Mente 1/2 · stato: definitiva
+
+Cieca. Sopravvivenza.
+
+### Generale V.
+Creatura · Umano · 1 Mente, 2 Meccanico 2/3 · stato: definitiva
+
+Le creature nella lane avversaria di fronte hanno Educazione.
+
+### Arciduca Dros
+Creatura · Umano Deforme · 2 Luce, 2 Sangue 4/2 · stato: definitiva
+
+Trascendenza. Quando lascia il campo: crea un Vino e macina 1.
+
+### Agricoltore sanguinario
+Creatura · Umano · 1 Botanico, 2 Sangue 3/2 · stato: definitiva
+
+Quando fa danno a un giocatore, puoi pagare 2 vita: ottieni 1 vegetale.
+
+### Campagnola volgare
+Creatura · Umano · 2 Botanico, 1 Generico 3/3 · stato: definitiva
+
+Le creature in questa lane non hanno Educazione.
+
+### Comandante Du Bois
+Creatura · Umano Guerriero · 1 Luce, 3 Generico 3/2 · stato: definitiva
+
+I Guerrieri in questa lane hanno +1 vita. Quando un Guerriero lascia il campo: crea un Miracolo.
+
+### Stoner
+Creatura · Congegno · 1 Botanico, 2 Meccanico 2/2 · stato: definitiva
+
+Una volta per turno, paga 1 ingranaggio e subisce 1 danno: Pacifizza una creatura.
+
+### Dragorosa mangiaorsi
+Creatura · Drago Leggendaria · 2 Botanico, 2 Sangue, 1 Generico 5/3 · stato: definitiva
+
+Trascendenza. Incorruttibile. Dolore. Quando muore: Rinvigorisci e perdi 2 vita.
+
+### Bloodhunter Model 028
+Creatura · Congegno Leggendaria · 2 Meccanico, 1 Sangue 4/2 · stato: definitiva
+
+Primo colpo. Doppio colpo. Mantenimento: 1 ingranaggio.
+
+### Prezius Malhorn
+Creatura · Umano Mago Leggendaria · 1 Mente, 1 Sangue 2/1 · stato: definitiva
+
+Trascendenza. Follia. Quando attacca: l’avversario macina X, dove X è la tua conoscenza. Quando entra o lascia il campo: espandi la conoscenza.
+
+### Psicocaccia nucleotemporale
+Creatura · Congegno Leggendaria · 4 Mente, 1 Meccanico 6/3 · stato: definitiva
+
+Primo colpo. Trascendenza. Quando andrebbe al cimitero, puoi pagare 3 ingranaggi: resta in campo.
+
+### Golash pontefice rovinato
+Creatura · Umano Leggendaria · 2 Mente, 2 Luce 2/5 · stato: definitiva
+
+Sacrifica una creatura: ha Indistruttibile fino a fine turno. Quando muore: esilialo e crea 3 Miracoli.
+
+### Paggio di Lucernia
+Creatura · Umano · 2 Luce 2/1 · stato: definitiva
+
+Se il suo Terreno è Devoto, ha Trascendenza e Salute.
+
+### Studioso suicida
+Creatura · Umano Mago · 2 Mente 0/1 · stato: definitiva
+
+Se ha studiato, sacrificalo: pesca una carta ed espandi la conoscenza.
+
+### Marciatore infallibile
+Creatura · Umano Guerriero · 1 Luce, 1 Mente 2/3 · stato: definitiva
+
+Doppio colpo. Quando muore: perdi 3 vita.
+
+### Addetto ai disastri
+Creatura · Umano Guerriero · 1 Luce, 2 Meccanico 0/3 · stato: definitiva
+
+Stratega. Quando giochi una Magia reliquia: 1 danno a una creatura.
+
+### Mangialetame
+Creatura · Congegno · 2 Meccanico 2/3 · stato: definitiva
+
+Distruggi un Escremento: ha +1/+1 fino a fine turno.
+
+### Scrofa gigante
+Creatura · Animale · 4 Botanico 3/5 · stato: definitiva
+
+Non può attaccare. Quando muore: crea 3 Escrementi e un Maiale.
+
+### Povdonte di Turro
+Creatura · Congegno Bestia · 2 Meccanico, 2 Botanico, 1 Generico 4/4 · stato: definitiva
+
+Resiliente. Scudo. Primo colpo. Salute.
+
+### Omino di merda
+Creatura · Omino · 1 Meccanico, 1 Botanico 0/1 · stato: definitiva
+
+Le creature a cui fa danno diventano Infette.
+
+### Unicorno fucilato
+Creatura · Bestia Mitica · 2 Botanico 1/1 · stato: definitiva
+
+Primo colpo. Furtivo. Quando muore: ottieni 1 vegetale per ogni carta che hai in mano; se hai più di 3 reliquie, Rinvigorisci.
+
+### Mangrew Alexander
+Creatura · Congegno Guerriero · 1 Meccanico, 2 Luce 4/1 · stato: definitiva
+
+Resiliente. Quando fa danno diretto: scambia il suo attacco con la sua vita.
+
+### Bobblino
+Creatura · Spirito · 1 Luce, 1 Botanico 0/3 · stato: definitiva
+
+Viaggiare. Indistruttibile. Sacrificalo: ottieni 2 vegetali.
+
+### Accademia di guerra
+Struttura · 2 Luce, 1 Generico · stato: definitiva
+
+Difensiva. La creatura coperta acquisisce Rinforzo dopo 1 turno e Stratega dopo 2.
+
+### Campo militare
+Struttura · 2 Luce · stato: definitiva
+
+Difensiva. Quando una creatura viene coperta qui: riceve Scudo.
+
+### Torre di Morath
+Struttura · Leggendaria · 2 Sangue, 1 Mente · stato: definitiva
+
+La creatura coperta studia arti oscure:
+• Dopo 1 turno: +1 attacco.
+• Dopo 2 turni: Letale e +2 vita.
+• Dopo 3 turni: Indistruttibile e Follia.
+
+### Corte di Belisar
+Struttura · 1 Mente, 1 Sangue · stato: definitiva
+
+La creatura coperta studia arti oscure per 1 turno, poi acquisisce Presagio.
+
+### Osservatorio
+Struttura · 1 Luce, 1 Mente · stato: definitiva
+
+Se copre una creatura:
+• Paga 1 mana: Osserva 2.
+• Una volta per turno, paga 2 mana: l’avversario mostra la mano.
+
+### Bunker
+Struttura · 1 Meccanico, 1 Mente · stato: definitiva
+
+La creatura coperta acquisisce Sopravvivenza.
+
+### Trincea
+Struttura · 1 Botanico, 2 Sangue · stato: definitiva
+
+Difensiva. Copre fino a 2 creature. Da coperte possono difendere, anche contro Sorpassare.
+
+### Cannone
+Struttura · 1 Meccanico, 1 Luce · stato: definitiva
+
+Difensiva. Se copre una creatura, una volta per turno: 1 danno a un bersaglio qualsiasi. Upgrade 3: Mortaio.
+
+### Cavauomini
+Struttura · 1 Meccanico, 3 Sangue · stato: definitiva
+
+Sacrifica una reliquia non token: metti coperta qui una creatura avversaria non Leggendaria. Torna dov’era al turno dopo. Acquisisce Follia e, se è Umano, perde quel tipo e i suoi effetti.
+
+### Trivella emergenza
+Struttura · 1 Meccanico, 1 Botanico, 1 Generico · stato: definitiva
+
+A ogni tuo turno crea un Cristallo di mana se copre una creatura, altrimenti produce 1 Generico.
+
+### Villa diroccata
+Struttura · 1 Botanico, 1 Sangue, 1 Generico · stato: definitiva
+
+Quando una creatura viene coperta qui: Ostruisci. Quando quella creatura muore: ottieni vegetali pari alla sua vita massima.
+
+### PTSD house
+Struttura · 2 Mente · stato: definitiva
+
+La creatura coperta studia psicologia: +3 attacco, ma non può più attaccare. Se ha subito danno in questa partita, acquisisce anche Trascendenza.
+
+### Mattatoio
+Struttura · 1 Botanico, 2 Sangue · stato: definitiva
+
+La creatura coperta acquisisce Resiliente. Se non è Umano né Congegno, puoi sacrificarla: ottieni mana pari al suo costo.
+
+### Trattoria
+Struttura · 1 Meccanico, 1 Botanico · stato: definitiva
+
+Se copre una creatura, a ogni tuo turno crea un Vino o una Focaccia.
+
+### Landa dell’incubo
+Terreno · produce 2 Mente, 1 Sangue, 2 slot Struttura · stato: definitiva
+
+I Ghast qui hanno Primo colpo.
+
+### Landa dei misteri
+Terreno · produce 1 Mente, 1 Luce, 2 slot Struttura · stato: definitiva
+
+I Guerrieri e i Maghi qui hanno +1 vita.
+
+### Landa delle atrocità
+Terreno · produce 2 Meccanico, 1 Sangue, 2 slot Struttura · stato: definitiva
+
+I Congegni e i Guerrieri qui hanno Insonnia e Trascendenza.
+
+### Landa del progresso
+Terreno · produce 1 Meccanico, 1 Botanico, 2 slot Struttura · stato: definitiva
+
+Quando una creatura muore qui: crea un Contenitore di vegechiodi.
+
+### Landa degli angeli
+Terreno · produce 1 Meccanico, 1 Luce, 2 slot Struttura · stato: definitiva
+
+Quando una creatura entra qui, puoi farle 1 danno: ottieni 1 ingranaggio e 1 vita.
+
+### Landa delle aberrazioni
+Terreno · produce 1 Botanico, 1 Sangue, 2 slot Struttura · stato: definitiva
+
+Paga 1 vegetale e 1 vita: le creature qui hanno +1/+1 fino a fine turno.
+
+### Landa dello studio
+Terreno · produce 1 Botanico, 1 Mente, 2 slot Struttura · stato: definitiva
+
+Le Strutture qui reggono 1 colpo in più. Quando una viene distrutta: ottieni 2 vegetali.
+
+### Landa dei verdetti
+Terreno · produce 1 Sangue, 1 Luce, 2 slot Struttura · stato: definitiva
+
+Una volta per turno, paga 1 vita: cura una creatura.
+
+### Landa delle costruzioni
+Terreno · produce 1 Meccanico, 1 Mente, 2 slot Struttura · stato: definitiva
+
+Ogni ingranaggio ottenuto da una carta in questa lane ne dà 1 in più.
+
+### Landa della felicità
+Terreno · produce 1 Botanico, 1 Luce, 2 slot Struttura · stato: definitiva
+
+Se qui c’è una creatura con counter, quando ottieni vegetali ottieni 1 vita.
+
+### Lande di Morath
+Terreno · Leggendaria · produce 3 Sangue, 2 slot Struttura · stato: definitiva
+
+Le creature qui hanno Insonnia. Quando una creatura non token muore qui: crea un Incubo. Se Morath è qui, tutte le creature Sangue hanno Ossessione.
+
+### Lande di Golash
+Terreno · Leggendaria · produce 3 Luce, 3 slot Struttura · stato: definitiva
+
+Se questo Terreno è Devoto, le creature qui hanno Benedetta.
+
+### Cromoutopia
+Terreno · produce 1 Luce, 1 Meccanico, 1 Mente, 1 Botanico, 1 Sangue, 1 slot Struttura · stato: definitiva
+
+Ogni suo mana che bruci ti fa 1 danno. Se viene distrutto, perdi la partita.
+
+### Librerie bagnate
+Terreno · produce 1 Mente, 1 Luce, 3 slot Struttura · stato: definitiva
+
+Gli Umani e i Maghi qui hanno Trascendenza.
+
+### Giardini del filosofo
+Terreno · produce 1 Luce, 2 Botanico, 1 slot Struttura · stato: definitiva
+
+Gli studi qui durano 1 turno in meno.
+
+### Ponte di Miravia
+Terreno · produce 3 Mente, 3 slot Struttura · stato: definitiva
+
+Terreno Marino. Quando lascia il campo: pesca 3 carte.
+
+### Cimitero sacro di Rea
+Terreno · Leggendaria · produce 1 Botanico, 1 Sangue, 0 slot Struttura · stato: definitiva
+
+Quando una creatura non token muore qui: da ora produce 1 Generico in più.
+
+### Campi bruciati
+Terreno · produce 1 Botanico, 4 slot Struttura · stato: definitiva
+
+Quando una tua reliquia va al cimitero: ottieni 1 vegetale. Quando una creatura muore qui: ottieni 1 mana Botanico.
+
+### Campagna spoglia
+Terreno · produce 4 Botanico, 1 slot Struttura · stato: definitiva
+
+Quando una creatura morirebbe qui, esiliala.
+
+### Uliveto
+Terreno · produce 1 Botanico, 1 Mente, 2 slot Struttura · stato: definitiva
+
+Quando l’avversario gioca o usa una reliquia: ottieni 1 vegetale.
+
+### Landa devastata
+Terreno · produce 1 Sangue, 1 Generico, 0 slot Struttura · stato: definitiva
+
+Le creature qui hanno Cieca e +3 attacco.
+
+### Distretto di fabbriche
+Terreno · produce 3 Meccanico, 2 slot Struttura · stato: definitiva
+
+Quando l’avversario ottiene vita: ottieni 1 ingranaggio.
+
+### Collasso
+Magia normale · 3 Mente, 2 Generico · stato: definitiva
+
+Paga X vita e macina X. Fino a fine turno puoi giocare quelle carte a 1 Mente l’una. Poi esilia quelle non giocate.
+
+### Ser polvo
+Magia normale · 4 Generico · stato: definitiva
+
+Una carta non Terreno in campo diventa una Polvere.
+
+### Spegnere la notte
+Magia normale · 2 Mente, 1 Luce, 1 Generico · stato: definitiva
+
+Tutte le creature in campo acquisiscono Cieca.
+
+### Nascere sani e forti
+Magia normale · 1 Botanico, 1 Meccanico · stato: definitiva
+
+La prossima creatura che giochi ha Salute e +1 attacco.
+
+### Espatriare
+Magia normale · 1 Meccanico, 1 Generico · stato: definitiva
+
+Ogni giocatore sceglie una propria creatura e la Sospende per 2 turni.
+
+### Ne quid nimis
+Magia normale · 6 Generico · stato: definitiva
+
+Pareggia i due giocatori: chi ha più Terreni, Strutture, creature, reliquie, trappole, carte in mano, carte nel mazzo o vita scende al numero dell’altro.
+
+### Antivigilia del massacro
+Magia normale · 1 Sangue, 3 Mente · stato: definitiva
+
+Temporalizza 2. L’avversario macina X, dove X è il numero di carte nel suo cimitero. Pesca una carta.
+
+### Terrorismo mentale
+Magia normale · 2 Mente, 1 Generico · stato: definitiva
+
+Temporalizza 1. Distribuisci X danni fra le creature, dove X è la tua conoscenza.
+
+### Laurea in violenza
+Magia normale · 1 Mente, 1 Sangue · stato: definitiva
+
+Una creatura acquisisce Follia ed Educazione.
+
+### Fuga di Morath
+Magia normale · 2 Sangue, 1 Mente, 1 Generico · stato: definitiva
+
+Non puoi perdere fino all’inizio del tuo prossimo turno. Se alla fine di quel turno non hai vinto, ricevi Radiazioni.
+
+### Bombardamento invisibile
+Magia normale · 2 Meccanico, 1 Mente · stato: definitiva
+
+Distribuisci 3 colpi fra le Strutture.
+
+### Reclamo naturale
+Magia normale · 4 Botanico · stato: definitiva
+
+Distruggi un Terreno senza creature scoperte. Le creature coperte e le trappole di quella lane tornano in mano ai proprietari, il resto va al cimitero.
+
+### Dente del giudizio
+Magia rapida · 1 Luce, 1 Generico · stato: definitiva
+
+Manda al cimitero una creatura non Leggendaria e perdi vita pari alla sua. Se era tua, pesca una carta.
+
+### In guerra tocca
+Magia rapida · 1 Luce, 1 Botanico · stato: definitiva
+
+Sacrifica una creatura: ottieni vita pari alla sua. L’avversario può pagare 3 mana per impedirlo; se lo fa, peschi una carta.
+
+### Sbudellare
+Magia rapida · 1 Sangue, 1 Botanico · stato: definitiva
+
+Distruggi una creatura con costo 4 o meno. Il suo controllore crea un Cubo di carne.
+
+### Ultima siga
+Magia rapida · 1 Generico · stato: definitiva
+
+Sacrifica una creatura: ottieni 3 vita.
+
+### Muffa nera
+Magia trappola · 2 Sangue · stato: definitiva
+
+Quando una creatura che attacca questa lane fa danno diretto: diventa una Muffa.
+
+### Ingerire informazioni
+Magia trappola · 1 Mente, 1 Luce · stato: definitiva
+
+Quando l’avversario gioca una Magia: pesca una carta.
+
+### Perdere un fratello
+Magia trappola · 2 Luce, 1 Mente · stato: definitiva
+
+Quando qui muore una creatura con un tipo in comune con un’altra tua creatura: tutte le creature di quel tipo acquisiscono Follia e +2 attacco.
+
+### Mina di rose
+Magia trappola · 1 Botanico, 1 Meccanico · stato: definitiva
+
+Quando una creatura attacca questa lane: il suo controllore perde 2 vita o scarta una carta, a sua scelta.
+
+### Fucile
+Magia oggetto · 1 Sangue, 1 Meccanico · stato: definitiva
+
+Distribuisci 3 danni fra creature e giocatori.
+
+### Lettera di guerra
+Magia oggetto · 2 Mente, 1 Luce · stato: definitiva
+
+Scegli una tua creatura. Cerca nel mazzo un’altra creatura con un tipo in comune e mettila nella stessa lane, senza mal d’evocazione. A fine turno rimescola nel mazzo lei e questa carta.
+
+### Vaso della memoria
+Magia reliquia · — · stato: definitiva
+
+Paga 3 mana: subisci 2 danni, sacrifica questa carta e crea un Ricordo.
+
+### Scorta di armi
+Magia reliquia · 2 Luce, 1 Generico · stato: definitiva
+
+Entra con 3 counter Arma. Una volta per turno, togli 1 counter Arma: una creatura ottiene +1 attacco.
+
+### Globo di luce
+Magia reliquia · 2 Luce · stato: definitiva
+
+Paga 2 Luce: crea un Guerriero di luce.
+
+### Moltiplicatore fecale
+Magia reliquia · 2 Meccanico, 2 Generico · stato: definitiva
+
+Quando una tua creatura muore: raddoppia i tuoi Escrementi.
+
+### Armi sepolte
+Magia reliquia · 1 Meccanico, 1 Botanico · stato: definitiva
+
+Quando una tua creatura muore o viene esiliata: aggiungi 1 counter Arma. Togli 1 counter Arma e subisci 1 danno: una creatura ha +1/+1 fino a fine turno.
+
+### Nequidditas
+Magia reliquia · 2 Mente, 2 Generico · stato: definitiva
+
+Sacrifica questa carta: la tua vita diventa 1, l’avversario sacrifica tutte le sue creature e tu espandi la conoscenza.
+
+### Pacco di risorse
+Magia reliquia · 3 Generico · stato: definitiva
+
+Sacrifica questa carta, solo se in questo turno è morta una tua creatura: crea un Vino, una Focaccia e delle Munizioni.
+
+### Testata nucleare
+Magia reliquia · 1 Sangue, 1 Meccanico, 1 Botanico, 5 Generico · stato: definitiva
+
+All’inizio del tuo prossimo turno: inizia la Nuclearizzazione.
+
+### Mimic di ferro
+Magia reliquia · 3 Meccanico · stato: definitiva
+
+Rimescola questa carta nel mazzo: ottieni 1 ingranaggio per ogni creatura in campo. Quando la ripeschi, ti fa 1 danno.
+
+### Pioggia di coltelli
+Incantesimo · 1 Sangue, 1 Meccanico, 1 Generico · stato: definitiva
+
+Dura 3 turni. All’inizio di ognuno le creature scoperte qui subiscono 1 danno.
+
+### Trombe di guerra
+Incantesimo · 1 Meccanico, 1 Luce, 2 Generico · stato: definitiva
+
+Dura 3 turni. Vale su tutti i Terreni: tutte le creature hanno +1 attacco.
+
+### Nessuna redenzione
+Incantesimo · 2 Sangue · stato: definitiva
+
+Dura 3 turni. Le creature e le Strutture qui non possono essere curate né ottenere vita.
+
+### Ricordo
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Quando peschi una carta, puoi sacrificarlo: pesca una carta e puoi rimettere nel mazzo un Vaso della memoria dal tuo cimitero.
+
+### Muffa
+Creatura · Token · — 1/1 · stato: token/forma
+
+All’inizio del tuo turno, se ci sono altre creature in questa lane, ti fa 1 danno.
+
+### Bibbia
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Sacrificala: Osserva 3 e ottieni 2 vita.
+
+### Guerriero di luce
+Creatura · Token Guerriero · — 1/1 · stato: token/forma
+
+Rinforzo.
+
+### Minighast
+Creatura · Token Fantasma · — 1/1 · stato: token/forma
+
+Trascendenza. Liminale.
+
+### Escremento
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Sacrificalo: 1 danno a una creatura.
+
+### Contenitore di vegechiodi
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Sacrificalo e perdi 1 vita: ottieni 1 vegetale e 1 ingranaggio.
+
+### Incubo
+Creatura · Token Incubo · — 3/1 · stato: token/forma
+
+
+
+### Polvere
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Nessun effetto.
+
+### Capra depressa verde
+Creatura · Token Animale · — 1/1 · stato: token/forma
+
+
+
+### Mortaio
+Struttura · — · stato: token/forma
+
+Difensiva. Se copre una creatura, una volta per turno: 3 danni a una creatura. Upgrade 6: Testata biologica.
+
+### Testata biologica
+Struttura · — · stato: token/forma
+
+Difensiva. Se copre una creatura, una volta per turno: 5 danni a una creatura. Quando viene distrutta: inizia la Nuclearizzazione.
+
+### Vino
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Sacrificalo e perdi 1 vita: metti in cima al mazzo una reliquia dal tuo cimitero.
+
+### Focaccia
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Sacrificala ed esilia una carta dalla tua mano: ottieni vita pari al suo attacco.
+
+### Munizioni
+Magia oggetto · Token reliquia · — · stato: token/forma
+
+Sacrificale e scarta una carta: una creatura ha +X/+X fino a fine turno, dove X è il costo della carta scartata.
+
+### Mostruosità
+Creatura · Token Mostruosità · — 0/1 · stato: token/forma
+
+All’inizio del tuo turno ti fa 1 danno.

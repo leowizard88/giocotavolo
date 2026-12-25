@@ -62,32 +62,41 @@ def inizia_turno(p):
         cr.mal_evocazione = False  # 4.15
 
 
+def _accade(p, evento):
+    """Regola 4.17: chi resta a 0 vita va al cimitero subito dopo l'evento. A fine turno finiscono i bonus momentanei e il
+    danno resta (8.16): una 1/1 con +1/+1 e 1 danno muore qui, non nel turno dopo."""
+    from .campo import controlla_morti
+    emetti(p, evento)
+    if p.esito is None:
+        controlla_morti(p)
+
+
 def svolgi_fase(p, fase, azioni_fase):
     """Regola 2.2: una fase del turno. azioni_fase(p, fase) svolge le decisioni nelle fasi Principale,
     Combattimento e Secondaria."""
     from .pila import finestra_azioni, finestra_fine_fase
     g = p.giocatore_di_turno
     p.fase = fase
-    emetti(p, Evento("inizio_fase", {"fase": fase, "giocatore": g}))
+    _accade(p, Evento("inizio_fase", {"fase": fase, "giocatore": g}))
     if fase == "pesca":
         if deve_pescare(p, g):
             pesca(p, g)
     elif fase == "inizio":
-        emetti(p, Evento("inizio_turno", {"giocatore": g}))
+        _accade(p, Evento("inizio_turno", {"giocatore": g}))
         finestra_azioni(p)                                 # 6.2: prima dei mantenimenti e delle Produzioni
     elif fase == "mantenimenti_speciali":
-        emetti(p, Evento("mantenimento_speciale", {"giocatore": g}))
+        _accade(p, Evento("mantenimento_speciale", {"giocatore": g}))
     elif fase == "produzioni":
         produci(p, g)
-        emetti(p, Evento("produzioni", {"giocatore": g}))
+        _accade(p, Evento("produzioni", {"giocatore": g}))
     elif fase == "mantenimenti_normali":
-        emetti(p, Evento("mantenimento_normale", {"giocatore": g}))
+        _accade(p, Evento("mantenimento_normale", {"giocatore": g}))
     elif fase in ("principale", "combattimento", "secondaria"):
         azioni_fase(p, fase)
         while fase != "combattimento" and finestra_fine_fase(p):               # 6.2: ha agito l'altro, si continua
             azioni_fase(p, fase)
     elif fase == "finale":
-        emetti(p, Evento("fine_turno", {"giocatore": g}))
+        _accade(p, Evento("fine_turno", {"giocatore": g}))
         from .campo import esilia
         for cr in [c for c in p.creature() if c.dati.get("esilia_a_fine_turno")]:
             esilia(p, cr)

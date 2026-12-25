@@ -173,12 +173,20 @@ def aggiungi_vegetali(p, g, n, da_effetto=True):
         return
     if da_effetto:
         n += p.giocatori[g].rinvigorisci + sum(f(p, g) for f in VEGETALI_EXTRA)
-    _aggiungi_risorsa(p, g, "vegetali", n)
+    ottenuti = _aggiungi_risorsa(p, g, "vegetali", n)
+    if ottenuti:
+        emetti(p, Evento("vegetali_ottenuti", {"giocatore": g, "quantita": ottenuti}))
+
+
+# Carte che aggiungono ingranaggi a quelli dati da certe carte: funzioni (p, g, n) -> quanti in più.
+INGRANAGGI_EXTRA = []
 
 
 def aggiungi_ingranaggi(p, g, n):
     """Regola 3.11: quelli oltre la capacità si perdono e non contano come ottenuti. Segnala "ingranaggi_ottenuti" con
     quanti ne ha tenuti e li restituisce."""
+    if n > 0:
+        n += sum(f(p, g, n) for f in INGRANAGGI_EXTRA)
     ottenuti = _aggiungi_risorsa(p, g, "ingranaggi", n) if n > 0 else 0
     if ottenuti:
         emetti(p, Evento("ingranaggi_ottenuti", {"giocatore": g, "quantita": ottenuti}))
@@ -275,7 +283,10 @@ def produci(p, g):
         p.effetti["lane_che_produce"] = i
         e = emetti(p, Evento("produzione_terreno",
                              {"giocatore": g, "lane": i, "terreno": t, "mana": produzione_stampata(p, t)}))
-        aggiungi_mana(p, g, e.dati["mana"])
+        mana, n = e.dati["mana"], p.effetti.get("nucleare")
+        if n is not None and n["dal"] <= p.turno <= n["fino"]:             # 7.57
+            mana = {GENERICO: sum(mana.values())}
+        aggiungi_mana(p, g, mana)
     p.effetti.pop("lane_che_produce", None)
     if p.formato.rampa:
         _applica_rampa(p, g, prima)

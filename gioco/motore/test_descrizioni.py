@@ -85,11 +85,12 @@ def test_ogni_scelta_ha_un_titolo_e_le_opzioni_scritte_nel_codice_hanno_un_testo
     temi, opzioni = set(), []
     for t in _sorgenti():
         temi |= set(re.findall(r'scegli\([a-z]+, [a-z.]+, "([a-z_]+)"', t))
+        temi |= set(re.findall(r'(?:tema=|colpisci, )"([a-z_]+)"', t))          # i temi passati a distribuisci
         opzioni += [(tema, eval(l)) for tema, l in re.findall(r'scegli\([a-z]+, [a-z.]+, "([a-z_]+)", (\[(?:"|1,)[^\]]*\])\)', t)]
     assert len(temi) > 30 and len(opzioni) >= 5
     assert sorted(temi - set(TEMI)) == []
     opzioni.append(("rovine", ["vita", "creatura", "struttura"]))
-    assert [(t, o) for t, l in opzioni for o in l if o not in TEMI[t][1]] == []
+    assert [(t, o) for t, l in opzioni for o in l if o not in TEMI[t][1] and o not in CARTE] == []
 
 
 def _domanda(tema, opzioni, p):

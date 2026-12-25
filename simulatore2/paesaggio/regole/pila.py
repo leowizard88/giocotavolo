@@ -86,12 +86,22 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
         p.giocatori[g].sconti[carta.nome] = max(0, p.giocatori[g].sconti.get(carta.nome, 0) - 1)
     voce = VocePila(g, carta, tipo, list(bersagli), effetto, persiste, dati={"fonte_oggetto": fonte})
     p.pila.append(voce)
+    _benedette(p, voce)
     if tipo in SONO_MAGIE:
         emetti(p, Evento("magia_giocata", {"giocatore": g, "carta": carta, "voce": voce}))
     elif tipo == "abilita":
         emetti(p, Evento("abilita_attivata", {"giocatore": g, "fonte": carta, "voce": voce,
                                                        "fonte_oggetto": fonte}))
     return voce
+
+
+def _benedette(p, voce):
+    """Regola 7.48: bersaglio di un'altra carta."""
+    from .keyword import ha_keyword
+    from .mana import guadagna_vita
+    for b in voce.bersagli:
+        if isinstance(b, CreaturaInCampo) and voce.dati.get("fonte_oggetto") is not b and ha_keyword(b, "Benedetta"):
+            guadagna_vita(p, b.controllore, 1)
 
 
 def abilita_di_mana(p, g, mana):
@@ -130,9 +140,9 @@ def bersaglio_valido(p, bersaglio, fonte):
     if uid is not None and p.trova(uid) is not bersaglio:
         return False
     if isinstance(bersaglio, CreaturaInCampo):
-        if bersaglio.coperta_da is not None:
-            return False
         from .keyword import ha_keyword
+        if bersaglio.coperta_da is not None and not ha_keyword(bersaglio, "Insonnia"):       # 7.47
+            return False
         if ha_keyword(bersaglio, "Incorruttibile") and fonte.g != bersaglio.controllore:
             return False
     return True
@@ -355,7 +365,7 @@ if _fornitore_incantesimi not in FORNITORI:
 
 # ---- Magie trappola (6.14-6.17) -------------------------------------------
 
-def piazza_trappola(p, g, carta, lane, token=False):
+def piazza_trappola(p, g, carta, lane, token=False, costo=None):
     """Regole 6.14 e 6.15: coperta, su un proprio Terreno, pagando il costo al piazzamento.
     I token creati da una carta non hanno limite e non seguono i tempi di gioco."""
     if carta.tipo != "Magia trappola":
@@ -369,7 +379,7 @@ def piazza_trappola(p, g, carta, lane, token=False):
         raise AzioneIllegale(f"6.14: {ln.terreno.carta.nome} è un Terreno Aperto")
     if not token and any(not t.dati.get("token") for t in ln.trappole):
         raise AzioneIllegale(f"6.14: la lane {lane + 1} ha già una Magia trappola")
-    paga(p, g, carta.costo, per=carta)
+    paga(p, g, carta.costo if costo is None else costo, per=carta)
     mano = p.giocatori[g].mano
     if carta in mano:
         mano.remove(carta)

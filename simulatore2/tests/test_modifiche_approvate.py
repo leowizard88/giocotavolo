@@ -115,7 +115,7 @@ def test_il_pool_e_quello_di_prima_piu_solo_cio_che_e_stato_approvato():
     with open(os.path.join(CAMPAGNA, "proposte", "r5noM.json"), encoding="utf-8") as f:
         proposta = json.load(f)
     atteso = applica_proposta(prima, proposta)[0]
-    assert {c.nome for c in CARTE.values()} - {CARTE[n].nome for n in atteso} == {"Radura", *NUOVE, *SANGUE, "Frammento", "Pesce titanio", "Umano Guerriero"}
+    assert {c.nome for c in CARTE.values() if c.edizione == 1} - {CARTE[n].nome for n in atteso} == {"Radura", *NUOVE, *SANGUE, "Frammento", "Pesce titanio", "Umano Guerriero"}
     for nome, c in atteso.items():
         if nome != c.nome or CARTE[nome].nome in BATCH_23:   # un alias, o una carta cambiata dopo
             continue
