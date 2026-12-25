@@ -98,10 +98,11 @@ public final class Schermo extends Activity {
     @Override protected void onPause() { davanti = false; guardia.ferma(); if (web != null) web.onPause(); super.onPause(); }
     @Override protected void onDestroy() { spenta = true; guardia.ferma(); lavori.shutdown(); if (web != null) { cornice.removeAllViews(); web.destroy(); web = null; } super.onDestroy(); }
 
-    /* il tasto Indietro chiude quello che è aperto nel gioco; sul menu, dove non c'è più niente da chiudere, si esce premendolo due volte */
+    /* il tasto Indietro chiude quello che è aperto nel gioco; sul menu, dove non c'è più niente da chiudere, si esce premendolo due volte.
+       Conta quando si preme, non quando la pagina risponde: su un telefono lento la risposta arriva anche secondi dopo */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
         if (web == null) { finish(); return; }
-        web.evaluateJavascript("!!window.PAESAGGIO?.indietro?.()", (r) -> { if ("true".equals(r) || spenta) return; long ora = System.currentTimeMillis(); if (ora - uscita < 2500) finish(); else { uscita = ora; Toast.makeText(this, "Premi ancora per uscire", Toast.LENGTH_SHORT).show(); } });
+        final long ora = android.os.SystemClock.elapsedRealtime(); web.evaluateJavascript("!!window.PAESAGGIO?.indietro?.()", (r) -> { if ("true".equals(r) || spenta) return; if (uscita > 0 && ora - uscita < 2500) finish(); else { uscita = ora; Toast.makeText(this, "Premi ancora per uscire", Toast.LENGTH_SHORT).show(); } });
     }
     private void fuori(Uri u) { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (ActivityNotFoundException e) { Toast.makeText(this, "Non trovo un’app per aprire la pagina.", Toast.LENGTH_LONG).show(); } }
 
