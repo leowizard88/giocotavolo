@@ -9,6 +9,8 @@ import BUSTINE from '../../web/src/dati/bustine.json';
 import VARIANTI from '../../web/src/dati/varianti.json';
 import CAVEAU from '../../web/src/dati/caveau.json';
 
+/* codici regalo, uguali per tutti: ogni account li usa una volta */
+const REGALI = { BUONNATALE: 'bustina' };
 const PESO = 300_000, ATTESA_ALTRO = 6000, SESSIONI = 10, DURATA = 180 * 86400_000, MINUTO = 60_000;
 const T = new TextEncoder(), esa = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
 const impronta = async (s) => esa(await crypto.subtle.digest('SHA-256', T.encode(s))), caso = () => esa(crypto.getRandomValues(new Uint8Array(32)));
@@ -54,7 +56,7 @@ export class Conto extends DurableObject {
   compra(g) { return this.conBorsa(g, (b) => { const borsa = Regole.compra(b); return borsa ? { borsa } : { stato: 402, motivo: 'Non hai abbastanza rubini.' }; }); }
   caveau(g, id) { return this.conBorsa(g, (b) => { const set = [...CAVEAU, ...JSON.parse(this.env.CAVEAU_PROVA || '[]')].find((x) => x.id === id); if (!set) return { stato: 404, motivo: 'Questo set non c’è.' }; if (b.caveau.includes(id)) return { stato: 409, motivo: 'Questo set è già tuo.' }; const borsa = Regole.compraSet(b, set); return borsa ? { borsa } : { stato: 402, motivo: 'Non hai abbastanza rubini.' }; }); }
   apri_(g) { return this.conBorsa(g, (b) => Regole.apri(b, BUSTINE, VARIANTI, dado) || { stato: 409, motivo: 'Non hai bustine da aprire.' }); }
-  riscatta(g, effetto) { return this.conBorsa(g, (b) => (Object.hasOwn(Regole.EFFETTI, effetto) ? { borsa: Regole.EFFETTI[effetto](b), effetto } : { stato: 404, motivo: 'Questo codice non esiste.' })); }
+  riscatta(g, codice, effetto) { return this.conBorsa(g, (b) => { if (!Object.hasOwn(Regole.EFFETTI, effetto)) return { stato: 404, motivo: 'Questo codice non esiste.' }; const borsa = Regole.riscatta(b, codice, effetto); return borsa ? { borsa, effetto } : { stato: 409, motivo: 'Hai già usato questo codice.' }; }); }
   /* il premio di una partita: una volta sola per partita, con i limiti delle ultime 24 ore */
   async premia(v) {
     return this.ctx.storage.transaction(async (t) => {
@@ -133,8 +135,8 @@ export default {
       case 'POST /conto/compra': return esito(await conto.compra(g));
       case 'POST /conto/caveau': return esito(await conto.caveau(g, b.set));
       case 'POST /conto/apri': return esito(await conto.apri_(g));
-      /* i codici stanno in una variabile segreta del server, per esempio {"PAROLA":"infiniti"}: qui non se ne scrive nessuno */
-      case 'POST /conto/riscatta': { if (!await conto.dentro(g)) return esito(FUORI); if (!await freno.passa('codici', 20, 60 * MINUTO)) return basta(); let l = {}; try { l = JSON.parse(env.CODICI || '{}'); } catch { console.error('CODICI non è JSON'); } const k = String(b.codice ?? '').trim().toUpperCase(); return esito(await conto.riscatta(g, Object.hasOwn(l, k) ? l[k] : '')); }
+      /* i codici riservati stanno in una variabile segreta del server, per esempio {"PAROLA":"infiniti"}: qui si scrivono solo i regali per tutti (REGALI) */
+      case 'POST /conto/riscatta': { if (!await conto.dentro(g)) return esito(FUORI); if (!await freno.passa('codici', 20, 60 * MINUTO)) return basta(); let l = {}; try { l = JSON.parse(env.CODICI || '{}'); } catch { console.error('CODICI non è JSON'); } l = { ...REGALI, ...l }; const k = String(b.codice ?? '').trim().toUpperCase(); return esito(await conto.riscatta(g, k, Object.hasOwn(l, k) ? l[k] : '')); }
       case 'POST /conto/partita': case 'POST /conto/partita/fine': {
         if (!/^[0-9a-f]{32}$/.test(b.stanza) || !['o', 'e'].includes(b.lato)) return no('Richiesta non valida.'); if (!await conto.dentro(g)) return esito(FUORI); const stanza = env.STANZE.getByName(b.stanza);
         if (via === 'POST /conto/partita') return esito(await stanza.iscrivi(b.lato, n, reteDi(r.headers.get('CF-Connecting-IP') || 'locale')));

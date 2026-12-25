@@ -38,7 +38,7 @@ export class Espansioni {
     const k = Math.floor(Raccolta.dado() * 3); setTimeout(() => suona('stagnola'), daScatola ? 380 : 60); if (daScatola) await this.scena.sfila(k); else await this.scena.mostra(k); this.fase = 'busta'; this.guida('Tieni premuto e trascina lungo il bordo in alto per tagliarla');
   }
   async riscatta(i) {
-    const c = i.value.trim(); if (!c) return i.focus(); try { const e = await Raccolta.riscatta(c); i.value = ''; i.blur(); suona('compra'); this.scritte(); finestra('Codice riscattato', `<div class="spiega-rubini">${RUBINO}<p>${{ infiniti: 'Hai rubini infiniti.', zero: 'I tuoi rubini sono tornati a zero.' }[e]}</p></div>`); } catch (x) { suona('negato'); avviso(x.message); }
+    const c = i.value.trim(); if (!c) return i.focus(); try { const e = await Raccolta.riscatta(c); i.value = ''; i.blur(); suona('compra'); this.scritte(); finestra('Codice riscattato', `<div class="spiega-rubini">${RUBINO}<p>${{ infiniti: 'Hai rubini infiniti.', zero: 'I tuoi rubini sono tornati a zero.', bustina: 'Hai ricevuto un pacchetto di Guerra di Morath. Lo apri da qui quando vuoi.' }[e]}</p></div>`); } catch (x) { suona('negato'); avviso(x.message); }
   }
   guida(t) { const g = this.q('.guida'); g.hidden = !t; g.textContent = t; }
   // ---- il taglio ----

@@ -18,7 +18,7 @@ export function premio({ vinta, resa = false, turni, minuti, carte, oggi = 0, co
 }
 
 const intero = (x) => (Number.isInteger(x) && x > 0 ? x : 0), conti = (x) => Object.fromEntries(Object.entries(x && typeof x === 'object' ? x : {}).filter(([, n]) => intero(n)));
-export const borsaSana = (d) => ({ rubini: intero(d?.rubini), buste: intero(d?.buste), aperte: intero(d?.aperte), senza: intero(d?.senza), infiniti: d?.infiniti === true, carte: conti(d?.carte), varianti: conti(d?.varianti), caveau: [...new Set(Array.isArray(d?.caveau) ? d.caveau.filter((x) => typeof x === 'string' && x.length < 40) : [])].slice(0, 200) });
+export const borsaSana = (d) => ({ rubini: intero(d?.rubini), buste: intero(d?.buste), aperte: intero(d?.aperte), senza: intero(d?.senza), infiniti: d?.infiniti === true, carte: conti(d?.carte), varianti: conti(d?.varianti), caveau: [...new Set(Array.isArray(d?.caveau) ? d.caveau.filter((x) => typeof x === 'string' && x.length < 40) : [])].slice(0, 200), codici: [...new Set(Array.isArray(d?.codici) ? d.codici.filter((x) => typeof x === 'string' && x.length < 40) : [])].slice(0, 200) });
 /* Il Caveau: un set di varianti che si compra intero, una volta sola, e non si trova nelle bustine */
 export function compraSet(b, set) { if (!set || b.caveau.includes(set.id) || !(b.infiniti || b.rubini >= set.prezzo)) return null; return { ...b, rubini: b.infiniti ? b.rubini : b.rubini - set.prezzo, caveau: [...b.caveau, set.id] }; }
 export const puoComprare = (b) => b.infiniti || b.rubini >= PREZZO;
@@ -36,4 +36,6 @@ export function apri(borsa, carte, varianti, caso) {
   return { borsa: b, trovate: fuori };
 }
 /* I codici da riscattare. Quali sono lo sa chi li controlla, non questo file */
-export const EFFETTI = { infiniti: (b) => ({ ...b, infiniti: true }), zero: (b) => ({ ...b, infiniti: false, rubini: 0 }) };
+export const EFFETTI = { infiniti: (b) => ({ ...b, infiniti: true }), zero: (b) => ({ ...b, infiniti: false, rubini: 0 }), bustina: (b) => ({ ...b, buste: b.buste + 1 }) };
+const UNA_VOLTA = new Set(['bustina']);       // i regali: ogni account usa quel codice una volta sola
+export function riscatta(b, codice, effetto) { if (!UNA_VOLTA.has(effetto)) return EFFETTI[effetto](b); return b.codici.includes(codice) ? null : { ...EFFETTI[effetto](b), codici: [...b.codici, codice] }; }
