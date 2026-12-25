@@ -1,9 +1,11 @@
 // Paesaggio: il guscio del gioco. Menu, scelta del mazzo, partita contro l'AI, partita in rete, costruttore di mazzi.
 import './stile/base.css';
 import './stile/carta.css';
+import './stile/vesti.css';
 import './stile/partita.css';
 import './stile/menu.css';
 import './stile/espansioni.css';
+import './stile/lettura.css';
 import { caricaArte, volto } from './carta.js';
 import * as Agg from './gioco/aggiornamenti.js';
 import * as Conto from './gioco/conto.js';
@@ -13,6 +15,7 @@ import { dorso } from './disegni-carta.js';
 import { accendiOlo, borsa, comeRubini, Espansioni } from './gioco/espansioni.js';
 import * as Raccolta from './gioco/raccolta.js';
 import { indietro } from './gioco/indietro.js';
+import { accendiLettura } from './gioco/lettura.js';
 import { el, avviso, chiediTesto, finestra, pulisci } from './gioco/pezzi.js';
 import * as Mazzi from './gioco/mazzi.js';
 import { Partita } from './gioco/partita.js';
@@ -29,7 +32,7 @@ import { scenaBuste, scordaBuste } from './buste/scena.js';
 document.documentElement.style.setProperty('--dorso', dorso());
 const R = document.getElementById('gioco'); const Q = new URLSearchParams(location.search);
 const S = { motore: new Motore(), cat: null, grezzo: null, vetrina: null, partita: null, filo: null, schermo: null };
-window.PAESAGGIO = S; S.indietro = () => indietro(R, S.partita); anticipa(); accendiOlo(); addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
+window.PAESAGGIO = S; S.indietro = () => indietro(R, S.partita); anticipa(); accendiOlo(); accendiLettura(S, R); addEventListener('pointerdown', accendi, { capture: true }); addEventListener('keydown', accendi, { capture: true });
 document.addEventListener('click', (e) => { if (e.target.closest?.('button')) pulsante(); });
 const nome = () => localStorage.getItem('paesaggio.nome') || 'Tu';
 

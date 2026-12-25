@@ -51,3 +51,8 @@
 .ventaglio>.carta{font-size:calc(var(--u)*.5);transform:translate(calc(var(--g)*3.6em),calc(var(--g)*var(--g)*.8em - 1em)) rotate(calc(var(--g)*6deg))}.ventaglio:hover>.carta{transform:translate(calc(var(--g)*4.2em),calc(var(--g)*var(--g)*.8em - 1em)) rotate(calc(var(--g)*7deg))}.insegna-c{min-height:calc(var(--u)*13.6);box-sizing:border-box}.insegna-c .compra{font-size:calc(var(--u)*1.65);padding-left:calc(var(--u)*1.2)}
 .spiega-rubini .quattro{display:grid;grid-template-columns:1fr 1fr;column-gap:1.6em;margin-bottom:.9em}
 .spiega-rubini{width:min(100%,calc(var(--u)*56))}.spiega-rubini>.rubino{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}.spiega-rubini p{font-size:calc(var(--u)*1.6);margin:.35em 0 .55em}.spiega-rubini dl div{padding:.32em .3em;font-size:calc(var(--u)*1.55)}.spiega-rubini .nota{font-size:calc(var(--u)*1.35)}.spiega-rubini .quattro{margin-bottom:.6em}
+/* la vetrina: i set piccoli stanno interi nello schermo, quelli grandi scorrono con le carte abbastanza grandi da leggerle */
+.mostra{overflow:auto;overscroll-behavior:contain;place-content:safe center;padding:calc(var(--u)*3)}.mostra.tante{place-content:start center}.mostra .fila-c{gap:calc(var(--u)*1.2)}.mostra .fila-c .carta{font-size:min(calc((100vh - var(--u)*15)/(var(--file)*36.5)),calc((100vw - var(--u)*14)/(var(--n)*25.6)))}.mostra.tante .fila-c .carta{font-size:calc((100vw - var(--u)*18)/160)}
+@media(orientation:portrait){.mostra{place-content:start center}.mostra .fila-c .carta,.mostra.tante .fila-c .carta{font-size:calc(var(--u)*1.72)}}
+@media(orientation:landscape) and (max-height:500px){.mostra{place-content:start center}.mostra .fila-c .carta,.mostra.tante .fila-c .carta{font-size:calc(var(--u)*1.6)}}
+.insegna-c p{text-wrap:balance}

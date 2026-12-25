@@ -6,6 +6,8 @@ import { daLane } from '../suoni.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
 import { ritmoDi } from './ritmo.js';
+import { Dado } from './dado.js';
+import { tiro, TOCCHI } from './tiro.js';
 import { piano, pulviscolo, VELENO } from './sfondo.js';
 import { Creatura, larghezza } from './creatura.js';
 import { conNitidezza, luciRiflesse, ombra, ombraTonda, PUNTO, TEMPO } from './tele.js';
@@ -195,6 +197,17 @@ export class Tavolo {
   sobbalza(uid) { const f = this.figure.get(uid); if (!f) return Promise.resolve(); return anima(420, (t, q) => { f.p.rotation.x = -0.12 * Math.sin(q * Math.PI); f.u.lampo.value = 0.2 * (1 - t); }, 'esce').then(() => { f.p.rotation.x = 0; f.u.lampo.value = 0; }); }
   magia(da, a, elemento) { return lancia(this.s, this.scintille, da, a, COLORI[elemento] || COLORI.Generico).then(() => { this.suono?.('magia-colpo', { pan: a.x / 16 }); this.scintille.spruzza(a, { n: 26, colori: COLORI[elemento] || COLORI.Generico, forza: 2.6, su: 1.8, vita: 0.7, r: 0.07, tipo: 0, largo: 0.3 }); }); }
   onda(g, lane, elemento) { const p = this.puntoLane(g, lane); this.scintille.spruzza(p, { n: 40, colori: COLORI[elemento] || COLORI.Generico, forza: 1.2, su: 2, vita: 1, r: 0.1, tipo: 2, largo: 2.3 }); return attendi(260); }
+
+  /* Un dado vero: parte da `da`, rotola fino al centro del tavolo e mostra n. `fermo` rende dove scrivere l'esito; resta finché si legge */
+  async dado(n, da, fermo, quanto = 900) {
+    if (!this.dadi) { this.dadi = new Dado(luciRiflesse(this.r)); this.r.compile(this.dadi.g, this.cam, this.s); await attendi(1); }
+    const D = this.dadi, k = this.lungo > 1 ? 1.5 : 1, lato = Math.sign(da.x) || 1, a = V(Math.max(-5.2, Math.min(5.2, da.x - lato * 1.2)) / k, 0, 0.2), partenza = da.clone().divideScalar(k).setY(Math.max(1.5, da.y)); D.g.scale.setScalar(k);
+    const f = tiro(n, partenza, a), pan = a.x * k / 16; let toccati = 0; D.metti(f(0), 0.01); this.s.add(D.g); this.suono?.('prendi', { v: 0.7, pan });
+    await anima(1050, (t) => { const x = f(t); D.metti(x, Math.min(1, 0.4 + t * 5)); while (toccati < TOCCHI.length && t >= TOCCHI[toccati]) { this.suono?.('tocco', { v: [1.5, 1.1, 0.7, 1.3][toccati], tono: [1.5, 1.7, 1.85, 1.6][toccati], pan }); if (toccati === 0 || toccati === 3) sbuffo(this.s, x.p.clone().multiplyScalar(k).setY(0.05), { r: 0.45, ms: 500, alfa: 0.3 }); toccati++; } }, 'lineare');
+    const x = f(1), su = x.p.clone().multiplyScalar(k); this.scintille.spruzza(su, { n: 18, colori: ['#ffe9a8', '#ffffff'], forza: 1.6, su: 1.6, vita: 0.7, r: 0.05, tipo: 1, largo: 0.5 }); const via = fermo?.(this.schermo(su.clone().setY(su.y + 1.75 * k)), this.schermo(su));
+    // fermo: si alza e si gira verso chi guarda, così in primo piano c'è solo la faccia uscita
+    const da0 = x.q.clone(), verso = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), 0.42).multiply(x.q), y = x.p.y; await anima(280, (t) => { x.q.slerpQuaternions(da0, verso, t); x.p.y = y + 0.32 * t; x.alto = 0.32 * t; D.metti(x, 1 + 0.12 * t); }, 'indietro'); await attendi(quanto); via?.(); await anima(170, (t) => D.metti(x, Math.max(0.01, 1.12 * (1 - t))), 'entra'); this.s.remove(D.g);
+  }
 
   // ---- luci di scelta ----
   spegni() { this.figure.forEach((f) => f.luce.accendi(null)); this.lane.flat().forEach((l) => l.luce.accendi(null)); }

@@ -4,6 +4,7 @@ from ..eventi import DOPO_EVENTO, FORNITORI, Evento, emetti
 from ..stato import CreaturaInCampo
 from . import campo
 from .campo import FASI_PRINCIPALI, attacco, vita_massima
+from .dado import tira_dado
 from .mana import guadagna_vita, paga, paga_vita, perdi_vita, puo_pagare
 from .preparazione import controlla_fine, pesca
 
@@ -281,14 +282,14 @@ def _fine_stratega(p, evento):
 def _follia(p, evento):
     from .abilita import scegli
     cr = evento.dati["attaccante"]
-    if p.trova(cr.uid) is not cr or p.rng.randint(1, 6) % 2:
+    if p.trova(cr.uid) is not cr or tira_dado(p, cr, per="Follia") % 2:
         return
     altre = [c for c in p.creature(cr.controllore) if c is not cr]
     sacrifica(p, scegli(p, cr.controllore, "sacrifica", altre) if altre else cr)
 
 
 def _cieca(p, evento):
-    if p.rng.randint(1, 6) % 2:
+    if tira_dado(p, evento.dati["attaccante"], per="Cieca") % 2:
         evento.dati["attacco"].cieco = True
 
 
