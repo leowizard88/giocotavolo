@@ -97,6 +97,11 @@ try {
   await premi('.menu .agg'); await quadro(/non era partita/); passo('e la scheda lo spiega');
 
   await chiudi(); await apri(); await pronto(); assert.equal(await versione(), dopo(1)); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('chiuso e riaperto: versione e mazzo ci sono ancora');
+  if (!APK) {
+    await chiudi(); esce(dopo(1), conVersione(dopo(1))); const pezzi = path.join(lavoro, 'dati/gioco/pezzi'); fs.rmSync(path.join(pezzi, fs.readdirSync(pezzi)[0]));
+    await apri(); await pronto(); assert.equal(await versione(), base.versione); await premi('.menu .agg'); await quadro(/non è rimasta/); await quadro(/Mancava un file/); assert.ok(await p.$('[data-f=installatore]')); passo('se sparisce un file scaricato riparte la versione del programma, e la scheda dice perché e offre l’installatore');
+    await premi('[data-f=scarica]'); await quadro(/è pronta/); await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: ATTESA }); await pronto(); await premi('.foglio .opz'); await premi('.menu .agg'); await quadro(/Hai l’ultima versione/); await premi('.dietro'); passo('riscaricato il file, la versione nuova torna');
+  }
 
   const suoni = await p.evaluate(async () => { const c = new OfflineAudioContext(2, 1, 44100), out = []; for (const f of ['tocco-1', 'colpo-forte-1', 'terreno-luce', 'vittoria']) { const r = await fetch(`suoni/${f}.mp3`); out.push(r.ok && (await c.decodeAudioData(await r.arrayBuffer())).duration > 0); } return out; });
   assert.deepEqual(suoni, [true, true, true, true]); passo('i suoni si aprono');

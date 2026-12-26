@@ -494,3 +494,10 @@ Task 103: 1.1.4, il set Radure nel Caveau.
 - Provato nel browser: acquisto e scelta nel mazzo su schermo largo, telefono in verticale e in orizzontale; partita contro l'AI; partita fra due giocatori, ognuno con la sua Radura, tutti e due vedono entrambe.
 - Prove: gioco 125, server 25. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
 - Peso: circa 1 MB in più di illustrazioni.
+
+Task 104: 1.1.4, un aggiornamento che non resta si spiega.
+- Segnalato: su un computer la 1.1.3 si installa dalla scheda e a ogni riapertura torna la versione di prima.
+- Con i file pubblicati, da ogni versione uscita alla 1.1.3: resta dopo tre riaperture. Riprodotto invece in due modi: togliendo un solo file dalla cartella dei pezzi scaricati (il programma riparte dalla sua versione, in silenzio, ogni volta) e facendo cadere la pagina durante il primo avvio. Quale dei due sia successo su quel computer non si sa.
+- Rimedio subito: l'installatore dell'ultima versione, che porta tutto con sé e vince sui contenuti scaricati e sulle versioni scartate (provato). I mazzi restano.
+- Ora il gioco ricorda da quale versione è tornato indietro (`tornata` in `versione.js`): la scheda Aggiornamenti lo dice e offre l'installatore. Vale anche con i programmi già installati, perché sta nei contenuti.
+- Prove: una nuova in `prova-versione.mjs` e due passi nuovi in `programma.mjs`, sul programma vero.

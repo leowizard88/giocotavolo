@@ -2,7 +2,7 @@
 // e nell'app per Android il lavoro lo fa window.PROGRAMMA (gioco/desktop, gioco/android); nel browser la pagina è sempre l'ultima e la scheda offre gli installatori.
 import novita from '../dati/novita.json';
 import { el, finestra, pulisci } from './pezzi.js';
-import { confronta, peso } from './versione.js';
+import { confronta, peso, tornata } from './versione.js';
 
 export const VERSIONE = novita[0].versione;
 const P = window.PROGRAMMA, SITO = 'https://github.com/leowizard88/giocotavolo/releases/latest/download/', ORA = 3600e3, TELEFONO = P?.sistema === 'android';
@@ -29,7 +29,9 @@ function quadro() {
   if (A.stato === 'cerco') return riga('Controllo…', 'Chiedo se è uscita una versione nuova.');
   if (A.stato === 'errore') return riga(A.errore.startsWith('Nessun aggiornamento') ? 'Niente da scaricare' : 'Non ci sono riuscito', pulisci(A.errore), tasto('riprova', 'Riprova'));
   if (A.stato === 'nuova' && A.info.serveProgramma) return riga(`È uscita la ${v}`, TELEFONO ? 'Questa volta cambia anche l’app: scaricala e aprila, si installa sopra questa. I tuoi mazzi restano dove sono.' : 'Questa volta cambia anche il programma, quindi serve l’installatore nuovo. I tuoi mazzi restano dove sono.', tasto('installatore', TELEFONO ? 'Scarica l’app' : 'Scarica l’installatore', 'pronto'));
-  if (A.stato === 'nuova') return riga(`È uscita la ${v}`, A.info.scartata ? 'Qui non era partita, quindi è tornata la versione di prima. Puoi riprovare.' : 'Si scarica solo quello che è cambiato. I tuoi mazzi restano dove sono.', tasto('scarica', `Scarica (${peso(A.info.peso)})`, 'pronto'));
+  /* il programma torna indietro se un pezzo scaricato manca o se la versione non parte: riscaricarla può non bastare, l'installatore la porta tutta con sé */
+  if (A.stato === 'nuova' && (A.info.scartata || localStorage.getItem('paesaggio.tornata') === v)) return riga(`La ${v} non è rimasta`, `${A.info.scartata ? 'Qui non era partita' : 'Mancava un file scaricato, forse tolto dall’antivirus'}, quindi è tornata la versione di prima. Con ${TELEFONO ? 'l’app' : 'l’installatore'} la metti intera, e i tuoi mazzi restano dove sono.`, tasto('installatore', TELEFONO ? 'Scarica l’app' : 'Scarica l’installatore', 'pronto') + tasto('scarica', 'Riprova da qui'));
+  if (A.stato === 'nuova') return riga(`È uscita la ${v}`, 'Si scarica solo quello che è cambiato. I tuoi mazzi restano dove sono.', tasto('scarica', `Scarica (${peso(A.info.peso)})`, 'pronto'));
   if (A.stato === 'scarico') return riga(`Scarico la ${v}`, `<span class="barra-v"><i style="width:${Math.round(A.passo * 100)}%"></i></span><em>${Math.round(A.passo * 100)}%</em>`);
   if (A.stato === 'pronta') return riga(`La ${v} è pronta`, 'Il gioco si riapre in pochi secondi.', tasto('applica', 'Riavvia il gioco', 'pronto'));
   return riga(A.stato === 'ultima' ? 'Hai l’ultima versione' : 'Aggiornamenti', A.stato === 'ultima' ? 'Quando ne esce una nuova, sul menu compare un segnale.' : 'Guarda se è uscita una versione nuova.', tasto('cerca', 'Controlla ora'));
@@ -49,5 +51,6 @@ export const fermo = () => clearInterval(battito);
 /* il gioco è partito: lo dice al programma, e se la versione è cambiata racconta le novità */
 export function partito() {
   fermo(); P?.pronto().catch(() => { /* resta solo la guardia del programma */ }); const prima = localStorage.getItem('paesaggio.versione'); localStorage.setItem('paesaggio.versione', VERSIONE);
+  const persa = tornata(prima, VERSIONE, localStorage.getItem('paesaggio.tornata')); if (persa) localStorage.setItem('paesaggio.tornata', persa); else localStorage.removeItem('paesaggio.tornata');
   if (P && prima && confronta(VERSIONE, prima) > 0) finestra(`Novità della ${VERSIONE}`, `<div class="storia">${novita.filter((n) => confronta(n.versione, prima) > 0).map(voci).join('')}</div>`, { tasti: [['Va bene', null]] });
 }
