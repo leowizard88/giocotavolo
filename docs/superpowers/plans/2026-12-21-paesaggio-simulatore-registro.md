@@ -484,3 +484,4 @@ Task 102: 1.1.4, chi è a 0 vita lascia il campo prima di ogni scelta.
 - Una prova vecchia (4.4) partiva da un Maiale 2/1 con 1 danno, cioè già morto: ora ha 1 vita in più, quello che controlla non cambia.
 - Organigramma della disperazione copriva una creatura in Torre di controllo, che non può coprirne (1.3, 4.11): corretto. Trovato dagli invarianti in partite a caso.
 - Prove: simulatore 2.152, motore 609, server 25, gioco 124. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
+- Prova Android: dopo il gesto del dito una carta poteva restare scelta, e il primo Indietro la annullava (giusto) invece di aprire la pausa. La prova ora distingue i due casi; il gioco non cambia.
