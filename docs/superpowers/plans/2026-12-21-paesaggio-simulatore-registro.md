@@ -472,3 +472,32 @@ Task 101: 1.1.3, Rubino dell'immortalità, copie delle bustine, testo di Aborto 
 - Aborto ambulante: testo quasi dimezzato, effetto uguale. I casi rari (coperto, avversario senza Terreni, vita 0 anche senza danno) stanno nel regolamento.
 - Android, due volte Indietro per uscire: il tempo concesso (2,5 secondi) si misurava alla risposta della pagina e non alla pressione, quindi su un telefono lento il gioco non si chiudeva. Trovato perché la costruzione Android della 1.1.2 su main è fallita lì; per questo la bozza 1.1.2 non è nata, e la 1.1.3 la comprende. Ora conta la pressione. La prova dà le due pressioni in un comando solo.
 - Prove: simulatore 2.133, motore 609, server 25, gioco 124. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
+
+Task 102: 1.1.4, chi è a 0 vita lascia il campo prima di ogni scelta.
+- Segnalato dall'autore con uno screenshot: Omino di cioccolata in campo a 0 vita mentre il gioco chiedeva la lane per Omino del male. Le creature morte nello stesso scambio uscivano una alla volta, e la domanda della prima fermava tutto con l'altra ancora in campo. Peggio: contava l'ordine dei giocatori, quindi un effetto della prima poteva salvare la seconda.
+- Ora chi è a 0 nello stesso momento esce insieme e gli effetti scattano dopo (4.17, scritto nel regolamento). In uno scambio prima si segnano i due danni, poi escono i morti, poi si risolvono gli effetti (5.10): `keyword.danni_insieme`, `campo.controlla_morti`. `eventi.emetti` è diviso in `accade`, `raccogli` e `risolvi`.
+- Lo stesso controllo si fa fra un effetto e l'altro delle fasi, dopo i costi pagati, all'entrata e alla copertura. Jorren di Mira non salva chi muore con lui.
+- 6.2: scarti e sacrifici per giocare una carta si pagano prima degli effetti di "quando giochi una carta".
+- Predicatore ucciso prima di dare Fede faceva rifiutare tutta la mossa: corretto.
+- Misura: partite a caso con due persone simulate. A ogni domanda si cerca una creatura che dovrebbe essere già morta (escluse Liminale, Indistruttibile a vita massima 0 e la creatura di cui parla la domanda). Prima 25 in 32.000 domande, dopo nessuna in 103.000 (resta segnalato solo il caso di due creature che muoiono insieme e aspettano entrambe una scelta, che è giusto).
+- Prove nuove: `test_morti_insieme.py`, 19.
+- Una prova vecchia (4.4) partiva da un Maiale 2/1 con 1 danno, cioè già morto: ora ha 1 vita in più, quello che controlla non cambia.
+- Organigramma della disperazione copriva una creatura in Torre di controllo, che non può coprirne (1.3, 4.11): corretto. Trovato dagli invarianti in partite a caso.
+- Prove: simulatore 2.152, motore 609, server 25, gioco 124. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
+- Prova Android: dopo il gesto del dito una carta poteva restare scelta, e il primo Indietro la annullava (giusto) invece di aprire la pausa. La prova ora distingue i due casi; il gioco non cambia.
+
+Task 103: 1.1.4, il set Radure nel Caveau.
+- Cinque dipinti dell'autore per la stessa carta, Radura, a 50.000 rubini. Regole, testo e valori della carta non cambiano.
+- Un set può avere più volti della stessa carta: la veste si scrive `◆set:volto` (`vestiario.js`). Le vesti di prima restano `◆set`, quindi i mazzi salvati valgono ancora.
+- Ogni volto ha il suo luogo 3D (`luoghi-radure.js`), scelto dalla veste di chi possiede il Terreno (`postoDi`, `Tavolo.vesteDi`): lo vedono tutti e due i giocatori.
+- In Crea mazzo la Radura ha il suo tasto dell'aspetto, solo per chi possiede il set. Il Caveau tiene quattro set affiancati, dal quinto scorre di lato.
+- Provato nel browser: acquisto e scelta nel mazzo su schermo largo, telefono in verticale e in orizzontale; partita contro l'AI; partita fra due giocatori, ognuno con la sua Radura, tutti e due vedono entrambe.
+- Prove: gioco 125, server 25. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
+- Peso: circa 1 MB in più di illustrazioni.
+
+Task 104: 1.1.4, un aggiornamento che non resta si spiega.
+- Segnalato: su un computer la 1.1.3 si installa dalla scheda e a ogni riapertura torna la versione di prima.
+- Con i file pubblicati, da ogni versione uscita alla 1.1.3: resta dopo tre riaperture. Riprodotto invece in due modi: togliendo un solo file dalla cartella dei pezzi scaricati (il programma riparte dalla sua versione, in silenzio, ogni volta) e facendo cadere la pagina durante il primo avvio. Quale dei due sia successo su quel computer non si sa.
+- Rimedio subito: l'installatore dell'ultima versione, che porta tutto con sé e vince sui contenuti scaricati e sulle versioni scartate (provato). I mazzi restano.
+- Ora il gioco ricorda da quale versione è tornato indietro (`tornata` in `versione.js`): la scheda Aggiornamenti lo dice e offre l'installatore. Vale anche con i programmi già installati, perché sta nei contenuti.
+- Prove: una nuova in `prova-versione.mjs` e due passi nuovi in `programma.mjs`, sul programma vero.

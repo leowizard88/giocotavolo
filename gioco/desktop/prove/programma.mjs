@@ -97,6 +97,11 @@ try {
   await premi('.menu .agg'); await quadro(/non era partita/); passo('e la scheda lo spiega');
 
   await chiudi(); await apri(); await pronto(); assert.equal(await versione(), dopo(1)); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('paesaggio.mazzi'))[0].nome), 'Il mio mazzo'); passo('chiuso e riaperto: versione e mazzo ci sono ancora');
+  if (!APK) {
+    await chiudi(); esce(dopo(1), conVersione(dopo(1))); const pezzi = path.join(lavoro, 'dati/gioco/pezzi'); fs.rmSync(path.join(pezzi, fs.readdirSync(pezzi)[0]));
+    await apri(); await pronto(); assert.equal(await versione(), base.versione); await premi('.menu .agg'); await quadro(/non è rimasta/); await quadro(/Mancava un file/); assert.ok(await p.$('[data-f=installatore]')); passo('se sparisce un file scaricato riparte la versione del programma, e la scheda dice perché e offre l’installatore');
+    await premi('[data-f=scarica]'); await quadro(/è pronta/); await premi('[data-f=applica]'); await p.waitForFunction((v) => window.PROGRAMMA?.versione === v, dopo(1), { timeout: ATTESA }); await pronto(); await premi('.foglio .opz'); await premi('.menu .agg'); await quadro(/Hai l’ultima versione/); await premi('.dietro'); passo('riscaricato il file, la versione nuova torna');
+  }
 
   const suoni = await p.evaluate(async () => { const c = new OfflineAudioContext(2, 1, 44100), out = []; for (const f of ['tocco-1', 'colpo-forte-1', 'terreno-luce', 'vittoria']) { const r = await fetch(`suoni/${f}.mp3`); out.push(r.ok && (await c.decodeAudioData(await r.arrayBuffer())).duration > 0); } return out; });
   assert.deepEqual(suoni, [true, true, true, true]); passo('i suoni si aprono');
@@ -116,5 +121,7 @@ try {
     await scatta('5-mano'); passo('le carte si prendono col dito dal fondo dello schermo, senza uscire dal gioco');
   }
   assert.deepEqual(errori, []); passo('nessun errore nella pagina');
+  /* Indietro chiude una cosa per volta: se il dito di prima ha lasciato una carta scelta, il primo la annulla e basta */
+  if (APK && await p.evaluate(() => !!(window.PAESAGGIO.partita.sel || window.PAESAGGIO.partita.mnu))) { tasto('KEYCODE_BACK'); await p.waitForFunction(() => { const P = window.PAESAGGIO.partita; return P && !P.sel && !P.mnu; }, null, { timeout: 30000 }); assert.equal(await p.evaluate(() => !!document.querySelector('.velo.pausa')), false); passo('Indietro annulla la carta scelta, senza aprire la pausa'); }
   if (APK) { tasto('KEYCODE_BACK'); await p.waitForSelector('.velo.pausa', { timeout: 30000 }); tasto('KEYCODE_BACK'); await p.waitForFunction(() => !document.querySelector('.velo.pausa') && window.PAESAGGIO.partita, null, { timeout: 30000 }); assert.ok(davanti()); passo('Indietro apre e chiude la pausa, senza uscire dalla partita'); adb('shell', 'am', 'force-stop', APP); } else await chiudi(); passo('si chiude'); console.log('TUTTO BENE');
 } catch (e) { console.error('\nNON VA:', e.message, '\nerrori della pagina:', errori.slice(0, 5), '\n', figlio?.detto?.().slice(-2000)); await scatta('errore').catch(() => {}); figlio?.kill(); process.exitCode = 1; } finally { server.close(); server.closeAllConnections(); setTimeout(() => { try { fs.rmSync(lavoro, { recursive: true, force: true, maxRetries: 5 }); } catch { /* cartella temporanea */ } process.exit(); }, 1000); }

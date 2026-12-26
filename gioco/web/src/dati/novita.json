@@ -1,5 +1,20 @@
 [
   {
+    "versione": "1.1.4",
+    "data": "2026-12-25",
+    "voci": [
+      "Nuovo set nel Caveau: Radure, cinque aspetti diversi per la Radura a 50.000 rubini. Cambiano la carta e anche il terreno in campo, e li vede pure l’avversario.",
+      "L’aspetto della Radura si sceglie in Crea mazzo, accanto al suo nome.",
+      "Le creature che arrivano a 0 vita nello stesso momento lasciano il campo insieme. Prima uscivano una alla volta: se la prima faceva scegliere qualcosa, come la lane per Omino del male, l’altra restava in campo a 0 vita finché non rispondevi.",
+      "Un effetto di una creatura che muore non può più salvare quella che muore insieme a lei.",
+      "Le carte che chiedono di scartare o sacrificare per essere giocate, come Cristallo di Botan, fanno pagare tutto il costo prima che scatti qualunque altro effetto.",
+      "Coppia di omini e Florastasia Papvonka entrano già con il loro attacco e la loro vita, non a 0/0.",
+      "Se Predicatore muore appena entrato, la mossa non viene più rifiutata.",
+      "Organigramma della disperazione non mette più creature in Torre di controllo, che non può coprirne.",
+      "Se un aggiornamento non resta dopo aver riaperto il gioco, la scheda Aggiornamenti dice perché e offre l’installatore."
+    ]
+  },
+  {
     "versione": "1.1.3",
     "data": "2026-12-25",
     "voci": [

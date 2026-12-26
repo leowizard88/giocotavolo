@@ -98,11 +98,21 @@ def _jorren():
     return EffettiCarta()
 
 
+def _jorren_per(p, cr):
+    """I Jorren che possono salvare cr: non chi sta morendo con lei (4.17)."""
+    return [] if cr.token else [c for c in campo.creature_scoperte(p, cr.controllore)
+                                if c is not cr and c.carta.nome == JORREN and vita_massima(c) - c.danno > 0]
+
+
+def _aborto_chiede(p, cr):
+    return cr.carta.nome == ABORTO and cr.coperta_da is None and vita_massima(cr) > 0
+
+
 def _jorren_salva(p, cr):
     """Un Jorren scoperto si sacrifica per mischiare nel mazzo un'altra creatura non token che sta per andare al cimitero."""
     g = cr.controllore
-    jorren = [c for c in campo.creature_scoperte(p, g) if c is not cr and c.carta.nome == JORREN]
-    if cr.token or not jorren:
+    jorren = _jorren_per(p, cr)
+    if not jorren:
         return False
     p.effetti["jorren_salva"] = cr.uid                     # chi sceglie sa quale creatura salverebbe
     try:
@@ -118,3 +128,4 @@ def _jorren_salva(p, cr):
 
 
 campo.SOSTITUZIONI_CIMITERO += [_aborto_passa, _jorren_salva]
+campo.SOSTITUZIONI_CHE_CHIEDONO += [_aborto_chiede, _jorren_per]

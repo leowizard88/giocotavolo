@@ -348,7 +348,7 @@ def _malattia():
         fonte, cr = ev.dati["fonte"], ev.dati["bersaglio"]
         if not t.coperta or not isinstance(fonte, CreaturaInCampo) or not isinstance(cr, CreaturaInCampo):
             return
-        if campo.vita_massima(cr) - cr.danno > 0:
+        if not ev.dati["letale"]:
             return
         rivela_trappola(p, t.controllore, t, lambda p: fonte.stati.add("Prione"))
     return EffettiCarta(inneschi={"danno_inflitto": scatta})
@@ -393,7 +393,7 @@ def _rubino():
 def _golem():
     def letale(p, cr, ev):
         b = ev.dati["bersaglio"]
-        if ev.dati["fonte"] is cr and isinstance(b, CreaturaInCampo) and campo.vita_massima(b) - b.danno <= 0:
+        if ev.dati["fonte"] is cr and isinstance(b, CreaturaInCampo) and ev.dati["letale"]:
             espandi_conoscenza(p, cr.controllore)
     return EffettiCarta(mantenimento={"costo": {"Generico": 1}, "tipo": "normale", "cumulativo": False},
                         inneschi={"danno_inflitto": letale})
@@ -890,11 +890,11 @@ def _costo_sacrifica_omini(n, somma):
 
 @carta("Coppia di omini")
 def _coppia():
-    def entra(p, cr):
+    def nasce(p, cr):
         att, vita = p.effetti.pop("coppia", (0, 0))
         cr.attacco_perm += att
         cr.vita_perm += vita
-    return EffettiCarta(entra=entra, **_costo_sacrifica_omini(2, True))
+    return EffettiCarta(nasce=nasce, **_costo_sacrifica_omini(2, True))
 
 
 @carta("Omino di omini")
@@ -1072,7 +1072,7 @@ def _organigramma():
         ordine = [p.giocatore_di_turno, 1 - p.giocatore_di_turno]
         for g in ordine:
             gia = {c.uid for c in p.creature(g) if c.coperta_da is not None}      # già coperte: non colpite
-            vuote = [s for s in p.strutture(g) if not s.coperte]
+            vuote = [s for s in p.strutture(g) if not s.coperte and s.capienza > 0]      # 1.3 e 4.11
             for s in vuote:
                 candidate = [c for c in p.creature(g) if c.coperta_da is None
                              and s.lane in campo.lane_legali(p, g, c.carta)

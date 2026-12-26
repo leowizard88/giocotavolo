@@ -2,7 +2,7 @@
 // senza server si fa tutto qui, con le stesse regole di rubini.js.
 import BUSTINE from '../dati/bustine.json';
 import VARIANTI from '../dati/varianti.json';
-import CAVEAU from '../dati/caveau.json';
+import { CAVEAU, nomeDi, vestiDi } from '../vestiario.js';
 import * as R from './rubini.js';
 export { PREZZO, puoComprare } from './rubini.js';
 const DOVE = 'paesaggio.raccolta'; let server = null; export const collega = (s) => { server = s; };
@@ -18,9 +18,9 @@ export async function apri(caso = dado) { const r = server ? await server.apri()
 export async function riscatta(codice) { if (!server) throw new Error('Questo codice non esiste.'); const r = await server.riscatta(String(codice).trim().toUpperCase()); scrivi(r.borsa); return r.effetto; }
 export const quante = () => { const s = stato(), t = Object.keys(BUSTINE); return [t.filter((n) => s.carte[n]).length, t.length]; };
 export const copie = (c, s = stato()) => R.copie(c, s);
-/* le vesti che il giocatore ha per una carta: ★ è la variante delle bustine, ◆nome quella di un set del Caveau */
-export const vesti = (n, s = stato()) => [...(VARIANTI.includes(n) && s.varianti[n] ? ['★'] : []), ...CAVEAU.filter((x) => s.caveau.includes(x.id) && x.carte.includes(n)).map((x) => '◆' + x.id)];
-export const nomeVeste = (v) => (!v ? 'Originale' : v === '★' ? 'Variante' : CAVEAU.find((x) => '◆' + x.id === v)?.nome || 'Variante');
+/* le vesti che il giocatore ha per una carta: ★ è la variante delle bustine, quelle con ◆ vengono dai set del Caveau (vestiario.js) */
+export const vesti = (n, s = stato()) => [...(VARIANTI.includes(n) && s.varianti[n] ? ['★'] : []), ...CAVEAU.filter((x) => s.caveau.includes(x.id)).flatMap((x) => vestiDi(x, n))];
+export const nomeVeste = (v) => (!v ? 'Originale' : v === '★' ? 'Variante' : nomeDi(v) || 'Variante');
 export { CAVEAU };
 export async function compraSet(id) { if (server) { scrivi((await server.compraSet(id)).borsa); return true; } const b = R.compraSet(stato(), CAVEAU.find((x) => x.id === id)); if (!b) return false; scrivi(b); return true; }
 /* nel mazzo le vesti scelte sono scritte «nome veste», per esempio «Vino ★» */

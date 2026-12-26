@@ -5,7 +5,7 @@ from ..dati import GENERICO
 from ..errori import AzioneIllegale
 from ..eventi import FORNITORI, Evento, emetti
 from .campo import attacco, colpisci_struttura, controlla_morti, vita_massima
-from .keyword import infliggi_danno
+from .keyword import danni_insieme
 from .mana import guadagna_vita
 from .pila import finestra_azioni
 from .preparazione import controlla_fine
@@ -324,8 +324,9 @@ def _danni(p, g, ordine, validi, difese):
         if uid in difese:
             dif = p.trova(difese[uid])
             if dif is not None and (dif.coperta_da is None or _difende_coperta(p, dif)) and dif.controllore != g:
+                colpi = attacco(cr) > 0 or attacco(dif) > 0
                 _scambio(p, cr, dif)
-                if attacco(cr) > 0 or attacco(dif) > 0:
+                if colpi:
                     p.scambi.append((cr, d.lane))
         else:
             _non_difeso(p, g, cr, d)
@@ -338,21 +339,19 @@ def _danni(p, g, ordine, validi, difese):
 
 
 def _scambio(p, cr, dif):
-    """Regole 5.10 e 7.26: danno a vicenda nello stesso momento; con Primo colpo prima chi lo ha, e se
+    """Regole 5.10 e 7.26: danno a vicenda nello stesso momento, e gli effetti dopo le morti; con Primo colpo prima chi lo ha, e se
     l'avversario muore non c'è danno di risposta. L'eccesso si perde."""
     primo_cr, primo_dif = _ha(cr, "Primo colpo"), _ha(dif, "Primo colpo")
     da_cr, da_dif = attacco(cr), attacco(dif)
     if primo_cr == primo_dif:
-        infliggi_danno(p, cr, dif, da_cr, combattimento=True)
-        infliggi_danno(p, dif, cr, da_dif, combattimento=True)
+        danni_insieme(p, [(cr, dif, da_cr), (dif, cr, da_dif)])
         return
     prima, seconda, n1, n2 = (cr, dif, da_cr, da_dif) if primo_cr else (dif, cr, da_dif, da_cr)
     di = seconda.controllore
-    infliggi_danno(p, prima, seconda, n1, combattimento=True)
-    controlla_morti(p)
+    danni_insieme(p, [(prima, seconda, n1)])
     if p.trova(seconda.uid) is seconda and (seconda.coperta_da is None or _difende_coperta(p, seconda)) \
             and seconda.controllore == di:
-        infliggi_danno(p, seconda, prima, n2, combattimento=True)
+        danni_insieme(p, [(seconda, prima, n2)])
 
 
 def _non_difeso(p, g, cr, d):

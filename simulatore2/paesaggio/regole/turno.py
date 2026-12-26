@@ -1,7 +1,7 @@
 """Sezione 2: turno e fasi."""
 from ..dati import GENERICO
 from ..errori import AzioneIllegale
-from ..eventi import Evento, emetti
+from ..eventi import Evento, aggiorna, emetti
 from .mana import brucia_mana, paga, produci, puo_pagare
 from .preparazione import applica_limite_mano, controlla_fine, deve_pescare, pesca
 
@@ -63,10 +63,14 @@ def inizia_turno(p):
 
 
 def _accade(p, evento):
-    """Regola 4.17: chi resta a 0 vita va al cimitero subito dopo l'evento. A fine turno finiscono i bonus momentanei e il
-    danno resta (8.16): una 1/1 con +1/+1 e 1 danno muore qui, non nel turno dopo."""
+    """Regola 4.17: chi resta a 0 vita va al cimitero subito dopo ogni effetto, prima del successivo. A fine turno
+    finiscono i bonus momentanei e il danno resta (8.16): una 1/1 con +1/+1 e 1 danno muore qui, non nel turno dopo."""
     from .campo import controlla_morti
-    emetti(p, evento)
+
+    def dopo_ognuno(p):
+        aggiorna(p)
+        controlla_morti(p)
+    emetti(p, evento, dopo_ognuno)
     if p.esito is None:
         controlla_morti(p)
 

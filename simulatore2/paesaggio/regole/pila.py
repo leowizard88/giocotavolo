@@ -36,8 +36,9 @@ def controlla_bersagli(p, g, carta, bersagli):
 
 
 def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=False, chiave_turno=None,
-             persiste=True, lane=None, fonte=None):
-    """Regole 6.2-6.4 e 6.6: si annuncia la carta o l'abilità e si pagano subito tutti i costi.
+             persiste=True, lane=None, fonte=None, altri_costi=None):
+    """Regole 6.2-6.4 e 6.6: si annuncia la carta o l'abilità e si pagano subito tutti i costi, prima che scatti
+    qualunque effetto. altri_costi(voce) paga quelli che non sono mana (scarti, sacrifici).
     pagamento: {"costo": {...}, "riduzione": n, "vita": n}. effetto(p, voce) agisce sui voce.validi."""
     tipo = "abilita" if abilita else TIPO_VOCE.get(carta.tipo)
     if tipo is None:
@@ -86,6 +87,8 @@ def annuncia(p, g, carta, bersagli=(), pagamento=None, effetto=None, abilita=Fal
         p.giocatori[g].sconti[carta.nome] = max(0, p.giocatori[g].sconti.get(carta.nome, 0) - 1)
     voce = VocePila(g, carta, tipo, list(bersagli), effetto, persiste, dati={"fonte_oggetto": fonte})
     p.pila.append(voce)
+    if altri_costi is not None:
+        altri_costi(voce)
     _benedette(p, voce)
     if tipo in SONO_MAGIE:
         emetti(p, Evento("magia_giocata", {"giocatore": g, "carta": carta, "voce": voce}))
