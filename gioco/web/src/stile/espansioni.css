@@ -56,3 +56,5 @@
 @media(orientation:portrait){.mostra{place-content:start center}.mostra .fila-c .carta,.mostra.tante .fila-c .carta{font-size:calc(var(--u)*1.72)}}
 @media(orientation:landscape) and (max-height:500px){.mostra{place-content:start center}.mostra .fila-c .carta,.mostra.tante .fila-c .carta{font-size:calc(var(--u)*1.6)}}
 .insegna-c p{text-wrap:balance}
+/* quattro set affiancati; dal quinto in poi la sala scorre di lato */
+@media(orientation:landscape){.sala{justify-content:safe center;gap:calc(var(--u)*1.6);padding-inline:calc(var(--u)*2)}.nicchia{width:calc(var(--u)*22.6)}.ventaglio{height:calc(var(--u)*22.5);margin:calc(var(--u)*.6)}.ventaglio>.carta{font-size:calc(var(--u)*.43)}.insegna-c{padding-inline:calc(var(--u)*1)}.insegna-c p{font-size:calc(var(--u)*1.3);min-height:2.5em;display:grid;place-items:center}.insegna-c .compra{font-size:calc(var(--u)*1.24);height:calc(var(--u)*4.2);padding-inline:calc(var(--u)*.9)}}

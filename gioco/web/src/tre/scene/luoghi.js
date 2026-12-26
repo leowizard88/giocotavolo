@@ -4,6 +4,7 @@ import { albero, alone, arco, blocco, casetta, cespuglio, chioma, ciminiera, cip
 import { CHIARI } from './luoghi-chiari.js';
 import { NUOVI_LUOGHI } from './luoghi-nuovi.js';
 import { LUOGHI_MORATH } from './luoghi-morath.js';
+import { LUOGHI_RADURE } from './luoghi-radure.js';
 import { ROSSI } from './luoghi-rossi.js';
 import { VERDI } from './luoghi-verdi.js';
 import { VIOLA } from './luoghi-viola.js';
@@ -69,5 +70,7 @@ export const LUOGHI = {
 void [arcata, dado, arco, cipresso, colonna, corolla, disco, fili, foglie, gruppoCristalli, tettoFalda, albero];
 
 const GENERICO = LUOGHI.Praterie;
-Object.assign(LUOGHI, VERDI, ROSSI, CHIARI, VIOLA, NUOVI_LUOGHI, LUOGHI_MORATH);
+Object.assign(LUOGHI, VERDI, ROSSI, CHIARI, VIOLA, NUOVI_LUOGHI, LUOGHI_MORATH, LUOGHI_RADURE);
 export const luogo = (nome) => LUOGHI[nome] || GENERICO;
+/* una veste può avere un luogo tutto suo: la chiave è «nome veste», come per i dipinti */
+export const postoDi = (nome, veste) => (veste && LUOGHI[`${nome} ${veste}`] ? `${nome} ${veste}` : nome);

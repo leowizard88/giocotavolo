@@ -47,4 +47,16 @@ function suprematismo(c, { misura, att, vit, dipinto }) {
     <svg class="lastra" viewBox="0 0 500 700" aria-hidden="true"><path d="M${x} ${n1(y + 40)}V${su}H${500 - x}V${n1(y + 20)}" fill="none" stroke="${SCURO}" stroke-width="3.500"/><path d="M0 ${n1(y + 30)}L500 ${n1(y + 16)}V700H0Z" fill="#f4e5c3"/><path d="M0 ${n1(y + 7)}L500 ${n1(y - 9)}V${n1(y + 44)}L0 ${n1(y + 57)}Z" fill="${SCURO}"/><path d="M0 ${n1(y + 59)}L${c.leggendaria ? 500 : 316} ${n1(y + (c.leggendaria ? 47 : 51.4))}V${n1(y + (c.leggendaria ? 53 : 56))}L0 ${n1(y + 65)}Z" fill="${c.leggendaria ? '#d9952b' : '#cf2a1c'}"/></svg>
     <div class="fascia" style="top:${pc(y - 4)}">${terra ? '' : costo(Object.entries(c.costo).sort(([a], [b]) => (a === 'Generico') - (b === 'Generico')).map(([e, n]) => tassello(e, n)).join('') || (c.token ? '' : tassello('Generico', 0)))}<div class="c-tipo${Object.keys(c.costo).length > 2 ? ' stretta' : ''}"><b>${righe[0]}${c.leggendaria ? `<i title="Leggendaria">${icona('Leggendaria')}</i>` : ''}</b>${righe[1] ? `<span>${righe[1]}</span>` : ''}</div><div class="c-valori">${destra}</div></div>${scritto(T)}`;
 }
-export const VESTI = { depressione, citta, suprematismo };
+
+// ---- Radure: il dipinto intero, il nome nel cielo e le parole sul terreno. Ogni volto ha i suoi colori ----
+const FACCE = { cipressi: { nome: '#f6cf8a', ink: '#ffe9c4', carta: '#150c05' }, luce: { nome: '#4b3a86', ink: '#33285c', carta: '#fcfbea' }, anemoni: { nome: '#fff3dc', ink: '#fff0da', carta: '#2a140f' }, incisioni: { nome: '#ffe3ae', ink: '#ffeccb', carta: '#1d100c' }, colline: { nome: '#e4f1e8', ink: '#14302a', carta: '#dcebe0', cielo: '#000000' } };
+const CINQUE = ['Luce', 'Mente', 'Botanico', 'Meccanico', 'Sangue'].map((e) => `<svg class="seme" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="${PIATTO[e]}" stroke="#fff6dd" stroke-width="5"/><g fill="#fff6dd" transform="translate(50 50) scale(.86) translate(-50 -50)">${SEGNO[e]}</g></svg>`).join('');
+function radure(c, { misura, dipinto, faccia }) {
+  const F = FACCE[faccia], cielo = F.cielo || F.carta, T = misura({ corpi: [27, 25.5, 24, 22.5, 21, 20, 19], tetto: 100, colonna: 424, f: 'stretto', forte: 'stretto', riga: 1.2, fondo: 662 });
+  const mana = Object.values(c.produzione).map((n) => `<span><i class="semi">${CINQUE}</i>${n} mana a scelta</span>`).join('');
+  return `<div class="c-arte">${dipinto(0, 0, 500)}<i class="specchio">${dipinto(0, 0, 500)}</i></div><i class="velo-r" style="top:${pc(T.su - 104)};--carta:${F.carta}"></i>
+    <div class="c-nome titolo-r" style="--ink:${F.nome};--carta:${cielo}"><span>${c.nome}</span></div>
+    <div class="c-tipo genere-r" style="--ink:${F.nome};--carta:${cielo}"><span>${tipo(c, c.iniziale ? ['Iniziale'] : []).join(' · ')}</span></div>
+    <div class="prod-r" style="top:${pc(T.su - 37)};--ink:${F.ink};--carta:${F.carta};font-size:${em(20)}">${mana}<span>${TORRE}${c.slot} slot Struttura</span></div>${scritto(T, `;--ink:${F.ink};--carta:${F.carta}`)}`;
+}
+export const VESTI = { depressione, citta, suprematismo, radure };

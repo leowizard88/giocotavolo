@@ -5,6 +5,7 @@ import { anima, attendi, avanza, mescola } from './anima.js';
 import { daLane } from '../suoni.js';
 import { COLORI, impatto, lancia, sbuffo, Scintille } from './effetti.js';
 import { DAVANTI, DIETRO, LARGO, Palco, PASSO_X } from './palco.js';
+import { postoDi } from './scene/luoghi.js';
 import { ritmoDi } from './ritmo.js';
 import { Dado } from './dado.js';
 import { tiro, TOCCHI } from './tiro.js';
@@ -130,7 +131,7 @@ export class Tavolo {
     this.io = vista.io; this.vista = vista; const lavori = []; const presenti = new Set();
     for (const g of [0, 1]) for (let i = 0; i < 3; i++) {
       const v = vista.giocatori[g].lane[i], l = this.gruppoLane(g, i); const nome = v.terreno?.nome || null;
-      if (nome !== l.terreno || (v.terreno?.uid ?? null) !== l.uid) lavori.push(this.cambiaTerreno(l, v.terreno, animato));
+      if (nome !== l.terreno || (v.terreno?.uid ?? null) !== l.uid) lavori.push(this.cambiaTerreno(l, v.terreno, animato, g));
       const cre = v.creature.filter((c) => !c.nascosta && c.coperta_da == null), str = v.strutture;
       const n = str.length, pc = stringi(allungati(posti(cre.length, n > 0), this.lungo, n > 0), cre.map((c) => larghezza(c.nome))); const ps = allungati(str.map((_, k) => ({ x: n < 2 ? -1.5 : (k - (n - 1) / 2) * Math.min(3.0, 5.0 / n), z: cre.length ? -0.62 : -0.2, s: cre.length ? (n > 2 ? 0.86 : 0.98) : (n > 2 ? 0.94 : 1.12) })), this.lungo);
       l.palco.occupa(ps.map((p) => [p.x, p.z / (this.lungo || 1), 0.98 * p.s]));
@@ -151,10 +152,11 @@ export class Tavolo {
     f.u.velo.value = ha('Furtivo') ? 0.72 : 1; f.u.tinta.value.set(ha('Furtivo') ? '#b9c4ff' : ha('Pacifizzata') ? '#d8d2f0' : '#ffffff'); f.u.mal.value = d.mal ? 0.8 : 1;
   }
 
-  async cambiaTerreno(l, t, animato) {
+  /* `vesteDi(terreno, g)`, se c'è, dice con quale veste lo gioca il suo proprietario: alcune hanno un luogo tutto loro */
+  async cambiaTerreno(l, t, animato, g) {
     const p = l.palco, u = p.u, prima = l.terreno; l.terreno = t?.nome || null; l.uid = t?.uid ?? null; const mia = l.giro = Symbol('giro'), vale = () => l.giro === mia; const centro = l.g.getWorldPosition(V());
     if (prima) { if (animato) { this.scossa = Math.max(this.scossa, 0.2); await anima(620, (q) => { if (vale()) { u.dip.value = 1 - q; u.spento.value = Math.min(1, q * 2); u.cresce.value = 1 - q; } }, 'dolce'); } if (!vale()) return; p.togli(); u.dip.value = 0; u.spento.value = 0; }
-    if (!t) return; await p.dipingi(t.nome); if (!vale()) return; if (!animato) { u.dip.value = 1; u.cresce.value = 1; return; }
+    if (!t) return; await p.dipingi(postoDi(t.nome, this.vesteDi?.(t, g))); if (!vale()) return; if (!animato) { u.dip.value = 1; u.cresce.value = 1; return; }
     // la nebbia si apre, il suolo si dipinge e le cose spuntano una dopo l'altra
     u.cresce.value = 0; this.scintille.spruzza(centro.clone().add(V(0, 0.2, 0.6)), { n: 26, colori: ['#ffdf9e', '#ffffff', '#e8a95a'], forza: 1.6, su: 1.3, r: 0.06, largo: 2.4, tipo: 1, vita: 1.4 });
     this.apre?.(t.nome, l.i); let botta = false;   // la botta del suono cade a 0,47 secondi

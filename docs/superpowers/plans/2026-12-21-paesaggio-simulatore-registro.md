@@ -485,3 +485,12 @@ Task 102: 1.1.4, chi è a 0 vita lascia il campo prima di ogni scelta.
 - Organigramma della disperazione copriva una creatura in Torre di controllo, che non può coprirne (1.3, 4.11): corretto. Trovato dagli invarianti in partite a caso.
 - Prove: simulatore 2.152, motore 609, server 25, gioco 124. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
 - Prova Android: dopo il gesto del dito una carta poteva restare scelta, e il primo Indietro la annullava (giusto) invece di aprire la pausa. La prova ora distingue i due casi; il gioco non cambia.
+
+Task 103: 1.1.4, il set Radure nel Caveau.
+- Cinque dipinti dell'autore per la stessa carta, Radura, a 50.000 rubini. Regole, testo e valori della carta non cambiano.
+- Un set può avere più volti della stessa carta: la veste si scrive `◆set:volto` (`vestiario.js`). Le vesti di prima restano `◆set`, quindi i mazzi salvati valgono ancora.
+- Ogni volto ha il suo luogo 3D (`luoghi-radure.js`), scelto dalla veste di chi possiede il Terreno (`postoDi`, `Tavolo.vesteDi`): lo vedono tutti e due i giocatori.
+- In Crea mazzo la Radura ha il suo tasto dell'aspetto, solo per chi possiede il set. Il Caveau tiene quattro set affiancati, dal quinto scorre di lato.
+- Provato nel browser: acquisto e scelta nel mazzo su schermo largo, telefono in verticale e in orizzontale; partita contro l'AI; partita fra due giocatori, ognuno con la sua Radura, tutti e due vedono entrambe.
+- Prove: gioco 125, server 25. Resta la prova delle sculture oltre il limite di triangoli, che c'era già.
+- Peso: circa 1 MB in più di illustrazioni.

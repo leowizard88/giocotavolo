@@ -69,5 +69,21 @@
    "Landa dello studio",
    "Landa dei verdetti"
   ]
+ },
+ {
+  "id": "radure",
+  "nome": "Radure",
+  "detto": "Cinque Radure: cambiano la carta e anche il terreno in campo.",
+  "prezzo": 50000,
+  "carte": [
+   "Radura"
+  ],
+  "volti": [
+   { "id": "cipressi", "nome": "Cipressi" },
+   { "id": "luce", "nome": "Bosco di luce" },
+   { "id": "anemoni", "nome": "Anemoni" },
+   { "id": "incisioni", "nome": "Incisioni" },
+   { "id": "colline", "nome": "Colline" }
+  ]
  }
 ]

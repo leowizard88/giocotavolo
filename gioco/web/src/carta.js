@@ -3,11 +3,11 @@ import { EL, haIcona, I, icona, ORDINE, tipoIcona } from './disegni.js';
 import { BARRA, disco, FONDO, FORMA, segnoEdizione, segnoElemento, segnoIcona, segnoScelta, targhetta, telaio } from './disegni-carta.js';
 import ARTE from './dati/arte.json';
 import METRICHE from './dati/metriche.json';
-import CAVEAU from './dati/caveau.json';
 import SOGGETTI from './dati/soggetti.json';
 import { SPIEGA } from './gioco/parole.js';
 import { divisibile } from './sillabe.js';
 import { VESTI } from './vesti.js';
+import { nomeDi, setDi, vestiDi } from './vestiario.js';
 
 export const elementiDi = (c) => { const e = c.identita || []; return e.length ? e.slice(0, 2) : ['Generico']; };
 /* Nella versione a pacchi (costruisci.mjs --pacchi) le illustrazioni arrivano in pochi file: prima le piccole, poi le grandi in sottofondo. */
@@ -114,21 +114,21 @@ function valori(c, el, forma, att, vit) {
 }
 /* `variante`: la seconda illustrazione, sempre olografica. Può arrivare anche dentro la carta (c.variante) */
 export const conVariante = (nome) => !!ARTE[nome + ' ★'];
-/* le varianti del Caveau hanno il loro dipinto, con la chiave «nome ◆set»; ogni set può avere anche il suo stile (.veste-set) */
-const settoDi = (v) => CAVEAU.find((x) => '◆' + x.id === v), vesteDi = (nome, v) => { v = v === true ? '★' : v; return v === '★' ? (conVariante(nome) ? v : '') : settoDi(v)?.carte.includes(nome) ? v : ''; };
+/* le varianti del Caveau hanno il loro dipinto, con la chiave «nome ◆set» o «nome ◆set:volto»; ogni set può avere anche il suo stile (.veste-set) */
+const vesteDi = (nome, v) => { v = v === true ? '★' : v || ''; if (v === '★') return conVariante(nome) ? v : ''; const x = setDi(v); return x && vestiDi(x, nome).includes(v) ? v : ''; };
 export const chiaveArte = (nome, v) => { v = vesteDi(nome, v); return v && ARTE[`${nome} ${v}`] ? `${nome} ${v}` : nome; };
 const ROMBO = '<svg viewBox="0 0 64 64"><path d="M32 6L54 32L32 58L10 32Z" fill="none" stroke="currentColor" stroke-width="7"/><path d="M32 22L41 32L32 42L23 32Z" fill="currentColor"/></svg>';
 const STELLA = '<svg viewBox="0 0 64 64"><path d="M32 4C35 24 40 29 60 32C40 35 35 40 32 60C29 40 24 35 4 32C24 29 29 24 32 4Z" fill="currentColor"/></svg>';
 /* una carta con la veste di un set: il titolo è dipinto, tutto il resto viene dalla carta vera (vesti.js) */
-function vestita(d, c, set, quale, arte, stat, token) {
+function vestita(d, c, set, faccia, quale, arte, stat, token) {
   const a = ARTE[quale], att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita, rapporto = a.w / a.h; d.classList.add('vestita');
   const dipinto = (x, y, w) => `<div class="c-tela" style="left:${(x / 5).toFixed(2)}%;top:${(y / 7).toFixed(2)}%;width:${(w / 5).toFixed(2)}%;height:${(w / rapporto / 7).toFixed(2)}%"><img alt="" draggable="false" loading="lazy" width="${a.w}" height="${a.h}" src="${urlArte(quale, arte)}"></div>`;
-  d.innerHTML = `${VESTI[set]({ ...c, token }, { misura: misuraVeste(testoRicco(c.testo)), att, vit, dipinto })}<i class="olo"></i><div class="c-cornice"></div><span class="nome-letto">${pulisci(c.nome)}</span><div class="c-costo">${costoHtml(c)}</div>${segnoEdizione(c.edizione, elementiDi(c).at(-1), c.rarita)}`;
+  d.innerHTML = `${VESTI[set]({ ...c, token }, { misura: misuraVeste(testoRicco(c.testo)), att, vit, dipinto, faccia })}<i class="olo"></i><div class="c-cornice"></div><span class="nome-letto">${pulisci(c.nome)}</span><div class="c-costo">${costoHtml(c)}</div>${segnoEdizione(c.edizione, elementiDi(c).at(-1), c.rarita)}`;
 }
 export function carta(c, { arte = 'g', stat = null, classe = '', variante = c.variante } = {}) {
-  variante = vesteDi(c.nome, variante); const set = variante[0] === '◆' ? variante.slice(1) : '', quale = chiaveArte(c.nome, variante), olo = c.leggendaria || variante;
+  variante = vesteDi(c.nome, variante); const [set, faccia] = variante[0] === '◆' ? variante.slice(1).split(':') : [''], quale = chiaveArte(c.nome, variante), olo = c.leggendaria || variante;
   const el = elementiDi(c), cre = c.tipo === 'Creatura', token = c.sottotipi.includes('Token') || (c.token && !FORME.has(c.nome)), forma = FORMA(c, token); const d = document.createElement('div'); d.className = `carta ${classe} ${c.leggendaria ? 'leggendaria' : ''} ${olo ? 'holo' : ''} ${variante ? 'variante' : ''} ${set ? 'veste-' + set : ''} ${costoHtml(c) ? 'c-paga' : ''}`; d.dataset.nome = c.nome;
-  if (VESTI[set] && ARTE[quale]) { vestita(d, c, set, quale, arte, stat, token); d._c = { c: { ...c, variante }, stat }; return d; }
+  if (VESTI[set] && ARTE[quale]) { vestita(d, c, set, faccia, quale, arte, stat, token); d._c = { c: { ...c, variante }, stat }; return d; }
   const testo = testoRicco(c.testo), { corpo, giu } = misure(testo), att = stat ? stat.attacco : c.attacco, vit = stat ? stat.vita : c.vita; const costo = costoHtml(c), n = (costo.match(/<svg/g) || []).length;
   const nome = targa(c.nome, 446 - 36 - (n ? n * 50 + 4 : 0)), v = valori(c, el, forma, att, vit), cima = giu - (forma === 'arco' ? 50 : 54);
   const sotto = c.sottotipi.filter((s) => s !== 'Token' && s !== 'Leggendaria'); const pillola = token ? ['Token', 'Token'] : c.tipo === 'Magia reliquia' ? ['Reliquia', 'Magia reliquia'] : [c.tipo.startsWith('Magia') || c.tipo === 'Incantesimo' ? 'Magia' : c.tipo, tipoIcona(c.tipo)];
@@ -136,7 +136,7 @@ export function carta(c, { arte = 'g', stat = null, classe = '', variante = c.va
   const img = `alt="" draggable="false" loading="lazy" width="${ARTE[quale]?.w || 3}" height="${ARTE[quale]?.h || 4}" src="${urlArte(quale, arte)}"`;
   d.innerHTML = `<div class="c-arte">${(variante ? pieno(quale, giu - (v ? 86 : 30), img) : quadro(quale, BARRA.giu, v ? cima : giu - 4, img)) || `<i class="c-vuota" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q};bottom:${((700 - (v ? cima : giu)) / 7).toFixed(1)}%">${icona(pillola[1])}</i>`}${olo ? '<i class="olo"></i>' : ''}</div>${variante ? `<i class="c-ombra" style="top:${((giu - 150) / 7).toFixed(2)}%;--fermo:${(150 / (850 - giu) * 100).toFixed(1)}%"></i>` : ''}<div class="c-cornice"${variante ? '' : ` style='background-image:${telaio(el, forma, giu, c.leggendaria, c.edizione)}'`}></div>
     <div class="c-nome${nome.righe.length > 1 ? ' due' : ''}"><span style="font-size:${(nome.corpo / 20).toFixed(3)}em${variante ? `;top:${((giu - 34) / nome.corpo).toFixed(3)}em` : ''}">${nome.righe.map(pulisci).join('<br>')}</span><div class="c-costo">${costo}</div></div>
-    <div class="c-pillola" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q}"><span>${icona(pillola[1])}${variante ? '' : pillola[0]}</span>${c.leggendaria ? `<em class="c-corona" title="Leggendaria">${icona('Leggendaria')}</em>` : ''}${variante ? `<em class="c-corona c-stella" title="${set ? settoDi(variante).nome : 'Variante'}">${set ? ROMBO : STELLA}</em>` : ''}</div>
+    <div class="c-pillola" style="--p:${EL[el[0]].p};--q:${EL[el[0]].q}"><span>${icona(pillola[1])}${variante ? '' : pillola[0]}</span>${c.leggendaria ? `<em class="c-corona" title="Leggendaria">${icona('Leggendaria')}</em>` : ''}${variante ? `<em class="c-corona c-stella" title="${set ? nomeDi(variante) : 'Variante'}">${set ? ROMBO : STELLA}</em>` : ''}</div>
     ${v ? `<div class="c-valori" style="top:${((variante ? giu - 88 : cima) / 7).toFixed(2)}%">${v}</div>` : ''}
     <div class="c-tipo" style="top:${((giu + 15) / 7).toFixed(2)}%;font-size:${(Math.min(17, 17 * COLONNA / lt) / 20).toFixed(3)}em"><span>${pulisci(tipo)}</span></div>
     <div class="c-testo" style="top:${((giu + 48) / 7).toFixed(2)}%;font-size:${corpo / 20}em"><div>${pagina(testo)}</div></div>${segnoEdizione(c.edizione, el.at(-1), c.rarita)}`;
